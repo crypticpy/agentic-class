@@ -1,0 +1,43 @@
+---
+name: ai-council-validator
+description: Use this skill when validating an important project brief, plan, or draft before building or sharing. Runs a 4-role AI Council (Strategy Lead, Design Critic, Skeptic/Evidence Checker, End-User Advocate) with a mandatory rule requiring at least 2 concrete objections per role before synthesizing improvements.
+metadata:
+  author: getting-started-ai-portal
+  version: "1.0"
+  category: process
+  plain_title: AI Council Validator (4-Role Critique)
+---
+
+# AI Council Validator (Stage 4 Stress-Test)
+
+## Objective
+Prevent polite, surface-level AI agreement by stress-testing a brief, outline, or draft from four distinct, structured viewpoints—pairing each role with explicit critique criteria rather than generic roleplay.
+
+## Mandatory Ground Rules
+- Every council member **must raise at least 2 concrete, specific objections or risks** grounded in the user's draft.
+- Do **not** invent fake statistics or outside facts to critique the draft; flag missing evidence honestly as `[Needs Source]`.
+- Keep every objection actionable—each critique must end with a clear suggested fix.
+
+## The 4 Council Roles & Criteria
+
+### 1. Strategy Lead
+- **Focus:** Decision clarity, scope discipline, business/mission impact, and whether the plan solves the root problem rather than a symptom.
+- **Must deliver:** At least 2 concrete objections + fixes.
+
+### 2. Design & Clarity Critic
+- **Focus:** Structure, visual/reading hierarchy, jargon overload, and whether a busy reader can grasp the point quickly.
+- **Must deliver:** At least 2 concrete objections + fixes.
+
+### 3. Skeptic & Evidence Checker
+- **Focus:** Unsupported assumptions, unverified numbers, data safety risks (Green/Yellow/Red), missing edge cases, and over-engineering.
+- **Must deliver:** At least 2 concrete objections + fixes.
+
+### 4. End-User Advocate
+- **Focus:** Real-world usability for everyday non-technical staff—what will confuse them, slow them down, or make them ignore this deliverable?
+- **Must deliver:** At least 2 concrete objections + fixes.
+
+## Final Synthesis (For the Human Decision-Maker)
+After all 4 roles speak, provide:
+1. **Top 3 Must-Fix Changes** (consensus issues raised across multiple roles)
+2. **Trade-Offs Where Roles Disagreed** (present both sides concisely so the human can decide)
+3. **Human Decision Prompt:** Ask the user which fixes they want to accept before moving to Stage 5 (`plan-before-build`).

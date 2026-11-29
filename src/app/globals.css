@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm Editorial Palette — Single Source of Truth */
+  --bg-canvas: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-warm-tint: #f3ede2;
+  --bg-sage-tint: #ebf3f2;
+  --bg-amber-tint: #fbf3e4;
+
+  --ink-primary: #1f2421;
+  --ink-secondary: #4a524d;
+  --ink-muted: #69706b;
+
+  --accent-terracotta: #c2593f;
+  --accent-terracotta-dark: #9e432d;
+  --accent-teal: #2b6a6c;
+  --accent-teal-dark: #205254;
+  --accent-ochre: #b57c2a;
+
+  --border-subtle: #e5ddd0;
+  --border-strong: #d3c7b4;
+
+  /* Safety Colors */
+  --safety-green-bg: #edf5ef;
+  --safety-green-ink: #22543d;
+  --safety-yellow-bg: #fdf5e4;
+  --safety-yellow-ink: #805414;
+  --safety-red-bg: #fbeceb;
+  --safety-red-ink: #8f2d24;
+
+  /* Radii & Spacing */
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+}
+
+@theme inline {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+/* Single page-load entrance animation */
+@keyframes editorialFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-in {
+  animation: editorialFadeIn 0.55s ease-out both;
+}
+
+/* Single calm hover pattern across cards */
+.editorial-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.editorial-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 24px -12px rgba(31, 36, 33, 0.12);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-editorial-in {
+    animation: none;
+  }
+  .editorial-card-interactive:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,270 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Layers,
+  Shield,
+} from "lucide-react";
+import {
+  BUILDING_BLOCKS,
+  FLOW_STEPS,
+  TRUST_LADDER,
+} from "@data/portal-content";
+
+interface BuildingBlocksSectionProps {
+  onOpenTranslator: (term?: string) => void;
+}
+
+export function BuildingBlocksSection({
+  onOpenTranslator,
+}: BuildingBlocksSectionProps) {
+  const [showTechDeepDive, setShowTechDeepDive] = useState(false);
+
+  return (
+    <section
+      id="building-blocks"
+      className="border-t border-[var(--border-subtle)] py-14 sm:py-18"
+    >
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
+              Section 3 · Mental Models
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+              Beginner&apos;s Guide to Modern Building Blocks
+            </h2>
+            <p className="mt-3 text-base text-[var(--ink-secondary)]">
+              AI tools throw around words like <em>Skill</em>, <em>Connector</em>,{" "}
+              <em>MCP</em>, and <em>Orchestrator</em>. Underneath the buzzwords,
+              they map to four everyday office objects.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onOpenTranslator()}
+            className="text-sm font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
+          >
+            Open full Buzzword Translator →
+          </button>
+        </div>
+
+        {/* Warm Editorial Building Blocks Visual */}
+        <figure className="mt-7 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 shadow-sm">
+          <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
+            <Image
+              src="/images/building-blocks-visual.jpg"
+              alt="Warm editorial illustration of a wooden clipboard checklist, brass app keycard, modular plug connector, and desk organizer tray reviewed by human hands."
+              fill
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="grid grid-cols-2 gap-2 px-3 py-2.5 text-center text-xs font-medium text-[var(--ink-secondary)] sm:grid-cols-4">
+            <span>Skill = Saved Checklist</span>
+            <span>Connector = App Keycard</span>
+            <span>MCP = Universal Plug</span>
+            <span>Human = Final Reviewer</span>
+          </figcaption>
+        </figure>
+
+        {/* 1-Line Execution Flow */}
+        <div className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+            How they fit together in one line
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {FLOW_STEPS.map((step, idx) => (
+              <div key={step.label} className="flex items-center gap-2">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2">
+                  <span className="block text-xs font-semibold text-[var(--ink-primary)]">
+                    {step.label}
+                  </span>
+                  <span className="block text-[11px] text-[var(--ink-muted)]">
+                    {step.sub}
+                  </span>
+                </div>
+                {idx < FLOW_STEPS.length - 1 && (
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--accent-terracotta)]" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Scannable Comparison Matrix — Table on Desktop, Cards on Mobile */}
+        <div className="mt-7 hidden overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] md:block">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/75 text-xs uppercase tracking-wide text-[var(--ink-secondary)]">
+                <th className="px-5 py-3.5 font-semibold">Building Block</th>
+                <th className="px-5 py-3.5 font-semibold">Plain English</th>
+                <th className="px-5 py-3.5 font-semibold">What It Does</th>
+                <th className="px-5 py-3.5 font-semibold">Best Used When</th>
+                <th className="px-5 py-3.5 font-semibold">Trust Level</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {BUILDING_BLOCKS.map((row) => (
+                <tr key={row.term} className="align-top">
+                  <td className="px-5 py-4 font-semibold text-[var(--ink-primary)]">
+                    {row.term}
+                  </td>
+                  <td className="px-5 py-4">
+                    <span className="inline-block rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-teal-dark)]">
+                      {row.plainName}
+                    </span>
+                  </td>
+                  <td className="px-5 py-4 text-[var(--ink-secondary)]">
+                    {row.whatItDoes}
+                  </td>
+                  <td className="px-5 py-4 text-[var(--ink-secondary)]">
+                    {row.bestWhen}
+                  </td>
+                  <td className="px-5 py-4">
+                    <span
+                      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        row.trustLevel === "Low Risk"
+                          ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                          : row.trustLevel === "Medium Risk"
+                            ? "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)]"
+                            : "bg-[var(--safety-red-bg)] text-[var(--safety-red-ink)]"
+                      }`}
+                    >
+                      {row.trustLevel}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Mobile Card Stack for Matrix */}
+        <div className="mt-6 grid gap-3 md:hidden">
+          {BUILDING_BLOCKS.map((row) => (
+            <div key={row.term} className="editorial-card p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-[var(--ink-primary)]">
+                  {row.term}
+                </span>
+                <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-teal-dark)]">
+                  = {row.plainName}
+                </span>
+              </div>
+              <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+                {row.whatItDoes}
+              </p>
+              <p className="mt-2 text-xs text-[var(--ink-muted)]">
+                <strong className="text-[var(--ink-secondary)]">Best for:</strong>{" "}
+                {row.bestWhen}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Mini Trust Ladder */}
+        <div className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <div className="flex items-center gap-2.5">
+            <Shield className="h-5 w-5 text-[var(--accent-teal)]" />
+            <div>
+              <h3 className="text-xl font-semibold text-[var(--ink-primary)]">
+                The Mini Trust Ladder
+              </h3>
+              <p className="text-xs text-[var(--ink-muted)]">
+                Why plain-text Skills are far easier to inspect and trust than
+                live Connectors or Plugins
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-3.5 sm:grid-cols-2">
+            {TRUST_LADDER.map((item) => (
+              <div
+                key={item.rung}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                    {item.rung}
+                  </span>
+                  <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
+                    {item.badge}
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Collapsible Technical Deep Dive (Progressive Disclosure) */}
+        <div className="mt-5">
+          <button
+            type="button"
+            onClick={() => setShowTechDeepDive((prev) => !prev)}
+            aria-expanded={showTechDeepDive}
+            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/75 px-5 py-3.5 text-left text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-warm-tint)]"
+          >
+            <span className="flex items-center gap-2">
+              <Layers className="h-4 w-4 text-[var(--accent-teal)]" />
+              <span>
+                Optional deep dive: Inside SKILL.md anatomy, MCP internals &amp;
+                when to skip multi-agent fleets
+              </span>
+            </span>
+            {showTechDeepDive ? (
+              <ChevronUp className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+            )}
+          </button>
+
+          {showTechDeepDive && (
+            <div className="mt-3 grid gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-sm leading-relaxed text-[var(--ink-secondary)] md:grid-cols-3">
+              <div>
+                <h4 className="font-semibold text-[var(--ink-primary)]">
+                  Open SKILL.md Anatomy
+                </h4>
+                <p className="mt-1.5 text-xs">
+                  Each skill lives in its own folder matching its lowercase{" "}
+                  <code className="font-mono text-[11px]">name</code>, begins with
+                  short YAML metadata (so Claude Cowork, Copilot, Codex, and
+                  Antigravity know when to load it), and keeps plain Markdown
+                  instructions under 500 lines.
+                </p>
+              </div>
+              <div>
+                <h4 className="font-semibold text-[var(--ink-primary)]">
+                  MCP Under the Hood
+                </h4>
+                <p className="mt-1.5 text-xs">
+                  Model Context Protocol lets an AI host talk to external tools
+                  through a standard interface—similar to USB-C. You rarely configure
+                  MCP yourself; IT admins expose approved MCP servers with scoped
+                  permissions.
+                </p>
+              </div>
+              <div>
+                <h4 className="font-semibold text-[var(--ink-primary)]">
+                  When to Skip Multi-Agent Fleets
+                </h4>
+                <p className="mt-1.5 text-xs">
+                  Anthropic and Microsoft both advise starting simple: a single
+                  chat + Skill beats a complex multi-agent orchestrator for 80% of
+                  office work. Add helper sub-agents only when a task genuinely
+                  splits into independent parallel pieces.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

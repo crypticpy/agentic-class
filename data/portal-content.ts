@@ -1,0 +1,360 @@
+export interface AccessTier {
+  id: string;
+  tierLabel: string;
+  title: string;
+  examples: string;
+  plainEnglish: string;
+  whatWorksHere: string[];
+  recommendedStart: string;
+  ctaHref: string;
+  ctaLabel: string;
+}
+
+export interface SafetyZone {
+  level: "green" | "yellow" | "red";
+  label: string;
+  subtitle: string;
+  examples: string[];
+  rule: string;
+}
+
+export interface PlaybookStage {
+  stage: number;
+  title: string;
+  plainTag: string;
+  summary: string;
+  whatYouDo: string[];
+  feedbackLoop: string;
+  relatedSkillSlug?: string;
+  deepDiveTitle?: string;
+  deepDiveBody?: string;
+}
+
+export interface BuildingBlock {
+  term: string;
+  plainName: string;
+  whatItDoes: string;
+  bestWhen: string;
+  trustLevel: "Low Risk" | "Medium Risk" | "Higher Risk";
+}
+
+export interface BuzzwordEntry {
+  term: string;
+  plainEnglish: string;
+  example: string;
+}
+
+export const ACCESS_TIERS: AccessTier[] = [
+  {
+    id: "base-chat",
+    tierLabel: "Tier 1",
+    title: "Base Copilot / ChatGPT / Claude Free",
+    examples: "Unlicensed Microsoft 365 Copilot Chat, free ChatGPT, Claude, or Gemini",
+    plainEnglish: "A smart chat window where you paste context and copy answers out.",
+    whatWorksHere: [
+      "Every stage of the 6-Stage Playbook works by pasting your Project Brief and checklists.",
+      "Use 1-click 'Copy as Prompt' on any of the 10 starter skills below.",
+      "Export clean, non-sensitive snapshots (or anonymized samples) instead of connecting live apps."
+    ],
+    recommendedStart: "Start with Stage 0 (Project Scaffolder) and pick one Work Recipe.",
+    ctaHref: "#recipes",
+    ctaLabel: "Jump to 4 Work Recipes"
+  },
+  {
+    id: "grounded-notebooks",
+    tierLabel: "Tier 2",
+    title: "Grounded Notebooks & Project Folders",
+    examples: "Microsoft 365 Copilot Notebooks, Google NotebookLM, ChatGPT Projects, Claude Projects",
+    plainEnglish: "A dedicated folder where AI only reads the exact files you drop in.",
+    whatWorksHere: [
+      "Upload policies, SOPs, and clean data exports so AI cites your real sources.",
+      "Keep your Project_Brief.md pinned inside the workspace across multi-day work.",
+      "Ideal for Training Materials, grounded research, and keeping facts accurate."
+    ],
+    recommendedStart: "Set up one dedicated Notebook per project and drop in your approved sources.",
+    ctaHref: "#playbook",
+    ctaLabel: "Follow the 6-Stage Playbook"
+  },
+  {
+    id: "paid-suite",
+    tierLabel: "Tier 3",
+    title: "Paid Suite + Reusable Skills",
+    examples: "Licensed Microsoft 365 Copilot, Claude Pro/Team, ChatGPT Plus/Enterprise",
+    plainEnglish: "AI works inside your everyday docs, spreadsheets, slides, and saved checklists.",
+    whatWorksHere: [
+      "Download any SKILL.md bundle below and load it once for consistent quality every time.",
+      "Build interactive Excel dashboards, polished slide decks, and branded flyers in-app.",
+      "Use Manual / Checkpoint mode before enabling any live App Keycard (Connector)."
+    ],
+    recommendedStart: "Download 2–3 starter SKILL.md files and test them on a real weekly task.",
+    ctaHref: "#skills",
+    ctaLabel: "Browse 10 Starter Skills"
+  },
+  {
+    id: "cowork-agents",
+    tierLabel: "Tier 4",
+    title: "Cowork & Multi-Step Agents",
+    examples: "Microsoft Copilot Cowork, Claude Cowork, Codex, Google Antigravity",
+    plainEnglish: "An AI coworker that plans multi-step work across files while you review checkpoints.",
+    whatWorksHere: [
+      "Hand over a full Project Folder (Context Packet) + SKILL.md files to draft complete deliverables.",
+      "Require the Plan-Before-Build Gate and AI Council critique before execution.",
+      "Save repeatable workflows back into new SKILL.md checklists for your team."
+    ],
+    recommendedStart: "Master the Plan-Before-Build Gate first, then delegate one contained project.",
+    ctaHref: "#building-blocks",
+    ctaLabel: "Review Building Blocks & Trust Ladder"
+  }
+];
+
+export const SAFETY_ZONES: SafetyZone[] = [
+  {
+    level: "green",
+    label: "Green — Safe Anywhere",
+    subtitle: "Work or personal AI tools",
+    examples: [
+      "Public webpages, published policies, blank templates, synthetic/dummy numbers",
+      "Brainstorming headlines, outlines, structure, and learning exercises"
+    ],
+    rule: "Great for practicing at home or in any free/work chat."
+  },
+  {
+    level: "yellow",
+    label: "Yellow — Approved Work Tools Only",
+    subtitle: "Signed-in org Copilot / enterprise workspace",
+    examples: [
+      "Internal SOPs, draft budgets, non-public project plans, meeting notes",
+      "Internal team metrics without personal names or IDs"
+    ],
+    rule: "Use only inside your organization's licensed/protected AI environment—never paste into personal accounts."
+  },
+  {
+    level: "red",
+    label: "Red — Never Paste Without Explicit Clearance",
+    subtitle: "Restricted & regulated data",
+    examples: [
+      "Employee HR/medical records, SSNs, constituent PII, passwords, API keys",
+      "Sealed legal, procurement, or security vulnerability details"
+    ],
+    rule: "Keep out of prompts and external builders. Scrub or replace with dummy values first."
+  }
+];
+
+export const PLAYBOOK_STAGES: PlaybookStage[] = [
+  {
+    stage: 0,
+    title: "Meta-Setup",
+    plainTag: "Build your Project Folder first",
+    summary: "Don't start by asking AI for the final answer. Ask AI to set up your folder structure, a 1-page Project Brief, and a simple checklist first.",
+    whatYouDo: [
+      "Create one dedicated folder or Notebook for the project (your Context Packet).",
+      "Answer 5 quick intake questions: goal, audience, deadline, inputs, and 'what good looks like'.",
+      "Save the resulting Project_Brief.md so every future chat shares the same ground truth."
+    ],
+    feedbackLoop: "Review the Project Brief before moving on—fixing a vague goal here saves hours later.",
+    relatedSkillSlug: "project-scaffolder"
+  },
+  {
+    stage: 1,
+    title: "Frame & Brainstorm",
+    plainTag: "Explore options before picking one",
+    summary: "Clarify who this is for, what decision or action it should drive, and test 2–3 contrasting angles before locking into a single approach.",
+    whatYouDo: [
+      "State the audience, real-world constraint (time, budget, format), and success metric.",
+      "Ask for 3 distinct approaches—for example, a quick 1-page version vs. an executive version.",
+      "Call out what is explicitly out of scope so the project stays small and finishable."
+    ],
+    feedbackLoop: "Pick the clearest option and add your decision back into Project_Brief.md."
+  },
+  {
+    stage: 2,
+    title: "Sources & Connector Audit",
+    plainTag: "Decide live access vs. clean snapshot",
+    summary: "List the exact files and numbers you need, then choose whether to export a clean snapshot into your folder or turn on a live Connector (App Keycard).",
+    whatYouDo: [
+      "Default to a clean, exported snapshot (CSV, PDF, Word doc) for one-off projects—it's safer and easier to verify.",
+      "Use a live Connector only when data changes daily and your org has approved it.",
+      "Always start agent tools in Manual / Checkpoint permission mode so AI asks before editing or sending anything."
+    ],
+    feedbackLoop: "Confirm every source passes the Green/Yellow/Red data safety check before uploading.",
+    relatedSkillSlug: "source-connector-auditor"
+  },
+  {
+    stage: 3,
+    title: "Grounded Research",
+    plainTag: "Facts with citations, not guesses",
+    summary: "Gather facts, policy rules, and benchmarks inside a grounded workspace (like Copilot Notebooks or NotebookLM) with mandatory citations.",
+    whatYouDo: [
+      "Instruct AI: 'Use only the attached sources. Cite the document and section for every claim.'",
+      "Ask AI to list missing information separately instead of filling gaps with assumptions.",
+      "Save a short, verified Key_Facts.md summary into your Project Folder."
+    ],
+    feedbackLoop: "Spot-check 3–5 cited numbers or policy lines against the original source."
+  },
+  {
+    stage: 4,
+    title: "Validate & Stress-Test (The AI Council)",
+    plainTag: "Critique before you build",
+    summary: "Don't settle for polite AI praise. Pair structured rubrics with a 4-role AI Council that must raise concrete objections before you move forward.",
+    whatYouDo: [
+      "Run a Strategy Lens (executive clarity, logic gaps) and a Design Lens (visual hierarchy, clutter).",
+      "Run the AI Council: Strategy Lead, Design Critic, Skeptic/Evidence Checker, and End-User Advocate.",
+      "Require at least 2 concrete objections per role—then decide which fixes you actually accept."
+    ],
+    feedbackLoop: "Update your brief or outline with the fixes you agree with; dismiss ones that don't fit your context.",
+    relatedSkillSlug: "ai-council-validator",
+    deepDiveTitle: "Why rubrics matter more than 'Act as an expert' (Wharton finding)",
+    deepDiveBody: "Research from Wharton Generative AI Labs ('Playing Pretend') found that simply telling AI to adopt an expert persona does not reliably improve factual accuracy on its own. Personas are genuinely helpful for sharpening perspective, tone, and framing—especially when paired with explicit evaluation rubrics (like MECE logic checks, citation audits, and mandatory objections) that force concrete critique."
+  },
+  {
+    stage: 5,
+    title: "Plan-Before-Build Gate",
+    plainTag: "Approve the blueprint before building",
+    summary: "Require AI to read your compiled Project Folder, ask clarifying questions, and show a numbered step-by-step plan for your sign-off before creating deliverables.",
+    whatYouDo: [
+      "Paste or load your Project Brief, verified facts, and critique notes.",
+      "Tell AI: 'Do not draft the final deliverable yet. Ask up to 3 clarifying questions and propose a numbered plan.'",
+      "Approve or adjust the plan—this single habit eliminates 80% of rework."
+    ],
+    feedbackLoop: "Human sign-off is mandatory here before moving from planning to execution.",
+    relatedSkillSlug: "plan-before-build"
+  },
+  {
+    stage: 6,
+    title: "Execute, Critique & Capture",
+    plainTag: "Build, verify, and save what worked",
+    summary: "Generate the deliverable (in Chat, Cowork, or an Agent), run one final critique and fact-check pass, and save repeatable instructions as a SKILL.md checklist.",
+    whatYouDo: [
+      "Execute the approved plan one milestone at a time.",
+      "Verify all numbers, dates, links, and policy claims against your original sources.",
+      "If you'll do this task again next month, ask AI to package your winning steps into a reusable SKILL.md file."
+    ],
+    feedbackLoop: "Keep the human in the final chair—you own accuracy, tone, and final sign-off.",
+    relatedSkillSlug: "strategy-critic"
+  }
+];
+
+export const BUILDING_BLOCKS: BuildingBlock[] = [
+  {
+    term: "Prompt",
+    plainName: "One-Time Request",
+    whatItDoes: "A single instruction you type in a chat box for the task right in front of you.",
+    bestWhen: "Quick drafts, brainstorming, rewording an email, or one-off questions.",
+    trustLevel: "Low Risk"
+  },
+  {
+    term: "Skill (SKILL.md)",
+    plainName: "Saved Checklist",
+    whatItDoes: "A plain-text instruction file (following the open agentskills.io format) that teaches AI your repeatable rules, rubric, and output structure.",
+    bestWhen: "Any task you repeat—executive critiques, dashboards, SOP training packs, or branded flyers.",
+    trustLevel: "Low Risk"
+  },
+  {
+    term: "Connector",
+    plainName: "App Keycard",
+    whatItDoes: "Grants AI permission to read or act inside another app (like SharePoint, Outlook, Excel, or Slack).",
+    bestWhen: "Work that needs live, frequently changing information from an approved org app.",
+    trustLevel: "Medium Risk"
+  },
+  {
+    term: "MCP",
+    plainName: "Universal Plug",
+    whatItDoes: "Model Context Protocol—the shared USB-C-like standard that lets different AI tools plug into connectors and data sources cleanly.",
+    bestWhen: "Behind the scenes when your IT team or power tools connect AI to internal systems.",
+    trustLevel: "Medium Risk"
+  },
+  {
+    term: "Plugin / Extension",
+    plainName: "Third-Party Add-On",
+    whatItDoes: "An external app bundle that adds new actions, templates, or code execution inside your AI workspace (e.g., Adobe Express in Copilot).",
+    bestWhen: "Specialized outputs like polished design assets, diagrams, or approved business workflows.",
+    trustLevel: "Higher Risk"
+  },
+  {
+    term: "Agent / Orchestrator",
+    plainName: "Project Manager",
+    whatItDoes: "An AI system that breaks a goal into steps, applies Skills, uses approved tools, and checks progress—sometimes coordinating helper sub-agents.",
+    bestWhen: "Multi-step projects with clear inputs, checkpoints, and a human reviewing the final output.",
+    trustLevel: "Higher Risk"
+  }
+];
+
+export const FLOW_STEPS = [
+  { label: "Goal", sub: "Your brief" },
+  { label: "Agent plans", sub: "Step-by-step" },
+  { label: "Skill defines quality", sub: "Saved checklist" },
+  { label: "Connector / MCP", sub: "Approved access" },
+  { label: "Agent executes", sub: "Drafts work" },
+  { label: "Human reviews", sub: "Final sign-off" }
+];
+
+export const TRUST_LADDER = [
+  {
+    rung: "1. Plain-Text Skills (Safest to Inspect)",
+    badge: "Read Every Line",
+    detail: "A SKILL.md file is just readable text—like a recipe card. You can open it, verify every instruction in 30 seconds, and share it without giving away passwords or live access."
+  },
+  {
+    rung: "2. Clean File Snapshots (Contained)",
+    badge: "Bounded Scope",
+    detail: "Uploading exported PDFs or CSVs into a dedicated Project Folder or Notebook lets AI read only what you hand it—it cannot wander into the rest of your inbox or drive."
+  },
+  {
+    rung: "3. Live Connectors & MCP (Use Checkpoints)",
+    badge: "Review Permissions",
+    detail: "Live App Keycards are powerful, but always start with read-only access or Manual / Checkpoint mode so AI asks before sending emails, editing files, or updating records."
+  },
+  {
+    rung: "4. Third-Party Plugins & Autonomous Agents (Highest Governance)",
+    badge: "IT-Approved Only",
+    detail: "Verify vendor approval before enabling third-party plugins or letting agents run unsupervised actions—especially with Yellow or Red work data."
+  }
+];
+
+export const BUZZWORDS: BuzzwordEntry[] = [
+  {
+    term: "Context Packet",
+    plainEnglish: "Project Folder",
+    example: "The single folder or Notebook holding your Project Brief, clean data exports, and approved policies."
+  },
+  {
+    term: "Skill (SKILL.md)",
+    plainEnglish: "Saved Checklist",
+    example: "A portable plain-text playbook file you can reuse in Claude, Copilot, Codex, or Antigravity."
+  },
+  {
+    term: "Connector",
+    plainEnglish: "App Keycard",
+    example: "A permission link letting AI look inside SharePoint, Teams, Excel, or Drive."
+  },
+  {
+    term: "MCP (Model Context Protocol)",
+    plainEnglish: "Universal Plug",
+    example: "Think of it like USB-C for AI—one common plug format connecting AI tools to external apps."
+  },
+  {
+    term: "Orchestrator",
+    plainEnglish: "Project Manager",
+    example: "A lead agent that splits a larger assignment into clear subtasks and checks the results."
+  },
+  {
+    term: "Grounded Workspace",
+    plainEnglish: "Source-Locked Notebook",
+    example: "Tools like Copilot Notebooks or NotebookLM that answer strictly from the documents you provide."
+  },
+  {
+    term: "Plan-Before-Build Gate",
+    plainEnglish: "Blueprint Sign-Off",
+    example: "Asking AI to show its numbered plan and clarifying questions before writing the final output."
+  },
+  {
+    term: "AI Council",
+    plainEnglish: "Structured Critique Panel",
+    example: "Running 4 distinct reviewer roles with mandatory objections so AI doesn't just flatter your draft."
+  },
+  {
+    term: "Checkpoint Mode",
+    plainEnglish: "Ask-Before-Acting Mode",
+    example: "A safety setting where an agent pauses for your click before editing files or sending messages."
+  }
+];
