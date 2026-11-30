@@ -4,7 +4,7 @@
       "id": "path-foundations",
       "shortLabel": "Path A · Foundations",
       "title": "Path A: Everyday AI Foundations",
-      "levelLabel": "Beginner · Tiers 1–2",
+      "levelLabel": "Part 1 · Start Here",
       "whoItsFor": "Unlicensed Copilot Chat, free ChatGPT/Claude users, and anyone moving from random prompts to organized Project Folders.",
       "recommendedForTiers": [
         "base-chat"
@@ -618,7 +618,7 @@
       "id": "path-docs-dashboards",
       "shortLabel": "Path B · Docs & Data",
       "title": "Path B: Grounded Docs, Training & Dashboards",
-      "levelLabel": "Everyday Builder · Tiers 1–3",
+      "levelLabel": "Part 2 · Everyday Deliverables",
       "whoItsFor": "Staff turning dense SOPs into training kits and raw spreadsheets into verified KPI dashboards.",
       "recommendedForTiers": [
         "grounded-notebooks"
@@ -1263,7 +1263,7 @@
       "id": "path-cowork-skills",
       "shortLabel": "Path C · Cowork & Skills",
       "title": "Path C: Cowork, Delegation & Reusable Skills",
-      "levelLabel": "Intermediate · Tiers 3–4",
+      "levelLabel": "Part 3 · Multi-Step & Skills",
       "whoItsFor": "Paid suite and Cowork users ready to delegate multi-step work safely and author portable SKILL.md files. Every exercise here also works in a free chat tool; Cowork is optional.",
       "recommendedForTiers": [
         "paid-suite"
@@ -1900,7 +1900,7 @@
       "id": "path-next-level-app",
       "shortLabel": "Path D · Build Your First App",
       "title": "Path D: From Idea to Working App",
-      "levelLabel": "Ready to Build · Tiers 3–4",
+      "levelLabel": "Part 4 · Build an App",
       "whoItsFor": "Curious staff who want to go beyond chatting: start in the primary AI tool you already use (Gemini, Claude, or ChatGPT), learn version control (Git, GitHub & Azure DevOps), and optionally explore Replit or Lovable on your own with made-up data.",
       "recommendedForTiers": [
         "cowork-agents"

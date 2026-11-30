@@ -17,7 +17,7 @@ import type { AccessTierId, ResourceItem } from "@/lib/types";
 
 interface AccessSelfCheckProps {
   selectedTierId: AccessTierId;
-  onSelectTier: (tierId: AccessTierId, recommendedPathId: string) => void;
+  onSelectTier: (tierId: AccessTierId) => void;
   resources: ResourceItem[];
   watchedResourceIds: string[];
   onToggleWatched: (resourceId: string) => void;
@@ -55,9 +55,12 @@ export function AccessSelfCheck({
             Check what tools you have today
           </h2>
           <p className="mt-3 text-base text-[var(--ink-secondary)]">
-            Pick whichever level matches your current work or home access. Your
-            choice automatically tunes the Work Recipes, Starter Skills, and
-            Guided Learning Path below.
+            Pick whichever setup matches your current work or home account.
+            These are <strong>not skill levels</strong>—whether you use free
+            chat or a paid enterprise license, everyone starts at Step 1 (and
+            Path A) and walks through Steps 1 to 4 in order. Selecting your
+            setup simply adjusts whether Starter Skills highlight Copy as Prompt
+            or Download SKILL.md first.
           </p>
         </div>
 
@@ -79,7 +82,7 @@ export function AccessSelfCheck({
                 aria-selected={isSelected}
                 tabIndex={isSelected ? 0 : -1}
                 aria-controls="tier-detail-panel"
-                onClick={() => onSelectTier(tier.id, tier.recommendedPathId)}
+                onClick={() => onSelectTier(tier.id)}
                 className={`rounded-2xl border p-4 text-left transition-all ${
                   isSelected
                     ? "border-[var(--accent-terracotta)] bg-[var(--bg-surface)] shadow-sm ring-1 ring-[var(--accent-terracotta)]"
@@ -116,7 +119,7 @@ export function AccessSelfCheck({
           <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal)]">
-                In plain English · Tailored for {activeTier.tierLabel}
+                Your tool setup · {activeTier.tierLabel}
               </p>
               <h3 className="mt-1 text-2xl font-semibold text-[var(--ink-primary)]">
                 {activeTier.title}
@@ -194,10 +197,10 @@ export function AccessSelfCheck({
                 <div className="mt-4 flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => onJumpToPath(activeTier.recommendedPathId)}
+                    onClick={() => onJumpToPath("path-foundations")}
                     className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
                   >
-                    <span>Start Guided Path</span>
+                    <span>Start Path A: Foundations</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                   <a

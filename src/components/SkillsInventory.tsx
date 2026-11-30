@@ -153,16 +153,17 @@ export function SkillsInventory({
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
               {prefersDownload ? (
                 <>
-                  Since you picked a Paid Suite or Cowork tier,{" "}
+                  Since your setup includes Paid Suite or Cowork tools,{" "}
                   <strong>Download SKILL.md</strong> is highlighted first. You
                   can also click <strong>Copy as Prompt</strong> anytime in
                   plain chat.
                 </>
               ) : (
                 <>
-                  Since you picked Base Chat or Notebooks,{" "}
+                  Since your setup starts in Free Chat or Notebooks,{" "}
                   <strong>Copy as Prompt</strong> is highlighted first. Whenever
-                  you upgrade, every card also downloads as a portable{" "}
+                  you have a paid workspace, every card also downloads as a
+                  portable{" "}
                   <a
                     href="https://agentskills.io/specification"
                     target="_blank"

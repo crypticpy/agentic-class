@@ -102,75 +102,75 @@ export interface BuzzwordEntry {
 export const ACCESS_TIERS: AccessTier[] = [
   {
     id: "base-chat",
-    tierLabel: "Tier 1",
-    title: "Base Copilot / ChatGPT / Claude Free",
+    tierLabel: "Setup A · Free Chat",
+    title: "Free Copilot Chat, ChatGPT, Claude, or Gemini",
     examples: "Unlicensed Microsoft 365 Copilot Chat, free ChatGPT, Claude, or Gemini",
-    plainEnglish: "A smart chat window where you paste context and copy answers out.",
+    plainEnglish: "A standard chat window where you paste context and copy answers out—everything in this guide works here.",
     whatWorksHere: [
-      "Every stage of the AI Project Playbook works by pasting your Project Brief and checklists.",
+      "Every stage of the AI Project Playbook and Paths A–D works by pasting your Project Brief and checklists.",
       "Use 1-click 'Copy as Prompt' on any of our 12 Starter Skills.",
       "Export clean, non-sensitive snapshots (or anonymized samples) instead of connecting live apps."
     ],
-    recommendedStart: "Watch the 10-minute Agents overview, then try Stage 0 (Project Scaffolder) with one Work Recipe.",
+    recommendedStart: "Start with the 10-minute AI Agents overview below, then walk through Steps 1 to 4 in order (and start at Path A in Guided Paths).",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "base",
-    ctaHref: "/projects?step=recipes",
-    ctaLabel: "Jump to 4 Work Recipes"
+    ctaHref: "/projects?step=playbook",
+    ctaLabel: "Continue to Step 2: Playbook"
   },
   {
     id: "grounded-notebooks",
-    tierLabel: "Tier 2",
+    tierLabel: "Setup B · Notebooks & Folders",
     title: "Grounded Notebooks & Project Folders",
     examples: "Microsoft Copilot Workspaces (formerly Copilot Notebooks), Gemini Notebook (formerly NotebookLM), ChatGPT Projects, Claude Projects",
-    plainEnglish: "A dedicated folder where AI only reads the exact files you drop in.",
+    plainEnglish: "A dedicated folder where AI reads the exact files you drop in—great alongside the same step-by-step foundations.",
     whatWorksHere: [
       "Upload policies, SOPs, and clean data exports so AI cites your real sources.",
       "Keep your Project_Brief.md pinned inside the workspace across multi-day work.",
-      "Ideal for Training Materials, grounded research, and keeping facts accurate."
+      "Still start at Path A Lesson 1 so Chat vs. Workflow vs. Agent and folder setup click first."
     ],
-    recommendedStart: "Watch the Gemini Notebook (formerly NotebookLM) or Copilot Workspaces walkthrough and set up one dedicated folder per project.",
-    recommendedPathId: "path-docs-dashboards",
-    watchFirstResourceId: "srinivasan-notebooklm",
+    recommendedStart: "Watch the 10-minute AI Agents overview first, then move through Steps 1 to 4 in order (and start at Path A in Guided Paths).",
+    recommendedPathId: "path-foundations",
+    watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "base",
     ctaHref: "/projects?step=playbook",
-    ctaLabel: "Follow the 6-Stage Playbook"
+    ctaLabel: "Continue to Step 2: Playbook"
   },
   {
     id: "paid-suite",
-    tierLabel: "Tier 3",
-    title: "Paid Suite + Reusable Skills",
+    tierLabel: "Setup C · Paid Suite + Skills",
+    title: "Paid Suite with Reusable Skills",
     examples: "Licensed Microsoft 365 Copilot, Claude Pro/Team, ChatGPT Plus/Enterprise",
-    plainEnglish: "AI works inside your everyday docs, spreadsheets, slides, and saved checklists.",
+    plainEnglish: "AI works inside your everyday docs, spreadsheets, slides, and saved checklists—with the same core foundations underneath.",
     whatWorksHere: [
       "Download any SKILL.md bundle from Starter Skills and load it once for consistent quality every time.",
       "Build interactive Excel dashboards, polished slide decks, and branded flyers in-app.",
-      "Use Manual / Checkpoint mode before enabling any live App Keycard (Connector)."
+      "Start at Path A Lesson 1 just like everyone else—having a paid license unlocks extra buttons, not a shortcut past the core habits."
     ],
-    recommendedStart: "Download 2–3 starter SKILL.md files and follow Path C to test reusable skills on a weekly task.",
-    recommendedPathId: "path-cowork-skills",
-    watchFirstResourceId: "genai-nerd-build-skills",
+    recommendedStart: "Watch the 10-minute AI Agents overview first, then continue to Step 2 (Playbook) and start Guided Paths at Path A.",
+    recommendedPathId: "path-foundations",
+    watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "cowork",
-    ctaHref: "/skills",
-    ctaLabel: "Browse 12 Starter Skills"
+    ctaHref: "/projects?step=playbook",
+    ctaLabel: "Continue to Step 2: Playbook"
   },
   {
     id: "cowork-agents",
-    tierLabel: "Tier 4",
+    tierLabel: "Setup D · Cowork & Agents",
     title: "Cowork & Multi-Step Agents",
-    examples: "Microsoft Copilot Cowork, Claude Cowork, Codex, Google Antigravity, Lovable / Cursor",
-    plainEnglish: "An AI coworker that plans multi-step work across files while you review checkpoints.",
+    examples: "Microsoft Copilot Cowork, Claude Cowork, or personal coding tools",
+    plainEnglish: "An AI coworker that plans multi-step work across files while you review checkpoints—most effective once you master Steps 1–4.",
     whatWorksHere: [
-      "Hand over a full Project Folder (Context Packet) + SKILL.md files to draft complete deliverables.",
-      "Require the Plan-Before-Build Gate and AI Council critique before execution.",
-      "Use Path D to go further: build, secure, version-control, and publish a small working web app."
+      "Hand over a full Project Folder (Context Packet) and SKILL.md files to draft complete deliverables.",
+      "Always pair multi-step tools with Manual / Checkpoint mode, Plan-Before-Build, and the AI Council.",
+      "Walk through Path A → B → C → D in order so your folders, grounding, and review habits are rock-solid before delegating."
     ],
-    recommendedStart: "Master the Plan-Before-Build Gate first, then walk through Path D (From Idea to Working App).",
-    recommendedPathId: "path-next-level-app",
-    watchFirstResourceId: "lisa-crosbie-cowork",
+    recommendedStart: "Watch the 10-minute AI Agents overview first, then walk through Steps 1 to 4 in order (and Path A → B → C → D).",
+    recommendedPathId: "path-foundations",
+    watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "cowork",
-    ctaHref: "/build-an-app",
-    ctaLabel: "Build Your First Real App"
+    ctaHref: "/projects?step=playbook",
+    ctaLabel: "Continue to Step 2: Playbook"
   }
 ];
 
