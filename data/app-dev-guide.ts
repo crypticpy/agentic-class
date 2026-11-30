@@ -59,21 +59,21 @@ export const ARTIFACT_VS_APP_ROWS: ArtifactComparisonRow[] = [
   {
     dimension: "Where it lives",
     artifact: "Inside a single chat panel (Claude Artifact, Gemini Canvas, Copilot Page).",
-    realApp: "A multi-file Project Folder in a cloud workspace or on your laptop.",
+    realApp: "A Project Folder holding several files, kept in an online workspace or on your computer.",
   },
   {
     dimension: "What happens when you refresh or share",
-    artifact: "Great for clicking through a preview, but entered data resets and you can't easily customize URLs or permissions.",
-    realApp: "Has a real shareable HTTPS link (e.g., Vercel) and saves records in browser storage, Microsoft Lists/Sheets, or a database.",
+    artifact: "Great for clicking through a preview, but entered data resets and you can't easily choose the link or who may open it.",
+    realApp: "Has a real web link you can share, and keeps records where you choose: in this browser, a Microsoft List or Google Sheet, or a database (a shared table of records).",
   },
   {
     dimension: "How you recover from a bad AI edit",
     artifact: "Scroll up in chat and hope the previous version still works.",
-    realApp: "Git Save Points ('commits') let you rewind to a clean working version in seconds.",
+    realApp: "Save Points let you rewind to a clean working version in seconds. (The tool behind them is called Git, and it calls each one a 'commit'.)",
   },
   {
     dimension: "When it's the right tool",
-    artifact: "Testing an idea, mocking up a layout, or running a 5-minute solo calculator.",
+    artifact: "Testing an idea, mocking up a layout, or running a quick calculator just for you.",
     realApp: "A repeatable team tool (like equipment sign-outs or an idea board) that people bookmark and revisit every week.",
   },
 ];
@@ -81,41 +81,41 @@ export const ARTIFACT_VS_APP_ROWS: ArtifactComparisonRow[] = [
 export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
   {
     id: "cloud",
-    label: "Cloud Sessions & Browser Sandboxes",
-    plainTag: "Zero Installs · Best for Weekend #1 & Work Laptops",
-    tools: "Lovable, Replit Agent, GitHub Codespaces, Claude Code on the web",
+    label: "In Your Web Browser (Cloud Session)",
+    plainTag: "Nothing to Install · Best for Your First Build & Work Laptops",
+    tools: "Lovable or Replit, in your web browser. Later on: GitHub Codespaces or Claude Code on the web",
     bestWhen:
-      "You're on a locked-down work computer, don't want to install developer tools, or want an instant preview link in 5 minutes.",
+      "You're on a locked-down work computer, don't want to install anything, or want a preview link within minutes.",
     pros: [
-      "Zero local setup. Node, Python, Git, and live previews are already wired in your browser.",
-      "Runs inside an isolated cloud container, so a broken experiment can never affect your laptop.",
+      "Nothing to set up. The building tools and a live preview are ready in your web browser.",
+      "Runs in its own walled-off space online, so a broken experiment can never affect your laptop.",
       "Easy to share a live preview link with a teammate right away.",
     ],
     tradeoffs: [
-      "Requires an internet connection and follows the platform's usage or free-tier limits.",
-      "Before publishing real work data, verify your org allows external cloud builders (use Green dummy data to practice).",
+      "Needs an internet connection, and free plans limit how much you can build each day.",
+      "Before using real work data, check that your organisation allows outside app builders (use Green dummy data to practice).",
     ],
     workLaptopNote:
-      "If your IT department blocks software installs, a browser-based cloud sandbox (like GitHub Codespaces or Lovable with dummy data) is the cleanest way to learn.",
+      "If your IT department blocks software installs, a builder that runs in your web browser (like Lovable, with dummy data) is the cleanest way to learn.",
   },
   {
     id: "local",
-    label: "Local Machine Workspaces",
+    label: "On Your Own Computer (Local Workspace)",
     plainTag: "Full Ownership · Best Once You're Comfortable",
-    tools: "Cursor, Claude Code CLI, Google Antigravity, VS Code + Copilot",
+    tools: "Cursor, Claude Code, Google Antigravity, or VS Code with Copilot",
     bestWhen:
-      "You want full ownership of your files in your own folder, zero platform ceilings, and direct GitHub + Vercel deploys.",
+      "You want the files in your own folder, no platform limits, and you're comfortable installing software.",
     pros: [
-      "Files sit in one folder on your computer (for example, Projects/my-first-app), so you own the code directly.",
-      "Works with any AI assistant, custom SKILL.md files, and direct GitHub or Vercel deploys.",
-      "You can build and test privately on localhost before publishing anything online.",
+      "Files sit in one folder on your computer (for example, Projects/my-first-app), so you own them directly.",
+      "Works with any AI assistant and your own SKILL.md files, and can back up to GitHub and publish to a web link.",
+      "You can build and test in a private preview that only your computer can see, before publishing anything online.",
     ],
     tradeoffs: [
-      "Requires a one-time install of Node.js (or Python) and Git on your computer.",
+      "Needs a one-time install of a few free building tools. The AI assistant will name them; ask IT first on a work computer.",
       "Open only one dedicated AI-Projects/ folder. Never give an agent access to your entire Desktop or Documents.",
     ],
     workLaptopNote:
-      "Great on a personal Mac/PC at home or an IT-approved developer workstation at the office.",
+      "Great on a personal Mac/PC at home, or on a work computer IT has approved for building.",
   },
 ];
 
@@ -127,29 +127,29 @@ export const SAFETY_GEAR_ITEMS: SafetyGearItem[] = [
     everydayAnalogy:
       "Like Track Changes + video game save points. Every time your app works, you save a named checkpoint ('Working v1'). If AI edit #4 breaks the screen, you rewind cleanly instead of starting over.",
     whyItMatters:
-      "AI coding tools sometimes fix one button while accidentally breaking another. Git gives you a quick undo, and GitHub keeps a safe cloud backup of your work.",
+      "AI building tools sometimes fix one button while accidentally breaking another. Git gives you a quick undo, and GitHub keeps a safe online backup of your work.",
     starterHabit:
       "Before asking AI for any big new feature, save a named snapshot first. In Lovable, bookmark the version in History; in Cursor or Claude Code, say: 'Save a Git commit of our working version first.'",
   },
   {
     id: "virtual-env",
-    term: "Virtual Environments (.venv / node_modules)",
+    term: "Virtual Environments",
     plainName: "Separate Project Toolboxes",
     everydayAnalogy:
-      "Imagine keeping one giant shared toolbox for baking, bike repair, and woodworking. Updating one tool can break another hobby. A virtual environment gives each app its own private box of add-on packages.",
+      "Imagine keeping one giant shared toolbox for baking, bike repair, and woodworking. Updating one tool can break another hobby. A virtual environment gives each app its own private box of add-ons.",
     whyItMatters:
-      "Modern apps rely on small helper libraries. Keeping each project's dependencies inside its own folder (.venv for Python, node_modules for JavaScript/Next.js) stops Project B from breaking Project A.",
+      "Modern apps are built from small ready-made add-ons. Keeping each project's add-ons inside its own folder stops Project B from breaking Project A. You may see that folder named node_modules or .venv; the AI looks after it for you.",
     starterHabit:
-      "Never manually copy or email node_modules or .venv folders. Your package.json or requirements.txt list rebuilds them automatically.",
+      "Leave the add-ons folder alone: never edit, copy or email it. The AI can rebuild it from the project's shopping list at any time.",
   },
   {
     id: "sandbox",
-    term: "Sandboxes & Localhost Previews",
+    term: "Sandboxes & Private Previews",
     plainName: "Padded Practice Room",
     everydayAnalogy:
-      "A kitchen test-counter separated from the dining room. Inside a sandbox (a cloud container or one isolated AI-Projects/ folder), AI can run commands and render a private preview (localhost:3000) without touching your personal files or live work data.",
+      "A kitchen test-counter separated from the dining room. Inside a sandbox (a walled-off online workspace, or one dedicated AI-Projects folder), AI can build and show you a private preview without touching your personal files or live work data. On your own computer the preview's address starts with 'localhost', which means 'this computer only'.",
     whyItMatters:
-      "Gives you confidence to experiment freely, click every button, and inspect errors in private before anyone else sees a live URL.",
+      "Gives you confidence to experiment freely, click every button, and look at errors in private before anyone else sees a live link.",
     starterHabit:
       "Always build and test with Green dummy data inside a dedicated project folder first.",
   },
@@ -167,7 +167,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
     practiceFileLabel: "Download practice CSV (40 fake rows)",
     workedExampleUrl: "/examples/mini-app-spec.md",
     storageRecommendation:
-      "Practice with browser localStorage or seed JSON first; for a real team rollout, ask IT: usually Microsoft Lists or SharePoint, or a secured database they support.",
+      "Practice with records saved in this browser, or a small sample file, first; for a real team rollout, ask IT: usually Microsoft Lists or SharePoint, or a secured database they support.",
     files: [
       {
         path: "Project_Brief.md",
@@ -183,7 +183,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         label: "Toolbox shopping list",
         owner: "AI (You Approve)",
         plainEnglish:
-          "Lists the exact helper libraries this app needs and commands like 'npm run dev' (start preview) and 'npm run build' (check for errors).",
+          "The project's shopping list: the add-ons this app needs, plus the short commands the AI uses to start the preview and check for errors.",
         previewSnippet:
           '{\n  "name": "equipment-signout",\n  "scripts": {\n    "dev": "next dev",\n    "build": "next build"\n  }\n}',
       },
@@ -192,18 +192,18 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         label: "Isolated project toolbox",
         owner: "Auto-Generated (Don't Edit)",
         plainEnglish:
-          "This project's private virtual environment of downloaded packages. Ignored by Git so your repo stays tiny.",
+          "The add-ons themselves, downloaded automatically. The folder is large and can be rebuilt on demand, so it is left out of your Save Points and backup.",
         previewSnippet:
-          "(Auto-created by `npm install` — never edit by hand or upload to GitHub.)",
+          "(Created automatically. Never edit by hand or upload to GitHub.)",
       },
       {
         path: ".gitignore & .env.local",
         label: "Safety & secret locker",
         owner: "You + AI",
         plainEnglish:
-          ".gitignore keeps huge package folders and secret .env files out of GitHub so API keys never leak publicly.",
+          "Two guard files. One lists what must stay out of your GitHub backup; the other holds any passwords or keys (secrets) so they never appear in public.",
         previewSnippet:
-          "# .gitignore\nnode_modules/\n.next/\n.env.local  # Secrets stay on your machine or Vercel dashboard",
+          "# .gitignore\nnode_modules/\n.next/\n.env.local  # Secrets stay on your computer, never on GitHub",
       },
       {
         path: "data/seed-equipment.json",
@@ -219,15 +219,15 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         label: "The clickable screen",
         owner: "AI (You Approve)",
         plainEnglish:
-          "Renders the search bar, Available/Checked-Out filter pills, Sign-Out form, and 1-click 'Mark Returned' button.",
+          "Draws the search bar, Available/Checked-Out filter buttons, Sign-Out form, and 1-click 'Mark Returned' button.",
         previewSnippet:
-          "// Displays filterable equipment cards + Sign-Out drawer\n// Saves practice checkouts cleanly in browser storage",
+          "// Shows filterable equipment cards and the Sign-Out panel\n// Saves practice checkouts in this browser",
       },
     ],
     buildSteps: [
       {
         step: 1,
-        title: "Write the 5-Line Spec (No Code Yet)",
+        title: "Write the 5-Line Plan (Nothing Built Yet)",
         whatHappens:
           "Paste 5 fake rows from equipment-checkout-log.csv and lock down 3 screens: Inventory List, Sign-Out Form, and Return Button.",
         promptExample:
@@ -236,25 +236,25 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       },
       {
         step: 2,
-        title: "Scaffold Inside Your Sandbox Folder",
+        title: "Build the First Screen in Your Practice Space",
         whatHappens:
-          "Create one clean folder (AI-Projects/equipment-signout) or open a Cloud Sandbox, install its isolated toolbox, and preview at localhost:3000.",
+          "Create one clean folder (AI-Projects/equipment-signout) or open an online workspace, let the AI set up the project, and open the private preview.",
         promptExample:
-          "Scaffold the minimal working list view with 8 dummy equipment items, then explain each top-level file in 1 plain-English sentence.",
-        safetyNote: "Never run an AI agent inside your root Desktop or Documents folder.",
+          "Build the simplest working list view with 8 dummy equipment items, then explain each top-level file in 1 plain-English sentence.",
+        safetyNote: "Never let an AI assistant work across your whole Desktop or Documents folder. Give it one project folder.",
       },
       {
         step: 3,
-        title: "Take Git Save Point #1",
+        title: "Take Save Point #1",
         whatHappens:
-          "Once the list renders cleanly on screen, save a Git commit ('v1: working equipment list') so you have a guaranteed undo point.",
+          "Once the list shows cleanly on screen, take a Save Point ('v1: working equipment list') so you have a guaranteed undo point.",
         promptExample:
           "Save this working version as a named snapshot called 'Working v1: equipment list'. If you are a coding tool, make a Git commit and confirm no secret files are included. If you are Lovable, tell me how to bookmark it in History.",
         safetyNote: "Ask the AI to confirm in plain words that no passwords or keys are in the saved files.",
       },
       {
         step: 4,
-        title: "Add Sign-Out & Filter (And Debug Safely)",
+        title: "Add Sign-Out & Filter (And Fix Errors Calmly)",
         whatHappens:
           "Add the 'Check Out Item' form and 'Available Only' toggle. If anything errors, copy the exact error message from the browser's error log (the Console) to AI instead of starting over.",
         promptExample:
@@ -263,23 +263,23 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       },
       {
         step: 5,
-        title: "3-Point Security Check & Live URL",
+        title: "3-Point Safety Check & Live Link",
         whatHappens:
-          "Run the pre-launch check (your builder's security check for zero leaked keys, confirm dummy/Green data, confirm GitHub backup). For practice, publish to a free Vercel link; anyone with the link can open it. Before real records or a real team rollout, ask IT which approved storage and hosting to use.",
+          "Run the pre-launch check (your builder's safety check shows no passwords or keys exposed, only dummy/Green data is used, and your GitHub backup is in place). For practice, publish to a free Vercel link; anyone with the link can open it. Before real records or a real team rollout, ask IT where the records should be stored and where the app should live.",
         promptExample:
           "Run a plain-English safety check: confirm there are no passwords, keys or real personal details anywhere in the app, and tell me whether it would build without errors before I publish it.",
         safetyNote: "Only connect a shared database after IT agrees, and after sign-ins and access rules (who may see which records) are switched on.",
       },
     ],
     starterPrompt: [
-      "Act as my First App Coach. I am a non-engineer building my first small multi-file web app: a Team Equipment Sign-Out tracker.",
+      "Act as my First App Coach. I am not a developer. I am building my first small web app: a Team Equipment Sign-Out tracker.",
       "",
       "Rules:",
-      "1. Explain developer terms in plain English (Git = Save Point, node_modules = Isolated Toolbox, localhost = Private Preview).",
+      "1. Explain any technical term in plain English the first time you use it (for example: Git = Save Point, localhost = Private Preview), and never ask me to type a command without saying what it does.",
       "2. Use ONLY fake/dummy equipment and borrower names (Green data).",
       "3. Pause after each milestone for my sign-off before moving on.",
       "",
-      "Milestone 1 (Start Here): Draft a 1-page Project_Brief.md covering our 3 screens (Equipment List, Sign-Out Form, Mark Returned), list 3 things out of scope for v1, and ask me whether I am building in a Cloud Sandbox or Local Folder.",
+      "Milestone 1 (Start Here): Draft a 1-page Project_Brief.md covering our 3 screens (Equipment List, Sign-Out Form, Mark Returned), list 3 things out of scope for v1, and ask me whether I am building in a web-browser builder or in a folder on my own computer.",
     ].join("\n"),
   },
   {
@@ -292,7 +292,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
     practiceFileUrl: "/practice/lunch-and-learn-event-details.txt",
     practiceFileLabel: "Download practice notes (.txt)",
     storageRecommendation:
-      "Great as a browser-storage demo or static board; upgrade later to Microsoft Lists, Forms + Power Automate, or a simple authenticated Supabase table.",
+      "Great as a practice board saved in one browser. For real use, move to Microsoft Lists or Forms + Power Automate, or a secured database IT supports.",
     files: [
       {
         path: "Project_Brief.md",
@@ -308,26 +308,26 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         label: "Toolbox shopping list",
         owner: "AI (You Approve)",
         plainEnglish:
-          "Tracks the exact UI framework and icons so any cloud workspace or laptop reproduces the same build cleanly.",
+          "The project's shopping list of add-ons, so any online workspace or laptop can rebuild the same app.",
         previewSnippet:
           '{\n  "name": "lunch-learn-board",\n  "scripts": {\n    "dev": "next dev",\n    "build": "next build"\n  }\n}',
       },
       {
-        path: ".venv/ or node_modules/",
+        path: "node_modules/",
         label: "Isolated project toolbox",
         owner: "Auto-Generated (Don't Edit)",
         plainEnglish:
-          "Keeps this app's packages completely separate from every other project on your machine.",
+          "Keeps this app's add-ons completely separate from every other project on your computer.",
         previewSnippet:
-          "(Rebuilt anytime with `npm install` or `python -m venv .venv`.)",
+          "(Created automatically. The AI can rebuild it at any time.)",
       },
       {
         path: ".gitignore",
-        label: "Repo boundary rules",
+        label: "What stays out of the backup",
         owner: "AI (You Approve)",
         plainEnglish:
-          "Prevents temporary build caches, huge package folders, and private `.env` files from ever being uploaded to GitHub.",
-        previewSnippet: "node_modules/\n.venv/\n.next/\n.env*",
+          "Keeps temporary files, the large add-ons folder, and any private settings files from ever being uploaded to GitHub.",
+        previewSnippet: "node_modules/\n.next/\n.env*",
       },
       {
         path: "data/starter-ideas.json",
@@ -343,9 +343,9 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         label: "Interactive idea board",
         owner: "AI (You Approve)",
         plainEnglish:
-          "Renders category filter pills, 1-click upvote buttons, sorting by Most Voted, and a clean 'Pitch an Idea' drawer.",
+          "Draws the category filter buttons, 1-click upvote buttons, sorting by Most Voted, and a clean 'Pitch an Idea' panel.",
         previewSnippet:
-          "// Renders topic cards sorted by votes + Pitch an Idea modal\n// Zero sensitive PII collected in v1",
+          "// Shows topic cards sorted by votes and the Pitch an Idea form\n// No personal details collected in v1",
       },
     ],
     buildSteps: [
@@ -360,50 +360,50 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       },
       {
         step: 2,
-        title: "Build the Board in Your Sandbox",
+        title: "Build the Board in Your Practice Space",
         whatHappens:
-          "Generate the card grid and category filter pills inside your isolated folder or cloud workspace and open the live preview.",
+          "Generate the card grid and category filter buttons inside your project folder or online workspace and open the live preview.",
         promptExample:
-          "Create the starter Idea Board using 6 sample ideas and category filter pills. Explain what each file does in plain English before we add upvoting.",
+          "Create the starter Idea Board using 6 sample ideas and category filter buttons. Explain what each file does in plain English before we add upvoting.",
         safetyNote: "Confirm the board looks clean on both desktop and phone widths.",
       },
       {
         step: 3,
-        title: "Save Git Checkpoint #1",
+        title: "Take Save Point #1",
         whatHappens:
-          "Commit your clean working board before adding interactive upvoting and the 'Pitch an Idea' form.",
+          "Save your clean working board before adding upvoting and the 'Pitch an Idea' form.",
         promptExample:
-          "Save a Git commit named 'Working v1: read-only idea board' so we can rewind safely if our next feature breaks layout.",
-        safetyNote: "One habit prevents 90% of beginner vibe-coding frustration: commit before big edits.",
+          "Take a Save Point named 'Working v1: read-only idea board' (a Git commit, if you are a coding tool) so we can rewind safely if our next feature breaks the layout.",
+        safetyNote: "One habit prevents most beginner frustration: take a Save Point before big edits.",
       },
       {
         step: 4,
         title: "Add 1-Click Upvotes & Pitch Form",
         whatHappens:
-          "Wire up upvoting, auto-sorting by top votes, and a 3-field Pitch form—then verify adding a new card and refreshing.",
+          "Add upvoting, automatic sorting by top votes, and a 3-field Pitch form. Then check that a new card is still there after you reload the page.",
         promptExample:
-          "Add 1-click upvoting (sorted highest first) and a simple 3-field 'Pitch an Idea' form saved in browser storage for our prototype. Tell me 3 quick tests to run.",
-        safetyNote: "Note clearly in the UI that browser storage stays on one device until connected to a shared backend.",
+          "Add 1-click upvoting (sorted highest first) and a simple 3-field 'Pitch an Idea' form saved in this browser for our prototype. Tell me 3 quick tests to run.",
+        safetyNote: "Say clearly on the page that entries stay on one device until the board is connected to shared storage.",
       },
       {
         step: 5,
-        title: "Decide Next Step: Automate or Deploy",
+        title: "Decide Next Step: Automate or Publish",
         whatHappens:
-          "Verify zero secrets/PII, run `npm run build`, deploy to Vercel to share the concept—or decide if a simple Microsoft Form + Power Automate flow is even easier for your org.",
+          "Confirm there are no passwords, keys or personal details, ask the AI to check the app builds without errors, then publish a practice link to share the idea. Or decide a simple Microsoft Form + Power Automate flow is even easier for your organisation.",
         promptExample:
-          "Run `npm run build` and our 3-point security check, then give me a 3-step guide to publish this prototype to Vercel from GitHub.",
-        safetyNote: "If collecting real staff submissions across teams, move to an IT-approved Microsoft List or secured Supabase table.",
+          "Check that the app builds without errors and run our 3-point safety check, then give me a 3-step guide to publish this practice version to a free web link.",
+        safetyNote: "If collecting real staff submissions across teams, move to an IT-approved Microsoft List or a secured database IT supports.",
       },
     ],
     starterPrompt: [
-      "Act as my First App Coach. I am a non-engineer building my first small web app: a Lunch-and-Learn Idea Board for my team.",
+      "Act as my First App Coach. I am not a developer. I am building my first small web app: a Lunch-and-Learn Idea Board for my team.",
       "",
       "Rules:",
-      "1. Explain developer terms in plain English (Git = Save Point, Virtual Environment = Separate Toolbox, Sandbox = Practice Room).",
+      "1. Explain any technical term in plain English the first time you use it (Git = Save Point, Virtual Environment = Separate Toolbox, Sandbox = Practice Room), and never ask me to type a command without saying what it does.",
       "2. Keep v1 simple, warm, and Green-data only (sample workshop topics, no real personal emails or logins yet).",
       "3. Pause after each milestone so I can test and approve before moving on.",
       "",
-      "Milestone 1 (Start Here): Draft a 1-page Project_Brief.md for a Lunch-and-Learn Idea Board (browse topics, filter by category, 1-click upvote, and pitch a new idea), list what we are leaving out for v1, and ask whether I want to start in a Cloud Sandbox or a Local Folder.",
+      "Milestone 1 (Start Here): Draft a 1-page Project_Brief.md for a Lunch-and-Learn Idea Board (browse topics, filter by category, 1-click upvote, and pitch a new idea), list what we are leaving out for v1, and ask whether I want to start in a web-browser builder or in a folder on my own computer.",
     ].join("\n"),
   },
 ];

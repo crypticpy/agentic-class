@@ -50,13 +50,13 @@ const STEPS = [
   },
   {
     id: "local-vs-cloud",
-    short: "2. Local vs. Cloud",
-    title: "Local Machine vs. Cloud Sessions",
+    short: "2. Where You Build",
+    title: "Your Web Browser or Your Own Computer?",
   },
   {
     id: "safety-gear",
     short: "3. Safety Gear",
-    title: "Git, Virtual Environments & Sandboxes",
+    title: "Save Points, Separate Toolboxes & Practice Rooms",
   },
   {
     id: "example-apps",
@@ -286,7 +286,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     If you have ever built a quick tool inside a{" "}
                     <strong>Claude Artifact</strong> or{" "}
                     <strong>Gemini Canvas</strong>, you already know how it
-                    feels to direct AI. Moving from a single-file preview to a
+                    feels to direct AI. Moving from a single preview inside a chat to a
                     real app adds four straightforward pieces so teammates can
                     bookmark it, save real updates, and rely on it next week.
                   </p>
@@ -308,12 +308,12 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     {
                       num: "03",
                       title: "A Place for Data",
-                      body: "Pick where entries live: browser storage for solo testing, Microsoft Lists/Sheets, or a database table.",
+                      body: "Pick where entries live: in this browser for solo testing, a Microsoft List or Google Sheet, or a database (a shared table of records).",
                     },
                     {
                       num: "04",
                       title: "A Shareable Link",
-                      body: "Publish to a normal HTTPS link (like Vercel) that anyone can open on a laptop or phone.",
+                      body: "Publish to a normal web link that the people you share it with can open on a laptop or phone.",
                     },
                   ].map((card) => (
                     <div key={card.num} className="editorial-card p-5">
@@ -343,7 +343,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                             Claude Artifact / Chat Canvas
                           </th>
                           <th className="px-5 py-3.5 font-semibold">
-                            Real Multi-File Web App
+                            Real Web App (Project Folder)
                           </th>
                         </tr>
                       </thead>
@@ -405,7 +405,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     Screen 2 of 5 · Where You Build
                   </p>
                   <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                    Local Machine vs. Cloud Sessions
+                    Your Web Browser or Your Own Computer?
                   </h1>
                   <p className="mt-3 text-base text-[var(--ink-secondary)]">
                     Before creating files, decide where your project will live.
@@ -447,7 +447,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
 
                     <div>
                       <p className="text-xs font-semibold text-[var(--ink-primary)]">
-                        2. Have you used Git or a terminal before?
+                        2. Have you used developer tools (like Git or a command window) before?
                       </p>
                       <div className="mt-2 flex gap-2">
                         {[
@@ -476,8 +476,8 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                       Best place for you to start:
                     </strong>{" "}
                     {recommendedEnv === "cloud"
-                      ? "Start with a Cloud Session (Lovable, Replit Agent, or GitHub Codespaces). Everything runs in your browser with zero installs, so you can focus on building your first prototype."
-                      : "You're ready for a Local Workspace (Cursor, Claude Code, or Antigravity) inside a dedicated AI-Projects/ folder. You'll own the files directly and push straight to GitHub and Vercel."}
+                      ? "Start in your web browser with Lovable or Replit. There is nothing to install, so you can focus on building your first prototype."
+                      : "You're ready to build on your own computer (Cursor, Claude Code, or Antigravity) inside one dedicated AI-Projects folder. You'll own the files directly, back them up to GitHub, and publish from there."}
                   </p>
                 </div>
 
@@ -572,7 +572,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                       Screen 3 of 5 · Safety Gear
                     </p>
                     <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                      Git, Virtual Environments &amp; Sandboxes
+                      Save Points, Separate Toolboxes &amp; Practice Rooms
                     </h1>
                     <p className="mt-3 text-base text-[var(--ink-secondary)]">
                       The names sound technical, but each one solves an ordinary
@@ -879,7 +879,8 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                       <FolderOpen className="h-4 w-4 text-[var(--accent-terracotta)]" />
                       <span>
                         1. Click around the Project Folder (what does each file
-                        do?)
+                        do?) File names vary by builder, so yours may differ a
+                        little.
                       </span>
                     </h3>
 
@@ -931,8 +932,8 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--ink-primary)]">
                       <Sparkles className="h-4 w-4 text-[var(--accent-ochre)]" />
                       <span>
-                        2. Walk through the 5-Step Build Loop (Spec → Sandbox →
-                        Save Point → Ship)
+                        2. Walk through the 5-Step Build Loop (Plan → Practice Space →
+                        Save Point → Publish)
                       </span>
                     </h3>
 
@@ -1071,9 +1072,10 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     </h1>
                     <p className="mt-3 text-base text-[var(--ink-secondary)]">
                       Watch right here on the page or open on YouTube. Each pick
-                      covers one real building block: AI workspaces, GitHub
-                      Codespaces, Git, Virtual Environments, Supabase, security,
-                      debugging, Vercel, and Power Automate.
+                      covers one real building block: AI workspaces, building in your
+                      browser, Save Points, separate toolboxes, where data lives,
+                      safety checks, fixing errors, publishing, and automating
+                      instead.
                     </p>
                   </div>
 
