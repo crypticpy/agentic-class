@@ -438,7 +438,7 @@ export function AnnotatedPromptXRay({
                   TONE_STYLES[activeHighlight.tone].badge
                 }`}
               >
-                Move {activeIdx + 1} of {orderedHighlights.length}
+                Technique {activeIdx + 1} of {orderedHighlights.length}
               </span>
             </div>
             <h4 className="mt-1.5 font-editorial text-base font-semibold leading-snug text-[var(--ink-primary)]">
@@ -485,7 +485,7 @@ export function AnnotatedPromptXRay({
           <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-sage-tint)]/80 p-2.5 text-[var(--accent-teal-dark)]">
             <Repeat2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <div>
-              <p className="font-semibold">Reuse this move anywhere</p>
+              <p className="font-semibold">Reuse this technique anywhere</p>
               <p className="mt-0.5 text-[var(--ink-primary)]">
                 {activeHighlight.reuseAnywhere}
               </p>
@@ -512,13 +512,13 @@ export function AnnotatedPromptXRay({
 
           <div
             className="flex items-center gap-1.5"
-            aria-label={`Move ${activeIdx + 1} of ${orderedHighlights.length}`}
+            aria-label={`Technique ${activeIdx + 1} of ${orderedHighlights.length}`}
           >
             {orderedHighlights.map((h, i) => (
               <button
                 key={h.id}
                 type="button"
-                aria-label={`Jump to move ${i + 1}: ${h.label}`}
+                aria-label={`Jump to technique ${i + 1}: ${h.label}`}
                 onClick={() => openHighlight(i, { ensureVisible: true })}
                 className={`h-2 rounded-full transition-all ${
                   i === activeIdx
@@ -570,7 +570,7 @@ export function AnnotatedPromptXRay({
             >
               {allExplored && <Check className="h-3 w-3" />}
               <span>
-                {exploredCount}/{orderedHighlights.length} moves explored
+                {exploredCount}/{orderedHighlights.length} techniques explored
               </span>
             </span>
           </div>
@@ -585,8 +585,8 @@ export function AnnotatedPromptXRay({
               <Lightbulb className="h-3 w-3" />
               <span>
                 {activeIdx !== null
-                  ? "Inspecting move " + (activeIdx + 1)
-                  : `Tour all ${orderedHighlights.length} moves`}
+                  ? "Inspecting technique " + (activeIdx + 1)
+                  : `Tour all ${orderedHighlights.length} techniques`}
               </span>
             </button>
           )}
@@ -792,7 +792,7 @@ export function AnnotatedPromptXRay({
           ref={popoverRef}
           role="dialog"
           aria-modal="false"
-          aria-label={`Prompt move ${activeIdx + 1}: ${activeHighlight.label}`}
+          aria-label={`Prompt technique ${activeIdx + 1}: ${activeHighlight.label}`}
           style={{
             position: "fixed",
             top: `${layout.top}px`,
@@ -821,7 +821,7 @@ export function AnnotatedPromptXRay({
           className="fixed inset-0 z-50 flex items-end justify-center bg-[#1f2421]/40 p-3 backdrop-blur-[2px] sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
-          aria-label={`Prompt move ${activeIdx + 1}: ${activeHighlight.label}`}
+          aria-label={`Prompt technique ${activeIdx + 1}: ${activeHighlight.label}`}
           onClick={() => closePopover(true)}
         >
           <div

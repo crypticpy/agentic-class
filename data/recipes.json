@@ -2888,7 +2888,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same move on any future meeting or project.",
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same technique on any future meeting or project.",
         "starterPrompt": "Act as a sharp operations advisor helping me turn rough meeting notes into a clean recap for my team. Before drafting anything, inspect the meeting date, attendee list, and absent list, and ask me up to 3 quick questions about anything ambiguous. Separate confirmed decisions from casual brainstorming, flag any ownerless tasks as [Needs Owner], and mark any task assigned to an absent teammate as [Confirm with Absent Owner]. Propose your audit list first and STOP for my approval. Once I confirm the owners and exact calendar dates, draft the 1-page recap and a 5-line Teams post.",
         "highlights": [
           {
@@ -2937,7 +2937,7 @@
             "reuseAnywhere": "Always end your orchestrator prompt by naming the exact length and format you want back after approval."
           }
         ],
-        "whySkillGoesFurther": "A SKILL.md file saves these exact orchestrator moves plus your team's repeatable Decisions/Actions/Parking Lot table format, date-translation rules, and manual verification checklist into one portable file so Copilot or Claude follows them automatically every Tuesday."
+        "whySkillGoesFurther": "A SKILL.md file saves these exact prompting techniques plus your team's repeatable Decisions/Actions/Parking Lot table format, date-translation rules, and manual verification checklist into one portable file so Copilot or Claude follows them automatically every Tuesday."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
