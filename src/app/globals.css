@@ -171,8 +171,37 @@ summary:hover {
   background-color: color-mix(in srgb, var(--bg-warm-tint) 55%, transparent);
 }
 
+/* Prompt X-Ray inline highlight & contextual popover polish */
+.xray-highlight-btn {
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.xray-highlight-btn:active {
+  transform: none !important;
+}
+
+@keyframes xrayPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-xray-pop {
+  animation: xrayPopIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   button:not(:disabled):active {
     transform: none;
+  }
+  .animate-xray-pop {
+    animation: none;
   }
 }
