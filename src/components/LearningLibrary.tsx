@@ -173,6 +173,7 @@ export function LearningLibrary({
               type="button"
               role="tab"
               aria-selected={viewMode === "paths"}
+              tabIndex={viewMode === "paths" ? 0 : -1}
               onClick={() => setViewMode("paths")}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition-colors ${
                 viewMode === "paths"
@@ -187,6 +188,7 @@ export function LearningLibrary({
               type="button"
               role="tab"
               aria-selected={viewMode === "directory"}
+              tabIndex={viewMode === "directory" ? 0 : -1}
               onClick={() => setViewMode("directory")}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition-colors ${
                 viewMode === "directory"

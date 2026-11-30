@@ -40,6 +40,7 @@ export function PathSelector({
             type="button"
             role="tab"
             aria-selected={selected}
+            tabIndex={selected ? 0 : -1}
             onClick={() => onSelectPath(path.id)}
             className={`rounded-2xl border p-3.5 text-left transition-all ${
               selected

@@ -204,6 +204,7 @@ export function WorkRecipes({
                       type="button"
                       role="tab"
                       aria-selected={mode === "base"}
+                      tabIndex={mode === "base" ? 0 : -1}
                       onClick={() =>
                         setModeOverrides((prev) => ({
                           ...prev,
@@ -222,6 +223,7 @@ export function WorkRecipes({
                       type="button"
                       role="tab"
                       aria-selected={mode === "cowork"}
+                      tabIndex={mode === "cowork" ? 0 : -1}
                       onClick={() =>
                         setModeOverrides((prev) => ({
                           ...prev,

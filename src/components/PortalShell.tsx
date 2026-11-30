@@ -279,7 +279,11 @@ export function PortalShell({
           completedLessonIds={state.completedLessonIds}
           lessonNotes={state.lessonNotes}
           selfCheckAnswers={state.selfCheckAnswers}
-          hasAnyProgress={state.lastUpdatedAt !== null}
+          hasAnyProgress={
+            state.lastUpdatedAt !== null ||
+            state.completedLessonIds.length > 0 ||
+            state.completedStages.length > 0
+          }
           focusLessonId={focusLessonId}
           onSelectPath={setActivePathId}
           onToggleLesson={toggleLesson}

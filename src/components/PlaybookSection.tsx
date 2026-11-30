@@ -1,7 +1,7 @@
 "use client";
 
 import { onTabListKeyDown } from "@/lib/tabKeys";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   Check,
@@ -37,6 +37,24 @@ export function PlaybookSection({
 }: PlaybookSectionProps) {
   const [activeStage, setActiveStage] = useState<number>(0);
   const [showDeepDive, setShowDeepDive] = useState(false);
+
+  // Shared links: #stage-3 opens Stage 3
+  useEffect(() => {
+    function applyHash() {
+      const match = window.location.hash.match(/^#stage-(\d+)$/);
+      if (!match) return;
+      const wanted = Number(match[1]);
+      if (!PLAYBOOK_STAGES.some((s) => s.stage === wanted)) return;
+      setActiveStage(wanted);
+      setShowDeepDive(false);
+      document
+        .getElementById("playbook")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
 
   const stage =
     PLAYBOOK_STAGES.find((s) => s.stage === activeStage) ?? PLAYBOOK_STAGES[0];
@@ -121,6 +139,7 @@ export function PlaybookSection({
             role="tab"
             id="stage-tab-0"
             aria-selected={activeStage === 0}
+            tabIndex={activeStage === 0 ? 0 : -1}
             aria-controls="playbook-stage-panel"
             onClick={() => {
               setActiveStage(0);
@@ -158,6 +177,7 @@ export function PlaybookSection({
                   role="tab"
                   id={`stage-tab-${item.stage}`}
                   aria-selected={isSelected}
+                  tabIndex={isSelected ? 0 : -1}
                   aria-controls="playbook-stage-panel"
                   onClick={() => {
                     setActiveStage(item.stage);

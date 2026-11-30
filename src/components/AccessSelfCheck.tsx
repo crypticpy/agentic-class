@@ -77,6 +77,7 @@ export function AccessSelfCheck({
                 role="tab"
                 id={`tier-tab-${tier.id}`}
                 aria-selected={isSelected}
+                tabIndex={isSelected ? 0 : -1}
                 aria-controls="tier-detail-panel"
                 onClick={() => onSelectTier(tier.id, tier.recommendedPathId)}
                 className={`rounded-2xl border p-4 text-left transition-all ${

@@ -59,6 +59,7 @@ export function ResourceDirectory({
               type="button"
               role="tab"
               aria-selected={isSelected}
+              tabIndex={isSelected ? 0 : -1}
               onClick={() => setActiveTrackId(track.id)}
               className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                 isSelected
