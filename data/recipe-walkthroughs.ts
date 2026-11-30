@@ -1,0 +1,263 @@
+export interface RecipeWalkthroughStep {
+  stepNumber: number;
+  title: string;
+  whatThisMeans: string;
+  howToDoIt: string[];
+  whatYouShouldSee: string;
+  showPracticeFiles?: boolean;
+  showSkillPrompt?: boolean;
+  showWorkedExample?: boolean;
+  showCompanionSkills?: boolean;
+  showSafetyAndFixes?: boolean;
+  quickTip?: string;
+}
+
+export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
+  "mini-app": [
+    {
+      stepNumber: 1,
+      title: "Prepare a clean, safe sample of your sheet",
+      whatThisMeans:
+        "You do not want to upload a real work spreadsheet full of employee names, emails, or ID numbers into an app builder. A 'clean scrubbed sample' just means 5 to 10 fake rows that keep the same column headers so AI understands your layout.",
+      howToDoIt: [
+        "Open your tracking spreadsheet (or download our ready-made 40-row Equipment Checkout CSV below so you can practice right away).",
+        "Copy the top header row and 5 to 10 rows into a new blank sheet.",
+        "Replace real names, emails, or account numbers with fake placeholders like 'Alex M.' or 'Item-01', then save as a CSV or copy the rows.",
+      ],
+      whatYouShouldSee:
+        "A tiny, safe table with clear column names (like Item, Status, Borrower, Due Date) and zero private work data.",
+      showPracticeFiles: true,
+      quickTip:
+        "If you don't have a spreadsheet handy, just download the practice CSV below and use the first 8 rows.",
+    },
+    {
+      stepNumber: 2,
+      title: "Turn your rows into a plain-English app plan",
+      whatThisMeans:
+        "If you open an app builder cold and type 'make me a tracker', it guesses wildly and adds logins or extra tabs you never asked for. Running the Mini-App Spec prompt first gives you a clear 1-page blueprint to hand the builder.",
+      howToDoIt: [
+        "Click 'Copy Mini-App Spec Prompt' below.",
+        "Open Microsoft Copilot Chat, ChatGPT, or Claude and paste the prompt.",
+        "At the bottom where it says '[Paste your notes...]', paste your 5 to 10 sample rows and add one sentence about who enters data vs. who reviews it.",
+      ],
+      whatYouShouldSee:
+        "A short spec listing 3 simple screens, your exact form fields, a 'Leave out for v1' list, and a ready-to-paste starter prompt at the bottom.",
+      showSkillPrompt: true,
+      quickTip:
+        "Read the 'Out of Scope for v1' section closely. Crossing off extra features now saves headaches later.",
+    },
+    {
+      stepNumber: 3,
+      title: "Compare with a real example, then build a quick prototype",
+      whatThisMeans:
+        "Before opening Copilot Studio, Power Apps, or Lovable, glance at our worked example below so you know what a solid spec looks like. Then paste only the starter build prompt from Step 2 into your builder.",
+      howToDoIt: [
+        "Open the finished sample spec below and check that your version lists clear fields and 3 or fewer screens.",
+        "If you have Copilot Cowork, Claude Cowork, or Antigravity, paste the Plan-Before-Build prompt first so the tool asks clarifying questions before creating files.",
+        "Open Copilot Studio (inside Microsoft 365) or Lovable (for a practice web prototype) and paste your starter build prompt with dummy data.",
+      ],
+      whatYouShouldSee:
+        "A clickable 3-screen prototype you can test with fake entries, without extra login screens you didn't ask for.",
+      showWorkedExample: true,
+      showCompanionSkills: true,
+    },
+    {
+      stepNumber: 4,
+      title: "Test with dummy rows and run the safety check",
+      whatThisMeans:
+        "Prototypes often look finished before real storage or permissions are hooked up. Take two minutes to test refreshing the page and check where data actually lives before sharing any link.",
+      howToDoIt: [
+        "Add one fake item, refresh the browser tab, and check whether your entry stayed saved.",
+        "Confirm zero real employee PII, passwords, or confidential records appear anywhere in the prototype.",
+        "If anything broke or disappeared on refresh, expand the 'When it goes wrong' fixes below.",
+      ],
+      whatYouShouldSee:
+        "A working practice prototype you understand end-to-end, plus a clear decision on whether to keep it inside Microsoft 365 or continue in Track 2 (Build an App).",
+      showSafetyAndFixes: true,
+    },
+  ],
+
+  dashboard: [
+    {
+      stepNumber: 1,
+      title: "Check your export before asking AI for numbers",
+      whatThisMeans:
+        "Most dashboard errors happen because the raw CSV has blank lines, subtotal rows mixed into the data, or dates formatted two different ways. Spend two minutes checking your export (or grab our practice CSV with 5 planted issues).",
+      howToDoIt: [
+        "Download the Monthly Program Metrics practice CSV below (plus the Answer Key to check yourself later), or open your own non-sensitive export.",
+        "Scan the bottom and middle of the sheet for 'Total' or subtotal rows and delete them so they don't get double-counted.",
+        "Copy just the column headers and 5 sample rows (with no personal names or IDs) to paste into chat.",
+      ],
+      whatYouShouldSee:
+        "One clean table where every row is a single record and every column has one clear header.",
+      showPracticeFiles: true,
+      quickTip:
+        "Using Excel with Copilot? Click inside your data, pick Home > Format as Table, and save to OneDrive or SharePoint first.",
+    },
+    {
+      stepNumber: 2,
+      title: "Pick 3 to 5 metrics and get exact formulas",
+      whatThisMeans:
+        "A good dashboard answers 3 to 5 clear questions instead of cramming 15 charts onto one page. The Dashboard KPI Builder prompt audits your columns and writes the exact Excel formulas for you to check.",
+      howToDoIt: [
+        "Click 'Copy Dashboard KPI Builder Prompt' below.",
+        "Paste it into Copilot Chat, ChatGPT, or Claude along with your column headers and 5 sample rows.",
+        "Tell the AI who reads this report (for example, 'my director in a 5-minute Monday meeting').",
+      ],
+      whatYouShouldSee:
+        "A short data-cleanup list, 3 to 5 focused KPIs with exact Excel formulas (like SUMIFS or COUNTIFS), and a simple 3-row layout plan.",
+      showSkillPrompt: true,
+    },
+    {
+      stepNumber: 3,
+      title: "Build the charts and check the totals by hand",
+      whatThisMeans:
+        "Never skip manual verification. AI can sound completely confident while summing a text column or missing 10 rows. Build the formulas in Excel and match one grand total against the raw tab before writing any commentary.",
+      howToDoIt: [
+        "Open our worked KPI example below to see what clean formulas and layout notes look like.",
+        "Paste the formulas into Excel (or let Excel Copilot build the table and charts) and check one plain =SUM() against the raw data tab.",
+        "Once the numbers match, fill in the 4-sentence executive summary and optionally run Strategy Critic so the main takeaway sits in the first paragraph.",
+      ],
+      whatYouShouldSee:
+        "A 1-screen dashboard whose headline numbers match your source sheet to the exact dollar or count.",
+      showWorkedExample: true,
+      showCompanionSkills: true,
+    },
+    {
+      stepNumber: 4,
+      title: "Double-check formulas and common Excel snags",
+      whatThisMeans:
+        "Before sending the dashboard out, verify date ranges (make sure partial months are clearly labeled) and check the troubleshooting notes if any column didn't sum properly.",
+      howToDoIt: [
+        "Confirm row count and grand totals match your original export.",
+        "Check that no numeric columns were stored as text (use Excel's 'Convert to Number' if a sum looks too low).",
+        "If you'll build this same dashboard next month, save your rules using the Skill Packager.",
+      ],
+      whatYouShouldSee:
+        "A trustworthy dashboard and short written takeaway you can stand behind in a leadership meeting.",
+      showSafetyAndFixes: true,
+    },
+  ],
+
+  training: [
+    {
+      stepNumber: 1,
+      title: "Put your approved policy into a grounded notebook",
+      whatThisMeans:
+        "Regular open chat pulls from general internet memory and can accidentally invent policy steps. A 'grounded workspace' like Microsoft Copilot Notebooks or Google NotebookLM locks AI to the exact PDF you upload.",
+      howToDoIt: [
+        "Gather the single current, approved version of your SOP or policy PDF (or download our Facility Booking Policy practice PDF below).",
+        "Open Copilot Notebooks (for internal Yellow docs) or Google NotebookLM (for public Green policies) and create a new notebook.",
+        "Upload only the current policy file so older versions don't get mixed in.",
+      ],
+      whatYouShouldSee:
+        "A dedicated notebook showing your exact source document in the sources panel, ready to answer with section citations.",
+      showPracticeFiles: true,
+      quickTip:
+        "Make sure your PDF has selectable text. If it's a scanned photo of paper, AI may miss sections.",
+    },
+    {
+      stepNumber: 2,
+      title: "Generate a 1-page job aid and quiz strictly from the source",
+      whatThisMeans:
+        "Instead of asking 'make a training', the Training & SOP Packager prompt forces AI to cite the exact policy section for every step and flag anything unclear as [Needs Clarification] instead of guessing.",
+      howToDoIt: [
+        "Click 'Copy Training SOP Packager Prompt' below.",
+        "Paste it into your grounded notebook and add one line about who the training is for (for example, 'new front-desk staff in week one').",
+        "Ask for the 1-page quick-reference card first, then the 5-question scenario quiz.",
+      ],
+      whatYouShouldSee:
+        "A scannable numbered checklist citing real section numbers, plus realistic workplace scenario questions and an answer key.",
+      showSkillPrompt: true,
+    },
+    {
+      stepNumber: 3,
+      title: "Compare with a worked job aid and trim clutter",
+      whatThisMeans:
+        "Look at our sample quick-reference card below to check length and readability. If you're also turning the outline into slides (in PowerPoint or Gamma), run Design & Story Critic to keep one clear idea per slide.",
+      howToDoIt: [
+        "Open the worked Quick-Reference Card example below and compare formatting and citation style.",
+        "Click 3 to 5 citations in your notebook to verify they point to the right paragraphs in the policy.",
+        "Optional: paste your slide outline into the Design & Story Critic prompt to trim walls of text.",
+      ],
+      whatYouShouldSee:
+        "Clean, plain-language handouts that busy staff can actually scan during a real task.",
+      showWorkedExample: true,
+      showCompanionSkills: true,
+    },
+    {
+      stepNumber: 4,
+      title: "Get a quick subject-matter sign-off",
+      whatThisMeans:
+        "AI drafts the structure in minutes, which gives you time to have the policy owner review the tricky spots instead of writing from scratch.",
+      howToDoIt: [
+        "Check every line marked [Needs Clarification] and send those specific questions to the policy owner.",
+        "Confirm no procedural steps were invented outside the official source document.",
+        "Review the troubleshooting tips below if citations looked off or quiz questions felt like trivia.",
+      ],
+      whatYouShouldSee:
+        "An accurate, reviewed training pack ready to share with your team.",
+      showSafetyAndFixes: true,
+    },
+  ],
+
+  "event-flyer": [
+    {
+      stepNumber: 1,
+      title: "Write down the 5 fast facts first",
+      whatThisMeans:
+        "Design tools make messy posters when the wording isn't decided yet. Spend two minutes writing down the exact Who, What, When, Where, and RSVP action (or download our sample Lunch & Learn notes below).",
+      howToDoIt: [
+        "Jot down: Event name, who it's for, exact date + day of week + time, room or link, and the single action you want people to take.",
+        "Or download our 'Lunch & Learn Event Details' text file below to practice with realistic messy notes.",
+        "Double-check the date on a real calendar right now (for example, confirm Thursday really falls on that date).",
+      ],
+      whatYouShouldSee:
+        "One short block of verified facts with zero guesswork about times, locations, or registration links.",
+      showPracticeFiles: true,
+    },
+    {
+      stepNumber: 2,
+      title: "Draft 3 headline options and a 3-tier layout brief",
+      whatThisMeans:
+        "Instead of typing 'make me a poster' straight into Canva or Designer, the Event Flyer Brief prompt gives you punchy headlines, a clear top-to-bottom visual hierarchy, and a tailored design prompt.",
+      howToDoIt: [
+        "Click 'Copy Event Flyer Brief Prompt' below.",
+        "Paste it into Copilot Chat, ChatGPT, or Claude along with your event facts from Step 1.",
+        "Pick the one headline that best fits your audience (benefit-first, direct, or warm).",
+      ],
+      whatYouShouldSee:
+        "Three short headline options, a clean Top / Middle / Bottom layout plan, a ready-to-paste image/layout prompt, and alt-text for email sharing.",
+      showSkillPrompt: true,
+    },
+    {
+      stepNumber: 3,
+      title: "Build the flyer and run the 5-second glance test",
+      whatThisMeans:
+        "Take your chosen wording into Canva, Microsoft Designer, Copilot Create, or Adobe Express. Keep generous white space so someone walking past a hallway bulletin board gets the point in five seconds.",
+      howToDoIt: [
+        "Peek at the finished Flyer Brief example below to see how concise the copy should stay.",
+        "Paste your layout brief into Canva, Microsoft Designer, or Copilot Create and pick the cleanest template.",
+        "Optional: paste your final draft text into Design & Story Critic to cut extra words.",
+      ],
+      whatYouShouldSee:
+        "An uncluttered 8.5x11 flyer or Teams banner where the headline, date/time, and RSVP link stand out immediately.",
+      showWorkedExample: true,
+      showCompanionSkills: true,
+    },
+    {
+      stepNumber: 4,
+      title: "Check dates, contrast, QR codes, and AI artwork",
+      whatThisMeans:
+        "AI design tools occasionally misspell words inside generated graphics or choose low-contrast pastel text that's hard to print. Run this 60-second check before hitting send.",
+      howToDoIt: [
+        "Scan any QR code with your own phone camera and click the short link to verify it works.",
+        "Read every word on the graphic slowly to catch misspelled dates, room numbers, or AI text glitches.",
+        "Check contrast (dark text on a light background prints cleanly even in black and white) and include the alt-text if sending by email.",
+      ],
+      whatYouShouldSee:
+        "A sharp, accessible flyer that prints cleanly and leaves zero confusion about how to attend.",
+      showSafetyAndFixes: true,
+    },
+  ],
+};

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Code2 } from "lucide-react";
 import type { PortalData } from "@/lib/portalData";
+import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
 import { AccessSelfCheck } from "./AccessSelfCheck";
@@ -42,7 +43,6 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
     0
   );
 
-  // Sync bookmarkable ?step=... query param on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requested = params.get("step");
@@ -60,9 +60,11 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
   }
 
   const activeIndex = STEPS.findIndex((s) => s.id === stepId);
+  const currentStep = STEPS[activeIndex] ?? STEPS[0];
   const prevStep = activeIndex > 0 ? STEPS[activeIndex - 1] : null;
   const nextStep =
     activeIndex < STEPS.length - 1 ? STEPS[activeIndex + 1] : null;
+  const pct = Math.round(((activeIndex + 1) / STEPS.length) * 100);
 
   function handleJumpToSkill(slug: string) {
     router.push(`/skills?skill=${encodeURIComponent(slug)}`);
@@ -74,23 +76,28 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
 
   return (
     <SiteFrame
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "AI Projects", href: "/projects" },
+        { label: currentStep.short },
+      ]}
       progressState={state}
       hydrated={hydrated}
       totalLessons={totalLessons}
     >
       {({ openTranslator }) => (
         <div>
-          {/* Focused Top Stepper Rail */}
+          {/* Focused Top Stepper Rail with Progress Bar */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                    Track 1 · Master AI Projects
+                    Track 1 · AI Projects
                   </p>
                   <p className="text-xs text-[var(--ink-muted)]">
-                    Screen {activeIndex + 1} of {STEPS.length} · Bookmark this
-                    URL to return straight to this screen
+                    Step {activeIndex + 1} of {STEPS.length}. Use the tabs below
+                    or arrow keys to move between screens.
                   </p>
                 </div>
                 <Link
@@ -98,12 +105,20 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)]/40 bg-[var(--bg-sage-tint)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-teal-dark)] hover:bg-[var(--bg-sage-tint)]/80"
                 >
                   <Code2 className="h-3.5 w-3.5" />
-                  <span>Ready for Track 2: Build an App →</span>
+                  <span>Next track: Build an App →</span>
                 </Link>
+              </div>
+
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-warm-tint)]">
+                <div
+                  className="h-full rounded-full bg-[var(--accent-terracotta)] transition-all duration-300"
+                  style={{ width: `${pct}%` }}
+                />
               </div>
 
               <div
                 role="tablist"
+                onKeyDown={onTabListKeyDown}
                 aria-label="Track 1 screens"
                 className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
               >
@@ -115,6 +130,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
                       type="button"
                       role="tab"
                       aria-selected={active}
+                      tabIndex={active ? 0 : -1}
                       onClick={() => goToStep(step.id)}
                       className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all ${
                         active
@@ -214,7 +230,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
                   href="/build-an-app"
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-teal)] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
                 >
-                  <span>Level Up: Build Your First Real App</span>
+                  <span>Next Track: Build Your First Real App</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               )}

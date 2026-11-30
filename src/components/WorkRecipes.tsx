@@ -1,8 +1,9 @@
 "use client";
 
-import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useState } from "react";
+import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
   BarChart3,
   BookOpen,
@@ -15,10 +16,14 @@ import {
   LayoutGrid,
   LifeBuoy,
   Megaphone,
+  Play,
   ShieldAlert,
   Sparkles,
+  Wrench,
 } from "lucide-react";
-import { ResourceRowMedia } from "./video";
+import { RECIPE_WALKTHROUGHS } from "@data/recipe-walkthroughs";
+import { onTabListKeyDown } from "@/lib/tabKeys";
+import { copyText } from "@/lib/clipboard";
 import type {
   AccessTierId,
   PracticeFile,
@@ -27,7 +32,7 @@ import type {
   SkillAsset,
   WorkedExample,
 } from "@/lib/types";
-import { copyText } from "@/lib/clipboard";
+import { ResourceRowMedia } from "./video";
 import {
   ExamplePanel,
   PracticeFileLinks,
@@ -85,58 +90,479 @@ export function WorkRecipes({
   const [modeOverrides, setModeOverrides] = useState<
     Record<string, "base" | "cowork">
   >({});
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [activeWalkthroughId, setActiveWalkthroughId] = useState<string | null>(
+    null
+  );
+  const [walkthroughStepIdx, setWalkthroughStepIdx] = useState<number>(0);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [openExtras, setOpenExtras] = useState<
     Record<string, "trouble" | "example" | undefined>
   >({});
+
   const practiceMap = new Map(practiceFiles.map((f) => [f.id, f]));
   const exampleMap = new Map(examples.map((e) => [e.id, e]));
-
   const resourceMap = new Map(resources.map((r) => [r.id, r]));
   const skillMap = new Map(skills.map((s) => [s.slug, s]));
 
-  async function copySkill(recipeId: string, skill?: SkillAsset) {
+  async function copySkill(key: string, skill?: SkillAsset) {
     if (!skill) return;
     await copyText(skill.copyPromptText);
-    setCopiedId(recipeId);
+    setCopiedKey(key);
     setTimeout(() => {
-      setCopiedId((prev) => (prev === recipeId ? null : prev));
+      setCopiedKey((prev) => (prev === key ? null : prev));
     }, 2200);
   }
 
+  function startWalkthrough(recipeId: string) {
+    setActiveWalkthroughId(recipeId);
+    setWalkthroughStepIdx(0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // FOCUSED HAND-HOLDING WALKTHROUGH VIEW
+  if (activeWalkthroughId) {
+    const recipe = recipes.find((r) => r.id === activeWalkthroughId);
+    const guidedSteps = RECIPE_WALKTHROUGHS[activeWalkthroughId] ?? [];
+    const currentStep = guidedSteps[walkthroughStepIdx];
+
+    if (recipe && currentStep) {
+      const Icon = RECIPE_ICONS[recipe.id] ?? LayoutGrid;
+      const matchingSkill = skillMap.get(recipe.matchingSkillSlug);
+      const recipePracticeFiles = (recipe.practiceFileIds ?? [])
+        .map((id) => practiceMap.get(id))
+        .filter((f): f is PracticeFile => Boolean(f));
+      const example = recipe.exampleId
+        ? exampleMap.get(recipe.exampleId)
+        : undefined;
+      const troubleshooting = recipe.troubleshooting ?? [];
+      const featuredVideos = recipe.featuredResourceIds
+        .map((id) => resourceMap.get(id))
+        .filter((r): r is ResourceItem => Boolean(r));
+      const checkedSteps = recipeStepChecks[`${recipe.id}:base`] ?? [];
+      const isStepChecked = checkedSteps.includes(walkthroughStepIdx);
+      const pct = Math.round(
+        ((walkthroughStepIdx + 1) / guidedSteps.length) * 100
+      );
+
+      return (
+        <section id="recipes" className="py-10 sm:py-14">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            {/* Top bar: Return to all 4 recipes + progress */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setActiveWalkthroughId(null)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>All 4 recipes</span>
+              </button>
+
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-secondary)]">
+                <span>
+                  Step {walkthroughStepIdx + 1} of {guidedSteps.length}
+                </span>
+                <span className="text-[var(--ink-muted)]">·</span>
+                <span className="inline-flex items-center gap-1 text-[var(--accent-teal-dark)]">
+                  <Clock className="h-3.5 w-3.5" />
+                  {recipe.timeEstimate}
+                </span>
+              </div>
+            </div>
+
+            {/* Recipe Walkthrough Header & Step Pills */}
+            <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta)]">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal)]">
+                    Guided Walkthrough
+                  </p>
+                  <h2 className="text-2xl font-semibold text-[var(--ink-primary)]">
+                    {recipe.title}
+                  </h2>
+                </div>
+              </div>
+
+              {/* Progress bar */}
+              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-warm-tint)]">
+                <div
+                  className="h-full rounded-full bg-[var(--accent-terracotta)] transition-all duration-300"
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
+
+              {/* Clickable step tabs */}
+              <div
+                role="tablist"
+                onKeyDown={onTabListKeyDown}
+                aria-label={`${recipe.title} walkthrough steps`}
+                className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4"
+              >
+                {guidedSteps.map((s, idx) => {
+                  const active = idx === walkthroughStepIdx;
+                  const done = checkedSteps.includes(idx);
+                  return (
+                    <button
+                      key={s.stepNumber}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      tabIndex={active ? 0 : -1}
+                      onClick={() => setWalkthroughStepIdx(idx)}
+                      className={`rounded-xl border px-3 py-2 text-left text-xs transition-all ${
+                        active
+                          ? "border-[var(--accent-terracotta)] bg-[var(--bg-warm-tint)] font-semibold text-[var(--accent-terracotta-dark)] ring-1 ring-[var(--accent-terracotta)]"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]"
+                      }`}
+                    >
+                      <span className="flex items-center justify-between gap-1">
+                        <span>Step {s.stepNumber}</span>
+                        {done && (
+                          <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
+                        )}
+                      </span>
+                      <span className="mt-0.5 block truncate font-medium text-[var(--ink-primary)]">
+                        {s.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Active Guided Step Body */}
+            <div className="editorial-card mt-5 p-6 sm:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <span className="inline-block rounded-full bg-[var(--bg-sage-tint)] px-3 py-0.5 text-xs font-semibold text-[var(--accent-teal-dark)]">
+                    Step {currentStep.stepNumber} of {guidedSteps.length}
+                  </span>
+                  <h3 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)]">
+                    {currentStep.title}
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onToggleRecipeStep(recipe.id, "base", walkthroughStepIdx)
+                  }
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                    isStepChecked
+                      ? "bg-[var(--safety-green-ink)] text-white"
+                      : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  }`}
+                >
+                  <Check className="h-3.5 w-3.5" />
+                  <span>{isStepChecked ? "Step Complete" : "Mark Step Done"}</span>
+                </button>
+              </div>
+
+              {/* Plain-English "What this means" */}
+              <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                  What this means in plain English
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
+                  {currentStep.whatThisMeans}
+                </p>
+              </div>
+
+              {/* Exact micro-steps */}
+              <div className="mt-6">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                  Do this right now
+                </p>
+                <ol className="mt-3 space-y-3">
+                  {currentStep.howToDoIt.map((line, i) => (
+                    <li
+                      key={line}
+                      className="flex items-start gap-3 text-sm text-[var(--ink-primary)]"
+                    >
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--bg-sage-tint)] text-xs font-bold text-[var(--accent-teal-dark)]">
+                        {i + 1}
+                      </span>
+                      <span className="leading-relaxed">{line}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {currentStep.quickTip && (
+                <p className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-xs text-[var(--ink-secondary)]">
+                  <strong className="font-semibold text-[var(--ink-primary)]">
+                    Tip:
+                  </strong>{" "}
+                  {currentStep.quickTip}
+                </p>
+              )}
+
+              {/* Contextual Tools Right Inside the Step */}
+              {currentStep.showPracticeFiles && recipePracticeFiles.length > 0 && (
+                <div className="mt-6">
+                  <PracticeFileLinks files={recipePracticeFiles} />
+                </div>
+              )}
+
+              {currentStep.showSkillPrompt && matchingSkill && (
+                <div className="mt-6 rounded-2xl border border-[var(--accent-terracotta)]/35 bg-[var(--bg-canvas)] p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                    Your ready-to-paste prompt ({matchingSkill.plainTitle})
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                    Click Copy below, then paste straight into Copilot Chat,
+                    ChatGPT, or Claude. Using Cowork or Antigravity? Download
+                    the <code className="font-mono">SKILL.md</code> file instead.
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => copySkill(`wt-${recipe.id}`, matchingSkill)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
+                        copiedKey === `wt-${recipe.id}`
+                          ? "bg-[var(--safety-green-ink)] text-white"
+                          : "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
+                      }`}
+                    >
+                      {copiedKey === `wt-${recipe.id}` ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" />
+                          <span>Copied Prompt! Now paste it in chat</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>Copy {matchingSkill.plainTitle} Prompt</span>
+                        </>
+                      )}
+                    </button>
+
+                    <a
+                      href={matchingSkill.downloadUrl}
+                      download="SKILL.md"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                    >
+                      <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                      <span>Download SKILL.md</span>
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {currentStep.showWorkedExample && example && (
+                <div className="mt-6">
+                  <ExamplePanel example={example} />
+                </div>
+              )}
+
+              {currentStep.showCompanionSkills &&
+                recipe.companionSkillSlugs.length > 0 && (
+                  <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                    <p className="text-xs font-semibold text-[var(--ink-primary)]">
+                      Optional polish: copy a review prompt
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                      Paste your draft into one of these review checklists to
+                      catch gaps before sharing.
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {recipe.companionSkillSlugs.map((slug) => {
+                        const compSkill = skillMap.get(slug);
+                        if (!compSkill) return null;
+                        const copied = copiedKey === `comp-${slug}`;
+                        return (
+                          <button
+                            key={slug}
+                            type="button"
+                            onClick={() => copySkill(`comp-${slug}`, compSkill)}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+                          >
+                            {copied ? (
+                              <>
+                                <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
+                                <span>Copied {compSkill.plainTitle}!</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+                                <span>Copy {compSkill.plainTitle}</span>
+                              </>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+              {currentStep.showSafetyAndFixes && (
+                <div className="mt-6 space-y-4">
+                  <div className="flex items-start gap-2.5 rounded-xl bg-[var(--safety-yellow-bg)] p-4 text-xs leading-relaxed text-[var(--safety-yellow-ink)]">
+                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>
+                      <strong className="font-semibold">
+                        Safety &amp; Quality Check:
+                      </strong>{" "}
+                      {recipe.safetyCheck}
+                    </span>
+                  </div>
+
+                  {troubleshooting.length > 0 && (
+                    <TroubleshootingList notes={troubleshooting} />
+                  )}
+
+                  {featuredVideos.length > 0 && (
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                        Want to watch someone do this?
+                      </p>
+                      <ul className="mt-2.5 space-y-2.5">
+                        {featuredVideos.map((vid) => {
+                          const watched = watchedResourceIds.includes(vid.id);
+                          return (
+                            <li
+                              key={vid.id}
+                              className="flex items-start justify-between gap-2 text-xs"
+                            >
+                              <a
+                                href={vid.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group flex items-start gap-2.5 text-[var(--ink-primary)] hover:text-[var(--accent-teal-dark)]"
+                              >
+                                <ResourceRowMedia resource={vid} />
+                                <span>
+                                  <strong className="font-semibold group-hover:underline">
+                                    {vid.title}
+                                  </strong>{" "}
+                                  <span className="text-[var(--ink-muted)]">
+                                    ({vid.creator}
+                                    {vid.duration ? ` · ${vid.duration}` : ""})
+                                  </span>
+                                  <ExternalLink className="ml-1 inline h-3 w-3 text-[var(--ink-muted)]" />
+                                </span>
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => onToggleWatched(vid.id)}
+                                className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                                  watched
+                                    ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                                    : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
+                                }`}
+                              >
+                                {watched ? "✓ Watched" : "Done?"}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* "What you should have now" self-check */}
+              <div className="mt-6 rounded-xl border border-[#c7dfc9] bg-[var(--safety-green-bg)]/60 p-4 text-xs text-[var(--safety-green-ink)]">
+                <strong className="font-semibold">
+                  You&apos;re ready for the next step when:
+                </strong>{" "}
+                {currentStep.whatYouShouldSee}
+              </div>
+
+              {/* Walkthrough Prev / Next Bar */}
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
+                <button
+                  type="button"
+                  disabled={walkthroughStepIdx === 0}
+                  onClick={() =>
+                    setWalkthroughStepIdx((i) => Math.max(0, i - 1))
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)] disabled:opacity-35"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>Previous step</span>
+                </button>
+
+                {walkthroughStepIdx < guidedSteps.length - 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!isStepChecked) {
+                        onToggleRecipeStep(recipe.id, "base", walkthroughStepIdx);
+                      }
+                      setWalkthroughStepIdx((i) => i + 1);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
+                  >
+                    <span>
+                      Next: Step {walkthroughStepIdx + 2} (
+                      {guidedSteps[walkthroughStepIdx + 1].title.slice(0, 32)}
+                      {guidedSteps[walkthroughStepIdx + 1].title.length > 32
+                        ? "…"
+                        : ""}
+                      )
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                ) : recipe.id === "mini-app" ? (
+                  <Link
+                    href="/build-an-app"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                  >
+                    <span>Ready to build it for real? Open Build an App</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setActiveWalkthroughId(null)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                  >
+                    <Check className="h-3.5 w-3.5" />
+                    <span>Finish &amp; return to all recipes</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+  }
+
+  // OVERVIEW GRID OF ALL 4 RECIPES
   return (
     <section
       id="recipes"
-      className="border-t border-[var(--border-subtle)] py-14 sm:py-18"
+      className="border-t border-[var(--border-subtle)] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-              Section 5 · Build Something Today
+              Track 1 · Step 4 of 4 · Everyday Work Recipes
             </p>
             <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
               Four Everyday Work Recipes
             </h2>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
-              Pick a real project you can finish this week. Each card defaults
-              to your selected access tier ({defaultMode === "cowork" ? "Cowork / Agent" : "Base Chat"}), pairs with a starter{" "}
-              <button
-                type="button"
-                onClick={() => onOpenTranslator("Skill")}
-                className="font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
-              >
-                Skill (Saved Checklist)
-              </button>
-              , and includes companion critique prompts.
+              Never built one of these before? Click{" "}
+              <strong>Walk me through this step-by-step</strong> on any card to
+              follow along one screen at a time with sample files, copyable
+              prompts, and finished examples right where you need them.
             </p>
           </div>
           <button
             type="button"
-            onClick={() => onOpenTranslator("Context Packet")}
+            onClick={() => onOpenTranslator("Skill")}
             className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
           >
-            Jumped straight here? Open Buzzword Translator →
+            Need a quick term lookup? Buzzword Translator →
           </button>
         </div>
 
@@ -150,7 +576,7 @@ export function WorkRecipes({
               .filter((r): r is ResourceItem => Boolean(r));
             const steps =
               mode === "base" ? recipe.startInBaseChat : recipe.upgradeToCowork;
-            const isCopied = copiedId === recipe.id;
+            const isCopied = copiedKey === recipe.id;
             const checkedSteps = recipeStepChecks[`${recipe.id}:${mode}`] ?? [];
             const recipePracticeFiles = (recipe.practiceFileIds ?? [])
               .map((id) => practiceMap.get(id))
@@ -160,6 +586,8 @@ export function WorkRecipes({
               : undefined;
             const troubleshooting = recipe.troubleshooting ?? [];
             const openExtra = openExtras[recipe.id];
+            const walkthroughCount =
+              RECIPE_WALKTHROUGHS[recipe.id]?.length ?? 4;
 
             return (
               <article
@@ -193,12 +621,28 @@ export function WorkRecipes({
                     {recipe.tagline}
                   </p>
 
-                  {/* Base Chat vs. Cowork/Agent Toggle */}
+                  {/* Primary Hand-Holding Walkthrough Launcher */}
+                  <button
+                    type="button"
+                    onClick={() => startWalkthrough(recipe.id)}
+                    className="mt-4 flex w-full items-center justify-between gap-2 rounded-xl bg-[var(--accent-terracotta)] px-4 py-3 text-left text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--accent-terracotta-dark)]"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Play className="h-3.5 w-3.5 fill-current" />
+                      <span>
+                        Walk me through this step-by-step ({walkthroughCount}{" "}
+                        guided steps)
+                      </span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </button>
+
+                  {/* Quick Summary View: Base Chat vs. Cowork/Agent Toggle */}
                   <div
                     role="tablist"
-          onKeyDown={onTabListKeyDown}
-                    aria-label={`${recipe.title} workflow tier`}
-                    className="mt-5 grid grid-cols-2 rounded-xl bg-[var(--bg-warm-tint)] p-1 text-xs font-semibold"
+                    onKeyDown={onTabListKeyDown}
+                    aria-label={`${recipe.title} quick summary`}
+                    className="mt-4 grid grid-cols-2 rounded-xl bg-[var(--bg-warm-tint)] p-1 text-xs font-semibold"
                   >
                     <button
                       type="button"
@@ -211,13 +655,13 @@ export function WorkRecipes({
                           [recipe.id]: "base",
                         }))
                       }
-                      className={`rounded-lg px-3 py-2 transition-colors ${
+                      className={`rounded-lg px-3 py-1.5 transition-colors ${
                         mode === "base"
                           ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs"
                           : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                       }`}
                     >
-                      Start in Base Chat
+                      Quick Base Chat view
                     </button>
                     <button
                       type="button"
@@ -230,112 +674,62 @@ export function WorkRecipes({
                           [recipe.id]: "cowork",
                         }))
                       }
-                      className={`rounded-lg px-3 py-2 transition-colors ${
+                      className={`rounded-lg px-3 py-1.5 transition-colors ${
                         mode === "cowork"
                           ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs"
                           : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                       }`}
                     >
-                      Upgrade to Cowork / Agent
+                      Cowork / Agent view
                     </button>
                   </div>
 
-                  <p className="mt-4 text-xs font-medium text-[var(--ink-muted)]">
-                    Tick each step as you go ({checkedSteps.length} of{" "}
-                    {steps.length} done · saved in this browser)
-                  </p>
-                  <ol className="mt-2 space-y-1.5">
+                  <ol className="mt-3.5 space-y-2">
                     {steps.map((step, index) => {
-                      const checked = checkedSteps.includes(index);
+                      const done = checkedSteps.includes(index);
                       return (
                         <li key={step}>
-                          <label
-                            className={`flex cursor-pointer items-start gap-2.5 rounded-lg px-1.5 py-1 text-sm hover:bg-[var(--bg-canvas)] ${
-                              checked
-                                ? "text-[var(--ink-muted)]"
-                                : "text-[var(--ink-primary)]"
-                            }`}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onToggleRecipeStep(recipe.id, mode, index)
+                            }
+                            aria-pressed={done}
+                            className="flex w-full items-start gap-2.5 rounded-lg p-1 text-left text-xs text-[var(--ink-primary)] hover:bg-[var(--bg-warm-tint)]/40"
                           >
-                            <input
-                              type="checkbox"
-                              checked={checked}
-                              onChange={() =>
-                                onToggleRecipeStep(recipe.id, mode, index)
-                              }
-                              className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent-teal)]"
-                            />
-                            <span className="leading-relaxed">
-                              <span className="font-semibold text-[var(--accent-terracotta-dark)]">
-                                {index + 1}.
-                              </span>{" "}
-                              <span className={checked ? "line-through" : ""}>
-                                {step}
-                              </span>
+                            <span
+                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors ${
+                                done
+                                  ? "bg-[var(--safety-green-ink)] text-white"
+                                  : "bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta-dark)]"
+                              }`}
+                            >
+                              {done ? (
+                                <Check className="h-3 w-3" />
+                              ) : (
+                                index + 1
+                              )}
                             </span>
-                          </label>
+                            <span
+                              className={`leading-relaxed ${
+                                done ? "text-[var(--ink-muted)] line-through" : ""
+                              }`}
+                            >
+                              {step}
+                            </span>
+                          </button>
                         </li>
                       );
                     })}
                   </ol>
 
-                  <RenameLabels texts={steps} className="mt-2" />
-                  <PracticeFileLinks files={recipePracticeFiles} className="mt-3" />
-
-                  {/* Help that stays tucked away until needed */}
-                  {(troubleshooting.length > 0 || example) && (
-                    <div className="mt-3">
-                      <div className="flex flex-wrap gap-2">
-                        {troubleshooting.length > 0 && (
-                          <button
-                            type="button"
-                            aria-expanded={openExtra === "trouble"}
-                            onClick={() =>
-                              setOpenExtras((prev) => ({
-                                ...prev,
-                                [recipe.id]:
-                                  openExtra === "trouble" ? undefined : "trouble",
-                              }))
-                            }
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
-                          >
-                            <LifeBuoy className="h-3.5 w-3.5" />
-                            <span>When it goes wrong</span>
-                          </button>
-                        )}
-                        {example && (
-                          <button
-                            type="button"
-                            aria-expanded={openExtra === "example"}
-                            onClick={() =>
-                              setOpenExtras((prev) => ({
-                                ...prev,
-                                [recipe.id]:
-                                  openExtra === "example" ? undefined : "example",
-                              }))
-                            }
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
-                          >
-                            <FileText className="h-3.5 w-3.5" />
-                            <span>See an example</span>
-                          </button>
-                        )}
-                      </div>
-                      {openExtra && (
-                        <div className="mt-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
-                          {openExtra === "trouble" && (
-                            <TroubleshootingList notes={troubleshooting} />
-                          )}
-                          {openExtra === "example" && example && (
-                            <ExamplePanel example={example} />
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  )}
+                  <RenameLabels
+                    texts={[...steps, recipe.tagline, recipe.safetyCheck]}
+                  />
 
                   {/* Companion Critique / Gate Skills */}
                   {recipe.companionSkillSlugs.length > 0 && (
-                    <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
+                    <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-xs">
                       <span className="inline-flex items-center gap-1 font-medium text-[var(--ink-muted)]">
                         <Sparkles className="h-3 w-3 text-[var(--accent-ochre)]" />
                         Pair with:
@@ -353,13 +747,85 @@ export function WorkRecipes({
                     </div>
                   )}
 
-                  {/* 1–2 Featured Videos (Synced with progress state) */}
+                  {/* Practice files, sample output, and troubleshooting */}
+                  {(recipePracticeFiles.length > 0 ||
+                    example ||
+                    troubleshooting.length > 0) && (
+                    <div className="mt-4 space-y-2.5">
+                      {recipePracticeFiles.length > 0 && (
+                        <PracticeFileLinks files={recipePracticeFiles} />
+                      )}
+
+                      {(example || troubleshooting.length > 0) && (
+                        <div className="flex flex-wrap gap-2">
+                          {example && (
+                            <button
+                              type="button"
+                              aria-expanded={openExtra === "example"}
+                              onClick={() =>
+                                setOpenExtras((prev) => ({
+                                  ...prev,
+                                  [recipe.id]:
+                                    prev[recipe.id] === "example"
+                                      ? undefined
+                                      : "example",
+                                }))
+                              }
+                              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                                openExtra === "example"
+                                  ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
+                                  : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                              }`}
+                            >
+                              <FileText className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                              <span>See a finished example</span>
+                            </button>
+                          )}
+
+                          {troubleshooting.length > 0 && (
+                            <button
+                              type="button"
+                              aria-expanded={openExtra === "trouble"}
+                              onClick={() =>
+                                setOpenExtras((prev) => ({
+                                  ...prev,
+                                  [recipe.id]:
+                                    prev[recipe.id] === "trouble"
+                                      ? undefined
+                                      : "trouble",
+                                }))
+                              }
+                              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                                openExtra === "trouble"
+                                  ? "border-[var(--accent-terracotta)] bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta-dark)]"
+                                  : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+                              }`}
+                            >
+                              <LifeBuoy className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+                              <span>
+                                When it goes wrong ({troubleshooting.length})
+                              </span>
+                            </button>
+                          )}
+                        </div>
+                      )}
+
+                      {openExtra === "example" && example && (
+                        <ExamplePanel example={example} />
+                      )}
+                      {openExtra === "trouble" && troubleshooting.length > 0 && (
+                        <TroubleshootingList notes={troubleshooting} />
+                      )}
+                    </div>
+                  )}
+
+                  {/* 1–2 Featured Videos */}
                   {featuredVideos.length > 0 && (
-                    <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+                    <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
                       <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                        Featured walkthrough{featuredVideos.length > 1 ? "s" : ""}
+                        Video walkthrough{featuredVideos.length > 1 ? "s" : ""}
                       </p>
-                      <ul className="mt-2 space-y-2">
+                      <ul className="mt-2 space-y-2.5">
                         {featuredVideos.map((vid) => {
                           const watched = watchedResourceIds.includes(vid.id);
                           return (
@@ -371,7 +837,7 @@ export function WorkRecipes({
                                 href={vid.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group flex items-start gap-2 text-[var(--ink-primary)] hover:text-[var(--accent-teal-dark)]"
+                                className="group flex items-start gap-2.5 text-[var(--ink-primary)] hover:text-[var(--accent-teal-dark)]"
                               >
                                 <ResourceRowMedia resource={vid} />
                                 <span>
@@ -404,7 +870,7 @@ export function WorkRecipes({
                   )}
                 </div>
 
-                {/* Matching Skill + Safety Check + Next-Level Path D Hook */}
+                {/* Matching Skill + Safety Check */}
                 <div className="mt-5 space-y-3 border-t border-[var(--border-subtle)] pt-4">
                   {matchingSkill && (
                     <div className="flex flex-wrap items-center gap-2">
@@ -414,7 +880,7 @@ export function WorkRecipes({
                         className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                           isCopied
                             ? "bg-[var(--safety-green-ink)] text-white"
-                            : "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
+                            : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
                         }`}
                       >
                         {isCopied ? (
@@ -424,8 +890,8 @@ export function WorkRecipes({
                           </>
                         ) : (
                           <>
-                            <Copy className="h-3.5 w-3.5" />
-                            <span>Copy {matchingSkill.slug}</span>
+                            <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+                            <span>Copy {matchingSkill.slug} prompt</span>
                           </>
                         )}
                       </button>
@@ -448,8 +914,8 @@ export function WorkRecipes({
                       className="flex w-full items-center justify-between rounded-xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)] px-3.5 py-2.5 text-left text-xs font-semibold text-[var(--accent-teal-dark)] transition-colors hover:bg-[var(--bg-sage-tint)]/80"
                     >
                       <span>
-                        Want the full step-by-step path to build, secure &amp;
-                        publish an app? Open Path D
+                        Want the full video path on building &amp; shipping an
+                        app? Open Path D
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0" />
                     </button>

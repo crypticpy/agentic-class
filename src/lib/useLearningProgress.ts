@@ -13,6 +13,8 @@ export interface LearningProgressState {
   completedLessonIds: string[];
   watchedResourceIds: string[];
   completedStages: number[];
+  /** Checked screens on /build-an-app. */
+  completedAppSteps: string[];
   /** Checked recipe steps, keyed by `${recipeId}:${mode}` → step indexes. */
   recipeStepChecks: Record<string, number[]>;
   /** Learner's own notes, keyed by lesson id. */
@@ -28,6 +30,7 @@ const DEFAULT_STATE: LearningProgressState = {
   completedLessonIds: [],
   watchedResourceIds: [],
   completedStages: [],
+  completedAppSteps: [],
   recipeStepChecks: {},
   lessonNotes: {},
   selfCheckAnswers: {},
@@ -54,6 +57,9 @@ export function normalizeProgress(input: unknown): LearningProgressState {
       : [],
     completedStages: Array.isArray(parsed.completedStages)
       ? parsed.completedStages
+      : [],
+    completedAppSteps: Array.isArray(parsed.completedAppSteps)
+      ? parsed.completedAppSteps
       : [],
     recipeStepChecks: isPlainObject(parsed.recipeStepChecks)
       ? parsed.recipeStepChecks
@@ -186,6 +192,21 @@ export function useLearningProgress() {
     [persist]
   );
 
+  const toggleAppStep = useCallback(
+    (stepId: string) => {
+      persist((prev) => {
+        const exists = prev.completedAppSteps.includes(stepId);
+        return {
+          ...prev,
+          completedAppSteps: exists
+            ? prev.completedAppSteps.filter((id) => id !== stepId)
+            : [...prev.completedAppSteps, stepId],
+        };
+      });
+    },
+    [persist]
+  );
+
   const toggleRecipeStep = useCallback(
     (recipeId: string, mode: "base" | "cowork", stepIndex: number) => {
       persist((prev) => {
@@ -262,6 +283,7 @@ export function useLearningProgress() {
     toggleLesson,
     toggleWatchedResource,
     toggleStage,
+    toggleAppStep,
     toggleRecipeStep,
     setLessonNote,
     setSelfCheckAnswer,

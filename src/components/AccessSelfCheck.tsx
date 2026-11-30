@@ -49,7 +49,7 @@ export function AccessSelfCheck({
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-            Section 1 · Start Here
+            Track 1 · Step 1 of 4 · Start Here
           </p>
           <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
             Check what tools you have today

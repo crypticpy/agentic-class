@@ -115,6 +115,10 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
 
   return (
     <SiteFrame
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Guided Learning Paths" },
+      ]}
       progressState={state}
       hydrated={hydrated}
       totalLessons={totalLessons}

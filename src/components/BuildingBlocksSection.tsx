@@ -33,16 +33,16 @@ export function BuildingBlocksSection({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-              Section 3 · Mental Models
+              Track 1 · Step 3 of 4 · Mental Models
             </p>
             <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
               Beginner&apos;s Guide to Modern Building Blocks
             </h2>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
-              AI tools throw around six common buzzwords—<em>Prompt</em>,{" "}
+              AI tools use six terms you will hear often: <em>Prompt</em>,{" "}
               <em>Skill</em>, <em>Connector</em>, <em>MCP</em>, <em>Plugin</em>,
-              and <em>Orchestrator</em>. Underneath the jargon, they work like
-              everyday office checklists, keycards, plugs, and a human reviewer.
+              and <em>Orchestrator</em>. Each one maps to something familiar:
+              checklists, keycards, plugs, and a human reviewer.
             </p>
           </div>
           <button

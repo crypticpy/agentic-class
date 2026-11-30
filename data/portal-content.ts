@@ -163,7 +163,7 @@ export const SAFETY_ZONES: SafetyZone[] = [
       "Internal SOPs, draft budgets, non-public project plans, meeting notes",
       "Internal team metrics without personal names or IDs"
     ],
-    rule: "Use only inside your organization's licensed/protected AI environment—never paste into personal accounts."
+    rule: "Use only inside your organization's licensed, protected AI environment. Never paste into personal accounts."
   },
   {
     level: "red",
@@ -188,7 +188,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
       "Answer 5 quick intake questions: goal, audience, deadline, inputs, and 'what good looks like'.",
       "Save the resulting Project_Brief.md so every future chat shares the same ground truth."
     ],
-    feedbackLoop: "Review the Project Brief before moving on—fixing a vague goal here prevents wasted drafts later.",
+    feedbackLoop: "Review the Project Brief before moving on. Fixing a vague goal now prevents wasted drafts later.",
     relatedSkillSlug: "project-scaffolder"
   },
   {
@@ -251,7 +251,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     whatYouDo: [
       "Paste or load your Project Brief, verified facts, and critique notes.",
       "Tell AI: 'Do not draft the final deliverable yet. Ask up to 3 clarifying questions and propose a numbered plan.'",
-      "Approve or adjust the plan—this single habit catches misunderstandings before AI generates a full draft."
+      "Approve or adjust the plan. This single habit catches misunderstandings before AI generates a full draft."
     ],
     feedbackLoop: "Human sign-off is mandatory here before moving from planning to execution.",
     relatedSkillSlug: "plan-before-build"
@@ -266,7 +266,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
       "Verify all numbers, dates, links, and policy claims against your original sources (run Strategy or Design Critic as a final pass).",
       "If you'll repeat this task next month, run the Skill Packager to save your winning steps as a clean SKILL.md file."
     ],
-    feedbackLoop: "Keep the human in the final chair—you own accuracy, tone, and final sign-off.",
+    feedbackLoop: "Keep yourself in the final reviewer's chair. You own the accuracy, tone, and final sign-off.",
     relatedSkillSlug: "skill-packager"
   }
 ];

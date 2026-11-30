@@ -107,7 +107,7 @@ export function SkillsInventory({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-              Section 4 · Starter Skills
+              Toolkit · Starter Skills
             </p>
             <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
               {skills.length} Copy-Paste Prompts &amp; Downloadable{" "}
@@ -117,15 +117,16 @@ export function SkillsInventory({
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
               {prefersDownload ? (
                 <>
-                  Since you selected a Paid Suite or Cowork tier,{" "}
-                  <strong>Download SKILL.md</strong> is highlighted first—or use{" "}
-                  <strong>Copy as Prompt</strong> anytime in plain chat.
+                  Since you picked a Paid Suite or Cowork tier,{" "}
+                  <strong>Download SKILL.md</strong> is highlighted first. You
+                  can also click <strong>Copy as Prompt</strong> anytime in
+                  plain chat.
                 </>
               ) : (
                 <>
-                  Since you selected Base Chat or Notebooks,{" "}
-                  <strong>Copy as Prompt</strong> is highlighted first—and when
-                  you upgrade later, every card also downloads as a portable{" "}
+                  Since you picked Base Chat or Notebooks,{" "}
+                  <strong>Copy as Prompt</strong> is highlighted first. Whenever
+                  you upgrade, every card also downloads as a portable{" "}
                   <a
                     href="https://agentskills.io/specification"
                     target="_blank"

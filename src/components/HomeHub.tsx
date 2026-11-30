@@ -48,9 +48,9 @@ export function HomeHub({ data }: HomeHubProps) {
                   </h1>
 
                   <p className="mt-5 text-lg leading-relaxed text-[var(--ink-secondary)]">
-                    A calm, plain-English playbook for moving from one-off chat
-                    prompts to structured workplace projects—and then taking the
-                    next step into building your first real app.
+                    A practical guide to using AI for real office projects, from
+                    team checklists and dashboards to building your first small
+                    web app.
                   </p>
 
                   {/* Primary Entry Actions */}
@@ -118,8 +118,8 @@ export function HomeHub({ data }: HomeHubProps) {
                   Where would you like to start?
                 </h2>
                 <p className="mt-2.5 text-sm text-[var(--ink-secondary)]">
-                  Every chapter is bookmarkable and walks you forward screen by
-                  screen—with zero login required.
+                  Every chapter has its own bookmarkable link and walks you
+                  forward one screen at a time, with no login required.
                 </p>
               </div>
 
@@ -140,9 +140,9 @@ export function HomeHub({ data }: HomeHubProps) {
                       Master AI Projects
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      Start here if you want a calm, reliable method for
-                      everyday office deliverables—dashboards, training packs,
-                      flyers, and scoped internal specs.
+                      Start here for a simple, repeatable routine for everyday
+                      deliverables: dashboards, training handouts, event flyers,
+                      and scoped app plans.
                     </p>
 
                     <ul className="mt-4 space-y-1.5 text-xs text-[var(--ink-muted)]">

@@ -149,7 +149,7 @@ export function LearningLibrary({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-              Section 6 · Self-Paced Learning &amp; Video Library
+              Self-Paced · Guided Learning Paths
             </p>
             <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
               Guided Learning Paths &amp; Vetted Videos

@@ -2,13 +2,19 @@
 
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, GraduationCap } from "lucide-react";
+import { ArrowRight, ChevronRight, GraduationCap } from "lucide-react";
 import type { LearningProgressState } from "@/lib/useLearningProgress";
 import { HeaderNav } from "./HeaderNav";
 import { BuzzwordDrawer } from "./BuzzwordDrawer";
 
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
 interface SiteFrameProps {
   children: (controls: { openTranslator: (term?: string) => void }) => ReactNode;
+  breadcrumbs?: BreadcrumbItem[];
   progressState?: LearningProgressState;
   hydrated?: boolean;
   totalLessons?: number;
@@ -22,6 +28,7 @@ interface SiteFrameProps {
 
 export function SiteFrame({
   children,
+  breadcrumbs,
   progressState,
   hydrated = false,
   totalLessons = 24,
@@ -37,26 +44,83 @@ export function SiteFrame({
 
   const completedLessons = progressState?.completedLessonIds.length ?? 0;
   const completedStages = progressState?.completedStages ?? [];
-  const setupDone = completedStages.includes(0);
+  const completedAppSteps = progressState?.completedAppSteps ?? [];
   const stagesDone = completedStages.filter((n) => n > 0).length;
   const hasSavedProgress =
-    hydrated && (completedLessons > 0 || completedStages.length > 0);
+    hydrated &&
+    (completedLessons > 0 ||
+      completedStages.length > 0 ||
+      completedAppSteps.length > 0);
 
   return (
     <>
       <div className="screen-root flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-        <HeaderNav onOpenTranslator={openTranslator} />
+        <HeaderNav
+          onOpenTranslator={openTranslator}
+          completedLessonsCount={hydrated ? completedLessons : 0}
+          totalLessonsCount={totalLessons}
+        />
 
+        {/* Breadcrumb Context Strip */}
+        {breadcrumbs && breadcrumbs.length > 0 && (
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/35">
+            <nav
+              aria-label="Breadcrumb"
+              className="mx-auto flex max-w-5xl flex-wrap items-center gap-1.5 px-4 py-2 text-xs text-[var(--ink-muted)] sm:px-6"
+            >
+              {breadcrumbs.map((crumb, idx) => {
+                const isLast = idx === breadcrumbs.length - 1;
+                return (
+                  <span key={`${crumb.label}-${idx}`} className="inline-flex items-center gap-1.5">
+                    {idx > 0 && <ChevronRight className="h-3 w-3 text-[var(--ink-muted)]" />}
+                    {crumb.href && !isLast ? (
+                      <Link
+                        href={crumb.href}
+                        className="font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-terracotta)] hover:underline"
+                      >
+                        {crumb.label}
+                      </Link>
+                    ) : (
+                      <span
+                        className={
+                          isLast
+                            ? "font-semibold text-[var(--ink-primary)]"
+                            : "text-[var(--ink-secondary)]"
+                        }
+                        aria-current={isLast ? "page" : undefined}
+                      >
+                        {crumb.label}
+                      </span>
+                    )}
+                  </span>
+                );
+              })}
+            </nav>
+          </div>
+        )}
+
+        {/* Returning-Learner Progress Bar */}
         {hasSavedProgress && (
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]">
             <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
               <span className="inline-flex items-center gap-2 font-medium text-[var(--accent-teal-dark)]">
                 <GraduationCap className="h-4 w-4 shrink-0" />
                 <span>
-                  Saved progress: <strong>{completedLessons}</strong> of{" "}
-                  {totalLessons} guided lessons &amp;{" "}
-                  <strong>{stagesDone}</strong> of 6 playbook stages checked
-                  {setupDone ? " (plus Stage 0)" : ""}.
+                  Your progress: <strong>{completedLessons}</strong>/{totalLessons}{" "}
+                  lessons
+                  {stagesDone > 0 && (
+                    <>
+                      {" · "}
+                      <strong>{stagesDone}</strong>/6 project stages
+                    </>
+                  )}
+                  {completedAppSteps.length > 0 && (
+                    <>
+                      {" · "}
+                      <strong>{completedAppSteps.length}</strong>/5 app-builder
+                      screens
+                    </>
+                  )}
                 </span>
               </span>
               <Link

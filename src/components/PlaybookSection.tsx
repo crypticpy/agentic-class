@@ -76,14 +76,15 @@ export function PlaybookSection({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-              Section 2 · The Method
+              Track 1 · Step 2 of 4 · The Method
             </p>
             <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
               The 6-Stage AI Project Playbook
             </h2>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
-              Great AI work isn&apos;t magic wording—it&apos;s a calm, repeatable
-              sequence with built-in checkpoints. Begin with{" "}
+              Good results with AI rarely come from a clever one-line prompt.
+              They come from a simple routine where you check the work as you
+              go. Start with{" "}
               <strong className="font-semibold text-[var(--ink-primary)]">
                 Stage 0 Setup
               </strong>{" "}

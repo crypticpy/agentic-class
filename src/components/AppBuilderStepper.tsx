@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -18,6 +18,7 @@ import {
   Layers,
   ShieldCheck,
   Sparkles,
+  ThumbsUp,
   Wrench,
 } from "lucide-react";
 import {
@@ -28,8 +29,9 @@ import {
   SAFETY_GEAR_ITEMS,
 } from "@data/app-dev-guide";
 import type { PortalData } from "@/lib/portalData";
-import type { ResourceItem } from "@/lib/types";
+import type { LearningLesson, ResourceItem } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
+import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
 import { LessonVideo } from "./video";
@@ -69,9 +71,24 @@ const STEPS = [
 
 type StepId = (typeof STEPS)[number]["id"];
 
+const INITIAL_EQUIPMENT = [
+  { id: "EQ-01", name: "Projector Kit A", status: "Available" as "Available" | "Checked Out", holder: "" },
+  { id: "EQ-02", name: "Wireless Mic Set", status: "Checked Out" as "Available" | "Checked Out", holder: "Alex M." },
+  { id: "EQ-03", name: "Folding Canopy #2", status: "Available" as "Available" | "Checked Out", holder: "" },
+];
+
+const INITIAL_IDEAS = [
+  { id: "L-1", topic: "Excel Copilot in 15 Minutes", tag: "Data", votes: 14 },
+  { id: "L-2", topic: "Accessible Flyers Fast", tag: "Design", votes: 9 },
+  { id: "L-3", topic: "Turning SOPs into Job Aids", tag: "Training", votes: 11 },
+];
+
 export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
   const [stepId, setStepId] = useState<StepId>("artifact-vs-app");
-  const [selectedEnv, setSelectedEnv] = useState<"cloud" | "local">("cloud");
+  // Quick-picker state on Screen 2
+  const [canInstall, setCanInstall] = useState<"yes" | "no">("no");
+  const [usedGit, setUsedGit] = useState<"yes" | "no">("no");
+  // Example App Lab state on Screen 4
   const [activeExampleId, setActiveExampleId] = useState<
     "equipment-signout" | "lunch-and-learn"
   >("equipment-signout");
@@ -79,13 +96,30 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
   const [activeBuildStep, setActiveBuildStep] = useState<number>(1);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [playingVideoId, setPlayingVideoId] = useState<string | null>(null);
+  // Live interactive mini-preview state
+  const [demoEquipment, setDemoEquipment] = useState(INITIAL_EQUIPMENT);
+  const [demoIdeas, setDemoIdeas] = useState(INITIAL_IDEAS);
 
-  const { state, hydrated, toggleWatchedResource } = useLearningProgress();
+  const { state, hydrated, toggleWatchedResource, toggleAppStep } =
+    useLearningProgress();
 
   const totalLessons = data.paths.reduce(
     (sum, p) => sum + p.modules.reduce((ms, m) => ms + m.lessons.length, 0),
     0
   );
+
+  // Pull matching lesson guidance (watchFor / skipNote) from Guided Paths
+  const lessonByResourceId = useMemo(() => {
+    const map = new Map<string, LearningLesson>();
+    for (const p of data.paths) {
+      for (const m of p.modules) {
+        for (const l of m.lessons) {
+          map.set(l.resourceId, l);
+        }
+      }
+    }
+    return map;
+  }, [data.paths]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -112,9 +146,15 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
   }
 
   const activeIndex = STEPS.findIndex((s) => s.id === stepId);
+  const currentStep = STEPS[activeIndex] ?? STEPS[0];
   const prevStep = activeIndex > 0 ? STEPS[activeIndex - 1] : null;
   const nextStep =
     activeIndex < STEPS.length - 1 ? STEPS[activeIndex + 1] : null;
+  const pct = Math.round(((activeIndex + 1) / STEPS.length) * 100);
+  const isCurrentScreenDone = state.completedAppSteps.includes(stepId);
+
+  const recommendedEnv: "cloud" | "local" =
+    canInstall === "no" || usedGit === "no" ? "cloud" : "local";
 
   const activeExample =
     EXAMPLE_APPS.find((e) => e.id === activeExampleId) ?? EXAMPLE_APPS[0];
@@ -132,58 +172,97 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
 
   return (
     <SiteFrame
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Build an App", href: "/build-an-app" },
+        { label: currentStep.short },
+      ]}
       progressState={state}
       hydrated={hydrated}
       totalLessons={totalLessons}
     >
       {({ openTranslator }) => (
         <div>
-          {/* Focused Top Stepper Rail */}
+          {/* Focused Top Stepper Rail with Progress Bar */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-                    Track 2 · Beyond Artifacts: Build Your First Real App
+                    Track 2 · Build Your First Real App
                   </p>
                   <p className="text-xs text-[var(--ink-muted)]">
-                    Screen {activeIndex + 1} of {STEPS.length} · Plain-English
-                    guide for non-engineers stepping up from chat &amp;
-                    artifacts
+                    Screen {activeIndex + 1} of {STEPS.length} ·{" "}
+                    {state.completedAppSteps.length} of {STEPS.length} checked
+                    off
                   </p>
                 </div>
-                <Link
-                  href="/skills?skill=first-app-coach"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
-                >
-                  <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
-                  <span>Get first-app-coach SKILL.md</span>
-                </Link>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleAppStep(stepId)}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                      isCurrentScreenDone
+                        ? "bg-[var(--safety-green-ink)] text-white"
+                        : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                    }`}
+                  >
+                    <Check className="h-3.5 w-3.5" />
+                    <span>
+                      {isCurrentScreenDone
+                        ? "Screen checked off"
+                        : "Mark screen done"}
+                    </span>
+                  </button>
+
+                  <Link
+                    href="/skills?skill=first-app-coach"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+                  >
+                    <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+                    <span>first-app-coach SKILL.md</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-warm-tint)]">
+                <div
+                  className="h-full rounded-full bg-[var(--accent-teal)] transition-all duration-300"
+                  style={{ width: `${pct}%` }}
+                />
               </div>
 
               <div
                 role="tablist"
+                onKeyDown={onTabListKeyDown}
                 aria-label="Build an App screens"
                 className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"
               >
-                {STEPS.map((step, idx) => {
+                {STEPS.map((step) => {
                   const active = step.id === stepId;
+                  const done = state.completedAppSteps.includes(step.id);
                   return (
                     <button
                       key={step.id}
                       type="button"
                       role="tab"
                       aria-selected={active}
+                      tabIndex={active ? 0 : -1}
                       onClick={() => goToStep(step.id)}
-                      className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all ${
+                      className={`flex items-center justify-between gap-1 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all ${
                         active
                           ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)] ring-1 ring-[var(--accent-teal)]"
-                          : idx < activeIndex
-                            ? "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--border-strong)]"
-                            : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]"
                       }`}
                     >
-                      {step.short}
+                      <span>{step.short}</span>
+                      {done && (
+                        <Check
+                          className="h-3.5 w-3.5 shrink-0 text-[var(--safety-green-ink)]"
+                          aria-label="Completed"
+                        />
+                      )}
                     </button>
                   );
                 })}
@@ -197,18 +276,18 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
               <div className="mx-auto max-w-5xl px-4 sm:px-6">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                    Screen 1 of 5 · The Mental Leap
+                    Screen 1 of 5 · What Changes
                   </p>
                   <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                    What changes when you go from an AI Artifact to a real app?
+                    Going from an AI Artifact to a real app
                   </h1>
                   <p className="mt-3 text-base text-[var(--ink-secondary)]">
-                    If you&apos;ve ever generated an interactive tool inside a{" "}
+                    If you have ever built a quick tool inside a{" "}
                     <strong>Claude Artifact</strong> or{" "}
-                    <strong>ChatGPT Canvas</strong>, you&apos;ve already built a
-                    prototype. Moving to a real app simply adds four everyday
-                    foundations so people can bookmark it, save real updates,
-                    and never lose progress.
+                    <strong>ChatGPT Canvas</strong>, you already know how it
+                    feels to direct AI. Moving from a single-file preview to a
+                    real app adds four straightforward pieces so teammates can
+                    bookmark it, save real updates, and rely on it next week.
                   </p>
                 </div>
 
@@ -217,28 +296,28 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                   {[
                     {
                       num: "01",
-                      title: "A Real Project Folder",
-                      body: "Instead of one giant chat reply, your app splits cleanly into readable files (screens, sample data, settings).",
+                      title: "A Project Folder",
+                      body: "Instead of one long chat reply, your app splits into separate files for screens, sample data, and settings.",
                     },
                     {
                       num: "02",
                       title: "Save Points (Git)",
-                      body: "Snapshot your app every time it works so you can rewind in 10 seconds if a later AI edit breaks a button.",
+                      body: "Save a snapshot every time the app works. If a later AI edit breaks a button, you rewind in seconds.",
                     },
                     {
                       num: "03",
                       title: "A Place for Data",
-                      body: "Decide intentionally between browser storage (solo practice), Microsoft Lists/Sheets, or a real database.",
+                      body: "Pick where entries live: browser storage for solo testing, Microsoft Lists/Sheets, or a database table.",
                     },
                     {
                       num: "04",
-                      title: "A Shareable Address",
-                      body: "Publish to a clean HTTPS link (like Vercel) that teammates can open on a laptop or phone—no chat account needed.",
+                      title: "A Shareable Link",
+                      body: "Publish to a normal HTTPS link (like Vercel) that anyone can open on a laptop or phone.",
                     },
                   ].map((card) => (
                     <div key={card.num} className="editorial-card p-5">
                       <span className="font-mono text-xs font-semibold text-[var(--accent-terracotta)]">
-                        Layer {card.num}
+                        Piece {card.num}
                       </span>
                       <h2 className="mt-1.5 text-lg font-semibold text-[var(--ink-primary)]">
                         {card.title}
@@ -305,47 +384,112 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
 
                 <div className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]/70 p-5 text-sm text-[var(--ink-primary)]">
                   <strong className="font-semibold text-[var(--accent-teal-dark)]">
-                    Good news:
+                    You still don&apos;t have to write code by hand.
                   </strong>{" "}
-                  You still don&apos;t need to write code by hand. Everything
-                  you practiced in Track 1—writing a clear{" "}
+                  The same habits from Track 1 (a short{" "}
                   <code className="font-mono text-xs">Project_Brief.md</code>,
-                  using Green dummy data, and approving a Plan-Before-Build—is
-                  the exact superpower that makes AI coding tools succeed.
+                  fake practice rows, and checking the plan before building) are
+                  what keep AI coding tools on track.
                 </div>
               </div>
             </section>
           )}
 
-          {/* SCREEN 2: Local Machine vs. Cloud Sessions */}
+          {/* SCREEN 2: Local Machine vs. Cloud Sessions + Interactive 2-Click Picker */}
           {stepId === "local-vs-cloud" && (
             <section className="animate-editorial-in py-12 sm:py-16">
               <div className="mx-auto max-w-5xl px-4 sm:px-6">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-                    Screen 2 of 5 · Choosing Your Workspace
+                    Screen 2 of 5 · Where You Build
                   </p>
                   <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
                     Local Machine vs. Cloud Sessions
                   </h1>
                   <p className="mt-3 text-base text-[var(--ink-secondary)]">
-                    Before building an app, pick <em>where</em> the code will
-                    live and run. Both options work with AI—your best starting
-                    point mostly depends on whether you&apos;re on a locked-down
-                    work laptop or your own computer.
+                    Before creating files, decide where your project will live.
+                    Answer two quick questions below and we&apos;ll highlight
+                    the easiest place for you to start.
                   </p>
                 </div>
 
-                {/* Interactive Recommendation Selector */}
-                <div className="mt-7 grid gap-4 md:grid-cols-2">
+                {/* 2-Question Quick Picker */}
+                <div className="mt-6 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
+                    Quick Picker (2 clicks)
+                  </p>
+                  <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <p className="text-xs font-semibold text-[var(--ink-primary)]">
+                        1. Can you install software on this computer?
+                      </p>
+                      <div className="mt-2 flex gap-2">
+                        {[
+                          { val: "no" as const, label: "No (work laptop / unsure)" },
+                          { val: "yes" as const, label: "Yes (personal / admin)" },
+                        ].map((opt) => (
+                          <button
+                            key={opt.val}
+                            type="button"
+                            onClick={() => setCanInstall(opt.val)}
+                            className={`flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                              canInstall === opt.val
+                                ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
+                                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-semibold text-[var(--ink-primary)]">
+                        2. Have you used Git or a terminal before?
+                      </p>
+                      <div className="mt-2 flex gap-2">
+                        {[
+                          { val: "no" as const, label: "Not yet" },
+                          { val: "yes" as const, label: "Yes, a little" },
+                        ].map((opt) => (
+                          <button
+                            key={opt.val}
+                            type="button"
+                            onClick={() => setUsedGit(opt.val)}
+                            className={`flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                              usedGit === opt.val
+                                ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
+                                : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="mt-4 rounded-xl bg-[var(--bg-warm-tint)]/70 px-4 py-3 text-xs text-[var(--ink-primary)]">
+                    <strong className="font-semibold text-[var(--accent-teal-dark)]">
+                      Best place for you to start:
+                    </strong>{" "}
+                    {recommendedEnv === "cloud"
+                      ? "Start with a Cloud Session (Lovable, Replit Agent, or GitHub Codespaces). Everything runs in your browser with zero installs, so you can focus on building your first prototype."
+                      : "You're ready for a Local Workspace (Cursor, Claude Code, or Antigravity) inside a dedicated AI-Projects/ folder. You'll own the files directly and push straight to GitHub and Vercel."}
+                  </p>
+                </div>
+
+                {/* Comparison Cards */}
+                <div className="mt-6 grid gap-4 md:grid-cols-2">
                   {ENVIRONMENT_OPTIONS.map((env) => {
-                    const selected = env.id === selectedEnv;
+                    const isRecommended = env.id === recommendedEnv;
                     const Icon = env.id === "cloud" ? Cloud : Laptop;
                     return (
                       <div
                         key={env.id}
                         className={`editorial-card flex flex-col justify-between p-6 transition-all ${
-                          selected
+                          isRecommended
                             ? "border-[var(--accent-teal)] ring-1 ring-[var(--accent-teal)]"
                             : ""
                         }`}
@@ -355,17 +499,11 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-sage-tint)] text-[var(--accent-teal)]">
                               <Icon className="h-5 w-5" />
                             </span>
-                            <button
-                              type="button"
-                              onClick={() => setSelectedEnv(env.id)}
-                              className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                                selected
-                                  ? "bg-[var(--accent-teal)] text-white"
-                                  : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
-                              }`}
-                            >
-                              {selected ? "Selected Path" : "Compare"}
-                            </button>
+                            {isRecommended && (
+                              <span className="rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white">
+                                Best Fit For You
+                              </span>
+                            )}
                           </div>
 
                           <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
@@ -383,7 +521,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
 
                           <div className="mt-4 space-y-2">
                             <p className="text-xs font-semibold uppercase tracking-wide text-[var(--safety-green-ink)]">
-                              What feels great
+                              Why people like it
                             </p>
                             <ul className="space-y-1.5 text-xs text-[var(--ink-primary)]">
                               {env.pros.map((pro) => (
@@ -397,7 +535,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
 
                           <div className="mt-4 space-y-2">
                             <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                              Trade-offs to know
+                              Things to keep in mind
                             </p>
                             <ul className="space-y-1.5 text-xs text-[var(--ink-secondary)]">
                               {env.tradeoffs.map((t) => (
@@ -409,27 +547,13 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
 
                         <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/70 p-3.5 text-xs text-[var(--ink-primary)]">
                           <strong className="font-semibold">
-                            Work-laptop tip:
+                            Work-laptop note:
                           </strong>{" "}
                           {env.workLaptopNote}
                         </div>
                       </div>
                     );
                   })}
-                </div>
-
-                <div className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-sm text-[var(--ink-secondary)]">
-                  <strong className="font-semibold text-[var(--ink-primary)]">
-                    Recommended progression for beginners:
-                  </strong>{" "}
-                  Try your first tiny app in a{" "}
-                  <strong>Cloud Sandbox</strong> (like Lovable, Replit, or
-                  GitHub Codespaces) using Green dummy data so you feel the flow
-                  in 15 minutes with zero installs. Once you want total
-                  ownership and custom{" "}
-                  <code className="font-mono text-xs">SKILL.md</code> workflows,
-                  move to a <strong>Local Sandbox Folder</strong> in Cursor,
-                  Claude Code, or Antigravity.
                 </div>
               </div>
             </section>
@@ -442,17 +566,15 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div className="max-w-2xl">
                     <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                      Screen 3 of 5 · Plain-English Safety Gear
+                      Screen 3 of 5 · Safety Gear
                     </p>
                     <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
                       Git, Virtual Environments &amp; Sandboxes
                     </h1>
                     <p className="mt-3 text-base text-[var(--ink-secondary)]">
-                      Developers throw these three words around constantly.
-                      Underneath the jargon, they are simply your{" "}
-                      <strong>Undo Button</strong>, your{" "}
-                      <strong>Separate Toolboxes</strong>, and your{" "}
-                      <strong>Safe Practice Room</strong>.
+                      The names sound technical, but each one solves an ordinary
+                      problem: undoing mistakes, keeping projects from breaking
+                      each other, and testing in a safe space.
                     </p>
                   </div>
                   <button
@@ -460,7 +582,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     onClick={() => openTranslator("Virtual Environment")}
                     className="text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4"
                   >
-                    See these in Buzzword Translator →
+                    Open in Buzzword Translator →
                   </button>
                 </div>
 
@@ -481,7 +603,6 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                   </figcaption>
                 </figure>
 
-                {/* 3 Plain-English Deep Cards */}
                 <div className="mt-7 grid gap-5 lg:grid-cols-3">
                   {SAFETY_GEAR_ITEMS.map((item, idx) => {
                     const Icon =
@@ -511,7 +632,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
 
                           <p className="mt-3 text-xs leading-relaxed text-[var(--ink-muted)]">
                             <strong className="font-semibold text-[var(--ink-primary)]">
-                              Why it protects you:
+                              Why it matters:
                             </strong>{" "}
                             {item.whyItMatters}
                           </p>
@@ -519,7 +640,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
 
                         <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-xs text-[var(--ink-primary)]">
                           <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
-                            1-line starter habit:
+                            Habit to keep:
                           </strong>{" "}
                           {item.starterHabit}
                         </div>
@@ -531,7 +652,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
             </section>
           )}
 
-          {/* SCREEN 4: Interactive Example App Lab (BOTH Starter Apps!) */}
+          {/* SCREEN 4: Interactive Example App Lab (BOTH Starter Apps + Live Mini-Preview!) */}
           {stepId === "example-apps" && (
             <section className="animate-editorial-in py-12 sm:py-16">
               <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -540,19 +661,20 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     Screen 4 of 5 · Interactive Example App Lab
                   </p>
                   <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                    Look Inside Two Real Starter Apps
+                    Look inside two real starter apps
                   </h1>
                   <p className="mt-3 text-base text-[var(--ink-secondary)]">
-                    Switch between both everyday workplace examples below. Click
-                    the files inside the project folder to see what each one
-                    does, step through the 5-part build loop, and copy a
-                    ready-made coach prompt to build it yourself.
+                    Pick either example below. Try the live mini-preview, click
+                    through the files inside the project folder to see what each
+                    one does, and copy the starter coach prompt when you want to
+                    build your own version.
                   </p>
                 </div>
 
-                {/* App Switcher: Team Equipment Sign-Out vs. Lunch-and-Learn Idea Board */}
+                {/* App Switcher */}
                 <div
                   role="tablist"
+                  onKeyDown={onTabListKeyDown}
                   aria-label="Choose an example starter app"
                   className="mt-6 grid gap-3 sm:grid-cols-2"
                 >
@@ -564,6 +686,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                         type="button"
                         role="tab"
                         aria-selected={active}
+                        tabIndex={active ? 0 : -1}
                         onClick={() => {
                           setActiveExampleId(app.id);
                           setSelectedFileIndex(0);
@@ -579,7 +702,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                           <span className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
                             {app.title}
                           </span>
-                          <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
+                          <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-teal-dark)]">
                             {app.timeEstimate}
                           </span>
                         </div>
@@ -591,7 +714,6 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                   })}
                 </div>
 
-                {/* Active Example Header & Practice Downloads */}
                 <div className="editorial-card mt-5 p-6">
                   <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
                     <div>
@@ -626,12 +748,134 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     </div>
                   </div>
 
+                  {/* LIVE CLICKABLE MINI-PREVIEW */}
+                  <div className="mt-5 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-canvas)] p-4 sm:p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                          Try the finished preview (what src/app/page.tsx draws)
+                        </p>
+                        <p className="text-xs text-[var(--ink-muted)]">
+                          Click the buttons below to see how a tiny v1 app feels
+                          to use.
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-[var(--safety-green-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--safety-green-ink)]">
+                        Fake sample data
+                      </span>
+                    </div>
+
+                    {activeExample.id === "equipment-signout" ? (
+                      <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
+                        {demoEquipment.map((eq) => {
+                          const available = eq.status === "Available";
+                          return (
+                            <div
+                              key={eq.id}
+                              className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5"
+                            >
+                              <div>
+                                <div className="flex items-center justify-between gap-1">
+                                  <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                                    {eq.id}
+                                  </span>
+                                  <span
+                                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                      available
+                                        ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                                        : "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)]"
+                                    }`}
+                                  >
+                                    {eq.status}
+                                  </span>
+                                </div>
+                                <p className="mt-1.5 text-sm font-semibold text-[var(--ink-primary)]">
+                                  {eq.name}
+                                </p>
+                                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                                  {available
+                                    ? "Ready in storage closet"
+                                    : `Held by ${eq.holder}`}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setDemoEquipment((prev) =>
+                                    prev.map((item) =>
+                                      item.id === eq.id
+                                        ? available
+                                          ? {
+                                              ...item,
+                                              status: "Checked Out",
+                                              holder: "You (Demo)",
+                                            }
+                                          : {
+                                              ...item,
+                                              status: "Available",
+                                              holder: "",
+                                            }
+                                        : item
+                                    )
+                                  )
+                                }
+                                className={`mt-3 w-full rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                                  available
+                                    ? "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
+                                    : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                                }`}
+                              >
+                                {available ? "Check Out" : "Mark Returned"}
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
+                        {[...demoIdeas]
+                          .sort((a, b) => b.votes - a.votes)
+                          .map((idea) => (
+                            <div
+                              key={idea.id}
+                              className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5"
+                            >
+                              <div>
+                                <span className="rounded-full bg-[var(--bg-warm-tint)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
+                                  {idea.tag}
+                                </span>
+                                <p className="mt-2 text-sm font-semibold text-[var(--ink-primary)]">
+                                  {idea.topic}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setDemoIdeas((prev) =>
+                                    prev.map((item) =>
+                                      item.id === idea.id
+                                        ? { ...item, votes: item.votes + 1 }
+                                        : item
+                                    )
+                                  )
+                                }
+                                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                              >
+                                <ThumbsUp className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                                <span>Upvote ({idea.votes})</span>
+                              </button>
+                            </div>
+                          ))}
+                      </div>
+                    )}
+                  </div>
+
                   {/* Interactive Clickable File Tree Explorer */}
-                  <div className="mt-5">
+                  <div className="mt-6">
                     <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--ink-primary)]">
                       <FolderOpen className="h-4 w-4 text-[var(--accent-terracotta)]" />
                       <span>
-                        1. Click around the Project Folder (What does each file
+                        1. Click around the Project Folder (what does each file
                         do?)
                       </span>
                     </h3>
@@ -665,14 +909,14 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                           <code className="font-mono text-sm font-semibold text-[var(--ink-primary)]">
                             {activeFile.path}
                           </code>
-                          <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
+                          <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-terracotta-dark)]">
                             Touched by: {activeFile.owner}
                           </span>
                         </div>
                         <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                           {activeFile.plainEnglish}
                         </p>
-                        <pre className="mt-3 overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 font-mono text-[11px] leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap">
+                        <pre className="mt-3 overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 font-mono text-xs leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap">
                           {activeFile.previewSnippet}
                         </pre>
                       </div>
@@ -753,16 +997,16 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     </div>
                   </div>
 
-                  {/* Storage Guidance + 1-Click Build-With-Me Starter Prompt */}
+                  {/* Storage Guidance + 1-Click Starter Prompt */}
                   <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/75 p-5 sm:flex-row sm:items-center">
                     <div className="max-w-xl">
                       <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                        Ready to try {activeExample.title} yourself?
+                        Ready to build {activeExample.title} yourself?
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
                         Paste this starter prompt into Cursor, Claude Code,
-                        Antigravity, Lovable, or Replit—it coaches you one
-                        checkpoint at a time.{" "}
+                        Antigravity, Lovable, or Replit. It pauses after each
+                        checkpoint so you stay in control.{" "}
                         <span className="text-[var(--ink-secondary)]">
                           ({activeExample.storageRecommendation})
                         </span>
@@ -810,7 +1054,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
             </section>
           )}
 
-          {/* SCREEN 5: Watchable Next-Level App-Builder Videos */}
+          {/* SCREEN 5: Watchable Next-Level App-Builder Videos (With Path D watchFor & skipNote!) */}
           {stepId === "videos" && (
             <section className="animate-editorial-in py-12 sm:py-16">
               <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -820,13 +1064,13 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                       Screen 5 of 5 · Learn On Your Own
                     </p>
                     <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                      Vetted App-Builder Walkthroughs
+                      App-Builder Walkthrough Videos
                     </h1>
                     <p className="mt-3 text-base text-[var(--ink-secondary)]">
-                      Watch right here on the page or on YouTube—covering AI
-                      coding workspaces, GitHub Codespaces, Git in 12 minutes,
-                      Virtual Environments, Supabase, Security, Debugging,
-                      Vercel, and Power Automate.
+                      Watch right here on the page or open on YouTube. Each pick
+                      covers one real building block: AI workspaces, GitHub
+                      Codespaces, Git, Virtual Environments, Supabase, security,
+                      debugging, Vercel, and Power Automate.
                     </p>
                   </div>
 
@@ -835,7 +1079,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
                   >
                     <GraduationCap className="h-4 w-4" />
-                    <span>Open Path D (with Quizzes &amp; Notes)</span>
+                    <span>Open Path D (Quizzes &amp; Notes)</span>
                   </Link>
                 </div>
 
@@ -844,6 +1088,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     const ytId = getYouTubeId(vid.url);
                     const watched = state.watchedResourceIds.includes(vid.id);
                     const isPlaying = playingVideoId === vid.id;
+                    const lessonMeta = lessonByResourceId.get(vid.id);
 
                     return (
                       <article
@@ -889,6 +1134,27 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                           <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
                             {vid.why}
                           </p>
+
+                          {/* Surface Path D curated "Watch for" & "Skip" notes */}
+                          {lessonMeta?.watchFor &&
+                            lessonMeta.watchFor.length > 0 && (
+                              <div className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs">
+                                <p className="font-semibold text-[var(--ink-primary)]">
+                                  Watch for:
+                                </p>
+                                <ul className="mt-1 space-y-1 text-[var(--ink-secondary)]">
+                                  {lessonMeta.watchFor.slice(0, 2).map((w) => (
+                                    <li key={w}>• {w}</li>
+                                  ))}
+                                </ul>
+                                {lessonMeta.skipNote && (
+                                  <p className="mt-1.5 text-[11px] text-[var(--ink-muted)]">
+                                    <strong>Okay to skip:</strong>{" "}
+                                    {lessonMeta.skipNote}
+                                  </p>
+                                )}
+                              </div>
+                            )}
                         </div>
                       </article>
                     );
@@ -923,7 +1189,10 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
               {nextStep ? (
                 <button
                   type="button"
-                  onClick={() => goToStep(nextStep.id)}
+                  onClick={() => {
+                    if (!isCurrentScreenDone) toggleAppStep(stepId);
+                    goToStep(nextStep.id);
+                  }}
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-teal)] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
                 >
                   <span>Next: {nextStep.title}</span>
@@ -934,7 +1203,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                   href="/learn?path=path-next-level-app"
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-terracotta)] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
                 >
-                  <span>Track Your Progress in Path D</span>
+                  <span>Continue in Path D (with Self-Checks)</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               )}

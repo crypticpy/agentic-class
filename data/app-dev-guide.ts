@@ -87,9 +87,9 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     bestWhen:
       "You're on a locked-down work computer, don't want to install developer tools, or want an instant preview link in 5 minutes.",
     pros: [
-      "Zero local setup—Node, Python, Git, and previews are already pre-wired in your browser.",
+      "Zero local setup. Node, Python, Git, and live previews are already wired in your browser.",
       "Runs inside an isolated cloud container, so a broken experiment can never affect your laptop.",
-      "Easy to share a live preview URL with a teammate right away.",
+      "Easy to share a live preview link with a teammate right away.",
     ],
     tradeoffs: [
       "Requires an internet connection and follows the platform's usage or free-tier limits.",
@@ -106,13 +106,13 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     bestWhen:
       "You want full ownership of your files in your own folder, zero platform ceilings, and direct GitHub + Vercel deploys.",
     pros: [
-      "Files sit in one clean folder on your computer (e.g., Projects/my-first-app)—you own 100% of the code.",
-      "Works with any AI assistant, custom SKILL.md files, and direct GitHub/Vercel workflows.",
-      "You can build and test privately on localhost before pushing anything online.",
+      "Files sit in one folder on your computer (for example, Projects/my-first-app), so you own the code directly.",
+      "Works with any AI assistant, custom SKILL.md files, and direct GitHub or Vercel deploys.",
+      "You can build and test privately on localhost before publishing anything online.",
     ],
     tradeoffs: [
       "Requires a one-time install of Node.js (or Python) and Git on your computer.",
-      "Always open only one dedicated AI-Projects/ folder—never grant an agent access to your entire Desktop or Documents.",
+      "Open only one dedicated AI-Projects/ folder. Never give an agent access to your entire Desktop or Documents.",
     ],
     workLaptopNote:
       "Great on a personal Mac/PC at home or an IT-approved developer workstation at the office.",
@@ -127,7 +127,7 @@ export const SAFETY_GEAR_ITEMS: SafetyGearItem[] = [
     everydayAnalogy:
       "Like Track Changes + video game save points. Every time your app works, you save a named checkpoint ('Working v1'). If AI edit #4 breaks the screen, you rewind cleanly instead of starting over.",
     whyItMatters:
-      "AI coding tools sometimes fix one button while accidentally breaking another. Git turns panic into a 10-second undo, and GitHub keeps a safe cloud backup of your work.",
+      "AI coding tools sometimes fix one button while accidentally breaking another. Git gives you a quick undo, and GitHub keeps a safe cloud backup of your work.",
     starterHabit:
       "Before asking AI for any big new feature, say: 'Save a Git commit of our working version first.'",
   },
@@ -136,11 +136,11 @@ export const SAFETY_GEAR_ITEMS: SafetyGearItem[] = [
     term: "Virtual Environments (.venv / node_modules)",
     plainName: "Separate Project Toolboxes",
     everydayAnalogy:
-      "Imagine keeping one giant shared toolbox for baking, bike repair, and woodworking—updating one tool breaks another hobby. A virtual environment gives each app its own private, isolated box of add-on packages.",
+      "Imagine keeping one giant shared toolbox for baking, bike repair, and woodworking. Updating one tool can break another hobby. A virtual environment gives each app its own private box of add-on packages.",
     whyItMatters:
       "Modern apps rely on small helper libraries. Keeping each project's dependencies inside its own folder (.venv for Python, node_modules for JavaScript/Next.js) stops Project B from breaking Project A.",
     starterHabit:
-      "Never manually copy or email node_modules or .venv folders—your package.json or requirements.txt shopping list rebuilds them automatically.",
+      "Never manually copy or email node_modules or .venv folders. Your package.json or requirements.txt list rebuilds them automatically.",
   },
   {
     id: "sandbox",
