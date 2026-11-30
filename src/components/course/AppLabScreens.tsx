@@ -16,7 +16,6 @@ import {
   Layers,
   MessageSquare,
   ShieldCheck,
-  Sparkles,
   ThumbsUp,
 } from "lucide-react";
 import {
@@ -182,20 +181,6 @@ export function ArtifactVsAppScreen() {
 }
 
 export function WhereYouBuildScreen() {
-  const [buildGoal, setBuildGoal] = useState<"first-prototype" | "host-bigger">(
-    "first-prototype"
-  );
-  const [deviceType, setDeviceType] = useState<"work-laptop" | "personal">(
-    "work-laptop"
-  );
-
-  const recommendedEnv: "primary-ai" | "hosted-builder" | "local" =
-    buildGoal === "first-prototype"
-      ? "primary-ai"
-      : deviceType === "work-laptop"
-        ? "hosted-builder"
-        : "local";
-
   return (
     <div className="space-y-6">
       <div className="max-w-3xl">
@@ -210,97 +195,26 @@ export function WhereYouBuildScreen() {
           or Lovable. Start by building your first small prototype right inside{" "}
           <strong>Gemini</strong> (Canvas builds in its main panel),{" "}
           <strong>Claude</strong> (Artifacts), or <strong>ChatGPT</strong>{" "}
-          (Canvas). Explore hosted browser builders later when you
-          want to practice hosting a live link on your own, and save local
-          coding tools like Claude Code or Codex for a personal computer.
+          (Canvas). Explore hosted browser builders later when you want to
+          practice hosting a live link on your own, and save local coding tools
+          like Claude Code or Codex for a personal computer.
         </p>
       </div>
 
-      {/* 2-Question Quick Picker */}
-      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
-          Quick Picker (2 clicks)
-        </p>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2">
-          <div>
-            <p className="text-xs font-semibold text-[var(--ink-primary)]">
-              1. What are you trying to do right now?
-            </p>
-            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-              {[
-                {
-                  val: "first-prototype" as const,
-                  label: "Build my first small prototype",
-                },
-                {
-                  val: "host-bigger" as const,
-                  label: "Host a live practice link / build bigger",
-                },
-              ].map((opt) => (
-                <button
-                  key={opt.val}
-                  type="button"
-                  onClick={() => setBuildGoal(opt.val)}
-                  className={`flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
-                    buildGoal === opt.val
-                      ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold text-[var(--ink-primary)]">
-              2. What computer are you using?
-            </p>
-            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-              {[
-                {
-                  val: "work-laptop" as const,
-                  label: "City work laptop (installs blocked)",
-                },
-                {
-                  val: "personal" as const,
-                  label: "Personal laptop (okay installing)",
-                },
-              ].map((opt) => (
-                <button
-                  key={opt.val}
-                  type="button"
-                  onClick={() => setDeviceType(opt.val)}
-                  className={`flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
-                    deviceType === opt.val
-                      ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <p className="mt-4 rounded-xl bg-[var(--bg-warm-tint)]/70 px-4 py-3 text-xs leading-relaxed text-[var(--ink-primary)]">
-          <strong className="font-semibold text-[var(--accent-teal-dark)]">
-            Best place for you to start:
-          </strong>{" "}
-          {recommendedEnv === "primary-ai"
-            ? "Start inside a browser chat tool you already know with zero installs: Gemini Canvas (builds right in its main panel), Claude Artifacts, or ChatGPT Canvas (or Copilot Studio if IT provides it). Stick to made-up sample data."
-            : recommendedEnv === "hosted-builder"
-              ? "Because managed work laptops block local coding installs, explore Replit or Lovable on your own (personal account, made-up sample data only, from a personal computer at home if your city firewall blocks them). Screen 4.7 walks through setup for both."
-              : "You can build directly on your personal computer with Claude Code, OpenAI Codex, Cursor, or Antigravity inside one dedicated AI-Projects folder, or use Replit or Lovable if you want a browser workspace with zero local setup."}
-        </p>
+      {/* Plain-English progression banner — no fake branching picker */}
+      <div className="rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/75 px-5 py-3.5 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-sm">
+        <strong className="font-semibold text-[var(--accent-teal-dark)]">
+          Everyone follows the same screens next:
+        </strong>{" "}
+        Start with <strong>Stage 1</strong> below (the AI chat you already use).
+        Stages 2 and 3 are optional add-ons—you&apos;ll see where they fit
+        around Screen 4.7 if you ever want to publish a personal practice link.
       </div>
 
       {/* 3 Progressive Path Cards */}
       <div className="grid gap-4 lg:grid-cols-3">
         {ENVIRONMENT_OPTIONS.map((env) => {
-          const isRecommended = env.id === recommendedEnv;
+          const isStartHere = env.id === "primary-ai";
           const Icon =
             env.id === "primary-ai"
               ? MessageSquare
@@ -310,8 +224,8 @@ export function WhereYouBuildScreen() {
           return (
             <div
               key={env.id}
-              className={`editorial-card flex flex-col justify-between p-5 sm:p-6 transition-all ${
-                isRecommended
+              className={`editorial-card flex flex-col justify-between p-5 sm:p-6 ${
+                isStartHere
                   ? "border-[var(--accent-teal)] ring-1 ring-[var(--accent-teal)]"
                   : ""
               }`}
@@ -323,12 +237,12 @@ export function WhereYouBuildScreen() {
                   </span>
                   <span
                     className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                      isRecommended
+                      isStartHere
                         ? "bg-[var(--accent-teal)] text-white"
                         : "bg-[var(--bg-warm-tint)] text-[var(--ink-secondary)]"
                     }`}
                   >
-                    {isRecommended ? "Best Fit Now" : env.stageLabel}
+                    {env.stageLabel}
                   </span>
                 </div>
 
@@ -577,8 +491,6 @@ export function StarterAppLabScreen({
   const [activeExampleId, setActiveExampleId] = useState<
     "equipment-signout" | "lunch-and-learn"
   >("equipment-signout");
-  const [selectedFileIndex, setSelectedFileIndex] = useState<number>(0);
-  const [activeBuildStep, setActiveBuildStep] = useState<number>(1);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [demoEquipment, setDemoEquipment] = useState(INITIAL_EQUIPMENT);
   const [demoIdeas, setDemoIdeas] = useState(INITIAL_IDEAS);
@@ -593,29 +505,24 @@ export function StarterAppLabScreen({
 
   const activeExample =
     EXAMPLE_APPS.find((e) => e.id === activeExampleId) ?? EXAMPLE_APPS[0];
-  const activeFile =
-    activeExample.files[selectedFileIndex] ?? activeExample.files[0];
-  const currentLoopStep =
-    activeExample.buildSteps.find((s) => s.step === activeBuildStep) ??
-    activeExample.buildSteps[0];
 
   return (
     <div className="space-y-6">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-          Part 4 · Screen 4.3 · Interactive Starter App Lab
+          Part 4 · Screen 4.3 · See What You&apos;re Building
         </p>
         <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
-          Look inside two real starter apps
+          Preview two starter apps &amp; the files behind them
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-          Pick either Cedar Hollow example below. Click around the live
-          mini-preview, inspect the files inside the project folder to see what
-          each one does, and walk through the 5-step conversational build loop.
+          Before you plan and build your own prototype in Screens 4.5–4.10, try
+          a finished Cedar Hollow mini-app below and skim the plain-English list
+          of the files that make it work.
         </p>
       </div>
 
-      {/* App Switcher */}
+      {/* Compact Example Toggle */}
       <div
         role="tablist"
         onKeyDown={onTabListKeyDown}
@@ -631,11 +538,7 @@ export function StarterAppLabScreen({
               role="tab"
               aria-selected={active}
               tabIndex={active ? 0 : -1}
-              onClick={() => {
-                setActiveExampleId(app.id);
-                setSelectedFileIndex(0);
-                setActiveBuildStep(1);
-              }}
+              onClick={() => setActiveExampleId(app.id)}
               className={`rounded-2xl border p-4 text-left transition-all ${
                 active
                   ? "border-[var(--accent-terracotta)] bg-[var(--bg-surface)] shadow-sm ring-1 ring-[var(--accent-terracotta)]"
@@ -660,13 +563,16 @@ export function StarterAppLabScreen({
 
       <div className="editorial-card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-          <div>
+          <div className="max-w-2xl">
             <p className="text-xs font-semibold text-[var(--ink-muted)]">
               Replaces: {activeExample.replaces}
             </p>
             <h3 className="mt-1 text-2xl font-semibold text-[var(--ink-primary)]">
               {activeExample.title}
             </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+              {activeExample.workplaceScenario}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -692,46 +598,17 @@ export function StarterAppLabScreen({
           </div>
         </div>
 
-        {/* Workplace Story + Why Conversation Beats One-Shot Prompting */}
-        <div className="mt-5 grid gap-3.5 lg:grid-cols-12">
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/65 p-4 lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-              The Cedar Hollow Scenario
-            </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-primary)]">
-              {activeExample.workplaceScenario}
-            </p>
-          </div>
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-xs">
-              <p className="font-semibold text-[var(--ink-muted)]">
-                If you just type one prompt in chat
-              </p>
-              <p className="mt-1 leading-relaxed text-[var(--ink-secondary)]">
-                {activeExample.whyConversationBeatsOneShot.oneShot}
-              </p>
-            </div>
-            <div className="rounded-xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/75 p-3.5 text-xs">
-              <p className="font-semibold text-[var(--accent-teal-dark)]">
-                The conversational loop (Set scene → Plan → Polish)
-              </p>
-              <p className="mt-1 leading-relaxed text-[var(--ink-primary)]">
-                {activeExample.whyConversationBeatsOneShot.conversationWay}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* LIVE CLICKABLE MINI-PREVIEW */}
+        {/* 1. LIVE CLICKABLE PREVIEW */}
         <div className="mt-5 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-canvas)] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                Try the finished preview (what the main screen file draws)
+                Live preview — click a button to see how a small first version
+                feels
               </p>
               <p className="text-xs text-[var(--ink-muted)]">
-                Click the buttons below to see how a small first-version app
-                feels to use.
+                Everything here runs on made-up sample data right in your
+                browser.
               </p>
             </div>
             <span className="rounded-full bg-[var(--safety-green-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--safety-green-ink)]">
@@ -844,153 +721,56 @@ export function StarterAppLabScreen({
           )}
         </div>
 
-        {/* Interactive Clickable File Tree Explorer */}
+        {/* 2. FLAT, SCANNABLE LIST OF FILES INSIDE THE PROJECT FOLDER */}
         <div className="mt-6">
           <h4 className="flex items-center gap-2 text-base font-semibold text-[var(--ink-primary)]">
             <FolderOpen className="h-4 w-4 text-[var(--accent-terracotta)]" />
-            <span>
-              1. Click around the Project Folder (what does each file do?)
-            </span>
+            <span>What sits inside this app&apos;s project folder</span>
           </h4>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            File names vary by builder, so yours may differ a little.
+            You never have to write code by hand—you write the plain-English
+            brief and supply sample data, and AI maintains the rest. (Exact file
+            names vary by builder.)
           </p>
 
-          <div className="mt-3 grid gap-4 lg:grid-cols-12">
-            <div className="space-y-1.5 lg:col-span-5">
-              {activeExample.files.map((node, index) => {
-                const selected = index === selectedFileIndex;
-                return (
-                  <button
-                    key={node.path}
-                    type="button"
-                    onClick={() => setSelectedFileIndex(index)}
-                    className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors ${
-                      selected
-                        ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] font-semibold text-[var(--accent-teal-dark)]"
-                        : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--border-strong)]"
-                    }`}
-                  >
-                    <span className="font-mono">{node.path}</span>
-                    <span className="text-[11px] font-normal text-[var(--ink-muted)]">
-                      {node.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 lg:col-span-7">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <code className="font-mono text-sm font-semibold text-[var(--ink-primary)]">
-                  {activeFile.path}
-                </code>
-                <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-terracotta-dark)]">
-                  Touched by: {activeFile.owner}
-                </span>
-              </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {activeFile.plainEnglish}
-              </p>
-              <pre className="mt-3 overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 font-mono text-xs leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap">
-                {activeFile.previewSnippet}
-              </pre>
-            </div>
-          </div>
-        </div>
-
-        {/* Interactive 5-Step Build Loop */}
-        <div className="mt-7 border-t border-[var(--border-subtle)] pt-6">
-          <h4 className="flex items-center gap-2 text-base font-semibold text-[var(--ink-primary)]">
-            <Sparkles className="h-4 w-4 text-[var(--accent-ochre)]" />
-            <span>
-              2. Walk through the 5-Step Build Loop (Set Scene &amp; Plan →
-              Build → Save Point → Iterate → Polish &amp; Safety Check)
-            </span>
-          </h4>
-
-          <div className="mt-3 flex flex-wrap gap-2">
-            {activeExample.buildSteps.map((s) => {
-              const active = s.step === activeBuildStep;
-              return (
-                <button
-                  key={s.step}
-                  type="button"
-                  onClick={() => setActiveBuildStep(s.step)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                    active
-                      ? "bg-[var(--accent-terracotta)] text-white"
-                      : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                  }`}
-                >
-                  Step {s.step}: {s.title.split(" (")[0]}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h5 className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-                Step {currentLoopStep.step}: {currentLoopStep.title}
-              </h5>
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopy(
-                    `step-${activeExample.id}-${currentLoopStep.step}`,
-                    currentLoopStep.promptExample
-                  )
-                }
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          <ul className="mt-3 divide-y divide-[var(--border-subtle)] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+            {activeExample.files.map((node) => (
+              <li
+                key={node.path}
+                className="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
               >
-                {copiedKey ===
-                `step-${activeExample.id}-${currentLoopStep.step}` ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
-                    <span>Copied step prompt!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>Copy this step&apos;s prompt</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            <p className="mt-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/65 px-3 py-2 text-xs leading-relaxed text-[var(--ink-primary)]">
-              <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
-                Why we do this step:
-              </strong>{" "}
-              {currentLoopStep.whyThisStepMatters}
-            </p>
-
-            <p className="mt-2.5 text-sm text-[var(--ink-secondary)]">
-              {currentLoopStep.whatHappens}
-            </p>
-
-            <blockquote className="mt-3 rounded-lg border-l-4 border-[var(--accent-teal)] bg-[var(--bg-surface)] p-3 text-xs italic text-[var(--ink-primary)]">
-              &ldquo;{currentLoopStep.promptExample}&rdquo;
-            </blockquote>
-
-            <p className="mt-3 text-xs font-medium text-[var(--safety-yellow-ink)]">
-              Safety check: {currentLoopStep.safetyNote}
-            </p>
-          </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <code className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
+                      {node.path}
+                    </code>
+                    <span className="text-xs font-medium text-[var(--accent-teal-dark)]">
+                      ({node.label})
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    {node.plainEnglish}
+                  </p>
+                </div>
+                <span className="w-fit shrink-0 rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
+                  Touched by: {node.owner}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Storage Guidance + 1-Click Starter Prompt */}
+        {/* 3. CLEAN HANDOFF TO THE NORMAL COURSE NEXT BUTTON */}
         <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/75 p-5 sm:flex-row sm:items-center">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-              Ready to build {activeExample.title} yourself?
+              How you&apos;ll build your own version next
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
-              Start by pasting this prompt into Gemini Canvas, Claude
-              Artifacts, or ChatGPT Canvas—or into Replit or Lovable
-              if you are exploring hosted practice builders on your own. It
-              pauses after each checkpoint so you stay in control.{" "}
+              Click <strong>Next</strong> below to keep moving in order—Screens{" "}
+              <strong>4.4 through 4.10</strong> walk you step by step through
+              folders, your 1-page app plan, building your first prototype, save
+              points, data storage, and the safety check.{" "}
               <span className="text-[var(--ink-secondary)]">
                 ({activeExample.storageRecommendation})
               </span>

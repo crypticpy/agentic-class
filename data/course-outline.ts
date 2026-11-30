@@ -236,8 +236,8 @@ export const COURSE_PARTS: CoursePartDef[] = [
       {
         id: "example-apps",
         partId: "part-4",
-        shortLabel: "4.3 Starter App Lab",
-        title: "Interactive Starter App Lab (Sign-Out & Idea Board)",
+        shortLabel: "4.3 Starter App Preview",
+        title: "Preview Two Starter Apps & Their Files",
         kind: "app-starter-lab",
         progressStepKey: "example-apps",
       },
