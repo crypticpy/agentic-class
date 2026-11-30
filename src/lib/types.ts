@@ -147,9 +147,19 @@ export interface PlatformMap {
   capabilities: Partial<Record<CapabilityId, PlatformCapability>>;
 }
 
+export interface LessonGuideVisual {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface LessonGuideStep {
   title: string;
+  /** 1 crisp sentence explaining WHY we are doing this step before asking the learner to act. */
+  why?: string;
   detail: string;
+  /** Optional inline teaching diagram shown right inside the step. */
+  visual?: LessonGuideVisual;
   /** Exact text to paste into the AI, written to work on any platform. */
   prompt?: string;
   /** What the learner should see if the step worked. */

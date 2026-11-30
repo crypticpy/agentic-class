@@ -264,8 +264,11 @@ for (const learningPath of pathsJson.paths) {
         errors.push(`Lesson ${lesson.id} needs a step-by-step guide (goal, youNeed, 3+ steps, whyItMatters)`);
       } else {
         for (const step of guide.steps) {
-          if (!step.title || !step.detail) {
-            errors.push(`Lesson ${lesson.id} has a guide step without a title or detail`);
+          if (!step.title || !step.detail || !step.why) {
+            errors.push(`Lesson ${lesson.id} has a guide step without a title, why, or detail`);
+          }
+          if (step.visual?.src && !fs.existsSync(path.join(root, "public", step.visual.src))) {
+            errors.push(`Lesson ${lesson.id} references missing step visual: public${step.visual.src}`);
           }
           if (step.show === "skillPrompt" && !lesson.linkedSkillSlug) {
             errors.push(`Lesson ${lesson.id} shows a skill prompt in a step but has no linked skill`);
@@ -315,12 +318,15 @@ for (const res of resourcesJson.resources) {
 }
 
 // 5. Validate editorial images
-for (const img of [
+const editorialImages = [
   "hero-playbook.webp",
   "playbook-journey.webp",
   "building-blocks-visual.webp",
   "app-safety-gear.webp",
-]) {
+  "who-decides-diagram.webp",
+  "project-folder-anatomy.webp",
+];
+for (const img of editorialImages) {
   const imgPath = path.join(root, "public", "images", img);
   if (!fs.existsSync(imgPath)) {
     errors.push(`Missing image asset: ${imgPath}`);
@@ -335,5 +341,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), and 4 editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), and ${editorialImages.length} editorial visuals.`
 );

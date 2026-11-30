@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Check, Copy, Lightbulb, LifeBuoy, ListChecks, Target } from "lucide-react";
 import type {
   LessonGuide as LessonGuideData,
@@ -112,7 +113,35 @@ export function LessonGuide({
                   <p className="font-semibold text-[var(--ink-primary)]">
                     {step.title}
                   </p>
-                  <p className="text-[var(--ink-secondary)]">{step.detail}</p>
+                  {step.why && (
+                    <p className="mt-1 rounded-lg bg-[var(--bg-warm-tint)]/65 px-3 py-1.5 text-xs leading-relaxed text-[var(--ink-primary)]">
+                      <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
+                        Why this step:
+                      </strong>{" "}
+                      {step.why}
+                    </p>
+                  )}
+                  <p className="mt-1.5 text-[var(--ink-secondary)]">
+                    {step.detail}
+                  </p>
+
+                  {step.visual && (
+                    <figure className="mt-2.5 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-xs">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-[var(--bg-canvas)]">
+                        <Image
+                          src={step.visual.src}
+                          alt={step.visual.alt}
+                          fill
+                          className="object-contain"
+                        />
+                      </div>
+                      {step.visual.caption && (
+                        <figcaption className="px-2 pt-2 text-xs text-[var(--ink-muted)]">
+                          {step.visual.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  )}
 
                   {step.show === "skillPrompt" && linkedSkill && (
                     <button
