@@ -849,7 +849,7 @@ export function WorkRecipes({
                         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs">
                           <p className="inline-flex items-center gap-1 font-semibold text-[var(--ink-primary)]">
                             <Plug className="h-3.5 w-3.5 text-[var(--accent-ochre)]" />
-                            <span>3. Connect Tools &amp; Automate</span>
+                            <span>3. Connect Tools Next (Optional, IT-Approved)</span>
                           </p>
                           <p className="mt-1.5 leading-relaxed text-[var(--ink-secondary)]">
                             {recipe.scaleUp.connectToolsNext}
@@ -1308,11 +1308,6 @@ export function WorkRecipes({
                             ? "Green data practice"
                             : "Yellow work tool"}
                         </span>
-                        {recipe.annotatedPrompt && (
-                          <span className="rounded-full bg-[var(--bg-sage-tint)] px-2 py-0.5 text-[var(--accent-teal-dark)]">
-                            Prompt X-Ray
-                          </span>
-                        )}
                         {completedCount > 0 && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[var(--safety-green-ink)]">
                             <Check className="h-3 w-3" />

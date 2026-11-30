@@ -112,9 +112,9 @@ export interface RecipeItem {
   timeEstimate: string;
   bestFor: string;
   story: RecipeStoryIntro;
-  legoBlocks?: LegoBlockMeta;
-  annotatedPrompt?: AnnotatedPrompt;
-  scaleUp?: ScaleUpPath;
+  legoBlocks: LegoBlockMeta;
+  annotatedPrompt: AnnotatedPrompt;
+  scaleUp: ScaleUpPath;
   walkthroughSteps: RecipeWalkthroughStep[];
   matchingSkillSlug: string;
   companionSkillSlugs: string[];

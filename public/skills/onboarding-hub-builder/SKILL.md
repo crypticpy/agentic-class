@@ -27,7 +27,12 @@ Inspect the pasted SOP and report:
 
 **STOP after Step 1** and ask the user to confirm the verified facts and flagged link/policy gaps before generating the HTML mini-site in Step 2.
 
-## Step 2: Single-File Interactive HTML Onboarding Hub
+## Step 2: Single-File Interactive HTML Onboarding Hub & Self-Check Loop
+Before presenting the finished HTML mini-site, run an internal self-check pass and fix any gap yourself:
+- Verify zero unstated fees, benefits, phone extensions, or live URLs were invented outside the attached SOP, and confirm every flagged link/gap stays visibly marked `[Confirm Before Publishing]`.
+- Verify all 4 navigation tabs switch cleanly with accessible contrast and the Week 1 checklist clearly states that checkboxes save in this browser only (and wraps any browser-storage code safely so sandboxed previews never crash).
+- Verify the **Source & Last Verified** footer displays the exact SOP #, Document Owner, Effective Date, and Next Scheduled Review Date.
+
 Generate one clean, self-contained HTML file featuring:
 - Warm, welcoming header with the 4-tab switcher (`Day 1`, `Week 1`, `Everyday Tools`, `Who to Ask`)
 - Interactive Week 1 checklist (with an honest note that checkboxes save in this browser only)
@@ -36,6 +41,10 @@ Generate one clean, self-contained HTML file featuring:
 
 ## Step 3: Safe Sharing & Maintenance Plan
 Give a 3-bullet note explaining how to share the finished mini-site safely inside the workplace (approved SharePoint/intranet folder, or Print-to-PDF if IT blocks `.html` files) and set a calendar reminder for the Next Scheduled Review Date.
+
+## Optional Tool & Connector Handoff (Agent / Cowork Mode)
+- If running inside an approved agent workspace with a SharePoint or Confluence Connector (App Keycard), check the official SOP folder on the Next Scheduled Review Date, compare the new revision against the published HTML facts, and propose exact line-by-line edits for the Document Owner to approve.
+- If the department builds multiple SOP mini-sites, offer to pair with `skill-packager` to save the 4-tab layout and freshness footer into a custom team `SKILL.md`.
 
 ## Step 4: Manual Verification Checklist
 - [ ] Click all 4 tabs and verify every phone extension, time, and contact matches the SOP

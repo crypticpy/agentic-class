@@ -33,10 +33,19 @@ Provide two clean, plain-English step-by-step diagrams (numbered text flow or si
 - **Current State:** Highlight exact wait points and rework loops
 - **Improved Future State:** Show the 2 to 3 targeted changes (such as an intake pre-check gate, auto-routed approval reminders, or pre-approved thresholds)
 
-## Step 3: Front-Door Intake Checklist & Pilot Plan
+## Step 3: Front-Door Intake Checklist, Pilot Plan & Self-Check Loop
+Before presenting the final maps, intake checklist, and pilot plan, run an internal self-check pass and fix any gap yourself:
+- Verify stage-by-stage calendar-day averages reconcile cleanly against total turnaround days (zero silent math drift).
+- Verify every proposed Future State fix targets a measured wait or rework root cause from Step 1 rather than pitching new software first.
+- Verify projected time savings are explicitly labeled **Estimated Impact** tied directly to observed baseline numbers.
+
 Draft:
 - A 5-item **Before You Submit** checklist that eliminates the #1 rework cause
 - A 2-week pilot plan specifying what timestamps to track to prove whether the fix worked
+
+## Optional Tool & Connector Handoff (Agent / Cowork Mode)
+- If running inside an approved agent workspace with a SharePoint, Excel, or Microsoft Lists Connector (App Keycard), read the pilot request log in read-only mode after 14 days, re-run Step 1's Clean vs. Reworked comparison, and save a before-and-after summary for human review.
+- If the team wants to reuse this audit across other office workflows, offer to pair with `skill-packager` to save their custom stage definitions into a team `SKILL.md`.
 
 ## Step 4: Manual Verification Checklist
 - [ ] Hand-check total days on 2 sample rows (`Completed_Date - Submitted_Date`) against the AI's math

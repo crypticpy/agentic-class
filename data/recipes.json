@@ -201,7 +201,80 @@
         "label": "Go deeper in Part 4: Build an App",
         "href": "/learn?part=4"
       },
-      "level": 3
+      "level": 3,
+      "legoBlocks": {
+        "level": 3,
+        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "buildsOn": [
+          "Single-Owner & Version 1 Scope Lock (Level 1)",
+          "Clean Data Fields & Validation Rules (Level 2)"
+        ],
+        "newBlocks": [
+          "1-Page App Spec Before Building",
+          "3-Screen Boundary & Sample-Data Prototype",
+          "Automated Self-Check Loop & Security Gate"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 3 teaches you to scope, spec, prototype, and safety-check a small internal app like a pro.",
+        "starterPrompt": "Act as a practical internal-tools advisor helping me turn this messy shared tracking spreadsheet into a clean 1-page App Spec and clickable 3-screen prototype using made-up sample data only. First, inspect my sample columns and ask me 3 quick scoping questions about who enters items, who updates status, and where the final tool will live (such as Microsoft Lists, Power Apps, or a chat preview). Next, propose a plain-English executable plan locking our Version 1 boundary (3 core actions In Scope, everything else Out of Scope), clean data-table fields with validation rules, and max 3 screens (List View, Add/Edit Form, and Action View), and STOP for my approval. Once I say Approved, deliver the 1-page spec, a paste-ready build prompt (or single-file HTML prototype with sample rows only, zero logins, and clear local-only storage notice), and a 5-item Security and Privacy checklist. Before showing me the final output, self-check that zero extra screens or logins crept in, every required field has a clear validation rule, and zero real personal details (names, emails, IDs) or passwords appear anywhere.",
+        "highlights": [
+          {
+            "id": "internal-tools-advisor",
+            "label": "Internal-tools advisor + sample-data rule",
+            "exactText": "Act as a practical internal-tools advisor helping me turn this messy shared tracking spreadsheet into a clean 1-page App Spec and clickable 3-screen prototype using made-up sample data only.",
+            "tone": "terracotta",
+            "whyItIsHere": "Sets a realistic everyday-office scope (3 screens, sample rows only) instead of an enterprise software engineering project.",
+            "ifYouSkipIt": "Typing 'build me a checkout app' cold creates fake login walls, bloated dashboards, and exposes real names if you paste live rows.",
+            "reuseAnywhere": "Whenever prototyping an internal tracker or form, open with '1-page App Spec + 3-screen prototype using made-up sample data only.'"
+          },
+          {
+            "id": "scoping-interview",
+            "label": "Interview on roles & hosting home",
+            "exactText": "First, inspect my sample columns and ask me 3 quick scoping questions about who enters items, who updates status, and where the final tool will live (such as Microsoft Lists, Power Apps, or a chat preview).",
+            "tone": "teal",
+            "whyItIsHere": "Draws out the real human workflow and workplace hosting target before designing screens or forms.",
+            "ifYouSkipIt": "You build a pretty external prototype that your IT team cannot easily host or connect to Microsoft 365.",
+            "reuseAnywhere": "Always clarify 'who enters, who updates, and where it will live' before designing any internal app."
+          },
+          {
+            "id": "v1-spec-executable-plan",
+            "label": "Lock 3-screen v1 plan + STOP gate",
+            "exactText": "Next, propose a plain-English executable plan locking our Version 1 boundary (3 core actions In Scope, everything else Out of Scope), clean data-table fields with validation rules, and max 3 screens (List View, Add/Edit Form, and Action View), and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Locks down scope creep with an explicit Out-of-Scope list and structured field types before a single screen is built.",
+            "ifYouSkipIt": "AI invents notifications, user profiles, and admin analytics tabs you never asked for.",
+            "reuseAnywhere": "Protect every small app or tool build with 'Max 3 core actions In Scope, explicit Out of Scope list, and STOP for approval before building.'"
+          },
+          {
+            "id": "spec-prototype-safety",
+            "label": "Chain spec + prototype + safety gate",
+            "exactText": "Once I say Approved, deliver the 1-page spec, a paste-ready build prompt (or single-file HTML prototype with sample rows only, zero logins, and clear local-only storage notice), and a 5-item Security and Privacy checklist.",
+            "tone": "ochre",
+            "whyItIsHere": "Gives you both a clickable visual demo to show leadership/IT and the exact data-table spec IT needs to build the real production version safely.",
+            "ifYouSkipIt": "You show leadership a mystery prototype with no clear field list, export plan, or data-privacy guardrails.",
+            "reuseAnywhere": "Always bundle '1-Page Spec + Sample-Data Prototype + 5-Item Security & Export Checklist' before pitching a small app to IT or leadership."
+          },
+          {
+            "id": "app-self-check-loop",
+            "label": "Automated scope & safety self-check",
+            "exactText": "Before showing me the final output, self-check that zero extra screens or logins crept in, every required field has a clear validation rule, and zero real personal details (names, emails, IDs) or passwords appear anywhere.",
+            "tone": "teal",
+            "whyItIsHere": "Has AI audit its own spec and prototype for scope creep, missing field validation, and accidental sensitive data before presenting.",
+            "ifYouSkipIt": "A stray login screen or unvalidated free-text status box sneaks straight into the prototype.",
+            "reuseAnywhere": "Before previewing any generated app prototype, instruct AI to self-check screen count, field validation rules, and sample-data safety."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 3 SKILL.md (mini-app-spec) encodes the full Plan-Before-Build app architecture: Version 1 boundary discipline, field list & validation rules, max-3-screen layout rules, a built-in self-check loop, optional Connector (App Keycard) handoffs, and a mandatory 5-point Security & Privacy checklist."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Prototyping a supply reorder tracker, loaner-laptop log, or volunteer shift sign-in? Swap the sample columns and keep the exact 3-screen pattern (List View, Add/Edit Form, Mark Complete Action).",
+          "Ready to hand the approved spec to IT or build it inside Microsoft 365? Ask AI to translate your Data Table directly into Microsoft Lists column types and Power Apps screen names."
+        ],
+        "authorYourOwnSkill": "After building one mini-app spec, use Skill Packager to save your organization's approved hosting choices (such as Microsoft Lists / Power Apps) and IT security review questions into your own internal-app-spec SKILL.md.",
+        "connectToolsNext": "When moving from a browser prototype to a real shared office tool, connect your approved Data Table using IT-approved Microsoft Lists, SharePoint, or Power Automate Connectors (App Keycards) so live records stay inside your secure workplace Microsoft 365 account with proper permissions and backups."
+      }
     },
     {
       "id": "dashboard",
@@ -368,7 +441,80 @@
       "answerKeyFileIds": [
         "monthly-program-metrics-answer-key"
       ],
-      "level": 2
+      "level": 2,
+      "legoBlocks": {
+        "level": 2,
+        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "buildsOn": [
+          "Advise & Interview First (Level 1)",
+          "Audit Pause Gate (Level 1)"
+        ],
+        "newBlocks": [
+          "3-to-5 Decision KPI Methodology",
+          "Verifiable Excel Formulas (SUMIFS / COUNTIFS)",
+          "Verify Totals Before Writing Commentary"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 adds data methodology and live Excel tool rules on top of Level 1 habits.",
+        "starterPrompt": "Act as a practical analytics advisor helping me build a 1-screen leadership scorecard in Excel from this exported metrics table. Before calculating anything, audit the columns for messy data traps (subtotal rows mixed into raw records, text-formatted numbers, blank rows, or inconsistent dates) and ask me 2 quick questions about which decisions leadership needs to make in Monday's meeting. Limit the scorecard to 3 to 5 focused KPIs instead of a wall of charts, and write exact copy-paste Excel formulas (such as SUMIFS, COUNTIFS, or AVERAGEIFS) plus a 3-row visual layout plan. Show me your data-cleanup audit and proposed KPIs first and STOP for my approval. Once I verify the formulas against a manual grand total, draft a 4-sentence executive takeaway using only my confirmed numbers.",
+        "highlights": [
+          {
+            "id": "analytics-advisor",
+            "label": "Analytics advisor + 1-screen target",
+            "exactText": "Act as a practical analytics advisor helping me build a 1-screen leadership scorecard in Excel from this exported metrics table.",
+            "tone": "terracotta",
+            "whyItIsHere": "Names your exact tool (Excel) and sets a clear 1-screen ceiling so the output fits a 5-minute leadership briefing.",
+            "ifYouSkipIt": "AI recommends complex reporting software you do not have or designs a cramped 15-chart wall.",
+            "reuseAnywhere": "Always name both your real workplace tool ('in Excel', 'in PowerPoint') and the viewing constraint ('1-screen scorecard') up front."
+          },
+          {
+            "id": "data-audit-interview",
+            "label": "Audit CSV traps + audience interview",
+            "exactText": "Before calculating anything, audit the columns for messy data traps (subtotal rows mixed into raw records, text-formatted numbers, blank rows, or inconsistent dates) and ask me 2 quick questions about which decisions leadership needs to make in Monday's meeting.",
+            "tone": "teal",
+            "whyItIsHere": "Prevents silent double-counting and dropped rows before a single total is computed, while aligning metrics to real leadership decisions.",
+            "ifYouSkipIt": "A hidden subtotal row silently doubles your reported attendance or revenue right before a director meeting.",
+            "reuseAnywhere": "Whenever you paste or attach a spreadsheet export, require a 'Data Traps Audit' before any math begins."
+          },
+          {
+            "id": "kpi-focus-and-formulas",
+            "label": "KPI discipline + exact tool formulas",
+            "exactText": "Limit the scorecard to 3 to 5 focused KPIs instead of a wall of charts, and write exact copy-paste Excel formulas (such as SUMIFS, COUNTIFS, or AVERAGEIFS) plus a 3-row visual layout plan.",
+            "tone": "ochre",
+            "whyItIsHere": "Combines dashboard methodology (3 to 5 decision metrics) with real tool instructions (verifiable Excel formulas you control and audit yourself).",
+            "ifYouSkipIt": "AI prints hard-coded summary numbers you cannot refresh next month or verify in your spreadsheet.",
+            "reuseAnywhere": "Ask for 'copy-paste Excel formulas I can check in my own workbook' instead of letting chat compute numbers in its head."
+          },
+          {
+            "id": "audit-stop-gate",
+            "label": "Cleanup & KPI STOP gate",
+            "exactText": "Show me your data-cleanup audit and proposed KPIs first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Lets you fix dirty rows and agree on the 3 to 5 questions that matter before building formulas or charts.",
+            "ifYouSkipIt": "You waste time building formulas against uncleaned columns or metrics your director does not care about.",
+            "reuseAnywhere": "Always pause between 'inspect the raw table' and 'build the scorecard.'"
+          },
+          {
+            "id": "verify-before-narrative",
+            "label": "Verify math before writing commentary",
+            "exactText": "Once I verify the formulas against a manual grand total, draft a 4-sentence executive takeaway using only my confirmed numbers.",
+            "tone": "teal",
+            "whyItIsHere": "Separates calculation from storytelling so AI never writes confident executive prose around an unverified figure.",
+            "ifYouSkipIt": "AI writes a persuasive summary that contradicts your real spreadsheet total.",
+            "reuseAnywhere": "Never let AI draft executive commentary until you have confirmed at least one grand total by hand."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 2 SKILL.md (dashboard-kpi-builder) embeds the full 5-step dashboard methodology: raw-table hygiene rules, KPI card templates, 3-tier layout blueprint, mandatory Excel formula verification gate, and a fill-in-the-blank executive narrative."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Tracking monthly help-desk, sales, or facility metrics? Keep the 3-to-5 KPI cap and swap the middle-row charts to '12-month trend line + top 5 bottlenecks table.'",
+          "Want to refresh this every month without rebuilding formulas? Add 'Structure the formulas against an Excel Table (Ctrl+T) so pasting next month's rows updates every KPI automatically.'"
+        ],
+        "authorYourOwnSkill": "Once your director loves the 3-to-5 KPI layout, run Skill Packager to save your exact column headers, formula syntax, and 4-sentence Monday narrative into your own monthly-scorecard SKILL.md.",
+        "connectToolsNext": "When your organization enables Excel or SharePoint Connectors (App Keycards) in Copilot Cowork or an agent, the AI can open your monthly export folder, run the data-trap audit, refresh the scorecard checks, and stage a draft Monday brief for your verification."
+      }
     },
     {
       "id": "training",
@@ -530,7 +676,80 @@
         "grounded-workspace",
         "chat-upload"
       ],
-      "level": 2
+      "level": 2,
+      "legoBlocks": {
+        "level": 2,
+        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "buildsOn": [
+          "Advise & Interview First (Level 1)",
+          "Audit Pause Gate (Level 1)"
+        ],
+        "newBlocks": [
+          "Strict Source-Locked Grounding",
+          "Section Citations & Owner Clarification Flags",
+          "Scenario-Based Knowledge Checks"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 locks AI strictly to your official policy so zero invented steps sneak into staff training.",
+        "starterPrompt": "Act as an instructional design advisor helping me turn this official workplace policy into practical training materials for frontline staff. Rely strictly on the attached policy document without adding outside internet rules; cite the exact policy section number for every procedural step, and flag any ambiguous or missing rule as [Needs Subject-Matter Owner Clarification] instead of guessing. Before building the full pack, ask me 2 quick questions about who is taking this training and which tricky real-world situations trip them up most. Show me your section map and any clarification flags first and STOP for my approval. Once I approve, generate a scannable 1-page quick-reference job aid (max 7 to 9 active steps), a 6-to-8-slide outline with one clear idea per slide, and 5 realistic workplace scenario quiz questions with a section-cited answer key.",
+        "highlights": [
+          {
+            "id": "id-advisor-audience",
+            "label": "Instructional advisor + real learner",
+            "exactText": "Act as an instructional design advisor helping me turn this official workplace policy into practical training materials for frontline staff.",
+            "tone": "terracotta",
+            "whyItIsHere": "Brings practical adult-learning instincts (scannable checklists and real scenarios) tailored to busy frontline staff rather than dense legal paragraphs.",
+            "ifYouSkipIt": "AI rewrites the policy as another wall of passive prose that new staff still will not remember.",
+            "reuseAnywhere": "Whenever creating job aids, onboarding guides, or SOP walkthroughs, open with 'Act as an instructional design advisor creating practical training for [exact staff role].'"
+          },
+          {
+            "id": "strict-source-grounding",
+            "label": "Source-locked citations & gap flags",
+            "exactText": "Rely strictly on the attached policy document without adding outside internet rules; cite the exact policy section number for every procedural step, and flag any ambiguous or missing rule as [Needs Subject-Matter Owner Clarification] instead of guessing.",
+            "tone": "ochre",
+            "whyItIsHere": "Stops AI from blending your official policy with generic internet advice and creates a ready-made review list for your policy owner.",
+            "ifYouSkipIt": "AI silently invents a plausible-sounding refund deadline or approval step that violates your actual office rule.",
+            "reuseAnywhere": "On every policy, HR, or compliance document, enforce 'Use ONLY the attached source, cite section numbers, and mark gaps as [Needs Owner Clarification].'"
+          },
+          {
+            "id": "learner-pain-interview",
+            "label": "Interview on real workplace mistakes",
+            "exactText": "Before building the full pack, ask me 2 quick questions about who is taking this training and which tricky real-world situations trip them up most.",
+            "tone": "teal",
+            "whyItIsHere": "Draws out the real human edge cases (like rush requests or angry callers) so the job aid and quiz focus on judgment instead of trivia.",
+            "ifYouSkipIt": "The quiz tests boring definitions everyone ignores instead of the real decisions staff face at the desk.",
+            "reuseAnywhere": "Ask AI to interview you about 'the top 3 mistakes new staff actually make' before drafting any training or quiz."
+          },
+          {
+            "id": "map-stop-gate",
+            "label": "Outline & flags STOP gate",
+            "exactText": "Show me your section map and any clarification flags first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Lets you catch unclear policy lines and confirm scope before AI generates slides, handouts, and quiz questions.",
+            "ifYouSkipIt": "One misunderstood rule ripples across the job aid, slide deck, and answer key.",
+            "reuseAnywhere": "Always inspect the source-section map and open questions before generating a multi-format training bundle."
+          },
+          {
+            "id": "three-format-bundle",
+            "label": "3-part practical training pack",
+            "exactText": "Once I approve, generate a scannable 1-page quick-reference job aid (max 7 to 9 active steps), a 6-to-8-slide outline with one clear idea per slide, and 5 realistic workplace scenario quiz questions with a section-cited answer key.",
+            "tone": "teal",
+            "whyItIsHere": "Enforces proven learning constraints (7 to 9 active steps, one idea per slide, judgment scenarios with cited answers) in one consistent pass.",
+            "ifYouSkipIt": "AI dumps a 20-step checklist and trivia questions with no link back to the source policy.",
+            "reuseAnywhere": "Ask for '1-page job aid (7-9 steps) + one-idea-per-slide outline + 5 scenario questions with cited answers' for any SOP."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 2 SKILL.md (training-sop-packager) locks in strict source grounding (ideal for Gemini Notebook (formerly NotebookLM) or grounded workspaces), the 3-format training pack structure, Do/Don't mistake tables, and a Subject-Matter Sign-Off Box."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Creating a customer-facing FAQ instead of staff training? Keep the strict source-citation rule and swap the 3 formats for '1-page plain-English FAQ + 3-bullet call-script summary.'",
+          "Building a 15-minute refresher for experienced staff? Drop the basic steps and ask for '5 tricky edge-case scenarios with cited policy explanations.'"
+        ],
+        "authorYourOwnSkill": "If you regularly train staff on updated SOPs, save your department's exact job-aid header, policy-owner sign-off block, and slide format into a custom training SKILL.md.",
+        "connectToolsNext": "Pair this workflow with Gemini Notebook (formerly NotebookLM) for source-locked study guides and audio overviews, or an approved SharePoint Connector (App Keycard) so an agent can spot when a source SOP updates and flag which job-aid sections need re-verification."
+      }
     },
     {
       "id": "event-flyer",
@@ -688,7 +907,77 @@
       "capabilities": [
         "image-flyer"
       ],
-      "level": 1
+      "level": 1,
+      "legoBlocks": {
+        "level": 1,
+        "levelLabel": "Level 1 · Core Orchestrator Habits",
+        "buildsOn": [],
+        "newBlocks": [
+          "Advise & Interview First",
+          "3-Tier Visual Hierarchy & Alt-Text Check",
+          "Audit Pause Gate"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same technique before opening Canva, Microsoft Designer, or PowerPoint.",
+        "starterPrompt": "Act as a visual communication advisor helping me turn rough event notes into a clean 8.5x11 flyer brief for busy office staff. Before writing any copy, inspect my notes for missing or conflicting event facts (exact date vs. weekday, start and end time, location, and RSVP link) and ask me up to 3 quick questions about what will actually make coworkers want to attend. Give me 3 distinct short headline options under 8 words each, a 3-tier layout plan (Top Hook, Middle Fast Facts, Bottom Single Call to Action), and a short alt-text summary for email sharing. Show me the verified fast facts first and STOP for my approval. Once I confirm the facts and pick a headline, write a clean paste-ready prompt I can drop into Canva or Microsoft Designer.",
+        "highlights": [
+          {
+            "id": "visual-advisor-role",
+            "label": "Visual advisor + real format",
+            "exactText": "Act as a visual communication advisor helping me turn rough event notes into a clean 8.5x11 flyer brief for busy office staff.",
+            "tone": "terracotta",
+            "whyItIsHere": "You do not need graphic-design training yourself; asking AI to act as a visual communication advisor brings hierarchy, spacing, and readability instincts straight into the chat.",
+            "ifYouSkipIt": "You jump straight into a design tool and end up fighting cramped text boxes and unreadable fonts.",
+            "reuseAnywhere": "Whenever a task touches visual layout (flyers, slides, posters, signage), ask AI to act as a 'visual communication advisor' and name the physical or screen size first."
+          },
+          {
+            "id": "verify-facts-interview",
+            "label": "Audit event facts + audience hook",
+            "exactText": "Before writing any copy, inspect my notes for missing or conflicting event facts (exact date vs. weekday, start and end time, location, and RSVP link) and ask me up to 3 quick questions about what will actually make coworkers want to attend.",
+            "tone": "teal",
+            "whyItIsHere": "Catches missing details and wrong weekdays before anything gets designed, and nudges you to focus on attendee value instead of dry logistics.",
+            "ifYouSkipIt": "You print 40 flyers before realizing the room number or RSVP deadline is missing.",
+            "reuseAnywhere": "For any announcement or invite, always verify the 5 fast facts (Who, What, When/Weekday, Where, Action) before drafting headlines."
+          },
+          {
+            "id": "three-tier-hierarchy",
+            "label": "Structured hierarchy + alt text",
+            "exactText": "Give me 3 distinct short headline options under 8 words each, a 3-tier layout plan (Top Hook, Middle Fast Facts, Bottom Single Call to Action), and a short alt-text summary for email sharing.",
+            "tone": "ochre",
+            "whyItIsHere": "Enforces the classic 5-second hallway scan rule (one clear hook, fast facts, one action) plus email accessibility in one go.",
+            "ifYouSkipIt": "Flyers get stuffed with 3 competing calls to action and a dense wall of bullets nobody reads walking past a bulletin board.",
+            "reuseAnywhere": "Ask for '3 headline options under 8 words + Top/Middle/Bottom visual hierarchy + alt text' for any poster, banner, or intranet graphic."
+          },
+          {
+            "id": "facts-stop-gate",
+            "label": "Verify facts & STOP gate",
+            "exactText": "Show me the verified fast facts first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Locks in the exact date, room, and link before you generate headlines or paste anything into a design app.",
+            "ifYouSkipIt": "Wrong times or placeholder links get baked straight into generated artwork where they are painful to fix.",
+            "reuseAnywhere": "Lock verified facts before opening Canva, Designer, or slide software so you only design once."
+          },
+          {
+            "id": "design-tool-handoff",
+            "label": "Tool-ready handoff prompt",
+            "exactText": "Once I confirm the facts and pick a headline, write a clean paste-ready prompt I can drop into Canva or Microsoft Designer.",
+            "tone": "teal",
+            "whyItIsHere": "Turns your approved text brief into exact layout instructions tailored for your chosen visual tool.",
+            "ifYouSkipIt": "You still have to guess what to type into the design tool's prompt box.",
+            "reuseAnywhere": "When working across two tools (chat first, design tool second), ask chat to end with a clean, paste-ready handoff prompt for the second tool."
+          }
+        ],
+        "whySkillGoesFurther": "A SKILL.md file (event-flyer-brief) packages these techniques along with the 35%/40%/25% visual proportion guide, font-size and contrast accessibility rules, and an AI-artwork inspection checklist so every team flyer looks consistent."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Making a slide deck cover or Teams banner instead of an 8.5x11 flyer? Swap the size to '16:9 widescreen banner' and drop the printed QR code in favor of a clickable link.",
+          "Promoting a multi-session workshop series? Add 'Keep the layout to 3 scannable date rows in the Middle Fast Facts block so nothing crowds the margins.'"
+        ],
+        "authorYourOwnSkill": "Add your organization's approved brand colors, logo placement rule, and standard registration disclaimer into a custom event-flyer SKILL.md so every colleague generates on-brand briefs.",
+        "connectToolsNext": "When IT approves Canva, Adobe Express, or SharePoint Connectors (App Keycards) in your workspace, an agent can pull approved brand assets and save your finished flyer copy and alt text straight into your team's event folder."
+      }
     },
     {
       "id": "survey-explainer",
@@ -747,7 +1036,7 @@
           ],
           "whatYouShouldSee": "A quick audit list of your clean unique respondent count, any small department under 5 responses that must be rolled up for privacy, and any extreme commute numbers to pair with a median (the middle value).",
           "showPracticeFiles": true,
-          "quickTip": "Never break out a chart or quote for any team with fewer than 5 respondents. If only one team is under 5, roll it into a related larger team (like Operations & Facilities) so no one can subtract from the overall total to guess its score."
+          "quickTip": "Never break out a chart or quote for any team with fewer than 5 respondents. If only one team is under 5, roll it into a related larger team so no one can subtract from the overall total to back-calculate its score."
         },
         {
           "stepNumber": 2,
@@ -767,7 +1056,7 @@
               "why": "Confirming duplicate removal and privacy roll-up first keeps wrong numbers out of every downstream chart."
             }
           ],
-          "whatYouShouldSee": "A hygiene audit catching the duplicate ID, the 3-person Facilities group (rolled into Operations & Facilities), the 240-minute outlier, and 2 blanks, waiting for your go-ahead before drafting the 5-slide outline.",
+          "whatYouShouldSee": "A hygiene audit catching any duplicate ID, tiny subgroup under n = 5 (rolled up safely), extreme numeric outlier, and blank ratings, waiting for your go-ahead before drafting the 5-slide outline.",
           "showSkillPrompt": true,
           "showPlatformHelp": true
         },
@@ -867,7 +1156,80 @@
           "explanation": "That is a classic differencing leak. Roll the small group into a related larger group (such as Operations & Facilities, n = 13) so no one can subtract to isolate the 3 respondents."
         }
       ],
-      "level": 3
+      "level": 3,
+      "legoBlocks": {
+        "level": 3,
+        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "buildsOn": [
+          "Audit Pause Gate (Level 1)",
+          "Codebook Counting & Median vs. Mean (Level 2)"
+        ],
+        "newBlocks": [
+          "Small-Group Privacy & Roll-Up Suppression (n < 5)",
+          "Multi-Deliverable Chain (Audit -> Slides -> HTML)",
+          "Automated Privacy & Sample-Size Self-Check Loop"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 3 turns raw survey data into both an executive deck outline and a privacy-safe interactive webpage.",
+        "starterPrompt": "Act as a careful survey research and visual storytelling advisor helping me turn raw survey responses into both a 5-slide leadership outline and a shareable single-file HTML results page. First, audit the file for duplicate IDs, blanks, extreme numeric outliers, and tiny subgroups under 5 people (rolling up any lone small group with a related larger group so nobody can subtract totals to back-calculate individuals), and ask me 2 quick questions about what leadership decisions this survey informs. Next, propose a plain-English executable plan covering the clean metrics (showing both median and mean plus exact sample size n), the 5-slide story arc, and the interactive webpage filters, and STOP for my approval. Once I say Approved, build the 5-slide outline and the single-file HTML explainer page with clickable theme tabs and a Data Notes and Privacy footer. Before showing me the final output, self-check that zero subgroups under 5 appear anywhere, every chart carries its exact n label, and open-ended theme counts state their exact unique denominator clearly without forcing multi-label themes to sum to 100%.",
+        "highlights": [
+          {
+            "id": "survey-story-role",
+            "label": "Dual advisor + chained outputs",
+            "exactText": "Act as a careful survey research and visual storytelling advisor helping me turn raw survey responses into both a 5-slide leadership outline and a shareable single-file HTML results page.",
+            "tone": "terracotta",
+            "whyItIsHere": "Combines rigorous survey methodology with clear visual presentation so both deliverables stay accurate and easy to read.",
+            "ifYouSkipIt": "You either get dry statistical tables nobody enjoys reading or pretty slides with sloppy, unverified math.",
+            "reuseAnywhere": "When one dataset feeds two audiences (leadership deck + team summary page), name both advisors and both outputs in sentence one."
+          },
+          {
+            "id": "privacy-and-outlier-audit",
+            "label": "Privacy suppression + outlier audit",
+            "exactText": "First, audit the file for duplicate IDs, blanks, extreme numeric outliers, and tiny subgroups under 5 people (rolling up any lone small group with a related larger group so nobody can subtract totals to back-calculate individuals), and ask me 2 quick questions about what leadership decisions this survey informs.",
+            "tone": "ochre",
+            "whyItIsHere": "You do not need to be a data scientist: stating the n < 5 roll-up rule and outlier check makes AI apply real survey privacy protection automatically.",
+            "ifYouSkipIt": "Plain chat prints averages for a tiny 2-to-4-person team (breaking anonymity) and lets one typo outlier drag the headline average off course.",
+            "reuseAnywhere": "On every employee or customer survey, enforce 'suppress or roll up any subgroup under n = 5 so it cannot be back-calculated, and flag extreme outliers.'"
+          },
+          {
+            "id": "executable-plan-stop",
+            "label": "Executable plan + STOP gate",
+            "exactText": "Next, propose a plain-English executable plan covering the clean metrics (showing both median and mean plus exact sample size n), the 5-slide story arc, and the interactive webpage filters, and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Locks in every clean number, privacy roll-up, and webpage filter before AI writes 300 lines of HTML and 5 slides.",
+            "ifYouSkipIt": "One wrong privacy grouping or outlier choice has to be stripped out of both the deck and the webpage code.",
+            "reuseAnywhere": "Approve the clean numbers and filter buckets in a plain-English plan before generating any interactive HTML dashboard."
+          },
+          {
+            "id": "chained-deck-and-html",
+            "label": "Build deck + single-file HTML together",
+            "exactText": "Once I say Approved, build the 5-slide outline and the single-file HTML explainer page with clickable theme tabs and a Data Notes and Privacy footer.",
+            "tone": "teal",
+            "whyItIsHere": "Generates both matched deliverables from the exact same approved audit and stamps transparent privacy notes right on the page.",
+            "ifYouSkipIt": "The team webpage omits how duplicates and small groups were handled, sparking skepticism about the results.",
+            "reuseAnywhere": "Always include a visible 'Data Notes & Privacy' footer on any shared results webpage."
+          },
+          {
+            "id": "privacy-self-check-loop",
+            "label": "Automated privacy & math self-check",
+            "exactText": "Before showing me the final output, self-check that zero subgroups under 5 appear anywhere, every chart carries its exact n label, and open-ended theme counts state their exact unique denominator clearly without forcing multi-label themes to sum to 100%.",
+            "tone": "teal",
+            "whyItIsHere": "Makes AI verify privacy compliance and sample-size consistency across every slide and HTML filter before presenting, while respecting that one comment can mention multiple themes.",
+            "ifYouSkipIt": "A hidden subgroup leaks into a hidden filter menu inside the webpage, or AI force-fits open-ended comments into fake 100% buckets.",
+            "reuseAnywhere": "Include a final self-check loop specifically auditing privacy tags, webpage filter menus, and exact sample-size denominators before sharing results."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 3 SKILL.md (survey-story-builder) encodes anti-back-calculation privacy rules, median/mean outlier math, the 5-slide leadership arc, single-file HTML widget instructions, an internal self-check loop, and optional Connector (App Keycard) handoffs."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Sharing annual client satisfaction or event feedback? Keep the n < 5 roll-up rule and median/mean checks, and swap 'department filters' for 'service area' or 'attendance format.'",
+          "Analyzing post-event feedback across multiple office locations? Keep the n < 5 roll-up rule and swap 'department filters' for 'site or attendance format (in-person vs. virtual).'"
+        ],
+        "authorYourOwnSkill": "If your organization runs pulse surveys twice a year, package your standard privacy threshold (n < 5), department groupings, and brand HTML palette into a custom survey-reporting SKILL.md.",
+        "connectToolsNext": "In an approved workspace with Microsoft Forms or SharePoint Connectors (App Keycards), an agent can read closed survey exports from a locked folder, execute the hygiene and privacy check, pause for your approval, and save the draft HTML page and slide outline for leadership sign-off."
+      }
     },
     {
       "id": "budget-planner",
@@ -1047,11 +1409,11 @@
         "levelLabel": "Level 2 · Methodologies & Tool Rules",
         "buildsOn": [
           "Advise & Interview First (Level 1)",
-          "Audit & STOP Gate (Level 1)"
+          "Audit Pause Gate (Level 1)"
         ],
         "newBlocks": [
-          "Domain Methodology (Fixed Actuals vs. Editable Assumptions)",
-          "Embedded Excel Tool Formulas (SUMIFS / COUNTIF)"
+          "Fixed Actuals vs. Editable Assumptions",
+          "Live Excel Tool Rules (SUMIFS / COUNTIF)"
         ]
       },
       "annotatedPrompt": {
@@ -1104,7 +1466,7 @@
             "reuseAnywhere": "Tell AI WHICH office tool you will finish in (Excel, PowerPoint, Microsoft Lists) and ask for native formulas or setup steps for that tool."
           }
         ],
-        "whySkillGoesFurther": "A Level 2 Skill is more than a prompt: budget-scenario-planner/SKILL.md embeds the full 3-scenario financial methodology (Lean, Current Service, Growth), strict valid Excel formula syntax (like =SUMIFS and =(B20-$B$19)/$B$19, blocking broken $102500 syntax), and a manual verification checklist you can reuse every budget cycle."
+        "whySkillGoesFurther": "A Level 2 SKILL.md (budget-scenario-planner) embeds the full domain methodology AND exact Excel tool instructions: Lean / Current / Growth scenario rules, text-to-number checks, valid SUMIFS / COUNTIF / cell-reference variance syntax (blocking broken $50000 syntax), and an under-250-word Finance memo rubric."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -1112,7 +1474,7 @@
           "Mid-year re-forecast? Feed 6 months of actuals and tell AI: 'Annualize recurring lines clearly, keep one-time Q1 purchases out of Q3-Q4, and flag any seasonal spikes.'"
         ],
         "authorYourOwnSkill": "Once you refine your department's exact cost categories and Excel tab names (Raw, Assumptions, Scenarios), save them into your own department-budget/SKILL.md so next year's kickoff starts from your real chart of accounts.",
-        "connectToolsNext": "In Excel Copilot Skills or Claude Cowork with approved file access, the agent reads your budget workbook directly, writes live formulas across tabs, pauses for your sign-off on assumptions, and outputs both the workbook and Finance memo."
+        "connectToolsNext": "In Excel Copilot Skills or Claude Cowork with IT-approved SharePoint or Excel Connectors (App Keycards), the AI can open your read-only prior-year budget workbook directly, run the audit, and populate a draft Scenarios tab for your hand verification."
       }
     },
     {
@@ -1155,18 +1517,18 @@
         {
           "stepNumber": 1,
           "title": "Separate verified numbers from rough estimates",
-          "whatThisMeans": "Executives lose trust fast when a rough estimate (like '34 hours of staff frustration') gets presented as hard budget savings. Spend two minutes sorting what is backed by an invoice or quote from what is an estimate.",
+          "whatThisMeans": "Executives lose trust fast when rough staff-time estimates get presented as hard budget savings. Spend two minutes sorting what is backed by an invoice or quote from what is an estimate.",
           "howToDoIt": [
             {
               "action": "Download our fictional Printer Replacement Notes & Quotes text file below, or gather your own rough notes and vendor quotes.",
               "why": "Starting from real messy notes mirrors how investment requests actually come together at your desk."
             },
             {
-              "action": "Underline verified numbers (like $6,840 in repair invoices and exact monthly lease quotes) separately from estimates (like annualizing a 9-month repair pace to 12 months, or rough staff minutes lost).",
+              "action": "Underline verified numbers (actual repair invoices and signed monthly lease rates) separately from estimates (like annualizing a partial-year repair pace or rough staff hours lost).",
               "why": "Keeping verified cash separate from soft time estimates keeps Finance on your side."
             },
             {
-              "action": "Circle anything a vendor quote left out (like training fees or end-of-lease return shipping).",
+              "action": "Circle any recurring or end-of-term fee a vendor quote left out instead of assuming it is $0.",
               "why": "Missing quote lines are never free; flagging them early stops budget surprises after approval."
             }
           ],
@@ -1188,7 +1550,7 @@
               "why": "Naming the exact reviewers and time limit keeps the memo sharp and decision-focused."
             },
             {
-              "action": "Review Step 1 (Evidence & Gap Audit) before letting AI draft the memo, confirming staff downtime and Option A's toner are labeled as estimates and both missing vendor items are flagged.",
+              "action": "Review Step 1 (Evidence & Gap Audit) before letting AI draft the memo, confirming every soft estimate is labeled clearly and every omitted vendor fee is flagged as [Not Stated].",
               "why": "Verifying the evidence split before building slides keeps the whole pitch grounded."
             }
           ],
@@ -1282,7 +1644,80 @@
           "explanation": "Separating hard invoices from soft time estimates and flagging omitted vendor fees as [Not Stated] builds immediate trust with Finance."
         }
       ],
-      "level": 2
+      "level": 2,
+      "legoBlocks": {
+        "level": 2,
+        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "buildsOn": [
+          "Advise & Interview First (Level 1)",
+          "Audit Pause Gate (Level 1)"
+        ],
+        "newBlocks": [
+          "Hard Evidence vs. Soft Estimates",
+          "3-Option Table With Do-Nothing Baseline",
+          "Verifiable 3-Year Cost Formula & [Not Stated] Flags"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 structures an honest, finance-ready business case that survives tough leadership questions.",
+        "starterPrompt": "Act as a pragmatic finance and operations advisor helping me build an honest business case to pitch an equipment investment in a 10-minute leadership meeting. Before drafting anything, inspect my notes and quotes to separate hard invoice facts from rough staff-time estimates, flag every missing vendor fee or contract term as [Not Stated: Ask Vendor], and ask me up to 3 quick questions about budget limits or decision criteria. Compare exactly 3 options side by side over a clear 3-year window (including a realistic Do Nothing baseline), keeping hard cash costs separate from estimated staff-time savings. Show me your evidence-and-gap audit first and STOP for my approval. Once I confirm the numbers and assumptions, draft a tight 2-page executive memo, an apples-to-apples 3-year cost table with inspectable Excel total-cost formulas (Upfront + 3 x Annual), and a 6-slide pitch outline.",
+        "highlights": [
+          {
+            "id": "finance-pitch-role",
+            "label": "Finance advisor + meeting length",
+            "exactText": "Act as a pragmatic finance and operations advisor helping me build an honest business case to pitch an equipment investment in a 10-minute leadership meeting.",
+            "tone": "terracotta",
+            "whyItIsHere": "Anchors the tone in practical financial scrutiny and fits the story to a real 10-minute decision slot.",
+            "ifYouSkipIt": "AI writes a sales brochure full of optimistic ROI claims that finance leaders immediately distrust.",
+            "reuseAnywhere": "Always name the real decision meeting and time limit ('10-minute capital review', '5-minute director check-in') when pitching an idea."
+          },
+          {
+            "id": "evidence-vs-estimates",
+            "label": "Separate hard facts from estimates",
+            "exactText": "Before drafting anything, inspect my notes and quotes to separate hard invoice facts from rough staff-time estimates, flag every missing vendor fee or contract term as [Not Stated: Ask Vendor], and ask me up to 3 quick questions about budget limits or decision criteria.",
+            "tone": "teal",
+            "whyItIsHere": "Applies core business-case discipline: never mix verified invoices with back-of-the-envelope time estimates, and never treat blank vendor fees as $0.",
+            "ifYouSkipIt": "Missing delivery or maintenance fees silently disappear as $0, and soft time-savings get lumped into hard budget savings.",
+            "reuseAnywhere": "On any cost pitch, require AI to split 'Hard Verified Costs' from 'Estimated Soft Savings' and tag every missing vendor line as [Not Stated]."
+          },
+          {
+            "id": "three-option-do-nothing",
+            "label": "3-option + Do Nothing methodology",
+            "exactText": "Compare exactly 3 options side by side over a clear 3-year window (including a realistic Do Nothing baseline), keeping hard cash costs separate from estimated staff-time savings.",
+            "tone": "ochre",
+            "whyItIsHere": "Decision makers always ask 'what happens if we wait?' Including a real Do Nothing baseline over the same 3-year horizon makes the trade-off undeniable.",
+            "ifYouSkipIt": "A single-option pitch feels like a wish list instead of an objective leadership recommendation.",
+            "reuseAnywhere": "Always compare at least 3 paths (Do Nothing, Lean Fix, Full Upgrade) across the exact same time window."
+          },
+          {
+            "id": "evidence-stop-gate",
+            "label": "Evidence audit & STOP gate",
+            "exactText": "Show me your evidence-and-gap audit first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Ensures every dollar figure, estimate, and vendor gap is agreed upon before AI writes the memo and slides.",
+            "ifYouSkipIt": "You spend 20 minutes untangling wrong assumptions buried across 6 slides and a memo.",
+            "reuseAnywhere": "Approve the numbers table and missing-info flags before letting AI draft a single slide."
+          },
+          {
+            "id": "memo-table-slides",
+            "label": "Paired memo + 6-slide pitch",
+            "exactText": "Once I confirm the numbers and assumptions, draft a tight 2-page executive memo, an apples-to-apples 3-year cost table with inspectable Excel total-cost formulas (Upfront + 3 x Annual), and a 6-slide pitch outline.",
+            "tone": "teal",
+            "whyItIsHere": "Gives you the pre-read memo, verifiable table, and tight 6-slide deck outline aligned to the exact same numbers.",
+            "ifYouSkipIt": "Your memo and slides drift out of sync or balloon into 18 cluttered slides for a 10-minute meeting.",
+            "reuseAnywhere": "Request '1-to-2-page pre-read memo + matching 6-slide outline' so your handout and presentation share one single truth."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 2 SKILL.md (business-case-builder) locks in the hard-vs-soft evidence separation, 3-year + lifecycle cost table structure, explicit [Not Stated: Ask Vendor] callouts, and a 6-slide leadership pitch sequence designed to pair with AI Council stress-testing."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Pitching a new software license or staffing request instead of hardware? Keep the 3-option Do Nothing baseline and swap 'vendor repair invoices' for 'current subscription + overtime or contractor spend.'",
+          "Proposing a shared service contract or workspace remodel? Keep the 3-option Do Nothing baseline and swap '3-year cost table' for '5-year ownership vs. lease comparison with maintenance cap checks.'"
+        ],
+        "authorYourOwnSkill": "If your department submits recurring capital or budget requests, embed your organization's standard approval thresholds, fiscal-year window, and required memo headings into a custom business-case SKILL.md.",
+        "connectToolsNext": "In an approved agent workspace with SharePoint or Excel Connectors (App Keycards), an agent can pull historical repair or spend totals from your approved ledger, flag missing vendor quote lines, and draft the cost table into Excel for your hand verification."
+      }
     },
     {
       "id": "lightweight-pmo",
@@ -1450,28 +1885,28 @@
       "level": 3,
       "legoBlocks": {
         "level": 3,
-        "levelLabel": "Level 3 · Systems, Build Loops & Connected Skills",
+        "levelLabel": "Level 3 · Interwoven Systems & Skills",
         "buildsOn": [
           "Advise & Interview First (Level 1)",
-          "Audit Before Counting & Excel Tool Rules (Level 2)"
+          "Audit Before Counting & Excel Rules (Level 2)"
         ],
         "newBlocks": [
-          "Executable Multi-Deliverable Plan",
-          "Automated Build & Self-Check Loop",
-          "Chaining Tool Setup + Your Own Skill / Connector"
+          "Executable Plan + Build & Self-Check Loop",
+          "Tool Setup (Excel Validation / Microsoft Lists)",
+          "Authoring Your Own Skill & App Keycards (Connectors)"
         ]
       },
       "annotatedPrompt": {
         "intro": "Level 3 stacks everything together: you act as the Orchestrator, have AI interview you, lock an executable multi-deliverable plan, and instruct AI to run its own self-check loop before handing back a polished tracker and Friday rollup.",
-        "starterPrompt": "Act as an experienced operations advisor helping me turn a messy team project log into a clean tracking system and a 5-minute Friday leadership rollup for my director (Reference Date: Friday, 2026-12-04). First, inspect the log for project-tracking blind spots (messy status text, missing single owners, stale updates over 14 days, or past-due milestones still marked On Track) and ask me 3 quick questions about what decisions leadership needs each week. Next, propose a plain-English executable plan covering both our tracker setup and weekly rollup, and STOP for my approval. Once I say Approved, build the 8-column tracker schema with exact Excel Data Validation and conditional-formatting formulas (or Microsoft Lists column types) plus the exception-first Friday rollup. Before showing me the final output, self-check that status counts equal total projects, Blocked and At Risk decisions sit at the top, and date formulas are formatted as Numbers.",
+        "starterPrompt": "Act as an experienced operations advisor helping me turn a messy project log into a clean team tracker and a 5-minute Friday leadership rollup (Reference Date: [Today's Date, e.g., Friday, 2026-12-04]). First, inspect the log for project-tracking blind spots (messy status text, missing single owners, stale updates over 14 days, or past-due milestones still marked On Track) and ask me 3 quick questions about what decisions leadership needs each week. Next, propose a plain-English executable plan covering both our tracker setup and weekly rollup, and STOP for my approval. Once I say Approved, build the 8-column tracker layout with exact Excel Data Validation and conditional-formatting formulas (or Microsoft Lists column types) plus the exception-first Friday rollup. Before showing me the final output, self-check that status counts equal total projects, Blocked and At Risk decisions sit at the top, and date formulas are formatted as Numbers.",
         "highlights": [
           {
             "id": "advisor-ref-date",
             "label": "Advisor + pinned reference date",
-            "exactText": "Act as an experienced operations advisor helping me turn a messy team project log into a clean tracking system and a 5-minute Friday leadership rollup for my director (Reference Date: Friday, 2026-12-04).",
+            "exactText": "Act as an experienced operations advisor helping me turn a messy project log into a clean team tracker and a 5-minute Friday leadership rollup (Reference Date: [Today's Date, e.g., Friday, 2026-12-04]).",
             "tone": "terracotta",
             "whyItIsHere": "Sets both the leadership audience (5-minute executive scan) and pins an exact reference date so stale and past-due math is rock-solid.",
-            "ifYouSkipIt": "AI guesses today's date (or uses TODAY() formulas that rot next month) and writes a long 14-row status wall.",
+            "ifYouSkipIt": "AI guesses today's date (or uses TODAY() formulas that rot next month) and writes a long multi-row status wall.",
             "reuseAnywhere": "Whenever a task checks deadlines, ages, or schedules, pin an explicit Reference Date right in sentence one."
           },
           {
@@ -1495,7 +1930,7 @@
           {
             "id": "multi-tool-instructions",
             "label": "Interwoven tool instructions",
-            "exactText": "Once I say Approved, build the 8-column tracker schema with exact Excel Data Validation and conditional-formatting formulas (or Microsoft Lists column types) plus the exception-first Friday rollup.",
+            "exactText": "Once I say Approved, build the 8-column tracker layout with exact Excel Data Validation and conditional-formatting formulas (or Microsoft Lists column types) plus the exception-first Friday rollup.",
             "tone": "ochre",
             "whyItIsHere": "Combines two connected deliverables (the reusable office tool setup + the recurring executive output) in one coordinated run.",
             "ifYouSkipIt": "You get a one-time summary without fixing the underlying free-text spreadsheet that caused the mess.",
@@ -1511,14 +1946,14 @@
             "reuseAnywhere": "End every Level 3 prompt with 'Before presenting your final draft, self-check [3 exact pass/fail criteria] and fix any gaps yourself.'"
           }
         ],
-        "whySkillGoesFurther": "A Level 3 Skill weaves together multiple building blocks: pmo-tracker-builder/SKILL.md encodes the full 8-column tool schema, controlled dropdown rules, live Excel/Lists formulas, an internal self-check loop, and optional Connector guidance so an agent can run the entire Friday workflow autonomously once you approve."
+        "whySkillGoesFurther": "A Level 3 Skill weaves together multiple building blocks: pmo-tracker-builder/SKILL.md encodes the full 8-column tracker layout, controlled dropdown rules, live Excel/Lists formulas, an internal self-check loop, and optional Connector (App Keycard) guidance so an agent can stage a draft Friday rollup for your quick sign-off."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
           "Event launch or hiring pipeline? Swap the 5 statuses to your real stages (e.g., Screening, Interviewing, Offer, Hired, Paused) and tighten the stale-update flag from 14 days to 5 days.",
           "Want a visual web prototype to show IT? Add 'Also draft a single-file HTML mock-up using 5 made-up rows so we can review the layout with IT before building a Microsoft List.'"
         ],
-        "authorYourOwnSkill": "At Level 3, you are ready to author your own SKILL.md! Run Skill Packager on your approved tracker schema + Friday rollup format so your skill embeds your team's exact column names, tool rules, and self-check rubric.",
+        "authorYourOwnSkill": "At Level 3, you are ready to author your own SKILL.md! Run Skill Packager on your approved tracker layout + Friday rollup format so your skill embeds your team's exact column names, tool rules, and self-check rubric.",
         "connectToolsNext": "When your organization approves Microsoft Lists / SharePoint Connectors (App Keycards) in Copilot Cowork or an agent, the AI can read your live List every Friday morning, run the hygiene & self-check loop automatically, and place a polished draft rollup in your inbox for your 2-minute sign-off."
       }
     },
@@ -1595,11 +2030,11 @@
               "why": "Stating your tool constraints keeps recommendations practical and buildable this month."
             },
             {
-              "action": "Check Step 1 of the AI's reply: did it separate Manager Approval wait (5.1 calendar days) and Rework (+7.0 days for missing quotes, wrong budget codes, and missing W-9s) from Finance's fast 1.0-day completion step?",
+              "action": "Check Step 1 of the AI's reply: did it separate inbox wait time and rework delays from active processing time using the actual timestamps before proposing fixes?",
               "why": "Pinpointing the real delay prevents blaming the wrong team and focuses everyone on shared fixes."
             }
           ],
-          "whatYouShouldSee": "Exact stage averages in calendar days, a Clean (6.7 days) vs. Reworked (13.7 days) comparison, Current/Future workflow maps, and a 5-item Before You Submit intake checklist.",
+          "whatYouShouldSee": "Exact stage averages in calendar days, a Clean vs. Reworked turnaround comparison, Current/Future workflow maps, and a 5-item Before You Submit intake checklist.",
           "showSkillPrompt": true,
           "showPlatformHelp": true
         },
@@ -1689,7 +2124,80 @@
           "explanation": "Fix the measured root cause first: stopping incomplete requests at intake and nudging buried manager emails cuts both rework and wait time with tools you already own."
         }
       ],
-      "level": 3
+      "level": 3,
+      "legoBlocks": {
+        "level": 3,
+        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "buildsOn": [
+          "Advise & Interview First (Level 1)",
+          "Audit Before Counting & Calendar-Day Math (Level 2)"
+        ],
+        "newBlocks": [
+          "Executable Plan + Multi-Deliverable Chain",
+          "Wait Time vs. Rework Time Diagnosis",
+          "Automated Self-Check Loop & Text-to-Flowchart Maps"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 3 chains real timestamp analysis, before-and-after workflow maps, and a self-check loop.",
+        "starterPrompt": "Act as an operations process advisor helping me diagnose why our internal request workflow feels slow using real request timestamps instead of guesswork. First, inspect the log to calculate average and median calendar days per stage, compare clean requests against reworked requests, and ask me 2 quick questions about real handoff bottlenecks or approval rules. Next, propose a plain-English executable plan covering our bottleneck audit, Current vs. Future State maps (plain text plus a Mermaid text-to-flowchart diagram), a 5-item intake checklist, and a 2-week pilot plan, and STOP for my approval. Once I say Approved, build all deliverables together and tie every projected time saving honestly to the observed wait or rework data as Estimated Impact. Before showing me the final output, self-check that stage calendar-day averages reconcile to total average turnaround, every fix targets a measured root cause, and no new software is suggested before simple intake fixes.",
+        "highlights": [
+          {
+            "id": "ops-process-advisor",
+            "label": "Evidence-first process role",
+            "exactText": "Act as an operations process advisor helping me diagnose why our internal request workflow feels slow using real request timestamps instead of guesswork.",
+            "tone": "terracotta",
+            "whyItIsHere": "Anchors the whole analysis in observed timestamps rather than office frustration or finger-pointing.",
+            "ifYouSkipIt": "AI gives generic textbook Lean tips that ignore where requests actually sit waiting in your office.",
+            "reuseAnywhere": "When fixing a clunky workflow, ground the opening sentence in 'diagnose using real timestamps/samples instead of guesswork.'"
+          },
+          {
+            "id": "wait-vs-rework-interview",
+            "label": "Separate wait vs. rework + interview",
+            "exactText": "First, inspect the log to calculate average and median calendar days per stage, compare clean requests against reworked requests, and ask me 2 quick questions about real handoff bottlenecks or approval rules.",
+            "tone": "teal",
+            "whyItIsHere": "Applies real process-improvement methodology (stage wait time vs. rework penalty, plus median vs. average) and invites your human context on real office handoffs.",
+            "ifYouSkipIt": "Everyone blames the final approver even when missing front-door paperwork or inbox queues caused almost the entire delay.",
+            "reuseAnywhere": "Ask AI to 'compare clean vs. reworked items and show stage-by-stage calendar days (mean and median)' on any approval or intake log."
+          },
+          {
+            "id": "executable-plan-gate",
+            "label": "Executable plan + STOP gate",
+            "exactText": "Next, propose a plain-English executable plan covering our bottleneck audit, Current vs. Future State maps (plain text plus a Mermaid text-to-flowchart diagram), a 5-item intake checklist, and a 2-week pilot plan, and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "On a 4-deliverable Level 3 build, approving one unified executable plan first keeps the audit, maps, intake checklist, and pilot aligned from the start.",
+            "ifYouSkipIt": "AI jumps straight into redesigning steps that policy or leadership will not allow.",
+            "reuseAnywhere": "When chaining 3+ outputs (audit + map + checklist + pilot), require one plain-English executable plan and STOP before building."
+          },
+          {
+            "id": "interwoven-tools-honest-impact",
+            "label": "Chain deliverables + honest estimates",
+            "exactText": "Once I say Approved, build all deliverables together and tie every projected time saving honestly to the observed wait or rework data as Estimated Impact.",
+            "tone": "ochre",
+            "whyItIsHere": "Executes the whole system in one coherent pass while preventing AI from inventing rosy '50% faster!' promises detached from your actual numbers.",
+            "ifYouSkipIt": "Your future-state map, intake checklist, and estimated time savings contradict each other.",
+            "reuseAnywhere": "Require AI to label any forward-looking benefit as 'Estimated Impact' tied directly to an observed baseline metric."
+          },
+          {
+            "id": "self-check-loop",
+            "label": "Automated self-check loop",
+            "exactText": "Before showing me the final output, self-check that stage calendar-day averages reconcile to total average turnaround, every fix targets a measured root cause, and no new software is suggested before simple intake fixes.",
+            "tone": "teal",
+            "whyItIsHere": "Instructs AI to inspect and fix its own math and recommendations before handing the package back to you.",
+            "ifYouSkipIt": "Stage averages fail to sum to total turnaround, or AI pitches an expensive software purchase instead of fixing a 5-field intake form.",
+            "reuseAnywhere": "End Level 3 builds with a 3-point self-check list that AI must verify and fix before presenting the final draft."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 3 SKILL.md (process-mapper) combines cycle-time methodology, Clean vs. Reworked math, Mermaid text-to-flowchart diagram instructions, an automated self-check loop, and optional Connector (App Keycard) guidance to refresh pilot metrics after 2 weeks."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Improving hiring approvals, facility work orders, or contract reviews? Keep the exact stage-wait + Clean vs. Reworked comparison and swap the stage names to match your real handoffs.",
+          "Untangling slow vendor onboarding or travel reimbursements? Keep the Clean vs. Reworked split and swap '5-item intake checklist' for a 'pre-submission required-attachment gate' before requests enter approval."
+        ],
+        "authorYourOwnSkill": "At Level 3, turn your approved stage definitions, text-to-flowchart (Mermaid) diagram style, and 2-week pilot metrics into your own continuous-improvement SKILL.md using Skill Packager so every team process review follows the same playbook.",
+        "connectToolsNext": "With an approved Microsoft Lists, SharePoint, or Power Automate Connector (App Keycard), an agent can read new pilot request timestamps after 14 days, re-run the Clean vs. Reworked comparison automatically, and draft your before-and-after results brief."
+      }
     },
     {
       "id": "office-potluck-invite",
@@ -1764,7 +2272,7 @@
               "why": "Reviewing the Step 1 audit first lets you confirm the corrected calendar date and slot math before any HTML is generated."
             },
             {
-              "action": "Confirm Step 1 caught the calendar weekday mismatch and did NOT invent unconfirmed allergen tags for Maya's, Devon's, Priya's, or Samira's dishes before approving Step 2.",
+              "action": "Confirm Step 1 caught any calendar weekday mismatch and did NOT invent unconfirmed allergen tags for dishes without stated dietary notes before approving Step 2.",
               "why": "Fixing dates and food-safety labels in Step 1 keeps the page, alt text, and Teams blurb 100% consistent."
             }
           ],
@@ -1861,7 +2369,77 @@
           "explanation": "Never guess food allergens for coworkers, and remember a standalone HTML file saves test entries in one browser only, so real team sign-ups need a shared Form or sheet."
         }
       ],
-      "level": 1
+      "level": 1,
+      "legoBlocks": {
+        "level": 1,
+        "levelLabel": "Level 1 · Core Orchestrator Habits",
+        "buildsOn": [],
+        "newBlocks": [
+          "Advise & Interview First",
+          "Calendar, Allergen & Local-Storage Honesty",
+          "Audit Pause Gate"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same technique whenever you want AI to build a clean, shareable single-file webpage.",
+        "starterPrompt": "Act as a warm workplace event organizer and web layout advisor helping me turn rough social-committee notes into a welcoming interactive potluck invite page for our office. Before writing any HTML, inspect the notes for calendar weekday conflicts, missing times, or unconfirmed food details, and ask me up to 2 quick questions about how coworkers should submit their real sign-ups. Never guess allergens or dietary tags that are not explicitly confirmed in my notes; mark unconfirmed dishes as [Confirm with dish host], and include an honest note explaining that browser checkboxes are local-only while real sign-ups go to our shared form or sheet. Show me your fast-facts audit first and STOP for my approval. Once I approve, build one clean single-file HTML page with live dish counts, dietary filter buttons, high-contrast colors, and a short Teams announcement.",
+        "highlights": [
+          {
+            "id": "dual-role-tone",
+            "label": "Event + layout advisor role",
+            "exactText": "Act as a warm workplace event organizer and web layout advisor helping me turn rough social-committee notes into a welcoming interactive potluck invite page for our office.",
+            "tone": "terracotta",
+            "whyItIsHere": "Blends a friendly human tone with practical webpage readability so the page feels inviting without turning into a cluttered template.",
+            "ifYouSkipIt": "AI builds a generic neon party page with tiny unreadable text or stiff corporate boilerplate.",
+            "reuseAnywhere": "When building a visual page for coworkers, pair the human role ('event organizer', 'team host') with 'web layout advisor.'"
+          },
+          {
+            "id": "audit-calendar-signup",
+            "label": "Catch traps + ask real storage path",
+            "exactText": "Before writing any HTML, inspect the notes for calendar weekday conflicts, missing times, or unconfirmed food details, and ask me up to 2 quick questions about how coworkers should submit their real sign-ups.",
+            "tone": "teal",
+            "whyItIsHere": "Catches sneaky date errors before they get coded into HTML and clarifies where real responses actually live.",
+            "ifYouSkipIt": "You send out an interactive page with the wrong weekday and coworkers click 'Sign Up' thinking their dish was saved to a server.",
+            "reuseAnywhere": "Before asking AI to generate any interactive HTML page, ask it to audit the source facts and confirm how real submissions will be collected."
+          },
+          {
+            "id": "allergen-storage-honesty",
+            "label": "Safety & storage honesty rules",
+            "exactText": "Never guess allergens or dietary tags that are not explicitly confirmed in my notes; mark unconfirmed dishes as [Confirm with dish host], and include an honest note explaining that browser checkboxes are local-only while real sign-ups go to our shared form or sheet.",
+            "tone": "ochre",
+            "whyItIsHere": "Prevents two classic AI hallucinations: inventing 'Gluten-Free' or 'Nut-Free' food safety labels and faking a working database inside a static file.",
+            "ifYouSkipIt": "AI tags dishes with guessed dietary badges (a real health risk) and lets people think their clicks saved for everyone.",
+            "reuseAnywhere": "Whenever a page touches safety details or interactive forms, explicitly forbid guessed labels and require an honest note on where data actually saves."
+          },
+          {
+            "id": "audit-stop-gate",
+            "label": "Fast-facts audit & STOP gate",
+            "exactText": "Show me your fast-facts audit first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Takes 30 seconds to verify the date, time, room, and dish list before AI writes 200 lines of HTML.",
+            "ifYouSkipIt": "You end up asking AI to regenerate the whole webpage three times to fix tiny factual typos.",
+            "reuseAnywhere": "Always approve the plain-English facts before letting AI write HTML code."
+          },
+          {
+            "id": "single-file-html-output",
+            "label": "Self-contained HTML + Teams note",
+            "exactText": "Once I approve, build one clean single-file HTML page with live dish counts, dietary filter buttons, high-contrast colors, and a short Teams announcement.",
+            "tone": "teal",
+            "whyItIsHere": "Asking for 'one single-file HTML page' guarantees you get something that previews free in Claude Artifacts or Gemini Canvas or opens directly in Chrome/Edge with zero developer tools.",
+            "ifYouSkipIt": "AI splits the code across separate code files that everyday office staff cannot easily open.",
+            "reuseAnywhere": "Use the exact phrase 'one clean single-file HTML page with high-contrast colors' whenever you want a free, zero-setup interactive page."
+          }
+        ],
+        "whySkillGoesFurther": "A SKILL.md file (interactive-event-builder) saves all of these safety rules plus exact single-file HTML structure, live slot counters, accessible color contrast rules, and a companion alt-text/Teams checklist for every future team social."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Planning a team retreat, volunteer day, or retirement lunch? Swap 'potluck dish slots and dietary filters' for 'activity schedule tabs and carpool/RSVP link card.'",
+          "Want a printable handout too? Add 'Include clean print styles so pressing Ctrl+P produces a neat 1-page breakroom poster.'"
+        ],
+        "authorYourOwnSkill": "If you organize recurring office socials or quarterly town halls, package your favorite layout and brand colors into a team-event SKILL.md so any coworker can generate a matching invite in five minutes.",
+        "connectToolsNext": "Pair your interactive page with a real Microsoft Forms or Google Forms link for sign-ups, or use a Microsoft 365 Connector (App Keycard) in an approved agent workspace to read live Form responses and refresh the dish count automatically."
+      }
     },
     {
       "id": "reconcile-spreadsheets",
@@ -2036,7 +2614,80 @@
         "copilot": "If free chat limits uploading two CSVs at once, open both CSVs in Excel/Notepad and paste them in one message labeled === FILE A: HR ROSTER === and === FILE B: TRAINING LOG ===.",
         "chatgpt": "You can upload both CSVs or paste them in one message labeled === FILE A: HR ROSTER === and === FILE B: TRAINING LOG ===."
       },
-      "level": 2
+      "level": 2,
+      "legoBlocks": {
+        "level": 2,
+        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "buildsOn": [
+          "Advise & Interview First (Level 1)",
+          "Audit Pause Gate (Level 1)"
+        ],
+        "newBlocks": [
+          "2-Step Key Cleanup (TRIM / UPPER / TEXT)",
+          "Rows-In = Matched + Exceptions Balance",
+          "Order-Safe Excel Formulas (MAXIFS / XLOOKUP)"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 brings real data-reconciliation methodology and order-safe Excel formulas into your prompt.",
+        "starterPrompt": "Act as a careful data operations advisor helping me reconcile two separate office spreadsheets (an official master roster and an activity log) to find who is genuinely missing or mismatched. Before running any lookup, inspect both sheets for key-formatting drift (extra spaces, missing leading zeros, or mixed letter case), duplicate records, and non-roster extras, and ask me how I want duplicates resolved (such as keeping the latest completion date). Enforce the accounting rule that Total Roster Rows must equal Matched plus Missing, with non-roster rows logged separately so zero records vanish silently. Show me your key-cleanup and duplicate audit first and STOP for my approval. Once I confirm the rules, output the balanced summary, two clean exception tables, and exact copy-paste Excel formulas (TRIM/UPPER/TEXT helper columns, order-safe MAXIFS or chronologically sorted XLOOKUP for latest dates, and COUNTIF) I can run in my own workbook.",
+        "highlights": [
+          {
+            "id": "reconcile-role",
+            "label": "Data-ops role + clear goal",
+            "exactText": "Act as a careful data operations advisor helping me reconcile two separate office spreadsheets (an official master roster and an activity log) to find who is genuinely missing or mismatched.",
+            "tone": "terracotta",
+            "whyItIsHere": "Frames the job as an exact two-table reconciliation rather than a vague comparison, setting a careful, audit-ready bar.",
+            "ifYouSkipIt": "AI skims both lists and gives you a rough bullet summary that misses edge cases.",
+            "reuseAnywhere": "Whenever you compare two spreadsheets (invoices vs. POs, roster vs. sign-ins, budget vs. actuals), name which sheet is the official master list."
+          },
+          {
+            "id": "key-drift-and-dupes",
+            "label": "Catch ID drift & ask duplicate rule",
+            "exactText": "Before running any lookup, inspect both sheets for key-formatting drift (extra spaces, missing leading zeros, or mixed letter case), duplicate records, and non-roster extras, and ask me how I want duplicates resolved (such as keeping the latest completion date).",
+            "tone": "teal",
+            "whyItIsHere": "Catches the exact formatting quirks that break lookups in real life and asks you to choose the business rule for retakes or repeat rows.",
+            "ifYouSkipIt": "People who completed training show up falsely as 'Missing' because of trailing spaces or dropped leading zeros (and lowercase breaks strict tools like Power Query), while retakes get double-counted.",
+            "reuseAnywhere": "Before matching any two tables, always check for leading/trailing spaces, missing leading zeros, letter-case drift, and duplicate IDs first."
+          },
+          {
+            "id": "balance-equation",
+            "label": "Accounting balance rule",
+            "exactText": "Enforce the accounting rule that Total Roster Rows must equal Matched plus Missing, with non-roster rows logged separately so zero records vanish silently.",
+            "tone": "ochre",
+            "whyItIsHere": "Applies a proven reconciliation methodology: every single input row must be accounted for in one exact bucket, with no silent drops.",
+            "ifYouSkipIt": "Extra non-roster entries get silently discarded or inflate your completion percentage past 100%.",
+            "reuseAnywhere": "Use the balance check 'Total Inputs = Matched + Exceptions (with Extras logged separately)' on every list comparison."
+          },
+          {
+            "id": "audit-stop-gate",
+            "label": "Rule approval STOP gate",
+            "exactText": "Show me your key-cleanup and duplicate audit first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Lets you verify how messy IDs are normalized and which duplicate row wins before generating follow-up lists you will email to coworkers.",
+            "ifYouSkipIt": "You risk emailing a compliance reminder to a teammate who already passed.",
+            "reuseAnywhere": "Pause to confirm matching rules before generating any exception or follow-up list."
+          },
+          {
+            "id": "excel-tool-formulas",
+            "label": "Copy-paste Excel verification formulas",
+            "exactText": "Once I confirm the rules, output the balanced summary, two clean exception tables, and exact copy-paste Excel formulas (TRIM/UPPER/TEXT helper columns, order-safe MAXIFS or chronologically sorted XLOOKUP for latest dates, and COUNTIF) I can run in my own workbook.",
+            "tone": "teal",
+            "whyItIsHere": "Gives you the exact Excel tool syntax (using order-safe MAXIFS, or XLOOKUP only on chronologically sorted dates) so you can verify and repeat the match inside Excel itself.",
+            "ifYouSkipIt": "You are stuck trusting chat's manual row matching or using a top-to-bottom lookup that grabs an old failed attempt instead of the latest date.",
+            "reuseAnywhere": "Ask AI to write the helper-column and MAXIFS/XLOOKUP/COUNTIF formulas alongside the summary so Excel does the real math."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 2 SKILL.md (spreadsheet-reconciler) locks in the 2-step TRIM/UPPER/TEXT cleanup rules, order-safe MAXIFS (or chronologically sorted XLOOKUP) duplicate checks, the balance-check equation, and a manual verification checklist."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Matching vendor invoices against approved Purchase Orders? Swap 'roster vs. training log' for 'PO Ledger vs. Paid Invoices' and add 'Flag any invoice amount over the PO total as [Price Variance].'",
+          "Comparing two attendee lists across Zoom and Eventbrite? Swap the matching key to normalized email addresses (`LOWER(TRIM(...))`) and keep the exact same balance equation."
+        ],
+        "authorYourOwnSkill": "Run Skill Packager on your approved cleanup rules and column letters to create a recurring monthly reconciliation SKILL.md your backup teammate can run when you are out of office.",
+        "connectToolsNext": "With an approved SharePoint or Excel Connector (App Keycard), an agent can read both monthly exports from a shared folder, run the key-drift and balance audit, and stage the exception tables for your review before any reminder emails are drafted."
+      }
     },
     {
       "id": "service-ticket-trends",
@@ -2085,7 +2736,7 @@
             },
             {
               "action": "Count how many rows belong to each category and scan for any repeated (Month, Category) pair.",
-              "why": "In a 12-month export across 3 categories, seeing 11 rows in one category and 13 in another signals two hidden export errors immediately."
+              "why": "In a 12-month export, any category with fewer or more than 12 rows immediately signals a missing period or repeated export row."
             },
             {
               "action": "When analyzing real internal support exports, strip user names or ticket text and stay in approved Yellow work tools.",
@@ -2206,7 +2857,80 @@
           "explanation": "Never silently fill missing months with 0 or invented averages, and separate 1-month seasonal peaks from permanent multi-month growth."
         }
       ],
-      "level": 2
+      "level": 2,
+      "legoBlocks": {
+        "level": 2,
+        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "buildsOn": [
+          "Advise & Interview First (Level 1)",
+          "Audit Pause Gate (Level 1)"
+        ],
+        "newBlocks": [
+          "Export Hygiene (Duplicate vs. Missing Month)",
+          "1-Month Spike vs. Multi-Month Climb (Q1 vs. Q4)",
+          "Median vs. Average & Excel Check Formulas"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 helps AI bring real time-series analysis habits so you never panic over a noisy chart.",
+        "starterPrompt": "Act as an operations data advisor helping me spot real workload trends vs. one-time spikes in this 12-month service-ticket export for leadership. Before summarizing any totals, audit the table for export traps (duplicate month rows, missing months that should stay blank instead of zero, or mixed category labels) and ask me 2 quick questions about known seasonal events or calendar shifts. Separate short 1-month spikes from sustained multi-month climbs by comparing early-year vs. late-year averages (Q1 vs. Q4), and show both median and average resolution times so one slow month does not distort the picture. Show me your export-hygiene audit first and STOP for my approval. Once I confirm how to handle the gaps and duplicates, build a clean category trend table, a short root-cause investigation list, copy-paste Excel check formulas (COUNTIF, SUMIF, AVERAGE, and conditional MEDIAN), and a concise leadership brief.",
+        "highlights": [
+          {
+            "id": "ops-trend-role",
+            "label": "Data advisor + decision framing",
+            "exactText": "Act as an operations data advisor helping me spot real workload trends vs. one-time spikes in this 12-month service-ticket export for leadership.",
+            "tone": "terracotta",
+            "whyItIsHere": "Tells AI the exact analytical distinction leadership cares about: temporary blips vs. lasting shifts that need staffing or process fixes.",
+            "ifYouSkipIt": "AI just narrates the highest and lowest numbers on the page without helping leadership decide where to act.",
+            "reuseAnywhere": "Frame monthly operational reviews around 'separate one-time spikes from sustained multi-month trends.'"
+          },
+          {
+            "id": "export-traps-context",
+            "label": "Audit export traps + seasonal context",
+            "exactText": "Before summarizing any totals, audit the table for export traps (duplicate month rows, missing months that should stay blank instead of zero, or mixed category labels) and ask me 2 quick questions about known seasonal events or calendar shifts.",
+            "tone": "teal",
+            "whyItIsHere": "Catches broken monthly exports before they skew your averages and pulls in your human knowledge of office seasonality (like back-to-school, year-end, or weather).",
+            "ifYouSkipIt": "A double-exported month looks like a 100% surge, and a missing month gets averaged as zero.",
+            "reuseAnywhere": "On any time-series export, verify that every period appears once and treat missing periods as missing data, never as zero."
+          },
+          {
+            "id": "spike-vs-trend-methodology",
+            "label": "Specialist trend methodology",
+            "exactText": "Separate short 1-month spikes from sustained multi-month climbs by comparing early-year vs. late-year averages (Q1 vs. Q4), and show both median and average resolution times so one slow month does not distort the picture.",
+            "tone": "ochre",
+            "whyItIsHere": "You do not need a statistics degree: asking for an early-year vs. late-year (Q1 vs. Q4) check plus median vs. average makes AI apply two simple, bulletproof analytical tests.",
+            "ifYouSkipIt": "Everyone panics over a single predictable seasonal peak while missing a quieter category growing every single month.",
+            "reuseAnywhere": "Ask for 'early-year vs. late-year (Q1 vs. Q4) comparison' and 'both median and average' whenever analyzing monthly counts, wait times, or costs."
+          },
+          {
+            "id": "hygiene-stop-gate",
+            "label": "Hygiene audit & STOP gate",
+            "exactText": "Show me your export-hygiene audit first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Lets you confirm how duplicates and missing periods are handled before any category totals or charts are calculated.",
+            "ifYouSkipIt": "Dirty export rows flow straight into your director's quarterly report.",
+            "reuseAnywhere": "Always approve the cleaned row count and missing-period note before letting AI analyze trends."
+          },
+          {
+            "id": "actionable-outputs-formulas",
+            "label": "Investigation list + Excel formulas",
+            "exactText": "Once I confirm how to handle the gaps and duplicates, build a clean category trend table, a short root-cause investigation list, copy-paste Excel check formulas (COUNTIF, SUMIF, AVERAGE, and conditional MEDIAN), and a concise leadership brief.",
+            "tone": "teal",
+            "whyItIsHere": "Pairs verifiable Excel formulas with concrete follow-up questions for team leads instead of guessing root causes from numbers alone.",
+            "ifYouSkipIt": "AI invents confident explanations for why tickets went up without actually asking the staff who worked them.",
+            "reuseAnywhere": "Ask for an 'Investigation Questions for Leads' list so numbers start a smart human conversation instead of premature blame."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 2 SKILL.md (ticket-anomaly-analyzer) packages the duplicate and missing-month audit rules, early-year vs. late-year (Q1 vs. Q4) trend comparison, exact Excel COUNTIF / SUMIF / AVERAGE / conditional MEDIAN checks, and a no-guessing root-cause rubric."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Reviewing monthly call-center volume, website visits, or maintenance work orders? Keep the early-year vs. late-year (Q1 vs. Q4) and median checks, and swap 'category' for 'channel' or 'building location.'",
+          "Tracking weekly data instead of monthly? Swap '12-month export' for '12-week rolling export' and ask AI to flag any 3-week consecutive climb."
+        ],
+        "authorYourOwnSkill": "Save your department's exact ticket categories, known seasonal months, and preferred Excel summary columns into a quarterly-trends SKILL.md so every review compares apples to apples.",
+        "connectToolsNext": "With an approved ServiceNow, Jira, SharePoint, or Excel Connector (App Keycard), an agent can pull each month's clean ticket export, run the duplicate and missing-month audit, and flag emerging multi-month climbs for your review."
+      }
     },
     {
       "id": "open-ended-feedback",
@@ -2376,7 +3100,80 @@
           "explanation": "Never hide outlier comments, and never let loudness override frequency. Show exact counts so leadership sees the real scale of each issue."
         }
       ],
-      "level": 2
+      "level": 2,
+      "legoBlocks": {
+        "level": 2,
+        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "buildsOn": [
+          "Advise & Interview First (Level 1)",
+          "Audit Pause Gate (Level 1)"
+        ],
+        "newBlocks": [
+          "Codebook Approval Before Tagging",
+          "Exact Unique Denominator & Verbatim Quotes",
+          "10-Row Random Audit Sheet"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 teaches AI to run a fair, verifiable qualitative review instead of guessing themes.",
+        "starterPrompt": "Act as a fair research advisor helping me analyze open-ended feedback comments so leadership hears what most people actually said, not just the loudest voices. Before summarizing anything, inspect the file for duplicate submissions or accidental personal identifiers, and propose a short 4-to-6-theme codebook in plain English while asking me if any theme should be split or merged. Show me the hygiene check and draft codebook first and STOP for my approval. Once I approve the codebook, code every valid comment into those themes using exact counts divided by our clean unique total, keep sample quotes word-for-word with their row IDs, and put dramatic one-off remarks in proportion. Deliver the ranked theme table, top wins and friction points, and a 10-row spot-check audit table so I can verify your coding by hand.",
+        "highlights": [
+          {
+            "id": "fair-research-role",
+            "label": "Fairness framing + bias warning",
+            "exactText": "Act as a fair research advisor helping me analyze open-ended feedback comments so leadership hears what most people actually said, not just the loudest voices.",
+            "tone": "terracotta",
+            "whyItIsHere": "Explicitly counteracts the biggest trap in open-ended text analysis: letting a couple of loud all-caps comments hijack the entire story.",
+            "ifYouSkipIt": "Plain chat naturally gravitates toward dramatic, emotional quotes and makes rare complaints sound like the majority view.",
+            "reuseAnywhere": "Whenever summarizing surveys, reviews, or town-hall comments, tell AI to weight themes by real frequency rather than emotional volume."
+          },
+          {
+            "id": "hygiene-and-codebook",
+            "label": "Propose a codebook & interview",
+            "exactText": "Before summarizing anything, inspect the file for duplicate submissions or accidental personal identifiers, and propose a short 4-to-6-theme codebook in plain English while asking me if any theme should be split or merged.",
+            "tone": "teal",
+            "whyItIsHere": "Borrows real qualitative research methodology (agreeing on clean theme labels before tagging rows) and catches privacy/duplicate issues up front.",
+            "ifYouSkipIt": "AI invents overlapping vague buckets and silently counts duplicate rows inside made-up percentages.",
+            "reuseAnywhere": "Ask AI to 'propose 4 to 6 plain-English theme labels first' whenever you have more than 20 text comments to categorize."
+          },
+          {
+            "id": "codebook-stop-gate",
+            "label": "Codebook approval STOP gate",
+            "exactText": "Show me the hygiene check and draft codebook first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Gives you control over the theme names and definitions before AI tags all 50+ rows.",
+            "ifYouSkipIt": "If two themes overlap, you have to re-code the whole dataset from scratch.",
+            "reuseAnywhere": "Never let AI jump straight from raw comments to final theme counts without approving the theme list first."
+          },
+          {
+            "id": "exact-denominator-verbatim",
+            "label": "Exact counts + word-for-word quotes",
+            "exactText": "Once I approve the codebook, code every valid comment into those themes using exact counts divided by our clean unique total, keep sample quotes word-for-word with their row IDs, and put dramatic one-off remarks in proportion.",
+            "tone": "ochre",
+            "whyItIsHere": "Forces transparent math (exact count / clean unique n) and stops AI from paraphrasing or stitching together fake composite quotes.",
+            "ifYouSkipIt": "AI writes vague claims like 'many respondents felt...' and lightly rewrites quotes until they no longer match the source file.",
+            "reuseAnywhere": "Require 'word-for-word quotes with Row IDs' and 'exact counts over clean unique n' whenever citing customer or staff feedback."
+          },
+          {
+            "id": "ten-row-audit-sheet",
+            "label": "10-row human spot-check tool",
+            "exactText": "Deliver the ranked theme table, top wins and friction points, and a 10-row spot-check audit table so I can verify your coding by hand.",
+            "tone": "teal",
+            "whyItIsHere": "Gives you a built-in 2-minute verification method: check 10 raw comments against AI's assigned tags to confirm the coding is trustworthy.",
+            "ifYouSkipIt": "You have no quick way to prove to a skeptical manager that AI tagged the comments accurately.",
+            "reuseAnywhere": "Add 'Include a 10-row random spot-check table showing Row ID, exact quote, and assigned tag' to any large text-classification job."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 2 SKILL.md (comment-theme-coder) saves this entire qualitative coding workflow: duplicate hygiene checks, 1-to-2 tag codebook discipline, verbatim quote rules with row IDs, loud-outlier proportioning, and the 10-row spot-check audit sheet."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Analyzing post-training evaluations or workshop feedback? Keep the 4-to-6-theme codebook and ask AI to separate 'Content Wins' from 'Logistics & Pacing Friction.'",
+          "Reviewing 200+ support notes? Add 'Output a clean CSV table with Row_ID and Assigned_Themes so I can run Excel wildcard checks like =COUNTIF(B2:B201, \"*Billing*\") to verify every theme count.'"
+        ],
+        "authorYourOwnSkill": "If you review quarterly customer or employee comments every quarter, save your organization's recurring theme codebook into a custom SKILL.md so Q1, Q2, Q3, and Q4 theme counts stay directly comparable.",
+        "connectToolsNext": "With an approved Microsoft Forms, SharePoint, or Excel Connector (App Keycard), an agent can read new quarter-end survey exports, run the scrub-and-codebook workflow, and output the coded spreadsheet and 10-row audit sheet for your review."
+      }
     },
     {
       "id": "vendor-quote-comparison",
@@ -2546,7 +3343,80 @@
           "explanation": "Never assume an omitted fee is $0, and do not disqualify a strong finalist blindly. Make approval conditional on written confirmation."
         }
       ],
-      "level": 2
+      "level": 2,
+      "legoBlocks": {
+        "level": 2,
+        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "buildsOn": [
+          "Advise & Interview First (Level 1)",
+          "Audit Pause Gate (Level 1)"
+        ],
+        "newBlocks": [
+          "3-Year Apples-to-Apples Cost Normalization",
+          "Section-Cited Comparison & [Not Stated] Flags",
+          "Weighted Scorecard With Excel SUMPRODUCT"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 gives you procurement-grade normalization, plain-English citations, and transparent Excel scoring.",
+        "starterPrompt": "Act as a thorough procurement advisor helping me compare competing vendor proposals side by side for our selection team. Before ranking anyone, normalize all pricing onto the exact same 3-year total cost basis (accounting for user counts, monthly vs. annual billing, and mandatory setup fees), flag every omitted fee or contract term as [Not Stated: Ask Vendor], and ask me to confirm our weighted scoring criteria (summing to 100%) before scoring. Cite the exact proposal section for every price, feature, and response-time guarantee (SLA), and make any recommendation conditional until missing vendor terms are confirmed in writing. Show me your normalized 3-year math, gap list, and proposed weights first and STOP for my approval. Once I approve, generate the section-cited comparison table, a weighted 1-to-5 scorecard out of 5.00 with a copy-paste Excel SUMPRODUCT check formula, and a ready-to-send vendor clarification email.",
+        "highlights": [
+          {
+            "id": "procurement-role",
+            "label": "Procurement advisor role",
+            "exactText": "Act as a thorough procurement advisor helping me compare competing vendor proposals side by side for our selection team.",
+            "tone": "terracotta",
+            "whyItIsHere": "Brings structured buying discipline so AI looks past marketing claims and focuses on total cost, contract fine print, and fair comparison.",
+            "ifYouSkipIt": "AI repeats each vendor's sales pitch and grabs the lowest headline Year-1 price as the winner.",
+            "reuseAnywhere": "Whenever comparing quotes, bids, or software plans, ask AI to act as a 'thorough procurement advisor' comparing total multi-year cost."
+          },
+          {
+            "id": "normalize-gaps-weights",
+            "label": "Normalize 3-year math + confirm weights",
+            "exactText": "Before ranking anyone, normalize all pricing onto the exact same 3-year total cost basis (accounting for user counts, monthly vs. annual billing, and mandatory setup fees), flag every omitted fee or contract term as [Not Stated: Ask Vendor], and ask me to confirm our weighted scoring criteria (summing to 100%) before scoring.",
+            "tone": "teal",
+            "whyItIsHere": "Forces apples-to-apples seat and multi-year math, exposes silent fine-print omissions, and lets your team choose how much Cost vs. Security vs. Support actually matters.",
+            "ifYouSkipIt": "Per-user monthly pricing gets compared directly to annual bundles, setup fees vanish, and AI invents arbitrary scoring weights.",
+            "reuseAnywhere": "Always normalize competing quotes to the same user count and time horizon (1-year or 3-year total cost) before comparing prices."
+          },
+          {
+            "id": "citations-and-conditional",
+            "label": "Citations + conditional recommendation",
+            "exactText": "Cite the exact proposal section for every price, feature, and response-time guarantee (SLA), and make any recommendation conditional until missing vendor terms are confirmed in writing.",
+            "tone": "ochre",
+            "whyItIsHere": "Creates an audit trail anyone on the committee can verify in 10 seconds and prevents premature award recommendations before gaps are answered.",
+            "ifYouSkipIt": "Committee members challenge a number and nobody can tell which page of the proposal it came from.",
+            "reuseAnywhere": "Require exact section/page citations and mark recommendations 'Conditional pending written answers' whenever vendor quotes have blanks."
+          },
+          {
+            "id": "normalization-stop-gate",
+            "label": "Math & weights STOP gate",
+            "exactText": "Show me your normalized 3-year math, gap list, and proposed weights first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Lets you hand-check the seat math and tweak the scoring weights before AI computes the final rankings.",
+            "ifYouSkipIt": "One misunderstood seat count or weight throws off the entire weighted matrix.",
+            "reuseAnywhere": "Always confirm the normalized cost table and scoring weights before asking AI to rank vendors."
+          },
+          {
+            "id": "scorecard-and-vendor-email",
+            "label": "Weighted scorecard + Excel formula",
+            "exactText": "Once I approve, generate the section-cited comparison table, a weighted 1-to-5 scorecard out of 5.00 with a copy-paste Excel SUMPRODUCT check formula, and a ready-to-send vendor clarification email.",
+            "tone": "teal",
+            "whyItIsHere": "Delivers the transparent decision scorecard, an inspectable Excel formula your team can verify by hand, and the exact written questions needed to close every [Not Stated] gap.",
+            "ifYouSkipIt": "You have to trust chat's weighted math and comb through every PDF again to write follow-up emails to each sales rep.",
+            "reuseAnywhere": "Always pair a vendor comparison with an Excel SUMPRODUCT check formula and a 'Ready-to-send clarification email listing every [Not Stated] question by vendor.'"
+          }
+        ],
+        "whySkillGoesFurther": "A Level 2 SKILL.md (vendor-quote-evaluator) saves the 3-year total cost normalization rules, copy-paste Excel SUMPRODUCT weighted scoring formula (out of 5.00, using decimal weights summing to 100% or dividing by SUM of weights), mandatory section citations, and vendor follow-up email structure."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Comparing catering, event venues, or facility maintenance bids? Swap 'user counts and annual software licenses' for 'headcount, setup/cleanup fees, and cancellation terms.'",
+          "Want Excel to adjust weights live during the committee meeting? Enter weights as percentages summing to 100% and use =SUMPRODUCT(weights, scores) (or =SUMPRODUCT(weights, scores)/SUM(weights) if entered as whole numbers)."
+        ],
+        "authorYourOwnSkill": "Add your organization's mandatory procurement checks (such as security review, accessibility compliance, insurance minimums, or renewal-cap limits) into your own vendor-comparison SKILL.md.",
+        "connectToolsNext": "With an approved SharePoint or OneDrive Connector (App Keycard), an agent can read all competing vendor PDFs from a shared vendor bid folder, populate an Excel weighted scorecard template with live SUMPRODUCT formulas, and draft the vendor Q&A emails for your review."
+      }
     },
     {
       "id": "project-charter-raci",
@@ -2710,7 +3580,77 @@
           "explanation": "Several people can help do the work (R), but exactly one named person must be Accountable (A) so the task does not stall between teammates."
         }
       ],
-      "level": 1
+      "level": 1,
+      "legoBlocks": {
+        "level": 1,
+        "levelLabel": "Level 1 · Core Orchestrator Habits",
+        "buildsOn": [],
+        "newBlocks": [
+          "Advise & Interview First",
+          "Single-Owner Accountability & Scope Lock",
+          "Audit Pause Gate"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same technique on any new kickoff or team initiative.",
+        "starterPrompt": "Act as a practical project advisor helping me turn messy kickoff brainstorm notes into a crisp 1-page Project Charter and RACI handoff for my team. Before drafting anything, inspect the notes for ownership gaps, vague deadlines, or unbudgeted side ideas, and ask me up to 3 quick questions about what truly belongs in version 1. Replace any 'Everyone' or 'Team' owners with [Assign Single Owner], verify every target date against a real calendar, and move side ideas into a Parking Lot section. Show me your kickoff audit first and STOP for my approval. Once I confirm the owners, dates, and scope boundary, draft the 1-page charter, a single-owner RACI table, and a 5-line alignment email.",
+        "highlights": [
+          {
+            "id": "advisor-audience",
+            "label": "Advisor role + kickoff goal",
+            "exactText": "Act as a practical project advisor helping me turn messy kickoff brainstorm notes into a crisp 1-page Project Charter and RACI handoff for my team.",
+            "tone": "terracotta",
+            "whyItIsHere": "Sets a clear domain role (project advisor) and keeps the target compact (1 page for your team) so AI does not write a heavy corporate binder.",
+            "ifYouSkipIt": "AI invents a 5-page enterprise charter filled with governance sections nobody on a small office team needs.",
+            "reuseAnywhere": "Open any kickoff request with: 'Act as a practical [domain] advisor helping me turn rough notes into a crisp 1-page [deliverable] for [audience].'"
+          },
+          {
+            "id": "interview-blind-spots",
+            "label": "Spot kickoff traps + interview",
+            "exactText": "Before drafting anything, inspect the notes for ownership gaps, vague deadlines, or unbudgeted side ideas, and ask me up to 3 quick questions about what truly belongs in version 1.",
+            "tone": "teal",
+            "whyItIsHere": "Tells AI to scan for the exact blind spots that derail office projects before writing a word, and draws out your real scope priorities.",
+            "ifYouSkipIt": "AI treats every casual whiteboard wish as a committed requirement with an unverified target date.",
+            "reuseAnywhere": "Whenever you start from rough brainstorm notes, ask AI to inspect for gaps and ask 3 quick scoping questions first."
+          },
+          {
+            "id": "guardrail-raci-parking-lot",
+            "label": "Enforce single owners & scope",
+            "exactText": "Replace any 'Everyone' or 'Team' owners with [Assign Single Owner], verify every target date against a real calendar, and move side ideas into a Parking Lot section.",
+            "tone": "ochre",
+            "whyItIsHere": "Builds three concrete project-management guardrails straight into your prompt: one accountable human per task, real calendar math, and a polite home for extra ideas.",
+            "ifYouSkipIt": "Tasks owned by 'Team' fall through the cracks, wrong weekdays slip into kickoff emails, and scope creeps before day one.",
+            "reuseAnywhere": "Whenever people say 'we should also...', protect version 1 by telling AI to move extra ideas into a clearly labeled Parking Lot."
+          },
+          {
+            "id": "audit-stop-gate",
+            "label": "Audit & STOP gate",
+            "exactText": "Show me your kickoff audit first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Keeps you in charge of names, dates, and scope before AI spends time writing the charter and team email.",
+            "ifYouSkipIt": "You have to rewrite half a polished charter and email because one date or owner was wrong at the start.",
+            "reuseAnywhere": "Add 'Show me your audit first and STOP for my approval' whenever rough notes contain unconfirmed owners or deadlines."
+          },
+          {
+            "id": "deliverable-bundle",
+            "label": "Exact handoff formats",
+            "exactText": "Once I confirm the owners, dates, and scope boundary, draft the 1-page charter, a single-owner RACI table, and a 5-line alignment email.",
+            "tone": "teal",
+            "whyItIsHere": "Specifies the exact length and three pieces you actually need to launch the project and get quick sign-off.",
+            "ifYouSkipIt": "AI writes a wall of text without a short email you can actually paste to coworkers.",
+            "reuseAnywhere": "Pair your main document with a 5-line alignment email at the end of your prompt so sharing is ready immediately."
+          }
+        ],
+        "whySkillGoesFurther": "A SKILL.md file (charter-raci-builder) packages the standardized 1-page charter layout, strict single-Accountable RACI definitions, real-calendar weekday checks, and a stakeholder sign-off checklist so every kickoff follows the same standard."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Launching a new quarterly process or vendor rollout? Keep the same audit-and-STOP pattern, and swap '6-row RACI table' for '8-row rollout checklist with Backup Owner column.'",
+          "Need leadership budget sign-off first? Add 'Flag any unbudgeted cost item as [Needs Budget Approval] before moving to the kickoff email.'"
+        ],
+        "authorYourOwnSkill": "If your team kicks off recurring projects (like seasonal events, hiring waves, or software rollouts), save your approved charter headings and standard approver roles into a short team SKILL.md using Skill Packager.",
+        "connectToolsNext": "In an approved workspace with Microsoft Planner, SharePoint, or Teams Connectors (App Keycards), an agent can read your approved charter and draft the initial Planner tasks or SharePoint project page for your review."
+      }
     },
     {
       "id": "meeting-action-log",
@@ -2995,7 +3935,7 @@
             },
             {
               "action": "Scan the rough submissions for anything marked internal or confidential and check any upcoming event date against a real calendar.",
-              "why": "Catching a leaked budget note or wrong weekday BEFORE drafting protects your team from an embarrassing recall email."
+              "why": "Catching any leaked internal note or wrong weekday BEFORE drafting protects your team from an embarrassing recall email."
             },
             {
               "action": "Keep real employee directories inside approved Yellow workplace tools when running this on your actual team (our practice files are 100% fictional).",
@@ -3020,7 +3960,7 @@
               "why": "Giving AI both the rough blurbs and the official roster CSV lets it verify every coworker's name and title automatically."
             },
             {
-              "action": "Review Step 1 of the AI's reply: confirm it caught every roster mismatch, flagged the Town Hall weekday conflict for host confirmation, and stripped the accidental confidential note before approving Step 2.",
+              "action": "Review Step 1 of the AI's reply: confirm it caught every roster mismatch, flagged any date or weekday conflict for host confirmation, and removed any internal-only line before approving Step 2.",
               "why": "Verifying the audit first ensures zero sensitive lines or typos leak into the finished newsletter."
             }
           ],
@@ -3115,7 +4055,77 @@
         "copilot": "If free chat limits uploading two files at once, paste both files into one message labeled === FILE A: ROUGH SUBMISSIONS === and === FILE B: OFFICIAL TEAM ROSTER ===.",
         "chatgpt": "Upload both files or paste them into one message labeled === FILE A: ROUGH SUBMISSIONS === and === FILE B: OFFICIAL TEAM ROSTER ===."
       },
-      "level": 1
+      "level": 1,
+      "legoBlocks": {
+        "level": 1,
+        "levelLabel": "Level 1 · Core Orchestrator Habits",
+        "buildsOn": [],
+        "newBlocks": [
+          "Advise & Interview First",
+          "Roster Cross-Check & Leak Screening",
+          "Audit Pause Gate"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same technique on any internal update, memo, or announcement.",
+        "starterPrompt": "Act as a warm, sharp internal communications editor helping me turn rough coworker updates into a scannable 2-minute monthly newsletter for our whole office. Before drafting anything, cross-check every coworker name and job title against the attached official roster, verify every calendar date and weekday, and ask me up to 2 quick questions if anything looks incomplete. Strip out any internal-only budget, HR, or confidential remarks that do not belong in an all-staff email, and rewrite hype buzzwords into plain everyday language. Show me your fact-check and safety audit first and STOP for my approval. Once I approve the clean facts, draft an under-300-word newsletter with clear headings plus a 3-line Teams teaser.",
+        "highlights": [
+          {
+            "id": "editor-voice",
+            "label": "Editor role + reading time",
+            "exactText": "Act as a warm, sharp internal communications editor helping me turn rough coworker updates into a scannable 2-minute monthly newsletter for our whole office.",
+            "tone": "terracotta",
+            "whyItIsHere": "Sets a human, approachable tone and a concrete reading-time budget (2 minutes) for busy coworkers scanning between meetings.",
+            "ifYouSkipIt": "AI turns four short updates into a stiff corporate press release nobody finishes reading.",
+            "reuseAnywhere": "Name both the editorial persona and the target reading time (like '2-minute recap' or '60-second Teams post') in your opening line."
+          },
+          {
+            "id": "roster-date-check",
+            "label": "Cross-check facts & interview",
+            "exactText": "Before drafting anything, cross-check every coworker name and job title against the attached official roster, verify every calendar date and weekday, and ask me up to 2 quick questions if anything looks incomplete.",
+            "tone": "teal",
+            "whyItIsHere": "Tells AI to verify real facts against a trusted reference file instead of blindly trusting typos copied from chat threads.",
+            "ifYouSkipIt": "Misspelled coworker names, outdated titles, and impossible weekdays get broadcast to the entire office.",
+            "reuseAnywhere": "Whenever you combine notes from multiple coworkers, attach one official reference list (roster, schedule, or directory) and tell AI to cross-check against it first."
+          },
+          {
+            "id": "leak-and-hype-guardrail",
+            "label": "Screen leaks & cut buzzwords",
+            "exactText": "Strip out any internal-only budget, HR, or confidential remarks that do not belong in an all-staff email, and rewrite hype buzzwords into plain everyday language.",
+            "tone": "ochre",
+            "whyItIsHere": "Builds a safety net against accidental copy-paste leaks from private emails while keeping the voice grounded and genuine.",
+            "ifYouSkipIt": "AI happily polishes an accidentally pasted private note into a bright headline and amplifies empty corporate buzzwords.",
+            "reuseAnywhere": "Add 'Flag and remove any private, draft, or internal-only details before publishing to a wider audience' to every all-staff announcement."
+          },
+          {
+            "id": "safety-stop-gate",
+            "label": "Fact-check & STOP gate",
+            "exactText": "Show me your fact-check and safety audit first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Forces every name fix, date conflict, and removed line into plain sight so you verify them before the draft is written.",
+            "ifYouSkipIt": "Quiet edits slip past you inside formatted paragraphs, and you risk sending an embarrassing correction email.",
+            "reuseAnywhere": "Always pause for a fact-and-safety audit before letting AI polish multi-author submissions."
+          },
+          {
+            "id": "length-and-teaser",
+            "label": "Word limit + companion teaser",
+            "exactText": "Once I approve the clean facts, draft an under-300-word newsletter with clear headings plus a 3-line Teams teaser.",
+            "tone": "teal",
+            "whyItIsHere": "Hard word caps prevent newsletter bloat and give you the ready-to-paste chat teaser in the same pass.",
+            "ifYouSkipIt": "AI writes 700+ words and leaves you writing the Teams announcement from scratch.",
+            "reuseAnywhere": "Set a strict word ceiling ('under 300 words') and ask for the matching Teams/Slack teaser in the same approved run."
+          }
+        ],
+        "whySkillGoesFurther": "A SKILL.md file (team-newsletter-builder) saves your recurring 3-block structure (Team Wins, Save the Date, Quick Resource Spotlight), subject-line format, roster and calendar checks, and pre-send safety checklist."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Sending a quarterly customer or partner update? Swap the internal roster for your approved product/service fact sheet and add 'Keep all forward-looking dates labeled as Target unless marked Confirmed.'",
+          "Writing a weekly director digest? Keep the under-300-word limit and swap the sections to 'Wins, Decisions Needed, and Upcoming Deadlines.'"
+        ],
+        "authorYourOwnSkill": "Run Skill Packager on your favorite finished newsletter so your team's custom SKILL.md remembers your exact recurring sections (such as Kudos, Upcoming Dates, and Quick Tips) and tone rules every month.",
+        "connectToolsNext": "With an approved SharePoint or Microsoft Teams Connector (App Keycard), an agent can gather monthly updates from a designated submissions channel, run the roster and privacy audit, and save a draft newsletter for your review before anything posts."
+      }
     },
     {
       "id": "new-hire-onboarding-hub",
@@ -3289,7 +4299,80 @@
           "explanation": "A visible freshness stamp and calendar reminder prevent helpful team mini-sites from drifting out of date."
         }
       ],
-      "level": 3
+      "level": 3,
+      "legoBlocks": {
+        "level": 3,
+        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "buildsOn": [
+          "Calendar & Local-Storage Honesty (Level 1)",
+          "Strict Source-Locked Citations (Level 2)"
+        ],
+        "newBlocks": [
+          "Freshness Stamp & Maintenance Ownership",
+          "4-Tab Single-File Mini-Site Architecture",
+          "Automated Grounding & Link Self-Check Loop"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 3 combines strict SOP grounding, accessible multi-tab HTML design, and maintenance ownership.",
+        "starterPrompt": "Act as an employee experience and accessible web advisor helping me turn this official onboarding SOP into a welcoming 4-tab single-file HTML New-Hire Hub. First, audit the attached SOP strictly from the source text to organize verified facts with exact section citations, flag every outdated link or unstated fee/rule as [Confirm Before Publishing], and ask me 2 quick questions about how our team plans to host and update the page. Next, propose a plain-English executable plan mapping the 4 tabs (Day 1, Week 1 Checklist, Everyday Tools, Who to Ask), the interactive checklist note (saving locally in the browser only), and the visible Owner and Next Review Date footer, and STOP for my approval. Once I say Approved, build the clean, high-contrast single-file HTML mini-site plus a 3-bullet safe sharing and 6-month maintenance plan. Before showing me the final output, self-check that zero unstated fees, benefits, or live URLs were invented, all 4 tabs switch cleanly, and the SOP number, Owner, and Next Review Date sit visibly in the footer.",
+        "highlights": [
+          {
+            "id": "ex-web-advisor",
+            "label": "Onboarding + accessible web role",
+            "exactText": "Act as an employee experience and accessible web advisor helping me turn this official onboarding SOP into a welcoming 4-tab single-file HTML New-Hire Hub.",
+            "tone": "terracotta",
+            "whyItIsHere": "Sets both a warm, reassuring tone for nervous Day-1 hires and clean accessible multi-tab webpage architecture.",
+            "ifYouSkipIt": "AI dumps the whole SOP onto one long intimidating webpage that feels just like the dense PDF it replaced.",
+            "reuseAnywhere": "Whenever turning a dense handbook into a self-service webpage, pair a human experience role with 'accessible web advisor' and cap navigation at 4 clear tabs."
+          },
+          {
+            "id": "sop-grounding-dead-links",
+            "label": "Source-locked SOP & dead-link audit",
+            "exactText": "First, audit the attached SOP strictly from the source text to organize verified facts with exact section citations, flag every outdated link or unstated fee/rule as [Confirm Before Publishing], and ask me 2 quick questions about how our team plans to host and update the page.",
+            "tone": "ochre",
+            "whyItIsHere": "Prevents AI from inventing fake benefits, guessing missing dollar amounts, or silently wiring retired intranet URLs into clickable buttons.",
+            "ifYouSkipIt": "New hires click broken intranet links on Day 1 or read fabricated parking and IT rules.",
+            "reuseAnywhere": "Always audit source SOPs for broken links and missing amounts BEFORE generating webpage code."
+          },
+          {
+            "id": "four-tab-executable-plan",
+            "label": "4-tab executable plan + STOP gate",
+            "exactText": "Next, propose a plain-English executable plan mapping the 4 tabs (Day 1, Week 1 Checklist, Everyday Tools, Who to Ask), the interactive checklist note (saving locally in the browser only), and the visible Owner and Next Review Date footer, and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Confirms the tab structure, honest browser-only checklist behavior, and mandatory freshness metadata before a single line of HTML is written.",
+            "ifYouSkipIt": "You get a website with no owner or review date that goes silently out of date six months later.",
+            "reuseAnywhere": "Require an approved tab map plus a mandatory 'Owner & Next Review Date' footer on every internal mini-site."
+          },
+          {
+            "id": "html-plus-maintenance",
+            "label": "Build HTML hub + maintenance plan",
+            "exactText": "Once I say Approved, build the clean, high-contrast single-file HTML mini-site plus a 3-bullet safe sharing and 6-month maintenance plan.",
+            "tone": "teal",
+            "whyItIsHere": "Pairs the finished clickable mini-site with practical office hosting instructions (SharePoint/intranet or Print-to-PDF fallback) and a recurring review habit.",
+            "ifYouSkipIt": "You finish a great HTML file and then wonder how to share it safely or keep it accurate next quarter.",
+            "reuseAnywhere": "Ask AI to pair every internal mini-site with a 3-bullet 'Safe Sharing & Review Reminder Plan.'"
+          },
+          {
+            "id": "hub-self-check-loop",
+            "label": "Automated grounding & layout self-check",
+            "exactText": "Before showing me the final output, self-check that zero unstated fees, benefits, or live URLs were invented, all 4 tabs switch cleanly, and the SOP number, Owner, and Next Review Date sit visibly in the footer.",
+            "tone": "teal",
+            "whyItIsHere": "Tells AI to audit its own generated HTML for hallucinated links, broken tab buttons, or missing freshness stamps before handing it to you.",
+            "ifYouSkipIt": "One dead link or missing footer stamp slips into your Day-1 onboarding packet.",
+            "reuseAnywhere": "Always include an HTML self-check loop verifying zero invented links, working tabs/buttons, and visible ownership stamps."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 3 SKILL.md (onboarding-hub-builder) weaves together strict source-locked grounding, accessible 4-tab HTML layout instructions, local-checklist honesty, an internal self-check loop, and optional SharePoint Connector (App Keycard) maintenance notes."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Building an intern guide, volunteer portal, or seasonal field-crew handbook? Keep the 4-tab structure and freshness footer, and swap the tabs to 'Before Day 1, Safety & Gear, Daily Tools, Who to Call.'",
+          "Need a printable backup if IT restricts HTML attachments? Add 'Include clean printable layout rules so printing the page outputs all 4 tabs neatly onto 2 pages.'"
+        ],
+        "authorYourOwnSkill": "Run Skill Packager on your finished hub layout and organization footer template to create a reusable internal-minisite SKILL.md any department can use for their own SOPs.",
+        "connectToolsNext": "With an approved SharePoint or Confluence Connector (App Keycard), an agent can watch your source SOP folder for updated versions, compare what changed side by side since the Last Verified Date, and propose exact line-by-line edits for the Owner's approval."
+      }
     },
     {
       "id": "decision-helper-router",
@@ -3338,7 +4421,7 @@
               "why": "Starting from real multi-rule text teaches you to catch boundary overlaps and stacked rules."
             },
             {
-              "action": "Circle every dollar threshold, any stacked add-on rule (like attaching tax form W-9 for a brand-new vendor), and any special trigger (such as overnight travel or urgent safety hazards).",
+              "action": "Circle every dollar threshold, any stacked add-on rule that applies across tiers, and any special urgency or advance-notice trigger.",
               "why": "Boundary numbers and stacked rules are where 90% of interactive decision helpers break."
             },
             {
@@ -3348,7 +4431,7 @@
           ],
           "whatYouShouldSee": "A clear list of 4 request categories, exact dollar cutoffs, stacked rules, and timing gaps ready for your Truth Table.",
           "showPracticeFiles": true,
-          "quickTip": "Never skip the Truth Table! Fixing a boundary rule in a 12-row table takes 10 seconds; finding it buried inside HTML code takes 10 times longer."
+          "quickTip": "Never skip the Truth Table! Fixing a boundary rule in a plain table takes 10 seconds; finding it buried inside HTML code takes 10 times longer."
         },
         {
           "stepNumber": 2,
@@ -3364,11 +4447,11 @@
               "why": "Reviewing the Truth Table in Step 1 ensures exact cutoffs and stacked rules are explicitly agreed before generating code."
             },
             {
-              "action": "Confirm Step 1 caught all exact dollar cutoffs, stacked new-vendor W-9 rules, turnaround timelines, and after-hours vs. business-hours IT gaps before approving Step 2.",
+              "action": "Confirm Step 1 caught every exact dollar cutoff, stacked add-on rule, turnaround timeline, and timing/after-hours boundary gap before approving Step 2.",
               "why": "A verified Truth Table makes the generated interactive HTML helper almost bug-free on the first try."
             }
           ],
-          "whatYouShouldSee": "A complete 12-row Truth Table, a clean 3-question interactive HTML router with a Start Over button and Policy Owner footer, plus 5 boundary test scenarios.",
+          "whatYouShouldSee": "A complete audited Truth Table, a clean 3-question interactive HTML router with a Start Over button and Policy Owner footer, plus 5 boundary test scenarios.",
           "showSkillPrompt": true,
           "showPlatformHelp": true
         },
@@ -3461,7 +4544,80 @@
           "explanation": "A Truth Table catches boundary overlaps and stacked rules upfront, and your 5-scenario click test then verifies the HTML code matches the table."
         }
       ],
-      "level": 3
+      "level": 3,
+      "legoBlocks": {
+        "level": 3,
+        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "buildsOn": [
+          "Audit Pause Gate (Level 1)",
+          "Strict Source-Locked Citations (Level 2)"
+        ],
+        "newBlocks": [
+          "Complete Truth Table Before Code",
+          "Boundary & Stacked-Rule Edge-Case Testing",
+          "Automated Self-Check Loop + 5-Scenario Test Script"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 3 proves every policy boundary in a Truth Table before writing interactive logic.",
+        "starterPrompt": "Act as a careful operations logic and web usability advisor helping me turn this multi-rule office routing policy into a 3-click single-file HTML 'Which Form?' decision helper. First, build a complete Truth Table mapping every valid combination of category, threshold tier, and special add-on rule strictly from the source policy, explicitly flag every boundary cutoff or timing ambiguity as [Confirm Boundary with Policy Owner], and ask me how each flagged boundary should route. Next, propose a plain-English executable plan covering the 3-question clickable flow, the plain-English result card (exact Form ID, required attachments, approvers, turnaround, and policy citation), and a 5-scenario boundary test script, and STOP for my approval. Once I say Approved, build the clean resettable single-file HTML decision helper (with a Start Over button and collapsible full policy table) plus the 5-scenario test script. Before showing me the final output, self-check that every rule branch in the page logic matches the approved Truth Table exactly, stacked add-on rules fire across every applicable tier, and routine vs. urgent routing rules stay cleanly separated.",
+        "highlights": [
+          {
+            "id": "logic-usability-role",
+            "label": "Logic + web usability role",
+            "exactText": "Act as a careful operations logic and web usability advisor helping me turn this multi-rule office routing policy into a 3-click single-file HTML 'Which Form?' decision helper.",
+            "tone": "terracotta",
+            "whyItIsHere": "Tells AI to get both the policy branching logic and the 3-click human experience right without developer jargon.",
+            "ifYouSkipIt": "AI builds a flashy widget with leaky logic that sends coworkers to the wrong form.",
+            "reuseAnywhere": "Whenever building an interactive rules helper (approvals, travel, IT intake, eligibility), pair 'operations logic advisor' with '3-click usability.'"
+          },
+          {
+            "id": "truth-table-before-code",
+            "label": "Prove Truth Table & boundaries first",
+            "exactText": "First, build a complete Truth Table mapping every valid combination of category, threshold tier, and special add-on rule strictly from the source policy, explicitly flag every boundary cutoff or timing ambiguity as [Confirm Boundary with Policy Owner], and ask me how each flagged boundary should route.",
+            "tone": "ochre",
+            "whyItIsHere": "Uses a proven logic discipline (a complete Truth Table) in plain English so every edge case and threshold cutoff is proven before any interactive button logic is written.",
+            "ifYouSkipIt": "Exact dollar cutoffs fall through the cracks, stacked attachment rules vanish on higher tiers, and routine requests hit urgent escalation paths.",
+            "reuseAnywhere": "Never generate interactive branching logic without building and auditing a plain-English Truth Table first."
+          },
+          {
+            "id": "router-executable-plan",
+            "label": "Executable plan + STOP gate",
+            "exactText": "Next, propose a plain-English executable plan covering the 3-question clickable flow, the plain-English result card (exact Form ID, required attachments, approvers, turnaround, and policy citation), and a 5-scenario boundary test script, and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "Locks the approved boundary decisions and exact result-card fields before AI generates the interactive code.",
+            "ifYouSkipIt": "You discover missing attachment fields or wrong approver labels only after sharing the helper with staff.",
+            "reuseAnywhere": "Approve the Truth Table, result-card fields, and test plan in one STOP gate before building any interactive helper."
+          },
+          {
+            "id": "resettable-html-and-tests",
+            "label": "Chain HTML helper + 5-scenario tests",
+            "exactText": "Once I say Approved, build the clean resettable single-file HTML decision helper (with a Start Over button and collapsible full policy table) plus the 5-scenario test script.",
+            "tone": "teal",
+            "whyItIsHere": "Pairs the clickable helper with a concrete 5-case verification script so you can prove every tricky edge case works by clicking through it yourself.",
+            "ifYouSkipIt": "You eyeball the happy path and miss a broken branch on a boundary dollar amount.",
+            "reuseAnywhere": "Always ask AI to pair any interactive tool with a '5-Scenario Boundary Test Script' you can click through in 2 minutes."
+          },
+          {
+            "id": "branch-self-check-loop",
+            "label": "Automated Truth-Table self-check",
+            "exactText": "Before showing me the final output, self-check that every rule branch in the page logic matches the approved Truth Table exactly, stacked add-on rules fire across every applicable tier, and routine vs. urgent routing rules stay cleanly separated.",
+            "tone": "teal",
+            "whyItIsHere": "Forces AI to trace its own interactive rule logic line-by-line against your approved Truth Table before presenting the finished HTML.",
+            "ifYouSkipIt": "An exact cutoff mistake (like under-$500 vs. $500-and-up) or forgotten add-on checkbox silently breaks one path in the generated page.",
+            "reuseAnywhere": "For any rules-based HTML tool, tell AI to self-check every conditional branch against the approved Truth Table before replying."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 3 SKILL.md (decision-router-builder) packages the Truth-Table-first methodology, boundary and stacked-rule checks, accessible 3-click HTML instructions, an internal branch-verification loop, optional Connector (App Keycard) links, and a 5-scenario test script."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Building a 'Which Travel Policy?' or 'Which IT Support Queue?' helper? Keep the exact Truth Table + 5-scenario test pattern and swap the 3 questions to match your policy tiers.",
+          "Creating an employee leave-type or equipment-eligibility helper? Keep the 3-question Truth Table and swap 'dollar thresholds' for 'tenure or leave-duration cutoffs.'"
+        ],
+        "authorYourOwnSkill": "If your office manages multiple intake forms (HR, Facilities, Finance, IT), save your Truth Table format, result-card fields, and footer ownership standard into a reusable policy-router SKILL.md.",
+        "connectToolsNext": "When your organization approves SharePoint, Microsoft Forms, or Power Apps Connectors (App Keycards), your verified Truth Table can power direct links to live intake forms or notify the policy owner automatically when a linked SOP updates."
+      }
     }
   ]
 }

@@ -98,6 +98,7 @@ export interface WorkshopPackage {
   // 1. Catalog Card Metadata
   id: string;                        // lowercase hyphenated slug, e.g. "survey-explainer"
   wave: number;                      // 0 = starter 4, 1 = Wave 1, 2 = Wave 2, etc.
+  level: 1 | 2 | 3;                  // Skill Ladder complexity level (1 = Core Habits, 2 = Methods & Tools, 3 = Systems & Skills)
   category: string;                  // Must match an id in data/workshop-categories (validated automatically)
   icon: string;                      // Lucide icon key mapped once in UI (with safe fallback)
   title: string;                     // Plain-English outcome title
@@ -108,12 +109,15 @@ export interface WorkshopPackage {
   timeEstimate: string;              // e.g. "35–50 min"
   bestFor: string;                   // Concrete everyday triggers
 
-  // 2. Story & Why Framing
+  // 2. Story, Lego Blocks & Interactive Prompt X-Ray (all required)
   story: {
     scenario: string;                // Relatable office setup (Cedar Hollow or general office)
     whyThisBeatsPlainChat: string;   // Concrete failure mode of one-shot prompting
     whyPolishMatters: string;        // How a review pass strengthens the output
   };
+  legoBlocks: LegoBlockMeta;         // Level label, buildsOn (with prior level tags), and newBlocks
+  annotatedPrompt: AnnotatedPrompt;  // Step 2 Interactive Prompt X-Ray (4-5 verbatim non-overlapping techniques + whySkillGoesFurther)
+  scaleUp: ScaleUpPath;              // Step 4 Level Up & Own It (adaptPromptSwaps, authorYourOwnSkill, connectToolsNext)
 
   // 3. Linked Assets (all checked by scripts/validate-content.mjs)
   matchingSkillSlug: string;         // public/skills/<slug>/SKILL.md
@@ -300,3 +304,26 @@ Captured from our 3-panel adversarial review of Wave 1 (E-Learning Coach, Data S
 - **Every `SKILL.md` needs a `"STOP after Step 1"` gate:** Without an explicit pause-and-confirm instruction, AI models skip straight through Steps 1–4 before the learner verifies the source audit.
 - **Keep catalog cards compact and optional videos genuinely relevant:** Level A catalog cards should let someone pick a workshop in 3 seconds (no competing 3-step checkable widget on the card). Allow `0–2` optional videos in the validator instead of forcing off-topic or paid-only clips, and validate `capabilities`, retired tool names (`"ChatGPT Canvas"`), and Step 4 companion-skill placement automatically.
 - **Run a quick Python fact-check script on every Wave 2 dataset before writing the example or Answer Key:** Independently verifying means, medians, counts, weekdays, Excel formulas, and source fidelity takes 30 seconds and catches subtle trust-breakers before they ship.
+
+---
+
+## 10. Orchestrator "Lego Blocks" & Interactive Prompt X-Ray Standard (Required on All Workshops)
+
+Every workshop on `/projects` teaches transferable **orchestrator habits**, not copy-paste dependency. All 19 workshops (and any future Wave 3+ workshops) must include three required fields enforced by `scripts/validate-content.mjs`:
+
+1. **`level` (`1 | 2 | 3`) + `legoBlocks` (`LegoBlockMeta`):**
+   - **Level 1 (`Level 1 · Core Orchestrator Habits`):** Naming audience & role, asking AI to advise/interview on blind spots, locking v1 scope, and pausing at a Step 1 Audit Gate.
+   - **Level 2 (`Level 2 · Methodologies & Tool Rules`):** Stacks onto Level 1 (`buildsOn`) and teaches domain methodologies (fixed actuals vs. assumptions, `Rows In = Matched + Exceptions`, codebooks, weighted scorecards, strict source citations) paired with explicit tool syntax (`SUMIFS`, `XLOOKUP`, `COUNTIF`).
+   - **Level 3 (`Level 3 · Interwoven Systems & Skills`):** Stacks onto Levels 1 & 2 and teaches plain-English executable plans, multi-deliverable chaining, **Automated Self-Check Loops**, authoring custom `SKILL.md` bundles, and **App Keycard (Connector / MCP)** handoffs.
+2. **`annotatedPrompt` (`AnnotatedPrompt`: Interactive Prompt X-Ray on Step 2):**
+   - A natural 5-to-7 sentence `starterPrompt` with **4 to 5 verbatim, non-overlapping `highlights`** (`tone: "terracotta" | "teal" | "ochre"`).
+   - Always refer to annotated items as **"techniques"** (never "moves") in both UI labels and copy.
+   - Every highlight explains **Why this phrase is here**, **What happens if you skip it**, and **Reuse this technique anywhere**, strictly free of practice-file spoilers (never leak planted row IDs, exact counts, or hidden answers).
+   - Includes `whySkillGoesFurther` explaining the concrete methodologies, tool instructions, or self-check loops that the paired `SKILL.md` packages beyond a one-off prompt.
+3. **`scaleUp` (`ScaleUpPath`: Step 4 "Level Up & Own It" Card):**
+   - `adaptPromptSwaps` (2–3 concrete swaps to prompt a different workplace job independently)
+   - `authorYourOwnSkill` (when and how to package the team's format/rules into their own `SKILL.md`)
+   - `connectToolsNext` (how approved App Keycards / Connectors automate inputs or review handoffs)
+4. **UI & Skill Rules:**
+   - **Zero side drawers:** Use contextual click-point popovers (`AnnotatedPromptXRay`) or centered modal dialogs (`BuzzwordDrawer`) so content stays directly in the reader's line of sight on ultrawide and mobile screens alike.
+   - **Level 3 `SKILL.md` depth:** Every Level 3 skill includes a `**STOP after Step 1**` pause gate, an internal **Self-Check Loop** (3 concrete pass/fail checks before presenting), and an **Optional Tool & Connector Handoff (Agent / Cowork Mode)** note.

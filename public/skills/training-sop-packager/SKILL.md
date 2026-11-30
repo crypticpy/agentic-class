@@ -18,10 +18,13 @@ Turn dense official policies or SOP documents into clear, practical learning mat
 - Cite the exact section title or page number for every procedural rule.
 - If a step is ambiguous, outdated, or missing in the source text, do **not** guess. Flag it clearly as `[Needs Subject-Matter Owner Clarification]`.
 
-## Step 1: Confirm Audience & Output Mix
-If not specified, confirm:
-- Who is taking this training (new hires, managers, frontline staff, all-hands)?
-- Which formats they want from the bundle below (default: all 3 lightweight formats).
+## Step 1: Confirm Audience, Output Mix & Source Map
+Inspect the attached policy/SOP and present:
+- A quick confirmation of who is taking this training (new hires, managers, frontline staff, all-hands) and which formats they want (default: all 3 lightweight formats)
+- A short **Source-Section Outline** listing the exact policy sections you plan to cover
+- Any ambiguous, outdated, or missing rules flagged as `[Needs Subject-Matter Owner Clarification]`
+
+**STOP after Step 1** and show your source-section outline plus any `[Needs Subject-Matter Owner Clarification]` flags for user approval before generating the full training pack in Step 2.
 
 ## Step 2: Generate the Grounded Training Pack
 

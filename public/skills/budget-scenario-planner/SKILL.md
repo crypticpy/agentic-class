@@ -14,9 +14,9 @@ metadata:
 Turn a prior-year budget export into a clean, auditable next-year baseline and three realistic trade-off scenarios (Lean, Current Service, Growth), with every formula and assumption visible to leadership.
 
 ## Budget & Data Integrity Rules
-1. **Audit Before Adding:** Flag any text-formatted numbers (like `"4,200 USD"`), blank cells, or `TBD` vendor quotes before calculating totals. Never silently treat `TBD` as `$0`.
+1. **Audit Before Adding:** Flag any text-formatted numbers (like `"3,500 USD"`), blank cells, or `TBD` vendor quotes before calculating totals. Never silently treat `TBD` as `$0`.
 2. **Strip Out One-Time Costs:** Separate one-time prior-year purchases (such as furniture or one-off equipment) from the recurring baseline so they do not carry forward by accident.
-3. **Separate Facts from Assumptions:** Place confirmed actuals and signed contract changes in one section, and editable assumptions (for example, `+5%` vs. `+8%` renewal estimate) in their own clearly labeled assumptions block.
+3. **Separate Facts from Assumptions:** Place confirmed actuals and signed contract changes in one section, and editable assumptions (for example, `flat` vs. `+4%` vs. `+8%` renewal estimate) in their own clearly labeled assumptions block.
 4. **Show Inspectable Excel Formulas:** Provide valid, copy-paste Excel formulas (`=SUMIFS(...)`, `=COUNTIF(..., "TBD")`, and cell-based variance like `=(B20 - $B$19) / $B$19`, never `$` in front of raw numbers) that the user can verify by hand.
 
 ## Step 1: Baseline Audit Table
@@ -36,7 +36,7 @@ Build a clean comparison table across three options, naming every assumption exp
 
 ## Step 3: 1-Page Leadership Budget Memo & Self-Check Loop
 Before presenting the final memo and scenarios, run a quick internal self-check:
-- Confirm recurring actuals exclude one-time expenses and match `=SUMIFS(D2:D17, F2:F17, "Recurring")`.
+- Confirm recurring actuals exclude one-time expenses and match your Excel `=SUMIFS(AmountCol, TypeCol, "Recurring")` check.
 - Confirm every Excel variance formula references cells (like `=(B20 - $B$19) / $B$19`), never `$` before a raw number.
 - Confirm every open `TBD` quote is visibly flagged with a lock-in date.
 

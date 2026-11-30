@@ -19,7 +19,13 @@ If not already provided, ask the user for:
 - Who enters information vs. who reviews or approves it
 - Where the app will live (inside Microsoft 365 vs. an external prototype)
 
-## Step 2: Produce the Plain-English App Spec
+**STOP after Step 1** and propose the Version 1 scope boundary (3 core actions In Scope, everything else Out of Scope) and clean field list for the user's approval before writing the full spec and build prompt in Step 2.
+
+## Step 2: Produce the Plain-English App Spec & Self-Check Loop
+Before presenting the final spec and build prompt (or clickable HTML prototype), run an internal self-check pass and fix any gap yourself:
+- Verify the design stays strictly at **3 screens or fewer** with zero unrequested logins, notifications, or complex admin panels.
+- Verify every required field in the Data Table has an explicit type and plain-English validation rule.
+- Verify zero real personal details (names, emails, IDs) or passwords appear anywhere in sample rows or prototype code, and any browser preview clearly notes local-only storage (wrapping browser storage safely so sandboxed previews never break).
 
 ### 1. Problem & First Version Boundary
 - **One-Sentence Purpose:** What manual pain point does this replace?
@@ -38,9 +44,13 @@ Describe each screen in plain English (no more than 3; move anything else to Out
 ### 4. Starter Build Prompt (Ready for Any Tool)
 Include a concise copy-paste build prompt that works in whichever tool the user names (Gemini Canvas, Claude Artifacts, ChatGPT, Copilot Studio, Replit, or Lovable). If no tool is named, write it for a single-file HTML preview using made-up data only, with no logins, no database, and no more than 3 screens.
 
+## Optional Tool & Connector Handoff (Agent / Cowork Mode)
+- When graduating a validated prototype to a real shared office tool, map the Step 2 Data Table directly into Microsoft Lists, SharePoint, or Power Apps (approved organizational App Keycards) so live records inherit proper IT permissions, backups, and audit logs.
+- If your team scopes recurring internal trackers, offer to pair with `skill-packager` to save your organization's approved hosting options and IT security questions into a custom team `SKILL.md`.
+
 ## Step 3: Mandatory Security & Privacy Checklist
 Always close with these 5 checks:
-- [ ] **No Red Data in External Prototypes:** Never store PII, SSNs, HR records, or secrets in public/external app builders.
+- [ ] **No Red Data in External Prototypes:** Never store personal details (names, emails, SSNs, HR records) or passwords in public/external app builders.
 - [ ] **Access Scope Verified:** Confirm exactly who can view, add, edit, or delete rows.
 - [ ] **Test With Sample Data First:** Verify all forms and filters using 5–10 made-up rows before inviting teammates.
 - [ ] **Backup / Export Path:** Confirm records can be exported cleanly to CSV/Excel.

@@ -14,9 +14,9 @@ metadata:
 Turn competing vendor PDFs or quote notes into an apples-to-apples multi-year cost comparison, a transparent weighted scoring matrix, and a vendor follow-up question list with section citations for every claim.
 
 ## Procurement & Honesty Rules
-1. **Normalize Every Quote to the Same Horizon & User Count:** Convert monthly per-seat quotes, annual licenses, mandatory onboarding fees, and multi-year bundles into the exact same multi-year total (for example, 3 years for 40 users) showing the math step by step.
-2. **Cite Section or Page Numbers Per Cell:** Attach the exact quote section (for example, `Sec 1.3`) to every dollar figure, feature claim, and contract term.
-3. **Never Turn Missing Terms Into `$0`:** If a quote omits support SLAs, Year-3 price caps, add-on pricing, or data-export exit fees, write `[Not Stated: Ask Vendor]` explicitly.
+1. **Normalize Every Quote to the Same Horizon & User Count:** Convert monthly per-seat quotes, annual licenses, mandatory onboarding fees, and multi-year bundles into the exact same multi-year total (for example, 3 years for 25 users) showing the math step by step.
+2. **Cite Section or Page Numbers Per Cell:** Attach the exact quote section (for example, `Sec 2.1`) to every dollar figure, feature claim, and contract term.
+3. **Never Turn Missing Terms Into `$0`:** If a quote omits response-time guarantees (SLAs), renewal price caps, add-on pricing, or exit/export fees, write `[Not Stated: Ask Vendor]` explicitly.
 4. **Separate Weights from Scores:** Let the user confirm evaluation weights (totaling 100%) before ranking vendors.
 
 ## Step 1: Cost Normalization & Gap Audit
@@ -31,7 +31,7 @@ Inspect all pasted vendor quotes and report:
 ## Step 2: Cited Side-by-Side Comparison & Weighted Matrix
 Produce:
 1. **Side-by-Side Fact Table:** Price breakdown, onboarding, required features, support SLA, contract lock/exit terms, and `[Not Stated]` gaps (every cell cited).
-2. **Weighted Scoring Table (1 to 5 scale):** Exact weighted calculation per criterion summing to a transparent final score out of `5.00`.
+2. **Weighted Scoring Table (1 to 5 scale):** Exact weighted calculation per criterion summing to a transparent final score out of `5.00`, paired with a copy-paste Excel formula (`=SUMPRODUCT(weights, scores)` when weights are decimals/percentages summing to `100%`, or `=SUMPRODUCT(weights, scores)/SUM(weights)` when weights are whole numbers).
 
 ## Step 3: Vendor Follow-Up Email Questions & Conditional Recommendation
 Write:

@@ -17,7 +17,7 @@ Turn a monthly operational ticket export into an honest trend diagnosis that sep
 1. **Audit Completeness & Duplicates First:** Count how many months appear per category (`=COUNTIF(...)`). Flag any missing month as `[Missing Month: Confirm with Owner]` instead of treating it as `0`, and remove exact duplicate export rows before summing.
 2. **Distinguish Seasonal Spikes from Sustained Growth:** Compare early-year vs. late-year averages (for example, Q1 vs. Q4) AND check median vs. mean so a single busy month does not masquerade as a permanent upward trend.
 3. **Show Both Volume & Resolution Time:** Note whether ticket resolution hours are climbing alongside volume (a sign of strain) or staying flat.
-4. **Provide Inspectable Excel Formulas:** Give exact `COUNTIF`, `SUMIF`, and `AVERAGE` checks the user can verify in Excel.
+4. **Provide Inspectable Excel Formulas:** Give exact `COUNTIF`, `SUMIF` / `SUMIFS`, `AVERAGE` / `AVERAGEIFS`, and conditional median (`=MEDIAN(IF(...))`, since Excel has no built-in `MEDIANIFS`) checks the user can verify in Excel.
 
 ## Step 1: Export Hygiene Audit
 Inspect the pasted monthly table and report:
@@ -34,7 +34,7 @@ Produce:
 2. **Root-Cause Investigation List:** Separate 1-month seasonal spikes from multi-month sustained climbs, naming the exact months where the shift started and what operational questions to ask next.
 
 ## Step 3: Short Leadership Briefing & Excel Formulas
-Write a concise update (under 200 words) naming the #1 structural trend to act on, the seasonal peak NOT to overreact to, and the missing month to verify, followed by copy-paste Excel formulas (`COUNTIF`, `SUMIF`, `AVERAGE`).
+Write a concise update (under 200 words) naming the #1 structural trend to act on, the seasonal peak NOT to overreact to, and the missing month to verify, followed by copy-paste Excel formulas (`COUNTIF`, `SUMIF` / `SUMIFS`, `AVERAGE`, and `=MEDIAN(IF(...))`).
 
 ## Step 4: Manual Verification Checklist
 - [ ] Run `=COUNTIF(...)` per category in Excel to confirm missing months and duplicate rows

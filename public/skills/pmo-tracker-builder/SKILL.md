@@ -29,7 +29,7 @@ Inspect the pasted project rows and report:
 
 **STOP after Step 1** and ask the user to confirm the clean statuses and missing-owner flags before building the tracker and weekly rollup in Steps 2 and 3.
 
-## Step 2: Clean Tracker Schema (Excel / Microsoft Lists Ready)
+## Step 2: Clean Tracker Layout (Excel / Microsoft Lists Ready)
 Output a simple 8-column table blueprint with exact column types and allowed dropdown values:
 `Project_ID | Project_Name | Owner (1 person) | Status (Dropdown) | Next_Milestone | Milestone_Due (Date) | Last_Updated (Date) | Blocker_or_Decision_Needed`
 
@@ -42,7 +42,7 @@ Before presenting the final tracker setup and Friday rollup, run an internal sel
 - Verify every date-subtraction formula reminds the user to format the column as **Number** (not Date) and includes an explicit Reference Date or guarded `TODAY()` check.
 
 Generate a clean 1-page weekly summary grouped by priority:
-1. **Status Count Bar** (`On Track`, `At Risk`, `Blocked`, `Not Started`, `Needs Attention`)
+1. **Status Count Bar** (`Not Started`, `On Track`, `At Risk`, `Blocked`, `Complete` summing to total rows, with missing/unmapped labels flagged separately)
 2. **Decisions & Unblocking Needed This Week** (Blocked and At Risk items with owner and exact ask)
 3. **Data Hygiene Follow-Ups** (missing owners, stale rows, and past-due dates to confirm before sharing)
 4. **On-Track Highlights** (brief 1-line summary of healthy milestones due within 14 days)

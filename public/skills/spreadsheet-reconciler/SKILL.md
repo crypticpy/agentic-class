@@ -17,7 +17,7 @@ Match two office spreadsheets cleanly without losing rows silently, produce a cl
 1. **Normalize Keys Before Matching:** Check IDs for extra spaces, lowercase/uppercase drift, and missing leading zeros (for example, `ID-4` vs. `ID-004`, or `"id-009 "`). Show the exact cleaning rule used.
 2. **Audit Duplicates First:** Report any ID that appears more than once in either file (and specify which row to keep, such as latest date or highest score) before counting matches.
 3. **Prove Balance (`Rows In = Rows Matched + Exceptions`):** Account for 100% of rows from both File A and File B. Never drop unmatched rows silently.
-4. **Show Inspectable Excel Formulas:** Provide plain `TRIM` (remove extra spaces), `UPPER` (match letter case), `TEXT`, `XLOOKUP` (using `search_mode = -1` or `MAXIFS` when keeping the latest duplicate), and `COUNTIF` formulas the user can run in Excel to confirm every count.
+4. **Show Inspectable Excel Formulas:** Provide plain 2-step `TRIM` (remove extra spaces) + `UPPER` (standardize letter case) + `TEXT` (restore missing leading zeros) helper formulas, `COUNTIF` balance checks, and order-independent `MAXIFS` (guarded with `=IF(COUNTIF(...)=0, "", MAXIFS(...))` for keeping the latest duplicate date, or `XLOOKUP(..., 0, -1)` only when the log is sorted chronologically).
 
 ## Step 1: Key & Duplicate Audit
 Inspect both pasted tables (File A and File B) and report:
@@ -35,7 +35,7 @@ Produce three clear outputs:
 3. **Exception Table 2 (In File B Only, Not in File A):** Extra records (such as contractors or former staff) to verify instead of dropping.
 
 ## Step 3: Copy-Paste Excel Verification Formulas
-Give the exact Excel formulas to normalize IDs, run `=XLOOKUP(...)` across tabs, and confirm the matched count with `=COUNTIF(...)`.
+Give the exact 2-step cleanup formulas (`TRIM`, `UPPER`, and `TEXT` zero-padding), `=IF(COUNTIF(...)=0, "", MAXIFS(...))` (or `=XLOOKUP(..., 0, -1)` on chronologically sorted tabs) to pull the latest completion per cleaned ID, and `=COUNTIF(...)` to prove the matched count.
 
 ## Step 4: Manual Verification Checklist
 - [ ] Confirm `Matched + File A Only` equals the exact row count of File A

@@ -15,7 +15,7 @@ Turn rough notes, invoices, and competing vendor quotes into a concise, trustwor
 
 ## Evidence & Honesty Rules
 1. **Verified Facts vs. Estimates:** Clearly label every figure as either **Verified** (backed by an invoice, signed quote, or official log) or **Estimate** (extrapolated pace or staff time estimate). Never blend them silently.
-2. **Show Denominators & Timeframes:** State exact counts and timeframes (for example, `11 repairs over 9 months = $6,840`), never vague claims like "frequent breakdowns."
+2. **Show Denominators & Timeframes:** State exact counts and timeframes (for example, `9 repairs over 12 months = $4,500`), never vague claims like "frequent breakdowns."
 3. **Include "Do Nothing" Honestly:** Always include the realistic multi-year cost and risk of keeping the current setup.
 4. **Flag Missing Quote Details as `[Not Stated]`:** If a vendor quote omits training, delivery, overage, or buyout fees, write `[Not Stated: Ask Vendor]` instead of `$0`.
 

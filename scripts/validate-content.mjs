@@ -122,17 +122,29 @@ for (const recipe of recipesJson.recipes) {
   if (![1, 2, 3].includes(recipe.level)) {
     errors.push(`Recipe ${recipe.id} must have a valid complexity level (1, 2, or 3)`);
   }
-  if (recipe.annotatedPrompt) {
+  const canonicalLevelLabels = {
+    1: "Level 1 · Core Orchestrator Habits",
+    2: "Level 2 · Methodologies & Tool Rules",
+    3: "Level 3 · Interwoven Systems & Skills",
+  };
+  if (!recipe.annotatedPrompt) {
+    errors.push(`Recipe ${recipe.id} is missing required annotatedPrompt (Interactive Prompt X-Ray)`);
+  } else {
     const ap = recipe.annotatedPrompt;
     if (!ap.intro || !ap.starterPrompt || !ap.whySkillGoesFurther || !Array.isArray(ap.highlights) || ap.highlights.length < 3) {
       errors.push(`Recipe ${recipe.id} annotatedPrompt is incomplete (needs intro, starterPrompt, whySkillGoesFurther, and >=3 highlights)`);
     } else {
       const spans = [];
+      const seenHighlightIds = new Set();
       for (const h of ap.highlights) {
         if (!h.id || !h.label || !h.exactText || !h.whyItIsHere || !h.ifYouSkipIt || !h.reuseAnywhere) {
           errors.push(`Recipe ${recipe.id} annotatedPrompt highlight "${h.id || "?"}" is missing required fields`);
           continue;
         }
+        if (seenHighlightIds.has(h.id)) {
+          errors.push(`Recipe ${recipe.id} annotatedPrompt has duplicate highlight id "${h.id}"`);
+        }
+        seenHighlightIds.add(h.id);
         if (!["terracotta", "teal", "ochre"].includes(h.tone)) {
           errors.push(`Recipe ${recipe.id} annotatedPrompt highlight "${h.id}" has invalid tone "${h.tone}"`);
         }
@@ -140,6 +152,9 @@ for (const recipe of recipesJson.recipes) {
         if (idx === -1) {
           errors.push(`Recipe ${recipe.id} annotatedPrompt highlight "${h.id}" exactText was not found verbatim in starterPrompt`);
         } else {
+          if (ap.starterPrompt.indexOf(h.exactText, idx + 1) !== -1) {
+            errors.push(`Recipe ${recipe.id} annotatedPrompt highlight "${h.id}" exactText appears more than once in starterPrompt`);
+          }
           spans.push({ id: h.id, start: idx, end: idx + h.exactText.length });
         }
       }
@@ -151,17 +166,39 @@ for (const recipe of recipesJson.recipes) {
       }
     }
   }
-  if (recipe.legoBlocks) {
+  if (!recipe.legoBlocks) {
+    errors.push(`Recipe ${recipe.id} is missing required legoBlocks metadata`);
+  } else {
     const lb = recipe.legoBlocks;
-    if (lb.level !== recipe.level || !lb.levelLabel || !Array.isArray(lb.buildsOn) || !Array.isArray(lb.newBlocks) || lb.newBlocks.length < 1) {
-      errors.push(`Recipe ${recipe.id} legoBlocks is malformed or level mismatches recipe.level`);
+    if (
+      lb.level !== recipe.level ||
+      lb.levelLabel !== canonicalLevelLabels[recipe.level] ||
+      !Array.isArray(lb.buildsOn) ||
+      !Array.isArray(lb.newBlocks) ||
+      lb.newBlocks.length < 1 ||
+      lb.buildsOn.some((item) => typeof item !== "string" || !item.trim()) ||
+      lb.newBlocks.some((item) => typeof item !== "string" || !item.trim())
+    ) {
+      errors.push(`Recipe ${recipe.id} legoBlocks is malformed, has empty items, or levelLabel mismatches canonical Level ${recipe.level} label`);
     }
   }
-  if (recipe.scaleUp) {
+  if (!recipe.scaleUp) {
+    errors.push(`Recipe ${recipe.id} is missing required scaleUp progression guidance`);
+  } else {
     const su = recipe.scaleUp;
-    if (!Array.isArray(su.adaptPromptSwaps) || su.adaptPromptSwaps.length < 2 || !su.authorYourOwnSkill || !su.connectToolsNext) {
-      errors.push(`Recipe ${recipe.id} scaleUp is incomplete`);
+    if (
+      !Array.isArray(su.adaptPromptSwaps) ||
+      su.adaptPromptSwaps.length < 2 ||
+      su.adaptPromptSwaps.some((item) => typeof item !== "string" || !item.trim()) ||
+      !su.authorYourOwnSkill?.trim() ||
+      !su.connectToolsNext?.trim()
+    ) {
+      errors.push(`Recipe ${recipe.id} scaleUp is incomplete or has empty items`);
     }
+  }
+  const xrayBlob = JSON.stringify({ annotatedPrompt: recipe.annotatedPrompt, scaleUp: recipe.scaleUp });
+  if (/(?<!formerly\s)NotebookLM/i.test(xrayBlob)) {
+    errors.push(`Recipe ${recipe.id} annotatedPrompt/scaleUp references retired "NotebookLM" without "Gemini Notebook (formerly NotebookLM)"`);
   }
   if (!categoryIds.has(recipe.category)) {
     errors.push(`Recipe ${recipe.id} references unknown category: ${recipe.category}`);

@@ -14,10 +14,13 @@ metadata:
 Guide the user from a raw CSV or Excel export to a clear, trustworthy dashboard anchored on **3 to 5 decision-ready KPIs**, enforcing formula verification before any summary text is written.
 
 ## Step 1: Data Readiness Audit (Do Before Calculating)
-Inspect the provided headers and sample rows (never ask for unredacted PII) and flag:
+Inspect the provided headers and sample rows (never ask for unredacted personal details like names, emails, or IDs) and flag:
 1. Missing values, blank rows, or subtotal rows mixed into raw records (risk of double-counting)
 2. Inconsistent date formats, text-formatted numbers, or duplicate IDs
 3. Exact cleanup steps the user should run in Excel or Power Query first
+4. Ask 2 quick questions about who is in the room and which 3 to 5 leadership decisions this scorecard needs to support
+
+**STOP after Step 1** and ask the user to confirm the cleaned table and which 3 to 5 leadership questions matter most before writing Excel formulas and layout instructions in Steps 2 and 3.
 
 ## Step 2: Define 3–5 Core KPIs (No Metric Bloat)
 For each KPI, output a structured card:
@@ -34,7 +37,7 @@ Organize the dashboard into 3 calm tiers:
 
 ## Step 4: Mandatory Formula Verification Gate
 Before drafting any executive commentary, explicitly instruct the user to verify:
-- [ ] Row count matches the original export
+- [ ] Row count matches your cleaned table (original export minus removed traps)
 - [ ] Grand total matches a manual `SUM` on the raw source tab
 - [ ] Date filters exclude partial/incomplete periods (or label them clearly)
 
