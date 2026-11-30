@@ -234,8 +234,8 @@
                     "show": "practiceFiles",
                     "visual": {
                       "src": "/images/project-folder-anatomy.webp",
-                      "alt": "Diagram of a Project Folder (Context Packet) branching into four numbered subfolders: 00_Project_Brief (1-page goal, audience and limits), 01_Sources (official PDFs and clean sample data), 02_Notes (verified facts with citations), and 03_Drafts (working drafts and Polish feedback).",
-                      "caption": "A simplified sketch: your Project Folder keeps briefs, sources, verified notes, and drafts separated so every future AI chat starts from the exact same ground truth. Your own sub-folders follow the AI's layout (01_Sources, 02_Research_and_Notes, 03_Drafts_and_Critique, 04_Final_Deliverable), with Project_Brief at the top."
+                      "alt": "Diagram titled Your Project Folder (Context Packet) showing one Project Folder branching into five rows: the Project_Brief document (1-page goal, audience and limits) at the top, followed by four numbered folders—01_Sources (official PDFs and clean sample data), 02_Research_and_Notes (verified facts with citations), 03_Drafts_and_Critique (working drafts and AI Council feedback), and 04_Final_Deliverable (approved output and saved checklist).",
+                      "caption": "Your Project Folder keeps your 1-page Project_Brief at the top and separates official sources, verified notes, working drafts, and final deliverables so every future AI chat starts from the exact same ground truth."
                     },
                     "why": "Separating sources, verified notes, and drafts into four numbered folders keeps messy working copies from ever getting mixed up with official policies."
                   }
@@ -1005,7 +1005,7 @@
                     "why": "Glancing at the raw spreadsheet first trains your eye to spot messy formatting before AI ever touches a number.",
                     "visual": {
                       "src": "/images/five-csv-traps.webp",
-                      "alt": "Diagram titled 5 Spreadsheet Traps to Catch First showing mini-spreadsheet cards for 1. Mixed Dates, 2. Duplicate Row, 3. Blank Cell, 4. Text as Number ('420' skipped by SUM()), and 5. Missing Month, with the golden rule to verify one plain =SUM() total by hand.",
+                      "alt": "Diagram titled 5 Spreadsheet Traps to Catch First showing mini-spreadsheet cards for 1. Mixed Dates, 2. Duplicate Row (Swim Lessons Sep counted twice), 3. Blank Cell, 4. Text as Number (\"2,072\" may be skipped by SUM()), and 5. Missing Month (Senior Fitness: November row left out), with the golden rule to verify one plain =SUM() total by hand.",
                       "caption": "All five traps are planted inside Cedar Hollow's practice CSV so you can practice catching them safely before working on real department reports."
                     }
                   },
@@ -1828,7 +1828,7 @@
                     "why": "Running four distinct reviewer roles (Strategy, Design, Skeptic, and End-User) breaks AI out of polite flattery so you see your draft from fresh chairs.",
                     "visual": {
                       "src": "/images/ai-council-roles.webp",
-                      "alt": "Diagram titled The 4-Role AI Council showing Strategy Lead, Design Critic, Skeptic, and End-User Advocate pointing inward to YOU in the central Decision Chair (Accept or Reject), with the rule that every reviewer must give at least 2 concrete fixes.",
+                      "alt": "Diagram titled The 4-Role AI Council showing Strategy Lead, Design & Clarity Critic, Skeptic & Evidence Checker, and End-User Advocate pointing inward to YOU in the central Decision Chair (Accept or Reject), with the rule that every reviewer must give at least 2 concrete fixes.",
                       "caption": "The 4-Role AI Council breaks AI out of polite flattery—and keeps you firmly in the Decision Chair to accept or reject every suggestion."
                     }
                   },
@@ -2774,7 +2774,7 @@
                     "why": "Having AI compare browser storage, Microsoft Lists/Sheets, and a database lays out the trade-offs in plain English before you over-build.",
                     "visual": {
                       "src": "/images/where-app-data-lives.webp",
-                      "alt": "Diagram titled Where Does Your App's Data Live? showing three cards from left to right: 1. This Browser Only (Solo Practice), 2. Microsoft List / Sheet (Small City Team — IT already supports), and 3. Shared Database (Larger Multi-User Apps — needs sign-ins, access locks (RLS) and IT review).",
+                      "alt": "Diagram titled Where Does Your App's Data Live? showing three cards from left to right: 1. This Browser Only (Solo Practice), 2. Microsoft List / Sheet (Small City Team — IT already supports), and 3. Shared Database (Larger Multi-User Apps — needs sign-ins, rules for who sees which records, and IT review).",
                       "caption": "Always pick the simplest storage rung that fits who needs to see the records—and talk with City IT before storing any real agency data."
                     }
                   },
