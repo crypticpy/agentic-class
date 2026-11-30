@@ -210,9 +210,9 @@ export const SAFETY_ZONES: SafetyZone[] = [
 export const PLAYBOOK_STAGES: PlaybookStage[] = [
   {
     stage: 0,
-    title: "Meta-Setup",
+    title: "Project Setup",
     plainTag: "Build your Project Folder first",
-    summary: "Don't start by asking AI for the final answer. Ask AI to set up your folder structure, a 1-page Project Brief, and a simple checklist first.",
+    summary: "Don't start by asking AI for the final answer. Have it organize your folder layout, a 1-page Project Brief, and a simple checklist first.",
     whatYouDo: [
       "Create one dedicated folder or Notebook for the project (your Context Packet).",
       "Answer 5 quick intake questions: goal, audience, deadline, inputs, and 'what good looks like'.",
@@ -260,9 +260,9 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
   },
   {
     stage: 4,
-    title: "Validate & Stress-Test (The AI Council)",
-    plainTag: "Critique before you build",
-    summary: "Don't settle for polite AI praise. Pair structured rubrics with a 4-role AI Council that must raise concrete objections before you move forward.",
+    title: "Review & Pressure-Test (The AI Council)",
+    plainTag: "Check for blind spots before building",
+    summary: "AI tends to be overly polite unless you ask for candid feedback. Pair a clear rubric with a four-role review panel that must raise concrete concerns before you move forward.",
     whatYouDo: [
       "Run a Strategy Lens (executive clarity, logic gaps) and a Design Lens (visual hierarchy, clutter).",
       "Run the AI Council: Strategy Lead, Design Critic, Skeptic/Evidence Checker, and End-User Advocate.",

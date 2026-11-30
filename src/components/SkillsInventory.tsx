@@ -323,7 +323,7 @@ export function SkillsInventory({
                   htmlFor="skill-notes"
                   className="block text-xs font-semibold text-[var(--ink-secondary)]"
                 >
-                  Paste rough notes, dummy rows, or draft text (Green data or
+                  Paste rough notes, sample rows, or draft text (Green data or
                   scrubbed sample only)
                 </label>
                 <textarea
@@ -331,7 +331,7 @@ export function SkillsInventory({
                   rows={3}
                   value={customNotes}
                   onChange={(e) => setCustomNotes(e.target.value)}
-                  placeholder="Optional: paste 5 fake rows, a messy outline, or key facts..."
+                  placeholder="Optional: paste 5 made-up rows, a rough outline, or key facts..."
                   className="mt-1 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-teal)] focus:outline-none"
                 />
               </div>
@@ -382,7 +382,7 @@ export function SkillsInventory({
                       <code className="font-mono text-xs">SKILL.md</code>.
                     </li>
                     <li>
-                      3. Start chatting normally—Claude loads the checklist
+                      3. Start chatting normally. Claude loads the checklist
                       automatically whenever your request matches its description.
                     </li>
                   </>
@@ -396,13 +396,14 @@ export function SkillsInventory({
                     </li>
                     <li>
                       2. Pick the downloaded{" "}
-                      <code className="font-mono text-xs">SKILL.md</code>
-                      —or, in regular licensed Copilot, paste its checklist
-                      steps into Agent Builder&apos;s instructions box.
+                      <code className="font-mono text-xs">SKILL.md</code>, or in
+                      regular licensed Copilot, paste its checklist steps into
+                      Agent Builder&apos;s instructions box.
                     </li>
                     <li>
                       3. Using unlicensed Copilot Chat? Just click{" "}
-                      <strong>Copy as Prompt</strong> instead—no upload needed!
+                      <strong>Copy as Prompt</strong> instead, with no upload
+                      needed.
                     </li>
                   </>
                 )}

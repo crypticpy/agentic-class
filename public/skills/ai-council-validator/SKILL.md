@@ -8,15 +8,15 @@ metadata:
   plain_title: AI Council Validator (4-Role Critique)
 ---
 
-# AI Council Validator (Stage 4 Stress-Test)
+# AI Council Validator (Stage 4 Review & Pressure-Test)
 
 ## Objective
-Prevent polite, surface-level AI agreement by stress-testing a brief, outline, or draft from four distinct, structured viewpoints—pairing each role with explicit critique criteria rather than generic roleplay.
+Prevent polite, surface-level AI agreement by pressure-testing a brief, outline, or draft from four distinct, structured viewpoints, pairing each role with explicit review criteria rather than generic roleplay.
 
 ## Mandatory Ground Rules
 - Every council member **must raise at least 2 concrete, specific objections or risks** grounded in the user's draft.
 - Do **not** invent fake statistics or outside facts to critique the draft; flag missing evidence honestly as `[Needs Source]`.
-- Keep every objection actionable—each critique must end with a clear suggested fix.
+- Keep every objection actionable. Each point must end with a clear suggested fix.
 
 ## The 4 Council Roles & Criteria
 

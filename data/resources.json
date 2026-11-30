@@ -26,8 +26,8 @@
     },
     {
       "id": "next-level-building",
-      "label": "5. Next-Level App Building",
-      "shortLabel": "Next-Level Apps",
+      "label": "5. Building Your First App",
+      "shortLabel": "First Apps",
       "summary": "Self-paced fundamentals for going further on your own: AI app workspaces, Git checkpoints, databases, security, debugging, hosting, and automation."
     },
     {
@@ -215,7 +215,7 @@
       "mediaType": "video",
       "title": "What AI Agent Skills Are and How They Work",
       "creator": "IBM Technology",
-      "why": "Accessible deep dive into agent skills.",
+      "why": "Clear, plain-English walkthrough of how agent skills work.",
       "url": "https://www.youtube.com/watch?v=Lg-meK5IU8Q",
       "featured": false,
       "lastVerified": "2026-11-30"

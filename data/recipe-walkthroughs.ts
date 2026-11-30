@@ -54,7 +54,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       howToDoIt: [
         "Open the finished sample spec below and check that your version lists clear fields and 3 or fewer screens.",
         "If you have Copilot Cowork, Claude Cowork, or Antigravity, paste the Plan-Before-Build prompt first so the tool asks clarifying questions before creating files.",
-        "Paste your starter build prompt, with dummy data only, into one builder: Lovable (free, personal account) for a practice web prototype; Claude Artifacts or Gemini Canvas if you use those for free; or Copilot Studio or Power Apps if your organisation has given you access. On free ChatGPT or free Copilot, use Lovable.",
+        "Paste your starter build prompt, with dummy data only, into one builder: Lovable (free, personal account) for a practice web prototype; Claude Artifacts or Gemini Canvas if you use those for free; or Copilot Studio or Power Apps if your organization has given you access. On free ChatGPT or free Copilot, use Lovable.",
       ],
       whatYouShouldSee:
         "A clickable 3-screen prototype you can test with fake entries, without extra login screens you didn't ask for.",

@@ -56,7 +56,7 @@ const STEPS = [
   {
     id: "safety-gear",
     short: "3. Safety Gear",
-    title: "Save Points, Separate Toolboxes & Practice Rooms",
+    title: "Save Points, Separate Toolboxes & Safe Practice Spaces",
   },
   {
     id: "example-apps",
@@ -389,7 +389,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                   </strong>{" "}
                   The same habits from Track 1 (a short{" "}
                   <code className="font-mono text-xs">Project_Brief.md</code>,
-                  fake practice rows, and checking the plan before building) are
+                  made-up sample rows, and checking the plan before building) are
                   what keep AI coding tools on track.
                 </div>
               </div>
@@ -572,7 +572,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                       Screen 3 of 5 · Safety Gear
                     </p>
                     <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                      Save Points, Separate Toolboxes &amp; Practice Rooms
+                      Save Points, Separate Toolboxes &amp; Safe Practice Spaces
                     </h1>
                     <p className="mt-3 text-base text-[var(--ink-secondary)]">
                       The names sound technical, but each one solves an ordinary
@@ -602,7 +602,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                   <figcaption className="grid grid-cols-1 gap-1.5 px-3 py-2.5 text-center text-xs font-medium text-[var(--ink-secondary)] sm:grid-cols-3">
                     <span>Git = Save Points &amp; Undo</span>
                     <span>Virtual Env = Separate Toolboxes</span>
-                    <span>Sandbox = Safe Practice Room</span>
+                    <span>Sandbox = Safe Practice Space</span>
                   </figcaption>
                 </figure>
 
@@ -759,12 +759,12 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                           Try the finished preview (what the main screen file draws)
                         </p>
                         <p className="text-xs text-[var(--ink-muted)]">
-                          Click the buttons below to see how a tiny v1 app feels
-                          to use.
+                          Click the buttons below to see how a small
+                          first-version app feels to use.
                         </p>
                       </div>
                       <span className="rounded-full bg-[var(--safety-green-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--safety-green-ink)]">
-                        Fake sample data
+                        Made-up sample data
                       </span>
                     </div>
 

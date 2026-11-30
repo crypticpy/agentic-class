@@ -1,6 +1,6 @@
 PRACTICE PACK - Cedar Hollow Parks & Recreation Department
 
-This folder gives you something safe to practise with when an exercise asks you
+This folder gives you something safe to practice with when an exercise asks you
 to upload a policy, use event details, or work with a spreadsheet.
 Everything here is made up. Cedar Hollow, its staff, phone numbers, and web
 addresses are all fictional, so these files count as "Green" data: safe to use

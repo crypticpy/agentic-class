@@ -107,7 +107,7 @@
                     "expect": "A file called Task_Sort sitting in your AI Practice folder."
                   }
                 ],
-                "whyItMatters": "You practised the one question that decides how to use AI on any task: who makes the decisions. Most office routines turn out to be Saved Checklists, which you will build later; next lesson you start a Project Folder.",
+                "whyItMatters": "You practiced the one question that decides how to use AI on any task: who makes the decisions. Most office routines turn out to be Saved Checklists, which you will build later; next lesson you start a Project Folder.",
                 "stuck": [
                   {
                     "problem": "My task feels like it could be all three.",
@@ -341,11 +341,11 @@
                 "stuck": [
                   {
                     "problem": "The citation numbers don't show section numbers.",
-                    "fix": "The markers point to the passage, not the section. Ask: 'Rewrite the list and put the section number in brackets after each bullet.'"
+                    "fix": "The markers point to the passage, not the section. Ask: 'Rewrite the list and put the section number in parentheses after each bullet.'"
                   },
                   {
                     "problem": "My work Copilot has no Workspaces or Notebooks option.",
-                    "fix": "It is still rolling out and your organisation may switch it off. Use Gemini Notebook with a personal Google account instead; the practice files are fictional, so that is safe."
+                    "fix": "It is still rolling out and your organization may switch it off. Use Gemini Notebook with a personal Google account instead; the practice files are fictional, so that is safe."
                   }
                 ],
                 "capabilities": [
@@ -377,7 +377,7 @@
               "safetyLevel": "green",
               "tryExercise": "Read the Copilot Pages unit of Microsoft Learn's 'Work smarter with Microsoft Copilot Chat' module and practice turning a chat answer into an editable Copilot Page (or a Gemini Canvas).",
               "takeawayCheck": "You know how to keep clean drafts outside a scrolling chat window.",
-              "bridgingLine": "You don't need the whole 2.5-hour path: open the 'Work smarter with Microsoft Copilot Chat' module and go straight to its Copilot Pages unit, which shows the exact move this exercise practises.",
+              "bridgingLine": "You don't need the whole 2.5-hour path: open the 'Work smarter with Microsoft Copilot Chat' module and go straight to its Copilot Pages unit, which shows the exact move this exercise practices.",
               "watchFor": [
                 "You don't need the whole path; the 'Work smarter' module's Copilot Pages unit covers this exercise.",
                 "In 'Explore how Copilot Chat works', note the data-safety unit: what's protected with your work account.",
@@ -410,7 +410,7 @@
                 "youNeed": [
                   "A free route to an editable page: Gemini (Canvas is free) or Claude (artifacts are free), or your work Copilot Chat, which has Pages",
                   "Your Booking_Rules_Summary from Lesson 3, or the practice file Facility Booking Policy",
-                  "About 20 minutes: 10 to read one Microsoft Learn unit, 10 to practise"
+                  "About 20 minutes: 10 to read one Microsoft Learn unit, 10 to practice"
                 ],
                 "steps": [
                   {
@@ -503,7 +503,7 @@
               ],
               "selfCheck": [
                 {
-                  "question": "At home, you want to practise analysing a spreadsheet in the free personal Copilot. Which file is a good choice?",
+                  "question": "At home, you want to practice analyzing a spreadsheet in the free personal Copilot. Which file is a good choice?",
                   "options": [
                     "A sample park inventory list filled with made-up numbers",
                     "This month's internal equipment budget, with staff names removed",
@@ -577,7 +577,7 @@
                 ],
                 "prerequisiteLessonId": "a-2-copilot-notebooks",
                 "platformNotes": {
-                  "copilot": "Microsoft says free Copilot can upload files but publishes no size or daily numbers. Use your personal account only; for work files use your organisation's signed-in Copilot Chat.",
+                  "copilot": "Microsoft says free Copilot can upload files but publishes no size or daily numbers. Use your personal account only; for work files use your organization's signed-in Copilot Chat.",
                   "chatgpt": "Free accounts are limited to about 3 file uploads a day. If you hit it, open the CSV in Notepad, copy all, and paste the text instead.",
                   "gemini": "Click Add files > Upload in the Gemini app. Free accounts can upload files; for this small CSV the free limits are not a problem."
                 }
@@ -1061,7 +1061,7 @@
                   },
                   {
                     "title": "Keep it where your team works",
-                    "detail": "Save a copy in your team's shared folder and add a monthly calendar reminder: 'Run monthly-data-checks before building the dashboard.' Real monthly data is Yellow, so use only your organisation's approved tool for it.",
+                    "detail": "Save a copy in your team's shared folder and add a monthly calendar reminder: 'Run monthly-data-checks before building the dashboard.' Real monthly data is Yellow, so use only your organization's approved tool for it.",
                     "expect": "One shared checklist and a reminder, so everyone runs the same checks every month."
                   }
                 ],
@@ -1096,13 +1096,13 @@
               "watchMinutes": 9,
               "practiceMinutes": 20,
               "safetyLevel": "green",
-              "tryExercise": "Run the Event Flyer Brief prompt for an upcoming team lunch-and-learn, then apply the 3-tier hierarchy in Canva (or Microsoft Designer, if your organisation allows it).",
+              "tryExercise": "Run the Event Flyer Brief prompt for an upcoming team lunch-and-learn, then apply the 3-tier hierarchy in Canva (or Microsoft Designer, if your organization allows it).",
               "takeawayCheck": "Dates, day-of-week, contrast, and RSVP link pass the 5-second glance test.",
               "linkedSkillSlug": "event-flyer-brief",
               "bridgingLine": "The video shows the Canva clicks; the Event Flyer Brief gives you the words and the 3-tier order (headline, key details, call to action) to drop into the template.",
               "watchFor": [
                 "Notice the crown icon: it marks paid elements, so free users can pick templates without it.",
-                "Watch how she makes the title stand out with font and colour; that's your top tier.",
+                "Watch how she makes the title stand out with font and color; that's your top tier.",
                 "Use the centre guides to line things up, then do your 5-second glance test."
               ],
               "timestamps": [
@@ -1129,7 +1129,7 @@
                   "question": "Your AI-drafted flyer for the Fall Youth Soccer kickoff says 'Saturday, September 14.' What is most worth checking?",
                   "options": [
                     "That September 14 really falls on a Saturday that year",
-                    "That the heading font matches the department's colours",
+                    "That the heading font matches the department's colors",
                     "That the date appears in at least three places"
                   ],
                   "correctIndex": 0,
@@ -1325,7 +1325,7 @@
                     "expect": "A sentence you could say in a team meeting without notes."
                   }
                 ],
-                "whyItMatters": "You practised choosing the lowest rung of the Trust Ladder that still does the job. You will make this call at the start of every project, including Lesson 2's plan and the Path C capstone.",
+                "whyItMatters": "You practiced choosing the lowest rung of the Trust Ladder that still does the job. You will make this call at the start of every project, including Lesson 2's plan and the Path C capstone.",
                 "stuck": [
                   {
                     "problem": "My workflow uses personal data. Can I still do this?",
@@ -1354,7 +1354,7 @@
               "bridgingLine": "In the video, Cowork stops to show its plan and waits for approval before it changes anything; the Plan-Before-Build Gate lets you ask for that same checkpoint before any agent drafts a deliverable for you.",
               "watchFor": [
                 "Notice how Cowork shows its plan and asks you questions before it touches your calendar.",
-                "Listen for 'I'll execute one at a time on your approval'; that's the checkpoint habit you're practising.",
+                "Listen for 'I'll execute one at a time on your approval'; that's the checkpoint habit you're practicing.",
                 "Delegate an outcome with guidelines, the way you'd brief a colleague, not a list of tiny steps."
               ],
               "timestamps": [
@@ -1440,7 +1440,7 @@
                     "show": "example"
                   }
                 ],
-                "whyItMatters": "You practised the checkpoint habit: fixing one line of a plan is far cheaper than untangling a finished draft. You will use it before every Path D build, and whenever an agent works on real files.",
+                "whyItMatters": "You practiced the checkpoint habit: fixing one line of a plan is far cheaper than untangling a finished draft. You will use it before every Path D build, and whenever an agent works on real files.",
                 "stuck": [
                   {
                     "problem": "It asked fewer than 3 questions. Did something go wrong?",
@@ -1455,7 +1455,7 @@
                   "saved-checklist"
                 ],
                 "platformNotes": {
-                  "copilot": "Licensed Copilot Cowork asks before sending or posting, as in the video. Practise this gate in Copilot Chat on the made-up notes first, not on your live calendar or inbox.",
+                  "copilot": "Licensed Copilot Cowork asks before sending or posting, as in the video. Practice this gate in Copilot Chat on the made-up notes first, not on your live calendar or inbox.",
                   "claude": "Claude Cowork needs a paid plan and the desktop app. Free Claude chat is all this exercise needs."
                 }
               },
@@ -1499,7 +1499,7 @@
               "exampleId": "custom-skill",
               "selfCheck": [
                 {
-                  "question": "You are saving your favourite email prompt as a Saved Checklist, and it includes your login for the booking system. What do you do?",
+                  "question": "You are saving your favorite email prompt as a Saved Checklist, and it includes your login for the booking system. What do you do?",
                   "options": [
                     "Keep it, since only your own team will use the file",
                     "Remove the login and any personal details before saving",
@@ -1628,14 +1628,14 @@
               "exampleId": "ai-council-critique",
               "selfCheck": [
                 {
-                  "question": "The AI Council objects to your Youth Soccer flyer outline: no parent FAQ, and 'use bolder colours.' The flyer must follow city branding. What next?",
+                  "question": "The AI Council objects to your Youth Soccer flyer outline: no parent FAQ, and 'use bolder colors.' The flyer must follow city branding. What next?",
                   "options": [
                     "Accept both, since catching problems is the Council's job",
-                    "Add the FAQ, decline the colour change, and note why",
+                    "Add the FAQ, decline the color change, and note why",
                     "Reject both and keep the outline exactly as it was"
                   ],
                   "correctIndex": 1,
-                  "explanation": "Critique is input, not orders. You decide which fixes fit your situation: the FAQ helps parents, while the colour change clashes with branding rules you already know."
+                  "explanation": "Critique is input, not orders. You decide which fixes fit your situation: the FAQ helps parents, while the color change clashes with branding rules you already know."
                 },
                 {
                   "question": "You are setting up an AI coworker to help with your training project files. Which folder should you give it?",
@@ -1677,7 +1677,7 @@
                   },
                   {
                     "title": "Accept or reject each fix",
-                    "detail": "In your notes, make two lists: Accept and Reject. Give each fix a one-line reason, such as 'reject bolder colours: the flyer must use our usual green'. Then send your decisions with the prompt below.",
+                    "detail": "In your notes, make two lists: Accept and Reject. Give each fix a one-line reason, such as 'reject bolder colors: the flyer must use our usual green'. Then send your decisions with the prompt below.",
                     "prompt": "Apply only these accepted fixes: [list]. I rejected [list] because [reasons]. Show the revised outline and mark what changed.",
                     "expect": "A revised outline with your accepted fixes and none of the rejected ones."
                   },
@@ -1688,7 +1688,7 @@
                     "show": "example"
                   }
                 ],
-                "whyItMatters": "You practised treating AI critique as advice, not orders: you stay the decision-maker. In a full project this review comes before the plan from Lesson 2, and Path D uses it again as a safety check before sharing an app.",
+                "whyItMatters": "You practiced treating AI critique as advice, not orders: you stay the decision-maker. In a full project this review comes before the plan from Lesson 2, and Path D uses it again as a safety check before sharing an app.",
                 "stuck": [
                   {
                     "problem": "All four reviewers say roughly the same thing.",
@@ -1808,8 +1808,8 @@
     {
       "id": "path-next-level-app",
       "shortLabel": "Path D · Build & Ship Apps",
-      "title": "Path D: Next-Level — From Idea to Working App",
-      "levelLabel": "Next-Level Self-Learner · Tiers 3–4",
+      "title": "Path D: From Idea to Working App",
+      "levelLabel": "Ready to Build · Tiers 3–4",
       "whoItsFor": "Curious staff who want to go beyond prompting and learn what it really takes to build, save, secure, debug, and publish a working small web app on their own.",
       "recommendedForTiers": [
         "cowork-agents"
@@ -2088,7 +2088,7 @@
               "skipNote": "This is a 2.5-hour course. For this lesson, watch up to 51:03; 16:35–23:59 is optional, and everything after is extra.",
               "selfCheck": [
                 {
-                  "question": "The AI workspace shows a list of folders and files with names you don't recognise. What do you do?",
+                  "question": "The AI workspace shows a list of folders and files with names you don't recognize. What do you do?",
                   "options": [
                     "Delete the ones that look unnecessary to tidy things up",
                     "Ask the AI to explain each main folder in plain words",
@@ -2098,10 +2098,10 @@
                   "explanation": "The AI can describe its own project in plain words, which makes the list far less mysterious. Deleting unfamiliar files can easily break the tool."
                 },
                 {
-                  "question": "You want the AI to change the colour of one button on your booking tool. How do you ask?",
+                  "question": "You want the AI to change the color of one button on your booking tool. How do you ask?",
                   "options": [
                     "Ask it to redesign the whole tool to look more modern",
-                    "Ask for the colour change plus three other ideas at once",
+                    "Ask for the color change plus three other ideas at once",
                     "Ask for that one change, then check how it looks"
                   ],
                   "correctIndex": 2,
@@ -2162,7 +2162,7 @@
         },
         {
           "id": "path-d-shipping",
-          "title": "Module 2: Shipping & Owning Your App (6 Next-Level Essentials)",
+          "title": "Module 2: Launching & Maintaining Your App (6 Essentials)",
           "subtitle": "The real-world skills that separate a fragile demo from a safe, shareable working app.",
           "defaultOpen": false,
           "lessons": [
@@ -2174,7 +2174,7 @@
               "practiceMinutes": 15,
               "safetyLevel": "green",
               "tryExercise": "Save a named Save Point (Git calls it a commit) called 'working v1' on GitHub before asking AI for a big feature change, then roll back once to prove you can.",
-              "takeawayCheck": "You treat Git commits like 'Save Game' checkpoints before every risky AI edit.",
+              "takeawayCheck": "You treat Git commits like Save Point checkpoints before any big AI edit.",
               "bridgingLine": "The video types commands in a command window, but in GitHub Desktop, Cursor or Lovable the same 'commit' is usually a button. The habit that matters is saving a named snapshot before any big AI change.",
               "watchFor": [
                 "Git keeps every saved snapshot, so you can rewind to how things looked earlier.",
@@ -2243,7 +2243,7 @@
                   {
                     "title": "Ask for one big change",
                     "detail": "Back in Lovable, ask for something large enough to go wrong, using the prompt below. Look at the result.",
-                    "prompt": "Redesign the whole app with a dark colour scheme, a sidebar menu and a new dashboard page showing counts of items out and overdue.",
+                    "prompt": "Redesign the whole app with a dark color scheme, a sidebar menu and a new dashboard page showing counts of items out and overdue.",
                     "expect": "A noticeably different app. It may look good, or something may break; either is fine for practice."
                   },
                   {
@@ -2553,7 +2553,7 @@
                 "steps": [
                   {
                     "title": "Add a harmless practice error",
-                    "detail": "You need an error to practise on, so make a safe one. In Lovable, send the prompt below.",
+                    "detail": "You need an error to practice on, so make a safe one. In Lovable, send the prompt below.",
                     "prompt": "For practice only, add a small button labelled 'Test error'. When clicked, it should throw a harmless error saying 'Practice error: test button clicked'. Change nothing else.",
                     "expect": "A 'Test error' button appears in your app."
                   },
@@ -2657,7 +2657,7 @@
                 "goal": "By the end you will have your checked prototype live at a shareable https link, updating by itself when you change the app.",
                 "youNeed": [
                   "Your GitHub-connected prototype (Lessons 3 and 4), checked in Lesson 6",
-                  "Free Vercel Hobby account (vercel.com): personal, non-commercial use only, so practise here; real team tools need IT-approved hosting",
+                  "Free Vercel Hobby account (vercel.com): personal, non-commercial use only, so practice here; real team tools need IT-approved hosting",
                   "No GitHub? Use Lovable's Publish button for a free lovable.app link. Choose Invite only so just the people you add can open it, then do Step 4's check.",
                   "About 15 minutes"
                 ],
@@ -2690,7 +2690,7 @@
                   },
                   {
                     "title": "Take it down when you're done",
-                    "detail": "When you have finished practising, open the project in Vercel, go to Settings, and delete the project (or keep it only while you need it). Never share the link outside your team.",
+                    "detail": "When you have finished practicing, open the project in Vercel, go to Settings, and delete the project (or keep it only while you need it). Never share the link outside your team.",
                     "expect": "The .vercel.app link no longer opens."
                   }
                 ],
@@ -2698,7 +2698,7 @@
                 "stuck": [
                   {
                     "problem": "My repository doesn't show up in Vercel's list.",
-                    "fix": "On the import screen, use the option to adjust GitHub permissions and allow that repository. It must sit in your personal GitHub account; Hobby cannot deploy private repositories owned by an organisation."
+                    "fix": "On the import screen, use the option to adjust GitHub permissions and allow that repository. It must sit in your personal GitHub account; Hobby cannot deploy private repositories owned by an organization."
                   },
                   {
                     "problem": "The deployment failed with red text.",
@@ -2716,7 +2716,7 @@
                 "capabilities": [],
                 "prerequisiteLessonId": "d-6-vibe-security",
                 "platformNotes": {
-                  "copilot": "Built with Cowork's App skill instead? Use Publish and Share there. Links work only for people in your organisation with Copilot, and they can see all the app's data."
+                  "copilot": "Built with Cowork's App skill instead? Use Publish and Share there. Links work only for people in your organization with Copilot, and they can see all the app's data."
                 }
               }
             },

@@ -125,7 +125,7 @@
         "whereToFind": "Under a Copilot Chat reply → ... → Edit in Pages",
         "freeTier": "limited",
         "planNote": "Work accounts with OneDrive; personal needs Microsoft 365 subscription",
-        "caveat": "Pages save to OneDrive or SharePoint, so they follow your organisation's sharing rules.",
+        "caveat": "Pages save to OneDrive or SharePoint, so they follow your organization's sharing rules.",
         "sourceUrl": "https://support.microsoft.com/microsoft-copilot/using-copilot-pages",
         "verified": true
       },
@@ -269,7 +269,7 @@
         "whereToFind": "Open a Google Sheet → Ask Gemini (top right) → describe the formula",
         "freeTier": "no",
         "planNote": "Eligible Google Workspace or Google AI plan; free via Workspace Experiments",
-        "caveat": "Free users can upload a CSV to the Gemini app instead. Click 'Analysis steps' to check its working.",
+        "caveat": "Free users can upload a CSV to the Gemini app instead. Click 'Analysis steps' to check its work.",
         "sourceUrl": "https://support.google.com/docs/answer/14356410?hl=en",
         "verified": true
       }
@@ -281,7 +281,7 @@
         "whereToFind": "m365.cloud.microsoft/create → Design a poster → pick template → describe it",
         "freeTier": "limited",
         "planNote": "Work accounts included; personal needs Microsoft 365 subscription",
-        "caveat": "The Teams Designer bot was retired in 2026. Organisation brand kits need the Premium licence.",
+        "caveat": "The Teams Designer bot was retired in 2026. Organization brand kits need the Premium licence.",
         "sourceUrl": "https://support.microsoft.com/en-au/microsoft-365-copilot/get-started-with-create-in-the-microsoft-365-copilot-app",
         "verified": true
       },

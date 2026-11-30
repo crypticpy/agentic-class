@@ -11,20 +11,20 @@ metadata:
 # Small Internal App Spec Builder
 
 ## Objective
-Convert a messy tracking spreadsheet or manual intake process into a clean, build-ready specification for Copilot Studio, Power Apps, Microsoft Lists, or Lovable—without over-building or leaking sensitive data.
+Convert a messy tracking spreadsheet or manual intake process into a clear, build-ready plan for Copilot Studio, Power Apps, Microsoft Lists, or Lovable, without over-building or exposing sensitive data.
 
 ## Step 1: Clarify the Everyday Workflow
 If not already provided, ask the user for:
-- The spreadsheet columns (or 5 anonymized dummy rows)
-- Who enters information vs. who reviews/approves it
-- Where the app will live (inside Microsoft 365 vs. external prototype)
+- The spreadsheet columns (or 5 made-up sample rows)
+- Who enters information vs. who reviews or approves it
+- Where the app will live (inside Microsoft 365 vs. an external prototype)
 
 ## Step 2: Produce the Plain-English App Spec
 
-### 1. Problem & v1 Boundary
-- **One-Sentence Purpose:** What manual pain does this replace?
-- **In Scope for v1:** 3–5 core actions only (e.g., submit request, view status, mark complete)
-- **Out of Scope for v1:** Notifications, complex permissions, or integrations to defer
+### 1. Problem & First Version Boundary
+- **One-Sentence Purpose:** What manual pain point does this replace?
+- **In Scope for Version 1:** 3–5 core actions only (e.g., submit request, view status, mark complete)
+- **Out of Scope for Version 1:** Notifications, complex permissions, or integrations to save for later
 
 ### 2. Clean Data Table (Fields & Validation)
 Provide a clean table with: `Field Name | Type (Text, Choice, Date, Person) | Required? | Example Value | Validation Rule`.
@@ -42,6 +42,6 @@ Include a concise copy-paste build prompt tailored to the user's chosen builder.
 Always close with these 5 checks:
 - [ ] **No Red Data in External Prototypes:** Never store PII, SSNs, HR records, or secrets in public/external app builders.
 - [ ] **Access Scope Verified:** Confirm exactly who can view, add, edit, or delete rows.
-- [ ] **Test With Dummy Data First:** Verify all forms and filters using 5–10 fake rows before inviting teammates.
+- [ ] **Test With Sample Data First:** Verify all forms and filters using 5–10 made-up rows before inviting teammates.
 - [ ] **Backup / Export Path:** Confirm records can be exported cleanly to CSV/Excel.
 - [ ] **Owner Assigned:** Name one person responsible for maintaining or retiring the app.

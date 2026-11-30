@@ -223,7 +223,7 @@ export function AccessSelfCheck({
             features (such as image generation), and Microsoft is extending
             them to more. If Copilot tells you a feature is paused,{" "}
             <span className="underline decoration-[#b57c2a] underline-offset-2">
-              it&apos;s a normal usage limit—not an outage
+              it&apos;s a normal usage limit, not an outage
             </span>
             . The message shows when it will be available again. Keep your
             Project Brief saved locally (and use our built-in progress

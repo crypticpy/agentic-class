@@ -27,11 +27,11 @@ export function PublicSectorCorner({
           </span>
           <span>
             <span className="block font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-              Working in Government or Regulated Orgs?
+              Working in City Government or a Regulated Agency?
             </span>
             <span className="block text-xs text-[var(--ink-muted)]">
-              Optional corner: InnovateUS courses, Microsoft GCC guidance,
-              AI in City Work &amp; Texas DIR compliance
+              Helpful public-sector links: InnovateUS training, Microsoft
+              Government Cloud guidance, AI in City Work, and Texas DIR rules
             </span>
           </span>
         </span>
@@ -45,12 +45,12 @@ export function PublicSectorCorner({
       {showPublicSector && (
         <div className="mt-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
           <p className="text-sm text-[var(--ink-secondary)]">
-            Public-sector and regulated teams often work in Government
-            Community Cloud (GCC / GCC High) environments where live
-            connectors roll out conservatively. Remember: plain-text{" "}
+            Public-sector and regulated teams often work in Microsoft Government
+            Community Cloud (GCC) environments, where live app connectors roll
+            out more slowly. Plain-text{" "}
             <strong className="text-[var(--ink-primary)]">SKILL.md</strong>{" "}
-            checklists and clean snapshots work safely even before live
-            connectors arrive.
+            checklists and exported file snapshots work safely right away, even
+            before live connectors are turned on.
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {publicSectorItems.map((item) => (

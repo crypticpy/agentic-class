@@ -232,8 +232,8 @@ export function BuildingBlocksSection({
             <span className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-[var(--accent-teal)]" />
               <span>
-                Optional deep dive: Inside SKILL.md anatomy, MCP internals &amp;
-                when to skip multi-agent fleets
+                Optional closer look: Inside a SKILL.md file, how MCP works, and
+                when one chat is enough
               </span>
             </span>
             {showTechDeepDive ? (
@@ -263,20 +263,20 @@ export function BuildingBlocksSection({
                 </h4>
                 <p className="mt-1.5 text-xs">
                   Model Context Protocol lets an AI host talk to external tools
-                  through a standard interface—similar to USB-C. You rarely
-                  configure MCP yourself; IT admins expose approved MCP servers
-                  with scoped permissions.
+                  through a standard interface, much like a USB-C plug. You
+                  rarely configure MCP yourself; IT admins expose approved MCP
+                  servers with scoped permissions.
                 </p>
               </div>
               <div>
                 <h4 className="font-semibold text-[var(--ink-primary)]">
-                  When to Skip Multi-Agent Fleets
+                  When One Chat Is Better Than Multiple Agents
                 </h4>
                 <p className="mt-1.5 text-xs">
                   Both Anthropic and Microsoft advise starting simple: a single
-                  chat paired with a crisp Skill handles most everyday office
+                  chat paired with a clear Skill handles most everyday office
                   projects faster and more reliably than a complex multi-agent
-                  fleet. Add helper sub-agents only when a task genuinely splits
+                  setup. Add helper sub-agents only when a task genuinely splits
                   into independent parallel pieces.
                 </p>
               </div>

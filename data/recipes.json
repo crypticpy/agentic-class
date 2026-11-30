@@ -19,7 +19,7 @@
       "upgradeToCowork": [
         "Drop the full Context Packet (Project Folder) and mini-app-spec SKILL.md into Copilot Cowork, Claude Cowork, or Antigravity.",
         "Run the Plan-Before-Build gate so the agent confirms screens, data storage, and security before generating code.",
-        "Ask the agent to generate the interactive prototype, dummy seed data, and a plain-English user guide."
+        "Ask the agent to generate the interactive prototype, made-up sample rows, and a plain-English user guide."
       ],
       "featuredResourceIds": [
         "dorrani-copilot-studio-apps",
@@ -102,7 +102,7 @@
         {
           "problem": "Your free or personal chat tool hits its usage limit halfway through building the dashboard.",
           "likelyCause": "Free tiers cap how much you can use the strongest model and tools like file uploads and data analysis, then pause until the limit resets.",
-          "fix": "Do the heavy work in your organisation's approved, licensed tool, and keep a running note of the chosen KPIs and formulas so you can pick up in a fresh chat."
+          "fix": "Do the heavy work in your organization's approved, licensed tool, and keep a running note of the chosen KPIs and formulas so you can pick up in a fresh chat."
         }
       ],
       "practiceFileIds": [

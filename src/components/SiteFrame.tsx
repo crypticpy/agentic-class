@@ -145,9 +145,9 @@ export function SiteFrame({
                 Getting Started with AI at Work
               </p>
               <p className="mt-1">
-                Bookmarkable chapters · Open-standard{" "}
-                <code className="font-mono text-xs">SKILL.md</code> bundles ·
-                Built for home or office access
+                Plain-English AI handbook · Reusable{" "}
+                <code className="font-mono text-xs">SKILL.md</code> checklists ·
+                Works from office or home
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4">

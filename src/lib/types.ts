@@ -52,7 +52,7 @@ export interface RecipeItem {
   capabilities?: CapabilityId[];
 }
 
-/** A fictional, Green-data file learners can download to practise with. */
+/** A fictional, Green-data file learners can download to practice with. */
 export interface PracticeFile {
   id: string;
   /** Path under public/, e.g. "/practice/facility-booking-policy.pdf". */

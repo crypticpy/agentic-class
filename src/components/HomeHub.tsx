@@ -40,7 +40,7 @@ export function HomeHub({ data }: HomeHubProps) {
               <div className="grid items-center gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-6">
                   <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-warm-tint)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-                    Anywhere-Access Field Guide · Screen-by-Screen
+                    At Work or Home · Step-by-Step Guide
                   </p>
 
                   <h1 className="mt-5 text-4xl font-semibold leading-[1.12] text-[var(--ink-primary)] sm:text-5xl">
@@ -48,9 +48,9 @@ export function HomeHub({ data }: HomeHubProps) {
                   </h1>
 
                   <p className="mt-5 text-lg leading-relaxed text-[var(--ink-secondary)]">
-                    A practical guide to using AI for real office projects, from
-                    team checklists and dashboards to building your first small
-                    web app.
+                    A practical guide to using AI for everyday office and city
+                    work, from reports, dashboards, and staff handouts to your
+                    first small team app.
                   </p>
 
                   {/* Primary Entry Actions */}
@@ -97,8 +97,8 @@ export function HomeHub({ data }: HomeHubProps) {
                       />
                     </div>
                     <figcaption className="px-3 py-2.5 text-xs text-[var(--ink-muted)]">
-                      No endless scrolling: pick a bookmarkable chapter below
-                      and click forward one focused screen at a time.
+                      Pick a chapter below and move forward one clear step at a
+                      time, whether you are at your desk or learning from home.
                     </figcaption>
                   </figure>
                 </div>
@@ -156,7 +156,7 @@ export function HomeHub({ data }: HomeHubProps) {
                     href="/projects"
                     className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-terracotta)] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-terracotta-dark)]"
                   >
-                    <span>Open Track 1</span>
+                    <span>Start AI Projects</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </article>
@@ -185,11 +185,11 @@ export function HomeHub({ data }: HomeHubProps) {
                     <ul className="mt-4 space-y-1.5 text-xs text-[var(--ink-muted)]">
                       <li>1. Artifact vs. Real App (What Changes?)</li>
                       <li>2. Your Web Browser or Your Own Computer?</li>
-                      <li>3. Save Points, Toolboxes &amp; Practice Rooms</li>
+                      <li>3. Save Points, Toolboxes &amp; Safe Practice Spaces</li>
                       <li>
                         4. Interactive Lab: Equipment Sign-Out &amp; Idea Board
                       </li>
-                      <li>5. Watchable Next-Level Builder Videos</li>
+                      <li>5. Short App-Building Walkthrough Videos</li>
                     </ul>
                   </div>
 
@@ -197,7 +197,7 @@ export function HomeHub({ data }: HomeHubProps) {
                     href="/build-an-app"
                     className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-teal)] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
                   >
-                    <span>Explore Build an App</span>
+                    <span>Explore Building an App</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </article>
@@ -218,10 +218,10 @@ export function HomeHub({ data }: HomeHubProps) {
                       Skills &amp; Guided Paths
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      Grab ready-to-paste prompts, downloadable open-standard{" "}
+                      Copy ready-to-use prompts, download reusable{" "}
                       <code className="font-mono text-xs">SKILL.md</code>{" "}
-                      checklists, Green-data practice packs, and progress-tracked
-                      YouTube courses.
+                      checklists, grab safe sample files, and follow self-paced
+                      video lessons at your own speed.
                     </p>
 
                     <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs">

@@ -136,28 +136,28 @@ export const CHAT_VS_CODING_PROJECT = {
     "Through 2026, the main AI tools have been folding these two worlds together. The assistant that drafts your memo and the one that builds your tracker are becoming the same assistant, working in the same app.",
   blurPoints: [
     {
-      text: "Anthropic says Claude Cowork uses the same agentic architecture that powers Claude Code, offered in the desktop app with no terminal (command window) to open.",
+      text: "Anthropic notes that Claude Cowork uses the same step-by-step work engine as Claude Code, built into the desktop app with no command window to open.",
       source: {
         label: "Anthropic: Cowork overview",
         url: "https://claude.com/docs/cowork/overview",
       },
     },
     {
-      text: "In July 2026 OpenAI merged its Codex coding app into the ChatGPT desktop app, which now has Chat, Work and Codex modes side by side.",
+      text: "In July 2026 OpenAI merged its Codex coding app into the ChatGPT desktop app, placing Chat, Work, and Codex modes side by side.",
       source: {
         label: "OpenAI: ChatGPT for your most ambitious work",
         url: "https://openai.com/index/chatgpt-for-your-most-ambitious-work/",
       },
     },
     {
-      text: "Microsoft's Copilot Cowork includes a built-in App skill that builds lightweight apps from a description with no coding, and takes custom skills as SKILL.md files, the same format as our Starter Skills.",
+      text: "Microsoft's Copilot Cowork includes a built-in App skill that creates lightweight apps from a plain description without coding, and accepts custom SKILL.md files in the same format as our Starter Skills.",
       source: {
         label: "Microsoft: Use Copilot Cowork",
         url: "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork",
       },
     },
     {
-      text: "Google gave Gemini Notebook a secure cloud computer so it can write and run code to analyse your sources, and describes Antigravity as an agentic development platform meant for anyone, not only developers.",
+      text: "Google gave Gemini Notebook a secure cloud computer so it can write and run code to analyze your sources, and describes Antigravity as a project-building workspace meant for everyday professionals, not only software developers.",
       source: {
         label: "Google: NotebookLM is now Gemini Notebook",
         url: "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/",
@@ -168,7 +168,7 @@ export const CHAT_VS_CODING_PROJECT = {
       },
     },
     {
-      text: "Reporters covering the changes describe a shared bet across the AI companies that agentic work is where the technology is heading.",
+      text: "Industry reporting points to a shared shift across major AI tools toward assistants that can carry out multi-step projects rather than only answer single questions.",
       source: {
         label: "Every: The Urge to Merge (ChatGPT and Codex)",
         url: "https://every.to/context-window/the-urge-to-merge-chatgpt-and-codex",
@@ -177,9 +177,9 @@ export const CHAT_VS_CODING_PROJECT = {
   ],
   meaningTitle: "What this means for you",
   meaning: [
-    "You don't need to become a developer. Writing code is turning into one of the things an assistant does along the way while it helps with your project.",
-    "The habits you practised in AI Projects are the ones that carry over: a clear Project Folder, a plan you approve before anything is built, Saved Checklists, checkpoints, and Green data only.",
-    "The safety gear on the next screen matters more, not less, because the assistant is now changing real files instead of only replying.",
+    "You do not need to become a programmer. Writing code is becoming something the assistant handles quietly in the background while helping with your project.",
+    "The habits you practiced in AI Projects carry right over: a clear Project Folder, a plan you approve before anything is built, Saved Checklists, review checkpoints, and safe Green data.",
+    "The safety habits on the next screen matter even more here, because the assistant is editing real files instead of only replying in chat.",
   ],
   caveat:
     "A fair caution: this is still settling. Separate developer tools remain, not everyone welcomed the merged apps, and names and menus will keep changing. The habits above will outlast them.",

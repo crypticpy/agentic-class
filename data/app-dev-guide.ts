@@ -93,7 +93,7 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     ],
     tradeoffs: [
       "Needs an internet connection, and free plans limit how much you can build each day.",
-      "Before using real work data, check that your organisation allows outside app builders (use Green dummy data to practice).",
+      "Before using real work data, check whether your city or agency permits outside app builders. Always practice with safe sample data first.",
     ],
     workLaptopNote:
       "If your IT department blocks software installs, a builder that runs in your web browser (like Lovable, with dummy data) is the cleanest way to learn.",
@@ -123,11 +123,11 @@ export const SAFETY_GEAR_ITEMS: SafetyGearItem[] = [
   {
     id: "git-github",
     term: "Git & GitHub",
-    plainName: "Save Game & Time Machine",
+    plainName: "Save Points & Undo",
     everydayAnalogy:
-      "Like Track Changes + video game save points. Every time your app works, you save a named checkpoint ('Working v1'). If AI edit #4 breaks the screen, you rewind cleanly instead of starting over.",
+      "Think of Track Changes paired with saved drafts. Whenever your app is working cleanly, you record a named snapshot ('Working version 1'). If a later edit breaks a screen, you restore the clean snapshot instead of starting over.",
     whyItMatters:
-      "AI building tools sometimes fix one button while accidentally breaking another. Git gives you a quick undo, and GitHub keeps a safe online backup of your work.",
+      "AI building tools sometimes fix one button while accidentally breaking another. Git gives you a reliable undo, and GitHub keeps an online backup of your files.",
     starterHabit:
       "Before asking AI for any big new feature, save a named snapshot first. In Lovable, bookmark the version in History; in Cursor or Claude Code, say: 'Save a Git commit of our working version first.'",
   },
@@ -136,22 +136,22 @@ export const SAFETY_GEAR_ITEMS: SafetyGearItem[] = [
     term: "Virtual Environments",
     plainName: "Separate Project Toolboxes",
     everydayAnalogy:
-      "Imagine keeping one giant shared toolbox for baking, bike repair, and woodworking. Updating one tool can break another hobby. A virtual environment gives each app its own private box of add-ons.",
+      "Imagine keeping one shared supply closet for two different departments: swapping one tool can disrupt someone else's work. A virtual environment gives each app its own private set of supporting files.",
     whyItMatters:
-      "Modern apps are built from small ready-made add-ons. Keeping each project's add-ons inside its own folder stops Project B from breaking Project A. You may see that folder named node_modules or .venv; the AI looks after it for you.",
+      "Modern apps rely on small ready-made add-ons. Keeping each project's add-ons in its own folder prevents Project B from breaking Project A. You may see that folder named node_modules or .venv; the AI manages it for you.",
     starterHabit:
-      "Leave the add-ons folder alone: never edit, copy or email it. The AI can rebuild it from the project's shopping list at any time.",
+      "Leave the add-ons folder alone. Never edit, copy, or email it—the AI can rebuild it anytime from the project's short list of add-ons.",
   },
   {
     id: "sandbox",
     term: "Sandboxes & Private Previews",
-    plainName: "Padded Practice Room",
+    plainName: "Safe Practice Space",
     everydayAnalogy:
-      "A kitchen test-counter separated from the dining room. Inside a sandbox (a walled-off online workspace, or one dedicated AI-Projects folder), AI can build and show you a private preview without touching your personal files or live work data. On your own computer the preview's address starts with 'localhost', which means 'this computer only'.",
+      "Like a staging area separated from the public counter. Inside a sandbox (an isolated online workspace or one dedicated AI-Projects folder), AI can build and show you a private preview without touching your everyday files or live department data. On your own computer, the preview address starts with 'localhost', which simply means 'visible on this computer only'.",
     whyItMatters:
-      "Gives you confidence to experiment freely, click every button, and look at errors in private before anyone else sees a live link.",
+      "Lets you test freely, click every button, and resolve errors privately before anyone else ever sees a live link.",
     starterHabit:
-      "Always build and test with Green dummy data inside a dedicated project folder first.",
+      "Always build and test with safe, made-up sample data inside one dedicated project folder first.",
   },
 ];
 
@@ -174,7 +174,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         label: "1-page goals & boundaries",
         owner: "You + AI",
         plainEnglish:
-          "Your plain-English anchor: who uses the sign-out app, the 3 screens in v1, and what's deliberately out of scope.",
+          "Your plain-English anchor: who uses the sign-out app, the 3 screens in the first version, and what you are leaving out for now.",
         previewSnippet:
           "# Team Equipment Sign-Out (v1)\nGoal: Let staff check out shared gear in 15 seconds.\nIn scope: Available/Checked-Out list, Sign-Out form, Return button.\nOut of scope: Email reminders, user logins (v2).",
       },
@@ -232,7 +232,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
           "Paste 5 fake rows from equipment-checkout-log.csv and lock down 3 screens: Inventory List, Sign-Out Form, and Return Button.",
         promptExample:
           "Use the first-app-coach approach. Help me write Project_Brief.md for a 3-screen Team Equipment Sign-Out app using dummy data only. Wait for my approval before creating files.",
-        safetyNote: "Use fake borrower names like 'Alex M.'—zero real employee emails or IDs.",
+        safetyNote: "Use made-up borrower names like 'Alex M.' Never include real employee emails or IDs.",
       },
       {
         step: 2,
@@ -389,7 +389,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         step: 5,
         title: "Decide Next Step: Automate or Publish",
         whatHappens:
-          "Confirm there are no passwords, keys or personal details, ask the AI to check the app builds without errors, then publish a practice link to share the idea. Or decide a simple Microsoft Form + Power Automate flow is even easier for your organisation.",
+          "Confirm there are no passwords, keys, or personal details, ask the AI to verify the app builds cleanly, and publish a practice link to share the concept. Or decide whether a simple Microsoft Form with Power Automate is an easier fit for your agency.",
         promptExample:
           "Check that the app builds without errors and run our 3-point safety check, then give me a 3-step guide to publish this practice version to a free web link.",
         safetyNote: "If collecting real staff submissions across teams, move to an IT-approved Microsoft List or a secured database IT supports.",

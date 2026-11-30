@@ -48,7 +48,7 @@ export function HeaderNav({
               AI at Work Playbook
             </span>
             <span className="hidden whitespace-nowrap text-xs text-[var(--ink-muted)] sm:block lg:hidden xl:block">
-              Practical Field Guide
+              Practical Staff Guide
             </span>
           </div>
         </Link>

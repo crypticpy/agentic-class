@@ -111,7 +111,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
                   </span>
                   <span>
                     <span className="block font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-                      Explore Vetted Open-Source SKILL.md Repositories
+                      Browse More Ready-Made SKILL.md Checklists
                     </span>
                     <span className="block text-xs text-[var(--ink-muted)]">
                       Want more ready-made skills? Browse official libraries
@@ -137,7 +137,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
                       1) Open and read every line first (it&apos;s plain text).
                       2) Skip any file telling AI to send data to an unfamiliar
                       URL or run unknown terminal commands. 3) Test with Green
-                      dummy data before using it on work files.
+                      sample data before using it on work files.
                     </span>
                   </div>
 

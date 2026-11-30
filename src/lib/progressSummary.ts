@@ -122,7 +122,7 @@ export function summaryToText(summary: ProgressSummary): string {
     );
   }
   if (summary.skillsUsed.length > 0) {
-    lines.push(`Starter skills practised: ${summary.skillsUsed.join(", ")}`);
+    lines.push(`Starter skills practiced: ${summary.skillsUsed.join(", ")}`);
   }
   return lines.join("\n").trim();
 }

@@ -123,7 +123,7 @@ export function PlaybookSection({
               YouTube walkthroughs.
             </span>
             <span className="font-medium text-[var(--accent-teal-dark)]">
-              Human stays in the review chair at every gate
+              You stay in charge of every decision and final check
             </span>
           </figcaption>
         </figure>
@@ -157,7 +157,7 @@ export function PlaybookSection({
                 Pre-Flight · Stage 0
               </span>
               <span className="text-sm font-semibold text-[var(--ink-primary)]">
-                {setupStage.title} — {setupStage.plainTag}
+                {setupStage.title} · {setupStage.plainTag}
               </span>
             </span>
             {completedStages.includes(0) && (
@@ -372,7 +372,7 @@ export function PlaybookSection({
               >
                 <span className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-[var(--accent-ochre)]" />
-                  <span>Deep dive: {stage.deepDiveTitle}</span>
+                  <span>A closer look: {stage.deepDiveTitle}</span>
                 </span>
                 {showDeepDive ? (
                   <ChevronUp className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
