@@ -224,13 +224,15 @@ export function SkillsInventory({
                   <>
                     <li>
                       1. Download the file (it saves as{" "}
-                      <code className="font-mono text-[11px]">SKILL.md</code>).
+                      <code className="font-mono text-xs">SKILL.md</code>).
                     </li>
                     <li>
                       2. In Claude or Claude Cowork, open{" "}
-                      <strong>Capabilities → Skills</strong> (or your Project
-                      folder) and upload <code className="font-mono text-[11px]">SKILL.md</code>{" "}
-                      inside a folder named after the skill slug.
+                      <strong>Customize → Skills</strong>, click{" "}
+                      <strong>+ → Create skill → Upload a skill</strong>, and
+                      upload a ZIP of a folder (named after the skill slug)
+                      that contains{" "}
+                      <code className="font-mono text-xs">SKILL.md</code>.
                     </li>
                     <li>
                       3. Start chatting normally—Claude loads the checklist
@@ -241,12 +243,15 @@ export function SkillsInventory({
                 {installTool === "copilot" && (
                   <>
                     <li>
-                      1. In licensed Microsoft 365 Copilot / Copilot Cowork, open{" "}
-                      <strong>Skills / Instructions</strong> (or Agent Builder).
+                      1. In Microsoft 365 Copilot Cowork, open{" "}
+                      <strong>Plugins</strong>, select the arrow next to{" "}
+                      <strong>Add</strong>, and choose <strong>Upload</strong>.
                     </li>
                     <li>
-                      2. Upload <code className="font-mono text-[11px]">SKILL.md</code>{" "}
-                      or paste its checklist steps directly into the skill instructions box.
+                      2. Pick the downloaded{" "}
+                      <code className="font-mono text-xs">SKILL.md</code>
+                      —or, in regular licensed Copilot, paste its checklist
+                      steps into Agent Builder&apos;s instructions box.
                     </li>
                     <li>
                       3. Using unlicensed Copilot Chat? Just click{" "}
@@ -258,14 +263,14 @@ export function SkillsInventory({
                   <>
                     <li>
                       1. Place the downloaded file at{" "}
-                      <code className="font-mono text-[11px]">
+                      <code className="font-mono text-xs">
                         .agents/skills/&lt;skill-name&gt;/SKILL.md
                       </code>{" "}
                       inside your workspace.
                     </li>
                     <li>
                       2. Keep the folder name identical to the{" "}
-                      <code className="font-mono text-[11px]">name:</code> field
+                      <code className="font-mono text-xs">name:</code> field
                       at the top of the file.
                     </li>
                     <li>
@@ -299,7 +304,7 @@ export function SkillsInventory({
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${
                         skill.category === "process"
                           ? "bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
                           : "bg-[var(--bg-amber-tint)] text-[var(--accent-terracotta-dark)]"
@@ -309,7 +314,7 @@ export function SkillsInventory({
                         ? "Process & Critique"
                         : "Deliverable"}
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                    <span className="font-mono text-xs text-[var(--ink-muted)]">
                       {skill.slug}/SKILL.md
                     </span>
                   </div>
@@ -389,7 +394,7 @@ export function SkillsInventory({
 
                   {isPreviewOpen && (
                     <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
-                      <div className="mb-2 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2 text-[11px]">
+                      <div className="mb-2 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2 text-xs">
                         <span className="font-semibold text-[var(--ink-secondary)]">
                           {showRawYaml
                             ? "Raw SKILL.md (with YAML frontmatter)"
@@ -405,7 +410,7 @@ export function SkillsInventory({
                       </div>
 
                       {showRawYaml ? (
-                        <pre className="max-h-64 overflow-auto font-mono text-[11px] leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap">
+                        <pre className="max-h-64 overflow-auto font-mono text-xs leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap">
                           {skill.rawMarkdown}
                         </pre>
                       ) : (

@@ -70,6 +70,31 @@ h3,
   letter-spacing: -0.015em;
 }
 
+/* One clear keyboard focus style everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Printable progress summary: hidden on screen, the only thing printed when asked for */
+.print-summary {
+  display: none;
+}
+
+@media print {
+  html.print-summary-mode .screen-root {
+    display: none;
+  }
+  html.print-summary-mode .print-summary {
+    display: block;
+    padding: 1.5rem;
+    color: #000;
+    background: #fff;
+    font-size: 12pt;
+  }
+}
+
 /* Single page-load entrance animation */
 @keyframes editorialFadeIn {
   from {

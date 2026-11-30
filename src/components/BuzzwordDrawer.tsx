@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { BookOpen, X } from "lucide-react";
-import { BUZZWORDS } from "@data/portal-content";
+import { BookOpen, RefreshCw, X } from "lucide-react";
+import { BUZZWORDS, TOOL_RENAMES } from "@data/portal-content";
 
 interface BuzzwordDrawerProps {
   open: boolean;
@@ -17,6 +17,19 @@ export function BuzzwordDrawer({
 }: BuzzwordDrawerProps) {
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const highlightedRef = useRef<HTMLDivElement | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
+
+  // While open: stop the page behind from scrolling, and hand focus back on close
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus?.();
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -31,6 +44,21 @@ export function BuzzwordDrawer({
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      if (event.key !== "Tab" || !panelRef.current) return;
+      // Keep Tab inside the drawer
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -47,6 +75,7 @@ export function BuzzwordDrawer({
       onClick={onClose}
     >
       <aside
+        ref={panelRef}
         className="flex h-full w-full max-w-md flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -66,7 +95,7 @@ export function BuzzwordDrawer({
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="rounded-full p-2 text-[var(--ink-secondary)] hover:bg-[var(--bg-warm-tint)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-teal)]"
+            className="rounded-full p-2 text-[var(--ink-secondary)] hover:bg-[var(--bg-warm-tint)]"
             aria-label="Close Buzzword Translator"
           >
             <X className="h-5 w-5" />
@@ -103,6 +132,47 @@ export function BuzzwordDrawer({
               </div>
             );
           })}
+
+          <div className="pt-3">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
+              <RefreshCw className="h-4 w-4 text-[var(--accent-ochre)]" />
+              Renamed tools
+            </h3>
+            <p className="mt-1 text-xs text-[var(--ink-muted)]">
+              Older videos and guides may still use the old name. It&apos;s the
+              same tool.
+            </p>
+            <div className="mt-2.5 space-y-2.5">
+              {TOOL_RENAMES.map((rename) => (
+                <div
+                  key={rename.oldName}
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+                >
+                  <p className="text-sm font-semibold text-[var(--ink-primary)]">
+                    {rename.oldName === "Copilot Notebook"
+                      ? "Copilot Notebooks"
+                      : rename.oldName}{" "}
+                    <span className="font-normal text-[var(--ink-muted)]">→</span>{" "}
+                    {rename.newName}
+                    <span className="ml-2 text-xs font-medium text-[var(--ink-muted)]">
+                      since {rename.since}
+                    </span>
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {rename.note}{" "}
+                    <a
+                      href={rename.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                    >
+                      Source ↗
+                    </a>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)] px-6 py-3.5 text-xs text-[var(--ink-secondary)]">

@@ -1,0 +1,128 @@
+import type { LearningPath, RecipeItem, ResourceItem, SkillAsset } from "./types";
+import type { LearningProgressState } from "./useLearningProgress";
+
+export interface ProgressSummary {
+  generatedOn: string;
+  totalDone: number;
+  totalLessons: number;
+  paths: {
+    id: string;
+    title: string;
+    done: number;
+    total: number;
+    lessons: { title: string; done: boolean; note: string }[];
+  }[];
+  stagesDone: string[];
+  skillsUsed: string[];
+  recipes: { title: string; done: number; total: number }[];
+}
+
+interface SummaryInput {
+  progress: LearningProgressState;
+  paths: LearningPath[];
+  resources: ResourceItem[];
+  skills: SkillAsset[];
+  recipes: RecipeItem[];
+  stageTitles: { stage: number; title: string }[];
+}
+
+/** Gathers everything a learner has done into one plain record they can copy, print or hand to a manager. */
+export function buildProgressSummary({
+  progress,
+  paths,
+  resources,
+  skills,
+  recipes,
+  stageTitles,
+}: SummaryInput): ProgressSummary {
+  const resourceMap = new Map(resources.map((r) => [r.id, r]));
+  const skillMap = new Map(skills.map((s) => [s.slug, s]));
+  const done = new Set(progress.completedLessonIds);
+  const skillsUsed = new Set<string>();
+
+  const pathRows = paths.map((path) => {
+    const lessons = path.modules.flatMap((m) => m.lessons);
+    for (const lesson of lessons) {
+      if (done.has(lesson.id) && lesson.linkedSkillSlug) {
+        const skill = skillMap.get(lesson.linkedSkillSlug);
+        if (skill) skillsUsed.add(skill.plainTitle);
+      }
+    }
+    return {
+      id: path.id,
+      title: path.title,
+      done: lessons.filter((l) => done.has(l.id)).length,
+      total: lessons.length,
+      lessons: lessons.map((lesson) => ({
+        title: resourceMap.get(lesson.resourceId)?.title ?? lesson.id,
+        done: done.has(lesson.id),
+        note: (progress.lessonNotes[lesson.id] ?? "").trim(),
+      })),
+    };
+  });
+
+  const recipeRows = recipes
+    .map((recipe) => {
+      const base = progress.recipeStepChecks[`${recipe.id}:base`] ?? [];
+      const cowork = progress.recipeStepChecks[`${recipe.id}:cowork`] ?? [];
+      // Report whichever version of the recipe the learner got further with
+      const useCowork = cowork.length > base.length;
+      return {
+        title: recipe.title,
+        done: useCowork ? cowork.length : base.length,
+        total: useCowork
+          ? recipe.upgradeToCowork.length
+          : recipe.startInBaseChat.length,
+      };
+    })
+    .filter((row) => row.done > 0);
+
+  return {
+    generatedOn: new Date().toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }),
+    totalDone: pathRows.reduce((sum, p) => sum + p.done, 0),
+    totalLessons: pathRows.reduce((sum, p) => sum + p.total, 0),
+    paths: pathRows,
+    stagesDone: stageTitles
+      .filter((s) => progress.completedStages.includes(s.stage))
+      .map((s) => (s.stage === 0 ? `Setup: ${s.title}` : `Stage ${s.stage}: ${s.title}`)),
+    skillsUsed: [...skillsUsed],
+    recipes: recipeRows,
+  };
+}
+
+export function summaryToText(summary: ProgressSummary): string {
+  const lines = [
+    "AI at Work Playbook — Self-Paced Progress",
+    `As of ${summary.generatedOn}`,
+    `Guided lessons completed: ${summary.totalDone} of ${summary.totalLessons}`,
+    "",
+  ];
+  for (const path of summary.paths) {
+    if (path.done === 0) continue;
+    lines.push(`${path.title} (${path.done}/${path.total})`);
+    for (const lesson of path.lessons) {
+      if (!lesson.done) continue;
+      lines.push(`  ✓ ${lesson.title}`);
+      if (lesson.note) lines.push(`    Notes: ${lesson.note}`);
+    }
+    lines.push("");
+  }
+  if (summary.stagesDone.length > 0) {
+    lines.push("Playbook stages checked off:", ...summary.stagesDone.map((s) => `  ✓ ${s}`), "");
+  }
+  if (summary.recipes.length > 0) {
+    lines.push(
+      "Work Recipes in progress:",
+      ...summary.recipes.map((r) => `  ${r.title}: ${r.done} of ${r.total} steps`),
+      ""
+    );
+  }
+  if (summary.skillsUsed.length > 0) {
+    lines.push(`Starter skills practised: ${summary.skillsUsed.join(", ")}`);
+  }
+  return lines.join("\n").trim();
+}

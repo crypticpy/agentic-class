@@ -1,0 +1,486 @@
+[
+  {
+    "lessonId": "a-1-agents-explained",
+    "resourceId": "jeff-su-ai-agents",
+    "url": "https://www.youtube.com/watch?v=FwOTs4UxQS4",
+    "liveTitle": "AI Agents, Clearly Explained",
+    "durationSeconds": 609,
+    "source": "chapters",
+    "summary": "Builds up three levels for non-technical viewers: a plain chatbot (you ask, it answers from its training), an AI workflow (a human sets a fixed path, such as 'always check my calendar first'), and an AI agent (the AI itself reasons, uses tools and repeats until the goal is met). The test it gives is simple: if a human is still the decision maker, it is a workflow, not an agent.",
+    "watchFor": [
+      "Listen for the one test: who makes the decisions, you or the AI? That separates workflows from agents.",
+      "Notice that adding more steps to a fixed path still makes a workflow, not an agent.",
+      "A Saved Checklist (Skill) works like his 'workflow': you set the steps, the AI follows them."
+    ],
+    "timestamps": [
+      {
+        "label": "Level 1: LLMs (plain chat)",
+        "start": "01:04"
+      },
+      {
+        "label": "Level 2: AI workflows (a human sets the path)",
+        "start": "02:17"
+      },
+      {
+        "label": "Level 3: AI agents (the AI decides)",
+        "start": "05:26"
+      },
+      {
+        "label": "Summary of all three levels",
+        "start": "09:10"
+      }
+    ],
+    "skippable": "07:48–09:10 (real-world agent demo of a video-search site) is optional; the summary at 09:10 recaps it.",
+    "alignment": "aligned",
+    "alignmentEvidence": "The video's whole structure (chat vs workflow vs agent, decided by who makes the decisions) is exactly the sorting the exercise asks for; the only gap is that the exercise says 'Saved Checklist (Skill)' where the video says 'workflow'.",
+    "bridgingLine": null,
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "confidence": "high",
+    "confidenceReason": "Creator chapter markers plus full auto-caption transcript read end to end.",
+    "notes": null
+  },
+  {
+    "lessonId": "a-2-copilot-notebooks",
+    "resourceId": "edwards-copilot-notebooks",
+    "url": "https://www.youtube.com/watch?v=5mgA6WYy92A",
+    "liveTitle": "Microsoft 365 Copilot Notebooks: A Real Project, Start to Finish",
+    "durationSeconds": 866,
+    "source": "chapters",
+    "summary": "Runs one realistic project (a law firm's tender bid) through a Microsoft 365 Copilot Notebook over Day 1, Day 3 and Day 7: adding files, emails, meetings, a SharePoint site and Teams chats, asking catch-up questions, turning an action list into a Page, and making an audio briefing for a manager. Its key lesson is that Notebooks don't fill themselves: new emails and meetings must be added by hand, while OneDrive/SharePoint files stay live.",
+    "watchFor": [
+      "Notice how one Notebook becomes the Project Folder: every file, note and decision about one project lives together.",
+      "Pay attention to Day 3: new emails don't appear on their own, so you add them yourself.",
+      "See how a chat answer becomes a shareable Page, rather than staying lost in the chat."
+    ],
+    "timestamps": [
+      {
+        "label": "Day 1: Setting up the Notebook",
+        "start": "02:32"
+      },
+      {
+        "label": "Day 3: Notebooks don't fill themselves",
+        "start": "07:30"
+      },
+      {
+        "label": "Day 7: Briefing Charles (handover)",
+        "start": "11:27"
+      }
+    ],
+    "skippable": "00:00–00:59 is a comedy sketch setting up the story; safe to skip.",
+    "alignment": "mismatched",
+    "alignmentEvidence": "The video never writes a project brief or uses intake questions; it is about collecting a project's sources in a Notebook, while the exercise uses the Project Scaffolder prompt to write Project_Brief.md.",
+    "bridgingLine": "The video shows a Notebook keeping one project's sources together for a week; this exercise writes the 1-page Project Brief that would be the first thing you put in a Notebook like that.",
+    "exerciseRewrite": null,
+    "safetyNote": "Exercise itself is fine (fake or public project). Note the video demonstrates adding real internal emails, Teams chats and meetings; learners on this Green lesson should not copy that step with real work content.",
+    "confidence": "high",
+    "confidenceReason": "Creator chapter markers (also listed in the description) plus a full caption transcript retrieved via a transcript API.",
+    "notes": null
+  },
+  {
+    "lessonId": "a-3-notebooks-setup",
+    "resourceId": "pragmatic-copilot-notebooks",
+    "url": "https://www.youtube.com/watch?v=oalNUvFK_oA",
+    "liveTitle": "Copilot Notebooks Full Tutorial 2026",
+    "durationSeconds": 1162,
+    "source": "chapters",
+    "summary": "A feature tour of Copilot Notebooks using sample HR documents: what Notebooks are, that they need a Microsoft 365 Copilot license, how they differ from agents ('notebooks are thinking, agents are doing'), adding documents, asking grounded questions and saving answers to Pages. It then covers audio overviews, study guides, mind maps, creating documents/slides and sharing.",
+    "watchFor": [
+      "Note the license point early on: without Microsoft 365 Copilot, use NotebookLM for this exercise instead.",
+      "Watch how she picks only a few documents, then asks questions answered strictly from them.",
+      "Citations are not explained aloud, so check each answer's source links yourself when you try it."
+    ],
+    "timestamps": [
+      {
+        "label": "License You Need",
+        "start": "01:42"
+      },
+      {
+        "label": "Add Your Documents",
+        "start": "04:08"
+      },
+      {
+        "label": "Ask Grounded Questions",
+        "start": "05:21"
+      },
+      {
+        "label": "Save To Pages",
+        "start": "06:23"
+      }
+    ],
+    "skippable": "08:49–15:53 (audio overview, mind map, creating content) is optional for this exercise; come back to it later.",
+    "alignment": "aligned",
+    "alignmentEvidence": "The video's core segment adds a handful of documents and asks questions answered only from them, which is what the exercise practises; it does not explicitly demonstrate checking citations.",
+    "bridgingLine": null,
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "confidence": "high",
+    "confidenceReason": "Creator chapter markers plus full auto-caption transcript.",
+    "notes": null
+  },
+  {
+    "lessonId": "a-4-ms-learn-chat",
+    "resourceId": "ms-learn-copilot-chat",
+    "url": "https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-business-chat/",
+    "liveTitle": "Build foundational generative AI skills",
+    "durationSeconds": 9060,
+    "source": "description-only",
+    "summary": "The URL now opens a renamed 4-module Microsoft Learn path (about 151 minutes in total per the Learn catalog): responsible generative AI at work, how Copilot Chat works and keeps data safe, writing effective prompts, and 'Work smarter with Microsoft Copilot Chat' (61 min), which takes a brief from first question to an editable, shareable Copilot Page. It supports learners with or without a Microsoft 365 Copilot add-on license.",
+    "watchFor": [
+      "You don't need the whole path; the 'Work smarter' module's Copilot Pages unit covers this exercise.",
+      "In 'Explore how Copilot Chat works', note the data-safety unit: what's protected with your work account.",
+      "Look for the three human habits: clear intent, checked output, and owning the result."
+    ],
+    "timestamps": [],
+    "skippable": null,
+    "alignment": "partial",
+    "alignmentEvidence": "The path does teach turning a chat result into a Copilot Page (module 4, unit 'Create and collaborate with Copilot Pages'), but 'complete one module' means 26–61 minutes, far more than the lesson's 15 + 5 minutes.",
+    "bridgingLine": "You don't need the whole 2.5-hour path: open the 'Work smarter with Microsoft Copilot Chat' module and go straight to its Copilot Pages unit, which shows the exact move this exercise practises.",
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "confidence": "medium",
+    "confidenceReason": "Module titles, descriptions, unit list and durations came from the live page and the Learn catalog API; I did not read the unit pages' full text.",
+    "notes": "Live title differs from resources.json ('Explore Microsoft 365 Copilot Chat'). durationSeconds is Microsoft's estimated reading time for the full path (151 min), not a video."
+  },
+  {
+    "lessonId": "a-5-free-copilot",
+    "resourceId": "stratvert-copilot-free",
+    "url": "https://kevinstratvert.com/2026/03/10/microsoft-copilot-free-version-complete-tutorial/",
+    "liveTitle": "Microsoft Copilot (Free Version) – Complete Tutorial",
+    "durationSeconds": 649,
+    "source": "chapters",
+    "summary": "The article is a short post wrapping an embedded YouTube video (xaCdAFyQ3_w, host Nick Brazzi) about the free consumer Copilot at copilot.microsoft.com: chatting, signing in to keep chat history, checking citations, voice, drafting text and pictures, uploading files for analysis, and building better prompts (role, goal, context, expectations, sources). It does not mention daily usage limits, and it is the personal/consumer Copilot, not the work-account Microsoft 365 Copilot Chat.",
+    "watchFor": [
+      "Notice this is the free personal Copilot, not your work account; keep work information out of it.",
+      "See how signing in saves chat history; still keep your Project Brief saved locally too.",
+      "Watch the file upload at 05:59; use only a clean public file, like the inventory spreadsheet shown."
+    ],
+    "timestamps": [
+      {
+        "label": "Chat History",
+        "start": "02:10"
+      },
+      {
+        "label": "Fact Check Using Citations",
+        "start": "03:07"
+      },
+      {
+        "label": "Analyze your Source Files",
+        "start": "05:59"
+      }
+    ],
+    "skippable": "03:41–05:59 (voice chat, drafting text and pictures) is optional for this exercise.",
+    "alignment": "partial",
+    "alignmentEvidence": "The video shows uploading a spreadsheet and saving chat history, but never mentions daily fair-use limits and covers the consumer Copilot rather than 'unlicensed' work chat.",
+    "bridgingLine": "The video shows free Copilot keeping your chat history and reading an uploaded spreadsheet; this exercise adds the habit of keeping your own saved copy so a lost chat or a usage limit never costs you your project.",
+    "exerciseRewrite": null,
+    "safetyNote": "Exercise already says public CSV, which is right. Worth adding that free consumer Copilot is a personal service, so work files of any kind should not go into it.",
+    "confidence": "high",
+    "confidenceReason": "Video found embedded in the article page; creator chapter markers and full caption transcript retrieved.",
+    "notes": "resources.json lists this as an article with no duration; it is really a 10:49 video embedded in the post. The URL could point to the video directly."
+  },
+  {
+    "lessonId": "b-1-notebooklm",
+    "resourceId": "srinivasan-notebooklm",
+    "url": "https://www.youtube.com/watch?v=6vzB41UQjLo",
+    "liveTitle": "Master NotebookLM in 11 Minutes (Full 2026 Guide)",
+    "durationSeconds": 648,
+    "source": "chapters",
+    "summary": "Explains NotebookLM as a research space that only answers from the sources you give it, with citations back to each source. It covers adding PDFs, web pages, YouTube links and Drive files, fast vs deep research, and the eight Studio outputs (audio, video, mind map, reports, flashcards, quiz, infographic, slides), then six use cases mostly aimed at students and engineers.",
+    "watchFor": [
+      "Hear the key idea: output quality depends on your sources, so start with one clean policy document.",
+      "Notice answers come with citations back to the source; click them to check each step.",
+      "In Studio, 'Reports' is where a study guide or briefing document lives."
+    ],
+    "timestamps": [
+      {
+        "label": "What NotebookLM actually is",
+        "start": "00:30"
+      },
+      {
+        "label": "Sources: how to feed it",
+        "start": "01:14"
+      },
+      {
+        "label": "Studio: the 8 output types",
+        "start": "03:16"
+      }
+    ],
+    "skippable": "05:23–08:56 (engineer, AI paper and interview-prep use cases) can be skipped; 08:56 meeting prep reminds you to use a work account.",
+    "alignment": "aligned",
+    "alignmentEvidence": "The video teaches uploading a document, getting cited, source-only answers and generating a report, which is what the exercise does; the Training SOP Packager prompt is the site's own addition.",
+    "bridgingLine": null,
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "confidence": "high",
+    "confidenceReason": "Creator chapter markers plus full auto-caption transcript.",
+    "notes": null
+  },
+  {
+    "lessonId": "b-2-study-agent",
+    "resourceId": "ms-edu-study-agent",
+    "url": "https://www.youtube.com/watch?v=w3w8Qks9N7c",
+    "liveTitle": "How to use the Study and Learn agent in Copilot-Full tutorial (2026)",
+    "durationSeconds": 865,
+    "source": "chapters",
+    "summary": "Microsoft Education demos the Study and Learn agent for students and educators: it coaches instead of giving answers, and turns attached notes into flashcards, matching games, quizzes and fill-in-the-blanks. The second half covers 50 languages, upcoming Teams assignments and IT admin settings. It is aimed at education (A1/A3/A5) tenants and may not be available in a workplace Copilot.",
+    "watchFor": [
+      "Watch how attaching your own notes makes the quiz about your material, not general knowledge.",
+      "This agent is built for schools; at work, ask ordinary Copilot Chat for the same quiz instead.",
+      "Note the AI writes the answer key; you still check every answer against the source."
+    ],
+    "timestamps": [
+      {
+        "label": "Basic use",
+        "start": "01:51"
+      },
+      {
+        "label": "Flashcards from attached files",
+        "start": "05:20"
+      },
+      {
+        "label": "Quiz",
+        "start": "07:10"
+      }
+    ],
+    "skippable": "09:01–end (languages, Teams assignments, IT admin configuration) can be skipped.",
+    "alignment": "partial",
+    "alignmentEvidence": "The video shows generating a quiz from attached files (07:10) but not scenario questions or checking the answer key, and the agent itself is an education-tenant tool.",
+    "bridgingLine": "The video shows Copilot turning attached notes into a quiz; here you do the same with your quick-reference card, then take the step the video skips: checking every answer against the source.",
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "confidence": "high",
+    "confidenceReason": "Creator chapter markers plus full auto-caption transcript.",
+    "notes": "Consider a workplace-focused resource; this one assumes an education license."
+  },
+  {
+    "lessonId": "b-3-excel-dashboard",
+    "resourceId": "officeinstructor-excel-dashboard",
+    "url": "https://www.youtube.com/watch?v=SXryLYA9rsE",
+    "liveTitle": "Impressive Dashboard with Copilot in Excel -Interactive Canvas",
+    "durationSeconds": 127,
+    "source": "chapters",
+    "summary": "A 2-minute showcase of Copilot's Interactive Canvas in Excel turning a large sales dataset into a dashboard from one prompt: KPI cards, what-if sliders, hover tooltips and drill-through pages. It is a feature promo rather than a tutorial; it shows no prompts, formulas or checking steps ('one prompt, zero formulas').",
+    "watchFor": [
+      "Notice the five KPI cards at the top; your exercise picks 3–5 KPIs like these.",
+      "The video says 'zero formulas'; your job is to check one total yourself before trusting it.",
+      "It's only two minutes, so use the spare time on your own spot-check."
+    ],
+    "timestamps": [
+      {
+        "label": "Generating the Interactive Canvas with Copilot",
+        "start": "00:25"
+      },
+      {
+        "label": "Executive KPIs & What-If Scenario Sliders",
+        "start": "00:45"
+      }
+    ],
+    "skippable": null,
+    "alignment": "partial",
+    "alignmentEvidence": "The video shows AI-built KPI cards but never shows the KPI formulas or any manual total check, which is the heart of the exercise.",
+    "bridgingLine": "The video shows how fast Copilot can build KPI cards; this exercise adds the step it leaves out, checking that the numbers behind them are right.",
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "confidence": "high",
+    "confidenceReason": "Creator chapter markers (also in description) plus full transcript via a transcript API; the video is very short.",
+    "notes": "Lesson says watchMinutes 15, but the video is 2:07. resources.json has no duration."
+  },
+  {
+    "lessonId": "b-4-excel-skills",
+    "resourceId": "lisa-crosbie-excel-skills",
+    "url": "https://www.youtube.com/watch?v=52-rGpA806A",
+    "liveTitle": "Copilot Skills in Excel: Tutorial for Beginners",
+    "durationSeconds": 1145,
+    "source": "chapters",
+    "summary": "Explains a skill (SKILL.md) in plain terms: a name, a description that tells Copilot when to use it, and step-by-step instructions. It shows Excel's built-in skills, then builds a custom 'clean my project data' skill (fixing status values, date formats, regions and budgets), puts it in the OneDrive skills folder Excel reads, and runs it.",
+    "watchFor": [
+      "A Skill here is a Saved Checklist: a name, when to use it, and the steps to follow.",
+      "Watch her messy-data example: mixed status labels and dates are exactly the checks you'll save.",
+      "Note the folder and naming rules: lowercase, hyphens, no spaces, or Excel won't load it."
+    ],
+    "timestamps": [
+      {
+        "label": "Lesson 1: Understanding Copilot Skills",
+        "start": "00:27"
+      },
+      {
+        "label": "Lesson 3: Creating Custom Skills",
+        "start": "09:16"
+      },
+      {
+        "label": "Add Your Custom Skill",
+        "start": "14:36"
+      },
+      {
+        "label": "Run Your Custom Skill",
+        "start": "16:09"
+      }
+    ],
+    "skippable": "05:05–09:16 (unit economics and chart design demos of built-in skills) is optional.",
+    "alignment": "aligned",
+    "alignmentEvidence": "The video builds and runs a reusable data-cleaning skill for mixed statuses and date formats, which is exactly what the exercise asks learners to save.",
+    "bridgingLine": null,
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "confidence": "high",
+    "confidenceReason": "Creator chapter markers plus full auto-caption transcript.",
+    "notes": null
+  },
+  {
+    "lessonId": "b-5-canva-poster",
+    "resourceId": "howfinity-canva-poster",
+    "url": "https://www.youtube.com/watch?v=WXxvfDLMhgE",
+    "liveTitle": "How to Make a Poster in Canva 2026",
+    "durationSeconds": 529,
+    "source": "chapters",
+    "summary": "A beginner walkthrough of making a poster from a Canva template (a coffee festival example): finding a template, telling free from paid elements, editing text, fonts and colours, swapping images, adding a logo, using alignment guides, then downloading or ordering prints. It does not discuss visual hierarchy, contrast checks or AI-written briefs; the creator's advice is to trust the template and mainly change the information.",
+    "watchFor": [
+      "Notice the crown icon: it marks paid elements, so free users can pick templates without it.",
+      "Watch how she makes the title stand out with font and colour; that's your top tier.",
+      "Use the centre guides to line things up, then do your 5-second glance test."
+    ],
+    "timestamps": [
+      {
+        "label": "Choosing a template",
+        "start": "00:36"
+      },
+      {
+        "label": "Customizing the design",
+        "start": "03:27"
+      },
+      {
+        "label": "Finalizing and ordering",
+        "start": "07:15"
+      }
+    ],
+    "skippable": "02:11–03:27 (print ordering options and a sponsored brand-kit message) can be skipped.",
+    "alignment": "partial",
+    "alignmentEvidence": "The video teaches editing a Canva template but never mentions a 3-tier hierarchy, contrast or a written brief, which the exercise relies on.",
+    "bridgingLine": "The video shows the Canva clicks; the Event Flyer Brief gives you the words and the 3-tier order (headline, key details, call to action) to drop into the template.",
+    "exerciseRewrite": null,
+    "safetyNote": "Low risk, but on a Green lesson use placeholder details (or details that will be public anyway) for room numbers, internal RSVP links and names.",
+    "confidence": "high",
+    "confidenceReason": "Creator chapter markers plus full transcript via a transcript API.",
+    "notes": null
+  },
+  {
+    "lessonId": "c-1-skills-vs-mcp",
+    "resourceId": "ibm-skills-mcp-rag-memory",
+    "url": "https://www.youtube.com/watch?v=X4FVEEegCbk",
+    "liveTitle": "Skills vs MCP vs RAG vs Memory: What AI Agents Need to Know",
+    "durationSeconds": 550,
+    "source": "transcript",
+    "summary": "Using a broken checkout web page as the example, it explains four ways to give an agent knowledge: a skill (a written procedure, loaded only when needed), MCP (a standard connection that lets the agent reach live systems), RAG (looking things up in documents people stored) and memory (what the agent learned from past work). Rule of thumb: written-down knowledge is RAG, experience is memory, a repeatable procedure is a skill, reaching live systems is MCP.",
+    "watchFor": [
+      "A Skill is a Saved Checklist: steps plus judgment, like when to stop and ask a human.",
+      "MCP is the App Keycard: it lets the AI actually reach live systems, not just read about them.",
+      "Listen for the closing rule of thumb; it's the cheat sheet for this whole lesson."
+    ],
+    "timestamps": [
+      {
+        "label": "Skills: a set of instructions for one task",
+        "start": "02:00"
+      },
+      {
+        "label": "MCP: connecting the agent to live systems",
+        "start": "04:00"
+      },
+      {
+        "label": "RAG and memory",
+        "start": "05:30"
+      },
+      {
+        "label": "Rule of thumb for when to use each",
+        "start": "08:00"
+      }
+    ],
+    "skippable": "00:30–02:00 sets up the web-error example; skim it if you're short on time.",
+    "alignment": "partial",
+    "alignmentEvidence": "The video explains what Skills and MCP (Connectors) are but never compares a file snapshot with a live connection or discusses which is safer, which is the decision the exercise asks for.",
+    "bridgingLine": "The video explains what a Skill (Saved Checklist) and an MCP App Keycard each do; this exercise asks the next question: does your workflow really need a live App Keycard, or will a clean file snapshot do?",
+    "exerciseRewrite": null,
+    "safetyNote": "Flag: 'one real team workflow' on a Green lesson invites learners to describe internal systems and data. Either say 'a made-up or public workflow' or relabel the lesson Yellow (approved work tool only).",
+    "confidence": "high",
+    "confidenceReason": "No chapter markers, but full auto-caption transcript read end to end; timestamps are transcript block starts (30-second granularity).",
+    "notes": "Lesson says watchMinutes 15; the video is 9:10."
+  },
+  {
+    "lessonId": "c-2-copilot-cowork",
+    "resourceId": "lisa-crosbie-cowork",
+    "url": "https://www.youtube.com/watch?v=FQq89qpwDpU",
+    "liveTitle": "Copilot Cowork: Tutorial for Beginners",
+    "durationSeconds": 1679,
+    "source": "chapters",
+    "summary": "Introduces Copilot Cowork (Frontier program, paid Copilot license) as a digital colleague you delegate whole outcomes to, which can act across email, calendar, Teams and files using built-in skills. Demos include creating a Teams chat (it asks for final confirmation before posting), rearranging a week where it shows its plan, asks questions, and proposes changes it will carry out 'one at a time on your approval', then drafting a Word report and branded PowerPoint from meeting notes.",
+    "watchFor": [
+      "Notice how Cowork shows its plan and asks you questions before it touches your calendar.",
+      "Listen for 'I'll execute one at a time on your approval'; that's the checkpoint habit you're practising.",
+      "Delegate an outcome with guidelines, the way you'd brief a colleague, not a list of tiny steps."
+    ],
+    "timestamps": [
+      {
+        "label": "3 Things You MUST Understand About Cowork",
+        "start": "02:08"
+      },
+      {
+        "label": "Use Copilot to Organize Your Week & Calendar",
+        "start": "09:02"
+      },
+      {
+        "label": "Cowork proposes a plan and waits for approval",
+        "start": "13:30"
+      },
+      {
+        "label": "Generate Word Docs & PowerPoint Decks with AI",
+        "start": "17:17"
+      }
+    ],
+    "skippable": "00:56–02:08 (access, licensing, pinning) and 24:57–end (where files are saved, what to test next) can be skipped on a first watch.",
+    "alignment": "partial",
+    "alignmentEvidence": "The video shows Cowork stating a plan, asking questions and acting only on approval (10:00–14:00), but the Plan-Before-Build Gate's '3 clarifying questions plus numbered blueprint' isn't shown, and the deliverable-drafting demo (17:17) has no approval step.",
+    "bridgingLine": "In the video, Cowork stops to show its plan and waits for approval before it changes anything; the Plan-Before-Build Gate lets you ask for that same checkpoint before any agent drafts a deliverable for you.",
+    "exerciseRewrite": null,
+    "safetyNote": "Mild: Cowork runs on live work email, calendar and files (Yellow territory). On this Green lesson, run the Plan-Before-Build Gate on a made-up or public deliverable.",
+    "confidence": "high",
+    "confidenceReason": "Creator chapter markers plus full auto-caption transcript; the 13:30 approval moment is a transcript block start.",
+    "notes": null
+  },
+  {
+    "lessonId": "c-3-build-skill-md",
+    "resourceId": "genai-nerd-build-skills",
+    "url": "https://www.youtube.com/watch?v=9bqKvM3SqLU",
+    "liveTitle": "How to Build Skills in Copilot: Step by Step Tutorial",
+    "durationSeconds": 437,
+    "source": "chapters",
+    "summary": "Explains a skill as a text (SKILL.md) file of instructions, then shows two ways to use one in Copilot: have Copilot write a SKILL.md (here, by analysing the creator's sent emails to capture his writing style) and attach it to a chat, or, with Copilot Cowork, save it in a 'skills' folder so it loads automatically. It shows the file's shape: a name, a short description and fuller instructions.",
+    "watchFor": [
+      "See the SKILL.md shape: a name, a one-line description, then the instructions. Yours will match.",
+      "No Cowork? He shows simply attaching the SKILL.md to a chat works too.",
+      "He builds his from real emails; for this exercise use a prompt with no private details."
+    ],
+    "timestamps": [
+      {
+        "label": "Understanding Skills and Their Creation",
+        "start": "01:15"
+      },
+      {
+        "label": "Applying Skills in Copilot",
+        "start": "02:58"
+      },
+      {
+        "label": "Advanced Skill Building with Copilot Cowork",
+        "start": "04:35"
+      }
+    ],
+    "skippable": null,
+    "alignment": "aligned",
+    "alignmentEvidence": "Both the video and the exercise turn a working prompt into a SKILL.md file with name, description and instructions; the exercise just uses the Skill Packager instead of the creator's email-analysis prompt.",
+    "bridgingLine": null,
+    "exerciseRewrite": null,
+    "safetyNote": "Flag: the video's method has Copilot read your real inbox, and 'a prompt that worked well for you' may contain internal details. On a Green lesson, add 'remove names, client details and internal data first' or use a public/dummy prompt.",
+    "confidence": "high",
+    "confidenceReason": "Creator chapter markers plus full auto-caption transcript.",
+    "notes": "Lesson says watchMinutes 14; the video is 7:17."
+  }
+]

@@ -6,8 +6,9 @@
       "title": "Path A: Everyday AI Foundations",
       "levelLabel": "Beginner · Tiers 1–2",
       "whoItsFor": "Unlicensed Copilot Chat, free ChatGPT/Claude users, and anyone moving from random prompts to organized Project Folders.",
-      "totalTimeEstimate": "~65 min self-paced",
-      "recommendedForTiers": ["base-chat"],
+      "recommendedForTiers": [
+        "base-chat"
+      ],
       "modules": [
         {
           "id": "path-a-core",
@@ -24,28 +25,169 @@
               "safetyLevel": "green",
               "tryExercise": "Pick one recurring task from your week and write down in 3 lines whether it needs a one-time Chat prompt, a Saved Checklist (Skill), or a multi-step Agent.",
               "takeawayCheck": "You can explain the difference between a chatbot, a workflow, and an agent in plain English.",
-              "linkedSkillSlug": "project-scaffolder"
+              "linkedSkillSlug": "project-scaffolder",
+              "watchFor": [
+                "Listen for the one test: who makes the decisions, you or the AI? That separates workflows from agents.",
+                "Notice that adding more steps to a fixed path still makes a workflow, not an agent.",
+                "A Saved Checklist (Skill) works like his 'workflow': you set the steps, the AI follows them."
+              ],
+              "timestamps": [
+                {
+                  "label": "Level 1: LLMs (plain chat)",
+                  "start": "01:04"
+                },
+                {
+                  "label": "Level 2: AI workflows (a human sets the path)",
+                  "start": "02:17"
+                },
+                {
+                  "label": "Level 3: AI agents (the AI decides)",
+                  "start": "05:26"
+                },
+                {
+                  "label": "Summary of all three levels",
+                  "start": "09:10"
+                }
+              ],
+              "skipNote": "07:48–09:10 is an optional demo; the summary at 09:10 recaps it.",
+              "selfCheck": [
+                {
+                  "question": "Every Monday you copy last week's facility bookings into the same summary format for your manager. Which fits best?",
+                  "options": [
+                    "A one-time chat prompt you retype from memory each Monday",
+                    "A Saved Checklist (Skill) holding your summary format and steps",
+                    "A multi-step agent that decides for itself what to report"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "The steps and format never change, so a Saved Checklist fits: you set the path and AI follows it. An agent is for work where the AI must choose its own steps."
+                },
+                {
+                  "question": "A colleague says their new setup is an agent because it follows ten steps they wrote. What is the most accurate reply?",
+                  "options": [
+                    "It sounds like a workflow, since you still decide every step",
+                    "Agreed, anything with more than five steps counts as an agent",
+                    "It is really just a chatbot, because a person typed the instructions"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "The quick test is who makes the decisions. Adding more fixed steps still makes a workflow; it becomes an agent only when the AI picks its own steps and tools."
+                }
+              ]
             },
             {
               "id": "a-2-copilot-notebooks",
               "stepNumber": 2,
               "resourceId": "edwards-copilot-notebooks",
-              "watchMinutes": 22,
+              "watchMinutes": 14,
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Copy the Project Scaffolder prompt, answer its 5 intake questions for a fake or public project, and save the resulting Project_Brief.md inside a dedicated folder.",
               "takeawayCheck": "You have a real 1-page Project_Brief.md and folder outline saved before drafting.",
-              "linkedSkillSlug": "project-scaffolder"
+              "linkedSkillSlug": "project-scaffolder",
+              "bridgingLine": "The video shows a Notebook keeping one project's sources together for a week; this exercise writes the 1-page Project Brief that would be the first thing you put in a Notebook like that.",
+              "watchFor": [
+                "Notice how one Notebook becomes the Project Folder: every file, note and decision about one project lives together.",
+                "Pay attention to Day 3: new emails don't appear on their own, so you add them yourself.",
+                "See how a chat answer becomes a shareable Page, rather than staying lost in the chat."
+              ],
+              "timestamps": [
+                {
+                  "label": "Day 1: Setting up the Notebook",
+                  "start": "02:32"
+                },
+                {
+                  "label": "Day 3: Notebooks don't fill themselves",
+                  "start": "07:30"
+                },
+                {
+                  "label": "Day 7: Briefing Charles (handover)",
+                  "start": "11:27"
+                }
+              ],
+              "skipNote": "00:00–00:59 is a comedy sketch setting up the story; safe to skip.",
+              "safetyNote": "The video adds real work emails and chats to a Notebook. For this exercise, stick to a fake or public project.",
+              "exampleId": "project-brief",
+              "selfCheck": [
+                {
+                  "question": "You have three weeks to plan the summer Swim Lessons sign-up campaign with AI's help. What do you do first?",
+                  "options": [
+                    "Ask AI to write the full campaign email straight away",
+                    "Answer the intake questions and save a Project Brief in a folder",
+                    "Open a fresh chat each day and explain the project again"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "A 1-page Project Brief in a dedicated folder gives every later chat the same goal, audience and deadline. Fixing a vague goal at the start saves rewriting drafts later."
+                },
+                {
+                  "question": "Your Swim Lessons folder could use last year's sign-up sheet, which lists children's names, ages and parents' phone numbers. What goes in?",
+                  "options": [
+                    "Only totals, such as sign-ups per age group, with no names or numbers",
+                    "The full sheet, so the AI has every detail it might need",
+                    "The full sheet, with a note asking the AI to keep names private"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Residents' names and phone numbers are Red data. Totals by age group give the project what it needs, and a note asking AI to keep things private protects no one."
+                }
+              ]
             },
             {
               "id": "a-3-notebooks-setup",
               "stepNumber": 3,
               "resourceId": "pragmatic-copilot-notebooks",
-              "watchMinutes": 18,
+              "watchMinutes": 19,
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Drop 2 public PDFs or webpages into Copilot Notebooks or NotebookLM and ask: 'Summarize key rules and cite the exact section for every bullet.'",
-              "takeawayCheck": "AI answers strictly from your uploaded sources with clickable citations."
+              "takeawayCheck": "AI answers strictly from your uploaded sources with clickable citations.",
+              "watchFor": [
+                "Note the license point early on: without Microsoft 365 Copilot, use NotebookLM for this exercise instead.",
+                "Watch how she picks only a few documents, then asks questions answered strictly from them.",
+                "Citations are not explained aloud, so check each answer's source links yourself when you try it."
+              ],
+              "timestamps": [
+                {
+                  "label": "License You Need",
+                  "start": "01:42"
+                },
+                {
+                  "label": "Add Your Documents",
+                  "start": "04:08"
+                },
+                {
+                  "label": "Ask Grounded Questions",
+                  "start": "05:21"
+                },
+                {
+                  "label": "Save To Pages",
+                  "start": "06:23"
+                }
+              ],
+              "skipNote": "08:49–15:53 (audio overview, mind map, creating content) is optional for this exercise; come back to it later.",
+              "practiceFileIds": [
+                "facility-booking-policy",
+                "volunteer-handbook-excerpt"
+              ],
+              "selfCheck": [
+                {
+                  "question": "You load the city's published Park Rules and shelter booking policy into a notebook tool. Which request gets the most trustworthy answer?",
+                  "options": [
+                    "What are the usual rules for booking a park shelter?",
+                    "Act as a parks expert and tell me the shelter booking rules",
+                    "List the booking rules from these sources only, citing a section for each"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Asking for answers only from your sources, with a section for every bullet, stops AI filling gaps with general guesses. Telling it to act as an expert does not make it more accurate."
+                },
+                {
+                  "question": "The notebook says shelter bookings need 14 days' notice, citing Section 4. You are about to put that in a public notice. What next?",
+                  "options": [
+                    "Use it as written, since the answer came with a citation",
+                    "Click the citation and confirm Section 4 really says 14 days",
+                    "Ask the same question again to see if the number matches"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "A citation shows you where to look; it does not prove the answer is right. A quick click to read the actual line catches misreadings before they reach the public."
+                }
+              ]
             }
           ]
         },
@@ -63,7 +205,35 @@
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Complete one Microsoft Learn module and practice turning a chat answer into an editable Copilot Page.",
-              "takeawayCheck": "You know how to keep clean drafts outside a scrolling chat window."
+              "takeawayCheck": "You know how to keep clean drafts outside a scrolling chat window.",
+              "bridgingLine": "You don't need the whole 2.5-hour path: open the 'Work smarter with Microsoft Copilot Chat' module and go straight to its Copilot Pages unit, which shows the exact move this exercise practises.",
+              "watchFor": [
+                "You don't need the whole path; the 'Work smarter' module's Copilot Pages unit covers this exercise.",
+                "In 'Explore how Copilot Chat works', note the data-safety unit: what's protected with your work account.",
+                "Look for the three human habits: clear intent, checked output, and owning the result."
+              ],
+              "selfCheck": [
+                {
+                  "question": "After a long chat, Copilot gives you a good outline for the equipment sign-out guide. You will keep editing it all week. Where should it live?",
+                  "options": [
+                    "In a Copilot Page or document you can edit and share",
+                    "In the chat, where you can scroll back to find it later",
+                    "Nowhere yet; you can ask Copilot to repeat it when needed"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Good drafts get lost in a scrolling chat, and a repeated answer may come back different. An editable Page or document gives you one clean version to build on."
+                },
+                {
+                  "question": "You want help rewording an internal draft memo about next year's staffing plan. It contains no names. Which tool should you use?",
+                  "options": [
+                    "Your organization's signed-in work Copilot Chat",
+                    "The free personal chatbot on your phone, because it is quicker",
+                    "Any chatbot, as long as you delete the conversation afterwards"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "A non-public plan is Yellow data: fine inside your organization's protected work account, never in a personal one. Deleting a chat afterwards does not undo pasting it somewhere unapproved."
+                }
+              ]
             },
             {
               "id": "a-5-free-copilot",
@@ -72,12 +242,63 @@
               "watchMinutes": 12,
               "practiceMinutes": 5,
               "safetyLevel": "green",
-              "tryExercise": "Test uploading a clean public CSV or template in unlicensed chat and note how you'll keep your Project Brief saved locally if you hit daily fair-use limits.",
-              "takeawayCheck": "You have a reliable offline backup habit for multi-day projects."
+              "tryExercise": "Test uploading a clean public CSV or template in unlicensed chat and note how you'll keep your Project Brief saved locally if you hit fair-use limits.",
+              "takeawayCheck": "You have a reliable offline backup habit for multi-day projects.",
+              "bridgingLine": "The video shows free Copilot keeping your chat history and reading an uploaded spreadsheet; this exercise adds the habit of keeping your own saved copy so a lost chat or a usage limit never costs you your project.",
+              "watchFor": [
+                "Notice this is the free personal Copilot, not your work account; keep work information out of it.",
+                "See how signing in saves chat history; still keep your Project Brief saved locally too.",
+                "Watch the file upload at 05:59; use only a clean public file, like the inventory spreadsheet shown."
+              ],
+              "timestamps": [
+                {
+                  "label": "Chat History",
+                  "start": "02:10"
+                },
+                {
+                  "label": "Fact Check Using Citations",
+                  "start": "03:07"
+                },
+                {
+                  "label": "Analyze your Source Files",
+                  "start": "05:59"
+                }
+              ],
+              "skipNote": "03:41–05:59 (voice chat, drafting text and pictures) is optional for this exercise.",
+              "safetyNote": "Free Copilot is a personal service, so keep work files of any kind out of it.",
+              "practiceFileIds": [
+                "equipment-checkout-log"
+              ],
+              "selfCheck": [
+                {
+                  "question": "At home, you want to practise analysing a spreadsheet in the free personal Copilot. Which file is a good choice?",
+                  "options": [
+                    "A sample park inventory list filled with made-up numbers",
+                    "This month's internal equipment budget, with staff names removed",
+                    "A copy of the real facility booking log saved to your laptop"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Free personal tools are for Green data such as public files and dummy numbers. An internal budget stays Yellow even without names, and a booking log holds residents' details."
+                },
+                {
+                  "question": "Halfway through a three-day project in free chat, you hit the daily usage limit. What habit would have saved you?",
+                  "options": [
+                    "Keeping everything in one very long chat so the AI remembers",
+                    "Relying on signed-in chat history instead of your own notes",
+                    "Keeping your Project Brief and latest draft saved in your own files"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Chats can hit limits, reset or disappear. A Project Brief and draft saved locally let you paste the context into any new chat and carry on where you left off."
+                }
+              ]
             }
           ]
         }
-      ]
+      ],
+      "capstone": {
+        "recipeId": "event-flyer",
+        "brief": "Finish Path A with a real deliverable: set up a Project Folder, then take the Event Flyer recipe from brief to finished flyer."
+      }
     },
     {
       "id": "path-docs-dashboards",
@@ -85,8 +306,9 @@
       "title": "Path B: Grounded Docs, Training & Dashboards",
       "levelLabel": "Everyday Builder · Tiers 1–3",
       "whoItsFor": "Staff turning dense SOPs into training kits and raw spreadsheets into verified KPI dashboards.",
-      "totalTimeEstimate": "~60 min self-paced",
-      "recommendedForTiers": ["grounded-notebooks"],
+      "recommendedForTiers": [
+        "grounded-notebooks"
+      ],
       "modules": [
         {
           "id": "path-b-core",
@@ -103,29 +325,172 @@
               "safetyLevel": "green",
               "tryExercise": "Upload a public policy PDF into NotebookLM, paste the Training SOP Packager prompt, and generate a 1-page quick-reference card with section citations.",
               "takeawayCheck": "Every procedural step cites a real source section—zero invented steps.",
-              "linkedSkillSlug": "training-sop-packager"
+              "linkedSkillSlug": "training-sop-packager",
+              "watchFor": [
+                "Hear the key idea: output quality depends on your sources, so start with one clean policy document.",
+                "Notice answers come with citations back to the source; click them to check each step.",
+                "In Studio, 'Reports' is where a study guide or briefing document lives."
+              ],
+              "timestamps": [
+                {
+                  "label": "What NotebookLM actually is",
+                  "start": "00:30"
+                },
+                {
+                  "label": "Sources: how to feed it",
+                  "start": "01:14"
+                },
+                {
+                  "label": "Studio: the 8 output types",
+                  "start": "03:16"
+                }
+              ],
+              "skipNote": "05:23–08:56 (other use cases) can be skipped.",
+              "practiceFileIds": [
+                "facility-booking-policy"
+              ],
+              "exampleId": "quick-reference-card",
+              "selfCheck": [
+                {
+                  "question": "Your quick-reference card for the Equipment Sign-Out policy includes 'Photograph each item on return.' You cannot find that in the policy. What do you do?",
+                  "options": [
+                    "Keep it, because it sounds like sensible practice",
+                    "Remove it, or flag it for your supervisor to confirm",
+                    "Ask the AI to add a source citation for that step"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Training material should teach only what the source says. An uncited step may be a good idea, but it needs someone who can approve a policy change, not a spot on the card."
+                },
+                {
+                  "question": "You want to turn the department's internal Facility Opening procedure, which is not public, into a training card. Where can you upload it?",
+                  "options": [
+                    "Your organization's approved, signed-in AI workspace",
+                    "A personal NotebookLM account, since it only reads your sources",
+                    "Any notebook tool, as long as you remove the cover page"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "An internal procedure is Yellow data. A source-locked notebook helps accuracy, but where the file goes still matters: use only your organization's approved work environment."
+                }
+              ]
             },
             {
               "id": "b-2-study-agent",
               "stepNumber": 2,
               "resourceId": "ms-edu-study-agent",
-              "watchMinutes": 12,
+              "watchMinutes": 14,
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Turn your quick-reference card into a 5-question scenario quiz and verify each answer key against the source document.",
               "takeawayCheck": "You have a practical comprehension check ready for subject-matter review.",
-              "linkedSkillSlug": "training-sop-packager"
+              "linkedSkillSlug": "training-sop-packager",
+              "bridgingLine": "The video shows Copilot turning attached notes into a quiz; here you do the same with your quick-reference card, then take the step the video skips: checking every answer against the source.",
+              "watchFor": [
+                "Watch how attaching your own notes makes the quiz about your material, not general knowledge.",
+                "This agent is built for schools; at work, ask ordinary Copilot Chat for the same quiz instead.",
+                "Note the AI writes the answer key; you still check every answer against the source."
+              ],
+              "timestamps": [
+                {
+                  "label": "Basic use",
+                  "start": "01:51"
+                },
+                {
+                  "label": "Flashcards from attached files",
+                  "start": "05:20"
+                },
+                {
+                  "label": "Quiz",
+                  "start": "07:10"
+                }
+              ],
+              "practiceFileIds": [
+                "facility-booking-policy"
+              ],
+              "exampleId": "scenario-quiz",
+              "selfCheck": [
+                {
+                  "question": "You have made a 5-question quiz on the pool safety procedure, and AI wrote the answer key. What is left before you share it?",
+                  "options": [
+                    "Nothing, since the AI built it from your own source document",
+                    "Ask the AI to confirm it is confident in every answer",
+                    "Check each answer against the source, then send it for expert review"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "AI can write a confident answer key that is quietly wrong. Checking each answer against the source, then having a subject-matter expert look it over, makes the quiz safe to use."
+                },
+                {
+                  "question": "Which quiz question best checks that new lifeguards can actually apply the pool safety procedure?",
+                  "options": [
+                    "In what year was the pool safety procedure last updated, and by whom?",
+                    "A swimmer is struggling in the deep end. What is your first step?",
+                    "How many sections does the pool safety procedure have in total?"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Scenario questions show whether someone can use the procedure on the job. Dates and section counts are easy to memorize but say little about what a person would do."
+                }
+              ]
             },
             {
               "id": "b-3-excel-dashboard",
               "stepNumber": 3,
-              "resourceId": "officeinstructor-excel-dashboard",
-              "watchMinutes": 15,
+              "resourceId": "stratvert-excel-copilot-dashboard",
+              "watchMinutes": 6,
               "practiceMinutes": 10,
               "safetyLevel": "green",
               "tryExercise": "Paste 5 anonymized dummy spreadsheet rows into the Dashboard KPI Builder prompt to get 3–5 KPI formulas, then spot-check one grand total manually in Excel.",
               "takeawayCheck": "You verified raw totals before drafting any executive summary.",
-              "linkedSkillSlug": "dashboard-kpi-builder"
+              "linkedSkillSlug": "dashboard-kpi-builder",
+              "bridgingLine": "Kevin checks one Copilot total against the raw data; in this exercise you also ask for the formula behind each KPI so you know what you are checking.",
+              "watchFor": [
+                "Watch the four KPI cards across the top; your exercise asks for 3–5 KPIs like these.",
+                "At 03:04 he filters the raw rows and reads the total off the status bar.",
+                "He uses a personal Microsoft 365 plan, so menus may look slightly different at work."
+              ],
+              "timestamps": [
+                {
+                  "label": "Create the dashboard with Copilot",
+                  "start": "01:02"
+                },
+                {
+                  "label": "Explore sales metrics and charts",
+                  "start": "01:55"
+                },
+                {
+                  "label": "Verify the dashboard results",
+                  "start": "03:04"
+                },
+                {
+                  "label": "Add new data and see automatic updates",
+                  "start": "05:00"
+                }
+              ],
+              "practiceFileIds": [
+                "monthly-program-metrics",
+                "monthly-program-metrics-answer-key"
+              ],
+              "exampleId": "kpi-spec",
+              "selfCheck": [
+                {
+                  "question": "AI says Youth Soccer registrations totalled 1,240 this season. Your summary for the director is due today. What do you do first?",
+                  "options": [
+                    "Write the summary now and check the numbers next week",
+                    "Ask the AI to double-check its own total",
+                    "Add up the column yourself in Excel and compare"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Verify raw totals before writing any summary. A quick SUM in Excel is the check that counts; asking AI to recheck itself can simply repeat the same mistake."
+                },
+                {
+                  "question": "You want the Dashboard KPI Builder to suggest measures from your program registration sheet. What should you paste in?",
+                  "options": [
+                    "Five rows with invented names and realistic made-up numbers",
+                    "The first five real rows, since it is only a small sample",
+                    "The whole sheet, so the suggestions reflect real patterns"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "AI only needs the column layout to suggest KPIs and formulas. Dummy rows give it that without exposing anyone; even five real rows are still residents' personal details."
+                }
+              ]
             }
           ]
         },
@@ -144,22 +509,122 @@
               "safetyLevel": "yellow",
               "tryExercise": "Save your recurring monthly data-cleaning checks as a reusable Excel analysis checklist.",
               "takeawayCheck": "Your team checks missing rows and mixed date formats the same way every month.",
-              "linkedSkillSlug": "dashboard-kpi-builder"
+              "linkedSkillSlug": "dashboard-kpi-builder",
+              "watchFor": [
+                "A Skill here is a Saved Checklist: a name, when to use it, and the steps to follow.",
+                "Watch her messy-data example: mixed status labels and dates are exactly the checks you'll save.",
+                "Note the folder and naming rules: lowercase, hyphens, no spaces, or Excel won't load it."
+              ],
+              "timestamps": [
+                {
+                  "label": "Lesson 1: Understanding Copilot Skills",
+                  "start": "00:27"
+                },
+                {
+                  "label": "Lesson 3: Creating Custom Skills",
+                  "start": "09:16"
+                },
+                {
+                  "label": "Add Your Custom Skill",
+                  "start": "14:36"
+                },
+                {
+                  "label": "Run Your Custom Skill",
+                  "start": "16:09"
+                }
+              ],
+              "skipNote": "05:05–09:16 (demos of built-in skills) is optional.",
+              "practiceFileIds": [
+                "monthly-program-metrics"
+              ],
+              "selfCheck": [
+                {
+                  "question": "Each month your team cleans the Facility Bookings export a little differently, and the totals never quite match. What helps most?",
+                  "options": [
+                    "Asking AI fresh each month to just clean it up",
+                    "Letting whoever is free that month do it their way",
+                    "A Saved Checklist with the same cleaning checks every month"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "When a task repeats, a Saved Checklist means everyone runs the same checks, like missing rows and mixed date formats, the same way. That is what makes monthly totals comparable."
+                },
+                {
+                  "question": "Your cleaning checklist will run on the bookings export, which has internal revenue figures but no names. Where should you run it?",
+                  "options": [
+                    "In a free chatbot, since the checklist itself is harmless",
+                    "In Excel, using your signed-in work Copilot",
+                    "Anywhere, as long as you do not save the chat"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "The checklist is safe to share, but the data it runs on is what counts. Internal revenue figures are Yellow, so keep them inside your organization's approved work tools."
+                }
+              ]
             },
             {
               "id": "b-5-canva-poster",
               "stepNumber": 5,
               "resourceId": "howfinity-canva-poster",
-              "watchMinutes": 12,
+              "watchMinutes": 9,
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Run the Event Flyer Brief prompt for an upcoming team lunch-and-learn, then apply the 3-tier hierarchy in Canva or Microsoft Designer.",
               "takeawayCheck": "Dates, day-of-week, contrast, and RSVP link pass the 5-second glance test.",
-              "linkedSkillSlug": "event-flyer-brief"
+              "linkedSkillSlug": "event-flyer-brief",
+              "bridgingLine": "The video shows the Canva clicks; the Event Flyer Brief gives you the words and the 3-tier order (headline, key details, call to action) to drop into the template.",
+              "watchFor": [
+                "Notice the crown icon: it marks paid elements, so free users can pick templates without it.",
+                "Watch how she makes the title stand out with font and colour; that's your top tier.",
+                "Use the centre guides to line things up, then do your 5-second glance test."
+              ],
+              "timestamps": [
+                {
+                  "label": "Choosing a template",
+                  "start": "00:36"
+                },
+                {
+                  "label": "Customizing the design",
+                  "start": "03:27"
+                },
+                {
+                  "label": "Finalizing and ordering",
+                  "start": "07:15"
+                }
+              ],
+              "skipNote": "02:11–03:27 (print ordering and a sponsor message) can be skipped.",
+              "practiceFileIds": [
+                "lunch-and-learn-event-details"
+              ],
+              "exampleId": "flyer-brief",
+              "selfCheck": [
+                {
+                  "question": "Your AI-drafted flyer for the Fall Youth Soccer kickoff says 'Saturday, September 14.' What is most worth checking?",
+                  "options": [
+                    "That September 14 really falls on a Saturday that year",
+                    "That the heading font matches the department's colours",
+                    "That the date appears in at least three places"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "AI tools often pair a date with the wrong weekday. Checking it against a calendar takes seconds, and a mismatch can send families out on the wrong day."
+                },
+                {
+                  "question": "Someone glances at your Swim Lessons poster for five seconds from across the lobby. What should they come away knowing?",
+                  "options": [
+                    "Every program detail, including the full fee schedule",
+                    "What it is, when it is, and how to sign up",
+                    "The department logo and a striking photo of the pool"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "The 3-tier layout puts the event name first, then date and place, then how to sign up. Fuller details can live on the sign-up page the flyer points to."
+                }
+              ]
             }
           ]
         }
-      ]
+      ],
+      "capstone": {
+        "recipeId": "dashboard",
+        "brief": "Finish Path B by building the Working Dashboard recipe end to end, and check every total against the answer key."
+      }
     },
     {
       "id": "path-cowork-skills",
@@ -167,8 +632,9 @@
       "title": "Path C: Cowork, Delegation & Reusable Skills",
       "levelLabel": "Intermediate · Tiers 3–4",
       "whoItsFor": "Paid suite and Cowork users ready to delegate multi-step work safely and author portable SKILL.md files.",
-      "totalTimeEstimate": "~75 min self-paced",
-      "recommendedForTiers": ["paid-suite"],
+      "recommendedForTiers": [
+        "paid-suite"
+      ],
       "modules": [
         {
           "id": "path-c-core",
@@ -180,12 +646,60 @@
               "id": "c-1-skills-vs-mcp",
               "stepNumber": 1,
               "resourceId": "ibm-skills-mcp-rag-memory",
-              "watchMinutes": 15,
+              "watchMinutes": 9,
               "practiceMinutes": 5,
-              "safetyLevel": "green",
+              "safetyLevel": "yellow",
               "tryExercise": "Run the Source & Connector Auditor on one real team workflow to decide if a clean file snapshot beats turning on a live Connector.",
               "takeawayCheck": "You can explain why plain-text Skills sit at the safest rung of the Trust Ladder.",
-              "linkedSkillSlug": "source-connector-auditor"
+              "linkedSkillSlug": "source-connector-auditor",
+              "bridgingLine": "The video explains what a Skill (Saved Checklist) and an MCP App Keycard each do; this exercise asks the next question: does your workflow really need a live App Keycard, or will a clean file snapshot do?",
+              "watchFor": [
+                "A Skill is a Saved Checklist: steps plus judgment, like when to stop and ask a human.",
+                "MCP is the App Keycard: it lets the AI actually reach live systems, not just read about them.",
+                "Listen for the closing rule of thumb; it's the cheat sheet for this whole lesson."
+              ],
+              "timestamps": [
+                {
+                  "label": "Skills: a set of instructions for one task",
+                  "start": "02:00"
+                },
+                {
+                  "label": "MCP: connecting the agent to live systems",
+                  "start": "04:00"
+                },
+                {
+                  "label": "RAG and memory",
+                  "start": "05:30"
+                },
+                {
+                  "label": "Rule of thumb for when to use each",
+                  "start": "08:00"
+                }
+              ],
+              "skipNote": "00:30–02:00 sets up the example; skim it if you're short on time.",
+              "exampleId": "source-audit",
+              "selfCheck": [
+                {
+                  "question": "For a one-off report on last quarter's shelter bookings, a coworker suggests connecting AI live to the booking system. What is the safer choice?",
+                  "options": [
+                    "Connect it live now, and remember to switch it off afterwards",
+                    "Export a clean snapshot of last quarter's bookings into your folder",
+                    "Connect it live with edit access so it can fix errors"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Data that will not change suits a clean snapshot: AI reads only what you hand it, and you can check it. Live App Keycards are for approved data that changes daily."
+                },
+                {
+                  "question": "Your manager asks why you would rather share a Saved Checklist (a SKILL.md file) than install a third-party add-on. Why?",
+                  "options": [
+                    "It is plain text anyone can read, with no live access",
+                    "It runs faster than other kinds of AI tools",
+                    "It is automatically approved by IT for any data"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "A Saved Checklist is just readable instructions, so you can inspect every line and it carries no passwords or access. That is why it sits on the safest rung of the Trust Ladder."
+                }
+              ]
             },
             {
               "id": "c-2-copilot-cowork",
@@ -196,18 +710,113 @@
               "safetyLevel": "green",
               "tryExercise": "Before letting an agent draft a deliverable, run the Plan-Before-Build Gate and require 3 clarifying questions plus a numbered blueprint.",
               "takeawayCheck": "You reviewed and approved a step-by-step plan before execution started.",
-              "linkedSkillSlug": "plan-before-build"
+              "linkedSkillSlug": "plan-before-build",
+              "bridgingLine": "In the video, Cowork stops to show its plan and waits for approval before it changes anything; the Plan-Before-Build Gate lets you ask for that same checkpoint before any agent drafts a deliverable for you.",
+              "watchFor": [
+                "Notice how Cowork shows its plan and asks you questions before it touches your calendar.",
+                "Listen for 'I'll execute one at a time on your approval'; that's the checkpoint habit you're practising.",
+                "Delegate an outcome with guidelines, the way you'd brief a colleague, not a list of tiny steps."
+              ],
+              "timestamps": [
+                {
+                  "label": "3 Things You MUST Understand About Cowork",
+                  "start": "02:08"
+                },
+                {
+                  "label": "Use Copilot to Organize Your Week & Calendar",
+                  "start": "09:02"
+                },
+                {
+                  "label": "Cowork proposes a plan and waits for approval",
+                  "start": "13:30"
+                },
+                {
+                  "label": "Generate Word Docs & PowerPoint Decks with AI",
+                  "start": "17:17"
+                }
+              ],
+              "skipNote": "00:56–02:08 (access and licensing) and 24:57–end can be skipped on a first watch.",
+              "safetyNote": "Cowork works on live work email, calendar and files. Run the gate on a made-up or public deliverable.",
+              "exampleId": "numbered-plan",
+              "selfCheck": [
+                {
+                  "question": "You ask an AI coworker to rearrange next week's facility inspection schedule, and it starts emailing staff new times. What step was missing?",
+                  "options": [
+                    "A longer prompt with every email written out in full",
+                    "Asking it to show a plan and wait for your approval",
+                    "Giving it access to more of the team's calendars"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "The Plan-Before-Build habit asks AI for clarifying questions and a numbered plan before acting. Your sign-off catches misunderstandings before anything reaches other people."
+                },
+                {
+                  "question": "The agent's plan for your Summer Camp report includes 'Step 3: compare with last year's attendance,' but you only have this year's data. What do you do?",
+                  "options": [
+                    "Approve it and trust the agent to work it out",
+                    "Let it run, then fix the report once it is done",
+                    "Correct step 3 in the plan before approving it"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "The plan is the cheapest place to fix a misunderstanding. Adjusting one step before approval saves untangling a full draft built on data you do not have."
+                }
+              ]
             },
             {
               "id": "c-3-build-skill-md",
               "stepNumber": 3,
               "resourceId": "genai-nerd-build-skills",
-              "watchMinutes": 14,
+              "watchMinutes": 7,
               "practiceMinutes": 10,
               "safetyLevel": "green",
               "tryExercise": "Take a prompt that worked well for you and run the Skill Packager (Stage 6) to generate your own clean <slug>/SKILL.md file.",
               "takeawayCheck": "Your custom SKILL.md has valid YAML frontmatter and zero private passwords or PII.",
-              "linkedSkillSlug": "skill-packager"
+              "linkedSkillSlug": "skill-packager",
+              "watchFor": [
+                "See the SKILL.md shape: a name, a one-line description, then the instructions. Yours will match.",
+                "No Cowork? He shows simply attaching the SKILL.md to a chat works too.",
+                "He builds his from real emails; for this exercise use a prompt with no private details."
+              ],
+              "timestamps": [
+                {
+                  "label": "Understanding Skills and Their Creation",
+                  "start": "01:15"
+                },
+                {
+                  "label": "Applying Skills in Copilot",
+                  "start": "02:58"
+                },
+                {
+                  "label": "Advanced Skill Building with Copilot Cowork",
+                  "start": "04:35"
+                }
+              ],
+              "safetyNote": "The video builds its skill from a real inbox. For this exercise, use a prompt with no names, client details or internal data.",
+              "practiceFileIds": [
+                "prompt-that-worked"
+              ],
+              "exampleId": "custom-skill",
+              "selfCheck": [
+                {
+                  "question": "You are saving your favourite email prompt as a Saved Checklist, and it includes your login for the booking system. What do you do?",
+                  "options": [
+                    "Keep it, since only your own team will use the file",
+                    "Remove the login and any personal details before saving",
+                    "Move it to the bottom of the file where it is less visible"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Passwords are Red data, and a Saved Checklist is meant to be shared. Strip out logins and personal details first; a good checklist works for anyone without them."
+                },
+                {
+                  "question": "Which of your prompts is most worth packaging into a Saved Checklist?",
+                  "options": [
+                    "The one you used to reword a single tricky email",
+                    "The one you used once to brainstorm a retirement card",
+                    "The one you use monthly to summarize program feedback"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Saved Checklists pay off for tasks you repeat. A monthly summary benefits from the same steps every time, while one-off requests are fine as ordinary prompts."
+                }
+              ]
             }
           ]
         },
@@ -221,12 +830,61 @@
               "id": "c-4-claude-cowork",
               "stepNumber": 4,
               "resourceId": "ai-foundations-claude-cowork",
-              "watchMinutes": 20,
+              "watchMinutes": 39,
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Run our AI Council Validator on an outline and require at least 2 concrete objections per reviewer before accepting fixes.",
               "takeawayCheck": "You actively decided which AI critiques to accept vs. reject.",
-              "linkedSkillSlug": "ai-council-validator"
+              "linkedSkillSlug": "ai-council-validator",
+              "bridgingLine": "At around 10:12 the presenter suggests having extra sub-agents double-check each other's work. The AI Council does the same thing on purpose: four reviewers with different jobs, and you make the final call.",
+              "watchFor": [
+                "How Cowork works inside one folder you choose, and why he gives it a 'playground' folder, not your whole computer.",
+                "How one request becomes several helpers (sub-agents) working at once, each writing its own files.",
+                "How a repeated routine is saved as a Skill (Saved Checklist) you can run again with one short command."
+              ],
+              "timestamps": [
+                {
+                  "label": "Prompting in Cowork: picking a safe 'playground' folder",
+                  "start": "03:48"
+                },
+                {
+                  "label": "Cowork sub-agents and research",
+                  "start": "07:55"
+                },
+                {
+                  "label": "Idea: have extra sub-agents check each other's work",
+                  "start": "10:12"
+                },
+                {
+                  "label": "Creating Skills in Claude Cowork",
+                  "start": "26:09"
+                }
+              ],
+              "skipNote": "00:42–01:49 (pricing and download) and 11:56–12:59 (a course promotion) can be skipped.",
+              "safetyNote": "The video connects a personal Gmail account and lets Claude delete files. Skip those steps with work accounts, and use a public or made-up outline.",
+              "exampleId": "ai-council-critique",
+              "selfCheck": [
+                {
+                  "question": "The AI Council objects to your Youth Soccer flyer outline: no parent FAQ, and 'use bolder colours.' The flyer must follow city branding. What next?",
+                  "options": [
+                    "Accept both, since catching problems is the Council's job",
+                    "Add the FAQ, decline the colour change, and note why",
+                    "Reject both and keep the outline exactly as it was"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Critique is input, not orders. You decide which fixes fit your situation: the FAQ helps parents, while the colour change clashes with branding rules you already know."
+                },
+                {
+                  "question": "You are setting up an AI coworker to help with your training project files. Which folder should you give it?",
+                  "options": [
+                    "Your whole Documents folder, so it can find anything useful",
+                    "One project folder holding only the files this task needs",
+                    "The shared team drive, so it always sees the latest versions"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "One dedicated folder keeps the agent's reach small and easy to review. It cannot wander into unrelated or sensitive files it was never meant to see."
+                }
+              ]
             },
             {
               "id": "c-5-effective-agents",
@@ -236,11 +894,43 @@
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Read Anthropic's Prompt vs. Workflow vs. Agent decision rule and flag one place where a simple Skill beats a complex multi-agent setup.",
-              "takeawayCheck": "You know when to avoid over-engineering."
+              "takeawayCheck": "You know when to avoid over-engineering.",
+              "watchFor": [
+                "The 'When (and when not) to use agents' section: start simple, often one good prompt is enough.",
+                "The difference between a workflow (fixed steps you set) and an agent (AI picks its own steps).",
+                "The warning that agents cost more and their mistakes can compound, so test them in a safe sandbox first."
+              ],
+              "skipNote": "The frameworks section and Appendix 2 are written for developers and can be skipped.",
+              "selfCheck": [
+                {
+                  "question": "A colleague wants a team of agents, led by a Project Manager agent, to write the weekly pool hours notice. What is your advice?",
+                  "options": [
+                    "Use one good prompt or a Saved Checklist instead",
+                    "Build it, since more agents usually means better quality work",
+                    "Add a reviewer agent first, then decide what else is needed"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Start with the simplest thing that works. A short, predictable notice needs one well-prepared prompt or checklist; extra agents add cost and more places for mistakes to build up."
+                },
+                {
+                  "question": "Which of these tasks might genuinely need an agent that chooses its own steps?",
+                  "options": [
+                    "Sending the same reminder email to coaches every Friday",
+                    "Formatting the monthly attendance report the same way",
+                    "Researching an open question where the best sources are not known"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Agents earn their place when the steps cannot be planned in advance. Predictable, repeating tasks work better as fixed steps you set yourself."
+                }
+              ]
             }
           ]
         }
-      ]
+      ],
+      "capstone": {
+        "recipeId": "training",
+        "brief": "Finish Path C by running the Training Material recipe in Cowork / Agent mode, then save your winning steps with the Skill Packager."
+      }
     },
     {
       "id": "path-next-level-app",
@@ -248,8 +938,9 @@
       "title": "Path D: Next-Level — From Idea to Working App",
       "levelLabel": "Next-Level Self-Learner · Tiers 3–4",
       "whoItsFor": "Curious staff who want to go beyond prompting and learn what it really takes to build, save, secure, debug, and publish a working small web app on their own.",
-      "totalTimeEstimate": "~2 hrs across 2 modules",
-      "recommendedForTiers": ["cowork-agents"],
+      "recommendedForTiers": [
+        "cowork-agents"
+      ],
       "modules": [
         {
           "id": "path-d-core",
@@ -261,34 +952,180 @@
               "id": "d-1-copilot-apps",
               "stepNumber": 1,
               "resourceId": "dorrani-copilot-studio-apps",
-              "watchMinutes": 15,
+              "watchMinutes": 14,
               "practiceMinutes": 10,
               "safetyLevel": "green",
               "tryExercise": "Copy the Mini-App Spec skill, paste 5 fake equipment-checkout rows, and define a 3-screen v1 app boundary before touching any builder.",
               "takeawayCheck": "You have a plain-English spec with clear In-Scope vs. Out-of-Scope boundaries.",
-              "linkedSkillSlug": "mini-app-spec"
+              "linkedSkillSlug": "mini-app-spec",
+              "bridgingLine": "Reza's first move is handing the builder a small mock spreadsheet and a clear description. The Mini-App Spec helps you prepare both on paper first, so your first build stays small and focused.",
+              "watchFor": [
+                "He starts with a small mock spreadsheet and a clear description; your spec does that groundwork first.",
+                "At first the app only saves data in the browser, so records vanish until a real data source is connected.",
+                "Sharing the app doesn't share the data; people still need permission to the underlying tables."
+              ],
+              "timestamps": [
+                {
+                  "label": "App scenario: starting from a mock Excel file",
+                  "start": "01:02"
+                },
+                {
+                  "label": "Build apps with natural language",
+                  "start": "02:51"
+                },
+                {
+                  "label": "'Only saved in the browser' until you pick a data source",
+                  "start": "04:01"
+                },
+                {
+                  "label": "Data access runs as the signed-in user",
+                  "start": "08:30"
+                }
+              ],
+              "skipNote": "05:52–08:15 walks through table names and generated code; skim it.",
+              "practiceFileIds": [
+                "equipment-checkout-log"
+              ],
+              "exampleId": "mini-app-spec",
+              "selfCheck": [
+                {
+                  "question": "Staff want a simple tool to replace the paper equipment sign-out sheet. Before asking AI to build it, what do you write down?",
+                  "options": [
+                    "One sentence: 'Make me an app for equipment sign-outs'",
+                    "A long list of every feature anyone on staff might want",
+                    "What it must record, its 3 screens, and what it won't do yet"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "A short plan with clear limits keeps the first version small and finishable. A one-line wish leaves the AI guessing, and a long wish list rarely gets built."
+                },
+                {
+                  "question": "A coworker asks whether your equipment sign-out tool could also handle staff timesheets. What is the best response?",
+                  "options": [
+                    "Note it for a later version and finish the first one",
+                    "Add it now, while you are already building",
+                    "Start over with a bigger tool that does both"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Holding the line on version 1 is how small tools actually get finished. Timesheets also bring in pay details, which deserve their own careful plan."
+                }
+              ]
             },
             {
               "id": "d-2-lovable-build",
               "stepNumber": 2,
               "resourceId": "james-nocode-lovable",
-              "watchMinutes": 18,
+              "watchMinutes": 22,
               "practiceMinutes": 15,
               "safetyLevel": "green",
               "tryExercise": "Paste your Mini-App Spec starter prompt into Lovable, Replit, or Cursor using ONLY fake/dummy data and test adding, filtering, and editing one record.",
               "takeawayCheck": "You built a clickable prototype from a structured spec—not a vague 1-sentence wish.",
-              "linkedSkillSlug": "mini-app-spec"
+              "linkedSkillSlug": "mini-app-spec",
+              "watchFor": [
+                "The build prompt uses Plan mode and says what NOT to build ('no logins'), then he approves the plan.",
+                "Every change is saved in history with a revert button, so a bad edit is easy to undo.",
+                "Before publishing he runs the free deep security scan and reads what it flags about who can see data."
+              ],
+              "timestamps": [
+                {
+                  "label": "History and drafts (undoing a bad change)",
+                  "start": "09:42"
+                },
+                {
+                  "label": "Part 3: build a real app (Plan-mode prompt at 12:38)",
+                  "start": "11:52"
+                },
+                {
+                  "label": "Add a feature: one clear request, then check it",
+                  "start": "19:58"
+                },
+                {
+                  "label": "Run a security scan",
+                  "start": "22:58"
+                }
+              ],
+              "skipNote": "00:41–03:41 (company background and dashboard tour) and 24:34–end (publishing and custom domains) can be skipped for this exercise.",
+              "practiceFileIds": [
+                "equipment-checkout-log"
+              ],
+              "selfCheck": [
+                {
+                  "question": "You are trying an AI app builder like Lovable to make an equipment sign-out tracker. What information do you give it?",
+                  "options": [
+                    "Invented rows like 'Soccer Ball 07, signed out by Test User'",
+                    "Real staff names, since it is only a practice version",
+                    "Last month's real log with the phone numbers deleted"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Outside app builders are for Green, made-up data. Real names and records stay out until the tool is approved and checked, even for a quick test."
+                },
+                {
+                  "question": "Your tracker seems to work. What is a sensible test before showing it to your supervisor?",
+                  "options": [
+                    "Add, find and change one entry, then close and reopen it",
+                    "Click around the first screen to see that it looks right",
+                    "Ask the AI whether the tool has any problems left"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Trying the everyday actions yourself shows whether the tool really works. Closing and reopening it tells you whether entries are actually saved or quietly disappear."
+                }
+              ]
             },
             {
               "id": "d-3-cursor-noncoders",
               "stepNumber": 3,
               "resourceId": "riley-cursor-noncoders",
-              "watchMinutes": 20,
+              "watchMinutes": 45,
               "practiceMinutes": 10,
               "safetyLevel": "green",
               "tryExercise": "Explore how an AI code workspace organizes files, folders, and local previews—then ask the AI to explain what each top-level folder does in plain English.",
               "takeawayCheck": "Project folders, preview links, and small scoped edits feel approachable rather than mysterious.",
-              "linkedSkillSlug": "plan-before-build"
+              "linkedSkillSlug": "plan-before-build",
+              "watchFor": [
+                "The file list on the left is just your project folder; the AI can create and move files there.",
+                "Asking the AI to 'run this locally' gives you a private preview link (localhost) to click and test.",
+                "The Restore checkpoint button lets you go back if an AI edit breaks something."
+              ],
+              "timestamps": [
+                {
+                  "label": "What is Composer? (AI creates files and folders)",
+                  "start": "06:09"
+                },
+                {
+                  "label": "Keep AI chat threads small",
+                  "start": "10:47"
+                },
+                {
+                  "label": "Open a template: folders explained, local preview at 26:37",
+                  "start": "23:59"
+                },
+                {
+                  "label": "Accept All vs Save All, and restoring checkpoints",
+                  "start": "32:10"
+                }
+              ],
+              "skipNote": "This is a 2.5-hour course. For this lesson, watch up to 51:03; 16:35–23:59 is optional, and everything after is extra.",
+              "selfCheck": [
+                {
+                  "question": "The AI workspace shows a list of folders and files with names you don't recognise. What do you do?",
+                  "options": [
+                    "Delete the ones that look unnecessary to tidy things up",
+                    "Ask the AI to explain each main folder in plain words",
+                    "Close it, since this tool must be meant for programmers"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "The AI can describe its own project in plain words, which makes the list far less mysterious. Deleting unfamiliar files can easily break the tool."
+                },
+                {
+                  "question": "You want the AI to change the colour of one button on your booking tool. How do you ask?",
+                  "options": [
+                    "Ask it to redesign the whole tool to look more modern",
+                    "Ask for the colour change plus three other ideas at once",
+                    "Ask for that one change, then check how it looks"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Small, single changes are easy to check and easy to undo. Bundled requests make it hard to see what changed, or what broke."
+                }
+              ]
             }
           ]
         },
@@ -306,17 +1143,111 @@
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Save a commit ('working v1') on GitHub before asking AI for a big feature change so you can always roll back cleanly.",
-              "takeawayCheck": "You treat Git commits like 'Save Game' checkpoints before every risky AI edit."
+              "takeawayCheck": "You treat Git commits like 'Save Game' checkpoints before every risky AI edit.",
+              "bridgingLine": "The video types commands in a terminal, but in GitHub Desktop, Cursor or Lovable the same 'commit' is usually a button. The habit that matters is saving a named snapshot before any big AI change.",
+              "watchFor": [
+                "Git keeps every saved snapshot, so you can rewind to how things looked earlier.",
+                "A 'commit' is a named save point. Write a short message saying what works at that moment.",
+                "Pushing copies your save points to GitHub, so they're safe even if your laptop isn't."
+              ],
+              "timestamps": [
+                {
+                  "label": "What is Git? (snapshots and rewinding)",
+                  "start": "00:26"
+                },
+                {
+                  "label": "git commit: saving snapshots",
+                  "start": "03:54"
+                },
+                {
+                  "label": "git log: seeing your save history",
+                  "start": "04:28"
+                },
+                {
+                  "label": "git push: uploading to GitHub",
+                  "start": "08:50"
+                }
+              ],
+              "skipNote": "05:29–07:41 (branches) and 10:02–10:55 (pull requests) are optional for this exercise.",
+              "selfCheck": [
+                {
+                  "question": "Your sign-out tracker works well. The AI offers to rebuild it with a new look and a login page. What do you do first?",
+                  "options": [
+                    "Save a checkpoint of the working version (a commit) before saying yes",
+                    "Say yes and ask the AI to be extra careful",
+                    "Take screenshots of each screen in case something breaks"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "A saved checkpoint, which Git calls a commit, lets you return to exactly what worked if the rebuild goes wrong. Asking AI to be careful cannot promise that."
+                },
+                {
+                  "question": "An AI change broke your tracker an hour ago, and more changes have piled up since. You saved a checkpoint before it. Best move?",
+                  "options": [
+                    "Keep asking the AI to fix it until it works again",
+                    "Start a brand new tool from scratch",
+                    "Go back to that checkpoint, then retry in smaller steps"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Your checkpoint exists for exactly this moment. Going back gives you a version you know works, and smaller steps make the next try easier to check."
+                }
+              ]
             },
             {
               "id": "d-5-supabase-data",
               "stepNumber": 5,
               "resourceId": "mikey-supabase-2026",
-              "watchMinutes": 16,
+              "watchMinutes": 20,
               "practiceMinutes": 10,
               "safetyLevel": "green",
               "tryExercise": "Decide whether your app needs browser-only storage (like this playbook's progress bar), Microsoft Lists/Sheets, or a real database table like Supabase.",
-              "takeawayCheck": "You understand why browser storage stays on one device while a database shares records across teammates."
+              "takeawayCheck": "You understand why browser storage stays on one device while a database shares records across teammates.",
+              "bridgingLine": "This video shows what a real shared database involves: tables, logins and access rules. Use that picture to decide whether your app truly needs one, or whether browser storage or a Microsoft List is enough.",
+              "watchFor": [
+                "A database table is like a shared spreadsheet that every teammate's app reads from and writes to.",
+                "Row Level Security is the rule that decides which rows each signed-in person may see or change.",
+                "One key is safe in the browser; the 'service role' key is a master key and must stay hidden."
+              ],
+              "timestamps": [
+                {
+                  "label": "What is Supabase? Backend as a service",
+                  "start": "01:48"
+                },
+                {
+                  "label": "Creating tables visually",
+                  "start": "07:18"
+                },
+                {
+                  "label": "Row Level Security (RLS)",
+                  "start": "12:36"
+                },
+                {
+                  "label": "API keys and environment variables",
+                  "start": "24:29"
+                }
+              ],
+              "skipNote": "14:01–21:14 (hands-on coding) and 26:41–end (deployment and scaling) can be skipped for this decision exercise.",
+              "selfCheck": [
+                {
+                  "question": "Three coaches use your sign-out tracker, but each one sees a different list on their own laptop. What is the fix?",
+                  "options": [
+                    "Ask each coach to email their entries to you weekly",
+                    "Keep entries in one shared place, like a Microsoft List",
+                    "Have everyone use the same laptop to sign out equipment"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Right now each laptop keeps its own copy, like a note on one desk. A shared List or database holds one set of entries that everyone reads and updates."
+                },
+                {
+                  "question": "You are making a checklist tool only you will use, on one computer, with no sensitive information. Where can it save entries?",
+                  "options": [
+                    "In a full shared database with sign-ins and access rules",
+                    "In a team spreadsheet that everyone in the office can edit",
+                    "In the web browser on that computer, like this playbook's progress bar"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Pick the simplest storage that fits. For one person on one computer with Green data, saving in the browser works with no accounts or setup."
+                }
+              ]
             },
             {
               "id": "d-6-vibe-security",
@@ -327,41 +1258,227 @@
               "safetyLevel": "green",
               "tryExercise": "Open Browser DevTools (F12 → Network) on your prototype and verify zero secret API keys are exposed, no Red/PII data is stored, and database Row-Level Security (RLS) is enabled.",
               "takeawayCheck": "You can spot the top 3 vibe-coding security traps before sharing a link.",
-              "linkedSkillSlug": "ai-council-validator"
+              "linkedSkillSlug": "ai-council-validator",
+              "bridgingLine": "The video's checklist covers secret keys and server-side checks. This exercise adds two the video doesn't mention: keep personal data out of the prototype, and confirm database Row-Level Security is on (see lesson 5 at 12:36).",
+              "watchFor": [
+                "Never paste passwords or keys into the AI chat; use the tool's secrets or environment-variables panel.",
+                "If a check happens only in the visitor's browser, anyone can switch it off; real checks run on the server.",
+                "The four-step checklist at 09:40: scan for keys, try an incognito visit, ask about packages, test a form."
+              ],
+              "timestamps": [
+                {
+                  "label": "Mistake #1: pasting secret keys in the prompt",
+                  "start": "04:10"
+                },
+                {
+                  "label": "Mistake #2: a paywall that isn't a real paywall",
+                  "start": "05:47"
+                },
+                {
+                  "label": "Your pre-publish security checklist",
+                  "start": "09:40"
+                }
+              ],
+              "skipNote": "03:11–03:43 and 10:38–end are promotions for the creator's hosting; safe to skip.",
+              "selfCheck": [
+                {
+                  "question": "The app builder asks for the secret password your tracker uses to send reminder emails. Where should it go?",
+                  "options": [
+                    "In the builder's settings area meant for secrets, not the chat",
+                    "Into the chat, so the AI can set it up for you",
+                    "Written into the tool's pages, since visitors won't look there"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Passwords and access codes are Red data. A secrets setting keeps them out of chat history and off the pages, where anyone curious enough could find them."
+                },
+                {
+                  "question": "A colleague asks for the link to your shelter-booking tracker. It still holds residents' real phone numbers. What do you do first?",
+                  "options": [
+                    "Swap in dummy numbers and check who can see what",
+                    "Send the link, since only staff will have it",
+                    "Hide the phone column on screen, then send the link"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Residents' phone numbers are Red data. Hiding a column on screen does not remove it, and links get forwarded, so replace real details before anyone else opens it."
+                }
+              ]
             },
             {
               "id": "d-7-debugging-ai",
               "stepNumber": 7,
-              "resourceId": "ailabs-vibecoding-debug",
-              "watchMinutes": 14,
+              "resourceId": "bgp-fix-bugs-app-builders",
+              "watchMinutes": 13,
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Next time something breaks, copy the exact Browser Console or build error message and ask AI: 'Explain the root cause in plain English and propose the smallest fix.'",
-              "takeawayCheck": "You stop typing 'it's broken' and give AI exact error clues instead."
+              "takeawayCheck": "You stop typing 'it's broken' and give AI exact error clues instead.",
+              "watchFor": [
+                "Ask the AI to investigate and suggest a plan first, not just 'fix it'.",
+                "The Console is the browser's error log: right-click, Inspect, Console, then look for red lines.",
+                "Paste one error at a time so the AI has one clear thing to fix."
+              ],
+              "timestamps": [
+                {
+                  "label": "Why AI coding tools get stuck",
+                  "start": "01:15"
+                },
+                {
+                  "label": "Step 1: Change your prompting approach (investigate, then plan)",
+                  "start": "02:03"
+                },
+                {
+                  "label": "Step 2: Open the browser's error log (Dev Tools > Console)",
+                  "start": "03:44"
+                },
+                {
+                  "label": "Step 4: Try again in a fresh chat",
+                  "start": "07:15"
+                }
+              ],
+              "safetyNote": "Error messages can include web addresses or keys. Glance over the text and remove anything sensitive before pasting.",
+              "selfCheck": [
+                {
+                  "question": "Your tracker shows a blank screen after an AI change, with a red error message in one corner. What do you send the AI?",
+                  "options": [
+                    "A short note saying 'It's broken again, please fix it'",
+                    "A description of the problem in your own words",
+                    "The error message copied word for word, plus what you just changed"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "The exact wording is the clue that points to the cause, and saying what changed just before helps the AI suggest the smallest fix instead of guessing."
+                },
+                {
+                  "question": "The error message you copied includes a password on one line. What do you do before pasting it into the AI chat?",
+                  "options": [
+                    "Paste it as is, since the AI needs the full message",
+                    "Skip the error and describe the problem from memory",
+                    "Replace the password with a placeholder like XXXX"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Passwords are Red data, and the AI does not need them to understand the error. With a placeholder swapped in, the rest of the message still gives the exact clue."
+                }
+              ]
             },
             {
               "id": "d-8-deploy-vercel",
               "stepNumber": 8,
               "resourceId": "ojay-vercel-deploy",
-              "watchMinutes": 12,
+              "watchMinutes": 6,
               "practiceMinutes": 10,
               "safetyLevel": "green",
               "tryExercise": "Connect a clean Green-data GitHub repo to Vercel, configure any non-secret environment variables, and verify automatic redeploys on push.",
-              "takeawayCheck": "Your working prototype lives at a clean, shareable HTTPS URL."
+              "takeawayCheck": "Your working prototype lives at a clean, shareable HTTPS URL.",
+              "bridgingLine": "The video shows the import-and-deploy clicks. For the last two steps, adding settings (environment variables) and checking that a new commit redeploys, follow Vercel's own short guide.",
+              "watchFor": [
+                "Your GitHub account has to be connected to Vercel before your projects show up to import.",
+                "Project names must be all lowercase, or the import won't go through.",
+                "The analogy at the end: GitHub is the safe, Vercel is the shop window, Supabase is the back office."
+              ],
+              "timestamps": [
+                {
+                  "label": "Start a new project in Vercel (Create new → Projects)",
+                  "start": "00:46"
+                },
+                {
+                  "label": "Import a repo (names must be lowercase)",
+                  "start": "01:53"
+                },
+                {
+                  "label": "Deploy and visit the live site",
+                  "start": "02:08"
+                },
+                {
+                  "label": "How GitHub, Vercel and Supabase fit together",
+                  "start": "03:56"
+                }
+              ],
+              "selfCheck": [
+                {
+                  "question": "You are about to publish your tracker at a link the whole team can open. A test file still holds residents' real names and addresses. What next?",
+                  "options": [
+                    "Publish now, since people only see the screens, not files",
+                    "Rename the file so it is harder for anyone to find",
+                    "Replace it with made-up data before you publish anything"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Anything published at a link should hold only Green data. Residents' details are Red, and renaming a file does not hide it, so swap in made-up data first."
+                },
+                {
+                  "question": "You fixed a typo and saved your changes, but the shared link still shows the old version. What is sensible to check first?",
+                  "options": [
+                    "Whether to delete the whole project and set it up again",
+                    "The publishing tool's status page, to see if the update finished",
+                    "Whether every colleague needs to clear their browser history"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Saved changes usually take a minute or two to reach the link. The status page shows whether the update is still running or stopped with an error you can copy to AI."
+                }
+              ]
             },
             {
               "id": "d-9-automate-instead",
               "stepNumber": 9,
               "resourceId": "stratvert-power-automate",
-              "watchMinutes": 15,
+              "watchMinutes": 17,
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Compare Power Automate (M365) or n8n against a custom web app: identify one intake-to-email workflow that's faster and safer as a 3-step automation instead of a custom app.",
-              "takeawayCheck": "You know when an automation workflow beats building a full web app."
+              "takeawayCheck": "You know when an automation workflow beats building a full web app.",
+              "bridgingLine": "Kevin's examples (a new video posts a tweet, a timer sends an email) all follow one pattern: something happens, then an action runs. Picture 'form submitted, then email the team' and ask whether that's all your app really needed.",
+              "watchFor": [
+                "Every flow is the same pattern: a trigger (something happens) followed by one or more actions.",
+                "The three flow types: automated, instant (button press) and scheduled. Which fits your task?",
+                "Connectors (App Keycards) let a flow reach Outlook, Teams or Forms without building an app."
+              ],
+              "timestamps": [
+                {
+                  "label": "Create an automated flow from blank",
+                  "start": "08:50"
+                },
+                {
+                  "label": "Create an instant flow from blank",
+                  "start": "10:05"
+                },
+                {
+                  "label": "Create a scheduled flow (email action at 13:13)",
+                  "start": "12:10"
+                },
+                {
+                  "label": "Connectors",
+                  "start": "16:29"
+                }
+              ],
+              "skipNote": "01:43–03:29 (2020 licensing details) and 14:28–16:00 can be skipped. The video is from 2020, so screens look a little different now.",
+              "selfCheck": [
+                {
+                  "question": "When someone submits the equipment request form, your team wants the coordinator emailed. What is the best fit?",
+                  "options": [
+                    "A custom-built tool with its own sign-in and storage",
+                    "Someone checking the form hourly and forwarding entries",
+                    "A short automation: form submitted, then email the coordinator"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "A trigger followed by an action is exactly what automation tools do well. A custom tool adds setup, security and upkeep that this simple flow does not need."
+                },
+                {
+                  "question": "Which of these is better suited to a small custom tool than to an automation?",
+                  "options": [
+                    "Sending coaches a reminder email every Monday morning",
+                    "Coaches viewing, searching and editing shared sign-out records",
+                    "Saving emailed attachments into a shared folder"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Automations shine at 'when this happens, do that.' When people need screens to browse, search and edit shared records, a custom tool earns its extra setup."
+                }
+              ]
             }
           ]
         }
-      ]
+      ],
+      "capstone": {
+        "recipeId": "mini-app",
+        "brief": "Finish Path D by taking the Small Internal App recipe from spec to a shared, secured prototype built on dummy data."
+      }
     }
   ]
 }

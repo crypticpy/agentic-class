@@ -1,5 +1,6 @@
 "use client";
 
+import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -10,18 +11,29 @@ import {
   Copy,
   Download,
   ExternalLink,
+  FileText,
   LayoutGrid,
+  LifeBuoy,
   Megaphone,
-  PlayCircle,
   ShieldAlert,
   Sparkles,
 } from "lucide-react";
+import { ResourceRowMedia } from "./video";
 import type {
   AccessTierId,
+  PracticeFile,
   RecipeItem,
   ResourceItem,
   SkillAsset,
+  WorkedExample,
 } from "@/lib/types";
+import { copyText } from "@/lib/clipboard";
+import {
+  ExamplePanel,
+  PracticeFileLinks,
+  RenameLabels,
+  TroubleshootingList,
+} from "./learning-extras";
 
 interface WorkRecipesProps {
   recipes: RecipeItem[];
@@ -33,6 +45,14 @@ interface WorkRecipesProps {
   onOpenTranslator: (term?: string) => void;
   onJumpToSkill: (slug: string) => void;
   onJumpToPath: (pathId: string) => void;
+  practiceFiles: PracticeFile[];
+  examples: WorkedExample[];
+  recipeStepChecks: Record<string, number[]>;
+  onToggleRecipeStep: (
+    recipeId: string,
+    mode: "base" | "cowork",
+    stepIndex: number
+  ) => void;
 }
 
 const RECIPE_ICONS: Record<string, typeof LayoutGrid> = {
@@ -52,6 +72,10 @@ export function WorkRecipes({
   onOpenTranslator,
   onJumpToSkill,
   onJumpToPath,
+  practiceFiles,
+  examples,
+  recipeStepChecks,
+  onToggleRecipeStep,
 }: WorkRecipesProps) {
   const defaultMode: "base" | "cowork" =
     selectedTierId === "paid-suite" || selectedTierId === "cowork-agents"
@@ -62,22 +86,18 @@ export function WorkRecipes({
     Record<string, "base" | "cowork">
   >({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [openExtras, setOpenExtras] = useState<
+    Record<string, "trouble" | "example" | undefined>
+  >({});
+  const practiceMap = new Map(practiceFiles.map((f) => [f.id, f]));
+  const exampleMap = new Map(examples.map((e) => [e.id, e]));
 
   const resourceMap = new Map(resources.map((r) => [r.id, r]));
   const skillMap = new Map(skills.map((s) => [s.slug, s]));
 
   async function copySkill(recipeId: string, skill?: SkillAsset) {
     if (!skill) return;
-    try {
-      await navigator.clipboard.writeText(skill.copyPromptText);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = skill.copyPromptText;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-    }
+    await copyText(skill.copyPromptText);
     setCopiedId(recipeId);
     setTimeout(() => {
       setCopiedId((prev) => (prev === recipeId ? null : prev));
@@ -131,11 +151,21 @@ export function WorkRecipes({
             const steps =
               mode === "base" ? recipe.startInBaseChat : recipe.upgradeToCowork;
             const isCopied = copiedId === recipe.id;
+            const checkedSteps = recipeStepChecks[`${recipe.id}:${mode}`] ?? [];
+            const recipePracticeFiles = (recipe.practiceFileIds ?? [])
+              .map((id) => practiceMap.get(id))
+              .filter((f): f is PracticeFile => Boolean(f));
+            const example = recipe.exampleId
+              ? exampleMap.get(recipe.exampleId)
+              : undefined;
+            const troubleshooting = recipe.troubleshooting ?? [];
+            const openExtra = openExtras[recipe.id];
 
             return (
               <article
                 key={recipe.id}
-                className="editorial-card flex flex-col justify-between p-6"
+                id={`recipe-${recipe.id}`}
+                className="editorial-card flex scroll-mt-28 flex-col justify-between p-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
@@ -153,7 +183,7 @@ export function WorkRecipes({
                       </div>
                     </div>
 
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-teal-dark)]">
                       <Clock className="h-3 w-3" />
                       {recipe.timeEstimate}
                     </span>
@@ -166,6 +196,7 @@ export function WorkRecipes({
                   {/* Base Chat vs. Cowork/Agent Toggle */}
                   <div
                     role="tablist"
+          onKeyDown={onTabListKeyDown}
                     aria-label={`${recipe.title} workflow tier`}
                     className="mt-5 grid grid-cols-2 rounded-xl bg-[var(--bg-warm-tint)] p-1 text-xs font-semibold"
                   >
@@ -173,6 +204,7 @@ export function WorkRecipes({
                       type="button"
                       role="tab"
                       aria-selected={mode === "base"}
+                      tabIndex={mode === "base" ? 0 : -1}
                       onClick={() =>
                         setModeOverrides((prev) => ({
                           ...prev,
@@ -191,6 +223,7 @@ export function WorkRecipes({
                       type="button"
                       role="tab"
                       aria-selected={mode === "cowork"}
+                      tabIndex={mode === "cowork" ? 0 : -1}
                       onClick={() =>
                         setModeOverrides((prev) => ({
                           ...prev,
@@ -207,19 +240,98 @@ export function WorkRecipes({
                     </button>
                   </div>
 
-                  <ol className="mt-4 space-y-2.5">
-                    {steps.map((step, index) => (
-                      <li
-                        key={step}
-                        className="flex items-start gap-2.5 text-sm text-[var(--ink-primary)]"
-                      >
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--bg-warm-tint)] text-xs font-semibold text-[var(--accent-terracotta-dark)]">
-                          {index + 1}
-                        </span>
-                        <span className="leading-relaxed">{step}</span>
-                      </li>
-                    ))}
+                  <p className="mt-4 text-xs font-medium text-[var(--ink-muted)]">
+                    Tick each step as you go ({checkedSteps.length} of{" "}
+                    {steps.length} done · saved in this browser)
+                  </p>
+                  <ol className="mt-2 space-y-1.5">
+                    {steps.map((step, index) => {
+                      const checked = checkedSteps.includes(index);
+                      return (
+                        <li key={step}>
+                          <label
+                            className={`flex cursor-pointer items-start gap-2.5 rounded-lg px-1.5 py-1 text-sm hover:bg-[var(--bg-canvas)] ${
+                              checked
+                                ? "text-[var(--ink-muted)]"
+                                : "text-[var(--ink-primary)]"
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() =>
+                                onToggleRecipeStep(recipe.id, mode, index)
+                              }
+                              className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent-teal)]"
+                            />
+                            <span className="leading-relaxed">
+                              <span className="font-semibold text-[var(--accent-terracotta-dark)]">
+                                {index + 1}.
+                              </span>{" "}
+                              <span className={checked ? "line-through" : ""}>
+                                {step}
+                              </span>
+                            </span>
+                          </label>
+                        </li>
+                      );
+                    })}
                   </ol>
+
+                  <RenameLabels texts={steps} className="mt-2" />
+                  <PracticeFileLinks files={recipePracticeFiles} className="mt-3" />
+
+                  {/* Help that stays tucked away until needed */}
+                  {(troubleshooting.length > 0 || example) && (
+                    <div className="mt-3">
+                      <div className="flex flex-wrap gap-2">
+                        {troubleshooting.length > 0 && (
+                          <button
+                            type="button"
+                            aria-expanded={openExtra === "trouble"}
+                            onClick={() =>
+                              setOpenExtras((prev) => ({
+                                ...prev,
+                                [recipe.id]:
+                                  openExtra === "trouble" ? undefined : "trouble",
+                              }))
+                            }
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                          >
+                            <LifeBuoy className="h-3.5 w-3.5" />
+                            <span>When it goes wrong</span>
+                          </button>
+                        )}
+                        {example && (
+                          <button
+                            type="button"
+                            aria-expanded={openExtra === "example"}
+                            onClick={() =>
+                              setOpenExtras((prev) => ({
+                                ...prev,
+                                [recipe.id]:
+                                  openExtra === "example" ? undefined : "example",
+                              }))
+                            }
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>See an example</span>
+                          </button>
+                        )}
+                      </div>
+                      {openExtra && (
+                        <div className="mt-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+                          {openExtra === "trouble" && (
+                            <TroubleshootingList notes={troubleshooting} />
+                          )}
+                          {openExtra === "example" && example && (
+                            <ExamplePanel example={example} />
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* Companion Critique / Gate Skills */}
                   {recipe.companionSkillSlugs.length > 0 && (
@@ -233,7 +345,7 @@ export function WorkRecipes({
                           key={slug}
                           type="button"
                           onClick={() => onJumpToSkill(slug)}
-                          className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--accent-terracotta)]"
+                          className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--accent-terracotta)]"
                         >
                           {slug}
                         </button>
@@ -244,7 +356,7 @@ export function WorkRecipes({
                   {/* 1–2 Featured Videos (Synced with progress state) */}
                   {featuredVideos.length > 0 && (
                     <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                         Featured walkthrough{featuredVideos.length > 1 ? "s" : ""}
                       </p>
                       <ul className="mt-2 space-y-2">
@@ -261,7 +373,7 @@ export function WorkRecipes({
                                 rel="noopener noreferrer"
                                 className="group flex items-start gap-2 text-[var(--ink-primary)] hover:text-[var(--accent-teal-dark)]"
                               >
-                                <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)]" />
+                                <ResourceRowMedia resource={vid} />
                                 <span>
                                   <strong className="font-semibold group-hover:underline">
                                     {vid.title}
@@ -276,7 +388,7 @@ export function WorkRecipes({
                               <button
                                 type="button"
                                 onClick={() => onToggleWatched(vid.id)}
-                                className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
                                   watched
                                     ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
                                     : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"

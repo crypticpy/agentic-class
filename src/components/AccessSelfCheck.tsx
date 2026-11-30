@@ -1,16 +1,17 @@
 "use client";
 
+import { onTabListKeyDown } from "@/lib/tabKeys";
 import {
   AlertCircle,
   ArrowRight,
   Check,
   CheckCircle2,
   ExternalLink,
-  PlayCircle,
   ShieldAlert,
   ShieldCheck,
   ShieldQuestion,
 } from "lucide-react";
+import { ResourceIcon, ResourceThumbnail } from "./video";
 import { ACCESS_TIERS, SAFETY_ZONES } from "@data/portal-content";
 import type { AccessTierId, ResourceItem } from "@/lib/types";
 
@@ -63,6 +64,7 @@ export function AccessSelfCheck({
         {/* 4-Option Interactive Selector */}
         <div
           role="tablist"
+          onKeyDown={onTabListKeyDown}
           aria-label="AI access tier self-check"
           className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
@@ -75,6 +77,7 @@ export function AccessSelfCheck({
                 role="tab"
                 id={`tier-tab-${tier.id}`}
                 aria-selected={isSelected}
+                tabIndex={isSelected ? 0 : -1}
                 aria-controls="tier-detail-panel"
                 onClick={() => onSelectTier(tier.id, tier.recommendedPathId)}
                 className={`rounded-2xl border p-4 text-left transition-all ${
@@ -84,7 +87,7 @@ export function AccessSelfCheck({
                 }`}
               >
                 <span
-                  className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                  className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${
                     isSelected
                       ? "bg-[var(--accent-terracotta)] text-white"
                       : "bg-[var(--bg-warm-tint)] text-[var(--ink-secondary)]"
@@ -140,8 +143,8 @@ export function AccessSelfCheck({
               {watchFirst && (
                 <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
-                      <PlayCircle className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
+                      <ResourceIcon resource={watchFirst} />
                       <span>
                         Watch First
                         {watchFirst.duration ? ` · ${watchFirst.duration}` : ""}
@@ -150,7 +153,7 @@ export function AccessSelfCheck({
                     <button
                       type="button"
                       onClick={() => onToggleWatched(watchFirst.id)}
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors ${
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${
                         isWatched
                           ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
                           : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -167,6 +170,7 @@ export function AccessSelfCheck({
                     rel="noopener noreferrer"
                     className="group mt-2 block"
                   >
+                    <ResourceThumbnail resource={watchFirst} className="mb-2.5" />
                     <p className="font-editorial text-base font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-terracotta)] group-hover:underline">
                       {watchFirst.title}
                     </p>
@@ -215,21 +219,22 @@ export function AccessSelfCheck({
             <strong className="font-semibold">
               Heads up on unlicensed Copilot Chat limits (verified Nov 2026):
             </strong>{" "}
-            Unlicensed Microsoft 365 Copilot Chat applies daily fair-use limits
-            on complex reasoning and file uploads. If responses pause or switch
-            to a lighter mode late in the day,{" "}
+            Unlicensed Microsoft 365 Copilot Chat applies fair-use limits to some
+            features (such as image generation), and Microsoft is extending
+            them to more. If Copilot tells you a feature is paused,{" "}
             <span className="underline decoration-[#b57c2a] underline-offset-2">
-              it&apos;s a normal daily limit—not an outage
+              it&apos;s a normal usage limit—not an outage
             </span>
-            . Keep your Project Brief saved locally (and use our built-in
-            progress checkboxes below) so you can pick right back up tomorrow.{" "}
+            . The message shows when it will be available again. Keep your
+            Project Brief saved locally (and use our built-in progress
+            checkboxes below) so you can pick right back up.{" "}
             <a
-              href="https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-business-chat/"
+              href="https://support.microsoft.com/en-us/microsoft-365-copilot/standard-versus-priority-access-to-features-in-microsoft-365-copilot-chat"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
             >
-              Microsoft Learn overview ↗
+              Microsoft&apos;s limits page ↗
             </a>
           </div>
         </div>

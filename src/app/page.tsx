@@ -1,9 +1,12 @@
 import resourcesData from "@data/resources.json";
 import recipesData from "@data/recipes.json";
 import learningPathsData from "@data/learning-paths.json";
+import practiceFilesData from "@data/practice-files.json";
+import { loadAllExamples } from "@/lib/examples";
 import { loadAllSkills } from "@/lib/skills";
 import type {
   LearningPath,
+  PracticeFile,
   RecipeItem,
   ResourceItem,
   ResourceTrack,
@@ -16,6 +19,8 @@ export default function HomePage() {
   const tracks = resourcesData.tracks as ResourceTrack[];
   const resources = resourcesData.resources as ResourceItem[];
   const recipes = recipesData.recipes as RecipeItem[];
+  const practiceFiles = practiceFilesData.files as PracticeFile[];
+  const examples = loadAllExamples();
 
   return (
     <PortalShell
@@ -24,6 +29,8 @@ export default function HomePage() {
       tracks={tracks}
       resources={resources}
       recipes={recipes}
+      practiceFiles={practiceFiles}
+      examples={examples}
     />
   );
 }

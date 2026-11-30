@@ -1,0 +1,530 @@
+{
+  "a-1-agents-explained": [
+    {
+      "question": "Every Monday you copy last week's facility bookings into the same summary format for your manager. Which fits best?",
+      "options": [
+        "A one-time chat prompt you retype from memory each Monday",
+        "A Saved Checklist (Skill) holding your summary format and steps",
+        "A multi-step agent that decides for itself what to report"
+      ],
+      "correctIndex": 1,
+      "explanation": "The steps and format never change, so a Saved Checklist fits: you set the path and AI follows it. An agent is for work where the AI must choose its own steps."
+    },
+    {
+      "question": "A colleague says their new setup is an agent because it follows ten steps they wrote. What is the most accurate reply?",
+      "options": [
+        "It sounds like a workflow, since you still decide every step",
+        "Agreed, anything with more than five steps counts as an agent",
+        "It is really just a chatbot, because a person typed the instructions"
+      ],
+      "correctIndex": 0,
+      "explanation": "The quick test is who makes the decisions. Adding more fixed steps still makes a workflow; it becomes an agent only when the AI picks its own steps and tools."
+    }
+  ],
+  "a-2-copilot-notebooks": [
+    {
+      "question": "You have three weeks to plan the summer Swim Lessons sign-up campaign with AI's help. What do you do first?",
+      "options": [
+        "Ask AI to write the full campaign email straight away",
+        "Answer the intake questions and save a Project Brief in a folder",
+        "Open a fresh chat each day and explain the project again"
+      ],
+      "correctIndex": 1,
+      "explanation": "A 1-page Project Brief in a dedicated folder gives every later chat the same goal, audience and deadline. Fixing a vague goal at the start saves rewriting drafts later."
+    },
+    {
+      "question": "Your Swim Lessons folder could use last year's sign-up sheet, which lists children's names, ages and parents' phone numbers. What goes in?",
+      "options": [
+        "Only totals, such as sign-ups per age group, with no names or numbers",
+        "The full sheet, so the AI has every detail it might need",
+        "The full sheet, with a note asking the AI to keep names private"
+      ],
+      "correctIndex": 0,
+      "explanation": "Residents' names and phone numbers are Red data. Totals by age group give the project what it needs, and a note asking AI to keep things private protects no one."
+    }
+  ],
+  "a-3-notebooks-setup": [
+    {
+      "question": "You load the city's published Park Rules and shelter booking policy into a notebook tool. Which request gets the most trustworthy answer?",
+      "options": [
+        "What are the usual rules for booking a park shelter?",
+        "Act as a parks expert and tell me the shelter booking rules",
+        "List the booking rules from these sources only, citing a section for each"
+      ],
+      "correctIndex": 2,
+      "explanation": "Asking for answers only from your sources, with a section for every bullet, stops AI filling gaps with general guesses. Telling it to act as an expert does not make it more accurate."
+    },
+    {
+      "question": "The notebook says shelter bookings need 14 days' notice, citing Section 4. You are about to put that in a public notice. What next?",
+      "options": [
+        "Use it as written, since the answer came with a citation",
+        "Click the citation and confirm Section 4 really says 14 days",
+        "Ask the same question again to see if the number matches"
+      ],
+      "correctIndex": 1,
+      "explanation": "A citation shows you where to look; it does not prove the answer is right. A quick click to read the actual line catches misreadings before they reach the public."
+    }
+  ],
+  "a-4-ms-learn-chat": [
+    {
+      "question": "After a long chat, Copilot gives you a good outline for the equipment sign-out guide. You will keep editing it all week. Where should it live?",
+      "options": [
+        "In a Copilot Page or document you can edit and share",
+        "In the chat, where you can scroll back to find it later",
+        "Nowhere yet; you can ask Copilot to repeat it when needed"
+      ],
+      "correctIndex": 0,
+      "explanation": "Good drafts get lost in a scrolling chat, and a repeated answer may come back different. An editable Page or document gives you one clean version to build on."
+    },
+    {
+      "question": "You want help rewording an internal draft memo about next year's staffing plan. It contains no names. Which tool should you use?",
+      "options": [
+        "Your organization's signed-in work Copilot Chat",
+        "The free personal chatbot on your phone, because it is quicker",
+        "Any chatbot, as long as you delete the conversation afterwards"
+      ],
+      "correctIndex": 0,
+      "explanation": "A non-public plan is Yellow data: fine inside your organization's protected work account, never in a personal one. Deleting a chat afterwards does not undo pasting it somewhere unapproved."
+    }
+  ],
+  "a-5-free-copilot": [
+    {
+      "question": "At home, you want to practise analysing a spreadsheet in the free personal Copilot. Which file is a good choice?",
+      "options": [
+        "A sample park inventory list filled with made-up numbers",
+        "This month's internal equipment budget, with staff names removed",
+        "A copy of the real facility booking log saved to your laptop"
+      ],
+      "correctIndex": 0,
+      "explanation": "Free personal tools are for Green data such as public files and dummy numbers. An internal budget stays Yellow even without names, and a booking log holds residents' details."
+    },
+    {
+      "question": "Halfway through a three-day project in free chat, you hit the daily usage limit. What habit would have saved you?",
+      "options": [
+        "Keeping everything in one very long chat so the AI remembers",
+        "Relying on signed-in chat history instead of your own notes",
+        "Keeping your Project Brief and latest draft saved in your own files"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chats can hit limits, reset or disappear. A Project Brief and draft saved locally let you paste the context into any new chat and carry on where you left off."
+    }
+  ],
+  "b-1-notebooklm": [
+    {
+      "question": "Your quick-reference card for the Equipment Sign-Out policy includes 'Photograph each item on return.' You cannot find that in the policy. What do you do?",
+      "options": [
+        "Keep it, because it sounds like sensible practice",
+        "Remove it, or flag it for your supervisor to confirm",
+        "Ask the AI to add a source citation for that step"
+      ],
+      "correctIndex": 1,
+      "explanation": "Training material should teach only what the source says. An uncited step may be a good idea, but it needs someone who can approve a policy change, not a spot on the card."
+    },
+    {
+      "question": "You want to turn the department's internal Facility Opening procedure, which is not public, into a training card. Where can you upload it?",
+      "options": [
+        "Your organization's approved, signed-in AI workspace",
+        "A personal NotebookLM account, since it only reads your sources",
+        "Any notebook tool, as long as you remove the cover page"
+      ],
+      "correctIndex": 0,
+      "explanation": "An internal procedure is Yellow data. A source-locked notebook helps accuracy, but where the file goes still matters: use only your organization's approved work environment."
+    }
+  ],
+  "b-2-study-agent": [
+    {
+      "question": "You have made a 5-question quiz on the pool safety procedure, and AI wrote the answer key. What is left before you share it?",
+      "options": [
+        "Nothing, since the AI built it from your own source document",
+        "Ask the AI to confirm it is confident in every answer",
+        "Check each answer against the source, then send it for expert review"
+      ],
+      "correctIndex": 2,
+      "explanation": "AI can write a confident answer key that is quietly wrong. Checking each answer against the source, then having a subject-matter expert look it over, makes the quiz safe to use."
+    },
+    {
+      "question": "Which quiz question best checks that new lifeguards can actually apply the pool safety procedure?",
+      "options": [
+        "In what year was the pool safety procedure last updated, and by whom?",
+        "A swimmer is struggling in the deep end. What is your first step?",
+        "How many sections does the pool safety procedure have in total?"
+      ],
+      "correctIndex": 1,
+      "explanation": "Scenario questions show whether someone can use the procedure on the job. Dates and section counts are easy to memorize but say little about what a person would do."
+    }
+  ],
+  "b-3-excel-dashboard": [
+    {
+      "question": "AI says Youth Soccer registrations totalled 1,240 this season. Your summary for the director is due today. What do you do first?",
+      "options": [
+        "Write the summary now and check the numbers next week",
+        "Ask the AI to double-check its own total",
+        "Add up the column yourself in Excel and compare"
+      ],
+      "correctIndex": 2,
+      "explanation": "Verify raw totals before writing any summary. A quick SUM in Excel is the check that counts; asking AI to recheck itself can simply repeat the same mistake."
+    },
+    {
+      "question": "You want the Dashboard KPI Builder to suggest measures from your program registration sheet. What should you paste in?",
+      "options": [
+        "Five rows with invented names and realistic made-up numbers",
+        "The first five real rows, since it is only a small sample",
+        "The whole sheet, so the suggestions reflect real patterns"
+      ],
+      "correctIndex": 0,
+      "explanation": "AI only needs the column layout to suggest KPIs and formulas. Dummy rows give it that without exposing anyone; even five real rows are still residents' personal details."
+    }
+  ],
+  "b-4-excel-skills": [
+    {
+      "question": "Each month your team cleans the Facility Bookings export a little differently, and the totals never quite match. What helps most?",
+      "options": [
+        "Asking AI fresh each month to just clean it up",
+        "Letting whoever is free that month do it their way",
+        "A Saved Checklist with the same cleaning checks every month"
+      ],
+      "correctIndex": 2,
+      "explanation": "When a task repeats, a Saved Checklist means everyone runs the same checks, like missing rows and mixed date formats, the same way. That is what makes monthly totals comparable."
+    },
+    {
+      "question": "Your cleaning checklist will run on the bookings export, which has internal revenue figures but no names. Where should you run it?",
+      "options": [
+        "In a free chatbot, since the checklist itself is harmless",
+        "In Excel, using your signed-in work Copilot",
+        "Anywhere, as long as you do not save the chat"
+      ],
+      "correctIndex": 1,
+      "explanation": "The checklist is safe to share, but the data it runs on is what counts. Internal revenue figures are Yellow, so keep them inside your organization's approved work tools."
+    }
+  ],
+  "b-5-canva-poster": [
+    {
+      "question": "Your AI-drafted flyer for the Fall Youth Soccer kickoff says 'Saturday, September 14.' What is most worth checking?",
+      "options": [
+        "That September 14 really falls on a Saturday that year",
+        "That the heading font matches the department's colours",
+        "That the date appears in at least three places"
+      ],
+      "correctIndex": 0,
+      "explanation": "AI tools often pair a date with the wrong weekday. Checking it against a calendar takes seconds, and a mismatch can send families out on the wrong day."
+    },
+    {
+      "question": "Someone glances at your Swim Lessons poster for five seconds from across the lobby. What should they come away knowing?",
+      "options": [
+        "Every program detail, including the full fee schedule",
+        "What it is, when it is, and how to sign up",
+        "The department logo and a striking photo of the pool"
+      ],
+      "correctIndex": 1,
+      "explanation": "The 3-tier layout puts the event name first, then date and place, then how to sign up. Fuller details can live on the sign-up page the flyer points to."
+    }
+  ],
+  "c-1-skills-vs-mcp": [
+    {
+      "question": "For a one-off report on last quarter's shelter bookings, a coworker suggests connecting AI live to the booking system. What is the safer choice?",
+      "options": [
+        "Connect it live now, and remember to switch it off afterwards",
+        "Export a clean snapshot of last quarter's bookings into your folder",
+        "Connect it live with edit access so it can fix errors"
+      ],
+      "correctIndex": 1,
+      "explanation": "Data that will not change suits a clean snapshot: AI reads only what you hand it, and you can check it. Live App Keycards are for approved data that changes daily."
+    },
+    {
+      "question": "Your manager asks why you would rather share a Saved Checklist (a SKILL.md file) than install a third-party add-on. Why?",
+      "options": [
+        "It is plain text anyone can read, with no live access",
+        "It runs faster than other kinds of AI tools",
+        "It is automatically approved by IT for any data"
+      ],
+      "correctIndex": 0,
+      "explanation": "A Saved Checklist is just readable instructions, so you can inspect every line and it carries no passwords or access. That is why it sits on the safest rung of the Trust Ladder."
+    }
+  ],
+  "c-2-copilot-cowork": [
+    {
+      "question": "You ask an AI coworker to rearrange next week's facility inspection schedule, and it starts emailing staff new times. What step was missing?",
+      "options": [
+        "A longer prompt with every email written out in full",
+        "Asking it to show a plan and wait for your approval",
+        "Giving it access to more of the team's calendars"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Plan-Before-Build habit asks AI for clarifying questions and a numbered plan before acting. Your sign-off catches misunderstandings before anything reaches other people."
+    },
+    {
+      "question": "The agent's plan for your Summer Camp report includes 'Step 3: compare with last year's attendance,' but you only have this year's data. What do you do?",
+      "options": [
+        "Approve it and trust the agent to work it out",
+        "Let it run, then fix the report once it is done",
+        "Correct step 3 in the plan before approving it"
+      ],
+      "correctIndex": 2,
+      "explanation": "The plan is the cheapest place to fix a misunderstanding. Adjusting one step before approval saves untangling a full draft built on data you do not have."
+    }
+  ],
+  "c-3-build-skill-md": [
+    {
+      "question": "You are saving your favourite email prompt as a Saved Checklist, and it includes your login for the booking system. What do you do?",
+      "options": [
+        "Keep it, since only your own team will use the file",
+        "Remove the login and any personal details before saving",
+        "Move it to the bottom of the file where it is less visible"
+      ],
+      "correctIndex": 1,
+      "explanation": "Passwords are Red data, and a Saved Checklist is meant to be shared. Strip out logins and personal details first; a good checklist works for anyone without them."
+    },
+    {
+      "question": "Which of your prompts is most worth packaging into a Saved Checklist?",
+      "options": [
+        "The one you used to reword a single tricky email",
+        "The one you used once to brainstorm a retirement card",
+        "The one you use monthly to summarize program feedback"
+      ],
+      "correctIndex": 2,
+      "explanation": "Saved Checklists pay off for tasks you repeat. A monthly summary benefits from the same steps every time, while one-off requests are fine as ordinary prompts."
+    }
+  ],
+  "c-4-claude-cowork": [
+    {
+      "question": "The AI Council objects to your Youth Soccer flyer outline: no parent FAQ, and 'use bolder colours.' The flyer must follow city branding. What next?",
+      "options": [
+        "Accept both, since catching problems is the Council's job",
+        "Add the FAQ, decline the colour change, and note why",
+        "Reject both and keep the outline exactly as it was"
+      ],
+      "correctIndex": 1,
+      "explanation": "Critique is input, not orders. You decide which fixes fit your situation: the FAQ helps parents, while the colour change clashes with branding rules you already know."
+    },
+    {
+      "question": "You are setting up an AI coworker to help with your training project files. Which folder should you give it?",
+      "options": [
+        "Your whole Documents folder, so it can find anything useful",
+        "One project folder holding only the files this task needs",
+        "The shared team drive, so it always sees the latest versions"
+      ],
+      "correctIndex": 1,
+      "explanation": "One dedicated folder keeps the agent's reach small and easy to review. It cannot wander into unrelated or sensitive files it was never meant to see."
+    }
+  ],
+  "c-5-effective-agents": [
+    {
+      "question": "A colleague wants a team of agents, led by a Project Manager agent, to write the weekly pool hours notice. What is your advice?",
+      "options": [
+        "Use one good prompt or a Saved Checklist instead",
+        "Build it, since more agents usually means better quality work",
+        "Add a reviewer agent first, then decide what else is needed"
+      ],
+      "correctIndex": 0,
+      "explanation": "Start with the simplest thing that works. A short, predictable notice needs one well-prepared prompt or checklist; extra agents add cost and more places for mistakes to build up."
+    },
+    {
+      "question": "Which of these tasks might genuinely need an agent that chooses its own steps?",
+      "options": [
+        "Sending the same reminder email to coaches every Friday",
+        "Formatting the monthly attendance report the same way",
+        "Researching an open question where the best sources are not known"
+      ],
+      "correctIndex": 2,
+      "explanation": "Agents earn their place when the steps cannot be planned in advance. Predictable, repeating tasks work better as fixed steps you set yourself."
+    }
+  ],
+  "d-1-copilot-apps": [
+    {
+      "question": "Staff want a simple tool to replace the paper equipment sign-out sheet. Before asking AI to build it, what do you write down?",
+      "options": [
+        "One sentence: 'Make me an app for equipment sign-outs'",
+        "A long list of every feature anyone on staff might want",
+        "What it must record, its 3 screens, and what it won't do yet"
+      ],
+      "correctIndex": 2,
+      "explanation": "A short plan with clear limits keeps the first version small and finishable. A one-line wish leaves the AI guessing, and a long wish list rarely gets built."
+    },
+    {
+      "question": "A coworker asks whether your equipment sign-out tool could also handle staff timesheets. What is the best response?",
+      "options": [
+        "Note it for a later version and finish the first one",
+        "Add it now, while you are already building",
+        "Start over with a bigger tool that does both"
+      ],
+      "correctIndex": 0,
+      "explanation": "Holding the line on version 1 is how small tools actually get finished. Timesheets also bring in pay details, which deserve their own careful plan."
+    }
+  ],
+  "d-2-lovable-build": [
+    {
+      "question": "You are trying an AI app builder like Lovable to make an equipment sign-out tracker. What information do you give it?",
+      "options": [
+        "Invented rows like 'Soccer Ball 07, signed out by Test User'",
+        "Real staff names, since it is only a practice version",
+        "Last month's real log with the phone numbers deleted"
+      ],
+      "correctIndex": 0,
+      "explanation": "Outside app builders are for Green, made-up data. Real names and records stay out until the tool is approved and checked, even for a quick test."
+    },
+    {
+      "question": "Your tracker seems to work. What is a sensible test before showing it to your supervisor?",
+      "options": [
+        "Add, find and change one entry, then close and reopen it",
+        "Click around the first screen to see that it looks right",
+        "Ask the AI whether the tool has any problems left"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trying the everyday actions yourself shows whether the tool really works. Closing and reopening it tells you whether entries are actually saved or quietly disappear."
+    }
+  ],
+  "d-3-cursor-noncoders": [
+    {
+      "question": "The AI workspace shows a list of folders and files with names you don't recognise. What do you do?",
+      "options": [
+        "Delete the ones that look unnecessary to tidy things up",
+        "Ask the AI to explain each main folder in plain words",
+        "Close it, since this tool must be meant for programmers"
+      ],
+      "correctIndex": 1,
+      "explanation": "The AI can describe its own project in plain words, which makes the list far less mysterious. Deleting unfamiliar files can easily break the tool."
+    },
+    {
+      "question": "You want the AI to change the colour of one button on your booking tool. How do you ask?",
+      "options": [
+        "Ask it to redesign the whole tool to look more modern",
+        "Ask for the colour change plus three other ideas at once",
+        "Ask for that one change, then check how it looks"
+      ],
+      "correctIndex": 2,
+      "explanation": "Small, single changes are easy to check and easy to undo. Bundled requests make it hard to see what changed, or what broke."
+    }
+  ],
+  "d-4-git-checkpoints": [
+    {
+      "question": "Your sign-out tracker works well. The AI offers to rebuild it with a new look and a login page. What do you do first?",
+      "options": [
+        "Save a checkpoint of the working version (a commit) before saying yes",
+        "Say yes and ask the AI to be extra careful",
+        "Take screenshots of each screen in case something breaks"
+      ],
+      "correctIndex": 0,
+      "explanation": "A saved checkpoint, which Git calls a commit, lets you return to exactly what worked if the rebuild goes wrong. Asking AI to be careful cannot promise that."
+    },
+    {
+      "question": "An AI change broke your tracker an hour ago, and more changes have piled up since. You saved a checkpoint before it. Best move?",
+      "options": [
+        "Keep asking the AI to fix it until it works again",
+        "Start a brand new tool from scratch",
+        "Go back to that checkpoint, then retry in smaller steps"
+      ],
+      "correctIndex": 2,
+      "explanation": "Your checkpoint exists for exactly this moment. Going back gives you a version you know works, and smaller steps make the next try easier to check."
+    }
+  ],
+  "d-5-supabase-data": [
+    {
+      "question": "Three coaches use your sign-out tracker, but each one sees a different list on their own laptop. What is the fix?",
+      "options": [
+        "Ask each coach to email their entries to you weekly",
+        "Keep entries in one shared place, like a Microsoft List",
+        "Have everyone use the same laptop to sign out equipment"
+      ],
+      "correctIndex": 1,
+      "explanation": "Right now each laptop keeps its own copy, like a note on one desk. A shared List or database holds one set of entries that everyone reads and updates."
+    },
+    {
+      "question": "You are making a checklist tool only you will use, on one computer, with no sensitive information. Where can it save entries?",
+      "options": [
+        "In a full shared database with sign-ins and access rules",
+        "In a team spreadsheet that everyone in the office can edit",
+        "In the web browser on that computer, like this playbook's progress bar"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pick the simplest storage that fits. For one person on one computer with Green data, saving in the browser works with no accounts or setup."
+    }
+  ],
+  "d-6-vibe-security": [
+    {
+      "question": "The app builder asks for the secret password your tracker uses to send reminder emails. Where should it go?",
+      "options": [
+        "In the builder's settings area meant for secrets, not the chat",
+        "Into the chat, so the AI can set it up for you",
+        "Written into the tool's pages, since visitors won't look there"
+      ],
+      "correctIndex": 0,
+      "explanation": "Passwords and access codes are Red data. A secrets setting keeps them out of chat history and off the pages, where anyone curious enough could find them."
+    },
+    {
+      "question": "A colleague asks for the link to your shelter-booking tracker. It still holds residents' real phone numbers. What do you do first?",
+      "options": [
+        "Swap in dummy numbers and check who can see what",
+        "Send the link, since only staff will have it",
+        "Hide the phone column on screen, then send the link"
+      ],
+      "correctIndex": 0,
+      "explanation": "Residents' phone numbers are Red data. Hiding a column on screen does not remove it, and links get forwarded, so replace real details before anyone else opens it."
+    }
+  ],
+  "d-7-debugging-ai": [
+    {
+      "question": "Your tracker shows a blank screen after an AI change, with a red error message in one corner. What do you send the AI?",
+      "options": [
+        "A short note saying 'It's broken again, please fix it'",
+        "A description of the problem in your own words",
+        "The error message copied word for word, plus what you just changed"
+      ],
+      "correctIndex": 2,
+      "explanation": "The exact wording is the clue that points to the cause, and saying what changed just before helps the AI suggest the smallest fix instead of guessing."
+    },
+    {
+      "question": "The error message you copied includes a password on one line. What do you do before pasting it into the AI chat?",
+      "options": [
+        "Paste it as is, since the AI needs the full message",
+        "Skip the error and describe the problem from memory",
+        "Replace the password with a placeholder like XXXX"
+      ],
+      "correctIndex": 2,
+      "explanation": "Passwords are Red data, and the AI does not need them to understand the error. With a placeholder swapped in, the rest of the message still gives the exact clue."
+    }
+  ],
+  "d-8-deploy-vercel": [
+    {
+      "question": "You are about to publish your tracker at a link the whole team can open. A test file still holds residents' real names and addresses. What next?",
+      "options": [
+        "Publish now, since people only see the screens, not files",
+        "Rename the file so it is harder for anyone to find",
+        "Replace it with made-up data before you publish anything"
+      ],
+      "correctIndex": 2,
+      "explanation": "Anything published at a link should hold only Green data. Residents' details are Red, and renaming a file does not hide it, so swap in made-up data first."
+    },
+    {
+      "question": "You fixed a typo and saved your changes, but the shared link still shows the old version. What is sensible to check first?",
+      "options": [
+        "Whether to delete the whole project and set it up again",
+        "The publishing tool's status page, to see if the update finished",
+        "Whether every colleague needs to clear their browser history"
+      ],
+      "correctIndex": 1,
+      "explanation": "Saved changes usually take a minute or two to reach the link. The status page shows whether the update is still running or stopped with an error you can copy to AI."
+    }
+  ],
+  "d-9-automate-instead": [
+    {
+      "question": "When someone submits the equipment request form, your team wants the coordinator emailed. What is the best fit?",
+      "options": [
+        "A custom-built tool with its own sign-in and storage",
+        "Someone checking the form hourly and forwarding entries",
+        "A short automation: form submitted, then email the coordinator"
+      ],
+      "correctIndex": 2,
+      "explanation": "A trigger followed by an action is exactly what automation tools do well. A custom tool adds setup, security and upkeep that this simple flow does not need."
+    },
+    {
+      "question": "Which of these is better suited to a small custom tool than to an automation?",
+      "options": [
+        "Sending coaches a reminder email every Monday morning",
+        "Coaches viewing, searching and editing shared sign-out records",
+        "Saving emailed attachments into a shared folder"
+      ],
+      "correctIndex": 1,
+      "explanation": "Automations shine at 'when this happens, do that.' When people need screens to browse, search and edit shared records, a custom tool earns its extra setup."
+    }
+  ]
+}

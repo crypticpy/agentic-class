@@ -1,39 +1,63 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  BookOpen,
-  Building2,
-  Check,
+  ArrowRight,
   ChevronDown,
   ChevronUp,
-  Clock,
-  Copy,
-  ExternalLink,
+  Flag,
   GraduationCap,
   Library,
-  PlayCircle,
-  RotateCcw,
-  Wrench,
+  PartyPopper,
 } from "lucide-react";
 import type {
   LearningPath,
+  PracticeFile,
+  RecipeItem,
   ResourceItem,
   ResourceTrack,
   SkillAsset,
+  WorkedExample,
 } from "@/lib/types";
+import { formatMinutes, moduleMinutes, pathMinutes } from "@/lib/learningTime";
+import { onTabListKeyDown } from "@/lib/tabKeys";
+import { LessonCard } from "./library/LessonCard";
+import { PathSelector } from "./library/PathSelector";
+import { ProgressWidget } from "./library/ProgressWidget";
+import { PublicSectorCorner } from "./library/PublicSectorCorner";
+import { ResourceDirectory } from "./library/ResourceDirectory";
+
 
 interface LearningLibraryProps {
   paths: LearningPath[];
   tracks: ResourceTrack[];
   resources: ResourceItem[];
   skills: SkillAsset[];
+  recipes: RecipeItem[];
+  practiceFiles: PracticeFile[];
+  examples: WorkedExample[];
   activePathId: string;
   completedLessonIds: string[];
+  lessonNotes: Record<string, string>;
+  selfCheckAnswers: Record<string, number>;
+  hasAnyProgress: boolean;
+  /** Lesson to open, scroll to and highlight (from "Resume" or a shared link). */
+  focusLessonId: string | null;
   onSelectPath: (pathId: string) => void;
   onToggleLesson: (lessonId: string, resourceId?: string) => void;
+  onNoteChange: (lessonId: string, note: string) => void;
+  onSelfCheckAnswer: (
+    lessonId: string,
+    questionIndex: number,
+    optionIndex: number
+  ) => void;
+  onCopySummary: () => Promise<boolean>;
+  onPrintSummary: () => void;
+  onExportProgress: () => void;
+  onImportProgress: (fileText: string) => boolean;
   onResetProgress: () => void;
   onJumpToSkill: (slug: string) => void;
+  onJumpToRecipe: (recipeId: string) => void;
 }
 
 export function LearningLibrary({
@@ -41,27 +65,37 @@ export function LearningLibrary({
   tracks,
   resources,
   skills,
+  recipes,
+  practiceFiles,
+  examples,
   activePathId,
   completedLessonIds,
+  lessonNotes,
+  selfCheckAnswers,
+  hasAnyProgress,
+  focusLessonId,
   onSelectPath,
   onToggleLesson,
+  onNoteChange,
+  onSelfCheckAnswer,
+  onCopySummary,
+  onPrintSummary,
+  onExportProgress,
+  onImportProgress,
   onResetProgress,
   onJumpToSkill,
+  onJumpToRecipe,
 }: LearningLibraryProps) {
   const [viewMode, setViewMode] = useState<"paths" | "directory">("paths");
   const mainTracks = tracks.filter((t) => t.id !== "public-sector");
-  const [activeTrackId, setActiveTrackId] = useState<string>(mainTracks[0].id);
-  const [expandedTracks, setExpandedTracks] = useState<Record<string, boolean>>(
-    {}
-  );
   const [expandedModules, setExpandedModules] = useState<
     Record<string, boolean>
   >({});
-  const [showPublicSector, setShowPublicSector] = useState(false);
-  const [copiedSummary, setCopiedSummary] = useState(false);
 
   const resourceMap = new Map(resources.map((r) => [r.id, r]));
   const skillMap = new Map(skills.map((s) => [s.slug, s]));
+  const practiceMap = new Map(practiceFiles.map((f) => [f.id, f]));
+  const exampleMap = new Map(examples.map((e) => [e.id, e]));
 
   const activePath = paths.find((p) => p.id === activePathId) ?? paths[0];
   const allPathLessons = activePath.modules.flatMap((m) => m.lessons);
@@ -73,46 +107,38 @@ export function LearningLibrary({
       ? Math.round((completedInPath / allPathLessons.length) * 100)
       : 0;
 
-  const totalLessonsAcrossAllPaths = paths.reduce(
-    (sum, p) => sum + p.modules.reduce((ms, m) => ms + m.lessons.length, 0),
-    0
-  );
+  const nextLessonId = allPathLessons.find(
+    (l) => !completedLessonIds.includes(l.id)
+  )?.id;
+  const pathComplete =
+    allPathLessons.length > 0 && completedInPath === allPathLessons.length;
+  const capstoneRecipe = activePath.capstone
+    ? recipes.find((r) => r.id === activePath.capstone?.recipeId)
+    : undefined;
 
-  // Directory view calculations (strictly <= 3 featured videos per track)
-  const activeTrack =
-    mainTracks.find((t) => t.id === activeTrackId) ?? mainTracks[0];
-  const trackItems = resources.filter((r) => r.track === activeTrack.id);
-  const featuredVideos = trackItems
-    .filter((r) => r.mediaType === "video" && r.featured)
-    .slice(0, 3);
-  const featuredArticles = trackItems.filter(
-    (r) => r.mediaType === "article" && r.featured
-  );
-  const visibleDefaultIds = new Set([
-    ...featuredVideos.map((v) => v.id),
-    ...featuredArticles.map((a) => a.id),
-  ]);
-  const overflowItems = trackItems.filter((r) => !visibleDefaultIds.has(r.id));
-  const isTrackExpanded = Boolean(expandedTracks[activeTrack.id]);
+  // Open the right module and bring a requested lesson into view
+  useEffect(() => {
+    if (!focusLessonId) return;
+    const lessonId = focusLessonId.split("@")[0];
+    for (const path of paths) {
+      const mod = path.modules.find((m) =>
+        m.lessons.some((l) => l.id === lessonId)
+      );
+      if (!mod) continue;
+      setViewMode("paths");
+      setExpandedModules((prev) => ({ ...prev, [mod.id]: true }));
+      const timer = setTimeout(() => {
+        document
+          .getElementById(`lesson-${lessonId}`)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+      return () => clearTimeout(timer);
+    }
+  }, [focusLessonId, paths]);
 
   const publicSectorItems = resources.filter(
     (r) => r.track === "public-sector"
   );
-
-  async function handleCopyProgress() {
-    const summary = [
-      `AI at Work Playbook — Self-Paced Progress`,
-      `Completed lessons: ${completedLessonIds.length} / ${totalLessonsAcrossAllPaths}`,
-      `Current path: ${activePath.title} (${completedInPath}/${allPathLessons.length})`,
-    ].join("\n");
-    try {
-      await navigator.clipboard.writeText(summary);
-      setCopiedSummary(true);
-      setTimeout(() => setCopiedSummary(false), 2000);
-    } catch {
-      // Ignore clipboard failures
-    }
-  }
 
   return (
     <section
@@ -138,6 +164,7 @@ export function LearningLibrary({
           {/* Primary E-Learning vs. Directory Switch */}
           <div
             role="tablist"
+            onKeyDown={onTabListKeyDown}
             aria-label="Learning library view mode"
             className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1 text-xs font-semibold"
           >
@@ -145,6 +172,7 @@ export function LearningLibrary({
               type="button"
               role="tab"
               aria-selected={viewMode === "paths"}
+              tabIndex={viewMode === "paths" ? 0 : -1}
               onClick={() => setViewMode("paths")}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition-colors ${
                 viewMode === "paths"
@@ -159,6 +187,7 @@ export function LearningLibrary({
               type="button"
               role="tab"
               aria-selected={viewMode === "directory"}
+              tabIndex={viewMode === "directory" ? 0 : -1}
               onClick={() => setViewMode("directory")}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition-colors ${
                 viewMode === "directory"
@@ -175,63 +204,20 @@ export function LearningLibrary({
         {/* GUIDED E-LEARNING PATHS VIEW */}
         {viewMode === "paths" && (
           <div className="mt-7">
-            {/* Path Selector Pills */}
-            <div
-              role="tablist"
-              aria-label="Self-paced learning paths"
-              className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              {paths.map((path) => {
-                const selected = path.id === activePath.id;
-                const lessons = path.modules.flatMap((m) => m.lessons);
-                const doneCount = lessons.filter((l) =>
-                  completedLessonIds.includes(l.id)
-                ).length;
-                const allDone =
-                  lessons.length > 0 && doneCount === lessons.length;
-
-                return (
-                  <button
-                    key={path.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => onSelectPath(path.id)}
-                    className={`rounded-2xl border p-3.5 text-left transition-all ${
-                      selected
-                        ? "border-[var(--accent-terracotta)] bg-[var(--bg-surface)] shadow-sm ring-1 ring-[var(--accent-terracotta)]"
-                        : "border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 hover:border-[var(--border-strong)]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                        {path.shortLabel}
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                          allDone
-                            ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
-                            : "bg-[var(--bg-warm-tint)] text-[var(--ink-secondary)]"
-                        }`}
-                      >
-                        {allDone && <Check className="h-3 w-3" />}
-                        {doneCount}/{lessons.length}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-xs font-medium text-[var(--ink-muted)]">
-                      {path.levelLabel} · {path.totalTimeEstimate}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+            <PathSelector
+              paths={paths}
+              activePathId={activePath.id}
+              completedLessonIds={completedLessonIds}
+              onSelectPath={onSelectPath}
+            />
 
             {/* Active Path Card with Progress Bar */}
             <div className="editorial-card mt-4 p-6 sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
                 <div className="max-w-2xl">
                   <span className="inline-block rounded-full bg-[var(--bg-sage-tint)] px-3 py-0.5 text-xs font-semibold text-[var(--accent-teal-dark)]">
-                    {activePath.levelLabel} · {activePath.totalTimeEstimate}
+                    {activePath.levelLabel} ·{" "}
+                    {formatMinutes(pathMinutes(activePath))} self-paced
                   </span>
                   <h3 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)]">
                     {activePath.title}
@@ -241,47 +227,17 @@ export function LearningLibrary({
                   </p>
                 </div>
 
-                {/* Path Progress Widget */}
-                <div className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 sm:w-64">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--ink-primary)]">
-                    <span>Your progress (saved locally)</span>
-                    <span className="text-[var(--accent-teal-dark)]">
-                      {pathProgressPct}%
-                    </span>
-                  </div>
-                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-warm-tint)]">
-                    <div
-                      className="h-full rounded-full bg-[var(--accent-teal)] transition-all duration-300"
-                      style={{ width: `${pathProgressPct}%` }}
-                    />
-                  </div>
-                  <div className="mt-2.5 flex items-center justify-between text-[11px] text-[var(--ink-muted)]">
-                    <span>
-                      {completedInPath} of {allPathLessons.length} lessons done
-                    </span>
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={handleCopyProgress}
-                        className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] hover:underline"
-                      >
-                        <Copy className="h-3 w-3" />
-                        <span>{copiedSummary ? "Copied!" : "Copy"}</span>
-                      </button>
-                      {completedLessonIds.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={onResetProgress}
-                          className="inline-flex items-center gap-1 font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                          title="Reset saved browser progress"
-                        >
-                          <RotateCcw className="h-3 w-3" />
-                          <span>Reset</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
+                <ProgressWidget
+                  percent={pathProgressPct}
+                  doneInPath={completedInPath}
+                  totalInPath={allPathLessons.length}
+                  hasAnyProgress={hasAnyProgress}
+                  onCopySummary={onCopySummary}
+                  onPrintSummary={onPrintSummary}
+                  onExport={onExportProgress}
+                  onImport={onImportProgress}
+                  onReset={onResetProgress}
+                />
               </div>
 
               {/* Modules (Module 1 visible by default = 3 lessons; Module 2 collapsible) */}
@@ -316,8 +272,11 @@ export function LearningLibrary({
                             <h4 className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
                               {mod.title}
                             </h4>
-                            <span className="rounded-full bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)] border border-[var(--border-subtle)]">
+                            <span className="rounded-full bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-secondary)] border border-[var(--border-subtle)]">
                               {modDone}/{mod.lessons.length} complete
+                            </span>
+                            <span className="text-xs font-medium text-[var(--ink-muted)]">
+                              {formatMinutes(moduleMinutes(mod))}
                             </span>
                           </div>
                           <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
@@ -345,130 +304,38 @@ export function LearningLibrary({
                             if (!resource) return null;
 
                             return (
-                              <div
+                              <LessonCard
                                 key={lesson.id}
-                                className={`rounded-xl border p-4 transition-colors ${
-                                  completed
-                                    ? "border-[#b9d6be] bg-[var(--safety-green-bg)]/45"
-                                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"
-                                }`}
-                              >
-                                <div className="flex flex-wrap items-start justify-between gap-3">
-                                  <div className="flex items-start gap-3">
-                                    <span
-                                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                                        completed
-                                          ? "bg-[var(--safety-green-ink)] text-white"
-                                          : "bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta-dark)]"
-                                      }`}
-                                    >
-                                      {completed ? (
-                                        <Check className="h-3.5 w-3.5" />
-                                      ) : (
-                                        lesson.stepNumber
-                                      )}
-                                    </span>
-
-                                    <div>
-                                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[var(--ink-muted)]">
-                                        <span className="inline-flex items-center gap-1 text-[var(--accent-terracotta)]">
-                                          <Clock className="h-3 w-3" />
-                                          ~{lesson.watchMinutes}m watch +{" "}
-                                          {lesson.practiceMinutes}m practice
-                                        </span>
-                                        <span>•</span>
-                                        <span>{resource.creator}</span>
-                                        <span>•</span>
-                                        <span
-                                          className={`rounded-full px-2 py-0.5 ${
-                                            lesson.safetyLevel === "green"
-                                              ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
-                                              : "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)]"
-                                          }`}
-                                        >
-                                          {lesson.safetyLevel === "green"
-                                            ? "Green data practice"
-                                            : "Yellow work tool"}
-                                        </span>
-                                      </div>
-
-                                      <h5 className="mt-1 font-editorial text-base font-semibold text-[var(--ink-primary)]">
-                                        {resource.title}
-                                      </h5>
-                                      <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                                        {resource.why}
-                                      </p>
-                                    </div>
-                                  </div>
-
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      onToggleLesson(lesson.id, resource.id)
-                                    }
-                                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                                      completed
-                                        ? "bg-[var(--safety-green-ink)] text-white"
-                                        : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                                    }`}
-                                  >
-                                    <Check className="h-3.5 w-3.5" />
-                                    <span>
-                                      {completed
-                                        ? "Completed"
-                                        : "Mark Complete"}
-                                    </span>
-                                  </button>
-                                </div>
-
-                                {/* 5-Min Hands-On Try Exercise + Actions */}
-                                <div className="mt-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-xs">
-                                  <p className="text-[var(--ink-primary)]">
-                                    <strong className="font-semibold text-[var(--accent-teal-dark)]">
-                                      Try it ({lesson.practiceMinutes} min):
-                                    </strong>{" "}
-                                    {lesson.tryExercise}
-                                  </p>
-                                  <p className="mt-1.5 text-[var(--ink-muted)]">
-                                    <strong className="font-semibold text-[var(--ink-secondary)]">
-                                      Done when:
-                                    </strong>{" "}
-                                    {lesson.takeawayCheck}
-                                  </p>
-
-                                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                                    <a
-                                      href={resource.url}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
-                                    >
-                                      <PlayCircle className="h-3.5 w-3.5" />
-                                      <span>
-                                        {resource.mediaType === "video"
-                                          ? "Watch on YouTube"
-                                          : "Open Guide"}
-                                      </span>
-                                      <ExternalLink className="h-3 w-3" />
-                                    </a>
-
-                                    {linkedSkill && (
-                                      <button
-                                        type="button"
-                                        onClick={() =>
-                                          onJumpToSkill(linkedSkill.slug)
-                                        }
-                                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                                      >
-                                        <Wrench className="h-3 w-3 text-[var(--accent-teal)]" />
-                                        <span>
-                                          Use skill: {linkedSkill.slug}
-                                        </span>
-                                      </button>
-                                    )}
-                                  </div>
-                                </div>
-                              </div>
+                                lesson={lesson}
+                                resource={resource}
+                                linkedSkill={linkedSkill}
+                                practiceFiles={(lesson.practiceFileIds ?? [])
+                                  .map((id) => practiceMap.get(id))
+                                  .filter((f): f is PracticeFile => Boolean(f))}
+                                example={
+                                  lesson.exampleId
+                                    ? exampleMap.get(lesson.exampleId)
+                                    : undefined
+                                }
+                                completed={completed}
+                                focused={
+                                  focusLessonId?.split("@")[0] === lesson.id
+                                }
+                                upNext={lesson.id === nextLessonId}
+                                note={lessonNotes[lesson.id] ?? ""}
+                                selfCheckAnswers={Object.fromEntries(
+                                  (lesson.selfCheck ?? [])
+                                    .map((_, q) => [
+                                      q,
+                                      selfCheckAnswers[`${lesson.id}:${q}`],
+                                    ])
+                                    .filter(([, v]) => v !== undefined)
+                                )}
+                                onToggleLesson={onToggleLesson}
+                                onJumpToSkill={onJumpToSkill}
+                                onNoteChange={onNoteChange}
+                                onSelfCheckAnswer={onSelfCheckAnswer}
+                              />
                             );
                           })}
                         </div>
@@ -477,252 +344,73 @@ export function LearningLibrary({
                   );
                 })}
               </div>
+
+              {/* Final project: put the path to work on something real */}
+              {activePath.capstone && capstoneRecipe && (
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)] p-4 sm:p-5">
+                  <div className="max-w-xl">
+                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                      <Flag className="h-3.5 w-3.5" />
+                      Final project · {capstoneRecipe.timeEstimate}
+                    </p>
+                    <p className="mt-1 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+                      {capstoneRecipe.title}
+                    </p>
+                    <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+                      {activePath.capstone.brief}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onJumpToRecipe(capstoneRecipe.id)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                  >
+                    <span>Open the recipe</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
+
+              {pathComplete && (
+                <div className="mt-5 rounded-2xl border border-[#b9d6be] bg-[var(--safety-green-bg)] p-4 sm:p-5">
+                  <p className="inline-flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--safety-green-ink)]">
+                    <PartyPopper className="h-5 w-5" />
+                    Path complete: {activePath.title}
+                  </p>
+                  <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+                    You finished all {allPathLessons.length} lessons. Print or
+                    copy a summary of what you covered (with your notes) to
+                    keep, or to share with your manager.
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={onPrintSummary}
+                      className="rounded-full bg-[var(--safety-green-ink)] px-4 py-2 text-xs font-semibold text-white"
+                    >
+                      Print my summary
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void onCopySummary()}
+                      className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)]"
+                    >
+                      Copy as text
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}
 
         {/* BROWSE ALL RESOURCES DIRECTORY VIEW (Strictly <= 3 featured videos/track) */}
         {viewMode === "directory" && (
-          <div className="mt-7">
-            <div
-              role="tablist"
-              aria-label="Learning library tracks"
-              className="flex flex-wrap gap-2"
-            >
-              {mainTracks.map((track) => {
-                const isSelected = track.id === activeTrack.id;
-                return (
-                  <button
-                    key={track.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveTrackId(track.id)}
-                    className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                      isSelected
-                        ? "bg-[var(--accent-teal)] text-white shadow-xs"
-                        : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                    }`}
-                  >
-                    {track.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="editorial-card mt-5 p-6 sm:p-7">
-              <p className="text-sm text-[var(--ink-secondary)]">
-                {activeTrack.summary}
-              </p>
-
-              {/* Featured Videos (Strictly <= 3) */}
-              <div className="mt-6">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
-                    Featured Videos (Top {featuredVideos.length})
-                  </h3>
-                  <span className="text-xs text-[var(--ink-muted)]">
-                    Plain-English picks to watch first
-                  </span>
-                </div>
-
-                <div className="mt-3 grid gap-3.5 md:grid-cols-3">
-                  {featuredVideos.map((vid) => (
-                    <a
-                      key={vid.id}
-                      href={vid.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 transition-colors hover:border-[var(--accent-terracotta)]"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
-                          <span className="inline-flex items-center gap-1">
-                            <PlayCircle className="h-3.5 w-3.5" />
-                            {vid.format}
-                            {vid.duration ? ` · ${vid.duration}` : ""}
-                          </span>
-                          <ExternalLink className="h-3 w-3 text-[var(--ink-muted)]" />
-                        </div>
-                        <p className="mt-2 font-editorial text-base font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-terracotta-dark)]">
-                          {vid.title}
-                        </p>
-                        <p className="mt-1 text-xs font-medium text-[var(--ink-muted)]">
-                          {vid.creator}
-                        </p>
-                      </div>
-                      <p className="mt-3 border-t border-[var(--border-subtle)] pt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                        {vid.why}
-                      </p>
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {/* Essential Guides & Standards */}
-              {featuredArticles.length > 0 && (
-                <div className="mt-7">
-                  <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
-                    Essential Guides &amp; References
-                  </h3>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                    {featuredArticles.map((art) => (
-                      <a
-                        key={art.id}
-                        href={art.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex items-start justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--accent-teal)]"
-                      >
-                        <div>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
-                            <BookOpen className="h-3.5 w-3.5" />
-                            {art.format} · {art.creator}
-                          </span>
-                          <p className="mt-1 text-sm font-semibold text-[var(--ink-primary)] group-hover:underline">
-                            {art.title}
-                          </p>
-                          <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-                            {art.why}
-                          </p>
-                        </div>
-                        <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Expandable Overflow Accordion */}
-              {overflowItems.length > 0 && (
-                <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setExpandedTracks((prev) => ({
-                        ...prev,
-                        [activeTrack.id]: !prev[activeTrack.id],
-                      }))
-                    }
-                    aria-expanded={isTrackExpanded}
-                    className="flex w-full items-center justify-between rounded-xl bg-[var(--bg-warm-tint)]/75 px-4 py-3 text-left text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-warm-tint)]"
-                  >
-                    <span>
-                      {isTrackExpanded
-                        ? `Hide additional resources in ${activeTrack.shortLabel}`
-                        : `Show ${overflowItems.length} more vetted resources in ${activeTrack.shortLabel}`}
-                    </span>
-                    {isTrackExpanded ? (
-                      <ChevronUp className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
-                    )}
-                  </button>
-
-                  {isTrackExpanded && (
-                    <ul className="mt-3 divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-                      {overflowItems.map((item) => (
-                        <li key={item.id}>
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-start justify-between gap-4 px-4 py-3.5 text-sm transition-colors hover:bg-[var(--bg-surface)]"
-                          >
-                            <div>
-                              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
-                                <span className="font-semibold text-[var(--accent-teal-dark)]">
-                                  {item.format}
-                                  {item.duration ? ` (${item.duration})` : ""}
-                                </span>
-                                <span>•</span>
-                                <span>{item.creator}</span>
-                              </div>
-                              <p className="mt-0.5 font-semibold text-[var(--ink-primary)]">
-                                {item.title}
-                              </p>
-                              <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                                {item.why}
-                              </p>
-                            </div>
-                            <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
+          <ResourceDirectory tracks={mainTracks} resources={resources} />
         )}
 
         {/* Collapsible Public-Sector / Regulated Orgs Corner */}
-        <div className="mt-6">
-          <button
-            type="button"
-            onClick={() => setShowPublicSector((prev) => !prev)}
-            aria-expanded={showPublicSector}
-            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-4 text-left shadow-xs transition-colors hover:border-[var(--accent-teal)]"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-sage-tint)] text-[var(--accent-teal)]">
-                <Building2 className="h-5 w-5" />
-              </span>
-              <span>
-                <span className="block font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-                  Working in Government or Regulated Orgs?
-                </span>
-                <span className="block text-xs text-[var(--ink-muted)]">
-                  Optional corner: InnovateUS courses, Microsoft GCC guidance,
-                  AI in City Work &amp; Texas DIR compliance
-                </span>
-              </span>
-            </span>
-            {showPublicSector ? (
-              <ChevronUp className="h-5 w-5 shrink-0 text-[var(--ink-muted)]" />
-            ) : (
-              <ChevronDown className="h-5 w-5 shrink-0 text-[var(--ink-muted)]" />
-            )}
-          </button>
-
-          {showPublicSector && (
-            <div className="mt-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-              <p className="text-sm text-[var(--ink-secondary)]">
-                Public-sector and regulated teams often work in Government
-                Community Cloud (GCC / GCC High) environments where live
-                connectors roll out conservatively. Remember: plain-text{" "}
-                <strong className="text-[var(--ink-primary)]">SKILL.md</strong>{" "}
-                checklists and clean snapshots work safely even before live
-                connectors arrive.
-              </p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {publicSectorItems.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-start justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 hover:border-[var(--accent-teal)]"
-                  >
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                        {item.format} · {item.creator}
-                      </span>
-                      <p className="mt-1 text-sm font-semibold text-[var(--ink-primary)] group-hover:underline">
-                        {item.title}
-                      </p>
-                      <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-                        {item.why}
-                      </p>
-                    </div>
-                    <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+        <PublicSectorCorner items={publicSectorItems} />
       </div>
     </section>
   );

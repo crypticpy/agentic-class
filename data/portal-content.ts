@@ -1,4 +1,24 @@
-import type { AccessTierId } from "@/lib/types";
+import type { AccessTierId, ToolRename } from "@/lib/types";
+
+/** Tools that changed their name. Older videos and guides still use the old one. */
+export const TOOL_RENAMES: ToolRename[] = [
+  {
+    oldName: "Copilot Notebook",
+    newName: "Copilot Workspaces",
+    since: "late 2026",
+    note: "Microsoft renamed Copilot Notebooks to Copilot Workspaces. Everything works the same, and you may still see the old name while it rolls out.",
+    sourceUrl:
+      "https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces",
+  },
+  {
+    oldName: "NotebookLM",
+    newName: "Gemini Notebook",
+    since: "July 2026",
+    note: "Google renamed NotebookLM to Gemini Notebook. It is the same tool, and old links still work.",
+    sourceUrl:
+      "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/",
+  },
+];
 
 export interface AccessTier {
   id: AccessTierId;
@@ -72,7 +92,7 @@ export const ACCESS_TIERS: AccessTier[] = [
     id: "grounded-notebooks",
     tierLabel: "Tier 2",
     title: "Grounded Notebooks & Project Folders",
-    examples: "Microsoft 365 Copilot Notebooks, Google NotebookLM, ChatGPT Projects, Claude Projects",
+    examples: "Microsoft Copilot Workspaces (formerly Copilot Notebooks), Google NotebookLM, ChatGPT Projects, Claude Projects",
     plainEnglish: "A dedicated folder where AI only reads the exact files you drop in.",
     whatWorksHere: [
       "Upload policies, SOPs, and clean data exports so AI cites your real sources.",
@@ -221,7 +241,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     feedbackLoop: "Update your brief or outline with the fixes you agree with; dismiss ones that don't fit your context.",
     relatedSkillSlug: "ai-council-validator",
     deepDiveTitle: "Why expert personas need explicit critique rubrics (Wharton study)",
-    deepDiveBody: "Research from Wharton Generative AI Labs ('Playing Pretend') found that simply telling AI to 'act as an expert' does not reliably improve factual accuracy by itself. Where expert lenses do help is sharpening framing, perspective, and critique—especially when paired with explicit rubrics (like MECE logic checks, citation audits, and our AI Council rule requiring at least two concrete objections per reviewer)."
+    deepDiveBody: "Research from Wharton Generative AI Labs ('Playing Pretend') found that simply telling AI to 'act as an expert' does not reliably improve factual accuracy by itself. The authors suggest personas may still help with perspective and tone, and recommend clear task instructions instead. That's why we pair expert lenses with explicit rubrics (like MECE logic checks, citation audits, and our AI Council rule requiring at least two concrete objections per reviewer)."
   },
   {
     stage: 5,
