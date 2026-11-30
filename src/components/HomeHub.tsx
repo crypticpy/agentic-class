@@ -184,12 +184,12 @@ export function HomeHub({ data }: HomeHubProps) {
 
                     <ul className="mt-4 space-y-1.5 text-xs text-[var(--ink-muted)]">
                       <li>1. Artifact vs. Real App (What Changes?)</li>
-                      <li>2. Your Web Browser or Your Own Computer?</li>
-                      <li>3. Save Points, Toolboxes &amp; Safe Practice Spaces</li>
+                      <li>2. Primary AI Tools First &amp; City IT Reality</li>
+                      <li>3. Version Control, GitHub, Azure DevOps &amp; Safety Gear</li>
                       <li>
                         4. Interactive Lab: Equipment Sign-Out &amp; Idea Board
                       </li>
-                      <li>5. Short App-Building Walkthrough Videos</li>
+                      <li>5. Setup Videos by Path (Gemini, Claude, ChatGPT, Replit &amp; Lovable)</li>
                     </ul>
                   </div>
 

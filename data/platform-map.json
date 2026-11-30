@@ -8,7 +8,7 @@
         "whereToFind": "Copilot Chat → + (attach) in the message box → upload a file from your device or OneDrive",
         "freeTier": "yes",
         "planNote": "Included with work accounts; free personal Copilot has daily upload limits",
-        "caveat": "Sign in with your work account first. Without the paid licence, Copilot only sees work files you upload yourself.",
+        "caveat": "Sign in with your work account first. Without the paid license, Copilot only sees work files you upload yourself.",
         "sourceUrl": "https://learn.microsoft.com/en-us/copilot/features",
         "verified": true
       },
@@ -85,8 +85,8 @@
         "name": "Projects (personal) and Workspaces (shared)",
         "whereToFind": "Microsoft Copilot → left menu → Projects → + → name it → Edit instructions",
         "freeTier": "no",
-        "planNote": "Projects need Microsoft 365 Copilot licence with Cowork; else use Workspaces",
-        "caveat": "Projects are private to you; Workspaces are for teams. Without the licence, use a Workspace instead.",
+        "planNote": "Projects need Microsoft 365 Copilot license with Cowork; else use Workspaces",
+        "caveat": "Projects are private to you; Workspaces are for teams. Without the license, use a Workspace instead.",
         "sourceUrl": "https://learn.microsoft.com/copilot/cowork/cowork-projects",
         "verified": true
       },
@@ -163,7 +163,7 @@
         "name": "Agents (Agent Builder); Skills in Cowork",
         "whereToFind": "Agents → Create agent. Licensed: Cowork → Plugins → Skills → Add → Upload skill",
         "freeTier": "limited",
-        "planNote": "Simple agents free with Copilot Chat; Cowork skills need Copilot licence",
+        "planNote": "Simple agents free with Copilot Chat; Cowork skills need Copilot license",
         "caveat": "SKILL.md upload works only in Cowork (.md, .zip, .skill, or OneDrive Cowork/skills folder). Others use an agent.",
         "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
         "verified": true
@@ -202,7 +202,7 @@
         "name": "Copilot Cowork",
         "whereToFind": "Microsoft Copilot (copilot.cloud.microsoft) → Cowork → describe the task",
         "freeTier": "no",
-        "planNote": "Microsoft 365 Copilot licence plus usage-based billing; personal preview with subscription",
+        "planNote": "Microsoft 365 Copilot license plus usage-based billing; personal preview with subscription",
         "caveat": "IT must switch it on and set a spending policy. It asks approval before sending emails or posts.",
         "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
         "verified": true
@@ -241,7 +241,7 @@
         "name": "Copilot in Excel",
         "whereToFind": "Open workbook in Excel → Copilot button on the Home ribbon → ask",
         "freeTier": "no",
-        "planNote": "Microsoft 365 Copilot licence (work) or Personal/Family with AI credits",
+        "planNote": "Microsoft 365 Copilot license (work) or Personal/Family with AI credits",
         "caveat": "Chat-only work accounts get no Copilot inside Excel; upload the file to Copilot Chat instead.",
         "sourceUrl": "https://learn.microsoft.com/en-us/copilot/features",
         "verified": true
@@ -281,7 +281,7 @@
         "whereToFind": "m365.cloud.microsoft/create → Design a poster → pick template → describe it",
         "freeTier": "limited",
         "planNote": "Work accounts included; personal needs Microsoft 365 subscription",
-        "caveat": "The Teams Designer bot was retired in 2026. Organization brand kits need the Premium licence.",
+        "caveat": "The Teams Designer bot was retired in 2026. Organization brand kits need the Premium license.",
         "sourceUrl": "https://support.microsoft.com/en-au/microsoft-365-copilot/get-started-with-create-in-the-microsoft-365-copilot-app",
         "verified": true
       },
@@ -319,26 +319,26 @@
         "name": "App skill in Copilot Cowork",
         "whereToFind": "Copilot → Cowork → describe the app you want → refine → publish to colleagues",
         "freeTier": "no",
-        "planNote": "Microsoft 365 Copilot licence; Frontier early-access programme",
+        "planNote": "Microsoft 365 Copilot license; Frontier early-access program",
         "caveat": "Most staff will not see it unless IT enrolled them. Power Apps and Copilot Studio are the IT-managed alternatives.",
         "sourceUrl": "https://support.microsoft.com/en-au/microsoft-365-copilot/build-apps-with-microsoft-365-copilot-frontier",
         "verified": true
       },
       "chatgpt": {
-        "name": "ChatGPT Sites",
-        "whereToFind": "ChatGPT web → Work → describe your 'website' or type @Sites → preview → deploy",
+        "name": "ChatGPT Sites & Codex",
+        "whereToFind": "ChatGPT web → Work → describe your 'website' or type @Sites → preview → deploy (or open Codex for multi-file projects)",
         "freeTier": "no",
         "planNote": "Plus, Pro, Business, Enterprise; not Free or Go",
-        "caveat": "New Sites are private until you change Share settings. Canvas-based mini apps from older videos are gone.",
+        "caveat": "New Sites are private until you change Share settings. Codex handles multi-file apps when you are ready to go further.",
         "sourceUrl": "https://help.openai.com/articles/20001339-creating-and-managing-chatgpt-sites",
         "verified": true
       },
       "claude": {
-        "name": "Artifacts",
-        "whereToFind": "Ask Claude to build the tool; find it later in Sidebar → Artifacts",
+        "name": "Artifacts & Claude Code",
+        "whereToFind": "Ask Claude to build the tool right in chat (find it later in Sidebar → Artifacts), or open Claude Code for multi-file apps",
         "freeTier": "yes",
-        "planNote": "All plans; Data and Sheets templates need Pro or higher",
-        "caveat": "Apps that call Claude use each user's own Claude account and limits. Artifacts start private to you.",
+        "planNote": "Artifacts on all plans; Claude Code needs a paid Claude plan",
+        "caveat": "Artifacts start private to you and are the easiest way to test a first prototype before moving to multi-file tools.",
         "sourceUrl": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
         "verified": true
       },

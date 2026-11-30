@@ -425,14 +425,24 @@ export const BUZZWORDS: BuzzwordEntry[] = [
     example: "A safety setting where an agent pauses for your click before editing files or sending messages."
   },
   {
+    term: "Version Control System (VCS)",
+    plainEnglish: "Organized Change History for Files",
+    example: "Software that records every change made to a project's files, who made it, and why, so you can undo mistakes or compare versions without naming folders 'final_v3_REAL'. Git is the most common version control system."
+  },
+  {
     term: "Git & GitHub",
-    plainEnglish: "Track Changes & Undo for Apps",
-    example: "Saves snapshots of your app before each AI edit so you can roll back safely if a change breaks something."
+    plainEnglish: "Save Points (Git) + Cloud Vault (GitHub)",
+    example: "Git saves snapshots ('commits') inside your project folder so you can rewind if an AI edit breaks something. GitHub is the online library where those saved projects live, back up, and connect to web hosts."
+  },
+  {
+    term: "Azure DevOps",
+    plainEnglish: "Microsoft's Enterprise Code & Project Hub",
+    example: "Microsoft's all-in-one platform (Boards, Repos, Pipelines) that many city governments and centralized IT departments use instead of public GitHub to store internal code, track work, and release approved agency apps."
   },
   {
     term: "Row-Level Security (RLS)",
     plainEnglish: "Per-Person Database Lock",
-    example: "Database rules ensuring logged-in people can only view or edit their own records—critical in AI-built apps."
+    example: "Database rules ensuring logged-in people can only view or edit their own records, which is critical in AI-built apps."
   },
   {
     term: "Virtual Environment (.venv / node_modules)",
@@ -441,12 +451,12 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   },
   {
     term: "Sandbox",
-    plainEnglish: "Safe Practice Room",
-    example: "An isolated cloud container or dedicated AI-Projects/ folder where AI can test code without touching your personal files or live work systems."
+    plainEnglish: "Safe Practice Space",
+    example: "An isolated online workspace or dedicated AI-Projects/ folder where AI can test code without touching your personal files or live work systems."
   },
   {
-    term: "Local vs. Cloud Session",
-    plainEnglish: "Your Laptop vs. Browser Workspace",
-    example: "Cloud sessions (Replit, Lovable, Codespaces) need zero installs; local tools (Cursor, Claude Code, Antigravity) keep files directly on your machine."
+    term: "Primary AI Tools vs. Hosted Builders",
+    plainEnglish: "Start Where You Chat, Host Later",
+    example: "Start your first prototype inside Claude (Artifacts / Claude Code), ChatGPT (Codex), or Gemini (Canvas). Explore hosted browser builders like Replit or Lovable on your own later when you want to practice hosting a live link or when a work laptop blocks local coding tools."
   }
 ];

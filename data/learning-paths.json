@@ -457,7 +457,7 @@
                 ],
                 "prerequisiteLessonId": "a-3-notebooks-setup",
                 "platformNotes": {
-                  "copilot": "Edit in Pages works in work Copilot Chat even without a Copilot licence, if you have OneDrive. On personal accounts it needs Microsoft 365 Personal, Family, Premium or Pro; free Copilot is not listed.",
+                  "copilot": "Edit in Pages works in work Copilot Chat even without a Copilot license, if you have OneDrive. On personal accounts it needs Microsoft 365 Personal, Family, Premium or Pro; free Copilot is not listed.",
                   "chatgpt": "Canvas was retired in 2026. Ask for the outline as a long draft; it appears as a writing block you can open full screen and edit. If you cannot edit it, paste it into Word and edit there.",
                   "claude": "Free plan includes artifacts. Turn on Settings > Capabilities > 'Create and edit files' first, then ask for the outline as an artifact.",
                   "gemini": "Canvas is free. Choose Add files > Canvas before sending the prompt, then edit the text in the Canvas panel."
@@ -1085,7 +1085,7 @@
                   "chatgpt": "Free accounts cannot create custom GPTs. Instead, make a Project, open ••• > Project settings > Instructions, and paste the checklist there so every chat in that project uses it.",
                   "claude": "Free plan includes Skills. Turn on Settings > Capabilities > Create and edit files. Put SKILL.md in a folder named monthly-data-checks, zip the folder, then Customize > Skills > + > Create skill > Upload a skill.",
                   "gemini": "Free personal accounts (18+) can save it under Customize > Skills > Create, or upload a SKILL.md. Gems are being replaced by Skills.",
-                  "copilot": "Free Copilot Chat cannot load a SKILL.md. Paste the checklist at the top of a new chat each month instead. Copilot in Excel custom skills need a paid licence."
+                  "copilot": "Free Copilot Chat cannot load a SKILL.md. Paste the checklist at the top of a new chat each month instead. Copilot in Excel custom skills need a paid license."
                 }
               }
             },
@@ -1103,7 +1103,7 @@
               "watchFor": [
                 "Notice the crown icon: it marks paid elements, so free users can pick templates without it.",
                 "Watch how she makes the title stand out with font and color; that's your top tier.",
-                "Use the centre guides to line things up, then do your 5-second glance test."
+                "Use the center guides to line things up, then do your 5-second glance test."
               ],
               "timestamps": [
                 {
@@ -1807,18 +1807,18 @@
     },
     {
       "id": "path-next-level-app",
-      "shortLabel": "Path D · Build & Ship Apps",
+      "shortLabel": "Path D · Build Your First App",
       "title": "Path D: From Idea to Working App",
       "levelLabel": "Ready to Build · Tiers 3–4",
-      "whoItsFor": "Curious staff who want to go beyond prompting and learn what it really takes to build, save, secure, debug, and publish a working small web app on their own.",
+      "whoItsFor": "Curious staff who want to go beyond chatting: start in the primary AI tool you already use (Gemini, Claude, or ChatGPT), learn version control (Git, GitHub & Azure DevOps), and optionally explore Replit or Lovable on your own with made-up data.",
       "recommendedForTiers": [
         "cowork-agents"
       ],
       "modules": [
         {
           "id": "path-d-core",
-          "title": "Module 1: Prompt-to-Prototype (3 Guided Lessons)",
-          "subtitle": "Go from a spreadsheet pain point to your first interactive app prototype safely using dummy data.",
+          "title": "Module 1: Start in Your Primary AI Tool (3 Guided Lessons)",
+          "subtitle": "Plan a 3-screen app on paper, build your first prototype inside Gemini, Claude, or ChatGPT, and understand project folders before trying outside builders.",
           "defaultOpen": true,
           "lessons": [
             {
@@ -1931,114 +1931,91 @@
                   "saved-checklist"
                 ],
                 "platformNotes": {
-                  "copilot": "With a Microsoft 365 Copilot licence, Cowork's built-in App skill can build apps inside Microsoft 365. Write this plan first either way; it becomes the description you give the builder."
+                  "copilot": "With a Microsoft 365 Copilot license, Cowork's built-in App skill can build apps inside Microsoft 365. Write this plan first either way; it becomes the description you give the builder."
                 }
               }
             },
             {
-              "id": "d-2-lovable-build",
+              "id": "d-2-primary-tool-build",
               "stepNumber": 2,
-              "resourceId": "james-nocode-lovable",
-              "watchMinutes": 22,
+              "resourceId": "gemini-canvas-app",
+              "watchMinutes": 11,
               "practiceMinutes": 20,
               "safetyLevel": "green",
-              "tryExercise": "Paste your Mini-App Spec starter prompt into Lovable using ONLY fake/dummy data and test adding, filtering, and editing one record.",
-              "takeawayCheck": "You built a clickable prototype from a structured spec—not a vague 1-sentence wish.",
+              "tryExercise": "Paste your Lesson 1 starter prompt into Gemini Canvas, Claude (Artifacts or Claude Code), or ChatGPT (previews or Codex) using made-up data only, and test adding, filtering, and editing one item.",
+              "takeawayCheck": "You built a clickable prototype right inside a primary AI tool you already know—without needing a separate app builder on day one.",
               "linkedSkillSlug": "mini-app-spec",
+              "bridgingLine": "You don't need to start in Replit or Lovable. Watch how a structured plain-English prompt builds a full interactive app right inside Gemini's main Canvas panel—and use the same steps in Claude or ChatGPT.",
               "watchFor": [
-                "The build prompt uses Plan mode and says what NOT to build ('no logins'), then he approves the plan.",
-                "Every change is saved in history with a revert button, so a bad edit is easy to undo.",
-                "Before publishing he runs the free deep security scan and reads what it flags about who can see data."
+                "Turning on Canvas (or Claude Artifacts) puts a live clickable preview right beside your chat.",
+                "Starting with a clear, scoped prompt keeps the app focused on your 3 screens instead of bloated extras.",
+                "Browser local storage keeps your practice entries around between refreshes without setting up a database."
               ],
-              "timestamps": [
-                {
-                  "label": "History and drafts (undoing a bad change)",
-                  "start": "09:42"
-                },
-                {
-                  "label": "Part 3: build a real app (Plan-mode prompt at 12:38)",
-                  "start": "11:52"
-                },
-                {
-                  "label": "Add a feature: one clear request, then check it",
-                  "start": "19:58"
-                },
-                {
-                  "label": "Run a security scan",
-                  "start": "22:58"
-                }
-              ],
-              "skipNote": "00:41–03:41 (company background and dashboard tour) and 24:34–end (publishing and custom domains) can be skipped for this exercise.",
               "practiceFileIds": [
                 "equipment-checkout-log"
               ],
               "selfCheck": [
                 {
-                  "question": "You are trying an AI app builder like Lovable to make an equipment sign-out tracker. What information do you give it?",
+                  "question": "You want to build your very first clickable equipment sign-out prototype. Where is the easiest place to start?",
                   "options": [
-                    "Invented rows like 'Soccer Ball 07, signed out by Test User'",
-                    "Real staff names, since it is only a practice version",
-                    "Last month's real log with the phone numbers deleted"
+                    "Inside a primary AI tool you already use (Gemini Canvas, Claude, or ChatGPT) with made-up data",
+                    "Setting up a full cloud database and custom domain name before testing any screens",
+                    "Uploading your department's real HR roster into a free outside app builder"
                   ],
                   "correctIndex": 0,
-                  "explanation": "Outside app builders are for Green, made-up data. Real names and records stay out until the tool is approved and checked, even for a quick test."
+                  "explanation": "Starting in Gemini Canvas, Claude, or ChatGPT removes setup friction so you can test your layout and user flow right away using safe, made-up (Green) data."
                 },
                 {
-                  "question": "Your tracker seems to work. What is a sensible test before showing it to your supervisor?",
+                  "question": "Your prototype works in the chat preview. What should you test before showing it to your supervisor?",
                   "options": [
-                    "Add, find and change one entry, then close and reopen it",
-                    "Click around the first screen to see that it looks right",
-                    "Ask the AI whether the tool has any problems left"
+                    "Glance at the homepage colors and close the tab",
+                    "Add, filter, and edit a made-up item, then check whether it stays saved after reloading",
+                    "Ask the AI to add logins, email alerts, and three new reports before anyone tests it"
                   ],
-                  "correctIndex": 0,
-                  "explanation": "Trying the everyday actions yourself shows whether the tool really works. Closing and reopening it tells you whether entries are actually saved or quietly disappear."
+                  "correctIndex": 1,
+                  "explanation": "Clicking through the real workflow—and testing a reload—shows whether your prototype actually behaves the way staff expect."
                 }
               ],
               "guide": {
-                "goal": "By the end you will have a clickable equipment sign-out prototype, built from your plan, with adding, filtering and editing tested.",
+                "goal": "By the end you will have a clickable 3-screen equipment sign-out prototype running right inside Gemini, Claude, or ChatGPT, tested with made-up data.",
                 "youNeed": [
-                  "Your saved plan from Lesson 1",
-                  "Free Lovable account (lovable.dev): 5 build credits a day, at most 30 a month. Use a personal account and made-up data unless IT has approved it",
-                  "Work laptop blocks it? Use the watch-and-decide version under 'Stuck'",
+                  "Your saved 1-page plan from Lesson 1",
+                  "One primary AI tool you already use: Gemini (Canvas), Claude (Artifacts or Claude Code), ChatGPT (previews or Codex), or Copilot Studio if IT provides it",
+                  "Made-up (Green) sample data only",
                   "About 20 minutes"
                 ],
                 "steps": [
                   {
-                    "title": "Sign up and paste your build prompt",
-                    "detail": "Go to lovable.dev and sign up with a personal email. Copy only the starter build prompt from your Lesson 1 plan, paste it into the large box on the home screen, add the lines below, and send.",
-                    "prompt": "Use only made-up data. Store records in this browser for the practice version: no logins, no database, no emails. Keep to the 3 screens in my plan.",
-                    "expect": "After a minute or two, a working preview of your app appears beside the chat."
+                    "title": "Open your primary AI tool and turn on its app panel",
+                    "detail": "In Gemini, click Tools under the prompt box and select Canvas (it builds working apps right inside the main panel). In Claude, start a normal chat with Artifacts enabled (or open Claude Code if you have it). In ChatGPT, start a chat or open Codex if available on your plan.",
+                    "expect": "A clean workspace ready for your starter build prompt—no new builder account needed."
                   },
                   {
-                    "title": "Check the build against your plan",
-                    "detail": "Look at the preview. Does it have only your three screens? If you see a login page or extra features, ask for one removal at a time with the prompt below.",
-                    "prompt": "Remove [the extra feature]. Keep only the 'what is out' list, the sign-out and return form, and the loan details page, as in my plan.",
-                    "expect": "A preview with your three screens and a few made-up equipment items."
+                    "title": "Paste your starter build prompt with strict boundaries",
+                    "detail": "Copy only the starter build prompt from your Lesson 1 plan, paste it in, add the guardrails below, and press Enter.",
+                    "prompt": "Build this as a single interactive web prototype using ONLY made-up sample data. Save entries in browser local storage so they stay on this device. No logins, no backend database, and no email alerts. Stick strictly to the 3 screens in my plan.",
+                    "expect": "A live, clickable preview appears right beside your chat showing your equipment list and buttons."
                   },
                   {
-                    "title": "Test add, filter and edit",
-                    "detail": "In the preview, add one fake loan, such as 'Projector, Alex M.'. Filter the list to show only items still out. Then edit your loan's due date. Note anything that did not work.",
-                    "expect": "Your new loan appears, the filter hides returned items, and your edit stays."
+                    "title": "Test the three everyday actions",
+                    "detail": "Click through the preview like a front-desk colleague: sign out one made-up item (for example, 'Projector Kit A, Alex M.'), filter the list to show only checked-out items, and mark one item returned. Ask for one small fix at a time if anything looks off.",
+                    "expect": "Each click updates the screen cleanly, without extra tabs or login walls you didn't ask for."
                   },
                   {
-                    "title": "Refresh and note where data lives",
-                    "detail": "Reload the page. If your loan is still there, it is saved in this browser only, so teammates would not see it. Write that under your plan; Lesson 5 decides where real records should live.",
-                    "expect": "Your loan survives the reload on this computer. If it vanished, see 'Stuck'."
+                    "title": "Decide what you want to do next",
+                    "detail": "Write one sentence under your Lesson 1 plan: 'My prototype works as a clickable demo for IT / leadership.' If you want to explore hosting a live practice link on your own (or learn multi-file projects when your work laptop blocks installs), continue to Module 2 for step-by-step Replit or Lovable setup guides.",
+                    "expect": "A tested prototype you can demo—and a clear choice on whether to stop here or explore hosting in Module 2."
                   }
                 ],
-                "whyItMatters": "You turned a written plan into something clickable and tested it the way a colleague would use it. Lesson 3 looks inside the project folder you have made, and Lesson 4 saves this working version so you can always return to it.",
+                "whyItMatters": "You proved you can turn a workplace pain point into a clickable prototype using the AI tool already in front of you. For many city projects, showing IT or your supervisor a prototype like this is already the biggest win.",
                 "stuck": [
                   {
-                    "problem": "My work laptop blocks Lovable, or I can't sign up.",
-                    "fix": "Watch 11:52 to 22:58 instead. Then write three lines: what he built first, what his prompt said not to build, and one risk the security scan found."
+                    "problem": "My chat tool gave me code text instead of a clickable preview.",
+                    "fix": "In Gemini, make sure Canvas is toggled on under Tools. In Claude, check Settings > Capabilities and ensure Artifacts is enabled. In ChatGPT, ask: 'Render this as a live interactive preview I can click through.'"
                   },
                   {
-                    "problem": "My test loan disappears when I reload.",
-                    "fix": "Send: 'Save records in this browser's local storage so they survive a reload. No database.' That costs about one credit."
-                  },
-                  {
-                    "problem": "Lovable says I am out of credits.",
-                    "fix": "Stop for today; your work is saved, and credits come back the next day. Send one change per message, and use Chat mode, not Plan mode, to ask questions."
+                    "problem": "My city work account disables previews or Canvas.",
+                    "fix": "Try the exact same steps on a personal account at home using our made-up (Green) sample file, or jump to Module 2 to explore Replit or Lovable on a personal computer."
                   }
                 ],
                 "capabilities": [
@@ -2046,10 +2023,10 @@
                 ],
                 "prerequisiteLessonId": "d-1-copilot-apps",
                 "platformNotes": {
-                  "copilot": "With a Microsoft 365 Copilot licence, Cowork's App skill can build this inside Microsoft 365 using the same starter prompt. Lessons 3, 4 and 8 then work differently; choose Lovable if unsure.",
-                  "chatgpt": "This path uses Lovable for every build step, whatever chat tool you use. ChatGPT can make a quick preview of a small tool, but cannot do Lessons 3, 4, 7 or 8.",
-                  "claude": "This path uses Lovable for every build step, whatever chat tool you use. Claude can make a quick preview of a small tool, but cannot do Lessons 3, 4, 7 or 8.",
-                  "gemini": "This path uses Lovable for every build step, whatever chat tool you use. Gemini can make a quick preview of a small tool, but cannot do Lessons 3, 4, 7 or 8."
+                  "gemini": "Turn on Canvas from the Tools menu under the prompt box. Gemini builds and previews your app right in the main panel.",
+                  "claude": "Claude Artifacts previews interactive apps right beside your chat. When you are ready for multi-file projects on a personal computer, Claude Code builds directly in a local folder.",
+                  "chatgpt": "ChatGPT can build interactive prototypes in chat, and ChatGPT Codex (on paid plans) works across multi-file app folders when you are ready to go further.",
+                  "copilot": "With a Microsoft 365 Copilot license, Copilot Studio or Power Apps can turn your same Lesson 1 spec into an internal app inside your agency's Microsoft 365 boundary."
                 }
               }
             },
@@ -2060,8 +2037,8 @@
               "watchMinutes": 45,
               "practiceMinutes": 15,
               "safetyLevel": "green",
-              "tryExercise": "Connect your prototype to GitHub, open its file list, and ask the AI to explain what each top-level folder does in plain English.",
-              "takeawayCheck": "Project folders, preview links, and small scoped edits feel approachable rather than mysterious.",
+              "tryExercise": "Look at a real app's file list (either in Build an App Screen 4 or in your own workspace) and ask AI to explain what each top-level folder does in plain English—plus note what version control (Git, GitHub, Azure DevOps) does.",
+              "takeawayCheck": "Project folders, preview links, version control, and work-laptop boundaries feel clear rather than mysterious.",
               "watchFor": [
                 "The file list on the left is just your project folder; the AI can create and move files there.",
                 "Asking the AI to 'run this locally' gives you a private preview link (localhost) to click and test.",
@@ -2109,66 +2086,273 @@
                 }
               ],
               "guide": {
-                "goal": "By the end you will have seen your prototype's project folder and written a plain-English note on what each top-level item does.",
+                "goal": "By the end you will understand how a multi-file app folder is organized, how GitHub and Azure DevOps fit in, and whether your laptop allows local coding tools.",
                 "youNeed": [
-                  "Your Lovable prototype from Lesson 2",
-                  "A free GitHub account (github.com), personal, kept for practice projects only. Lessons 4 and 8 use it too",
-                  "No install needed; Cursor, shown in the video, is optional",
+                  "Your Lesson 2 prototype or Build an App Screen 4 (interactive file explorer)",
+                  "Any free AI chat",
+                  "No install needed—Cursor (shown in the video) is optional and best on a personal computer",
                   "About 15 minutes"
                 ],
                 "steps": [
                   {
-                    "title": "Connect your project to GitHub",
-                    "detail": "In Lovable, open Project settings, then Git, then GitHub (or click + next to the chat box, then Project, then GitHub). Click Connect, sign in to GitHub, and click Install & Authorize.",
-                    "expect": "Lovable says it has created a new private repository (your project folder on GitHub) and that it is in sync."
+                    "title": "Inspect a real project folder layout",
+                    "detail": "Open Build an App > Screen 4 (Example App Lab) and click through the 6 files in Team Equipment Sign-Out—or, if you used Claude Code, Codex, or a hosted builder, look at your own project's file list.",
+                    "expect": "Familiar top-level items such as Project_Brief.md, package.json, node_modules/, .gitignore, data/, and src/."
                   },
                   {
-                    "title": "Open the file list on GitHub",
-                    "detail": "Go to github.com and click your new repository in the list on the left. The list of files and folders in the middle is your project folder, the same thing Cursor shows in its left panel.",
-                    "expect": "Folders such as src and public, and files such as package.json and README.md."
+                    "title": "Ask AI to translate unfamiliar filenames",
+                    "detail": "Copy those top-level file and folder names into any AI chat with the prompt below so nothing feels like a black box.",
+                    "prompt": "I'm not a developer. These are the top-level files and folders in a small web app project: [paste names]. In one plain-English sentence each, say what it is for, and mark which ones I should never edit by hand.",
+                    "expect": "One clear sentence per item (for example, 'src holds your screens' and 'package.json lists the add-ons the app needs')."
                   },
                   {
-                    "title": "Ask the AI to explain each item",
-                    "detail": "Copy the names from that list. Paste them into any AI chat, or Lovable's Chat mode (which changes nothing), with the prompt below.",
-                    "prompt": "I'm not a developer. These are the top-level files and folders in my small web app project: [paste names]. In one plain-English sentence each, say what it is for, and mark which ones I should never edit by hand.",
-                    "expect": "One sentence per item, for example 'src holds your screens' and 'package.json lists the add-ons the app needs'."
-                  },
-                  {
-                    "title": "Save your folder notes",
-                    "detail": "Paste the explanations under your plan in the same document. Note that Lovable's preview is your private preview, like the localhost link in the video. Build an App, Screen 4 shows a similar project folder; your names will differ slightly, because Lovable uses a different starter kit.",
-                    "expect": "One document holding your plan and a short guide to your project folder."
+                    "title": "Note the version-control and City IT check",
+                    "detail": "Write three quick notes under your plan: (1) Git saves snapshots inside your folder, GitHub is the online vault for personal practice, and many City IT teams use Microsoft Azure DevOps for official city apps; (2) Managed city laptops often block local coding installs; (3) To explore hosting on your own, use Module 2 (Replit or Lovable) with made-up data.",
+                    "expect": "A clear mental map of project folders, version control, and your next step."
                   }
                 ],
-                "whyItMatters": "Project folders, file lists and preview links now feel familiar instead of mysterious. GitHub is also where Lesson 4 saves named Save Points and where Lesson 8 publishes from, so this setup carries you through Path D.",
+                "whyItMatters": "Multi-file app folders and version-control terms now make plain sense instead of feeling intimidating. From here, you can optionally explore Replit or Lovable in Module 2, or jump straight to Module 3 for Git, data storage, and safety checks.",
                 "stuck": [
                   {
-                    "problem": "I can't make a GitHub account, or it's blocked at work.",
-                    "fix": "In Lovable's Chat mode, send: 'List this project's top-level files and folders and explain each in one plain sentence.' Lesson 4 then uses Lovable's History alone."
+                    "problem": "My city work laptop blocks installing Cursor, Claude Code, or Node.js.",
+                    "fix": "That is completely normal on managed municipal laptops. Do not try to bypass IT blocks—either explore Replit or Lovable in a browser (Module 2) with made-up data, or try local tools on a personal computer at home."
                   },
                   {
-                    "problem": "GitHub asks: All repositories or Only select repositories?",
-                    "fix": "On a practice-only account, All repositories is simplest, because Lovable needs to create a new repository for you."
-                  },
-                  {
-                    "problem": "I could not build a prototype in Lesson 2 (Lovable blocked).",
-                    "fix": "Watch this lesson's video at the times listed, then write three lines in your plan: what the presenter clicked, what could go wrong, and what you would ask IT before trying it. Try the hands-on steps later on a personal computer with made-up data, or ask IT which approved builder you may use."
+                    "problem": "I don't know whether my city IT team uses GitHub or Azure DevOps.",
+                    "fix": "You don't need to know yet! If you ever share a prototype with IT, you can ask: 'If we ever turn this into a real city tool, would it live in Power Apps, Microsoft Lists, or Azure DevOps?'"
                   }
                 ],
                 "capabilities": [],
-                "prerequisiteLessonId": "d-2-lovable-build"
+                "prerequisiteLessonId": "d-2-primary-tool-build"
+              }
+            }
+          ]
+        },
+        {
+          "id": "path-d-hosted-practice",
+          "title": "Module 2: Optional Hosting Practice — Set Up Replit or Lovable (2 Paths)",
+          "subtitle": "Ready to host a live practice link on your own, or build something bigger when a city work laptop blocks local tools? Pick Replit OR Lovable below. Explore on your own with made-up (Green) data—these usually won't host official city apps.",
+          "defaultOpen": false,
+          "lessons": [
+            {
+              "id": "d-2-lovable-build",
+              "stepNumber": 4,
+              "resourceId": "james-nocode-lovable",
+              "watchMinutes": 22,
+              "practiceMinutes": 20,
+              "safetyLevel": "green",
+              "tryExercise": "Optional Lovable path: set up a free personal Lovable account, paste your Lesson 1 starter prompt using made-up data only, and test adding, filtering, editing, and checking History.",
+              "takeawayCheck": "You know how to set up Lovable properly, keep version 1 scoped with Plan mode, and undo edits in History—for personal learning and practice hosting.",
+              "linkedSkillSlug": "mini-app-spec",
+              "bridgingLine": "Choose this lesson if you want to explore Lovable as your hosted practice builder. Treat it as a personal learning sandbox with made-up data, not an official city hosting platform.",
+              "watchFor": [
+                "The build prompt uses Plan mode and says what NOT to build ('no logins'), then he approves the plan.",
+                "Every change is saved in History with a Revert button, so a bad edit is easy to undo.",
+                "Before publishing he runs the free security scan and reads what it flags about who can see data."
+              ],
+              "timestamps": [
+                {
+                  "label": "History and drafts (undoing a bad change)",
+                  "start": "09:42"
+                },
+                {
+                  "label": "Build an app (Plan-mode prompt at 12:38)",
+                  "start": "11:52"
+                },
+                {
+                  "label": "Add a feature: one clear request, then check it",
+                  "start": "19:58"
+                },
+                {
+                  "label": "Run a security scan",
+                  "start": "22:58"
+                }
+              ],
+              "skipNote": "00:41–03:41 (company background and dashboard tour) and 24:34–end (custom domains) can be skipped for this exercise.",
+              "practiceFileIds": [
+                "equipment-checkout-log"
+              ],
+              "selfCheck": [
+                {
+                  "question": "You are exploring Lovable on your own to build an equipment sign-out practice app. What data should you put in it?",
+                  "options": [
+                    "Made-up sample rows like 'Projector Kit A, signed out by Alex M.'",
+                    "Real staff names, since it is only a practice version",
+                    "Last month's real city log with the phone numbers deleted"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Personal browser builders like Lovable are strictly for made-up (Green) data. Real employee or resident records stay inside IT-approved city systems."
+                },
+                {
+                  "question": "Your Lovable practice app works well. Can you ask centralized City IT to just move your Lovable account into production for the whole city?",
+                  "options": [
+                    "Yes, IT can always adopt any personal web app overnight",
+                    "Probably not—use it as a personal learning project and visual prototype to discuss official options with IT",
+                    "Only if you remove the login screen first"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Centralized City IT has to manage security, accessibility, public records, sign-in, and long-term support. A personal Lovable prototype is a great way to learn and show what your team needs, even when IT builds the official tool elsewhere."
+                }
+              ],
+              "guide": {
+                "goal": "By the end you will have set up Lovable properly on a personal account, built your 3-screen practice app from your Lesson 1 plan, and tested History and Chat mode.",
+                "youNeed": [
+                  "Your saved plan from Lesson 1",
+                  "Free personal Lovable account (lovable.dev): daily and monthly credit limits apply. Personal exploration only, made-up data only",
+                  "Work laptop blocks it? Try from a personal computer at home, or use the watch-and-note option under 'If you get stuck'",
+                  "About 20 minutes"
+                ],
+                "steps": [
+                  {
+                    "title": "Create a personal account and switch on Plan mode",
+                    "detail": "Go to lovable.dev and sign up with a personal email (not your city email, unless IT explicitly approves it). Before sending your first prompt, notice the toggle between Chat/Plan mode (talks without spending credits changing files) and Build mode.",
+                    "expect": "You are signed in on a clean home screen and know how to ask questions without burning build credits."
+                  },
+                  {
+                    "title": "Paste your Lesson 1 starter prompt with strict guardrails",
+                    "detail": "Copy only the starter build prompt from your Lesson 1 plan, paste it into the box, add the lines below, and send.",
+                    "prompt": "Use only made-up data. Store records in this browser for the practice version: no logins, no database, no emails. Keep strictly to the 3 screens in my plan.",
+                    "expect": "After a minute or two, a live preview of your 3-screen app appears beside the chat."
+                  },
+                  {
+                    "title": "Test add, filter, edit, and reload",
+                    "detail": "Add one made-up loan ('Projector Kit A, Alex M.'), filter the list to show only checked-out items, edit the due date, and reload the browser tab to see if your test entry stayed saved in browser storage.",
+                    "expect": "Your new entry stays visible after reloading on this browser."
+                  },
+                  {
+                    "title": "Bookmark your working version in History (and optional GitHub sync)",
+                    "detail": "Open History in the top bar and click the bookmark icon on your working version—this is your Save Point. If you also want to practice GitHub backups for Module 3, open Project Settings > Git > GitHub and connect a personal practice-only GitHub account.",
+                    "expect": "Your working version is bookmarked in History so you can revert any future mistake in one click."
+                  }
+                ],
+                "whyItMatters": "You set up Lovable cleanly without letting it invent logins or databases you didn't ask for, and you know how to protect your work with History bookmarks before trying bigger edits.",
+                "stuck": [
+                  {
+                    "problem": "My city work laptop blocks Lovable.",
+                    "fix": "That is common on municipal networks. Watch 11:52 to 22:58 to learn the workflow, or try the hands-on steps from a personal laptop at home with made-up data."
+                  },
+                  {
+                    "problem": "My test loan disappears when I reload.",
+                    "fix": "Send: 'Save records in this browser's local storage so they survive a reload. No database.'"
+                  },
+                  {
+                    "problem": "Lovable says I am out of daily credits.",
+                    "fix": "Stop for today; your work is saved and credits reset tomorrow. Use Chat mode to plan changes before spending a build credit."
+                  }
+                ],
+                "capabilities": [
+                  "small-app"
+                ],
+                "prerequisiteLessonId": "d-2-primary-tool-build",
+                "platformNotes": {
+                  "copilot": "If your agency provides Microsoft 365 Copilot Cowork or Power Apps, you can build an internal work version there instead of using Lovable."
+                }
+              }
+            },
+            {
+              "id": "d-10-replit-setup",
+              "stepNumber": 5,
+              "resourceId": "mikey-replit-2026",
+              "watchMinutes": 16,
+              "practiceMinutes": 20,
+              "safetyLevel": "green",
+              "tryExercise": "Optional Replit path: set up a free personal Replit account, use Replit Agent's Plan step with your Lesson 1 prompt and made-up data, test the live Preview, and explore Checkpoints.",
+              "takeawayCheck": "You know how to set up Replit safely for personal learning, review the Agent's plan before it builds, inspect project files, and publish a practice link with Green data only.",
+              "linkedSkillSlug": "mini-app-spec",
+              "bridgingLine": "Choose this lesson if you want to explore Replit as your hosted practice builder—especially helpful if your city laptop blocks local coding tools and you want to see real files, previews, and hosting in one browser tab.",
+              "watchFor": [
+                "Replit Agent proposes an app plan before building—review and trim extra features before approving.",
+                "The Preview pane lets you click every button live while the Files panel shows the real folder behind the scenes.",
+                "Checkpoints act as automatic Save Points so you can roll back if a later change breaks something."
+              ],
+              "practiceFileIds": [
+                "equipment-checkout-log"
+              ],
+              "selfCheck": [
+                {
+                  "question": "Before clicking 'Approve plan' in Replit Agent, what is the smartest thing to check?",
+                  "options": [
+                    "That the plan sticks to your 3 screens, uses made-up data only, and skips logins or databases you didn't ask for",
+                    "That the Agent added as many extra features as possible",
+                    "Nothing—always approve immediately so it builds faster"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Trimming unwanted logins, databases, or extra dashboards during the Plan step keeps your practice app clean, fast, and easy to understand."
+                },
+                {
+                  "question": "Why might a city professional choose Replit for personal learning even though it won't host an official city app?",
+                  "options": [
+                    "Because Replit automatically connects to city payroll and HR systems",
+                    "Because it runs in a browser sandbox with nothing to install—useful when a managed work laptop blocks local developer tools",
+                    "Because Replit replaces Microsoft 365 and Azure DevOps for city IT"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Replit is a great browser-based sandbox for learning how multi-file apps, previews, checkpoints, and hosting work—strictly with made-up (Green) data."
+                }
+              ],
+              "guide": {
+                "goal": "By the end you will have set up a personal Replit workspace, built your 3-screen practice app from your Lesson 1 plan, tested the Preview, and located Checkpoints and Publish.",
+                "youNeed": [
+                  "Your saved plan from Lesson 1",
+                  "Free personal Replit account (replit.com) using a personal email—made-up (Green) data only",
+                  "Work laptop blocks Replit? Try from a personal computer at home, or watch the video and take notes",
+                  "About 20 minutes"
+                ],
+                "steps": [
+                  {
+                    "title": "Create a personal Replit account and start a Web App",
+                    "detail": "Go to replit.com and sign up with a personal email. Click Create App (or start directly in the Replit Agent box on the home screen). Treat this account strictly as a personal learning space with zero real city records.",
+                    "expect": "A clean prompt box ready to plan your practice app."
+                  },
+                  {
+                    "title": "Paste your Lesson 1 prompt and review the Agent's plan",
+                    "detail": "Paste only the starter build prompt from Lesson 1, add the guardrails below, and send. When Replit Agent replies with a proposed plan, read it carefully—uncheck or ask it to remove logins, email alerts, or extra databases before clicking Approve & Start.",
+                    "prompt": "Build this as a simple practice web app using ONLY made-up sample data. Save entries in browser local storage so they stay after reload. No logins, no backend database, no secrets. Keep strictly to the 3 screens in my plan.",
+                    "expect": "Replit Agent builds the files, installs packages in its own sandbox, and opens a live Preview tab."
+                  },
+                  {
+                    "title": "Test your 3 screens and glance at the Files panel",
+                    "detail": "In the Preview pane, add one made-up loan ('Projector Kit A, Alex M.'), filter for checked-out items, and mark one returned. Then open the Files panel on the left and ask Replit's chat to explain the main folders in 1 sentence each.",
+                    "expect": "All three clicks work in the Preview, and the Files panel feels familiar."
+                  },
+                  {
+                    "title": "Locate Checkpoints (Save Points) and optional practice Publish",
+                    "detail": "Look at the Agent timeline for the Rollback / Checkpoint option—that is your safety net before big edits. When you want to test how hosting works, click Publish (top right) to see how a shareable .replit.app practice link works—and remember to unpublish or delete it once you finish practicing.",
+                    "expect": "You know how to roll back a bad change and understand what publishing a live link involves."
+                  }
+                ],
+                "whyItMatters": "You now know how to set up and steer Replit cleanly on your own—a practical browser sandbox whenever you want to practice multi-file apps or hosting without installing developer tools on your laptop.",
+                "stuck": [
+                  {
+                    "problem": "My city work laptop blocks replit.com.",
+                    "fix": "That is normal on managed networks. Watch the 16-minute walkthrough to see the full workflow, and try the hands-on build on a personal laptop at home with made-up data."
+                  },
+                  {
+                    "problem": "Replit asks me to upgrade or says my free agent allowance is used up.",
+                    "fix": "Free tiers limit how many Agent steps you can run. Keep your initial prompt clear and scoped to 3 screens, and use your primary AI tool (Lesson 2) to refine ideas before sending changes to Replit."
+                  },
+                  {
+                    "problem": "The Preview shows an error screen.",
+                    "fix": "Copy the exact red error text from the Preview or Console pane and tell Replit Agent: 'Explain this error in plain English and propose the smallest fix before editing.'"
+                  }
+                ],
+                "capabilities": [
+                  "small-app"
+                ],
+                "prerequisiteLessonId": "d-2-primary-tool-build"
               }
             }
           ]
         },
         {
           "id": "path-d-shipping",
-          "title": "Module 2: Launching & Maintaining Your App (6 Essentials)",
-          "subtitle": "The real-world skills that separate a fragile demo from a safe, shareable working app.",
+          "title": "Module 3: Version Control, Data, Security & City IT Checks (6 Essentials)",
+          "subtitle": "The practical habits that separate a fragile demo from a safe, maintainable project—and help you partner smoothly with City IT.",
           "defaultOpen": false,
           "lessons": [
             {
               "id": "d-4-git-checkpoints",
-              "stepNumber": 4,
+              "stepNumber": 6,
               "resourceId": "kobina-git-12min",
               "watchMinutes": 12,
               "practiceMinutes": 15,
@@ -2257,7 +2441,7 @@
                     "expect": "A list of saves that includes 'working v1'. Lovable's own saves appear around it."
                   }
                 ],
-                "whyItMatters": "You built the habit of saving a named Save Point before any big AI edit, so a bad change costs seconds, not an afternoon. You will take one before every risky step in Lessons 6 to 8.",
+                "whyItMatters": "You built the habit of saving a named Save Point before any big AI edit, so a bad change costs seconds, not an afternoon. Remember: Git tracks Save Points in your folder, GitHub is the cloud vault for personal practice, and many City IT teams use Microsoft Azure DevOps for official city code.",
                 "stuck": [
                   {
                     "problem": "The Revert button is greyed out.",
@@ -2278,7 +2462,7 @@
             },
             {
               "id": "d-5-supabase-data",
-              "stepNumber": 5,
+              "stepNumber": 7,
               "resourceId": "mikey-supabase-2026",
               "watchMinutes": 20,
               "practiceMinutes": 10,
@@ -2380,7 +2564,7 @@
             },
             {
               "id": "d-6-vibe-security",
-              "stepNumber": 6,
+              "stepNumber": 8,
               "resourceId": "siteground-vibecoding-security",
               "watchMinutes": 12,
               "practiceMinutes": 15,
@@ -2490,7 +2674,7 @@
             },
             {
               "id": "d-7-debugging-ai",
-              "stepNumber": 7,
+              "stepNumber": 9,
               "resourceId": "bgp-fix-bugs-app-builders",
               "watchMinutes": 13,
               "practiceMinutes": 15,
@@ -2554,7 +2738,7 @@
                   {
                     "title": "Add a harmless practice error",
                     "detail": "You need an error to practice on, so make a safe one. In Lovable, send the prompt below.",
-                    "prompt": "For practice only, add a small button labelled 'Test error'. When clicked, it should throw a harmless error saying 'Practice error: test button clicked'. Change nothing else.",
+                    "prompt": "For practice only, add a small button labeled 'Test error'. When clicked, it should throw a harmless error saying 'Practice error: test button clicked'. Change nothing else.",
                     "expect": "A 'Test error' button appears in your app."
                   },
                   {
@@ -2600,7 +2784,7 @@
             },
             {
               "id": "d-8-deploy-vercel",
-              "stepNumber": 8,
+              "stepNumber": 10,
               "resourceId": "ojay-vercel-deploy",
               "watchMinutes": 6,
               "practiceMinutes": 15,
@@ -2694,7 +2878,7 @@
                     "expect": "The .vercel.app link no longer opens."
                   }
                 ],
-                "whyItMatters": "You published a checked prototype the safe way: GitHub holds your Save Points, and Vercel is the shop window. Because anyone with the link can open it, Lesson 6's checks matter every time. Lesson 9 asks whether you needed an app at all.",
+                "whyItMatters": "You published a checked practice prototype safely: GitHub holds your Save Points, and Vercel is the shop window. For official city apps, centralized IT usually cannot host a personal prototype directly—they manage governance, security, accessibility, and ongoing support through platforms like Microsoft 365 or Azure DevOps. Use your prototype to align with IT, and check Lesson 11 to see if a simple automation beats an app altogether.",
                 "stuck": [
                   {
                     "problem": "My repository doesn't show up in Vercel's list.",
@@ -2722,7 +2906,7 @@
             },
             {
               "id": "d-9-automate-instead",
-              "stepNumber": 9,
+              "stepNumber": 11,
               "resourceId": "stratvert-power-automate",
               "watchMinutes": 17,
               "practiceMinutes": 15,
@@ -2816,7 +3000,7 @@
                 "stuck": [
                   {
                     "problem": "I can't find Power Automate at work.",
-                    "fix": "Your licence or IT settings may not include it. Do Steps 1 to 3 and 5; the decision is the exercise. Ask IT whether Forms and Power Automate are approved."
+                    "fix": "Your license or IT settings may not include it. Do Steps 1 to 3 and 5; the decision is the exercise. Ask IT whether Forms and Power Automate are approved."
                   },
                   {
                     "problem": "The video's screens look different from mine.",

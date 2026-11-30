@@ -48,31 +48,31 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
     },
     {
       stepNumber: 3,
-      title: "Compare with a real example, then build a quick prototype",
+      title: "Compare with a real example, then build your first prototype",
       whatThisMeans:
-        "Before opening Copilot Studio, Power Apps, or Lovable, glance at our worked example below so you know what a solid spec looks like. Then paste only the starter build prompt from Step 2 into your builder.",
+        "You do not need to start in a separate developer tool like Lovable or Replit. Look at our worked example below first, then paste your starter prompt into the AI tool you already use—Gemini Canvas, Claude (Artifacts or Claude Code), ChatGPT (previews or Codex), or Microsoft Copilot Studio if IT provides it.",
       howToDoIt: [
         "Open the finished sample spec below and check that your version lists clear fields and 3 or fewer screens.",
-        "If you have Copilot Cowork, Claude Cowork, or Antigravity, paste the Plan-Before-Build prompt first so the tool asks clarifying questions before creating files.",
-        "Paste your starter build prompt, with dummy data only, into one builder: Lovable (free, personal account) for a practice web prototype; Claude Artifacts or Gemini Canvas if you use those for free; or Copilot Studio or Power Apps if your organization has given you access. On free ChatGPT or free Copilot, use Lovable.",
+        "If you use Claude Code, ChatGPT Codex, Copilot Cowork, or Antigravity, paste the Plan-Before-Build prompt first so the tool asks clarifying questions before creating files.",
+        "Paste your starter build prompt—with made-up (Green) sample data only—into Gemini (turn on Canvas to build right in the main panel), Claude (Artifacts or Claude Code), ChatGPT (previews or Codex), or Copilot Studio / Power Apps if your agency gives you access. Explore Replit or Lovable on your own later when you want to practice hosting a live link.",
       ],
       whatYouShouldSee:
-        "A clickable 3-screen prototype you can test with fake entries, without extra login screens you didn't ask for.",
+        "A clickable 3-screen prototype you can test with made-up entries, without extra login screens you didn't ask for.",
       showWorkedExample: true,
       showCompanionSkills: true,
     },
     {
       stepNumber: 4,
-      title: "Test with dummy rows and run the safety check",
+      title: "Test with sample rows and run the safety check",
       whatThisMeans:
-        "Prototypes often look finished before real storage or permissions are hooked up. Take two minutes to test refreshing the page and check where data actually lives before sharing any link.",
+        "Prototypes often look finished before real storage or permissions are hooked up, and centralized City IT usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm zero real staff or resident data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Track 2.",
       howToDoIt: [
-        "Add one fake item, refresh the browser tab, and check whether your entry stayed saved.",
-        "Confirm zero real employee PII, passwords, or confidential records appear anywhere in the prototype.",
-        "If anything broke or disappeared on refresh, expand the 'When it goes wrong' fixes below.",
+        "Add one made-up item, refresh the browser tab, and check whether your entry stayed saved.",
+        "Confirm zero real employee details, passwords, or confidential records appear anywhere in the prototype.",
+        "If anything broke or disappeared on refresh, expand the 'When it goes wrong' fixes below—and talk with City IT before putting real work records into any app.",
       ],
       whatYouShouldSee:
-        "A working practice prototype you understand end-to-end, plus a clear decision on whether to keep it inside Microsoft 365 or continue in Track 2 (Build an App).",
+        "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT—or to take further on your own in Track 2 (Build an App).",
       showSafetyAndFixes: true,
     },
   ],

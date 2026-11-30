@@ -5,7 +5,8 @@ export interface ArtifactComparisonRow {
 }
 
 export interface EnvironmentOption {
-  id: "cloud" | "local";
+  id: "primary-ai" | "hosted-builder" | "local";
+  stageLabel: string;
   label: string;
   plainTag: string;
   tools: string;
@@ -13,6 +14,28 @@ export interface EnvironmentOption {
   pros: string[];
   tradeoffs: string[];
   workLaptopNote: string;
+}
+
+export interface VersionControlConcept {
+  id: string;
+  term: string;
+  plainName: string;
+  summary: string;
+  cityContext: string;
+  learnMoreUrl?: string;
+  learnMoreLabel?: string;
+}
+
+export interface CityItExpectation {
+  title: string;
+  detail: string;
+}
+
+export interface AppDevVideoGroup {
+  id: "primary-tools" | "hosted-builders" | "foundations";
+  label: string;
+  subtitle: string;
+  videoIds: string[];
 }
 
 export interface SafetyGearItem {
@@ -80,42 +103,116 @@ export const ARTIFACT_VS_APP_ROWS: ArtifactComparisonRow[] = [
 
 export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
   {
-    id: "cloud",
-    label: "In Your Web Browser (Cloud Session)",
-    plainTag: "Nothing to Install · Best for Your First Build & Work Laptops",
-    tools: "Lovable or Replit, in your web browser. Later on: GitHub Codespaces or Claude Code on the web",
+    id: "primary-ai",
+    stageLabel: "Start Here · Step 1",
+    label: "Inside the AI Tool You Already Use",
+    plainTag: "Easiest First Prototype · No Extra Accounts Needed",
+    tools:
+      "Claude (Artifacts & Claude Code), ChatGPT (Interactive previews & Codex), Gemini (Canvas builds right in the main panel), or Microsoft Copilot Studio if IT provides it",
     bestWhen:
-      "You're on a locked-down work computer, don't want to install anything, or want a preview link within minutes.",
+      "You are building your first small app and want to focus on the idea, screens, and user flow without learning a separate developer platform first.",
     pros: [
-      "Nothing to set up. The building tools and a live preview are ready in your web browser.",
-      "Runs in its own walled-off space online, so a broken experiment can never affect your laptop.",
-      "Easy to share a live preview link with a teammate right away.",
+      "Zero new builder accounts or setup screens. Gemini Canvas builds a clickable app right inside its main panel, and Claude and ChatGPT do the same.",
+      "When you are ready for multi-file projects, Claude Code and ChatGPT Codex grow with you inside the same ecosystem you already use.",
+      "Fastest way to turn a plain-English spec into something you can click through and show your supervisor.",
     ],
     tradeoffs: [
-      "Needs an internet connection, and free plans limit how much you can build each day.",
-      "Before using real work data, check whether your city or agency permits outside app builders. Always practice with safe sample data first.",
+      "Quick in-chat previews are best for solo testing and demos—entered data usually resets when you refresh, and they are not permanent hosted websites.",
+      "To host a live web link for others to test, you will eventually move the project to a hosted builder or a code host.",
     ],
     workLaptopNote:
-      "If your IT department blocks software installs, a builder that runs in your web browser (like Lovable, with dummy data) is the cleanest way to learn.",
+      "Usually works right away inside the AI chat tool you already use. Keep it to made-up (Green) sample data unless you are inside an IT-approved city environment.",
+  },
+  {
+    id: "hosted-builder",
+    stageLabel: "Optional Next Step · Explore on Your Own",
+    label: "Hosted Browser Builders (Replit or Lovable)",
+    plainTag: "Personal Learning & Practice Hosting · Nothing to Install",
+    tools: "Replit or Lovable (in your web browser, on a personal account)",
+    bestWhen:
+      "You have built a first prototype in Claude, ChatGPT, or Gemini and now want to see how hosting, live web links, and multi-file apps work—or you want to build something more complex when your city laptop blocks local coding tools.",
+    pros: [
+      "Gives you a complete online workspace with files, preview, checkpoints, and a 1-click practice link—without installing anything.",
+      "Runs in an isolated browser sandbox, so it is a practical place to learn when work laptops block developer software.",
+      "Dedicated Replit and Lovable setup videos on Screen 5 and in Path D walk you through setting up either tool properly.",
+    ],
+    tradeoffs: [
+      "Can feel overwhelming if you jump here before trying a simple prototype in Claude, ChatGPT, or Gemini first.",
+      "Built for personal exploration, not official city apps. Free plans cap daily messages, and city IT generally cannot adopt apps hosted on personal Replit or Lovable accounts.",
+    ],
+    workLaptopNote:
+      "Explore Replit or Lovable on your own with made-up (Green) data to build familiarity. Some city networks block them on work laptops—if so, try them from a personal computer at home.",
   },
   {
     id: "local",
-    label: "On Your Own Computer (Local Workspace)",
-    plainTag: "Full Ownership · Best Once You're Comfortable",
-    tools: "Cursor, Claude Code, Google Antigravity, or VS Code with Copilot",
+    stageLabel: "Personal Machine · Full Control",
+    label: "On Your Own Computer (Local Coding Tools)",
+    plainTag: "Full File Ownership · Best on a Personal Laptop",
+    tools: "Claude Code, OpenAI Codex, Cursor, Google Antigravity, or VS Code with Copilot",
     bestWhen:
-      "You want the files in your own folder, no platform limits, and you're comfortable installing software.",
+      "You are on a personal Mac or PC (or an IT-approved developer workstation), want the project folder directly on your machine, and are comfortable installing free tools.",
     pros: [
-      "Files sit in one folder on your computer (for example, Projects/my-first-app), so you own them directly.",
-      "Works with any AI assistant and your own SKILL.md files, and can back up to GitHub and publish to a web link.",
-      "You can build and test in a private preview that only your computer can see, before publishing anything online.",
+      "Files sit in one folder on your computer (for example, AI-Projects/my-first-app), so you own every line directly.",
+      "Works smoothly with Git, GitHub, and your own SKILL.md checklists, with private local previews before anything goes online.",
+      "No daily app-builder message caps locking up your workspace.",
     ],
     tradeoffs: [
-      "Needs a one-time install of a few free building tools. The AI assistant will name them; ask IT first on a work computer.",
-      "Open only one dedicated AI-Projects/ folder. Never give an agent access to your entire Desktop or Documents.",
+      "Requires installing free developer runtimes (like Node.js or Python) and running terminal commands—many managed city laptops block these steps for security.",
+      "Keep AI scoped to one dedicated AI-Projects/ folder. Never open your whole Desktop or Documents folder.",
     ],
     workLaptopNote:
-      "Great on a personal Mac/PC at home, or on a work computer IT has approved for building.",
+      "Managed city laptops routinely block software installs, package downloads, or command-line tools. If you hit blocks at work, practice on a personal laptop or in Replit/Lovable with Green sample data.",
+  },
+];
+
+export const CITY_IT_EXPECTATIONS: CityItExpectation[] = [
+  {
+    title: "Why centralized City IT usually can't just host your app",
+    detail:
+      "Even a well-built small app has to pass city-wide standards before going live: cybersecurity reviews, ADA/Section 508 accessibility, public records and data-retention rules, city single sign-on (Entra ID), licensing, and—most importantly—who fixes it at 8 a.m. if you change departments next year.",
+  },
+  {
+    title: "Why coding steps get blocked on managed work laptops",
+    detail:
+      "City IT protects the municipal network by blocking unapproved software installs, terminal package downloads, and personal cloud accounts. Hitting a block on a work laptop is normal security policy, not a sign you did something wrong.",
+  },
+  {
+    title: "How building prototypes on your own still pays off at work",
+    detail:
+      "Exploring app building with made-up (Green) data teaches you what is possible and gives you a clickable mock-up. Walking into a meeting with IT or leadership showing a working 3-screen prototype communicates your team's needs far better than a long email—even if IT builds the official version in Power Apps, Microsoft Lists, or an Azure DevOps-managed system.",
+  },
+];
+
+export const VERSION_CONTROL_PRIMER: VersionControlConcept[] = [
+  {
+    id: "vcs",
+    term: "Version Control System (VCS)",
+    plainName: "Organized Change History",
+    summary:
+      "A version control system keeps an exact timeline of every edit made to a project's files—what changed, when, and why—so teams never juggle folders named 'app_final_v3_FIXED'. Git is the version control system almost every modern AI coding tool uses behind the scenes.",
+    cityContext:
+      "Think of it like legal redlines plus automatic archived drafts for an entire folder of files instead of one Word document.",
+  },
+  {
+    id: "github",
+    term: "GitHub",
+    plainName: "Shared Cloud Vault for Code",
+    summary:
+      "Git runs on your project folder; GitHub is the website where that folder lives online. Once you start building apps, GitHub comes up constantly because it stores your online backup, lets teammates review changes, and connects to web hosts.",
+    cityContext:
+      "Great for personal learning projects with made-up (Green) data. Never upload real city records, internal passwords, or private spreadsheets to a public GitHub repository.",
+  },
+  {
+    id: "azure-devops",
+    term: "Azure DevOps",
+    plainName: "Microsoft's Enterprise Code & Work Hub",
+    summary:
+      "Many city governments and Microsoft-based IT departments do not use public GitHub for internal apps—they use Azure DevOps. It combines private Git code storage (Repos), task tracking (Boards), and controlled software releases (Pipelines) inside your city's Microsoft security boundary.",
+    cityContext:
+      "You don't need to configure Azure DevOps yourself, but knowing what it is helps you speak the same language if City IT ever turns your prototype into an official city tool.",
+    learnMoreUrl:
+      "https://learn.microsoft.com/en-us/azure/devops/user-guide/what-is-azure-devops?view=azure-devops",
+    learnMoreLabel: "Microsoft Learn: What is Azure DevOps?",
   },
 ];
 
@@ -263,23 +360,23 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       },
       {
         step: 5,
-        title: "3-Point Safety Check & Live Link",
+        title: "3-Point Safety Check & Next Step",
         whatHappens:
-          "Run the pre-launch check (your builder's safety check shows no passwords or keys exposed, only dummy/Green data is used, and your GitHub backup is in place). For practice, publish to a free Vercel link; anyone with the link can open it. Before real records or a real team rollout, ask IT where the records should be stored and where the app should live.",
+          "Run the pre-launch check (no passwords or keys exposed, only made-up Green data is used, and your Save Point is in place). Keep it as a demo prototype to show leadership or IT, or explore publishing a personal practice link on your own (Replit, Lovable, or Vercel). Before real records or an official city rollout, talk with City IT—centralized IT will usually guide you toward Microsoft Lists, Power Apps, or an Azure DevOps-managed app.",
         promptExample:
-          "Run a plain-English safety check: confirm there are no passwords, keys or real personal details anywhere in the app, and tell me whether it would build without errors before I publish it.",
-        safetyNote: "Only connect a shared database after IT agrees, and after sign-ins and access rules (who may see which records) are switched on.",
+          "Run a plain-English safety check: confirm there are no passwords, keys or real personal details anywhere in the app, and tell me whether it would build without errors before I share a practice link.",
+        safetyNote: "Never assume City IT can host a personal prototype as-is—use it as a clickable blueprint to align on requirements first.",
       },
     ],
     starterPrompt: [
       "Act as my First App Coach. I am not a developer. I am building my first small web app: a Team Equipment Sign-Out tracker.",
       "",
       "Rules:",
-      "1. Explain any technical term in plain English the first time you use it (for example: Git = Save Point, localhost = Private Preview), and never ask me to type a command without saying what it does.",
-      "2. Use ONLY fake/dummy equipment and borrower names (Green data).",
+      "1. Explain any technical term in plain English the first time you use it (for example: Git = Save Point, GitHub = Cloud Vault, localhost = Private Preview), and never ask me to type a command without saying what it does.",
+      "2. Use ONLY made-up sample equipment and borrower names (Green data).",
       "3. Pause after each milestone for my sign-off before moving on.",
       "",
-      "Milestone 1 (Start Here): Draft a 1-page Project_Brief.md covering our 3 screens (Equipment List, Sign-Out Form, Mark Returned), list 3 things out of scope for v1, and ask me whether I am building in a web-browser builder or in a folder on my own computer.",
+      "Milestone 1 (Start Here): Draft a 1-page Project_Brief.md covering our 3 screens (Equipment List, Sign-Out Form, Mark Returned), list 3 things out of scope for v1, and ask which tool I am starting in (Claude / Claude Code, ChatGPT / Codex, Gemini Canvas, or an optional browser builder like Replit or Lovable).",
     ].join("\n"),
   },
   {
@@ -399,24 +496,58 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       "Act as my First App Coach. I am not a developer. I am building my first small web app: a Lunch-and-Learn Idea Board for my team.",
       "",
       "Rules:",
-      "1. Explain any technical term in plain English the first time you use it (Git = Save Point, Virtual Environment = Separate Toolbox, Sandbox = Practice Room), and never ask me to type a command without saying what it does.",
+      "1. Explain any technical term in plain English the first time you use it (Git = Save Point, Virtual Environment = Separate Toolbox, Sandbox = Safe Practice Space), and never ask me to type a command without saying what it does.",
       "2. Keep v1 simple, warm, and Green-data only (sample workshop topics, no real personal emails or logins yet).",
       "3. Pause after each milestone so I can test and approve before moving on.",
       "",
-      "Milestone 1 (Start Here): Draft a 1-page Project_Brief.md for a Lunch-and-Learn Idea Board (browse topics, filter by category, 1-click upvote, and pitch a new idea), list what we are leaving out for v1, and ask whether I want to start in a web-browser builder or in a folder on my own computer.",
+      "Milestone 1 (Start Here): Draft a 1-page Project_Brief.md for a Lunch-and-Learn Idea Board (browse topics, filter by category, 1-click upvote, and pitch a new idea), list what we are leaving out for v1, and ask which tool I want to start in (Claude / Claude Code, ChatGPT / Codex, Gemini Canvas, or an optional browser builder like Replit or Lovable).",
     ].join("\n"),
   },
 ];
 
-export const APP_DEV_VIDEO_IDS = [
-  "riley-cursor-noncoders",
-  "replit-agent-2026",
-  "irabor-github-codespaces",
-  "kobina-git-12min",
-  "python-made-plain-venv",
-  "mikey-supabase-2026",
-  "siteground-vibecoding-security",
-  "bgp-fix-bugs-app-builders",
-  "ojay-vercel-deploy",
-  "stratvert-power-automate",
+export const APP_DEV_VIDEO_GROUPS: AppDevVideoGroup[] = [
+  {
+    id: "primary-tools",
+    label: "1. Start in Primary AI Tools",
+    subtitle:
+      "Build your first clickable app inside Gemini Canvas, Claude (Artifacts or Claude Code), or ChatGPT Codex before trying outside app builders.",
+    videoIds: [
+      "gemini-canvas-app",
+      "claude-artifacts-app",
+      "claude-code-beginners",
+      "chatgpt-codex-beginners",
+    ],
+  },
+  {
+    id: "hosted-builders",
+    label: "2. Explore Replit & Lovable (Personal Hosting)",
+    subtitle:
+      "Ready to practice hosting a live web link on your own, or working around a locked-down work laptop? Pick either Replit or Lovable and follow its setup guide.",
+    videoIds: [
+      "mikey-replit-2026",
+      "james-nocode-lovable",
+      "vlasyev-lovable",
+      "irabor-github-codespaces",
+    ],
+  },
+  {
+    id: "foundations",
+    label: "3. Version Control, Safety & Next Steps",
+    subtitle:
+      "Understand Git & GitHub, separate project toolboxes, where data lives, pre-launch security checks, fixing bugs, publishing, and when Power Automate is simpler.",
+    videoIds: [
+      "kobina-git-12min",
+      "python-made-plain-venv",
+      "riley-cursor-noncoders",
+      "mikey-supabase-2026",
+      "siteground-vibecoding-security",
+      "bgp-fix-bugs-app-builders",
+      "ojay-vercel-deploy",
+      "stratvert-power-automate",
+    ],
+  },
 ];
+
+export const APP_DEV_VIDEO_IDS = APP_DEV_VIDEO_GROUPS.flatMap(
+  (g) => g.videoIds
+);

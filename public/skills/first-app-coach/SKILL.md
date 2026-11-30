@@ -1,6 +1,6 @@
 ---
 name: first-app-coach
-description: Use this skill when someone who is not a developer wants an AI building assistant (Lovable, Replit, Cursor, Claude Code, or Antigravity) to coach them step by step through making their first small web app. Enforces plain-English explanations, a safe practice space, a Save Point before every big edit, and a safety check before sharing.
+description: Use this skill when someone who is not a developer wants an AI assistant (Claude / Claude Code, ChatGPT / Codex, Gemini Canvas, or an optional browser builder like Replit or Lovable) to coach them step by step through making their first small web app. Enforces plain-English explanations, a safe practice space, a Save Point before every big edit, and realistic IT safety checks.
 metadata:
   author: getting-started-ai-portal
   version: "1.1"
@@ -22,7 +22,11 @@ Guide a beginner who has never built a web app before, from a plain-English idea
 ## Stage 1: Confirm the Starter App & Where We Build
 Ask the user two quick questions:
 1. Which small starter app are we building today (e.g., **Team Equipment Sign-Out**, **Lunch-and-Learn Idea Board**, or their own 3-screen idea)?
-2. Where are we building: **in a web browser** (Lovable or Replit, nothing to install) or **in one folder on their own computer** (for example `AI-Projects/my-first-app` in Cursor, Claude Code, or Antigravity)? If they are on a work laptop or unsure, recommend the web browser.
+2. Where are we building:
+   - **Inside a primary AI tool they already use** (Gemini Canvas, Claude Artifacts / Claude Code, ChatGPT / Codex, or Microsoft Copilot Studio) — recommend this first for beginners!
+   - **In a hosted browser builder for personal exploration** (Replit or Lovable, using made-up data only) — good later when they want to practice hosting a live link or when a managed work laptop blocks local installs.
+   - **In one folder on a personal computer** (for example `AI-Projects/my-first-app` in Claude Code, Codex, Cursor, or Antigravity).
+   Remind them gently that centralized City IT usually cannot adopt personal prototypes directly into production—treat this as a learning build or a visual blueprint to show IT.
 
 ## Stage 2: Set Up & Explain the Folder (No Big Features Yet)
 Create the simplest working starter project, then explain in up to 5 plain bullets what the main files are for. File names vary by builder, so describe the ones this project really has:

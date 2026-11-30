@@ -12,18 +12,18 @@
         "ai-council-validator"
       ],
       "startInBaseChat": [
-        "Export a clean, scrubbed sample (5–10 dummy rows) of your spreadsheet.",
-        "Paste the Mini-App Spec prompt to define screens, fields, roles, and edge cases before opening any builder.",
-        "Use the generated spec to build a quick prototype in Copilot Studio, Power Apps, or Lovable."
+        "Export a clean, scrubbed sample (5–10 made-up rows) of your spreadsheet.",
+        "Paste the Mini-App Spec prompt to define screens, fields, roles, and what to leave out before building.",
+        "Build your first clickable prototype right inside Claude (Artifacts / Claude Code), ChatGPT (Codex), Gemini Canvas, or Copilot Studio—then explore Replit or Lovable on your own later if you want to practice hosting a live link."
       ],
       "upgradeToCowork": [
-        "Drop the full Context Packet (Project Folder) and mini-app-spec SKILL.md into Copilot Cowork, Claude Cowork, or Antigravity.",
+        "Drop the full Context Packet (Project Folder) and mini-app-spec SKILL.md into Claude Code, ChatGPT Codex, Copilot Cowork, or Antigravity.",
         "Run the Plan-Before-Build gate so the agent confirms screens, data storage, and security before generating code.",
-        "Ask the agent to generate the interactive prototype, made-up sample rows, and a plain-English user guide."
+        "Ask the agent to generate the interactive prototype, made-up sample rows, and a plain-English user guide—then use it as a clickable blueprint when talking with City IT."
       ],
       "featuredResourceIds": [
         "dorrani-copilot-studio-apps",
-        "james-nocode-lovable"
+        "gemini-canvas-app"
       ],
       "safetyCheck": "Never store personal details, passwords, or confidential records in an outside web prototype. Check who can open it and who can see the records before sharing any live link.",
       "troubleshooting": [

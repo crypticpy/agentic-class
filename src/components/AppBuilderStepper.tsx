@@ -6,27 +6,33 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  Building2,
   Check,
   Cloud,
   Copy,
   Download,
+  ExternalLink,
   FileCode2,
   FolderOpen,
   GitBranch,
   GraduationCap,
   Laptop,
   Layers,
+  MessageSquare,
   ShieldCheck,
   Sparkles,
   ThumbsUp,
   Wrench,
 } from "lucide-react";
 import {
-  APP_DEV_VIDEO_IDS,
+  APP_DEV_VIDEO_GROUPS,
   ARTIFACT_VS_APP_ROWS,
+  CITY_IT_EXPECTATIONS,
   ENVIRONMENT_OPTIONS,
   EXAMPLE_APPS,
   SAFETY_GEAR_ITEMS,
+  VERSION_CONTROL_PRIMER,
+  type AppDevVideoGroup,
 } from "@data/app-dev-guide";
 import type { PortalData } from "@/lib/portalData";
 import type { LearningLesson, ResourceItem } from "@/lib/types";
@@ -51,12 +57,12 @@ const STEPS = [
   {
     id: "local-vs-cloud",
     short: "2. Where You Build",
-    title: "Your Web Browser or Your Own Computer?",
+    title: "Primary AI Tools First, Hosting Builders Later",
   },
   {
     id: "safety-gear",
-    short: "3. Safety Gear",
-    title: "Save Points, Separate Toolboxes & Safe Practice Spaces",
+    short: "3. Version Control & Gear",
+    title: "Version Control, GitHub, Azure DevOps & Safety Gear",
   },
   {
     id: "example-apps",
@@ -87,8 +93,16 @@ const INITIAL_IDEAS = [
 export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
   const [stepId, setStepId] = useState<StepId>("artifact-vs-app");
   // Quick-picker state on Screen 2
-  const [canInstall, setCanInstall] = useState<"yes" | "no">("no");
-  const [usedGit, setUsedGit] = useState<"yes" | "no">("no");
+  const [buildGoal, setBuildGoal] = useState<"first-prototype" | "host-bigger">(
+    "first-prototype"
+  );
+  const [deviceType, setDeviceType] = useState<"work-laptop" | "personal">(
+    "work-laptop"
+  );
+  // Video group filter on Screen 5
+  const [videoGroupFilter, setVideoGroupFilter] = useState<
+    "all" | AppDevVideoGroup["id"]
+  >("all");
   // Example App Lab state on Screen 4
   const [activeExampleId, setActiveExampleId] = useState<
     "equipment-signout" | "lunch-and-learn"
@@ -154,8 +168,12 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
   const pct = Math.round(((activeIndex + 1) / STEPS.length) * 100);
   const isCurrentScreenDone = state.completedAppSteps.includes(stepId);
 
-  const recommendedEnv: "cloud" | "local" =
-    canInstall === "no" || usedGit === "no" ? "cloud" : "local";
+  const recommendedEnv: "primary-ai" | "hosted-builder" | "local" =
+    buildGoal === "first-prototype"
+      ? "primary-ai"
+      : deviceType === "work-laptop"
+        ? "hosted-builder"
+        : "local";
 
   const activeExample =
     EXAMPLE_APPS.find((e) => e.id === activeExampleId) ?? EXAMPLE_APPS[0];
@@ -166,9 +184,10 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
     activeExample.buildSteps[0];
 
   const resourceMap = new Map(data.resources.map((r) => [r.id, r]));
-  const appDevVideos = APP_DEV_VIDEO_IDS.map((id) => resourceMap.get(id)).filter(
-    (r): r is ResourceItem => Boolean(r)
-  );
+  const visibleVideoGroups =
+    videoGroupFilter === "all"
+      ? APP_DEV_VIDEO_GROUPS
+      : APP_DEV_VIDEO_GROUPS.filter((g) => g.id === videoGroupFilter);
   const coachSkill = data.skills.find((s) => s.slug === "first-app-coach");
 
   return (
@@ -396,21 +415,25 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
             </section>
           )}
 
-          {/* SCREEN 2: Local Machine vs. Cloud Sessions + Interactive 2-Click Picker */}
+          {/* SCREEN 2: Where You Build (Primary AI Tools First -> Hosted Builders -> Local) + City IT Expectations */}
           {stepId === "local-vs-cloud" && (
             <section className="animate-editorial-in py-12 sm:py-16">
               <div className="mx-auto max-w-6xl px-4 sm:px-6">
-                <div className="max-w-2xl">
+                <div className="max-w-3xl">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
                     Screen 2 of 5 · Where You Build
                   </p>
                   <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                    Your Web Browser or Your Own Computer?
+                    Start in the AI tool you already use
                   </h1>
                   <p className="mt-3 text-base text-[var(--ink-secondary)]">
-                    Before creating files, decide where your project will live.
-                    Answer two quick questions below and we&apos;ll highlight
-                    the easiest place for you to start.
+                    You do not need to jump straight into a developer platform
+                    like Replit or Lovable. Start by building your first small
+                    app inside <strong>Claude</strong> (Artifacts or Claude
+                    Code), <strong>ChatGPT</strong> (previews or Codex), or{" "}
+                    <strong>Gemini</strong> (Canvas builds right in its main
+                    panel). Explore hosted browser builders later when you want
+                    to practice hosting a live link on your own.
                   </p>
                 </div>
 
@@ -422,19 +445,25 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                   <div className="mt-3 grid gap-4 sm:grid-cols-2">
                     <div>
                       <p className="text-xs font-semibold text-[var(--ink-primary)]">
-                        1. Can you install software on this computer?
+                        1. What are you trying to do right now?
                       </p>
-                      <div className="mt-2 flex gap-2">
+                      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                         {[
-                          { val: "no" as const, label: "No (work laptop / unsure)" },
-                          { val: "yes" as const, label: "Yes (personal / admin)" },
+                          {
+                            val: "first-prototype" as const,
+                            label: "Build my first small prototype",
+                          },
+                          {
+                            val: "host-bigger" as const,
+                            label: "Host a live practice link / build bigger",
+                          },
                         ].map((opt) => (
                           <button
                             key={opt.val}
                             type="button"
-                            onClick={() => setCanInstall(opt.val)}
+                            onClick={() => setBuildGoal(opt.val)}
                             className={`flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
-                              canInstall === opt.val
+                              buildGoal === opt.val
                                 ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
                                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
                             }`}
@@ -447,19 +476,25 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
 
                     <div>
                       <p className="text-xs font-semibold text-[var(--ink-primary)]">
-                        2. Have you used developer tools (like Git or a command window) before?
+                        2. What computer are you using?
                       </p>
-                      <div className="mt-2 flex gap-2">
+                      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                         {[
-                          { val: "no" as const, label: "Not yet" },
-                          { val: "yes" as const, label: "Yes, a little" },
+                          {
+                            val: "work-laptop" as const,
+                            label: "City work laptop (installs blocked)",
+                          },
+                          {
+                            val: "personal" as const,
+                            label: "Personal laptop (okay installing)",
+                          },
                         ].map((opt) => (
                           <button
                             key={opt.val}
                             type="button"
-                            onClick={() => setUsedGit(opt.val)}
+                            onClick={() => setDeviceType(opt.val)}
                             className={`flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
-                              usedGit === opt.val
+                              deviceType === opt.val
                                 ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
                                 : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
                             }`}
@@ -471,54 +506,63 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     </div>
                   </div>
 
-                  <p className="mt-4 rounded-xl bg-[var(--bg-warm-tint)]/70 px-4 py-3 text-xs text-[var(--ink-primary)]">
+                  <p className="mt-4 rounded-xl bg-[var(--bg-warm-tint)]/70 px-4 py-3 text-xs leading-relaxed text-[var(--ink-primary)]">
                     <strong className="font-semibold text-[var(--accent-teal-dark)]">
                       Best place for you to start:
                     </strong>{" "}
-                    {recommendedEnv === "cloud"
-                      ? "Start in your web browser with Lovable or Replit. There is nothing to install, so you can focus on building your first prototype."
-                      : "You're ready to build on your own computer (Cursor, Claude Code, or Antigravity) inside one dedicated AI-Projects folder. You'll own the files directly, back them up to GitHub, and publish from there."}
+                    {recommendedEnv === "primary-ai"
+                      ? "Start inside the primary AI tool you already know: Gemini Canvas (builds right in its main panel), Claude (Artifacts or Claude Code), or ChatGPT (previews or Codex)—or Copilot Studio if IT provides it. Keep it to made-up (Green) sample data."
+                      : recommendedEnv === "hosted-builder"
+                        ? "Because managed work laptops often block local coding tools, explore Replit or Lovable on your own (personal account, made-up Green data only) to learn multi-file projects and practice hosting. Check Screen 5 or Path D Module 2 for step-by-step setup guides for both."
+                        : "You can build directly on your personal computer with Claude Code, OpenAI Codex, Cursor, or Antigravity inside one dedicated AI-Projects folder—or use Replit or Lovable if you want a browser workspace with zero local setup."}
                   </p>
                 </div>
 
-                <ChatVsCodingProject defaultOpen className="mt-6" />
-
-                {/* Comparison Cards */}
-                <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {/* 3 Progressive Path Cards */}
+                <div className="mt-6 grid gap-4 lg:grid-cols-3">
                   {ENVIRONMENT_OPTIONS.map((env) => {
                     const isRecommended = env.id === recommendedEnv;
-                    const Icon = env.id === "cloud" ? Cloud : Laptop;
+                    const Icon =
+                      env.id === "primary-ai"
+                        ? MessageSquare
+                        : env.id === "hosted-builder"
+                          ? Cloud
+                          : Laptop;
                     return (
                       <div
                         key={env.id}
-                        className={`editorial-card flex flex-col justify-between p-6 transition-all ${
+                        className={`editorial-card flex flex-col justify-between p-5 sm:p-6 transition-all ${
                           isRecommended
                             ? "border-[var(--accent-teal)] ring-1 ring-[var(--accent-teal)]"
                             : ""
                         }`}
                       >
                         <div>
-                          <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-start justify-between gap-2">
                             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-sage-tint)] text-[var(--accent-teal)]">
                               <Icon className="h-5 w-5" />
                             </span>
-                            {isRecommended && (
-                              <span className="rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white">
-                                Best Fit For You
-                              </span>
-                            )}
+                            <span
+                              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                                isRecommended
+                                  ? "bg-[var(--accent-teal)] text-white"
+                                  : "bg-[var(--bg-warm-tint)] text-[var(--ink-secondary)]"
+                              }`}
+                            >
+                              {isRecommended ? "Best Fit Now" : env.stageLabel}
+                            </span>
                           </div>
 
                           <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
                             {env.plainTag}
                           </p>
-                          <h2 className="mt-1 text-2xl font-semibold text-[var(--ink-primary)]">
+                          <h2 className="mt-1 text-xl font-semibold text-[var(--ink-primary)]">
                             {env.label}
                           </h2>
                           <p className="mt-1.5 text-xs font-medium text-[var(--ink-muted)]">
-                            Examples: {env.tools}
+                            Tools: {env.tools}
                           </p>
-                          <p className="mt-3 text-sm text-[var(--ink-secondary)]">
+                          <p className="mt-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
                             {env.bestWhen}
                           </p>
 
@@ -558,35 +602,125 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     );
                   })}
                 </div>
+
+                {/* Working with Centralized City IT Callout */}
+                <div className="mt-6 rounded-2xl border border-[#e3cca1] bg-[var(--bg-amber-tint)]/75 p-5 sm:p-6">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--accent-terracotta)] shadow-xs">
+                      <Building2 className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                        City Government Reality Check
+                      </p>
+                      <h2 className="mt-0.5 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                        Working with Centralized City IT: What to Expect
+                      </h2>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                        Building small apps on your own is a great way to learn
+                        and sharpen your ideas—just set realistic expectations
+                        about what can become an official city tool.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 grid gap-3.5 md:grid-cols-3">
+                    {CITY_IT_EXPECTATIONS.map((item) => (
+                      <div
+                        key={item.title}
+                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+                      >
+                        <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                          {item.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <ChatVsCodingProject className="mt-6" />
               </div>
             </section>
           )}
 
-          {/* SCREEN 3: Safety Gear (Git, Virtual Environments & Sandboxes) */}
+          {/* SCREEN 3: Version Control, GitHub, Azure DevOps & Safety Gear */}
           {stepId === "safety-gear" && (
             <section className="animate-editorial-in py-12 sm:py-16">
               <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <div className="flex flex-wrap items-end justify-between gap-4">
-                  <div className="max-w-2xl">
+                  <div className="max-w-3xl">
                     <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                      Screen 3 of 5 · Safety Gear
+                      Screen 3 of 5 · Key Terms &amp; Safety Gear
                     </p>
                     <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                      Save Points, Separate Toolboxes &amp; Safe Practice Spaces
+                      Version Control, GitHub, Azure DevOps &amp; Safety Gear
                     </h1>
                     <p className="mt-3 text-base text-[var(--ink-secondary)]">
-                      The names sound technical, but each one solves an ordinary
-                      problem: undoing mistakes, keeping projects from breaking
-                      each other, and testing in a safe space.
+                      As soon as you move past a single chat preview, a handful
+                      of terms will come up in every tutorial and IT
+                      conversation. Here is what they mean in plain English—no
+                      engineering background required.
                     </p>
                   </div>
                   <button
                     type="button"
-                    onClick={() => openTranslator("Virtual Environment")}
+                    onClick={() => openTranslator("Version Control")}
                     className="text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4"
                   >
                     Open in Buzzword Translator →
                   </button>
+                </div>
+
+                {/* Plain-English Primer: Version Control, GitHub & Azure DevOps */}
+                <div className="mt-6 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:p-6">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal)]">
+                    Start Here · Three Terms You Will Hear Right Away
+                  </p>
+                  <div className="mt-4 grid gap-4 lg:grid-cols-3">
+                    {VERSION_CONTROL_PRIMER.map((concept) => (
+                      <article
+                        key={concept.id}
+                        className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <h2 className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+                              {concept.term}
+                            </h2>
+                            <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
+                              = {concept.plainName}
+                            </span>
+                          </div>
+                          <p className="mt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                            {concept.summary}
+                          </p>
+                        </div>
+
+                        <div className="mt-3.5 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--ink-primary)]">
+                          <p className="leading-relaxed">
+                            <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
+                              For city staff:
+                            </strong>{" "}
+                            {concept.cityContext}
+                          </p>
+                          {concept.learnMoreUrl && concept.learnMoreLabel && (
+                            <a
+                              href={concept.learnMoreUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-2 inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                            >
+                              <span>{concept.learnMoreLabel}</span>
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          )}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Warm Editorial Illustration */}
@@ -1010,9 +1144,11 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                         Ready to build {activeExample.title} yourself?
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
-                        Paste this starter prompt into Cursor, Claude Code,
-                        Antigravity, Lovable, or Replit. It pauses after each
-                        checkpoint so you stay in control.{" "}
+                        Start by pasting this prompt into Claude (Artifacts or
+                        Claude Code), ChatGPT (Codex), or Gemini Canvas—or into
+                        Replit or Lovable if you are exploring hosted practice
+                        builders on your own. It pauses after each checkpoint so
+                        you stay in control.{" "}
                         <span className="text-[var(--ink-secondary)]">
                           ({activeExample.storageRecommendation})
                         </span>
@@ -1060,24 +1196,24 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
             </section>
           )}
 
-          {/* SCREEN 5: Watchable Next-Level App-Builder Videos (With Path D watchFor & skipNote!) */}
+          {/* SCREEN 5: Guided App-Builder Videos Grouped by Path */}
           {stepId === "videos" && (
             <section className="animate-editorial-in py-12 sm:py-16">
               <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div className="max-w-2xl">
                     <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                      Screen 5 of 5 · Learn On Your Own
+                      Screen 5 of 5 · Watch by Path
                     </p>
                     <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                      App-Builder Walkthrough Videos
+                      App-Builder Setup &amp; Walkthrough Videos
                     </h1>
                     <p className="mt-3 text-base text-[var(--ink-secondary)]">
-                      Watch right here on the page or open on YouTube. Each pick
-                      covers one real building block: AI workspaces, building in your
-                      browser, Save Points, separate toolboxes, where data lives,
-                      safety checks, fixing errors, publishing, and automating
-                      instead.
+                      Watch right here on the page or open on YouTube. Filter by
+                      the path you want to explore: starting inside Gemini,
+                      Claude, or ChatGPT first; setting up Replit or Lovable for
+                      personal hosting practice; or learning version control and
+                      safety fundamentals.
                     </p>
                   </div>
 
@@ -1086,84 +1222,144 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
                   >
                     <GraduationCap className="h-4 w-4" />
-                    <span>Open Path D (Quizzes &amp; Notes)</span>
+                    <span>Open Path D (Step-by-Step Guides)</span>
                   </Link>
                 </div>
 
-                <div className="mt-7 grid gap-4 md:grid-cols-2">
-                  {appDevVideos.map((vid) => {
-                    const ytId = getYouTubeId(vid.url);
-                    const watched = state.watchedResourceIds.includes(vid.id);
-                    const isPlaying = playingVideoId === vid.id;
-                    const lessonMeta = lessonByResourceId.get(vid.id);
+                {/* Path Filter Pills */}
+                <div
+                  role="group"
+                  aria-label="Filter app-builder videos by path"
+                  className="mt-6 flex flex-wrap gap-2"
+                >
+                  {[
+                    { id: "all" as const, label: "All Paths" },
+                    ...APP_DEV_VIDEO_GROUPS.map((g) => ({
+                      id: g.id,
+                      label: g.label,
+                    })),
+                  ].map((tab) => {
+                    const active = videoGroupFilter === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setVideoGroupFilter(tab.id)}
+                        className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                          active
+                            ? "bg-[var(--ink-primary)] text-white"
+                            : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-7 space-y-10">
+                  {visibleVideoGroups.map((group) => {
+                    const videos = group.videoIds
+                      .map((id) => resourceMap.get(id))
+                      .filter((r): r is ResourceItem => Boolean(r));
+                    if (videos.length === 0) return null;
 
                     return (
-                      <article
-                        key={vid.id}
-                        className="editorial-card flex flex-col justify-between p-4"
-                      >
-                        <div>
-                          {ytId && (
-                            <LessonVideo
-                              videoId={ytId}
-                              title={vid.title}
-                              url={vid.url}
-                              badge={vid.duration ?? "Video"}
-                              playing={isPlaying}
-                              startSeconds={0}
-                              onPlay={() => setPlayingVideoId(vid.id)}
-                              onClose={() => setPlayingVideoId(null)}
-                            />
-                          )}
-
-                          <div className="mt-3 flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
-                            <span>
-                              {vid.creator}
-                              {vid.duration ? ` · ${vid.duration}` : ""}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => toggleWatchedResource(vid.id)}
-                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                                watched
-                                  ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
-                                  : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
-                              }`}
-                            >
-                              {watched && <Check className="h-3 w-3" />}
-                              <span>{watched ? "Watched" : "Mark watched"}</span>
-                            </button>
-                          </div>
-
-                          <h2 className="mt-1.5 font-editorial text-lg font-semibold leading-snug text-[var(--ink-primary)]">
-                            {vid.title}
+                      <div key={group.id}>
+                        <div className="max-w-3xl">
+                          <h2 className="font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
+                            {group.label}
                           </h2>
-                          <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                            {vid.why}
+                          <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+                            {group.subtitle}
                           </p>
-
-                          {/* Surface Path D curated "Watch for" & "Skip" notes */}
-                          {lessonMeta?.watchFor &&
-                            lessonMeta.watchFor.length > 0 && (
-                              <div className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs">
-                                <p className="font-semibold text-[var(--ink-primary)]">
-                                  Watch for:
-                                </p>
-                                <ul className="mt-1 space-y-1 text-[var(--ink-secondary)]">
-                                  {lessonMeta.watchFor.slice(0, 2).map((w) => (
-                                    <li key={w}>• {w}</li>
-                                  ))}
-                                </ul>
-                                {lessonMeta.skipNote && (
-                                  <p className="mt-1.5 text-[11px] text-[var(--ink-muted)]">
-                                    <strong>Okay to skip:</strong>{" "}
-                                    {lessonMeta.skipNote}
-                                  </p>
-                                )}
-                              </div>
-                            )}
                         </div>
-                      </article>
+
+                        <div className="mt-4 grid gap-4 md:grid-cols-2">
+                          {videos.map((vid) => {
+                            const ytId = getYouTubeId(vid.url);
+                            const watched = state.watchedResourceIds.includes(
+                              vid.id
+                            );
+                            const isPlaying = playingVideoId === vid.id;
+                            const lessonMeta = lessonByResourceId.get(vid.id);
+
+                            return (
+                              <article
+                                key={vid.id}
+                                className="editorial-card flex flex-col justify-between p-4"
+                              >
+                                <div>
+                                  {ytId && (
+                                    <LessonVideo
+                                      videoId={ytId}
+                                      title={vid.title}
+                                      url={vid.url}
+                                      badge={vid.duration ?? "Video"}
+                                      playing={isPlaying}
+                                      startSeconds={0}
+                                      onPlay={() => setPlayingVideoId(vid.id)}
+                                      onClose={() => setPlayingVideoId(null)}
+                                    />
+                                  )}
+
+                                  <div className="mt-3 flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+                                    <span>
+                                      {vid.creator}
+                                      {vid.duration ? ` · ${vid.duration}` : ""}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        toggleWatchedResource(vid.id)
+                                      }
+                                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                                        watched
+                                          ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                                          : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
+                                      }`}
+                                    >
+                                      {watched && <Check className="h-3 w-3" />}
+                                      <span>
+                                        {watched ? "Watched" : "Mark watched"}
+                                      </span>
+                                    </button>
+                                  </div>
+
+                                  <h3 className="mt-1.5 font-editorial text-lg font-semibold leading-snug text-[var(--ink-primary)]">
+                                    {vid.title}
+                                  </h3>
+                                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                                    {vid.why}
+                                  </p>
+
+                                  {lessonMeta?.watchFor &&
+                                    lessonMeta.watchFor.length > 0 && (
+                                      <div className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs">
+                                        <p className="font-semibold text-[var(--ink-primary)]">
+                                          Watch for:
+                                        </p>
+                                        <ul className="mt-1 space-y-1 text-[var(--ink-secondary)]">
+                                          {lessonMeta.watchFor
+                                            .slice(0, 2)
+                                            .map((w) => (
+                                              <li key={w}>• {w}</li>
+                                            ))}
+                                        </ul>
+                                        {lessonMeta.skipNote && (
+                                          <p className="mt-1.5 text-[11px] text-[var(--ink-muted)]">
+                                            <strong>Okay to skip:</strong>{" "}
+                                            {lessonMeta.skipNote}
+                                          </p>
+                                        )}
+                                      </div>
+                                    )}
+                                </div>
+                              </article>
+                            );
+                          })}
+                        </div>
+                      </div>
                     );
                   })}
                 </div>
