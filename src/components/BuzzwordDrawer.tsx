@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { BookOpen, X } from "lucide-react";
 import { BUZZWORDS } from "@data/portal-content";
 
@@ -15,14 +15,26 @@ export function BuzzwordDrawer({
   onClose,
   highlightedTerm,
 }: BuzzwordDrawerProps) {
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const highlightedRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!open) return;
+    closeButtonRef.current?.focus();
+
+    if (highlightedTerm && highlightedRef.current) {
+      highlightedRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
+  }, [open, onClose, highlightedTerm]);
 
   if (!open) return null;
 
@@ -35,7 +47,7 @@ export function BuzzwordDrawer({
       onClick={onClose}
     >
       <aside
-        className="flex h-full w-full max-w-md flex-col bg-[var(--bg-canvas)] shadow-2xl border-l border-[var(--border-subtle)]"
+        className="flex h-full w-full max-w-md flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-4">
@@ -46,11 +58,12 @@ export function BuzzwordDrawer({
                 Buzzword Translator
               </h2>
               <p className="text-xs text-[var(--ink-muted)]">
-                Plain-English meanings for modern AI terms
+                Plain-English meanings for modern AI &amp; app terms
               </p>
             </div>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             className="rounded-full p-2 text-[var(--ink-secondary)] hover:bg-[var(--bg-warm-tint)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-teal)]"
@@ -60,17 +73,19 @@ export function BuzzwordDrawer({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-3.5">
+        <div className="flex-1 space-y-3.5 overflow-y-auto px-6 py-5">
           {BUZZWORDS.map((item) => {
-            const isHighlighted =
+            const isHighlighted = Boolean(
               highlightedTerm &&
-              item.term.toLowerCase().includes(highlightedTerm.toLowerCase());
+                item.term.toLowerCase().includes(highlightedTerm.toLowerCase())
+            );
             return (
               <div
                 key={item.term}
+                ref={isHighlighted ? highlightedRef : undefined}
                 className={`rounded-xl border p-4 ${
                   isHighlighted
-                    ? "border-[var(--accent-terracotta)] bg-[var(--bg-amber-tint)]"
+                    ? "border-[var(--accent-terracotta)] bg-[var(--bg-amber-tint)] ring-1 ring-[var(--accent-terracotta)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"
                 }`}
               >
@@ -82,7 +97,7 @@ export function BuzzwordDrawer({
                     = {item.plainEnglish}
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-[var(--ink-secondary)] leading-relaxed">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {item.example}
                 </p>
               </div>
@@ -91,8 +106,8 @@ export function BuzzwordDrawer({
         </div>
 
         <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)] px-6 py-3.5 text-xs text-[var(--ink-secondary)]">
-          Tip: Whenever a new AI term pops up in a meeting, ask: &ldquo;Is that a{" "}
-          <strong>checklist</strong>, a <strong>folder</strong>, a{" "}
+          Tip: Whenever a new AI term pops up in a meeting, ask: &ldquo;Is that
+          a <strong>checklist</strong>, a <strong>folder</strong>, a{" "}
           <strong>keycard</strong>, or a <strong>project manager</strong>?&rdquo;
         </div>
       </aside>

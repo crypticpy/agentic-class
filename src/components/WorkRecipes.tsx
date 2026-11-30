@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  ArrowRight,
   BarChart3,
   BookOpen,
   Check,
@@ -13,13 +14,25 @@ import {
   Megaphone,
   PlayCircle,
   ShieldAlert,
+  Sparkles,
 } from "lucide-react";
-import type { RecipeItem, ResourceItem, SkillAsset } from "@/lib/types";
+import type {
+  AccessTierId,
+  RecipeItem,
+  ResourceItem,
+  SkillAsset,
+} from "@/lib/types";
 
 interface WorkRecipesProps {
   recipes: RecipeItem[];
   resources: ResourceItem[];
   skills: SkillAsset[];
+  selectedTierId: AccessTierId;
+  watchedResourceIds: string[];
+  onToggleWatched: (resourceId: string) => void;
+  onOpenTranslator: (term?: string) => void;
+  onJumpToSkill: (slug: string) => void;
+  onJumpToPath: (pathId: string) => void;
 }
 
 const RECIPE_ICONS: Record<string, typeof LayoutGrid> = {
@@ -29,8 +42,25 @@ const RECIPE_ICONS: Record<string, typeof LayoutGrid> = {
   "event-flyer": Megaphone,
 };
 
-export function WorkRecipes({ recipes, resources, skills }: WorkRecipesProps) {
-  const [modes, setModes] = useState<Record<string, "base" | "cowork">>({});
+export function WorkRecipes({
+  recipes,
+  resources,
+  skills,
+  selectedTierId,
+  watchedResourceIds,
+  onToggleWatched,
+  onOpenTranslator,
+  onJumpToSkill,
+  onJumpToPath,
+}: WorkRecipesProps) {
+  const defaultMode: "base" | "cowork" =
+    selectedTierId === "paid-suite" || selectedTierId === "cowork-agents"
+      ? "cowork"
+      : "base";
+
+  const [modeOverrides, setModeOverrides] = useState<
+    Record<string, "base" | "cowork">
+  >({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const resourceMap = new Map(resources.map((r) => [r.id, r]));
@@ -60,24 +90,39 @@ export function WorkRecipes({ recipes, resources, skills }: WorkRecipesProps) {
       className="border-t border-[var(--border-subtle)] py-14 sm:py-18"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-            Section 5 · Build Something Today
-          </p>
-          <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-            Four Everyday Work Recipes
-          </h2>
-          <p className="mt-3 text-base text-[var(--ink-secondary)]">
-            Pick a real project you can finish this week. Each recipe shows how
-            to start in plain base chat, how to upgrade when you have Cowork or
-            an Agent, 1–2 vetted walkthrough videos, and the exact safety check to
-            run before sharing.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
+              Section 5 · Build Something Today
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+              Four Everyday Work Recipes
+            </h2>
+            <p className="mt-3 text-base text-[var(--ink-secondary)]">
+              Pick a real project you can finish this week. Each card defaults
+              to your selected access tier ({defaultMode === "cowork" ? "Cowork / Agent" : "Base Chat"}), pairs with a starter{" "}
+              <button
+                type="button"
+                onClick={() => onOpenTranslator("Skill")}
+                className="font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
+              >
+                Skill (Saved Checklist)
+              </button>
+              , and includes companion critique prompts.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onOpenTranslator("Context Packet")}
+            className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
+          >
+            Jumped straight here? Open Buzzword Translator →
+          </button>
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {recipes.map((recipe) => {
-            const mode = modes[recipe.id] ?? "base";
+            const mode = modeOverrides[recipe.id] ?? defaultMode;
             const Icon = RECIPE_ICONS[recipe.id] ?? LayoutGrid;
             const matchingSkill = skillMap.get(recipe.matchingSkillSlug);
             const featuredVideos = recipe.featuredResourceIds
@@ -129,7 +174,10 @@ export function WorkRecipes({ recipes, resources, skills }: WorkRecipesProps) {
                       role="tab"
                       aria-selected={mode === "base"}
                       onClick={() =>
-                        setModes((prev) => ({ ...prev, [recipe.id]: "base" }))
+                        setModeOverrides((prev) => ({
+                          ...prev,
+                          [recipe.id]: "base",
+                        }))
                       }
                       className={`rounded-lg px-3 py-2 transition-colors ${
                         mode === "base"
@@ -144,7 +192,10 @@ export function WorkRecipes({ recipes, resources, skills }: WorkRecipesProps) {
                       role="tab"
                       aria-selected={mode === "cowork"}
                       onClick={() =>
-                        setModes((prev) => ({ ...prev, [recipe.id]: "cowork" }))
+                        setModeOverrides((prev) => ({
+                          ...prev,
+                          [recipe.id]: "cowork",
+                        }))
                       }
                       className={`rounded-lg px-3 py-2 transition-colors ${
                         mode === "cowork"
@@ -170,22 +221,46 @@ export function WorkRecipes({ recipes, resources, skills }: WorkRecipesProps) {
                     ))}
                   </ol>
 
-                  {/* 1–2 Featured Videos */}
+                  {/* Companion Critique / Gate Skills */}
+                  {recipe.companionSkillSlugs.length > 0 && (
+                    <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
+                      <span className="inline-flex items-center gap-1 font-medium text-[var(--ink-muted)]">
+                        <Sparkles className="h-3 w-3 text-[var(--accent-ochre)]" />
+                        Pair with:
+                      </span>
+                      {recipe.companionSkillSlugs.map((slug) => (
+                        <button
+                          key={slug}
+                          type="button"
+                          onClick={() => onJumpToSkill(slug)}
+                          className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--accent-terracotta)]"
+                        >
+                          {slug}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* 1–2 Featured Videos (Synced with progress state) */}
                   {featuredVideos.length > 0 && (
                     <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
                       <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                         Featured walkthrough{featuredVideos.length > 1 ? "s" : ""}
                       </p>
                       <ul className="mt-2 space-y-2">
-                        {featuredVideos.map((vid) => (
-                          <li key={vid.id}>
-                            <a
-                              href={vid.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="group flex items-start justify-between gap-2 text-xs text-[var(--ink-primary)] hover:text-[var(--accent-teal-dark)]"
+                        {featuredVideos.map((vid) => {
+                          const watched = watchedResourceIds.includes(vid.id);
+                          return (
+                            <li
+                              key={vid.id}
+                              className="flex items-start justify-between gap-2 text-xs"
                             >
-                              <span className="flex items-start gap-2">
+                              <a
+                                href={vid.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group flex items-start gap-2 text-[var(--ink-primary)] hover:text-[var(--accent-teal-dark)]"
+                              >
                                 <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)]" />
                                 <span>
                                   <strong className="font-semibold group-hover:underline">
@@ -195,18 +270,29 @@ export function WorkRecipes({ recipes, resources, skills }: WorkRecipesProps) {
                                     ({vid.creator}
                                     {vid.duration ? ` · ${vid.duration}` : ""})
                                   </span>
+                                  <ExternalLink className="ml-1 inline h-3 w-3 text-[var(--ink-muted)]" />
                                 </span>
-                              </span>
-                              <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
-                            </a>
-                          </li>
-                        ))}
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => onToggleWatched(vid.id)}
+                                className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                  watched
+                                    ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                                    : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
+                                }`}
+                              >
+                                {watched ? "✓" : "Done?"}
+                              </button>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
                 </div>
 
-                {/* Matching Skill + Safety Check */}
+                {/* Matching Skill + Safety Check + Next-Level Path D Hook */}
                 <div className="mt-5 space-y-3 border-t border-[var(--border-subtle)] pt-4">
                   {matchingSkill && (
                     <div className="flex flex-wrap items-center gap-2">
@@ -234,13 +320,27 @@ export function WorkRecipes({ recipes, resources, skills }: WorkRecipesProps) {
 
                       <a
                         href={matchingSkill.downloadUrl}
-                        download={`${matchingSkill.slug}-SKILL.md`}
+                        download="SKILL.md"
                         className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                       >
                         <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
                         <span>SKILL.md</span>
                       </a>
                     </div>
+                  )}
+
+                  {recipe.id === "mini-app" && (
+                    <button
+                      type="button"
+                      onClick={() => onJumpToPath("path-next-level-app")}
+                      className="flex w-full items-center justify-between rounded-xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)] px-3.5 py-2.5 text-left text-xs font-semibold text-[var(--accent-teal-dark)] transition-colors hover:bg-[var(--bg-sage-tint)]/80"
+                    >
+                      <span>
+                        Want the full step-by-step path to build, secure &amp;
+                        publish an app? Open Path D
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0" />
+                    </button>
                   )}
 
                   <div className="flex items-start gap-2.5 rounded-xl bg-[var(--safety-yellow-bg)] p-3 text-xs leading-relaxed text-[var(--safety-yellow-ink)]">

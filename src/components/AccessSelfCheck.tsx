@@ -1,20 +1,44 @@
 "use client";
 
-import { useState } from "react";
 import {
   AlertCircle,
   ArrowRight,
+  Check,
   CheckCircle2,
+  ExternalLink,
+  PlayCircle,
   ShieldAlert,
   ShieldCheck,
   ShieldQuestion,
 } from "lucide-react";
 import { ACCESS_TIERS, SAFETY_ZONES } from "@data/portal-content";
+import type { AccessTierId, ResourceItem } from "@/lib/types";
 
-export function AccessSelfCheck() {
-  const [selectedId, setSelectedId] = useState<string>(ACCESS_TIERS[0].id);
+interface AccessSelfCheckProps {
+  selectedTierId: AccessTierId;
+  onSelectTier: (tierId: AccessTierId, recommendedPathId: string) => void;
+  resources: ResourceItem[];
+  watchedResourceIds: string[];
+  onToggleWatched: (resourceId: string) => void;
+  onJumpToPath: (pathId: string) => void;
+}
+
+export function AccessSelfCheck({
+  selectedTierId,
+  onSelectTier,
+  resources,
+  watchedResourceIds,
+  onToggleWatched,
+  onJumpToPath,
+}: AccessSelfCheckProps) {
   const activeTier =
-    ACCESS_TIERS.find((t) => t.id === selectedId) ?? ACCESS_TIERS[0];
+    ACCESS_TIERS.find((t) => t.id === selectedTierId) ?? ACCESS_TIERS[0];
+  const watchFirst = resources.find(
+    (r) => r.id === activeTier.watchFirstResourceId
+  );
+  const isWatched = watchFirst
+    ? watchedResourceIds.includes(watchFirst.id)
+    : false;
 
   return (
     <section
@@ -30,9 +54,9 @@ export function AccessSelfCheck() {
             Check what tools you have today
           </h2>
           <p className="mt-3 text-base text-[var(--ink-secondary)]">
-            You don&apos;t need a premium license to build better projects. Pick
-            whichever level matches your current work or home access—the same
-            6-stage method works at every tier.
+            Pick whichever level matches your current work or home access. Your
+            choice automatically tunes the Work Recipes, Starter Skills, and
+            Guided Learning Path below.
           </p>
         </div>
 
@@ -43,14 +67,16 @@ export function AccessSelfCheck() {
           className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
           {ACCESS_TIERS.map((tier) => {
-            const isSelected = tier.id === selectedId;
+            const isSelected = tier.id === selectedTierId;
             return (
               <button
                 key={tier.id}
                 type="button"
                 role="tab"
+                id={`tier-tab-${tier.id}`}
                 aria-selected={isSelected}
-                onClick={() => setSelectedId(tier.id)}
+                aria-controls="tier-detail-panel"
+                onClick={() => onSelectTier(tier.id, tier.recommendedPathId)}
                 className={`rounded-2xl border p-4 text-left transition-all ${
                   isSelected
                     ? "border-[var(--accent-terracotta)] bg-[var(--bg-surface)] shadow-sm ring-1 ring-[var(--accent-terracotta)]"
@@ -77,12 +103,17 @@ export function AccessSelfCheck() {
           })}
         </div>
 
-        {/* Active Tier Detail Card */}
-        <div className="editorial-card mt-5 p-6 sm:p-7">
+        {/* Active Tier Detail Card + Tier-Matched "Watch First" Video */}
+        <div
+          id="tier-detail-panel"
+          role="tabpanel"
+          aria-labelledby={`tier-tab-${activeTier.id}`}
+          className="editorial-card mt-5 p-6 sm:p-7"
+        >
           <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal)]">
-                In plain English
+                In plain English · Tailored for {activeTier.tierLabel}
               </p>
               <h3 className="mt-1 text-2xl font-semibold text-[var(--ink-primary)]">
                 {activeTier.title}
@@ -104,22 +135,75 @@ export function AccessSelfCheck() {
               </ul>
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/70 p-5 lg:col-span-5">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                  Recommended first step
-                </p>
-                <p className="mt-2 text-sm font-medium text-[var(--ink-primary)]">
-                  {activeTier.recommendedStart}
-                </p>
+            <div className="space-y-4 lg:col-span-5">
+              {/* Watch First Video Card right near the top */}
+              {watchFirst && (
+                <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
+                      <PlayCircle className="h-3.5 w-3.5" />
+                      <span>
+                        Watch First
+                        {watchFirst.duration ? ` · ${watchFirst.duration}` : ""}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onToggleWatched(watchFirst.id)}
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors ${
+                        isWatched
+                          ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                          : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      {isWatched && <Check className="h-3 w-3" />}
+                      <span>{isWatched ? "Watched" : "Mark watched"}</span>
+                    </button>
+                  </div>
+
+                  <a
+                    href={watchFirst.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group mt-2 block"
+                  >
+                    <p className="font-editorial text-base font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-terracotta)] group-hover:underline">
+                      {watchFirst.title}
+                    </p>
+                    <p className="mt-1 flex items-center gap-1 text-xs text-[var(--ink-muted)]">
+                      <span>{watchFirst.creator}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </p>
+                  </a>
+                </div>
+              )}
+
+              <div className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/70 p-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                    Recommended first step
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-[var(--ink-primary)]">
+                    {activeTier.recommendedStart}
+                  </p>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onJumpToPath(activeTier.recommendedPathId)}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
+                  >
+                    <span>Start Guided Path</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                  <a
+                    href={activeTier.ctaHref}
+                    className="inline-flex items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+                  >
+                    {activeTier.ctaLabel}
+                  </a>
+                </div>
               </div>
-              <a
-                href={activeTier.ctaHref}
-                className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-teal)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
-              >
-                <span>{activeTier.ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
             </div>
           </div>
         </div>
@@ -129,16 +213,24 @@ export function AccessSelfCheck() {
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-ochre)]" />
           <div className="text-sm leading-relaxed text-[var(--ink-primary)]">
             <strong className="font-semibold">
-              Heads up on unlicensed Copilot Chat limits (Nov 2026):
+              Heads up on unlicensed Copilot Chat limits (verified Nov 2026):
             </strong>{" "}
-            Unlicensed Microsoft 365 Copilot Chat includes daily fair-use limits
+            Unlicensed Microsoft 365 Copilot Chat applies daily fair-use limits
             on complex reasoning and file uploads. If responses pause or switch
             to a lighter mode late in the day,{" "}
-            <span className="underline decoration-[#d49a4a] underline-offset-2">
+            <span className="underline decoration-[#b57c2a] underline-offset-2">
               it&apos;s a normal daily limit—not an outage
             </span>
-            . Keep your Project Brief saved locally in a document so you never
-            lose progress if you switch sessions or continue tomorrow.
+            . Keep your Project Brief saved locally (and use our built-in
+            progress checkboxes below) so you can pick right back up tomorrow.{" "}
+            <a
+              href="https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-business-chat/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+            >
+              Microsoft Learn overview ↗
+            </a>
           </div>
         </div>
 
@@ -185,7 +277,7 @@ export function AccessSelfCheck() {
                 >
                   <div className={`flex items-center gap-2 ${styles.ink}`}>
                     <Icon className="h-5 w-5 shrink-0" />
-                    <span className="font-semibold text-sm">{zone.label}</span>
+                    <span className="text-sm font-semibold">{zone.label}</span>
                   </div>
                   <p className="mt-1 text-xs font-medium text-[var(--ink-secondary)]">
                     {zone.subtitle}

@@ -25,8 +25,14 @@
       "summary": "Walkthroughs for turning everyday work into mini apps, dashboards, grounded training materials, and event flyers."
     },
     {
+      "id": "next-level-building",
+      "label": "5. Next-Level App Building",
+      "shortLabel": "Next-Level Apps",
+      "summary": "Self-paced fundamentals for going further on your own: AI app workspaces, Git checkpoints, databases, security, debugging, hosting, and automation."
+    },
+    {
       "id": "public-sector",
-      "label": "5. Public Sector & Regulated Orgs",
+      "label": "6. Public Sector & Regulated Orgs",
       "shortLabel": "Public Sector",
       "summary": "Free public-sector AI courses, GCC guidance, and statutory compliance references."
     }
@@ -35,17 +41,19 @@
     {
       "id": "ms-learn-copilot-chat",
       "track": "base-copilot",
+      "resourceKind": "guide",
       "format": "Official Course",
       "mediaType": "article",
       "title": "Explore Microsoft 365 Copilot Chat",
       "creator": "Microsoft Learn",
-      "why": "Clean baseline for safe prompting and Copilot Pages.",
+      "why": "Clean baseline for safe prompting, Copilot Pages, and unlicensed chat guidance.",
       "url": "https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-business-chat/",
       "featured": true
     },
     {
       "id": "ms-skilling-center",
       "track": "base-copilot",
+      "resourceKind": "guide",
       "format": "Official Hub",
       "mediaType": "article",
       "title": "Microsoft Copilot Skilling Center",
@@ -57,17 +65,19 @@
     {
       "id": "lisa-crosbie-playlist",
       "track": "base-copilot",
+      "resourceKind": "playlist",
       "format": "YouTube Playlist",
       "mediaType": "video",
       "title": "Microsoft Copilot Playlist — Basic vs. Premium, Skills & Agent Builder",
       "creator": "Lisa Crosbie",
-      "why": "Best plain-English guide to Basic vs. Premium and monthly changes.",
+      "why": "Best plain-English ongoing library for Basic vs. Premium and monthly changes.",
       "url": "https://www.youtube.com/playlist?list=PLSZfLwFd23SS8rlfSr4B8GlOkFbsBbdVA",
       "featured": true
     },
     {
       "id": "stratvert-copilot-free",
       "track": "base-copilot",
+      "resourceKind": "guide",
       "format": "Tutorial",
       "mediaType": "article",
       "title": "Microsoft Copilot Free Version – Complete Tutorial",
@@ -79,6 +89,7 @@
     {
       "id": "edwards-copilot-notebooks",
       "track": "base-copilot",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "22m",
       "mediaType": "video",
@@ -86,11 +97,13 @@
       "creator": "Jonathan Edwards",
       "why": "Realistic multi-day project workflow inside a grounded Notebook.",
       "url": "https://www.youtube.com/watch?v=5mgA6WYy92A",
-      "featured": true
+      "featured": true,
+      "playbookStages": [0, 3]
     },
     {
       "id": "pragmatic-copilot-notebooks",
       "track": "base-copilot",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "18m",
       "mediaType": "video",
@@ -98,11 +111,13 @@
       "creator": "Pragmatic Works",
       "why": "Step-by-step setup: sources, Pages, mind maps, and audio.",
       "url": "https://www.youtube.com/watch?v=oalNUvFK_oA",
-      "featured": true
+      "featured": true,
+      "playbookStages": [3]
     },
     {
       "id": "tholfsen-monthly-updates",
       "track": "base-copilot",
+      "resourceKind": "channel",
       "format": "YouTube Channel",
       "mediaType": "video",
       "title": "Monthly Microsoft Copilot Feature Updates",
@@ -115,6 +130,7 @@
     {
       "id": "jeff-su-ai-agents",
       "track": "agents-skills-mcp",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "10m",
       "mediaType": "video",
@@ -122,11 +138,13 @@
       "creator": "Jeff Su",
       "why": "Clearest non-technical breakdown of Chatbots → Workflows → Agents.",
       "url": "https://www.youtube.com/watch?v=FwOTs4UxQS4",
-      "featured": true
+      "featured": true,
+      "playbookStages": [1]
     },
     {
       "id": "jeff-su-personal-agents",
       "track": "agents-skills-mcp",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Personal AI Agents, Clearly Explained",
@@ -138,6 +156,7 @@
     {
       "id": "ibm-5-agent-terms",
       "track": "agents-skills-mcp",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "13m",
       "mediaType": "video",
@@ -150,6 +169,7 @@
     {
       "id": "ibm-skills-mcp-rag-memory",
       "track": "agents-skills-mcp",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "15m",
       "mediaType": "video",
@@ -162,6 +182,7 @@
     {
       "id": "ibm-mcp-vs-skills",
       "track": "agents-skills-mcp",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "11m",
       "mediaType": "video",
@@ -169,11 +190,13 @@
       "creator": "IBM Technology",
       "why": "Clarifies live data connections (MCP) vs. repeatable playbooks (Skills).",
       "url": "https://www.youtube.com/watch?v=goU9VIXA8II",
-      "featured": false
+      "featured": false,
+      "playbookStages": [2]
     },
     {
       "id": "ibm-what-are-skills",
       "track": "agents-skills-mcp",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "What AI Agent Skills Are and How They Work",
@@ -185,6 +208,7 @@
     {
       "id": "ibm-four-types-memory",
       "track": "agents-skills-mcp",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "The Four Types of Memory Every AI Agent Needs",
@@ -196,17 +220,20 @@
     {
       "id": "ibm-multi-agent",
       "track": "agents-skills-mcp",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Multi AI Agent Systems: When One AI Brain Isn't Enough",
       "creator": "IBM Technology",
       "why": "Explains verification, trust, and multi-agent trade-offs.",
       "url": "https://www.youtube.com/watch?v=kYkZI3oj2W4",
-      "featured": false
+      "featured": false,
+      "playbookStages": [4]
     },
     {
       "id": "futurepedia-first-agent",
       "track": "agents-skills-mcp",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "25m",
       "mediaType": "video",
@@ -219,6 +246,7 @@
     {
       "id": "agentskills-spec",
       "track": "agents-skills-mcp",
+      "resourceKind": "guide",
       "format": "Open Standard",
       "mediaType": "article",
       "title": "Agent Skills (SKILL.md) Specification",
@@ -230,6 +258,7 @@
     {
       "id": "anthropic-effective-agents",
       "track": "agents-skills-mcp",
+      "resourceKind": "guide",
       "format": "Research Guide",
       "mediaType": "article",
       "title": "Building Effective Agents",
@@ -241,17 +270,20 @@
     {
       "id": "wharton-expert-personas",
       "track": "agents-skills-mcp",
+      "resourceKind": "guide",
       "format": "Research Study",
       "mediaType": "article",
       "title": "Playing Pretend: Expert Personas & Accuracy",
       "creator": "Wharton Generative AI Labs",
       "why": "Evidence base for pairing personas with explicit critique criteria.",
       "url": "https://gail.wharton.upenn.edu/research-and-insights/playing-pretend-expert-personas/",
-      "featured": true
+      "featured": true,
+      "playbookStages": [4]
     },
     {
       "id": "claude-academy",
       "track": "agents-skills-mcp",
+      "resourceKind": "guide",
       "format": "Free Academy",
       "mediaType": "article",
       "title": "Claude Academy (4D AI Fluency)",
@@ -263,6 +295,7 @@
     {
       "id": "openai-academy",
       "track": "agents-skills-mcp",
+      "resourceKind": "guide",
       "format": "Free Academy",
       "mediaType": "article",
       "title": "OpenAI Academy",
@@ -274,6 +307,7 @@
     {
       "id": "google-ai-skills",
       "track": "agents-skills-mcp",
+      "resourceKind": "guide",
       "format": "Free Academy",
       "mediaType": "article",
       "title": "Google AI Skills",
@@ -285,6 +319,7 @@
     {
       "id": "one-useful-thing",
       "track": "agents-skills-mcp",
+      "resourceKind": "guide",
       "format": "Essays",
       "mediaType": "article",
       "title": "One Useful Thing",
@@ -297,6 +332,7 @@
     {
       "id": "lisa-crosbie-cowork",
       "track": "cowork-orchestration",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "28m",
       "mediaType": "video",
@@ -304,11 +340,13 @@
       "creator": "Lisa Crosbie",
       "why": "Live demo of Chat vs. AI Delegation plus reusable brand Skills.",
       "url": "https://www.youtube.com/watch?v=FQq89qpwDpU",
-      "featured": true
+      "featured": true,
+      "playbookStages": [5]
     },
     {
       "id": "ms-coffee-cowork",
       "track": "cowork-orchestration",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Getting Started with Copilot Cowork",
@@ -320,6 +358,7 @@
     {
       "id": "amy-copilot-cowork",
       "track": "cowork-orchestration",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "How to Use Microsoft Copilot Cowork for Beginners",
@@ -331,28 +370,33 @@
     {
       "id": "genai-nerd-build-skills",
       "track": "cowork-orchestration",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "How to Build Skills in Copilot: Step-by-Step (SKILL.md)",
       "creator": "GenAI Nerd Channel",
       "why": "Plain-English walkthrough of authoring SKILL.md files.",
       "url": "https://www.youtube.com/watch?v=9bqKvM3SqLU",
-      "featured": true
+      "featured": true,
+      "playbookStages": [6]
     },
     {
       "id": "ai-foundations-claude-cowork",
       "track": "cowork-orchestration",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "FULL Claude Cowork Tutorial for Beginners in 2026",
       "creator": "AI Foundations",
       "why": "Sub-agents, research runs, and Live Artifacts demo.",
       "url": "https://www.youtube.com/watch?v=JdQ_FHgP5ms",
-      "featured": true
+      "featured": true,
+      "playbookStages": [5]
     },
     {
       "id": "anthropic-maturity-model",
       "track": "cowork-orchestration",
+      "resourceKind": "guide",
       "format": "Playbook",
       "mediaType": "article",
       "title": "A Maturity Model: Claude Cowork in Five Levels",
@@ -364,6 +408,7 @@
     {
       "id": "ms-orchestrator-subagent",
       "track": "cowork-orchestration",
+      "resourceKind": "guide",
       "format": "Official Docs",
       "mediaType": "article",
       "title": "Orchestrator & Subagent Multi-Agent Pattern",
@@ -377,6 +422,7 @@
       "id": "dorrani-copilot-studio-apps",
       "track": "work-recipes",
       "recipeId": "mini-app",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Microsoft Copilot Studio Can Build Apps Now!",
@@ -390,31 +436,34 @@
       "id": "stratvert-spreadsheet-app",
       "track": "work-recipes",
       "recipeId": "mini-app",
+      "resourceKind": "channel",
       "format": "YouTube Channel",
       "mediaType": "video",
-      "title": "Turn a Spreadsheet into a Working App with Copilot",
+      "title": "Microsoft 365 & Copilot App Tutorials (Video Library)",
       "creator": "Kevin Stratvert",
-      "why": "5-minute no-code spreadsheet-to-app walkthrough.",
+      "why": "Beginner-friendly library of M365 spreadsheet-to-app and Power Platform demos.",
       "url": "https://www.youtube.com/@KevinStratvert/videos",
-      "featured": false,
-      "recipeFeatured": true
+      "featured": false
     },
     {
       "id": "james-nocode-lovable",
       "track": "work-recipes",
       "recipeId": "mini-app",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Lovable Tutorial for Beginners 2026",
       "creator": "James NoCode",
-      "why": "Rapid web prototyping with practical security reminders.",
+      "why": "Rapid web prototyping from plain English with practical reminders.",
       "url": "https://www.youtube.com/watch?v=Tw_5H6d4PRU",
-      "featured": false
+      "featured": false,
+      "recipeFeatured": true
     },
     {
       "id": "vlasyev-lovable",
       "track": "work-recipes",
       "recipeId": "mini-app",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Lovable App Building & Audit Walkthrough 2026",
@@ -427,6 +476,7 @@
       "id": "officeinstructor-excel-dashboard",
       "track": "work-recipes",
       "recipeId": "dashboard",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Impressive Dashboard with Copilot in Excel – Interactive Canvas",
@@ -440,6 +490,7 @@
       "id": "lisa-crosbie-excel-skills",
       "track": "work-recipes",
       "recipeId": "dashboard",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "19m",
       "mediaType": "video",
@@ -454,6 +505,7 @@
       "id": "srinivasan-notebooklm",
       "track": "work-recipes",
       "recipeId": "training",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "11m",
       "mediaType": "video",
@@ -461,13 +513,15 @@
       "creator": "Aishwarya Srinivasan",
       "why": "Grounded SOP-to-study-guide and audio workflows.",
       "url": "https://www.youtube.com/watch?v=6vzB41UQjLo",
-      "featured": true,
-      "recipeFeatured": true
+      "featured": false,
+      "recipeFeatured": true,
+      "playbookStages": [3]
     },
     {
       "id": "ms-edu-study-agent",
       "track": "work-recipes",
       "recipeId": "training",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "duration": "12m",
       "mediaType": "video",
@@ -482,6 +536,7 @@
       "id": "gorbina-gamma-2026",
       "track": "work-recipes",
       "recipeId": "training",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Gamma Tutorial 2026: Presentations with AI",
@@ -494,6 +549,7 @@
       "id": "ms-copilot-create",
       "track": "work-recipes",
       "recipeId": "event-flyer",
+      "resourceKind": "guide",
       "format": "Official Guide",
       "mediaType": "article",
       "title": "Copilot Create Video Tutorials",
@@ -506,6 +562,7 @@
       "id": "adobe-express-copilot",
       "track": "work-recipes",
       "recipeId": "event-flyer",
+      "resourceKind": "guide",
       "format": "Official Guide",
       "mediaType": "article",
       "title": "Adobe Express Agent for Copilot",
@@ -518,23 +575,25 @@
       "id": "howfinity-canva-poster",
       "track": "work-recipes",
       "recipeId": "event-flyer",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Make a Poster in Canva 2026",
       "creator": "Howfinity",
       "why": "Beginner-friendly flyer polish, hierarchy, and print export.",
       "url": "https://www.youtube.com/watch?v=WXxvfDLMhgE",
-      "featured": false,
+      "featured": true,
       "recipeFeatured": true
     },
     {
       "id": "ms-designer-guide",
       "track": "work-recipes",
       "recipeId": "event-flyer",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Microsoft Designer Guide for Event Flyers",
-      "creator": "Microsoft Designer Walkthrough",
+      "creator": "Microsoft Designer Guide",
       "why": "Fast event graphics, visual hierarchy, and export settings.",
       "url": "https://www.youtube.com/watch?v=1DI7lpbXtso",
       "featured": false,
@@ -542,8 +601,120 @@
     },
 
     {
+      "id": "riley-cursor-noncoders",
+      "track": "next-level-building",
+      "resourceKind": "lesson",
+      "format": "YouTube",
+      "mediaType": "video",
+      "title": "Complete Guide to Cursor For Non-Coders (Vibe Coding 101)",
+      "creator": "Riley Brown",
+      "why": "Plain-English introduction to AI coding workspaces, folders, and previews for non-engineers.",
+      "url": "https://www.youtube.com/watch?v=faezjTHA5SU",
+      "featured": true
+    },
+    {
+      "id": "replit-agent-2026",
+      "track": "next-level-building",
+      "resourceKind": "lesson",
+      "format": "YouTube",
+      "mediaType": "video",
+      "title": "Replit Agent Tutorial 2026 | Build Apps with AI (No Coding Required)",
+      "creator": "Ai Source",
+      "why": "Browser-based prompt-to-working-app walkthrough without local setup.",
+      "url": "https://www.youtube.com/watch?v=3IFBn0olAro",
+      "featured": false
+    },
+    {
+      "id": "kobina-git-12min",
+      "track": "next-level-building",
+      "resourceKind": "lesson",
+      "format": "YouTube",
+      "duration": "12m",
+      "mediaType": "video",
+      "title": "Git and GitHub Tutorial for Beginners — Explained Simply in 12 Minutes",
+      "creator": "Tech With Kobina",
+      "why": "Treats Git & GitHub as 'Track Changes & Undo' so AI edits never wipe out working progress.",
+      "url": "https://www.youtube.com/watch?v=e-wlVS8Atf8",
+      "featured": true
+    },
+    {
+      "id": "mikey-supabase-2026",
+      "track": "next-level-building",
+      "resourceKind": "lesson",
+      "format": "YouTube",
+      "mediaType": "video",
+      "title": "Supabase Tutorial for Beginners 2026: How to Use Supabase",
+      "creator": "Mikey Vibe Coding",
+      "why": "Explains where real app data lives—tables, logins, and Row-Level Security (RLS).",
+      "url": "https://www.youtube.com/watch?v=hVrSGKGU24g",
+      "featured": false
+    },
+    {
+      "id": "siteground-vibecoding-security",
+      "track": "next-level-building",
+      "resourceKind": "lesson",
+      "format": "YouTube",
+      "mediaType": "video",
+      "title": "The Vibe Coding Security Checklist Every Beginner Needs",
+      "creator": "SiteGround",
+      "why": "Critical pre-launch checks: hiding API keys, turning on RLS, and avoiding public data leaks.",
+      "url": "https://www.youtube.com/watch?v=S5nc1edKyww",
+      "featured": true
+    },
+    {
+      "id": "ailabs-vibecoding-debug",
+      "track": "next-level-building",
+      "resourceKind": "lesson",
+      "format": "YouTube",
+      "mediaType": "video",
+      "title": "Vibe Coding Debugging: Fast Troubleshooting with AI",
+      "creator": "AI LABS",
+      "why": "How to read browser console errors and give AI exact error context instead of starting over.",
+      "url": "https://www.youtube.com/watch?v=2h8WSChA1-o",
+      "featured": false
+    },
+    {
+      "id": "ojay-vercel-deploy",
+      "track": "next-level-building",
+      "resourceKind": "lesson",
+      "format": "YouTube",
+      "mediaType": "video",
+      "title": "How to Deploy a GitHub Project to Vercel (Step-by-Step for Beginners)",
+      "creator": "OJay Cee",
+      "why": "Turns a local or GitHub project into a live shareable URL with automatic redeploys.",
+      "url": "https://www.youtube.com/watch?v=GfozcfMFPVI",
+      "featured": false
+    },
+    {
+      "id": "stratvert-power-automate",
+      "track": "next-level-building",
+      "resourceKind": "lesson",
+      "format": "YouTube",
+      "mediaType": "video",
+      "title": "Power Automate Tutorial for Beginners",
+      "creator": "Kevin Stratvert",
+      "why": "Shows when a lightweight M365 trigger-and-action workflow beats building a custom app.",
+      "url": "https://www.youtube.com/watch?v=dDO4Y4aDYXw",
+      "featured": false
+    },
+    {
+      "id": "oladokun-n8n-25min",
+      "track": "next-level-building",
+      "resourceKind": "lesson",
+      "format": "YouTube",
+      "duration": "25m",
+      "mediaType": "video",
+      "title": "n8n Tutorial for Beginners (2026): Learn About Automation in 25 Minutes",
+      "creator": "Elijah Oladokun",
+      "why": "Visual no-code automation connecting forms, spreadsheets, and email alerts.",
+      "url": "https://www.youtube.com/watch?v=4Bt1a4PfJoQ",
+      "featured": false
+    },
+
+    {
       "id": "innovate-us",
       "track": "public-sector",
+      "resourceKind": "guide",
       "format": "Free Hub",
       "mediaType": "article",
       "title": "InnovateUS — Free AI & Data Courses for Public Servants",
@@ -555,6 +726,7 @@
     {
       "id": "ms-copilot-us-gov",
       "track": "public-sector",
+      "resourceKind": "guide",
       "format": "Official Hub",
       "mediaType": "article",
       "title": "Microsoft Copilot for US Government",
@@ -566,6 +738,7 @@
     {
       "id": "ai-in-city-work",
       "track": "public-sector",
+      "resourceKind": "guide",
       "format": "Practical Guide",
       "mediaType": "article",
       "title": "AI in City Work",
@@ -577,6 +750,7 @@
     {
       "id": "tx-dir-training",
       "track": "public-sector",
+      "resourceKind": "lesson",
       "format": "YouTube",
       "mediaType": "video",
       "title": "Texas DIR AI Governance & Compliance Overview",

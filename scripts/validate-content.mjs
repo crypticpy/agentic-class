@@ -11,13 +11,14 @@ const expectedSkills = [
   "design-story-critic",
   "ai-council-validator",
   "plan-before-build",
+  "skill-packager",
   "mini-app-spec",
   "dashboard-kpi-builder",
   "training-sop-packager",
   "event-flyer-brief",
 ];
 
-// 1. Validate all 10 agentskills.io SKILL.md files
+// 1. Validate all 11 agentskills.io SKILL.md files
 for (const slug of expectedSkills) {
   const filePath = path.join(root, "public", "skills", slug, "SKILL.md");
   if (!fs.existsSync(filePath)) {
@@ -61,19 +62,21 @@ for (const slug of expectedSkills) {
 const resourcesJson = JSON.parse(
   fs.readFileSync(path.join(root, "data", "resources.json"), "utf8")
 );
-const resourceIds = new Set();
+const resourceMap = new Map();
 const featuredVideoCountByTrack = new Map();
 
 for (const item of resourcesJson.resources) {
-  if (resourceIds.has(item.id)) {
+  if (resourceMap.has(item.id)) {
     errors.push(`Duplicate resource id: ${item.id}`);
   }
-  resourceIds.add(item.id);
+  resourceMap.set(item.id, item);
 
   if (!item.url || !item.url.startsWith("https://")) {
     errors.push(`Invalid URL for resource ${item.id}: ${item.url}`);
   }
-
+  if (!["lesson", "playlist", "channel", "guide"].includes(item.resourceKind)) {
+    errors.push(`Invalid resourceKind for ${item.id}: ${item.resourceKind}`);
+  }
   if (item.mediaType === "video" && item.featured) {
     featuredVideoCountByTrack.set(
       item.track,
@@ -97,7 +100,14 @@ if (recipesJson.recipes.length !== 4) {
 }
 for (const recipe of recipesJson.recipes) {
   if (!expectedSkills.includes(recipe.matchingSkillSlug)) {
-    errors.push(`Recipe ${recipe.id} references unknown skill: ${recipe.matchingSkillSlug}`);
+    errors.push(
+      `Recipe ${recipe.id} references unknown skill: ${recipe.matchingSkillSlug}`
+    );
+  }
+  for (const comp of recipe.companionSkillSlugs || []) {
+    if (!expectedSkills.includes(comp)) {
+      errors.push(`Recipe ${recipe.id} references unknown companion skill: ${comp}`);
+    }
   }
   if (
     recipe.featuredResourceIds.length < 1 ||
@@ -108,13 +118,54 @@ for (const recipe of recipesJson.recipes) {
     );
   }
   for (const resId of recipe.featuredResourceIds) {
-    if (!resourceIds.has(resId)) {
+    const res = resourceMap.get(resId);
+    if (!res) {
       errors.push(`Recipe ${recipe.id} references missing resource: ${resId}`);
+    } else if (res.resourceKind === "channel") {
+      errors.push(
+        `Recipe ${recipe.id} featured video ${resId} should be a direct lesson, not a channel tab`
+      );
     }
   }
 }
 
-// 4. Validate editorial images
+// 4. Validate learning-paths.json
+const pathsJson = JSON.parse(
+  fs.readFileSync(path.join(root, "data", "learning-paths.json"), "utf8")
+);
+const lessonIds = new Set();
+for (const learningPath of pathsJson.paths) {
+  for (const mod of learningPath.modules) {
+    if (mod.defaultOpen && mod.lessons.length > 3) {
+      errors.push(
+        `Module ${mod.id} defaults open with ${mod.lessons.length} lessons (max 3 allowed)`
+      );
+    }
+    for (const lesson of mod.lessons) {
+      if (lessonIds.has(lesson.id)) {
+        errors.push(`Duplicate lesson id: ${lesson.id}`);
+      }
+      lessonIds.add(lesson.id);
+      const res = resourceMap.get(lesson.resourceId);
+      if (!res) {
+        errors.push(
+          `Lesson ${lesson.id} references missing resourceId: ${lesson.resourceId}`
+        );
+      } else if (res.resourceKind === "channel") {
+        errors.push(
+          `Lesson ${lesson.id} must link to a direct lesson/guide, not channel ${lesson.resourceId}`
+        );
+      }
+      if (lesson.linkedSkillSlug && !expectedSkills.includes(lesson.linkedSkillSlug)) {
+        errors.push(
+          `Lesson ${lesson.id} references unknown linkedSkillSlug: ${lesson.linkedSkillSlug}`
+        );
+      }
+    }
+  }
+}
+
+// 5. Validate editorial images
 for (const img of [
   "hero-playbook.jpg",
   "playbook-journey.jpg",
@@ -127,10 +178,12 @@ for (const img of [
 }
 
 if (errors.length > 0) {
-  console.error("Content validation FAILED:\n" + errors.map((e) => ` - ${e}`).join("\n"));
+  console.error(
+    "Content validation FAILED:\n" + errors.map((e) => ` - ${e}`).join("\n")
+  );
   process.exit(1);
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, and 3 editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), and 3 editorial visuals.`
 );

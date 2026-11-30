@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { href: "#building-blocks", label: "Building Blocks" },
   { href: "#skills", label: "Starter Skills" },
   { href: "#recipes", label: "4 Recipes" },
-  { href: "#library", label: "Library" },
+  { href: "#library", label: "Guided Paths" },
 ];
 
 export function HeaderNav({ onOpenTranslator }: HeaderNavProps) {

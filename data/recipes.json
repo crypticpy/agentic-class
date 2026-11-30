@@ -7,6 +7,7 @@
       "timeEstimate": "30–60 min",
       "bestFor": "Equipment sign-outs, shift requests, intake logs, or event RSVPs.",
       "matchingSkillSlug": "mini-app-spec",
+      "companionSkillSlugs": ["plan-before-build", "ai-council-validator"],
       "startInBaseChat": [
         "Export a clean, scrubbed sample (5–10 dummy rows) of your spreadsheet.",
         "Paste the Mini-App Spec prompt to define screens, fields, roles, and edge cases before opening any builder.",
@@ -14,14 +15,14 @@
       ],
       "upgradeToCowork": [
         "Drop the full Context Packet (Project Folder) and mini-app-spec SKILL.md into Copilot Cowork, Claude Cowork, or Antigravity.",
-        "Ask the agent to generate the interactive prototype, sample seed data, and a plain-English user guide in one pass.",
-        "Run the Plan-Before-Build gate before letting the agent wire up any real data source."
+        "Run the Plan-Before-Build gate so the agent confirms screens, data storage, and security before generating code.",
+        "Ask the agent to generate the interactive prototype, dummy seed data, and a plain-English user guide."
       ],
       "featuredResourceIds": [
         "dorrani-copilot-studio-apps",
-        "stratvert-spreadsheet-app"
+        "james-nocode-lovable"
       ],
-      "safetyCheck": "Never store personal identifiable data (PII), passwords, or confidential records in an external web prototype. Verify who can view/edit data before sharing the link."
+      "safetyCheck": "Never store personal identifiable data (PII), passwords, or confidential records in an external web prototype. Verify access controls and Row-Level Security before sharing any live link."
     },
     {
       "id": "dashboard",
@@ -30,6 +31,7 @@
       "timeEstimate": "25–45 min",
       "bestFor": "Monthly team metrics, budget vs. actuals, ticket queues, or program outcomes.",
       "matchingSkillSlug": "dashboard-kpi-builder",
+      "companionSkillSlugs": ["plan-before-build", "strategy-critic"],
       "startInBaseChat": [
         "Paste column headers and 5 anonymized sample rows into Base Copilot or ChatGPT.",
         "Run the Dashboard KPI Builder prompt to select 3–5 core metrics, exact Excel formulas, and chart recommendations.",
@@ -53,6 +55,7 @@
       "timeEstimate": "20–40 min",
       "bestFor": "New-hire onboarding, software rollouts, policy refreshers, and team SOPs.",
       "matchingSkillSlug": "training-sop-packager",
+      "companionSkillSlugs": ["plan-before-build", "design-story-critic"],
       "startInBaseChat": [
         "Gather the approved SOP or policy PDF into a grounded workspace (Copilot Notebook or NotebookLM).",
         "Paste the Training SOP Packager prompt with the strict rule: 'Only use facts from the attached source—flag any gaps.'",
@@ -76,6 +79,7 @@
       "timeEstimate": "15–30 min",
       "bestFor": "Town halls, workshops, lunch-and-learns, community drives, and internal announcements.",
       "matchingSkillSlug": "event-flyer-brief",
+      "companionSkillSlugs": ["design-story-critic"],
       "startInBaseChat": [
         "Run the Event Flyer Brief prompt with your Who, What, When, Where, and RSVP action.",
         "Pick your strongest headline and 3-tier hierarchy (Hook → Key Details → Call to Action) before opening a design tool.",

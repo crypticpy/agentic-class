@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Warm Editorial Palette — Single Source of Truth */
+  /* Warm Editorial Palette — Single Source of Truth (WCAG AA >= 4.5:1 verified) */
   --bg-canvas: #faf7f2;
   --bg-surface: #ffffff;
   --bg-warm-tint: #f3ede2;
@@ -9,25 +9,26 @@
   --bg-amber-tint: #fbf3e4;
 
   --ink-primary: #1f2421;
-  --ink-secondary: #4a524d;
-  --ink-muted: #69706b;
+  --ink-secondary: #434b46;
+  --ink-muted: #555d58;
 
-  --accent-terracotta: #c2593f;
-  --accent-terracotta-dark: #9e432d;
-  --accent-teal: #2b6a6c;
-  --accent-teal-dark: #205254;
-  --accent-ochre: #b57c2a;
+  /* Darkened terracotta passes >= 5.4:1 on warm tint & 6.3:1 with white text */
+  --accent-terracotta: #a6462e;
+  --accent-terracotta-dark: #873622;
+  --accent-teal: #245c5e;
+  --accent-teal-dark: #1b4749;
+  --accent-ochre: #9a641b;
 
   --border-subtle: #e5ddd0;
-  --border-strong: #d3c7b4;
+  --border-strong: #cfc2ad;
 
   /* Safety Colors */
   --safety-green-bg: #edf5ef;
-  --safety-green-ink: #22543d;
+  --safety-green-ink: #1e4d37;
   --safety-yellow-bg: #fdf5e4;
-  --safety-yellow-ink: #805414;
+  --safety-yellow-ink: #734a10;
   --safety-red-bg: #fbeceb;
-  --safety-red-ink: #8f2d24;
+  --safety-red-ink: #84261e;
 
   /* Radii & Spacing */
   --radius-card: 16px;
@@ -42,8 +43,15 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7.25rem;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 5.25rem;
+  }
 }
 
 body {

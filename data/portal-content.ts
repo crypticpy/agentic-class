@@ -1,11 +1,16 @@
+import type { AccessTierId } from "@/lib/types";
+
 export interface AccessTier {
-  id: string;
+  id: AccessTierId;
   tierLabel: string;
   title: string;
   examples: string;
   plainEnglish: string;
   whatWorksHere: string[];
   recommendedStart: string;
+  recommendedPathId: string;
+  watchFirstResourceId: string;
+  defaultRecipeMode: "base" | "cowork";
   ctaHref: string;
   ctaLabel: string;
 }
@@ -53,10 +58,13 @@ export const ACCESS_TIERS: AccessTier[] = [
     plainEnglish: "A smart chat window where you paste context and copy answers out.",
     whatWorksHere: [
       "Every stage of the 6-Stage Playbook works by pasting your Project Brief and checklists.",
-      "Use 1-click 'Copy as Prompt' on any of the 10 starter skills below.",
+      "Use 1-click 'Copy as Prompt' on any of the 11 starter skills below.",
       "Export clean, non-sensitive snapshots (or anonymized samples) instead of connecting live apps."
     ],
-    recommendedStart: "Start with Stage 0 (Project Scaffolder) and pick one Work Recipe.",
+    recommendedStart: "Watch the 10-minute Agents overview, then try Stage 0 (Project Scaffolder) with one Work Recipe.",
+    recommendedPathId: "path-foundations",
+    watchFirstResourceId: "jeff-su-ai-agents",
+    defaultRecipeMode: "base",
     ctaHref: "#recipes",
     ctaLabel: "Jump to 4 Work Recipes"
   },
@@ -71,7 +79,10 @@ export const ACCESS_TIERS: AccessTier[] = [
       "Keep your Project_Brief.md pinned inside the workspace across multi-day work.",
       "Ideal for Training Materials, grounded research, and keeping facts accurate."
     ],
-    recommendedStart: "Set up one dedicated Notebook per project and drop in your approved sources.",
+    recommendedStart: "Watch the NotebookLM or Copilot Notebooks walkthrough and set up one dedicated folder per project.",
+    recommendedPathId: "path-docs-dashboards",
+    watchFirstResourceId: "srinivasan-notebooklm",
+    defaultRecipeMode: "base",
     ctaHref: "#playbook",
     ctaLabel: "Follow the 6-Stage Playbook"
   },
@@ -86,24 +97,30 @@ export const ACCESS_TIERS: AccessTier[] = [
       "Build interactive Excel dashboards, polished slide decks, and branded flyers in-app.",
       "Use Manual / Checkpoint mode before enabling any live App Keycard (Connector)."
     ],
-    recommendedStart: "Download 2–3 starter SKILL.md files and test them on a real weekly task.",
+    recommendedStart: "Download 2–3 starter SKILL.md files and follow Path C to test reusable skills on a weekly task.",
+    recommendedPathId: "path-cowork-skills",
+    watchFirstResourceId: "genai-nerd-build-skills",
+    defaultRecipeMode: "cowork",
     ctaHref: "#skills",
-    ctaLabel: "Browse 10 Starter Skills"
+    ctaLabel: "Browse 11 Starter Skills"
   },
   {
     id: "cowork-agents",
     tierLabel: "Tier 4",
     title: "Cowork & Multi-Step Agents",
-    examples: "Microsoft Copilot Cowork, Claude Cowork, Codex, Google Antigravity",
+    examples: "Microsoft Copilot Cowork, Claude Cowork, Codex, Google Antigravity, Lovable / Cursor",
     plainEnglish: "An AI coworker that plans multi-step work across files while you review checkpoints.",
     whatWorksHere: [
       "Hand over a full Project Folder (Context Packet) + SKILL.md files to draft complete deliverables.",
       "Require the Plan-Before-Build Gate and AI Council critique before execution.",
-      "Save repeatable workflows back into new SKILL.md checklists for your team."
+      "Use Path D to go further: build, secure, version-control, and publish a small working web app."
     ],
-    recommendedStart: "Master the Plan-Before-Build Gate first, then delegate one contained project.",
-    ctaHref: "#building-blocks",
-    ctaLabel: "Review Building Blocks & Trust Ladder"
+    recommendedStart: "Master the Plan-Before-Build Gate first, then walk through Path D (From Idea to Working App).",
+    recommendedPathId: "path-next-level-app",
+    watchFirstResourceId: "lisa-crosbie-cowork",
+    defaultRecipeMode: "cowork",
+    ctaHref: "#library",
+    ctaLabel: "Open Guided Learning Paths"
   }
 ];
 
@@ -151,7 +168,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
       "Answer 5 quick intake questions: goal, audience, deadline, inputs, and 'what good looks like'.",
       "Save the resulting Project_Brief.md so every future chat shares the same ground truth."
     ],
-    feedbackLoop: "Review the Project Brief before moving on—fixing a vague goal here saves hours later.",
+    feedbackLoop: "Review the Project Brief before moving on—fixing a vague goal here prevents wasted drafts later.",
     relatedSkillSlug: "project-scaffolder"
   },
   {
@@ -203,8 +220,8 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     ],
     feedbackLoop: "Update your brief or outline with the fixes you agree with; dismiss ones that don't fit your context.",
     relatedSkillSlug: "ai-council-validator",
-    deepDiveTitle: "Why rubrics matter more than 'Act as an expert' (Wharton finding)",
-    deepDiveBody: "Research from Wharton Generative AI Labs ('Playing Pretend') found that simply telling AI to adopt an expert persona does not reliably improve factual accuracy on its own. Personas are genuinely helpful for sharpening perspective, tone, and framing—especially when paired with explicit evaluation rubrics (like MECE logic checks, citation audits, and mandatory objections) that force concrete critique."
+    deepDiveTitle: "Why expert personas need explicit critique rubrics (Wharton study)",
+    deepDiveBody: "Research from Wharton Generative AI Labs ('Playing Pretend') found that simply telling AI to 'act as an expert' does not reliably improve factual accuracy by itself. Where expert lenses do help is sharpening framing, perspective, and critique—especially when paired with explicit rubrics (like MECE logic checks, citation audits, and our AI Council rule requiring at least two concrete objections per reviewer)."
   },
   {
     stage: 5,
@@ -214,7 +231,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     whatYouDo: [
       "Paste or load your Project Brief, verified facts, and critique notes.",
       "Tell AI: 'Do not draft the final deliverable yet. Ask up to 3 clarifying questions and propose a numbered plan.'",
-      "Approve or adjust the plan—this single habit eliminates 80% of rework."
+      "Approve or adjust the plan—this single habit catches misunderstandings before AI generates a full draft."
     ],
     feedbackLoop: "Human sign-off is mandatory here before moving from planning to execution.",
     relatedSkillSlug: "plan-before-build"
@@ -223,14 +240,14 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     stage: 6,
     title: "Execute, Critique & Capture",
     plainTag: "Build, verify, and save what worked",
-    summary: "Generate the deliverable (in Chat, Cowork, or an Agent), run one final critique and fact-check pass, and save repeatable instructions as a SKILL.md checklist.",
+    summary: "Generate the deliverable (in Chat, Cowork, or an Agent), run one final critique and fact-check pass, and package repeatable steps into a reusable SKILL.md checklist.",
     whatYouDo: [
       "Execute the approved plan one milestone at a time.",
-      "Verify all numbers, dates, links, and policy claims against your original sources.",
-      "If you'll do this task again next month, ask AI to package your winning steps into a reusable SKILL.md file."
+      "Verify all numbers, dates, links, and policy claims against your original sources (run Strategy or Design Critic as a final pass).",
+      "If you'll repeat this task next month, run the Skill Packager to save your winning steps as a clean SKILL.md file."
     ],
     feedbackLoop: "Keep the human in the final chair—you own accuracy, tone, and final sign-off.",
-    relatedSkillSlug: "strategy-critic"
+    relatedSkillSlug: "skill-packager"
   }
 ];
 
@@ -356,5 +373,15 @@ export const BUZZWORDS: BuzzwordEntry[] = [
     term: "Checkpoint Mode",
     plainEnglish: "Ask-Before-Acting Mode",
     example: "A safety setting where an agent pauses for your click before editing files or sending messages."
+  },
+  {
+    term: "Git & GitHub",
+    plainEnglish: "Track Changes & Undo for Apps",
+    example: "Saves snapshots of your app before each AI edit so you can roll back safely if a change breaks something."
+  },
+  {
+    term: "Row-Level Security (RLS)",
+    plainEnglish: "Per-Person Database Lock",
+    example: "Database rules ensuring logged-in people can only view or edit their own records—critical in AI-built apps."
   }
 ];

@@ -9,6 +9,7 @@ const SKILL_ORDER = [
   "design-story-critic",
   "ai-council-validator",
   "plan-before-build",
+  "skill-packager",
   "mini-app-spec",
   "dashboard-kpi-builder",
   "training-sop-packager",
@@ -54,7 +55,7 @@ export function loadAllSkills(): SkillAsset[] {
       frontmatter.category === "deliverable" ? "deliverable" : "process";
 
     const copyPromptText = [
-      `Follow the instructions below carefully. Keep your response clear, practical, and in plain English.`,
+      "Follow the instructions below carefully. Keep your response clear, practical, and in plain English.",
       "",
       body,
       "",

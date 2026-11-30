@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Check,
   ChevronDown,
@@ -8,19 +8,70 @@ import {
   Copy,
   Download,
   FileText,
+  HelpCircle,
 } from "lucide-react";
-import type { SkillAsset } from "@/lib/types";
+import type { AccessTierId, SkillAsset } from "@/lib/types";
 
 interface SkillsInventoryProps {
   skills: SkillAsset[];
+  selectedTierId: AccessTierId;
+  focusedSkillSlug: string | null;
 }
 
-type FilterKey = "all" | "process" | "deliverable";
+type FilterKey = "deliverable" | "process" | "all";
+type InstallTool = "claude" | "copilot" | "antigravity";
 
-export function SkillsInventory({ skills }: SkillsInventoryProps) {
-  const [filter, setFilter] = useState<FilterKey>("all");
+function renderPlainPreview(bodyMarkdown: string) {
+  const lines = bodyMarkdown.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  return lines.slice(0, 18).map((line, idx) => {
+    if (line.startsWith("# ")) {
+      return (
+        <p key={idx} className="font-editorial text-sm font-semibold text-[var(--ink-primary)]">
+          {line.replace(/^#\s+/, "")}
+        </p>
+      );
+    }
+    if (line.startsWith("## ") || line.startsWith("### ")) {
+      return (
+        <p
+          key={idx}
+          className="mt-2 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]"
+        >
+          {line.replace(/^#{2,3}\s+/, "")}
+        </p>
+      );
+    }
+    return (
+      <p key={idx} className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+        {line.replace(/\*\*/g, "")}
+      </p>
+    );
+  });
+}
+
+export function SkillsInventory({
+  skills,
+  selectedTierId,
+  focusedSkillSlug,
+}: SkillsInventoryProps) {
+  // Default to Deliverables (4) to prevent a 10+ card scroll wall on first view
+  const [filter, setFilter] = useState<FilterKey>("deliverable");
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [previewSlug, setPreviewSlug] = useState<string | null>(null);
+  const [showRawYaml, setShowRawYaml] = useState(false);
+  const [showInstallHelp, setShowInstallHelp] = useState(false);
+  const [installTool, setInstallTool] = useState<InstallTool>("claude");
+
+  useEffect(() => {
+    if (!focusedSkillSlug) return;
+    const target = skills.find((s) => s.slug === focusedSkillSlug);
+    if (target) {
+      setFilter(target.category);
+    }
+  }, [focusedSkillSlug, skills]);
+
+  const prefersDownload =
+    selectedTierId === "paid-suite" || selectedTierId === "cowork-agents";
 
   const visibleSkills =
     filter === "all" ? skills : skills.filter((s) => s.category === filter);
@@ -33,21 +84,18 @@ export function SkillsInventory({ skills }: SkillsInventoryProps) {
   async function handleCopy(skill: SkillAsset) {
     try {
       await navigator.clipboard.writeText(skill.copyPromptText);
-      setCopiedSlug(skill.slug);
-      setTimeout(() => {
-        setCopiedSlug((prev) => (prev === skill.slug ? null : prev));
-      }, 2200);
     } catch {
-      // Fallback for older browsers
       const textarea = document.createElement("textarea");
       textarea.value = skill.copyPromptText;
       document.body.appendChild(textarea);
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
-      setCopiedSlug(skill.slug);
-      setTimeout(() => setCopiedSlug(null), 2200);
     }
+    setCopiedSlug(skill.slug);
+    setTimeout(() => {
+      setCopiedSlug((prev) => (prev === skill.slug ? null : prev));
+    }, 2200);
   }
 
   return (
@@ -62,24 +110,33 @@ export function SkillsInventory({ skills }: SkillsInventoryProps) {
               Section 4 · Starter Skills
             </p>
             <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-              10 Copy-Paste Prompts &amp; Downloadable{" "}
+              {skills.length} Copy-Paste Prompts &amp; Downloadable{" "}
               <span className="font-mono text-2xl sm:text-3xl">SKILL.md</span>{" "}
               Bundles
             </h2>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
-              Using base chat? Click <strong>Copy as Prompt</strong> and paste.
-              Using Claude Cowork, Microsoft Copilot, Codex, or Antigravity?
-              Click <strong>Download SKILL.md</strong>—every file follows the
-              open{" "}
-              <a
-                href="https://agentskills.io/specification"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
-              >
-                agentskills.io
-              </a>{" "}
-              standard.
+              {prefersDownload ? (
+                <>
+                  Since you selected a Paid Suite or Cowork tier,{" "}
+                  <strong>Download SKILL.md</strong> is highlighted first—or use{" "}
+                  <strong>Copy as Prompt</strong> anytime in plain chat.
+                </>
+              ) : (
+                <>
+                  Since you selected Base Chat or Notebooks,{" "}
+                  <strong>Copy as Prompt</strong> is highlighted first—and when
+                  you upgrade later, every card also downloads as a portable{" "}
+                  <a
+                    href="https://agentskills.io/specification"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4"
+                  >
+                    agentskills.io
+                  </a>{" "}
+                  file.
+                </>
+              )}
             </p>
           </div>
 
@@ -90,15 +147,15 @@ export function SkillsInventory({ skills }: SkillsInventoryProps) {
             className="flex flex-wrap gap-2"
           >
             {[
-              { key: "all" as const, label: `All (${skills.length})` },
-              {
-                key: "process" as const,
-                label: `Process & Critique (${processCount})`,
-              },
               {
                 key: "deliverable" as const,
                 label: `Deliverables (${deliverableCount})`,
               },
+              {
+                key: "process" as const,
+                label: `Process & Critique (${processCount})`,
+              },
+              { key: "all" as const, label: `All (${skills.length})` },
             ].map((tab) => {
               const active = filter === tab.key;
               return (
@@ -119,17 +176,125 @@ export function SkillsInventory({ skills }: SkillsInventoryProps) {
           </div>
         </div>
 
-        {/* 10 Skill Cards Grid */}
-        <div className="mt-7 grid gap-4 md:grid-cols-2">
+        {/* Collapsible 3-Tab "Where do I load SKILL.md?" Micro-Guide */}
+        <div className="mt-5">
+          <button
+            type="button"
+            onClick={() => setShowInstallHelp((prev) => !prev)}
+            aria-expanded={showInstallHelp}
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <HelpCircle className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>Where do I put a downloaded SKILL.md file?</span>
+            {showInstallHelp ? (
+              <ChevronUp className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
+            )}
+          </button>
+
+          {showInstallHelp && (
+            <div className="mt-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { id: "claude" as const, label: "Claude / Claude Cowork" },
+                  { id: "copilot" as const, label: "Microsoft Copilot" },
+                  {
+                    id: "antigravity" as const,
+                    label: "Antigravity / Codex / Cursor",
+                  },
+                ].map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setInstallTool(t.id)}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+                      installTool === t.id
+                        ? "bg-[var(--accent-teal)] text-white"
+                        : "bg-[var(--bg-warm-tint)] text-[var(--ink-secondary)]"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+
+              <ol className="mt-3.5 space-y-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                {installTool === "claude" && (
+                  <>
+                    <li>
+                      1. Download the file (it saves as{" "}
+                      <code className="font-mono text-[11px]">SKILL.md</code>).
+                    </li>
+                    <li>
+                      2. In Claude or Claude Cowork, open{" "}
+                      <strong>Capabilities → Skills</strong> (or your Project
+                      folder) and upload <code className="font-mono text-[11px]">SKILL.md</code>{" "}
+                      inside a folder named after the skill slug.
+                    </li>
+                    <li>
+                      3. Start chatting normally—Claude loads the checklist
+                      automatically whenever your request matches its description.
+                    </li>
+                  </>
+                )}
+                {installTool === "copilot" && (
+                  <>
+                    <li>
+                      1. In licensed Microsoft 365 Copilot / Copilot Cowork, open{" "}
+                      <strong>Skills / Instructions</strong> (or Agent Builder).
+                    </li>
+                    <li>
+                      2. Upload <code className="font-mono text-[11px]">SKILL.md</code>{" "}
+                      or paste its checklist steps directly into the skill instructions box.
+                    </li>
+                    <li>
+                      3. Using unlicensed Copilot Chat? Just click{" "}
+                      <strong>Copy as Prompt</strong> instead—no upload needed!
+                    </li>
+                  </>
+                )}
+                {installTool === "antigravity" && (
+                  <>
+                    <li>
+                      1. Place the downloaded file at{" "}
+                      <code className="font-mono text-[11px]">
+                        .agents/skills/&lt;skill-name&gt;/SKILL.md
+                      </code>{" "}
+                      inside your workspace.
+                    </li>
+                    <li>
+                      2. Keep the folder name identical to the{" "}
+                      <code className="font-mono text-[11px]">name:</code> field
+                      at the top of the file.
+                    </li>
+                    <li>
+                      3. Your coding or cowork agent automatically discovers and
+                      triggers the skill when relevant.
+                    </li>
+                  </>
+                )}
+              </ol>
+            </div>
+          )}
+        </div>
+
+        {/* Skill Cards Grid */}
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
           {visibleSkills.map((skill) => {
             const isCopied = copiedSlug === skill.slug;
             const isPreviewOpen = previewSlug === skill.slug;
+            const isFocused = focusedSkillSlug === skill.slug;
 
             return (
               <article
                 key={skill.slug}
                 id={`skill-${skill.slug}`}
-                className="editorial-card editorial-card-interactive flex flex-col justify-between p-5"
+                className={`editorial-card editorial-card-interactive flex scroll-mt-28 flex-col justify-between p-5 ${
+                  isFocused
+                    ? "border-[var(--accent-terracotta)] ring-2 ring-[var(--accent-terracotta)]/35"
+                    : ""
+                }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -166,7 +331,9 @@ export function SkillsInventory({ skills }: SkillsInventoryProps) {
                       className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                         isCopied
                           ? "bg-[var(--safety-green-ink)] text-white"
-                          : "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
+                          : prefersDownload
+                            ? "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+                            : "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
                       }`}
                     >
                       {isCopied ? (
@@ -184,19 +351,24 @@ export function SkillsInventory({ skills }: SkillsInventoryProps) {
 
                     <a
                       href={skill.downloadUrl}
-                      download={`${skill.slug}-SKILL.md`}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                      download="SKILL.md"
+                      className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                        prefersDownload
+                          ? "bg-[var(--accent-teal)] text-white hover:bg-[var(--accent-teal-dark)]"
+                          : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                      }`}
                     >
-                      <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                      <Download className="h-3.5 w-3.5" />
                       <span>Download SKILL.md</span>
                     </a>
                   </div>
 
                   <button
                     type="button"
-                    onClick={() =>
-                      setPreviewSlug(isPreviewOpen ? null : skill.slug)
-                    }
+                    onClick={() => {
+                      setPreviewSlug(isPreviewOpen ? null : skill.slug);
+                      setShowRawYaml(false);
+                    }}
                     aria-expanded={isPreviewOpen}
                     className="flex w-full items-center justify-between rounded-lg px-2 py-1 text-xs font-medium text-[var(--ink-muted)] hover:bg-[var(--bg-warm-tint)]/70 hover:text-[var(--ink-primary)]"
                   >
@@ -204,8 +376,8 @@ export function SkillsInventory({ skills }: SkillsInventoryProps) {
                       <FileText className="h-3.5 w-3.5" />
                       <span>
                         {isPreviewOpen
-                          ? "Hide SKILL.md preview"
-                          : `Preview SKILL.md (${skill.lineCount} lines)`}
+                          ? "Hide checklist preview"
+                          : `Preview checklist (${skill.lineCount} lines)`}
                       </span>
                     </span>
                     {isPreviewOpen ? (
@@ -216,9 +388,32 @@ export function SkillsInventory({ skills }: SkillsInventoryProps) {
                   </button>
 
                   {isPreviewOpen && (
-                    <pre className="max-h-72 overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 font-mono text-[11px] leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap">
-                      {skill.rawMarkdown}
-                    </pre>
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+                      <div className="mb-2 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2 text-[11px]">
+                        <span className="font-semibold text-[var(--ink-secondary)]">
+                          {showRawYaml
+                            ? "Raw SKILL.md (with YAML frontmatter)"
+                            : "Plain-English Checklist View"}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setShowRawYaml((prev) => !prev)}
+                          className="font-semibold text-[var(--accent-teal-dark)] hover:underline"
+                        >
+                          {showRawYaml ? "Plain view" : "View raw YAML"}
+                        </button>
+                      </div>
+
+                      {showRawYaml ? (
+                        <pre className="max-h-64 overflow-auto font-mono text-[11px] leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap">
+                          {skill.rawMarkdown}
+                        </pre>
+                      ) : (
+                        <div className="max-h-64 space-y-1.5 overflow-auto">
+                          {renderPlainPreview(skill.bodyMarkdown)}
+                        </div>
+                      )}
+                    </div>
                   )}
                 </div>
               </article>

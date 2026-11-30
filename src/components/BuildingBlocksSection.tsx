@@ -39,9 +39,10 @@ export function BuildingBlocksSection({
               Beginner&apos;s Guide to Modern Building Blocks
             </h2>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
-              AI tools throw around words like <em>Skill</em>, <em>Connector</em>,{" "}
-              <em>MCP</em>, and <em>Orchestrator</em>. Underneath the buzzwords,
-              they map to four everyday office objects.
+              AI tools throw around six common buzzwords—<em>Prompt</em>,{" "}
+              <em>Skill</em>, <em>Connector</em>, <em>MCP</em>, <em>Plugin</em>,
+              and <em>Orchestrator</em>. Underneath the jargon, they work like
+              everyday office checklists, keycards, plugs, and a human reviewer.
             </p>
           </div>
           <button
@@ -67,7 +68,7 @@ export function BuildingBlocksSection({
             <span>Skill = Saved Checklist</span>
             <span>Connector = App Keycard</span>
             <span>MCP = Universal Plug</span>
-            <span>Human = Final Reviewer</span>
+            <span>Orchestrator + Human Review</span>
           </figcaption>
         </figure>
 
@@ -95,7 +96,7 @@ export function BuildingBlocksSection({
           </div>
         </div>
 
-        {/* Scannable Comparison Matrix — Table on Desktop, Cards on Mobile */}
+        {/* Scannable Comparison Matrix — Table on Desktop, Cards (with Trust Level!) on Mobile */}
         <div className="mt-7 hidden overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] md:block">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
@@ -143,17 +144,30 @@ export function BuildingBlocksSection({
           </table>
         </div>
 
-        {/* Mobile Card Stack for Matrix */}
+        {/* Mobile Card Stack (includes Trust Level badge!) */}
         <div className="mt-6 grid gap-3 md:hidden">
           {BUILDING_BLOCKS.map((row) => (
             <div key={row.term} className="editorial-card p-4">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-semibold text-[var(--ink-primary)]">
                   {row.term}
                 </span>
-                <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-teal-dark)]">
-                  = {row.plainName}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
+                    = {row.plainName}
+                  </span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      row.trustLevel === "Low Risk"
+                        ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                        : row.trustLevel === "Medium Risk"
+                          ? "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)]"
+                          : "bg-[var(--safety-red-bg)] text-[var(--safety-red-ink)]"
+                    }`}
+                  >
+                    {row.trustLevel}
+                  </span>
+                </div>
               </div>
               <p className="mt-2 text-sm text-[var(--ink-secondary)]">
                 {row.whatItDoes}
@@ -233,10 +247,10 @@ export function BuildingBlocksSection({
                 </h4>
                 <p className="mt-1.5 text-xs">
                   Each skill lives in its own folder matching its lowercase{" "}
-                  <code className="font-mono text-[11px]">name</code>, begins with
-                  short YAML metadata (so Claude Cowork, Copilot, Codex, and
-                  Antigravity know when to load it), and keeps plain Markdown
-                  instructions under 500 lines.
+                  <code className="font-mono text-[11px]">name</code>, begins
+                  with short YAML metadata (so Claude Cowork, Copilot, Codex,
+                  and Antigravity know when to load it), and keeps plain
+                  Markdown instructions under 500 lines.
                 </p>
               </div>
               <div>
@@ -245,9 +259,9 @@ export function BuildingBlocksSection({
                 </h4>
                 <p className="mt-1.5 text-xs">
                   Model Context Protocol lets an AI host talk to external tools
-                  through a standard interface—similar to USB-C. You rarely configure
-                  MCP yourself; IT admins expose approved MCP servers with scoped
-                  permissions.
+                  through a standard interface—similar to USB-C. You rarely
+                  configure MCP yourself; IT admins expose approved MCP servers
+                  with scoped permissions.
                 </p>
               </div>
               <div>
@@ -255,10 +269,11 @@ export function BuildingBlocksSection({
                   When to Skip Multi-Agent Fleets
                 </h4>
                 <p className="mt-1.5 text-xs">
-                  Anthropic and Microsoft both advise starting simple: a single
-                  chat + Skill beats a complex multi-agent orchestrator for 80% of
-                  office work. Add helper sub-agents only when a task genuinely
-                  splits into independent parallel pieces.
+                  Both Anthropic and Microsoft advise starting simple: a single
+                  chat paired with a crisp Skill handles most everyday office
+                  projects faster and more reliably than a complex multi-agent
+                  fleet. Add helper sub-agents only when a task genuinely splits
+                  into independent parallel pieces.
                 </p>
               </div>
             </div>

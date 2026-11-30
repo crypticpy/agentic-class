@@ -1,0 +1,367 @@
+{
+  "paths": [
+    {
+      "id": "path-foundations",
+      "shortLabel": "Path A · Foundations",
+      "title": "Path A: Everyday AI Foundations",
+      "levelLabel": "Beginner · Tiers 1–2",
+      "whoItsFor": "Unlicensed Copilot Chat, free ChatGPT/Claude users, and anyone moving from random prompts to organized Project Folders.",
+      "totalTimeEstimate": "~65 min self-paced",
+      "recommendedForTiers": ["base-chat"],
+      "modules": [
+        {
+          "id": "path-a-core",
+          "title": "Module 1: Core Foundations (3 Guided Lessons)",
+          "subtitle": "Watch in order, try each 5-minute Green-data exercise, and check off your progress.",
+          "defaultOpen": true,
+          "lessons": [
+            {
+              "id": "a-1-agents-explained",
+              "stepNumber": 1,
+              "resourceId": "jeff-su-ai-agents",
+              "watchMinutes": 10,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Pick one recurring task from your week and write down in 3 lines whether it needs a one-time Chat prompt, a Saved Checklist (Skill), or a multi-step Agent.",
+              "takeawayCheck": "You can explain the difference between a chatbot, a workflow, and an agent in plain English.",
+              "linkedSkillSlug": "project-scaffolder"
+            },
+            {
+              "id": "a-2-copilot-notebooks",
+              "stepNumber": 2,
+              "resourceId": "edwards-copilot-notebooks",
+              "watchMinutes": 22,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Copy the Project Scaffolder prompt, answer its 5 intake questions for a fake or public project, and save the resulting Project_Brief.md inside a dedicated folder.",
+              "takeawayCheck": "You have a real 1-page Project_Brief.md and folder outline saved before drafting.",
+              "linkedSkillSlug": "project-scaffolder"
+            },
+            {
+              "id": "a-3-notebooks-setup",
+              "stepNumber": 3,
+              "resourceId": "pragmatic-copilot-notebooks",
+              "watchMinutes": 18,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Drop 2 public PDFs or webpages into Copilot Notebooks or NotebookLM and ask: 'Summarize key rules and cite the exact section for every bullet.'",
+              "takeawayCheck": "AI answers strictly from your uploaded sources with clickable citations."
+            }
+          ]
+        },
+        {
+          "id": "path-a-further",
+          "title": "Module 2: Go Further (Optional Deepening)",
+          "subtitle": "Expand whenever you want extra baseline tutorials on unlicensed tools.",
+          "defaultOpen": false,
+          "lessons": [
+            {
+              "id": "a-4-ms-learn-chat",
+              "stepNumber": 4,
+              "resourceId": "ms-learn-copilot-chat",
+              "watchMinutes": 15,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Complete one Microsoft Learn module and practice turning a chat answer into an editable Copilot Page.",
+              "takeawayCheck": "You know how to keep clean drafts outside a scrolling chat window."
+            },
+            {
+              "id": "a-5-free-copilot",
+              "stepNumber": 5,
+              "resourceId": "stratvert-copilot-free",
+              "watchMinutes": 12,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Test uploading a clean public CSV or template in unlicensed chat and note how you'll keep your Project Brief saved locally if you hit daily fair-use limits.",
+              "takeawayCheck": "You have a reliable offline backup habit for multi-day projects."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "path-docs-dashboards",
+      "shortLabel": "Path B · Docs & Data",
+      "title": "Path B: Grounded Docs, Training & Dashboards",
+      "levelLabel": "Everyday Builder · Tiers 1–3",
+      "whoItsFor": "Staff turning dense SOPs into training kits and raw spreadsheets into verified KPI dashboards.",
+      "totalTimeEstimate": "~60 min self-paced",
+      "recommendedForTiers": ["grounded-notebooks"],
+      "modules": [
+        {
+          "id": "path-b-core",
+          "title": "Module 1: Core Deliverables (3 Guided Lessons)",
+          "subtitle": "Practice grounded training packs and formula-checked dashboards with dummy or public data.",
+          "defaultOpen": true,
+          "lessons": [
+            {
+              "id": "b-1-notebooklm",
+              "stepNumber": 1,
+              "resourceId": "srinivasan-notebooklm",
+              "watchMinutes": 11,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Upload a public policy PDF into NotebookLM, paste the Training SOP Packager prompt, and generate a 1-page quick-reference card with section citations.",
+              "takeawayCheck": "Every procedural step cites a real source section—zero invented steps.",
+              "linkedSkillSlug": "training-sop-packager"
+            },
+            {
+              "id": "b-2-study-agent",
+              "stepNumber": 2,
+              "resourceId": "ms-edu-study-agent",
+              "watchMinutes": 12,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Turn your quick-reference card into a 5-question scenario quiz and verify each answer key against the source document.",
+              "takeawayCheck": "You have a practical comprehension check ready for subject-matter review.",
+              "linkedSkillSlug": "training-sop-packager"
+            },
+            {
+              "id": "b-3-excel-dashboard",
+              "stepNumber": 3,
+              "resourceId": "officeinstructor-excel-dashboard",
+              "watchMinutes": 15,
+              "practiceMinutes": 10,
+              "safetyLevel": "green",
+              "tryExercise": "Paste 5 anonymized dummy spreadsheet rows into the Dashboard KPI Builder prompt to get 3–5 KPI formulas, then spot-check one grand total manually in Excel.",
+              "takeawayCheck": "You verified raw totals before drafting any executive summary.",
+              "linkedSkillSlug": "dashboard-kpi-builder"
+            }
+          ]
+        },
+        {
+          "id": "path-b-further",
+          "title": "Module 2: Go Further (Excel Skills, Slides & Flyers)",
+          "subtitle": "Level up into reusable Excel skills, structured decks, and accessible event posters.",
+          "defaultOpen": false,
+          "lessons": [
+            {
+              "id": "b-4-excel-skills",
+              "stepNumber": 4,
+              "resourceId": "lisa-crosbie-excel-skills",
+              "watchMinutes": 19,
+              "practiceMinutes": 5,
+              "safetyLevel": "yellow",
+              "tryExercise": "Save your recurring monthly data-cleaning checks as a reusable Excel analysis checklist.",
+              "takeawayCheck": "Your team checks missing rows and mixed date formats the same way every month.",
+              "linkedSkillSlug": "dashboard-kpi-builder"
+            },
+            {
+              "id": "b-5-canva-poster",
+              "stepNumber": 5,
+              "resourceId": "howfinity-canva-poster",
+              "watchMinutes": 12,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Run the Event Flyer Brief prompt for an upcoming team lunch-and-learn, then apply the 3-tier hierarchy in Canva or Microsoft Designer.",
+              "takeawayCheck": "Dates, day-of-week, contrast, and RSVP link pass the 5-second glance test.",
+              "linkedSkillSlug": "event-flyer-brief"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "path-cowork-skills",
+      "shortLabel": "Path C · Cowork & Skills",
+      "title": "Path C: Cowork, Delegation & Reusable Skills",
+      "levelLabel": "Intermediate · Tiers 3–4",
+      "whoItsFor": "Paid suite and Cowork users ready to delegate multi-step work safely and author portable SKILL.md files.",
+      "totalTimeEstimate": "~75 min self-paced",
+      "recommendedForTiers": ["paid-suite"],
+      "modules": [
+        {
+          "id": "path-c-core",
+          "title": "Module 1: Delegation & SKILL.md Mastery (3 Guided Lessons)",
+          "subtitle": "Understand how Skills, Connectors, and Checkpoints fit together—then build your own SKILL.md.",
+          "defaultOpen": true,
+          "lessons": [
+            {
+              "id": "c-1-skills-vs-mcp",
+              "stepNumber": 1,
+              "resourceId": "ibm-skills-mcp-rag-memory",
+              "watchMinutes": 15,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Run the Source & Connector Auditor on one real team workflow to decide if a clean file snapshot beats turning on a live Connector.",
+              "takeawayCheck": "You can explain why plain-text Skills sit at the safest rung of the Trust Ladder.",
+              "linkedSkillSlug": "source-connector-auditor"
+            },
+            {
+              "id": "c-2-copilot-cowork",
+              "stepNumber": 2,
+              "resourceId": "lisa-crosbie-cowork",
+              "watchMinutes": 28,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Before letting an agent draft a deliverable, run the Plan-Before-Build Gate and require 3 clarifying questions plus a numbered blueprint.",
+              "takeawayCheck": "You reviewed and approved a step-by-step plan before execution started.",
+              "linkedSkillSlug": "plan-before-build"
+            },
+            {
+              "id": "c-3-build-skill-md",
+              "stepNumber": 3,
+              "resourceId": "genai-nerd-build-skills",
+              "watchMinutes": 14,
+              "practiceMinutes": 10,
+              "safetyLevel": "green",
+              "tryExercise": "Take a prompt that worked well for you and run the Skill Packager (Stage 6) to generate your own clean <slug>/SKILL.md file.",
+              "takeawayCheck": "Your custom SKILL.md has valid YAML frontmatter and zero private passwords or PII.",
+              "linkedSkillSlug": "skill-packager"
+            }
+          ]
+        },
+        {
+          "id": "path-c-further",
+          "title": "Module 2: Go Further (Claude Cowork & Multi-Agent Rules)",
+          "subtitle": "See Claude Cowork artifacts in action and learn when to keep workflows simple.",
+          "defaultOpen": false,
+          "lessons": [
+            {
+              "id": "c-4-claude-cowork",
+              "stepNumber": 4,
+              "resourceId": "ai-foundations-claude-cowork",
+              "watchMinutes": 20,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Run our AI Council Validator on an outline and require at least 2 concrete objections per reviewer before accepting fixes.",
+              "takeawayCheck": "You actively decided which AI critiques to accept vs. reject.",
+              "linkedSkillSlug": "ai-council-validator"
+            },
+            {
+              "id": "c-5-effective-agents",
+              "stepNumber": 5,
+              "resourceId": "anthropic-effective-agents",
+              "watchMinutes": 12,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Read Anthropic's Prompt vs. Workflow vs. Agent decision rule and flag one place where a simple Skill beats a complex multi-agent setup.",
+              "takeawayCheck": "You know when to avoid over-engineering."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "path-next-level-app",
+      "shortLabel": "Path D · Build & Ship Apps",
+      "title": "Path D: Next-Level — From Idea to Working App",
+      "levelLabel": "Next-Level Self-Learner · Tiers 3–4",
+      "whoItsFor": "Curious staff who want to go beyond prompting and learn what it really takes to build, save, secure, debug, and publish a working small web app on their own.",
+      "totalTimeEstimate": "~2 hrs across 2 modules",
+      "recommendedForTiers": ["cowork-agents"],
+      "modules": [
+        {
+          "id": "path-d-core",
+          "title": "Module 1: Prompt-to-Prototype (3 Guided Lessons)",
+          "subtitle": "Go from a spreadsheet pain point to your first interactive app prototype safely using dummy data.",
+          "defaultOpen": true,
+          "lessons": [
+            {
+              "id": "d-1-copilot-apps",
+              "stepNumber": 1,
+              "resourceId": "dorrani-copilot-studio-apps",
+              "watchMinutes": 15,
+              "practiceMinutes": 10,
+              "safetyLevel": "green",
+              "tryExercise": "Copy the Mini-App Spec skill, paste 5 fake equipment-checkout rows, and define a 3-screen v1 app boundary before touching any builder.",
+              "takeawayCheck": "You have a plain-English spec with clear In-Scope vs. Out-of-Scope boundaries.",
+              "linkedSkillSlug": "mini-app-spec"
+            },
+            {
+              "id": "d-2-lovable-build",
+              "stepNumber": 2,
+              "resourceId": "james-nocode-lovable",
+              "watchMinutes": 18,
+              "practiceMinutes": 15,
+              "safetyLevel": "green",
+              "tryExercise": "Paste your Mini-App Spec starter prompt into Lovable, Replit, or Cursor using ONLY fake/dummy data and test adding, filtering, and editing one record.",
+              "takeawayCheck": "You built a clickable prototype from a structured spec—not a vague 1-sentence wish.",
+              "linkedSkillSlug": "mini-app-spec"
+            },
+            {
+              "id": "d-3-cursor-noncoders",
+              "stepNumber": 3,
+              "resourceId": "riley-cursor-noncoders",
+              "watchMinutes": 20,
+              "practiceMinutes": 10,
+              "safetyLevel": "green",
+              "tryExercise": "Explore how an AI code workspace organizes files, folders, and local previews—then ask the AI to explain what each top-level folder does in plain English.",
+              "takeawayCheck": "Project folders, preview links, and small scoped edits feel approachable rather than mysterious.",
+              "linkedSkillSlug": "plan-before-build"
+            }
+          ]
+        },
+        {
+          "id": "path-d-shipping",
+          "title": "Module 2: Shipping & Owning Your App (6 Next-Level Essentials)",
+          "subtitle": "The real-world skills that separate a fragile demo from a safe, shareable working app.",
+          "defaultOpen": false,
+          "lessons": [
+            {
+              "id": "d-4-git-checkpoints",
+              "stepNumber": 4,
+              "resourceId": "kobina-git-12min",
+              "watchMinutes": 12,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Save a commit ('working v1') on GitHub before asking AI for a big feature change so you can always roll back cleanly.",
+              "takeawayCheck": "You treat Git commits like 'Save Game' checkpoints before every risky AI edit."
+            },
+            {
+              "id": "d-5-supabase-data",
+              "stepNumber": 5,
+              "resourceId": "mikey-supabase-2026",
+              "watchMinutes": 16,
+              "practiceMinutes": 10,
+              "safetyLevel": "green",
+              "tryExercise": "Decide whether your app needs browser-only storage (like this playbook's progress bar), Microsoft Lists/Sheets, or a real database table like Supabase.",
+              "takeawayCheck": "You understand why browser storage stays on one device while a database shares records across teammates."
+            },
+            {
+              "id": "d-6-vibe-security",
+              "stepNumber": 6,
+              "resourceId": "siteground-vibecoding-security",
+              "watchMinutes": 12,
+              "practiceMinutes": 10,
+              "safetyLevel": "green",
+              "tryExercise": "Open Browser DevTools (F12 → Network) on your prototype and verify zero secret API keys are exposed, no Red/PII data is stored, and database Row-Level Security (RLS) is enabled.",
+              "takeawayCheck": "You can spot the top 3 vibe-coding security traps before sharing a link.",
+              "linkedSkillSlug": "ai-council-validator"
+            },
+            {
+              "id": "d-7-debugging-ai",
+              "stepNumber": 7,
+              "resourceId": "ailabs-vibecoding-debug",
+              "watchMinutes": 14,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Next time something breaks, copy the exact Browser Console or build error message and ask AI: 'Explain the root cause in plain English and propose the smallest fix.'",
+              "takeawayCheck": "You stop typing 'it's broken' and give AI exact error clues instead."
+            },
+            {
+              "id": "d-8-deploy-vercel",
+              "stepNumber": 8,
+              "resourceId": "ojay-vercel-deploy",
+              "watchMinutes": 12,
+              "practiceMinutes": 10,
+              "safetyLevel": "green",
+              "tryExercise": "Connect a clean Green-data GitHub repo to Vercel, configure any non-secret environment variables, and verify automatic redeploys on push.",
+              "takeawayCheck": "Your working prototype lives at a clean, shareable HTTPS URL."
+            },
+            {
+              "id": "d-9-automate-instead",
+              "stepNumber": 9,
+              "resourceId": "stratvert-power-automate",
+              "watchMinutes": 15,
+              "practiceMinutes": 5,
+              "safetyLevel": "green",
+              "tryExercise": "Compare Power Automate (M365) or n8n against a custom web app: identify one intake-to-email workflow that's faster and safer as a 3-step automation instead of a custom app.",
+              "takeawayCheck": "You know when an automation workflow beats building a full web app."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
