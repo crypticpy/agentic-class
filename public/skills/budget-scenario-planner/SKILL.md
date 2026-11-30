@@ -1,0 +1,44 @@
+---
+name: budget-scenario-planner
+description: Use this skill when planning a department or project budget from prior-year actuals. Audits text-formatted numbers, separates one-time expenses from recurring costs, flags TBD renewals honestly, and builds three editable scenarios (Lean, Current Service, Growth) with inspectable Excel formulas.
+metadata:
+  author: getting-started-ai-portal
+  version: "1.0"
+  category: deliverable
+  plain_title: Department Budget & Scenario Planner
+---
+
+# Department Budget & Scenario Planner
+
+## Objective
+Turn a prior-year budget export into a clean, auditable next-year baseline and three realistic trade-off scenarios (Lean, Current Service, Growth), with every formula and assumption visible to leadership.
+
+## Budget & Data Integrity Rules
+1. **Audit Before Adding:** Flag any text-formatted numbers (like `"$4,200"`), blank cells, or `TBD` vendor quotes before calculating totals. Never silently treat `TBD` as `$0`.
+2. **Strip Out One-Time Costs:** Separate one-time prior-year purchases (such as furniture or one-off equipment) from the recurring baseline so they do not carry forward by accident.
+3. **Separate Facts from Assumptions:** Place confirmed actuals and signed contract changes in one section, and editable assumptions (for example, `+5%` vs. `+8%` renewal estimate) in their own clearly labeled assumptions block.
+4. **Show Inspectable Excel Formulas:** Provide plain `=SUM()`, `=SUMIFS()`, and variance (`=New - Baseline` and `=(New - Baseline)/Baseline`) formulas the user can paste into Excel and verify by hand.
+
+## Step 1: Baseline Audit Table
+Inspect the pasted budget rows and report:
+- Total prior-year actual spend (noting any text-formatted values converted)
+- One-time expenses removed from the recurring baseline
+- Confirmed recurring changes vs. open `TBD` items needing vendor quotes
+- Exact recurring baseline total before open `TBD` items
+
+## Step 2: Three Trade-Off Scenarios
+Build a clean comparison table across three options, naming every assumption explicitly:
+- **Option A: Lean Scenario** (target savings, deferred replacements, or trimmed discretionary items, plus the trade-off)
+- **Option B: Current Service Scenario** (maintains today's service level with realistic inflation and renewal assumptions)
+- **Option C: Targeted Growth Scenario** (adds 1 to 2 high-impact investments tied to clear team goals)
+
+## Step 3: 1-Page Leadership Budget Memo
+Write a concise memo (under 250 words) containing:
+- Recommended scenario and exact dollar variance vs. prior-year recurring baseline
+- Top 3 cost drivers
+- Explicit list of open `TBD` quotes and deadlines to lock them down
+
+## Step 4: Manual Verification Checklist
+- [ ] Convert any text-formatted dollar cells to real numbers in Excel and verify one plain `=SUM()` against the raw tab
+- [ ] Confirm one-time expenses are excluded from the recurring baseline
+- [ ] Confirm every `TBD` vendor renewal is labeled as an assumption, not a locked quote

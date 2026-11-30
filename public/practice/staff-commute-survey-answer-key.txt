@@ -1,0 +1,26 @@
+ANSWER KEY: staff-commute-survey.csv (Fictional Practice Data)
+Try cleaning and analyzing the CSV yourself first, then check your results here!
+
+1. FOUR PLANTED DATA TRAPS TO CATCH FIRST
+- Duplicate submission: RESP-1014 appears twice identically. Raw rows = 34; clean unique respondents = 33.
+- Small subgroup privacy risk (n < 5): Facilities has only 3 respondents (RESP-1031 to RESP-1033). Suppress Facilities from any department breakdown or quote callout so individual staff cannot be identified.
+- Skewed commute outlier: RESP-1005 entered 240 minutes (4 hours one-way). That single entry pulls Operations' mean commute up to 47.2 minutes, even though Operations' median is 27 minutes! Always show the median alongside the mean.
+- Formatting & blanks: 2 blank satisfaction scores (RESP-1010, RESP-1027 -> valid satisfaction n = 31) and inconsistent Work_Mode casing/spacing ("hybrid " on RESP-1003 and "hybrid" on RESP-1027).
+
+2. VERIFIED CLEAN NUMBERS (n = 33 unique respondents)
+- Overall Schedule Satisfaction (n = 31 valid, 2 blank): Mean = 4.0 / 5, Median = 4 / 5
+- Overall One-Way Commute (all 33): Mean = 29.8 min, Median = 24.0 min
+- Overall One-Way Commute (excluding 240-min outlier, n = 32): Mean = 23.3 min, Median = 23.5 min
+
+Department Breakdown (suppressing Facilities, n = 3):
+- Operations (n = 10; sat n = 9): Satisfaction Mean = 3.9 | Commute Mean = 47.2 min | Commute Median = 27.0 min
+- Customer Support (n = 10): Satisfaction Mean = 3.9 | Commute Mean = 24.2 min | Commute Median = 24.0 min
+- Finance (n = 10; sat n = 9): Satisfaction Mean = 4.2 | Commute Mean = 21.9 min | Commute Median = 23.0 min
+- Facilities (n = 3): SUPPRESSED (n < 5; included in overall totals only)
+
+3. TOP OPEN-ENDED THEMES (SPOT-CHECK COUNTS ON 33 UNIQUE COMMENTS)
+- Flexible start times (7:30-9:00 AM): ~7 mentions
+- More quiet rooms / phone booths for calls: ~7 mentions
+- Parking congestion (especially Tuesdays/Wednesdays): ~6 mentions
+- Positive feedback on predictable Tue/Wed core days: ~6 mentions
+- Transit pass / stipend reminders: ~2 mentions

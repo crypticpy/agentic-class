@@ -12,6 +12,7 @@ import type {
   ResourceTrack,
   SkillAsset,
   WorkedExample,
+  WorkshopCategory,
 } from "./types";
 
 export interface PortalData {
@@ -19,17 +20,22 @@ export interface PortalData {
   paths: LearningPath[];
   tracks: ResourceTrack[];
   resources: ResourceItem[];
+  workshopCategories: WorkshopCategory[];
   recipes: RecipeItem[];
   practiceFiles: PracticeFile[];
   examples: WorkedExample[];
 }
 
 export function loadPortalData(): PortalData {
+  const categories = [...(recipesData.categories as WorkshopCategory[])].sort(
+    (a, b) => a.order - b.order
+  );
   return {
     skills: loadAllSkills(),
     paths: learningPathsData.paths as LearningPath[],
     tracks: resourcesData.tracks as ResourceTrack[],
     resources: resourcesData.resources as ResourceItem[],
+    workshopCategories: categories,
     recipes: recipesData.recipes as RecipeItem[],
     practiceFiles: practiceFilesData.files as PracticeFile[],
     examples: loadAllExamples(),

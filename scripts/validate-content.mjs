@@ -4,22 +4,18 @@ import path from "node:path";
 const root = process.cwd();
 const errors = [];
 
-const expectedSkills = [
-  "project-scaffolder",
-  "source-connector-auditor",
-  "strategy-critic",
-  "design-story-critic",
-  "ai-council-validator",
-  "plan-before-build",
-  "skill-packager",
-  "first-app-coach",
-  "mini-app-spec",
-  "dashboard-kpi-builder",
-  "training-sop-packager",
-  "event-flyer-brief",
-];
+const skillsDir = path.join(root, "public", "skills");
+const expectedSkills = fs
+  .readdirSync(skillsDir, { withFileTypes: true })
+  .filter((e) => e.isDirectory())
+  .map((e) => e.name)
+  .sort();
 
-// 1. Validate all 11 agentskills.io SKILL.md files
+if (expectedSkills.length < 12) {
+  errors.push(`Expected at least 12 skills in public/skills/, found ${expectedSkills.length}`);
+}
+
+// 1. Validate all discovered agentskills.io SKILL.md files
 for (const slug of expectedSkills) {
   const filePath = path.join(root, "public", "skills", slug, "SKILL.md");
   if (!fs.existsSync(filePath)) {
@@ -92,14 +88,71 @@ for (const [track, count] of featuredVideoCountByTrack.entries()) {
   }
 }
 
-// 3. Validate recipes.json
+// 3. Validate recipes.json (extensible categories + templated workshops)
 const recipesJson = JSON.parse(
   fs.readFileSync(path.join(root, "data", "recipes.json"), "utf8")
 );
-if (recipesJson.recipes.length !== 4) {
-  errors.push(`Expected 4 recipes, found ${recipesJson.recipes.length}`);
+const categoryIds = new Set();
+if (!Array.isArray(recipesJson.categories) || recipesJson.categories.length < 1) {
+  errors.push("recipes.json must define a non-empty categories array");
+} else {
+  for (const cat of recipesJson.categories) {
+    if (!cat.id || !cat.label || !cat.summary) {
+      errors.push(`Workshop category is missing id, label, or summary: ${JSON.stringify(cat)}`);
+    } else if (categoryIds.has(cat.id)) {
+      errors.push(`Duplicate workshop category id: ${cat.id}`);
+    } else {
+      categoryIds.add(cat.id);
+    }
+  }
 }
+
+if (!Array.isArray(recipesJson.recipes) || recipesJson.recipes.length < 4) {
+  errors.push(`Expected at least 4 recipes, found ${recipesJson.recipes?.length ?? 0}`);
+}
+const recipeIds = new Set();
 for (const recipe of recipesJson.recipes) {
+  if (recipeIds.has(recipe.id)) {
+    errors.push(`Duplicate recipe id: ${recipe.id}`);
+  }
+  recipeIds.add(recipe.id);
+  if (!categoryIds.has(recipe.category)) {
+    errors.push(`Recipe ${recipe.id} references unknown category: ${recipe.category}`);
+  }
+  if (!Array.isArray(recipe.deliverables) || recipe.deliverables.length < 1) {
+    errors.push(`Recipe ${recipe.id} needs at least 1 deliverable badge`);
+  }
+  if (!recipe.dataHabitBadge) {
+    errors.push(`Recipe ${recipe.id} needs a dataHabitBadge`);
+  }
+  if (!["green", "yellow"].includes(recipe.safetyLevel)) {
+    errors.push(`Recipe ${recipe.id} has invalid safetyLevel: ${recipe.safetyLevel}`);
+  }
+  if (
+    !recipe.story?.scenario ||
+    !recipe.story?.whyThisBeatsPlainChat ||
+    !recipe.story?.whyPolishMatters
+  ) {
+    errors.push(`Recipe ${recipe.id} needs complete story framing (scenario, whyThisBeatsPlainChat, whyPolishMatters)`);
+  }
+  if (!Array.isArray(recipe.walkthroughSteps) || recipe.walkthroughSteps.length < 3) {
+    errors.push(`Recipe ${recipe.id} needs at least 3 walkthroughSteps`);
+  } else {
+    for (const step of recipe.walkthroughSteps) {
+      if (!step.title || !step.whatThisMeans || !step.whatYouShouldSee) {
+        errors.push(`Recipe ${recipe.id} step ${step.stepNumber} missing title, whatThisMeans, or whatYouShouldSee`);
+      }
+      if (!Array.isArray(step.howToDoIt) || step.howToDoIt.length < 1) {
+        errors.push(`Recipe ${recipe.id} step ${step.stepNumber} needs howToDoIt micro-steps`);
+      } else {
+        for (const micro of step.howToDoIt) {
+          if (!micro.action || !micro.why) {
+            errors.push(`Recipe ${recipe.id} step ${step.stepNumber} has a micro-step missing action or why`);
+          }
+        }
+      }
+    }
+  }
   if (!expectedSkills.includes(recipe.matchingSkillSlug)) {
     errors.push(
       `Recipe ${recipe.id} references unknown skill: ${recipe.matchingSkillSlug}`

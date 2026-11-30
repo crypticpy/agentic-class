@@ -46,7 +46,23 @@ function parseFrontmatter(raw: string): {
 export function loadAllSkills(): SkillAsset[] {
   const skillsDir = path.join(process.cwd(), "public", "skills");
 
-  return SKILL_ORDER.map((slug) => {
+  // Keep core skills in pedagogical order, then auto-append any newly added SKILL.md folders
+  const discovered = fs
+    .readdirSync(skillsDir, { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        fs.existsSync(path.join(skillsDir, entry.name, "SKILL.md"))
+    )
+    .map((entry) => entry.name)
+    .sort();
+
+  const orderedSlugs = [
+    ...SKILL_ORDER.filter((slug) => discovered.includes(slug)),
+    ...discovered.filter((slug) => !SKILL_ORDER.includes(slug)),
+  ];
+
+  return orderedSlugs.map((slug) => {
     const filePath = path.join(skillsDir, slug, "SKILL.md");
     const rawMarkdown = fs.readFileSync(filePath, "utf8");
     const { frontmatter, body } = parseFrontmatter(rawMarkdown);

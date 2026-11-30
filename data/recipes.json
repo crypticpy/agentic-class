@@ -1,11 +1,57 @@
 {
+  "categories": [
+    {
+      "id": "data-budgets",
+      "label": "Budgets & Spreadsheets",
+      "summary": "Scorecards, dashboards, budget planning, and clean spreadsheet checks.",
+      "order": 1
+    },
+    {
+      "id": "surveys-pitches",
+      "label": "Surveys & Executive Pitches",
+      "summary": "Survey analysis, interactive result pages, and decision-ready business cases.",
+      "order": 2
+    },
+    {
+      "id": "projects-ops",
+      "label": "Projects & Operations",
+      "summary": "Lightweight trackers, workflow improvements, and small internal tools.",
+      "order": 3
+    },
+    {
+      "id": "training-hubs",
+      "label": "Training & Mini-Sites",
+      "summary": "Grounded job aids, scenario quizzes, and team onboarding guides.",
+      "order": 4
+    },
+    {
+      "id": "office-events",
+      "label": "Office & Events",
+      "summary": "Event flyers, interactive party invites, and playful team sign-ups.",
+      "order": 5
+    }
+  ],
   "recipes": [
     {
       "id": "mini-app",
+      "wave": 0,
+      "category": "projects-ops",
+      "icon": "layout-grid",
       "title": "Small Internal App",
       "tagline": "Turn a messy tracking spreadsheet or intake form into a clean team tool.",
+      "deliverables": [
+        "1-Page App Spec",
+        "Clickable 3-Screen Prototype"
+      ],
+      "dataHabitBadge": "Scrubbed 5–10 row sample + reload check",
+      "safetyLevel": "green",
       "timeEstimate": "30–60 min",
       "bestFor": "Equipment sign-outs, shift requests, intake logs, or event RSVPs.",
+      "story": {
+        "scenario": "At Cedar Hollow Parks & Recreation, the shared equipment checkout spreadsheet keeps getting overwritten every week. Before opening any app tool, you set the scene with a short sample, brainstorm and lock a 3-screen plan, build a clickable prototype in your primary AI chat tool, and run a quick Polish and Safety check.",
+        "whyThisBeatsPlainChat": "Typing 'build me a checkout app' in a new chat creates unwanted logins and messy screens. Having a 2-minute scoping conversation first keeps version 1 small, clear, and easy to show leadership or your IT team.",
+        "whyPolishMatters": "Reviewing your plan or prototype with the AI Council catches missing fields, confusing button labels, or data-privacy gaps from a front-desk clerk's and IT reviewer's perspective. Repeat this Polish step anytime you want to sharpen a finished draft."
+      },
       "matchingSkillSlug": "mini-app-spec",
       "companionSkillSlugs": [
         "plan-before-build",
@@ -20,6 +66,95 @@
         "Drop the full Context Packet (Project Folder) and mini-app-spec SKILL.md into Copilot Cowork, Claude Cowork, or a personal coding tool.",
         "Run the Plan-Before-Build gate so the agent confirms screens, data storage, and security before generating code.",
         "Ask the agent to generate the interactive prototype, made-up sample rows, and a plain-English user guide, then use it as a clickable blueprint when talking with your IT team."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Prepare a clean, safe sample of your sheet",
+          "whatThisMeans": "You never want to paste real employee names, emails, or ID numbers into an app builder. A 'scrubbed sample' simply means 5 to 10 made-up rows that keep your exact column headers so AI understands the layout safely.",
+          "howToDoIt": [
+            {
+              "action": "Open your tracking spreadsheet (or download our ready-made 40-row Cedar Hollow Equipment Checkout CSV below).",
+              "why": "Starting from a real column layout gives AI the exact fields your team actually tracks instead of making guesses."
+            },
+            {
+              "action": "Copy the top header row plus 5 to 10 rows into a new blank sheet.",
+              "why": "AI only needs a handful of example rows to understand your structure. You never need to upload hundreds of rows."
+            },
+            {
+              "action": "Replace real names, emails, or account numbers with made-up placeholders like 'Alex M.' or 'Item-01', then save or copy the rows.",
+              "why": "Scrubbing real details first turns your file into safe sample data you can practice with anywhere without risking privacy."
+            }
+          ],
+          "whatYouShouldSee": "A tiny, safe table with clear column names (like Item, Borrowed By, Due Back, Date Returned) and zero private work data.",
+          "showPracticeFiles": true,
+          "quickTip": "If you don't have a spreadsheet handy, just download the practice CSV below and use the first 8 rows."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Turn your rows into a plain-English app plan",
+          "whatThisMeans": "If you open an app tool cold and type 'make me a tracker', it guesses wildly and adds logins or extra tabs you never asked for. Running the Mini-App Spec prompt first gives you a clear 1-page blueprint to hand the tool.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Small Internal App Spec Prompt' below.",
+              "why": "Our saved checklist asks for screens, fields, and a clear 'Out of Scope for Version 1' list automatically."
+            },
+            {
+              "action": "Open Microsoft Copilot Chat, ChatGPT, Claude, or Gemini and paste the prompt.",
+              "why": "Writing the plan in a normal chat keeps things calm and fast before any code gets written."
+            },
+            {
+              "action": "At the bottom where it says '[Paste your notes...]', paste your 5 to 10 sample rows and add one sentence about who enters data vs. who reviews it.",
+              "why": "Naming the real people using the tool stops AI from designing a generic screen that misses how your front desk actually works."
+            }
+          ],
+          "whatYouShouldSee": "A short spec listing 3 simple screens, your exact form fields, an 'Out of Scope for Version 1' list, and a ready-to-paste starter prompt at the bottom.",
+          "showSkillPrompt": true,
+          "quickTip": "Read the 'Out of Scope for version 1' section closely. Crossing off extra features now saves headaches later."
+        },
+        {
+          "stepNumber": 3,
+          "title": "Compare with a real example, then build your first prototype",
+          "whatThisMeans": "You do not need to start in a separate developer tool like Lovable or Replit. Look at our worked example first, then paste your starter prompt into the browser AI chat tool you already use: Gemini Canvas, Claude Artifacts, ChatGPT, or Microsoft Copilot Studio if IT provides it.",
+          "howToDoIt": [
+            {
+              "action": "Open the finished sample spec below and check that your version lists clear fields and 3 or fewer screens.",
+              "why": "Checking your plan against a finished example catches overgrown scope before you spend time building."
+            },
+            {
+              "action": "If you use Copilot Cowork, Claude Cowork, or a personal coding tool, paste the Plan-Before-Build prompt first so the tool asks clarifying questions before creating files.",
+              "why": "Making multi-step tools pause for your approval prevents surprise login pages or unwanted extra folders."
+            },
+            {
+              "action": "Paste your starter build prompt with made-up sample data only into Gemini (turn on Canvas to build right in the main panel), Claude Artifacts, ChatGPT, or Copilot Studio / Power Apps if your workplace gives you access. Explore Replit or Lovable on your own later when you want to practice hosting a live link.",
+              "why": "Starting in a browser tool you already know lets you test the 3 screens right away with zero setup friction."
+            }
+          ],
+          "whatYouShouldSee": "A clickable 3-screen prototype you can test with made-up entries, without extra login screens you didn't ask for.",
+          "showWorkedExample": true,
+          "showCompanionSkills": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Test with sample rows and run the safety check",
+          "whatThisMeans": "Prototypes often look finished before real storage or permissions are hooked up, and centralized IT teams usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm no real employee or customer data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Part 4 of The Course.",
+          "howToDoIt": [
+            {
+              "action": "Add one made-up item, refresh the browser tab, and check whether your entry stayed saved.",
+              "why": "A 5-second reload test shows right away whether entries are saved in browser storage or disappear on refresh."
+            },
+            {
+              "action": "Confirm no real employee details, passwords, or confidential records appear anywhere in the prototype.",
+              "why": "Checking every screen yourself ensures no sensitive work data accidentally slipped in while testing."
+            },
+            {
+              "action": "If anything broke or disappeared on refresh, expand the 'When it goes wrong' fixes below, and talk with your IT team before putting real work records into any app.",
+              "why": "Knowing common prototype snags saves frustration, and bringing a working visual mock-up to IT starts a much smoother conversation."
+            }
+          ],
+          "whatYouShouldSee": "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT, or to take further on your own in Part 4 (Build an App).",
+          "showSafetyAndFixes": true
+        }
       ],
       "featuredResourceIds": [
         "dorrani-copilot-studio-apps",
@@ -59,10 +194,25 @@
     },
     {
       "id": "dashboard",
+      "wave": 0,
+      "category": "data-budgets",
+      "icon": "bar-chart",
       "title": "Working Dashboard",
       "tagline": "Move from raw CSV exports to 3–5 decision-ready KPIs with verified formulas.",
+      "deliverables": [
+        "Excel Scorecard",
+        "3–5 Verified KPIs",
+        "Executive Summary"
+      ],
+      "dataHabitBadge": "Raw vs. Clean tab + hand-verified =SUM()",
+      "safetyLevel": "yellow",
       "timeEstimate": "25–45 min",
       "bestFor": "Monthly team metrics, budget vs. actuals, ticket queues, or program outcomes.",
+      "story": {
+        "scenario": "Your director at Cedar Hollow needs a 5-minute attendance and revenue snapshot for Monday's leadership meeting, not a 15-chart wall. You clean up the export first, talk through who is in the room so AI picks 3–5 focused KPIs with exact Excel formulas, verify one grand total by hand, and polish the executive takeaway.",
+        "whyThisBeatsPlainChat": "Pasting a raw CSV into plain chat and asking for a dashboard often double-counts rows or skips text-formatted numbers. Setting up a clean table and asking for verifiable Excel formulas keeps every figure trustworthy.",
+        "whyPolishMatters": "Running a Polish pass with Strategy Critic lets you read your own dashboard summary through your director's eyes, putting the main decision in the first paragraph and flagging any numbers that need context. You can repeat this pass before any big meeting."
+      },
       "matchingSkillSlug": "dashboard-kpi-builder",
       "companionSkillSlugs": [
         "plan-before-build",
@@ -77,6 +227,94 @@
         "Load your clean CSV snapshot and dashboard-kpi-builder SKILL.md into Excel Copilot Skills or Claude Cowork.",
         "Let the agent clean missing values, calculate KPIs, draft an interactive view, and produce an executive summary.",
         "Run the Strategy Critic skill on the narrative so stakeholders get the bottom line in 60 seconds."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Check your export before asking AI for numbers",
+          "whatThisMeans": "Most dashboard errors happen because a raw CSV has mixed date formats, duplicate rows, blank cells, numbers stored as text, or missing months. Spend two minutes checking your export (or grab our Cedar Hollow practice CSV with those exact 5 planted issues).",
+          "howToDoIt": [
+            {
+              "action": "Download the Monthly Program Metrics practice CSV below (plus the Answer Key to check yourself later), or open your own non-sensitive export.",
+              "why": "Having the Answer Key lets you prove whether you and AI caught every hidden spreadsheet snag."
+            },
+            {
+              "action": "Scan the sheet for duplicate rows, blank cells, numbers stored as text, mixed month formats, or missing months, and remove any subtotal rows in your own exports.",
+              "why": "AI can sound completely confident while double-counting a duplicate row or skipping text-formatted numbers."
+            },
+            {
+              "action": "Copy just the column headers and 5 sample rows (with no personal names or IDs) to paste into chat. Using our made-up practice file? Upload or paste the whole sheet.",
+              "why": "Showing AI the exact column headers lets it write working Excel formulas tailored to your real sheet."
+            }
+          ],
+          "whatYouShouldSee": "One clean table where every row is a single record and every column has one clear header.",
+          "showPracticeFiles": true,
+          "quickTip": "Using Excel with Copilot? Click inside your data, pick Home > Format as Table (which tells Excel where your data starts and ends), and save to OneDrive or SharePoint first."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Pick 3 to 5 metrics and get exact formulas",
+          "whatThisMeans": "A good leadership dashboard answers 3 to 5 clear questions instead of cramming 15 charts onto one page. The Dashboard KPI Builder prompt audits your columns and writes exact Excel formulas (like SUMIFS or COUNTIFS) you can inspect.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Dashboard & KPI Builder Prompt' below.",
+              "why": "This checklist forces AI to check data quality first and give you transparent Excel formulas instead of black-box numbers."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with your column headers and 5 sample rows (or the whole practice sheet, so AI can see every planted problem).",
+              "why": "Working out the KPIs and formulas in chat first keeps the dashboard focused before you touch charts."
+            },
+            {
+              "action": "Tell the AI who reads this report (for example, 'my department director in a 5-minute Monday meeting').",
+              "why": "Naming the reader keeps the metrics tied to real decisions instead of decorative vanity numbers."
+            }
+          ],
+          "whatYouShouldSee": "A short data-cleanup list, 3 to 5 focused KPIs with exact Excel formulas, and a simple 3-row layout plan.",
+          "showSkillPrompt": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Build the charts and check the totals by hand",
+          "whatThisMeans": "Never skip manual verification. Build the formulas in Excel and match one grand total against the raw tab before writing any leadership commentary.",
+          "howToDoIt": [
+            {
+              "action": "Open our worked KPI example below to see what clean formulas and layout notes look like.",
+              "why": "Seeing a clean finished spec makes it easy to spot if AI gave you overly complicated formulas."
+            },
+            {
+              "action": "Paste the formulas into Excel (or let Excel Copilot build the table and charts) and check one plain =SUM() against the raw data tab.",
+              "why": "Matching one plain =SUM() by hand catches misread ranges or text columns in 30 seconds."
+            },
+            {
+              "action": "Once the numbers match, fill in the 4-sentence executive summary and optionally run Strategy Critic so the main takeaway sits in the first paragraph.",
+              "why": "Busy directors scan the opening two sentences first. Putting the bottom line up top makes your report useful right away."
+            }
+          ],
+          "whatYouShouldSee": "A 1-screen dashboard whose headline numbers match your source sheet to the exact dollar or count.",
+          "showWorkedExample": true,
+          "showCompanionSkills": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Double-check formulas and common Excel snags",
+          "whatThisMeans": "Before sending the dashboard out, verify date ranges (make sure partial or missing months are clearly labeled) and check the troubleshooting notes if any column didn't sum properly.",
+          "howToDoIt": [
+            {
+              "action": "Confirm the row count and grand totals match your cleaned data (and compare against the Answer Key if using the practice file).",
+              "why": "Checking row count alongside totals confirms no rows were silently dropped or double-counted."
+            },
+            {
+              "action": "Check that no numeric columns were stored as text (use Excel's 'Convert to Number' if a sum looks too low).",
+              "why": "Text-formatted numbers look normal to the eye, yet =SUM() formulas can skip them without warning."
+            },
+            {
+              "action": "If you will build this same dashboard next month, save your cleanup rules using the Skill Packager.",
+              "why": "Saving your rules once turns a 20-minute monthly cleanup into a 2-minute repeatable check."
+            }
+          ],
+          "whatYouShouldSee": "A trustworthy dashboard and short written takeaway you can stand behind in a leadership meeting.",
+          "showSafetyAndFixes": true
+        }
       ],
       "featuredResourceIds": [
         "stratvert-excel-copilot-dashboard",
@@ -117,10 +355,25 @@
     },
     {
       "id": "training",
+      "wave": 0,
+      "category": "training-hubs",
+      "icon": "book-open",
       "title": "Training Material",
       "tagline": "Package dense policies or SOPs into clear quick-reference guides, decks, and quizzes.",
+      "deliverables": [
+        "1-Page Job Aid",
+        "5-Question Scenario Quiz",
+        "Slide Outline"
+      ],
+      "dataHabitBadge": "Source-locked PDF citations + gap flags",
+      "safetyLevel": "yellow",
       "timeEstimate": "20–40 min",
       "bestFor": "New-hire onboarding, software rollouts, policy refreshers, and team SOPs.",
+      "story": {
+        "scenario": "New front-desk staff at Cedar Hollow need a clear 1-page job aid and realistic practice quiz based on the official Facility Booking Policy, without misquoting a single refund or safety rule. You ground AI in the exact PDF first, build the handout and scenarios, and polish for scannability.",
+        "whyThisBeatsPlainChat": "Open chat blends your policy with general internet memory and can invent procedures without warning. Locking AI to your exact PDF ensures every step cites a real policy section and flags unclear lines instead of guessing.",
+        "whyPolishMatters": "A quick Polish pass with Design & Story Critic trims walls of text so busy front-desk staff can actually scan the sheet while someone is standing at the counter. You can repeat the pass when turning the handout into training slides."
+      },
       "matchingSkillSlug": "training-sop-packager",
       "companionSkillSlugs": [
         "plan-before-build",
@@ -135,6 +388,94 @@
         "Pair the training-sop-packager SKILL.md with Copilot Study & Learn Agent, Gemini Notebook (formerly NotebookLM), or Gamma.",
         "Generate a slide deck, audio overview, and role-specific cheat sheets from the same verified source folder.",
         "Run the Design & Story Critic skill to ensure one clear idea per slide and no wall-of-text pages."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Put your approved policy into a grounded notebook",
+          "whatThisMeans": "Regular open chat pulls from general internet memory and can accidentally invent policy steps. A 'grounded workspace' (Copilot Workspaces or Gemini Notebook) locks AI strictly to the PDF you upload and gives clickable citations.",
+          "howToDoIt": [
+            {
+              "action": "Gather the single current, approved version of your SOP or policy PDF (or download our Cedar Hollow Facility Booking Policy PDF below).",
+              "why": "Using one approved file prevents outdated policy rules from mixing into staff training."
+            },
+            {
+              "action": "Open Copilot Workspaces (for internal Yellow docs at work) or Gemini Notebook (for public/fictional Green policies on a personal device). On ChatGPT or Claude, create a Project, add the file, and instruct it: 'Answer only from this file and quote the section.'",
+              "why": "Locking AI to your source document ensures every single step can be traced back to official text."
+            },
+            {
+              "action": "Upload only the current policy file so older versions or unrelated handbooks don't get mixed in.",
+              "why": "Fewer, cleaner sources yield much sharper citations and fewer contradictions."
+            }
+          ],
+          "whatYouShouldSee": "A dedicated notebook showing your exact source document in the sources panel, ready to answer with section citations.",
+          "showPracticeFiles": true,
+          "quickTip": "Make sure your PDF has selectable text. If it's a scanned photo of paper, AI may miss sections."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Generate a 1-page job aid and quiz strictly from the source",
+          "whatThisMeans": "Instead of asking 'make a training', the Training & SOP Packager prompt forces AI to cite the exact policy section for every step and flag anything unclear as [Needs Subject-Matter Owner Clarification] instead of guessing.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Training & SOP Packager Prompt' below.",
+              "why": "This checklist builds in mandatory citation rules and gap-flagging so AI cannot invent steps."
+            },
+            {
+              "action": "Paste it into your grounded notebook and add one line about who the training is for (for example, 'new front-desk staff in week one').",
+              "why": "Naming the exact audience keeps the tone practical, plain, and focused on real counter decisions."
+            },
+            {
+              "action": "Ask for the 1-page quick-reference card first, then the 5-question scenario quiz.",
+              "why": "Building one asset at a time produces tighter, cleaner formatting than asking for everything in one giant reply."
+            }
+          ],
+          "whatYouShouldSee": "A scannable numbered checklist citing real section numbers, plus realistic workplace scenario questions and an answer key.",
+          "showSkillPrompt": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Compare with a worked job aid and trim clutter",
+          "whatThisMeans": "Look at our sample quick-reference card below to check length and readability. If you're also turning the outline into slides, run Design & Story Critic to keep one clear idea per slide.",
+          "howToDoIt": [
+            {
+              "action": "Open the worked Quick-Reference Card example below and compare formatting and citation style.",
+              "why": "Comparing side by side shows immediately whether your card fits cleanly on one scannable page."
+            },
+            {
+              "action": "Click 3 to 5 citation markers in your notebook to verify they point to the right paragraphs in the policy.",
+              "why": "Spot-checking citations yourself catches subtle misinterpretations before new staff memorize them."
+            },
+            {
+              "action": "Optional: paste your draft or slide outline into the Design & Story Critic prompt to trim walls of text.",
+              "why": "Polishing from a busy reader's perspective cuts clutter so staff can actually scan the card mid-shift."
+            }
+          ],
+          "whatYouShouldSee": "Clean, plain-language handouts that busy staff can actually scan during a real task.",
+          "showWorkedExample": true,
+          "showCompanionSkills": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Get a quick subject-matter sign-off",
+          "whatThisMeans": "AI drafts the structure in minutes, which gives you time to have the policy owner review the tricky spots instead of writing from scratch.",
+          "howToDoIt": [
+            {
+              "action": "Check every line marked [Needs Subject-Matter Owner Clarification] and send those specific questions to the policy owner.",
+              "why": "Asking 2–3 targeted questions gets a much faster sign-off than emailing a whole policy draft."
+            },
+            {
+              "action": "Confirm no procedural steps were invented outside the official source document.",
+              "why": "You remain responsible for accuracy. A 60-second check ensures full policy compliance."
+            },
+            {
+              "action": "Review the troubleshooting tips below if citations looked off or quiz questions felt like trivia.",
+              "why": "Simple follow-up prompts turn trivia quizzes into realistic on-the-job judgment checks."
+            }
+          ],
+          "whatYouShouldSee": "An accurate, reviewed training pack ready to share with your team.",
+          "showSafetyAndFixes": true
+        }
       ],
       "featuredResourceIds": [
         "srinivasan-notebooklm",
@@ -175,10 +516,25 @@
     },
     {
       "id": "event-flyer",
+      "wave": 0,
+      "category": "office-events",
+      "icon": "megaphone",
       "title": "Event Flyer & Promo Kit",
       "tagline": "Draft sharp, accessible headlines and visual hierarchy ready for Canva, Designer, or Adobe Express.",
+      "deliverables": [
+        "3 Headline Options",
+        "8.5×11 Flyer Brief",
+        "Alt Text"
+      ],
+      "dataHabitBadge": "Calendar date check + phone QR scan",
+      "safetyLevel": "green",
       "timeEstimate": "15–30 min",
       "bestFor": "Town halls, workshops, lunch-and-learns, community drives, and internal announcements.",
+      "story": {
+        "scenario": "A colleague at Cedar Hollow emailed a messy paragraph of notes for an upcoming staff Lunch & Learn and needs a clean 8.5×11 flyer by tomorrow. Instead of opening a design tool cold, you verify the 5 fast facts, brainstorm 3 headline angles with AI, build the layout, and polish for a 5-second hallway glance.",
+        "whyThisBeatsPlainChat": "Asking a design tool cold to 'make a poster' produces crowded text, awkward hierarchy, and misspelled dates. Settling the exact facts and headline wording in a quick chat conversation first makes the visual layout clean right away.",
+        "whyPolishMatters": "Polishing your flyer wording with Design & Story Critic helps you see it like someone walking past a break-room bulletin board, cutting extra words so the headline, date, time, and RSVP stand out in five seconds."
+      },
       "matchingSkillSlug": "event-flyer-brief",
       "companionSkillSlugs": [
         "design-story-critic"
@@ -192,6 +548,93 @@
         "Use a saved brand SKILL.md alongside event-flyer-brief in Copilot Cowork or Adobe Express Agent for Copilot.",
         "Generate matching sizes (printable 8.5×11 flyer, Teams/Slack banner, and email header) in one pass.",
         "Run the Design & Story Critic skill to trim clutter and check color contrast and QR/link readability."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Write down the 5 fast facts first",
+          "whatThisMeans": "Design tools make messy posters when the wording isn't decided yet. Spend two minutes writing down the exact Who, What, When, Where, and RSVP action (or download our Cedar Hollow Lunch & Learn notes below).",
+          "howToDoIt": [
+            {
+              "action": "Jot down: Event name, who it's for, exact date + day of week + time, room or link, and the single action you want people to take.",
+              "why": "Locking down all 5 facts before designing stops AI from filling gaps with placeholder dates or missing rooms."
+            },
+            {
+              "action": "Or download our 'Lunch & Learn Event Details' text file below to practice with realistic messy notes.",
+              "why": "Practicing with Riley's messy email notes mirrors how real event requests actually land in your inbox."
+            },
+            {
+              "action": "Double-check the date on a real calendar right now (confirm the weekday really matches the date).",
+              "why": "AI frequently pairs dates and weekdays incorrectly. Checking a real calendar once saves an embarrassing reprint."
+            }
+          ],
+          "whatYouShouldSee": "One short block of verified facts with zero guesswork about times, locations, or registration links.",
+          "showPracticeFiles": true
+        },
+        {
+          "stepNumber": 2,
+          "title": "Draft 3 headline options and a 3-tier layout brief",
+          "whatThisMeans": "Instead of typing 'make me a poster' straight into Canva or Designer, the Event Flyer Brief prompt gives you punchy headlines, a clear top-to-bottom visual hierarchy (Hook → Key Details → Call to Action), and a tailored design prompt.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Event Flyer & Poster Brief Prompt' below.",
+              "why": "The checklist forces short, scannable blocks and generates accessibility alt-text automatically."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with your event facts from Step 1.",
+              "why": "Brainstorming headlines in chat takes 30 seconds and gives you choices instead of settling for the first generic title."
+            },
+            {
+              "action": "Pick the one headline that best fits your audience (benefit-first, direct, or warm).",
+              "why": "A clear, benefit-first headline is what makes someone actually pause at a break-room bulletin board."
+            }
+          ],
+          "whatYouShouldSee": "Three short headline options, a clean Top / Middle / Bottom layout plan, a ready-to-paste design prompt, and alt-text for email sharing.",
+          "showSkillPrompt": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Build the flyer and run the 5-second glance test",
+          "whatThisMeans": "The '5-second glance test' simply means stepping back from your screen for five seconds to see if a busy coworker can immediately spot the What, When, Where, and how to RSVP without squinting.",
+          "howToDoIt": [
+            {
+              "action": "Peek at the finished Flyer Brief example below to see how concise the copy should stay.",
+              "why": "Seeing how few words belong on a flyer prevents cramming full email paragraphs onto a poster."
+            },
+            {
+              "action": "Paste your layout brief into Canva (on a personal device), Microsoft Designer, or Copilot Create and pick the cleanest template. ChatGPT and Gemini can also draw flyer art; Claude lays out text cleanly but does not draw photos.",
+              "why": "Starting from a clean template with pre-written wording makes layout quick and consistent."
+            },
+            {
+              "action": "Optional: paste your final draft text into Design & Story Critic to cut extra words.",
+              "why": "A quick Polish pass trims filler so your key details stay large and readable."
+            }
+          ],
+          "whatYouShouldSee": "An uncluttered 8.5×11 flyer or Teams banner where the headline, date/time, and RSVP link stand out immediately.",
+          "showWorkedExample": true,
+          "showCompanionSkills": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Check dates, contrast, QR codes, and AI artwork",
+          "whatThisMeans": "AI design tools occasionally misspell words inside generated graphics or choose low-contrast pastel text that's hard to print. Run this 60-second check before hitting send.",
+          "howToDoIt": [
+            {
+              "action": "Scan any QR code with your own phone camera and click the short link to verify it opens the right page.",
+              "why": "Design tools never test whether a QR code actually works. Testing it yourself avoids a dead link on printed flyers."
+            },
+            {
+              "action": "Read every word on the graphic slowly to catch misspelled dates, room numbers, or AI text glitches.",
+              "why": "Image generators draw letters like shapes and often scramble a digit or weekday."
+            },
+            {
+              "action": "Check contrast (dark text on a light background prints cleanly even in black and white) and include the alt-text if sending by email.",
+              "why": "High contrast and alt-text make your flyer accessible to all staff and readable on office printers."
+            }
+          ],
+          "whatYouShouldSee": "A sharp, accessible flyer that prints cleanly and leaves zero confusion about how to attend.",
+          "showSafetyAndFixes": true
+        }
       ],
       "featuredResourceIds": [
         "howfinity-canva-poster",
@@ -225,6 +668,938 @@
       ],
       "exampleId": "flyer-brief",
       "capabilities": [
+        "image-flyer"
+      ]
+    },
+    {
+      "id": "survey-explainer",
+      "wave": 1,
+      "category": "surveys-pitches",
+      "icon": "pie-chart",
+      "title": "Survey Results to Deck & Interactive Webpage",
+      "tagline": "Turn raw survey responses into an honest leadership slide deck and a clickable HTML results page without exposing small groups.",
+      "deliverables": [
+        "5-Slide Deck Outline",
+        "Interactive HTML Page",
+        "Theme Count Table"
+      ],
+      "dataHabitBadge": "Small-group privacy (n < 5) + median vs. mean",
+      "safetyLevel": "yellow",
+      "timeEstimate": "35–50 min",
+      "bestFor": "Employee engagement surveys, commute polls, customer feedback, or training evaluations.",
+      "story": {
+        "scenario": "You just closed a 34-row staff commute and hybrid-schedule survey and need to brief leadership on Monday and share a friendly summary page with the team. Before making any charts, you check for duplicates, suppress a tiny 3-person department for privacy, spot an extreme commute outlier, and audit the open-ended themes.",
+        "whyThisBeatsPlainChat": "Dumping a raw survey CSV into chat and saying 'summarize this' often prints averages for 3-person teams (breaking anonymity), gets dragged off course by one typo outlier, and cherry-picks dramatic quotes.",
+        "whyPolishMatters": "Running Design & Story Critic on your slide outline and interactive page trims text walls so both executives and busy teammates understand the top 3 findings and caveats in under a minute."
+      },
+      "matchingSkillSlug": "survey-story-builder",
+      "companionSkillSlugs": [
+        "design-story-critic",
+        "strategy-critic"
+      ],
+      "startInBaseChat": [
+        "Audit the raw survey CSV first: remove duplicate IDs, flag any subgroup with fewer than 5 responses, and check for outliers.",
+        "Paste the Survey Results & Interactive Explainer prompt with your clean summary or practice CSV to build a 5-slide outline and theme table.",
+        "Generate a single-file interactive HTML results page in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, and spot-check 10 raw comments against your themes."
+      ],
+      "upgradeToCowork": [
+        "Load your scrubbed survey CSV and survey-story-builder SKILL.md into Claude Cowork, Copilot Cowork, or a ChatGPT Project.",
+        "Have the assistant run the data-hygiene audit first, wait for your approval on small-group suppression, then generate both the slide outline and clickable HTML explainer.",
+        "Run Design & Story Critic to tighten slide titles and confirm the Data Notes & Privacy footer is visible."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Audit the raw survey before making any charts",
+          "whatThisMeans": "Raw survey exports almost always hide duplicates, blank ratings, inconsistent capitalization, or tiny subgroups that could accidentally identify a respondent. Spend two minutes inspecting the export (or download our fictional Staff Commute Survey CSV with all four snags planted).",
+          "howToDoIt": [
+            {
+              "action": "Download the Staff Commute & Schedule Survey CSV (and save the Answer Key for Step 3), or open a scrubbed copy of your own survey.",
+              "why": "Keeping the original export untouched in a Raw tab lets you verify counts anytime."
+            },
+            {
+              "action": "Check respondent IDs for duplicates, count how many responses sit in each department, and scan numeric columns for extreme outliers.",
+              "why": "Spotting a 3-person subgroup (n < 5) and a 240-minute commute outlier up front prevents privacy slips and misleading averages."
+            },
+            {
+              "action": "Confirm no employee names, emails, or exact submission timestamps remain in the file before uploading.",
+              "why": "Scrubbing identifiers first protects respondent trust even in approved work tools."
+            }
+          ],
+          "whatYouShouldSee": "A clear mental list of your clean sample size (33 unique respondents in the practice file), which subgroups must be suppressed (Facilities, n = 3), and any extreme numbers to handle with medians.",
+          "showPracticeFiles": true,
+          "quickTip": "Never break out a chart or quote for any team with fewer than 5 respondents. Keep them in the overall total and note why they are rolled up."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Run the Survey Story Builder checklist to audit and outline",
+          "whatThisMeans": "Instead of asking AI to jump straight to slides, the Survey Results & Interactive Explainer prompt forces a data-hygiene audit first, displays both median and mean, and labels every metric with its exact sample size (n).",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Survey Results & Interactive Explainer Builder Prompt' below.",
+              "why": "The checklist enforces small-group privacy rules, median checks, and auditable theme counts automatically."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini, attach or paste the practice survey CSV, and state who is reading the summary.",
+              "why": "Naming the audience keeps the 5-slide outline focused on decisions instead of raw tables."
+            },
+            {
+              "action": "Review Step 1 of the AI's reply (the hygiene audit) before letting it generate the slides and interactive webpage.",
+              "why": "Catching a missed duplicate or un-suppressed 3-person group now prevents wrong numbers from spreading across every chart."
+            }
+          ],
+          "whatYouShouldSee": "A short hygiene audit catching RESP-1014, Facilities (n = 3), the 240-minute outlier, and 2 blanks, followed by a crisp 5-slide leadership outline.",
+          "showSkillPrompt": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Generate the interactive HTML results page and verify by hand",
+          "whatThisMeans": "A single-file interactive HTML page lets staff click department filters and open-ended themes right in a browser, built inside Gemini Canvas, Claude Artifacts, or ChatGPT Canvas. Always check the numbers against the raw file before sharing.",
+          "howToDoIt": [
+            {
+              "action": "Compare your slide outline against our Worked Example below (and check your numbers against the Survey Answer Key).",
+              "why": "Comparing medians and means side by side proves whether AI handled the 240-minute outlier honestly."
+            },
+            {
+              "action": "Ask the AI to generate Step 3: a self-contained interactive HTML results webpage with KPI cards, department filter buttons (omitting Facilities), clickable theme tabs, and a Data Notes & Privacy footer.",
+              "why": "Turning static tables into a simple clickable explainer makes survey results far easier for busy teammates to explore."
+            },
+            {
+              "action": "Pick 10 random raw comments from the CSV and confirm they actually match the theme counts the AI reported.",
+              "why": "A 2-minute 10-row spot-check catches AI over-counting or cherry-picking dramatic quotes."
+            }
+          ],
+          "whatYouShouldSee": "A clean clickable results page where every card shows its exact n, Facilities (n = 3) does not appear as a separate filter, and theme counts hold up on your 10-row check.",
+          "showWorkedExample": true,
+          "showCompanionSkills": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Polish for executives and confirm privacy before sharing",
+          "whatThisMeans": "Before sending the deck or HTML summary to leadership or all-staff, run a quick clarity pass and double-check that no individual could be identified from a specific quote.",
+          "howToDoIt": [
+            {
+              "action": "Read every sample quote on your page and remove any job title, shift detail, or unique wording that reveals who wrote it.",
+              "why": "Even without names attached, a hyper-specific comment can give away a coworker's identity."
+            },
+            {
+              "action": "Optional: run Design & Story Critic on your 5-slide outline so every slide title states the takeaway, not just a label like 'Commute Data'.",
+              "why": "Takeaway titles let executives grasp the story in 60 seconds."
+            },
+            {
+              "action": "Decide how to share: export slides to PowerPoint/Google Slides, and share the interactive HTML file only inside approved internal channels (never a public personal web link for real employee surveys).",
+              "why": "Internal survey data is Yellow data and belongs inside your workplace security boundary."
+            }
+          ],
+          "whatYouShouldSee": "A verified 5-slide briefing and clickable results page you can present with full confidence in both the math and respondent privacy.",
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [
+        "gemini-canvas-app",
+        "gunderman-gamma-5"
+      ],
+      "safetyCheck": "Suppress any subgroup with fewer than 5 respondents, strip names and timestamps before uploading, and never publish real employee survey results on a public personal hosting link.",
+      "troubleshooting": [
+        {
+          "problem": "The AI showed a separate chart bar for Facilities even though it only had 3 responses.",
+          "likelyCause": "AI often plots every distinct value in a Department column unless you verify its audit step first.",
+          "fix": "Tell it: 'Remove Facilities from the department chart and filter buttons because n < 5. Keep those 3 rows in the overall total and add a privacy note.'"
+        },
+        {
+          "problem": "Operations' average commute looks wildly high (47 minutes) compared with every other team.",
+          "likelyCause": "One respondent entered 240 minutes, pulling the mean far above the typical 27-minute median.",
+          "fix": "Display the median as the headline metric, show the mean right beside it, and add a 1-line footnote calling out the single 240-minute outlier."
+        },
+        {
+          "problem": "The open-ended theme counts add up to more than 33 (or miss obvious comments).",
+          "likelyCause": "One comment can mention two themes (like parking AND flexible hours), or AI estimated counts instead of checking every row.",
+          "fix": "Ask AI to output a simple row-by-row table (Response_ID -> Theme Tag) first, then verify 10 rows yourself."
+        }
+      ],
+      "practiceFileIds": [
+        "staff-commute-survey",
+        "staff-commute-survey-answer-key"
+      ],
+      "exampleId": "survey-explainer-example",
+      "capabilities": [
+        "chat-upload",
+        "small-app"
+      ]
+    },
+    {
+      "id": "budget-planner",
+      "wave": 1,
+      "category": "data-budgets",
+      "icon": "calculator",
+      "title": "Department Budget & Trade-Off Scenarios",
+      "tagline": "Turn prior-year actuals into an auditable baseline and three editable scenarios (Lean, Current, Growth) with clean Excel formulas.",
+      "deliverables": [
+        "Clean Baseline Sheet",
+        "3-Scenario Table",
+        "1-Page Budget Memo"
+      ],
+      "dataHabitBadge": "Separate fixed actuals vs. editable assumptions",
+      "safetyLevel": "yellow",
+      "timeEstimate": "30–45 min",
+      "bestFor": "Annual department budgets, grant planning, program renewals, or mid-year re-forecasts.",
+      "story": {
+        "scenario": "Finance asked for your next-year operating budget proposal by Friday, including a Lean option, a Current Service option, and a modest Growth option. Last year's export includes a $14,500 one-time furniture purchase, a vendor renewal still marked TBD, and one dollar amount stored as text.",
+        "whyThisBeatsPlainChat": "Asking plain chat to 'build next year's budget' blends last year's one-time expenses into recurring spend, silently treats TBD quotes as $0, and invents unverified totals.",
+        "whyPolishMatters": "Running Strategy Critic on the 1-page budget memo puts your recommended scenario, exact dollar variance, and open vendor quotes right at the top so Finance can review it in two minutes."
+      },
+      "matchingSkillSlug": "budget-scenario-planner",
+      "companionSkillSlugs": [
+        "strategy-critic",
+        "plan-before-build"
+      ],
+      "startInBaseChat": [
+        "Audit last year's export first: convert text-formatted dollar cells to real numbers, strip out one-time purchases, and flag TBD quotes.",
+        "Run the Department Budget & Scenario Planner prompt to separate verified actuals from editable assumptions and build Lean, Current, and Growth scenarios.",
+        "Paste the generated SUMIFS and variance formulas into Excel and verify one plain =SUM() against the raw tab before drafting your memo."
+      ],
+      "upgradeToCowork": [
+        "Drop your cleaned budget CSV and budget-scenario-planner SKILL.md into Excel Copilot Skills or Claude Cowork.",
+        "Have the assistant build separate Raw, Assumptions, and Scenarios tabs with live Excel formulas linking back to editable assumption cells.",
+        "Run Strategy Critic on the accompanying 1-page budget memo before sending to Finance."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Audit prior-year actuals and catch hidden budget traps",
+          "whatThisMeans": "Before projecting next year, you need a trustworthy recurring baseline. That means catching numbers stored as text, separating one-time purchases from recurring costs, and flagging open TBD quotes honestly.",
+          "howToDoIt": [
+            {
+              "action": "Download the Annual Operating Budget CSV below (plus the Budget Answer Key to check yourself in Step 3), or open a scrubbed copy of your own budget sheet.",
+              "why": "Keeping last year's actuals on an untouched Raw tab makes every future variance check easy to defend."
+            },
+            {
+              "action": "Scan the sheet for one-time items (like BUD-10 furniture), open TBD entries (like BUD-04 scheduling software), and text-formatted dollar amounts (like BUD-12 '\"$4,200\"').",
+              "why": "Carrying a $14,500 one-time purchase forward or skipping a text-formatted cell throws off your entire baseline before planning even starts."
+            },
+            {
+              "action": "If using real internal budget numbers at work, stay strictly inside your organization's approved Yellow work AI tool.",
+              "why": "Unpublished internal budgets and staffing costs are Yellow work data and should never go into personal free accounts."
+            }
+          ],
+          "whatYouShouldSee": "A clear view of all 16 lines with 3 specific items flagged to clean or separate before running scenario math.",
+          "showPracticeFiles": true,
+          "quickTip": "Never type $0 in place of a missing vendor quote. Leave it clearly marked TBD and model it in an editable Assumptions cell instead."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Separate facts from assumptions and build 3 scenarios",
+          "whatThisMeans": "Good budget models never bury guesses inside hard-coded totals. The Budget Scenario Planner checklist splits verified baseline lines from editable assumptions (such as +5% vs. +8% renewal growth) and builds Lean, Current, and Growth options side by side.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Department Budget & Scenario Planner Prompt' below.",
+              "why": "This checklist forces AI to show the baseline audit first, list every assumption openly, and give you inspectable Excel formulas."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with the budget CSV and add any real constraints (for example, 'Finance asked to keep growth under 4% if possible').",
+              "why": "Sharing your real constraint shapes realistic trade-offs instead of generic percentage cuts."
+            },
+            {
+              "action": "Check Step 1 of the AI's reply to confirm it removed the $14,500 one-time furniture purchase and included the $4,200 signage line.",
+              "why": "Verifying the baseline first guarantees all three downstream scenarios start from the right number ($102,500 recurring)."
+            }
+          ],
+          "whatYouShouldSee": "A clean recurring baseline ($105,060 before the TBD renewal), a 3-scenario comparison table, inspectable Excel formulas, and a short leadership memo.",
+          "showSkillPrompt": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Build the formulas in Excel and check the math by hand",
+          "whatThisMeans": "Treat AI as your modeling partner, not your calculator. Put the formulas into Excel and verify the totals against the raw sheet before relying on any percentage.",
+          "howToDoIt": [
+            {
+              "action": "Compare your baseline and scenario table against our Worked Example and Budget Answer Key below.",
+              "why": "Checking against known totals proves whether text-formatted numbers and one-time lines were handled right."
+            },
+            {
+              "action": "In Excel, convert any text dollar cells to real numbers and run =SUMIFS() for Recurring actuals and =SUMIF() for known FY27 changes.",
+              "why": "Live formulas update automatically the moment Friday's real scheduling quote arrives."
+            },
+            {
+              "action": "Check one grand total and one percentage variance by hand with a calculator.",
+              "why": "A 30-second manual check catches off-by-one row ranges immediately."
+            }
+          ],
+          "whatYouShouldSee": "An Excel sheet with separate Raw, Assumptions, and Scenarios blocks whose totals match the Answer Key to the exact dollar.",
+          "showWorkedExample": true,
+          "showCompanionSkills": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Tighten the 1-page budget memo for Finance",
+          "whatThisMeans": "Finance reviewers look for three things right away: what you are asking for, how it compares to last year's recurring spend, and what numbers are still estimates.",
+          "howToDoIt": [
+            {
+              "action": "Paste your draft budget memo into Strategy Critic to ensure the recommended scenario and dollar variance sit in the first two sentences.",
+              "why": "Leading with the decision saves busy reviewers from hunting through background paragraphs."
+            },
+            {
+              "action": "Verify every open TBD vendor quote is listed with the date you expect to lock it down.",
+              "why": "Calling out open quotes upfront builds credibility with Finance."
+            },
+            {
+              "action": "Save your prompt and cleanup checks if you run this same budget cycle every year.",
+              "why": "Keeping your model structure turns next year's budget prep into a clean update instead of a rebuild."
+            }
+          ],
+          "whatYouShouldSee": "A transparent, formula-driven budget workbook and a crisp 1-page memo ready for Finance review.",
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [
+        "stratvert-excel-copilot-dashboard",
+        "lisa-crosbie-excel-skills"
+      ],
+      "safetyCheck": "Keep unpublished internal budgets and wage details inside approved workplace tools only. Verify every total in Excel with live formulas rather than trusting chat arithmetic.",
+      "troubleshooting": [
+        {
+          "problem": "The FY26 total came out to $112,800 instead of $117,000.",
+          "likelyCause": "BUD-12 (\"$4,200\") was stored as text and skipped by Excel's =SUM() or by the AI.",
+          "fix": "Strip quotes/formatting in Excel using Convert to Number and re-check that =SUM(D2:D17) equals $117,000."
+        },
+        {
+          "problem": "Next year's baseline looks $14,500 too high.",
+          "likelyCause": "The one-time FY26 furniture replacement (BUD-10) was carried forward into FY27.",
+          "fix": "Filter or use =SUMIFS() on Expense_Type = 'Recurring' so one-time purchases stay out of your recurring baseline."
+        },
+        {
+          "problem": "The AI assumed a 0% increase on the TBD scheduling platform without telling you.",
+          "likelyCause": "AI often treats text like 'TBD' as zero during table sums.",
+          "fix": "Move BUD-04's renewal increase into a dedicated editable Assumptions cell (for example, +8% = +$1,008) and call it out in the memo."
+        }
+      ],
+      "practiceFileIds": [
+        "annual-operating-budget",
+        "annual-operating-budget-answer-key"
+      ],
+      "exampleId": "budget-scenario-example",
+      "capabilities": [
+        "chat-upload",
+        "spreadsheet-ai"
+      ]
+    },
+    {
+      "id": "executive-business-case",
+      "wave": 1,
+      "category": "surveys-pitches",
+      "icon": "briefcase",
+      "title": "Executive Business Case (Pitch an Investment)",
+      "tagline": "Turn messy repair logs, rough notes, and competing vendor quotes into a decision-ready 2-page memo and 6-slide leadership pitch.",
+      "deliverables": [
+        "2-Page Executive Memo",
+        "3-Year Cost Table",
+        "6-Slide Pitch Outline"
+      ],
+      "dataHabitBadge": "Verified facts vs. estimates + [Not Stated] flags",
+      "safetyLevel": "yellow",
+      "timeEstimate": "30–45 min",
+      "bestFor": "Equipment replacements, new software requests, staffing proposals, or vendor decisions.",
+      "story": {
+        "scenario": "Your 8-year-old front-desk multifunction printer broke down 11 times in 9 months, racking up $6,840 in repairs. You have 10 minutes at Thursday's capital review meeting to recommend buying vs. leasing vs. doing nothing, using messy notes and two incomplete vendor quotes.",
+        "whyThisBeatsPlainChat": "Asking plain chat to 'write a proposal for a new printer' blends hard invoice totals with rough staff-time estimates, skips the Do Nothing baseline, and treats missing vendor fees as $0.",
+        "whyPolishMatters": "Running the AI Council Skeptic pass exposes the exact tough questions Finance will ask (like hidden lease exit fees and peak-month overages) before you walk into the room."
+      },
+      "matchingSkillSlug": "business-case-builder",
+      "companionSkillSlugs": [
+        "ai-council-validator",
+        "strategy-critic"
+      ],
+      "startInBaseChat": [
+        "Collect your rough notes, verified invoices, and competing vendor quotes (marking what is verified vs. estimated).",
+        "Paste the Executive Business Case Builder prompt to separate facts from estimates, build a 3-year total cost table, and flag missing quote fees as [Not Stated].",
+        "Check every 3-year total by hand and run AI Council (Skeptic role) to prepare for tough leadership questions."
+      ],
+      "upgradeToCowork": [
+        "Place all vendor PDFs, invoice summaries, and business-case-builder SKILL.md into one Project Folder or Copilot Workspace.",
+        "Have the assistant draft the 2-page memo and 6-slide pitch outline with inline citations to each vendor quote.",
+        "Run the full 4-Role AI Council to stress-test assumptions and tighten the opening recommendation."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Separate verified numbers from rough estimates",
+          "whatThisMeans": "Executives lose trust fast when a rough estimate (like '34 hours of staff frustration') gets presented as hard budget savings. Spend two minutes sorting what is backed by an invoice or quote from what is an estimate.",
+          "howToDoIt": [
+            {
+              "action": "Download our fictional Printer Replacement Notes & Quotes text file below, or gather your own rough notes and vendor quotes.",
+              "why": "Starting from real messy notes mirrors how investment requests actually come together at your desk."
+            },
+            {
+              "action": "Underline verified numbers (like $6,840 in repair invoices and exact monthly lease quotes) separately from estimates (like annualized repair pace or staff minutes lost).",
+              "why": "Keeping verified cash separate from soft time estimates keeps Finance on your side."
+            },
+            {
+              "action": "Circle anything a vendor quote left out (like training fees or end-of-lease return shipping).",
+              "why": "Missing quote lines are never free; flagging them early stops budget surprises after approval."
+            }
+          ],
+          "whatYouShouldSee": "A clear split between verified facts, labeled estimates, and specific vendor gaps to clarify.",
+          "showPracticeFiles": true,
+          "quickTip": "Always include a realistic 'Do Nothing' option. Decision-makers want to see the cost and risk of staying put alongside the cost of acting."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Draft the 3-option business case and 6-slide pitch",
+          "whatThisMeans": "The Executive Business Case Builder checklist structures your notes bottom-line-first, builds an apples-to-apples 3-year total cost table, and forces missing vendor fees to show up as [Not Stated: Ask Vendor].",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Executive Business Case Builder Prompt' below.",
+              "why": "The checklist builds in the Do Nothing option, 3-year math, and honest gap flagging automatically."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with the printer notes and tell it who is in the meeting (Operations Director and Finance Manager, 10 minutes).",
+              "why": "Naming the exact reviewers and time limit keeps the memo sharp and decision-focused."
+            },
+            {
+              "action": "Check Step 1 of the AI's output (Evidence & Gap Audit) to confirm staff downtime is labeled as an estimate and both missing vendor items are flagged.",
+              "why": "Verifying the evidence split before building slides keeps the whole pitch grounded."
+            }
+          ],
+          "whatYouShouldSee": "A 2-page executive memo with a 3-year cost comparison table, clear [Not Stated] callouts, and a tight 6-slide pitch outline.",
+          "showSkillPrompt": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Hand-check the 3-year math and compare with a worked example",
+          "whatThisMeans": "AI occasionally drops a one-time setup fee or multiplies a 9-month figure by 3 instead of annualizing it first. Always verify the multi-year table with a quick calculator check.",
+          "howToDoIt": [
+            {
+              "action": "Open our Worked Example below and compare your 3-year totals for Option A ($20,190), Option B ($12,420), and Option C (~$39,240 est.).",
+              "why": "Checking multi-year arithmetic catches dropped setup fees or wrong annualization math in 60 seconds."
+            },
+            {
+              "action": "Verify each row by hand: Upfront + (3 x Annual Recurring).",
+              "why": "One quick calculator check ensures nobody catches a math error in front of the Finance Manager."
+            },
+            {
+              "action": "Confirm that peak-month overages (10,800 pages vs. 10,000 cap) are noted honestly under risks.",
+              "why": "Mentioning small drawbacks yourself shows balanced judgment rather than sales hype."
+            }
+          ],
+          "whatYouShouldSee": "Verified 3-year totals with zero silent omissions and clear vendor questions ready to email.",
+          "showWorkedExample": true,
+          "showCompanionSkills": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Stress-test your pitch with the AI Council before the meeting",
+          "whatThisMeans": "Before walking into leadership review, spend two minutes letting the AI Council (especially the Skeptic & Evidence Checker) poke holes in your recommendation.",
+          "howToDoIt": [
+            {
+              "action": "Paste your 2-page memo into the AI Council Validator prompt and ask: 'What are the 3 toughest questions our Finance Manager will ask in Thursday's meeting?'",
+              "why": "Practicing tough questions ahead of time lets you bring calm, concrete answers into the room."
+            },
+            {
+              "action": "Email the flagged [Not Stated] questions to the vendors before final sign-off.",
+              "why": "Getting hidden buyout or training fees in writing protects your budget before any contract is signed."
+            },
+            {
+              "action": "Keep real vendor bids and internal pricing inside approved workplace AI tools only.",
+              "why": "Procurement quotes are Yellow or Red work data depending on your bidding rules."
+            }
+          ],
+          "whatYouShouldSee": "A balanced, mathematically verified business case and short deck you can present in 10 minutes.",
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [
+        "edwards-copilot-notebooks",
+        "gunderman-gamma-5"
+      ],
+      "safetyCheck": "Never paste active sealed procurement bids into personal AI tools. Verify every multi-year total by hand and separate hard cash savings from estimated staff hours.",
+      "troubleshooting": [
+        {
+          "problem": "The AI treated 9 months of repair costs ($6,840) as a full 12-month annual cost.",
+          "likelyCause": "AI often copies numbers straight from notes without converting a 9-month pace to 12 months.",
+          "fix": "Tell it: 'Annualize the 9-month figures clearly ($6,840 / 9 x 12 = $9,120/yr) and label the annualized rate as an estimate.'"
+        },
+        {
+          "problem": "The memo sounds like a pushy vendor sales pitch instead of an objective workplace recommendation.",
+          "likelyCause": "Open prompts without a balanced rubric push AI to exaggerate benefits.",
+          "fix": "Run Strategy Critic or ask AI to add a balanced 'Top 3 Risks & Open Unknowns' section right below the cost table."
+        },
+        {
+          "problem": "Missing vendor fees (like training or return shipping) disappeared from the comparison table.",
+          "likelyCause": "AI tends to leave omitted items blank or treat them as $0.",
+          "fix": "Require an explicit 'Open Unknowns' column listing every omitted item as [Not Stated: Ask Vendor]."
+        }
+      ],
+      "practiceFileIds": [
+        "equipment-replacement-notes"
+      ],
+      "exampleId": "executive-business-case-example",
+      "capabilities": [
+        "chat-upload",
+        "project-space"
+      ]
+    },
+    {
+      "id": "lightweight-pmo",
+      "wave": 1,
+      "category": "projects-ops",
+      "icon": "kanban",
+      "title": "Lightweight PMO & Project Status Tracker",
+      "tagline": "Turn a messy team project spreadsheet into a clean dropdown tracker and a repeatable 5-minute weekly leadership rollup.",
+      "deliverables": [
+        "8-Column Tracker Schema",
+        "Excel / Lists Rules",
+        "1-Page Weekly Rollup"
+      ],
+      "dataHabitBadge": "Controlled dropdowns + stale-update detection",
+      "safetyLevel": "yellow",
+      "timeEstimate": "25–40 min",
+      "bestFor": "Department initiatives, cross-team rollouts, recurring weekly status updates, or small PMOs.",
+      "story": {
+        "scenario": "Your team tracks 14 active projects in a shared spreadsheet where people type 'Green', 'on-track', 'kinda behind', or leave Status blank, two projects have no owner, and one project marked 'On Track' actually missed its milestone two weeks ago. You want a simple tracker and a 5-minute Friday rollup.",
+        "whyThisBeatsPlainChat": "Asking plain chat to summarize a messy project log repeats stale statuses as truth and misses contradictions like a past-due milestone still marked On Track.",
+        "whyPolishMatters": "Running Strategy Critic on the weekly rollup puts blocked items and decisions needed right at the top so leadership spends Friday's check-in unblocking real work instead of reading 14 rows."
+      },
+      "matchingSkillSlug": "pmo-tracker-builder",
+      "companionSkillSlugs": [
+        "strategy-critic",
+        "skill-packager"
+      ],
+      "startInBaseChat": [
+        "Audit the project log first: spot free-text status variations, missing owners, stale updates (> 14 days), and past-due milestones.",
+        "Run the Lightweight PMO & Project Tracker prompt to standardize 5 dropdown statuses, build an Excel / Microsoft Lists schema, and draft a 1-page weekly rollup.",
+        "Apply Excel Data Validation dropdowns (or create a Microsoft List) so future weekly updates stay clean automatically."
+      ],
+      "upgradeToCowork": [
+        "Place your weekly project tracker CSV and pmo-tracker-builder SKILL.md into Copilot Cowork or Claude Cowork.",
+        "Have the assistant generate the weekly exception rollup highlighting Blocked, At Risk, and stale rows every Friday morning.",
+        "Package your team's exact column names and rollup format into a custom team SKILL.md."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Spot messy statuses, missing owners, and stale rows",
+          "whatThisMeans": "Most project trackers fail because free-text status columns break counts and stale rows look healthy when nobody has touched them in a month. Inspect your log first (or grab our 14-project practice CSV).",
+          "howToDoIt": [
+            {
+              "action": "Download the Team Projects Status Log CSV below, or copy 10 to 15 non-sensitive rows from your own team tracker.",
+              "why": "Seeing real status drift ('Green', 'on-track', 'kinda behind', blank) shows why dropdown rules matter."
+            },
+            {
+              "action": "Check for blank Owner cells, Last_Updated dates older than 14 days, and any Milestone_Due date already in the past.",
+              "why": "Catching a past-due milestone still marked On Track prevents embarrassing surprises in leadership meetings."
+            },
+            {
+              "action": "Confirm no sensitive HR, legal, or confidential client names appear before practicing in a personal tool.",
+              "why": "Project titles and blocker notes can sometimes reveal internal personnel or legal matters."
+            }
+          ],
+          "whatYouShouldSee": "A quick audit showing inconsistent status words, 2 ownerless projects (PRJ-04, PRJ-12), 4 stale rows, and 1 past-due contradiction (PRJ-06).",
+          "showPracticeFiles": true,
+          "quickTip": "A project with 'Everyone' or blank in the Owner column is owned by nobody. Always require exactly one named lead per row."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Standardize the tracker and generate a 1-page weekly rollup",
+          "whatThisMeans": "The Lightweight PMO Tracker Builder checklist maps messy statuses into 5 clean dropdown options, outputs exact Excel Data Validation / Microsoft Lists settings, and drafts a decision-first weekly summary.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Lightweight PMO & Project Tracker Builder Prompt' below.",
+              "why": "It enforces controlled dropdowns, stale-row detection (> 14 days), and past-due checks automatically."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini with the 14 project rows and include today's date (for example, 'Today is 2026-11-30').",
+              "why": "Giving AI today's exact date lets it calculate stale updates and past-due milestones accurately."
+            },
+            {
+              "action": "Review Step 1 (Hygiene Audit) to verify every stale project and missing owner was caught.",
+              "why": "Fixing stale rows takes a quick 2-minute ping to teammates before the summary goes to your director."
+            }
+          ],
+          "whatYouShouldSee": "A clean 8-column schema with 5 dropdown values, a Hygiene Audit list, and a crisp 1-page weekly rollup focused on Blocked and At Risk items.",
+          "showSkillPrompt": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Set up dropdowns in Excel or Microsoft Lists and check counts",
+          "whatThisMeans": "Locking the Status column to 5 choices once eliminates 90% of weekly cleanup work. Compare your rollup with our worked example and verify the status counts.",
+          "howToDoIt": [
+            {
+              "action": "Open our Worked Example below and verify your status counts add up to all 14 projects.",
+              "why": "Making sure counts sum to the exact row total catches blank or misclassified rows right away."
+            },
+            {
+              "action": "In Excel, select the Status column, open Data -> Data Validation -> List, and enter: Not Started, On Track, At Risk, Blocked, Complete (or build the same Choice column in Microsoft Lists).",
+              "why": "Dropdowns prevent typos and keep weekly rollups consistent across the whole team."
+            },
+            {
+              "action": "Add a simple helper column (=TODAY() - Last_Updated) with conditional formatting to highlight any row older than 14 days.",
+              "why": "Visual stale-date flags remind owners to update their row before Friday's rollup."
+            }
+          ],
+          "whatYouShouldSee": "A clean, reusable team tracker where dropdowns and stale-date highlights do the heavy lifting automatically.",
+          "showWorkedExample": true,
+          "showCompanionSkills": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Verify stale items with owners and save your weekly habit",
+          "whatThisMeans": "Never send an AI-generated status rollup without checking in on flagged items first. Once the format works, save it as a team checklist.",
+          "howToDoIt": [
+            {
+              "action": "Send a quick 1-line check-in to the owners of any past-due or stale project (like PRJ-06) before emailing leadership.",
+              "why": "Teammates appreciate a heads-up before their project shows up in a leadership At Risk section."
+            },
+            {
+              "action": "Keep real team trackers inside approved Microsoft Lists, SharePoint, or Excel workbooks rather than outside web apps.",
+              "why": "IT already supports permissions, version history, and backups on Microsoft Lists and SharePoint."
+            },
+            {
+              "action": "Optional: run Skill Packager to save your team's exact Friday rollup format for next week.",
+              "why": "Reusing the exact same checklist turns Friday status prep into a 5-minute routine."
+            }
+          ],
+          "whatYouShouldSee": "A lightweight, repeatable PMO routine that keeps leadership informed without heavy project-management software.",
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [
+        "lisa-crosbie-cowork",
+        "dorrani-copilot-studio-apps"
+      ],
+      "safetyCheck": "Confirm status counts equal the total number of active projects, check with owners on stale or past-due items before sharing, and keep live workplace trackers inside approved tools.",
+      "troubleshooting": [
+        {
+          "problem": "The AI missed which projects were stale or past due.",
+          "likelyCause": "The AI did not know today's exact reference date when comparing dates in the CSV.",
+          "fix": "Include 'Today is YYYY-MM-DD' at the top of your prompt, and verify stale dates in Excel with =TODAY() - Last_Updated."
+        },
+        {
+          "problem": "Teammates keep typing custom phrases into the Status column.",
+          "likelyCause": "Free-text Excel cells invite creative status labels like 'mostly good' or 'waiting'.",
+          "fix": "Apply Excel Data Validation (List) or move the tracker into a Microsoft List with a locked Choice column."
+        },
+        {
+          "problem": "The weekly summary is still a 14-row wall of text nobody reads.",
+          "likelyCause": "Listing every healthy On Track project in full buries the 3 items that actually need help.",
+          "fix": "Ask AI to put Blocked and At Risk decisions first and collapse healthy On Track rows into a brief 2-line highlights strip."
+        }
+      ],
+      "practiceFileIds": [
+        "team-projects-log"
+      ],
+      "exampleId": "lightweight-pmo-example",
+      "capabilities": [
+        "chat-upload",
+        "spreadsheet-ai"
+      ]
+    },
+    {
+      "id": "process-improvement",
+      "wave": 1,
+      "category": "projects-ops",
+      "icon": "git-merge",
+      "title": "Map & Improve a Clunky Operations Process",
+      "tagline": "Use real request timestamps to find where work actually stalls, separate wait time from rework, and design a simpler handoff.",
+      "deliverables": [
+        "Bottleneck Audit",
+        "Before & After Process Map",
+        "Intake Checklist & Pilot Plan"
+      ],
+      "dataHabitBadge": "Observed timestamps vs. guesswork + rework audit",
+      "safetyLevel": "yellow",
+      "timeEstimate": "30–45 min",
+      "bestFor": "Slow approval chains, purchase requests, onboarding handoffs, or error-prone intake forms.",
+      "story": {
+        "scenario": "Everyone complains that office purchase requests take 'forever', and people blame Finance. Instead of guessing, you pull 15 recent requests with actual timestamps and discover Finance finishes in under a day once paperwork is complete, while inbox approval waits (4.9 days) and missing quotes (40% rework, adding 8 extra days) cause almost the entire delay.",
+        "whyThisBeatsPlainChat": "Asking plain chat 'how do we speed up purchasing?' produces generic textbook advice. Grounding the conversation in 15 real timestamps reveals the exact handoff and intake fix that actually moves the needle.",
+        "whyPolishMatters": "Running AI Council (End-User Advocate) checks whether your new intake checklist is quick enough for busy staff to follow instead of creating new red tape."
+      },
+      "matchingSkillSlug": "process-mapper",
+      "companionSkillSlugs": [
+        "ai-council-validator",
+        "plan-before-build"
+      ],
+      "startInBaseChat": [
+        "Pull 10 to 20 recent requests with stage dates (Submitted, Approved, Reviewed, Completed) and whether they bounced back for rework.",
+        "Run the Operations Process Mapper prompt to measure wait time vs. rework time, map Current vs. Future State, and draft a front-door intake checklist.",
+        "Hand-check total days on 2 sample rows and test the new intake checklist in a small 2-week pilot."
+      ],
+      "upgradeToCowork": [
+        "Load your timestamp export and process-mapper SKILL.md into Claude Cowork, Copilot Cowork, or Excel Copilot.",
+        "Generate the cycle-time breakdown, Mermaid before-and-after diagrams, and a draft Microsoft Form + Power Automate reminder spec.",
+        "Run the AI Council to check the redesigned handoff from both submitter and approver perspectives."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Gather 10 to 20 real request timestamps before brainstorming fixes",
+          "whatThisMeans": "Teams often fix the wrong step because they rely on frustration instead of dates. Grabbing even 15 recent examples with submission, approval, and completion dates shows immediately where work sits idle.",
+          "howToDoIt": [
+            {
+              "action": "Download the Purchase Request Timestamps CSV below (15 fictional October requests), or export 10 to 20 scrubbed requests from your own workflow.",
+              "why": "Even a small sample of real dates separates actual bottlenecks from hallway rumors."
+            },
+            {
+              "action": "Check that each row has clear date columns and a note on whether the request bounced back for rework.",
+              "why": "Comparing clean requests against reworked requests shows how many days missing intake info really costs."
+            },
+            {
+              "action": "Remove any employee names, account numbers, or vendor bank details before uploading.",
+              "why": "Process improvement only needs dates, categories, dollar bands, and delay reasons."
+            }
+          ],
+          "whatYouShouldSee": "A compact 15-row log ready to calculate stage wait times and rework penalties.",
+          "showPracticeFiles": true,
+          "quickTip": "Don't wait for 1,000 rows of data. Fifteen recent real requests almost always expose the top 2 bottlenecks clearly."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Run the Process Mapper checklist to pinpoint bottlenecks",
+          "whatThisMeans": "The Operations Process Mapper prompt calculates average and median turnaround days, compares clean vs. reworked requests, draws Current vs. Future State maps, and drafts a practical 5-item intake checklist.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Operations Process Mapper & Improver Prompt' below.",
+              "why": "This checklist forces AI to measure wait time and rework from real timestamps before proposing solutions."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini with the 15-row CSV and add any real constraints (for example, 'We already have Microsoft Forms and Power Automate; no new software budget').",
+              "why": "Stating your tool constraints keeps recommendations practical and buildable this month."
+            },
+            {
+              "action": "Check the AI's bottleneck summary: did it separate Manager Approval wait (4.9 days) and Rework (+8 days) from Finance's fast completion step?",
+              "why": "Pinpointing the real delay prevents blaming the wrong team and focuses everyone on shared fixes."
+            }
+          ],
+          "whatYouShouldSee": "Exact stage averages, a Clean (5.7 days) vs. Reworked (13.7 days) comparison, Current/Future workflow maps, and a 5-item intake checklist.",
+          "showSkillPrompt": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Verify the cycle-time math on 2 rows and review the new flow",
+          "whatThisMeans": "Date arithmetic is easy for chat models to slip on by a day or two. Hand-check two rows and compare your analysis against our worked example before sharing with teammates.",
+          "howToDoIt": [
+            {
+              "action": "Check total days on REQ-201 (Oct 1 to Oct 7 = 6 days) and REQ-204 (Oct 5 to Oct 21 = 16 days) by hand against the AI's summary.",
+              "why": "Spot-checking 2 rows verifies the AI subtracted dates cleanly instead of estimating."
+            },
+            {
+              "action": "Open our Worked Example below to see how the 3 low-cost fixes (required intake form, 48-hour approval nudge, under-$500 fast-track) map directly to the observed root causes.",
+              "why": "Tying every proposed fix to a measured cause makes the redesign easy for managers to support."
+            },
+            {
+              "action": "Check that projected time savings are labeled clearly as Estimated Impact, to be measured in a 2-week pilot.",
+              "why": "Treating time savings as a pilot hypothesis builds trust with skeptical stakeholders."
+            }
+          ],
+          "whatYouShouldSee": "Verified bottleneck math and a clear, low-friction redesign grounded in observed dates.",
+          "showWorkedExample": true,
+          "showCompanionSkills": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Pressure-test with the people who do the work and run a 2-week pilot",
+          "whatThisMeans": "The best process map on paper still fails if it adds annoying steps for submitters or approvers. Run a quick usability check and test it on the next 15 requests.",
+          "howToDoIt": [
+            {
+              "action": "Run the AI Council (End-User Advocate) on your 5-item Before You Submit checklist to make sure a busy employee can finish it in under 2 minutes.",
+              "why": "If a new intake checklist feels slower than the old email, people will route around it."
+            },
+            {
+              "action": "Walk the before-and-after diagram past one submitter, one manager, and one Finance reviewer before launching.",
+              "why": "A 10-minute review catches policy edge cases (like emergency purchases) before rollout."
+            },
+            {
+              "action": "Track the exact same 4 date columns + Rework_Count on the next 15 requests during a 2-week pilot.",
+              "why": "Measuring before and after with the same columns proves whether the improvement actually worked."
+            }
+          ],
+          "whatYouShouldSee": "A practical, team-approved workflow improvement backed by real timestamps and a clear pilot metric.",
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [
+        "stratvert-power-automate",
+        "jeff-su-ai-agents"
+      ],
+      "safetyCheck": "Scrub employee names and vendor bank/tax details before uploading timestamps, hand-check date math on at least 2 rows, and verify policy rules with process owners before changing approvals.",
+      "troubleshooting": [
+        {
+          "problem": "The AI suggested buying an expensive new procurement platform instead of fixing our handoff.",
+          "likelyCause": "Without a budget constraint, AI defaults to recommending enterprise software.",
+          "fix": "Tell it: 'No new software budget. Propose 3 fixes using only tools we already have: Excel, Microsoft Forms, and Power Automate.'"
+        },
+        {
+          "problem": "The average days reported by AI are slightly off from Excel.",
+          "likelyCause": "Chat models sometimes approximate date differences in their head instead of calculating row by row.",
+          "fix": "Add a simple =G2-D2 column in Excel for Total Days and paste that calculated column into chat."
+        },
+        {
+          "problem": "Stakeholders argue the 15-row sample isn't typical.",
+          "likelyCause": "Small samples can hit an unusual holiday or conference week.",
+          "fix": "Note the sample window openly ('15 October requests') and propose measuring the next 2 weeks as a low-risk pilot."
+        }
+      ],
+      "practiceFileIds": [
+        "purchase-request-timestamps"
+      ],
+      "exampleId": "process-improvement-example",
+      "capabilities": [
+        "chat-upload",
+        "spreadsheet-ai"
+      ]
+    },
+    {
+      "id": "office-potluck-invite",
+      "wave": 1,
+      "category": "office-events",
+      "icon": "party-popper",
+      "title": "Interactive Office Potluck & Holiday Party Invite",
+      "tagline": "Build a fun, high-contrast interactive potluck sign-up page or holiday invite with dietary tags, slot counters, and a real RSVP link.",
+      "deliverables": [
+        "Interactive HTML Invite",
+        "Potluck Slot & Dietary Cards",
+        "Teams / Email Announcement"
+      ],
+      "dataHabitBadge": "Calendar weekday check + structured dietary tags",
+      "safetyLevel": "green",
+      "timeEstimate": "20–35 min",
+      "bestFor": "Holiday parties, team potlucks, retirement socials, summer picnics, or office fundraisers.",
+      "story": {
+        "scenario": "The Social Committee's email thread for the Winter Potluck & Cozy Sweater Social is already 22 reply-alls deep, nobody knows if we have six desserts and zero main dishes, and someone accidentally wrote 'Wednesday, December 18, 2026' (when Dec 18 is actually a Friday!). You want a fun, welcoming interactive page and clear sign-up.",
+        "whyThisBeatsPlainChat": "Asking chat cold to 'make a holiday party page' misses the wrong weekday, dumps dishes into an unstructured text box without allergen tags, and forgets to tell coworkers where real sign-ups actually save.",
+        "whyPolishMatters": "Running Design & Story Critic makes sure the event date, time, location, and Sign-Up button pop in five seconds and stay legible on both laptops and phones."
+      },
+      "matchingSkillSlug": "interactive-event-builder",
+      "companionSkillSlugs": [
+        "design-story-critic",
+        "event-flyer-brief"
+      ],
+      "startInBaseChat": [
+        "Audit the committee's rough notes first: verify the date against a real calendar and list dish categories plus dietary tags.",
+        "Run the Interactive Potluck & Party Invite prompt in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas to build a festive, clickable HTML invite.",
+        "Connect your real Microsoft Form or shared signup link for team responses, test every button and link, and send the companion Teams blurb."
+      ],
+      "upgradeToCowork": [
+        "Pair interactive-event-builder SKILL.md with event-flyer-brief to generate the interactive HTML invite, printable 8.5x11 flyer brief, and Teams banner in one pass.",
+        "Run Design & Story Critic to check color contrast, mobile readability, and allergen card instructions.",
+        "Hook the Sign-Up button directly to your team's Microsoft Form or SharePoint List."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Verify the calendar date and structure your potluck slots",
+          "whatThisMeans": "Before designing anything festive, check the real calendar (committee chats get weekdays wrong all the time!) and organize dishes into clean categories and dietary tags instead of one messy text box.",
+          "howToDoIt": [
+            {
+              "action": "Download our fictional Winter Potluck & Social Notes below, or paste your own committee chat notes.",
+              "why": "Starting from realistic committee notes teaches you how to catch missing facts and date mistakes early."
+            },
+            {
+              "action": "Check December 18, 2026 on a real calendar right now (notice the notes said Wednesday, while Dec 18, 2026 is actually a Friday!).",
+              "why": "AI frequently repeats wrong weekdays unless you verify the calendar yourself first."
+            },
+            {
+              "action": "List your exact dish categories (Mains, Sides, Desserts, Drinks) and dietary tags (Vegetarian, Vegan, Gluten-Free, Nut-Free, Dairy-Free).",
+              "why": "Structured tags keep everyone included and stop three people from accidentally bringing the exact same thing."
+            }
+          ],
+          "whatYouShouldSee": "A verified fast-facts block (Friday, Dec 18, 2026) plus clear category slot targets and dietary labels.",
+          "showPracticeFiles": true,
+          "quickTip": "This is a Green-data, zero-stress workshop, making it a fun first interactive build to try with teammates who are new to AI."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Build the interactive invite right inside your AI chat tool",
+          "whatThisMeans": "You do not need a developer account to make a fun interactive page. Gemini Canvas, Claude Artifacts, and ChatGPT Canvas render a single-file HTML invite live right beside your chat.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Interactive Potluck & Party Invite Builder Prompt' below.",
+              "why": "The checklist builds in the calendar audit, live 'Slots Still Needed' counter, dietary filter buttons, and honest storage note automatically."
+            },
+            {
+              "action": "Open Gemini (Canvas), Claude (Artifacts), or ChatGPT (Canvas), paste the prompt and Riley's notes, and press Enter.",
+              "why": "Seeing the live page render right away lets you tweak colors, wording, or rules in two quick follow-up messages."
+            },
+            {
+              "action": "Confirm Step 1 caught the Friday, December 18 weekday fix before accepting the HTML preview.",
+              "why": "Fixing the date in the audit step guarantees the banner, schedule, and Teams blurb all match."
+            }
+          ],
+          "whatYouShouldSee": "A warm, high-contrast clickable party page with live dish counts, dietary filter buttons, White Elephant rules, and a companion Teams announcement.",
+          "showSkillPrompt": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Test the interactive preview and connect a real team sign-up link",
+          "whatThisMeans": "A standalone HTML preview saves test entries only in your own browser. Before sending an invite to 30 coworkers, make sure the main Sign-Up button points to a real shared form or sheet.",
+          "howToDoIt": [
+            {
+              "action": "Compare your invite layout against our Worked Example below.",
+              "why": "Checking against the example ensures key details stand out in five seconds without cluttered text."
+            },
+            {
+              "action": "Click every dietary filter pill and add one demo dish to test the 'Still Needed' counter, then refresh to see how browser-only preview storage behaves.",
+              "why": "Testing a reload yourself reinforces why real team sign-ups need a shared Microsoft Form, SharePoint List, or shared sheet."
+            },
+            {
+              "action": "Replace the demo RSVP link with your real team Microsoft Form or shared sign-up sheet URL (or pair it with a printable flyer QR code).",
+              "why": "Pointing the button to a real shared form ensures all 30 coworkers' dishes land in one live list."
+            }
+          ],
+          "whatYouShouldSee": "A fun, working interactive demo page whose real RSVP button opens your actual team sign-up form.",
+          "showWorkedExample": true,
+          "showCompanionSkills": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Check contrast, mobile layout, and send the invite",
+          "whatThisMeans": "Holiday graphics often sneak in low-contrast red-on-green text or tiny fonts that break on phones. Run a 60-second check before posting in Teams or email.",
+          "howToDoIt": [
+            {
+              "action": "Resize your preview window to phone width (or open the HTML file on your phone) and check that every heading and button is easy to tap.",
+              "why": "Half your coworkers will check the party details on their phone on the way to the grocery store."
+            },
+            {
+              "action": "Verify high contrast (dark text on a light warm background), clear allergen-card reminders, and welcoming wording for optional activities.",
+              "why": "Good contrast and inclusive notes make everyone feel comfortable joining."
+            },
+            {
+              "action": "Post the short 5-line Teams/email blurb along with your real RSVP link and alt text.",
+              "why": "Pairing a punchy short message with the real sign-up link keeps RSVPs out of reply-all email chains."
+            }
+          ],
+          "whatYouShouldSee": "An inviting, accessible party page and announcement ready to kick off a great office gathering.",
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [
+        "claude-artifacts-app",
+        "ms-designer-guide"
+      ],
+      "safetyCheck": "Confirm the date and weekday on a real calendar, point the real RSVP button to a shared Microsoft Form or sheet (not browser-only preview storage), and keep dietary/allergen notes clear.",
+      "troubleshooting": [
+        {
+          "problem": "Coworkers signed up on the standalone HTML page, but nobody else can see their dishes.",
+          "likelyCause": "A single-file HTML preview stores entries only in each person's own browser unless connected to a shared form or list.",
+          "fix": "Use the HTML page as an interactive invite/preview whose main 'Sign Up to Bring a Dish' button opens a shared Microsoft Form, SharePoint List, or shared spreadsheet."
+        },
+        {
+          "problem": "Holiday colors (like red text on green) are hard to read or look muddy when printed.",
+          "likelyCause": "Festive palettes often fail contrast checks, especially for color-blind readers or office printers.",
+          "fix": "Ask AI to switch to dark charcoal or deep evergreen text on a warm cream background, using festive reds/golds only for accents and badges."
+        },
+        {
+          "problem": "The invite still shows 'Wednesday, December 18' from the rough committee notes.",
+          "likelyCause": "AI trusted the pasted chat text without checking a calendar.",
+          "fix": "Always verify dates against a real calendar in Step 1 and tell AI explicitly: 'December 18, 2026 is a Friday; update every mention.'"
+        }
+      ],
+      "practiceFileIds": [
+        "holiday-potluck-notes"
+      ],
+      "exampleId": "office-potluck-invite-example",
+      "capabilities": [
+        "small-app",
         "image-flyer"
       ]
     }

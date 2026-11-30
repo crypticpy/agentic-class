@@ -289,15 +289,16 @@ export function HomeHub({ data }: HomeHubProps) {
                   <div>
                     <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
                       <Hammer className="h-3.5 w-3.5" />
-                      <span>Desk Shortcut · 4 Walkthroughs</span>
+                      <span>Use Case Catalog · {data.recipes.length} Workshops</span>
                     </p>
                     <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
                       Everyday Work Recipes
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                      Need a deliverable right now? Copy-and-go step-by-step
-                      walkthroughs for a mini-app plan, KPI dashboard, training
-                      handout, or event flyer, with safe practice files included.
+                      Need a deliverable right now? Browse step-by-step office
+                      workshops for dashboards, budgets, surveys, trackers,
+                      training packs, and flyers, with safe practice files
+                      included.
                     </p>
                   </div>
                   <Link

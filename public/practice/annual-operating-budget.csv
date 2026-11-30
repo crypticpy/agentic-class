@@ -1,0 +1,17 @@
+Line_ID,Category,Line_Item,FY26_Actual,FY27_Known_Change,Expense_Type,Notes
+BUD-01,Staffing & Training,Seasonal Part-Time Coverage,42000,2100,Recurring,5% planned wage adjustment
+BUD-02,Staffing & Training,Staff Certification & Workshops,6400,0,Recurring,Annual safety and software renewals
+BUD-03,Staffing & Training,New-Hire Onboarding Materials,1800,0,Recurring,Printed handbooks and badges
+BUD-04,Software & Tools,Core Scheduling & Booking Platform,12600,TBD,Recurring,Vendor renewal quote due next Friday
+BUD-05,Software & Tools,Team Design & Flyer Subscriptions,2400,240,Recurring,10% list price increase announced
+BUD-06,Software & Tools,Survey & Forms License,1500,0,Recurring,Locked through FY28
+BUD-07,Software & Tools,Backup Cloud Storage,960,0,Recurring,Standard annual tier
+BUD-08,Supplies & Equipment,Front-Desk Office Supplies,5200,260,Recurring,5% vendor catalog increase
+BUD-09,Supplies & Equipment,AV & Projector Maintenance,3100,0,Recurring,Bulbs and cables
+BUD-10,Supplies & Equipment,Breakroom Furniture Replacement,14500,0,One-Time,Completed in FY26; do not carry forward
+BUD-11,Supplies & Equipment,Replacement Staff Laptops (3 units),4800,0,Recurring,Annual 3-year refresh cycle
+BUD-12,Supplies & Equipment,Signage & Printed Wayfinding,"$4,200",0,Recurring,Formatted as text with dollar sign and comma
+BUD-13,Events & Outreach,Quarterly Staff Lunch & Learns,3600,0,Recurring,4 sessions per year at $900
+BUD-14,Events & Outreach,Annual Open House & Expo,7200,360,Recurring,5% catering increase
+BUD-15,Events & Outreach,Volunteer Appreciation Reception,2900,0,Recurring,Annual fall recognition event
+BUD-16,Events & Outreach,Printed Flyers & Community Mailers,3840,-400,Recurring,Shifting part of mailings to digital

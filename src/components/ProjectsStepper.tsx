@@ -62,6 +62,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
       {({ openTranslator }) => (
         <div>
           <WorkRecipes
+            categories={data.workshopCategories}
             recipes={data.recipes}
             resources={data.resources}
             skills={data.skills}

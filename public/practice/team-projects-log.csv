@@ -1,0 +1,15 @@
+Project_ID,Project_Name,Owner,Status,Next_Milestone,Milestone_Due,Last_Updated,Blocker_Or_Note
+PRJ-01,Q4 Website FAQ Refresh,Maya Patel,On Track,Publish updated FAQ draft,2026-12-12,2026-11-26,Waiting on 2 final screenshots from support
+PRJ-02,Front-Desk Equipment Sign-Out Pilot,Devon Brooks,on-track,Demo 3-screen prototype to team,2026-12-08,2026-11-28,Using made-up sample data only
+PRJ-03,Annual Safety Policy Update,Elena Ruiz,At Risk,Legal review sign-off,2026-12-05,2026-11-24,Reviewer out sick this week
+PRJ-04,Shared Drive Folder Cleanup,,Blocked,Archive 2023 project folders,2026-12-15,2026-11-04,No owner assigned since Chris moved teams
+PRJ-05,New-Hire Onboarding Checklist,Samira Chen,Green,Send draft to managers,2026-12-10,2026-11-25,On schedule
+PRJ-06,Vendor Invoice Template Redesign,Marcus Bell,On Track,Pilot new PDF form,2026-11-18,2026-11-02,Past due milestone still marked On Track
+PRJ-07,Staff Commute Survey Rollout,Jordan Lee,On Track,Present summary to leadership,2026-12-14,2026-11-29,Cleaning small-group totals now
+PRJ-08,Conference Room AV Upgrade,Alex Morgan,AT RISK,Confirm electrical outlet quote,2026-12-20,2026-11-21,Waiting on facilities quote
+PRJ-09,Monthly KPI Scorecard Automation,Priya Nair,On Track,Verify Nov SUM formulas,2026-12-09,2026-11-27,Working on text-as-number fix
+PRJ-10,Volunteer Handbook Print Run,Taylor Kim,kinda behind,Send print-ready PDF to vendor,2026-12-06,2026-11-10,Waiting on updated cover photo
+PRJ-11,Winter Potluck & Social Planning,Riley Park,On Track,Send interactive RSVP invite,2026-12-04,2026-11-29,Dietary tags confirmed
+PRJ-12,Legacy Archive Digitization,,Not Started,Pick first 2 filing cabinets,2026-12-30,2026-10-28,Needs owner and scanner access
+PRJ-13,Customer Intake Form Simplification,Noah Alvarez,Blocked,IT approval on Microsoft Form fields,2026-12-11,2026-11-26,Ticket #4812 pending IT review
+PRJ-14,Q1 Budget Scenario Modeling,Hannah Cho,,Lock FY27 assumptions tab,2026-12-16,2026-11-28,Status left blank; awaiting scheduling quote

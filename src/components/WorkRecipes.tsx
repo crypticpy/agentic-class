@@ -1,30 +1,35 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
   BarChart3,
   BookOpen,
+  Briefcase,
+  Calculator,
   Check,
   Clock,
   Copy,
   Download,
   ExternalLink,
   FileText,
+  GitMerge,
+  Kanban,
   LayoutGrid,
   LifeBuoy,
   Megaphone,
+  PartyPopper,
+  PieChart,
   Play,
+  Search,
   ShieldAlert,
+  ShieldCheck,
   Sparkles,
   Wrench,
+  X,
 } from "lucide-react";
-import {
-  RECIPE_STORIES,
-  RECIPE_WALKTHROUGHS,
-} from "@data/recipe-walkthroughs";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import { copyText } from "@/lib/clipboard";
 import type {
@@ -35,6 +40,7 @@ import type {
   ResourceItem,
   SkillAsset,
   WorkedExample,
+  WorkshopCategory,
 } from "@/lib/types";
 import { ResourceRowMedia } from "./video";
 import {
@@ -46,6 +52,7 @@ import {
 import { PlatformHelp } from "./PlatformHelp";
 
 interface WorkRecipesProps {
+  categories: WorkshopCategory[];
   recipes: RecipeItem[];
   resources: ResourceItem[];
   skills: SkillAsset[];
@@ -67,14 +74,30 @@ interface WorkRecipesProps {
   ) => void;
 }
 
-const RECIPE_ICONS: Record<string, typeof LayoutGrid> = {
-  "mini-app": LayoutGrid,
-  dashboard: BarChart3,
-  training: BookOpen,
-  "event-flyer": Megaphone,
+const ICON_MAP: Record<string, typeof LayoutGrid> = {
+  "layout-grid": LayoutGrid,
+  "bar-chart": BarChart3,
+  "book-open": BookOpen,
+  megaphone: Megaphone,
+  "pie-chart": PieChart,
+  calculator: Calculator,
+  briefcase: Briefcase,
+  kanban: Kanban,
+  "git-merge": GitMerge,
+  "party-popper": PartyPopper,
 };
 
+const DATA_HYGIENE_RULES = [
+  "Keep your raw export untouched in a separate tab or folder.",
+  "Scrub names, emails, and IDs before using external or free tools.",
+  "Suppress survey subgroups with fewer than 5 responses (n < 5).",
+  "Check row counts, duplicates, blank cells, and text-as-numbers first.",
+  "Verify at least one total, formula, or 10-row sample by hand.",
+  "Separate fixed actuals from editable assumptions in every estimate.",
+];
+
 export function WorkRecipes({
+  categories,
   recipes,
   resources,
   skills,
@@ -96,6 +119,8 @@ export function WorkRecipes({
       ? "cowork"
       : "base";
 
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [modeOverrides, setModeOverrides] = useState<
     Record<string, "base" | "cowork">
   >({});
@@ -109,6 +134,41 @@ export function WorkRecipes({
     Record<string, "trouble" | "example" | undefined>
   >({});
   const didMountRef = useRef(false);
+
+  const categoryMap = useMemo(
+    () => new Map(categories.map((c) => [c.id, c])),
+    [categories]
+  );
+
+  const populatedCategories = useMemo(
+    () =>
+      categories.filter((cat) =>
+        recipes.some((r) => r.category === cat.id)
+      ),
+    [categories, recipes]
+  );
+
+  const filteredRecipes = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return recipes.filter((r) => {
+      if (selectedCategory !== "all" && r.category !== selectedCategory) {
+        return false;
+      }
+      if (!q) return true;
+      const catLabel = categoryMap.get(r.category)?.label ?? "";
+      const haystack = [
+        r.title,
+        r.tagline,
+        r.bestFor,
+        r.dataHabitBadge,
+        catLabel,
+        ...r.deliverables,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [recipes, selectedCategory, searchQuery, categoryMap]);
 
   // Post-render scroll-to-top fix for recipe walkthrough navigation
   useEffect(() => {
@@ -162,12 +222,13 @@ export function WorkRecipes({
   // FOCUSED HAND-HOLDING WALKTHROUGH VIEW
   if (activeWalkthroughId) {
     const recipe = recipes.find((r) => r.id === activeWalkthroughId);
-    const guidedSteps = RECIPE_WALKTHROUGHS[activeWalkthroughId] ?? [];
+    const guidedSteps = recipe?.walkthroughSteps ?? [];
     const currentStep = guidedSteps[walkthroughStepIdx];
 
     if (recipe && currentStep) {
-      const Icon = RECIPE_ICONS[recipe.id] ?? LayoutGrid;
-      const recipeStory = RECIPE_STORIES[recipe.id];
+      const Icon = (recipe.icon && ICON_MAP[recipe.icon]) || LayoutGrid;
+      const recipeStory = recipe.story;
+      const categoryLabel = categoryMap.get(recipe.category)?.label;
       const matchingSkill = skillMap.get(recipe.matchingSkillSlug);
       const recipePracticeFiles = (recipe.practiceFileIds ?? [])
         .map((id) => practiceMap.get(id))
@@ -196,7 +257,7 @@ export function WorkRecipes({
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                <span>All 4 recipes</span>
+                <span>All {recipes.length} workshops</span>
               </button>
 
               <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-secondary)]">
@@ -219,11 +280,14 @@ export function WorkRecipes({
                 </span>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal)]">
-                    Guided Walkthrough
+                    {categoryLabel ? `${categoryLabel} · ` : ""}4-Step Workshop
                   </p>
                   <h2 className="text-2xl font-semibold text-[var(--ink-primary)]">
                     {recipe.title}
                   </h2>
+                  <p className="mt-0.5 text-xs font-medium text-[var(--accent-teal-dark)]">
+                    Data &amp; verification habit: {recipe.dataHabitBadge}
+                  </p>
                 </div>
               </div>
 
@@ -642,7 +706,7 @@ export function WorkRecipes({
     }
   }
 
-  // OVERVIEW GRID OF ALL 4 RECIPES
+  // OVERVIEW CATALOG OF ALL WORKSHOPS (DATA-DRIVEN CATEGORIES + SEARCH)
   return (
     <section
       id="recipes"
@@ -652,16 +716,16 @@ export function WorkRecipes({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-              Desk Shortcuts · Everyday Work Recipes
+              Use Case Catalog · {recipes.length} Everyday Office Workshops
             </p>
             <h1 className="mt-2 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-              Four Everyday Work Recipes
+              Work Recipes &amp; Use Case Catalog
             </h1>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
-              Never built one of these before? Click{" "}
-              <strong>Walk me through this step-by-step</strong> on any card to
-              follow along one screen at a time with sample files, copyable
-              prompts, and finished examples right where you need them.
+              Pick a real office job below. Every workshop walks you through 4
+              focused steps with a safe practice file, a copyable checklist, a
+              finished example, and one practical data-handling habit so you
+              never blindly trust raw AI output.
             </p>
           </div>
           <button
@@ -673,10 +737,134 @@ export function WorkRecipes({
           </button>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          {recipes.map((recipe) => {
+        {/* Compact 6 Data-Handling Rules Strip (Always Visible) */}
+        <div className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+              <ShieldCheck className="h-4 w-4 text-[var(--accent-teal)]" />
+              <span>6 Data-Handling Habits Used Across Every Workshop</span>
+            </p>
+            <span className="text-xs text-[var(--ink-muted)]">
+              Never dump raw files into AI without a quick check first
+            </span>
+          </div>
+          <ul className="mt-3 grid gap-2 text-xs text-[var(--ink-secondary)] sm:grid-cols-2 lg:grid-cols-3">
+            {DATA_HYGIENE_RULES.map((rule, idx) => (
+              <li
+                key={rule}
+                className="flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2"
+              >
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--bg-sage-tint)] text-[10px] font-bold text-[var(--accent-teal-dark)]">
+                  {idx + 1}
+                </span>
+                <span className="leading-snug text-[var(--ink-primary)]">
+                  {rule}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Extensible Category Filter Pills + Keyword Search */}
+        <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div
+            role="tablist"
+            onKeyDown={onTabListKeyDown}
+            aria-label="Filter workshops by category"
+            className="flex flex-wrap gap-1.5"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === "all"}
+              tabIndex={selectedCategory === "all" ? 0 : -1}
+              onClick={() => setSelectedCategory("all")}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                selectedCategory === "all"
+                  ? "bg-[var(--ink-primary)] text-white"
+                  : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              All ({recipes.length})
+            </button>
+            {populatedCategories.map((cat) => {
+              const count = recipes.filter((r) => r.category === cat.id).length;
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    active
+                      ? "bg-[var(--accent-teal)] text-white"
+                      : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  {cat.label} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full lg:w-72">
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search budgets, surveys, trackers..."
+              aria-label="Search workshops"
+              className="w-full rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] py-1.5 pr-8 pl-9 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-teal)] focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {selectedCategory !== "all" && categoryMap.get(selectedCategory) && (
+          <p className="mt-2.5 text-xs text-[var(--ink-muted)]">
+            {categoryMap.get(selectedCategory)?.summary}
+          </p>
+        )}
+
+        {filteredRecipes.length === 0 ? (
+          <div className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center">
+            <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+              No workshops match &ldquo;{searchQuery}&rdquo;
+            </p>
+            <p className="mt-1 text-xs text-[var(--ink-muted)]">
+              Try clearing your search or switching back to All categories.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedCategory("all");
+              }}
+              className="mt-4 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white"
+            >
+              Show all {recipes.length} workshops
+            </button>
+          </div>
+        ) : (
+        <div className="mt-7 grid gap-6 lg:grid-cols-2">
+          {filteredRecipes.map((recipe) => {
             const mode = modeOverrides[recipe.id] ?? defaultMode;
-            const Icon = RECIPE_ICONS[recipe.id] ?? LayoutGrid;
+            const Icon = (recipe.icon && ICON_MAP[recipe.icon]) || LayoutGrid;
+            const categoryLabel =
+              categoryMap.get(recipe.category)?.label ?? recipe.category;
             const matchingSkill = skillMap.get(recipe.matchingSkillSlug);
             const featuredVideos = recipe.featuredResourceIds
               .map((id) => resourceMap.get(id))
@@ -693,8 +881,7 @@ export function WorkRecipes({
               : undefined;
             const troubleshooting = recipe.troubleshooting ?? [];
             const openExtra = openExtras[recipe.id];
-            const walkthroughCount =
-              RECIPE_WALKTHROUGHS[recipe.id]?.length ?? 4;
+            const walkthroughCount = recipe.walkthroughSteps.length;
 
             return (
               <article
@@ -703,30 +890,70 @@ export function WorkRecipes({
                 className="editorial-card flex scroll-mt-28 flex-col justify-between p-6"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta)]">
-                        <Icon className="h-5 w-5" />
+                  {/* Category + Safety + Time Strip */}
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[var(--accent-terracotta-dark)]">
+                        {categoryLabel}
                       </span>
-                      <div>
-                        <h3 className="text-2xl font-semibold text-[var(--ink-primary)]">
-                          {recipe.title}
-                        </h3>
-                        <p className="text-xs text-[var(--ink-muted)]">
-                          Best for: {recipe.bestFor}
-                        </p>
-                      </div>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 ${
+                          recipe.safetyLevel === "green"
+                            ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                            : "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)]"
+                        }`}
+                      >
+                        {recipe.safetyLevel === "green"
+                          ? "Green data practice"
+                          : "Yellow work tool"}
+                      </span>
                     </div>
-
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-teal-dark)]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[var(--accent-teal-dark)]">
                       <Clock className="h-3 w-3" />
                       {recipe.timeEstimate}
                     </span>
                   </div>
 
+                  <div className="flex items-start gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta)]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-semibold leading-snug text-[var(--ink-primary)] sm:text-2xl">
+                        {recipe.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                        Best for: {recipe.bestFor}
+                      </p>
+                    </div>
+                  </div>
+
                   <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {recipe.tagline}
                   </p>
+
+                  {/* Deliverables + Data Best Practice Callout */}
+                  <div className="mt-3 space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-semibold text-[var(--ink-muted)]">
+                        You build:
+                      </span>
+                      {recipe.deliverables.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-primary)]"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="text-[11px] text-[var(--ink-secondary)]">
+                      <strong className="font-semibold text-[var(--accent-teal-dark)]">
+                        Data habit:
+                      </strong>{" "}
+                      {recipe.dataHabitBadge}
+                    </p>
+                  </div>
 
                   {/* Primary Hand-Holding Walkthrough Launcher */}
                   <button
@@ -1042,6 +1269,7 @@ export function WorkRecipes({
             );
           })}
         </div>
+        )}
       </div>
     </section>
   );

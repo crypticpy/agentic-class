@@ -1,0 +1,23 @@
+ANSWER KEY: annual-operating-budget.csv (Fictional Practice Data)
+Try auditing the budget sheet yourself first, then verify your numbers here!
+
+1. THREE PLANTED BUDGET TRAPS TO CATCH FIRST
+- Text-formatted number (BUD-12): Signage & Printed Wayfinding is typed as "$4,200" (text). In raw Excel, plain =SUM() may skip it unless converted to a real number.
+- One-time expense (BUD-10): Breakroom Furniture Replacement ($14,500) was a one-time FY26 project. Do NOT carry it forward automatically into the FY27 recurring baseline.
+- Open TBD vendor renewal (BUD-04): Core Scheduling & Booking Platform ($12,600 in FY26) has "TBD" in FY27_Known_Change. Flag it as an open assumption (do not quietly treat TBD as $0).
+
+2. VERIFIED BASELINE TOTALS
+- FY26 Actual Grand Total (all 16 lines, after fixing "$4,200"): $117,000
+  * Staffing & Training:  $50,200
+  * Software & Tools:     $17,460
+  * Supplies & Equipment: $31,800 (includes $14,500 one-time furniture)
+  * Events & Outreach:    $17,540
+- FY26 Recurring Baseline (excluding $14,500 one-time furniture): $102,500
+- FY27 Known Net Changes (excluding BUD-04 TBD): +$2,560
+  (+2,100 wages + 240 design software + 260 office supplies + 360 open house - 400 mailers)
+- FY27 Confirmed Baseline (before BUD-04 scheduling renewal): $105,060
+
+3. EXAMPLE 3-SCENARIO ASSUMPTION CHECK (ILLUSTRATIVE)
+- Lean Scenario (assume +5% scheduling renewal = +$630, defer 1 laptop = -$1,600, trim 1 lunch & learn = -$900): $103,190
+- Current Service Scenario (assume +8% scheduling renewal = +$1,008): $106,068
+- Growth Scenario (assume +8% scheduling renewal = +$1,008, add $3,000 staff AI training + $2,500 second quiet-booth kit): $111,568

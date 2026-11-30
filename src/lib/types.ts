@@ -30,12 +30,52 @@ export interface ResourceItem {
   lastVerified?: string;
 }
 
+export interface WorkshopCategory {
+  id: string;
+  label: string;
+  summary: string;
+  order: number;
+}
+
+export interface RecipeStoryIntro {
+  scenario: string;
+  whyThisBeatsPlainChat: string;
+  whyPolishMatters: string;
+}
+
+export interface RecipeMicroStep {
+  action: string;
+  why: string;
+}
+
+export interface RecipeWalkthroughStep {
+  stepNumber: number;
+  title: string;
+  whatThisMeans: string;
+  howToDoIt: RecipeMicroStep[];
+  whatYouShouldSee: string;
+  showPracticeFiles?: boolean;
+  showSkillPrompt?: boolean;
+  showWorkedExample?: boolean;
+  showCompanionSkills?: boolean;
+  showSafetyAndFixes?: boolean;
+  quickTip?: string;
+}
+
 export interface RecipeItem {
   id: string;
+  wave: number;
+  category: string;
+  icon?: string;
   title: string;
   tagline: string;
+  deliverables: string[];
+  dataHabitBadge: string;
+  safetyLevel: "green" | "yellow";
   timeEstimate: string;
   bestFor: string;
+  story: RecipeStoryIntro;
+  walkthroughSteps: RecipeWalkthroughStep[];
   matchingSkillSlug: string;
   companionSkillSlugs: string[];
   startInBaseChat: string[];

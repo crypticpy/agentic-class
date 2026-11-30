@@ -48,6 +48,62 @@
       "label": "A Prompt That Worked",
       "kind": "Text",
       "description": "A reused prompt to turn into your first Saved Checklist."
+    },
+    {
+      "id": "staff-commute-survey",
+      "file": "/practice/staff-commute-survey.csv",
+      "label": "Staff Commute & Schedule Survey",
+      "kind": "CSV",
+      "description": "34 rows of fictional survey data with 1 small subgroup (n=3), 1 duplicate, 1 extreme outlier, and 2 blanks."
+    },
+    {
+      "id": "staff-commute-survey-answer-key",
+      "file": "/practice/staff-commute-survey-answer-key.txt",
+      "label": "Survey Answer Key",
+      "kind": "Text",
+      "description": "Verified medians, means, suppressed subgroup check, and theme counts to compare against your analysis."
+    },
+    {
+      "id": "annual-operating-budget",
+      "file": "/practice/annual-operating-budget.csv",
+      "label": "Annual Operating Budget Sheet",
+      "kind": "CSV",
+      "description": "16 fictional budget lines with a one-time FY26 expense, a TBD vendor renewal, and a text-formatted dollar amount."
+    },
+    {
+      "id": "annual-operating-budget-answer-key",
+      "file": "/practice/annual-operating-budget-answer-key.txt",
+      "label": "Budget Answer Key",
+      "kind": "Text",
+      "description": "Exact FY26 total, recurring FY27 baseline, and example 3-scenario numbers to verify your spreadsheet."
+    },
+    {
+      "id": "equipment-replacement-notes",
+      "file": "/practice/equipment-replacement-notes.txt",
+      "label": "Printer Replacement Notes & Quotes",
+      "kind": "Text",
+      "description": "Messy rough notes, repair invoices, downtime estimates, and two vendor quotes with missing line items."
+    },
+    {
+      "id": "team-projects-log",
+      "file": "/practice/team-projects-log.csv",
+      "label": "Team Projects Status Log",
+      "kind": "CSV",
+      "description": "14 fictional office projects with inconsistent status words, missing owners, stale updates, and a past-due milestone."
+    },
+    {
+      "id": "purchase-request-timestamps",
+      "file": "/practice/purchase-request-timestamps.csv",
+      "label": "Purchase Request Timestamps",
+      "kind": "CSV",
+      "description": "15 fictional purchase requests showing approval wait times, rework counts, and real delay reasons."
+    },
+    {
+      "id": "holiday-potluck-notes",
+      "file": "/practice/holiday-potluck-notes.txt",
+      "label": "Winter Potluck & Social Notes",
+      "kind": "Text",
+      "description": "Committee chat notes with a mismatched weekday trap, potluck slots, dietary tags, and white-elephant rules."
     }
   ]
 }
