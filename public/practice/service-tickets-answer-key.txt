@@ -1,0 +1,22 @@
+ANSWER KEY: monthly-service-tickets.csv (Fictional Practice Data)
+Try auditing the 2026 monthly ticket export yourself first, then compare here!
+
+1. THREE PLANTED DATA & TREND TRAPS TO CATCH FIRST
+- Missing month row (Facilities & Badges, 2026-07): July 2026 is completely missing for Facilities & Badges (only 11 rows instead of 12). Flag it as [Missing Month: Confirm with Facilities] rather than treating July as 0 or inventing a number.
+- Duplicate export row (Software Access, 2026-09, raw row 28): September 2026 for Software Access appears twice identically (31 tickets, 11.4 avg hours). Raw sum is 1,588 tickets across 36 rows; clean unique sum is 1,557 tickets across 35 rows!
+- Seasonal spike vs. real sustained growth:
+  * Facilities & Badges jumps to 68 tickets in August 2026 (median is 27.0) and drops straight back to 31 in September. That is a 1-month seasonal peak (fall badge/room setup), NOT a permanent staffing crisis.
+  * Password & Login edged up slowly in Q1 (42 -> 44 -> 45) and then accelerated sharply starting in April 2026 (Q1 avg = 43.7/mo -> Q4 avg = 95.0/mo, a +117.6% sustained climb, while resolution hours rose from 4.0h-4.2h in Q1 to 7.0h in Dec). That is the real structural trend to investigate!
+
+2. VERIFIED CLEAN CATEGORY TOTALS (35 UNIQUE ROWS, 1,557 TOTAL TICKETS)
+- Password & Login (12 months): Total = 852 | Mean = 71.0/mo | Median = 73.5/mo | Range = 42 to 99 | Resolution = 4.0h to 7.0h
+- Software Access (12 months, after removing duplicate 2026-09): Total = 369 | Mean = 30.8/mo | Median = 30.5/mo | Range = 28 to 34 | Resolution = 10.8h to 11.8h (steady baseline)
+- Facilities & Badges (11 reported months; July missing): Total = 336 | Mean = 30.5/mo | Median = 27.0/mo | Range = 24 to 68 (Aug spike)
+
+3. CLEAN EXCEL CHECK FORMULAS (AFTER REMOVING DUPLICATE ROW 28)
+- Category count check (spot missing months): =COUNTIF(B2:B36, "Facilities & Badges") -> returns 11 (should be 12!)
+- Category total: =SUMIF(B2:B36, "Password & Login", C2:C36) -> returns 852
+- Clean grand total: =SUM(C2:C36) -> returns 1,557
+- Q1 vs. Q4 Password & Login monthly average (post-duplicate removal):
+  * Q1 (Jan, Feb, Mar): =AVERAGE(C3,C6,C9) -> returns 43.7
+  * Q4 (Oct, Nov, Dec): =AVERAGE(C29,C32,C35) -> returns 95.0

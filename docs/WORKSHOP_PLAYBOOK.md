@@ -10,19 +10,19 @@ Our goal is simple: every workshop drops into the exact same templated data stru
 
 Categories live in data (not hardcoded in React components or fixed TypeScript unions), so we can add new categories anytime as the catalog grows across Wave 1, Wave 2, and beyond without rewriting UI code.
 
-### Starter Categories (Wave 0 + Wave 1)
+### Active Categories (Wave 0 + Wave 1 + Wave 2)
 | Category ID | Display Label | What Lives Here |
 | --- | --- | --- |
 | `data-budgets` | Budgets & Spreadsheets | Scorecards, dashboards, budget planning, sheet reconciliation, anomaly checks |
-| `surveys-pitches` | Surveys & Executive Pitches | Survey analysis, interactive result webpages, open-ended feedback, business cases |
-| `projects-ops` | Projects & Operations | Lightweight PMO trackers, process mapping, charters, internal mini-apps |
+| `surveys-pitches` | Surveys & Executive Pitches | Survey analysis, interactive result webpages, open-ended feedback, business cases, vendor comparisons |
+| `projects-ops` | Projects & Operations | Lightweight PMO trackers, process mapping, charters & RACI, internal mini-apps |
 | `training-hubs` | Training & Mini-Sites | SOP job aids, quizzes, new-hire onboarding hubs, "which form?" decision helpers |
-| `office-events` | Office & Events | Event flyers, potluck sign-up pages, interactive holiday invites, team newsletters |
+| `meetings-comms` | Meetings & Team Updates | Action and decision logs, monthly team newsletters, and verified office spotlights |
+| `office-events` | Office & Events | Event flyers, potluck sign-up pages, interactive holiday invites, team socials |
 
 ### Future Categories We Can Add Easily Later
 When a cluster of 2 to 3 workshops forms around a new theme, add one entry to the categories list in data and it automatically appears in the filter bar and validator:
 - `writing-comms` (**Writing & Executive Comms**): Policy summaries, difficult emails, board memos, talking points
-- `meetings-notes` (**Meetings & Action Tracking**): Agendas, decision logs, follow-up trackers, pre-reads
 - `vendors-procurement` (**Vendors & Procurement**): RFP scoring matrices, quote comparisons, contract checklists
 - `people-hiring` (**HR & Team Onboarding**): Interview rubrics, role descriptions, 30-60-90 day plans
 - `service-intake` (**Customer & Front-Desk Service**): FAQ helpers, intake triage, response templates
@@ -51,7 +51,7 @@ People should never dump a raw spreadsheet or survey straight into AI and trust 
 Every workshop follows the exact same two-level UI pattern already proven on `/projects`:
 
 ### Level A: Catalog Card (Scannable Browse View)
-- **Category badge** (one of the 5 categories above)
+- **Category badge** (one of the 6 active categories above)
 - **Safety badge** (`Green: Safe Anywhere` or `Yellow: Approved Work Tool`)
 - **Action-oriented title** phrased around what the user wants to make (for example, *"Turn Survey Data Into a Deck + Interactive Webpage"*)
 - **1-line tagline** describing the concrete outcome
@@ -261,20 +261,20 @@ Built first and audited by our 3-panel adversarial review (E-Learning Coach, Dat
 
 ---
 
-### Wave 2 (Recorded Backlog for After Wave 1 Lessons Learned)
-These ideas are parked here intentionally so Wave 1 stays sharp and testable. We will refine and prioritize them based on what we learn building Wave 1:
+### Wave 2 (Built, Adversarially Reviewed & Refined)
+All 9 Wave 2 workshops built using the hardened Wave 1 template, Step 1 STOP gates, verified Python datasets, and extensible `meetings-comms` category, then audited by our 3-panel adversarial review and refined:
 
-| Category | Working Title | Deliverables | Core Data-Handling Habit |
-| --- | --- | --- | --- |
-| `data-budgets` | **Reconcile Two Messy Spreadsheets** | Clean merged table + mismatch exception log | Key normalization, `rows in = rows out + exceptions` audit |
-| `surveys-pitches` | **Summarize 100 Open-Ended Comments Fairly** | Theme count table + top wins/issues + cited quotes | Random 10-row coding audit so loud outliers do not skew results |
-| `projects-ops` | **Compare Vendor Quotes or RFP Proposals Side by Side** | Weighted scoring matrix + vendor follow-up questions | Page/section citation per cell; flag missing costs as `[Not Stated]`, never `$0` |
-| `projects-ops` | **Turn Messy Meeting Notes Into an Action & Decision Log** | Decisions, Owner+Due Date actions, Parking Lot | Confirming owners & flagging unverified commitments before sending |
-| `training-hubs` | **Build a Mini Team Training Website / New-Hire Hub** | Multi-tab interactive single-file HTML onboarding site | Approved-source grounding + "Last Verified Date" & owner stamp |
-| `training-hubs` | **Create a "Which Form / Which Process?" Decision Helper** | Clickable 3-question interactive router | Truth-table edge-case audit before generating the interactive page |
-| `office-events` | **Create a Monthly Team Newsletter or Win Spotlight** | Scannable 2-minute newsletter template | Fact-checking names, titles, and dates against an official roster |
-| `data-budgets` | **Spot Anomalies & Trends in Monthly Service Tickets** | Category trend chart + outlier investigation list | Separating seasonal spikes from real volume growth; checking missing dates |
-| `projects-ops` | **Draft a Clear Project Charter & RACI Handoff** | 1-page charter + Responsible/Accountable table | Verifying single-owner accountability (no shared "everyone owns it" rows) |
+| # | ID | Category | Workshop Title | Deliverables | Core Data-Handling Habit | Paired Skill |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `reconcile-spreadsheets` | `data-budgets` | **Reconcile Two Messy Spreadsheets** | Clean merged summary + mismatch exception log + Excel `XLOOKUP` formulas | Key normalization, `rows in = rows matched + exceptions` audit | `spreadsheet-reconciler` |
+| 2 | `service-ticket-trends` | `data-budgets` | **Spot Anomalies & Trends in Monthly Service Tickets** | Clean category trend table + anomaly investigation list + short brief | Separating seasonal spikes from sustained growth; missing-month & duplicate checks | `ticket-anomaly-analyzer` |
+| 3 | `open-ended-feedback` | `surveys-pitches` | **Summarize Open-Ended Comments Fairly** | Theme count table + top wins/issues + 10-row audit sheet | Random 10-row coding audit + verbatim quote check + resisting loud outliers | `comment-theme-coder` |
+| 4 | `vendor-quote-comparison` | `surveys-pitches` | **Compare Vendor Quotes & Proposals Side by Side** | Cited comparison table + weighted scoring matrix + vendor question email | Multi-year normalization, section citation per cell, `[Not Stated]` never `$0` | `vendor-quote-evaluator` |
+| 5 | `project-charter-raci` | `projects-ops` | **Draft a Clear Project Charter & RACI Handoff** | 1-page charter + single-owner RACI table + 5-line kickoff email | Strictly one Accountable (`A`) owner per row + real-calendar & v1 scope lock | `charter-raci-builder` |
+| 6 | `meeting-action-log` | `meetings-comms` | **Turn Messy Meeting Notes Into an Action & Decision Log** | Confirmed decisions list + owner/date action table + recap post | Separating decisions from brainstorms + flagging absent-teammate commitments | `meeting-action-extractor` |
+| 7 | `team-newsletter` | `meetings-comms` | **Create a Monthly Team Newsletter or Win Spotlight** | Verified 2-minute newsletter + roster/date audit + 3-line Teams teaser | Cross-checking names/titles against official roster + stripping leaked notes | `team-newsletter-builder` |
+| 8 | `new-hire-onboarding-hub` | `training-hubs` | **Build a Mini Team Training Website / New-Hire Hub** | 4-tab interactive HTML hub + SOP grounding audit + maintenance plan | Source-locked SOP facts + Owner & Last Verified freshness stamp | `onboarding-hub-builder` |
+| 9 | `decision-helper-router` | `training-hubs` | **Create a "Which Form / Which Process?" Decision Helper** | Audited Truth Table + 3-click HTML router + 5-scenario test script | Complete Truth Table & boundary edge-case audit before generating code | `decision-router-builder` |
 
 ---
 

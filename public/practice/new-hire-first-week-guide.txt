@@ -1,0 +1,25 @@
+TEAM NEW-HIRE FIRST-WEEK GUIDE (APPROVED SOP #ONB-04)
+Effective Date: January 1, 2027 | Document Owner: Samira Chen (HR & Onboarding Partner)
+Next Scheduled Review: July 1, 2027 | Fictional Practice Data
+
+SECTION 1: DAY 1 ESSENTIALS (FIRST MORNING)
+1.1 Badge & Building Access: Check in at the 1st Floor Security Desk at 8:45 AM with photo ID to pick up your building badge.
+1.2 Laptop & Microsoft 365 Setup: IT Support (helpdesk@example.org, ext. 4100) meets new hires at 9:30 AM in Room 204 to configure Microsoft 365, Teams, and multi-factor authentication (MFA).
+1.3 Welcome Coffee & Buddy Intro: Meet your assigned team buddy at 11:00 AM in the 2nd Floor Commons Room for a quick floor tour (restrooms, quiet call pods, printer station, supply closet).
+
+SECTION 2: WEEK 1 CHECKLIST (DAYS 2 TO 5)
+2.1 Mandatory Safety & Privacy Training: Complete the 20-minute Workplace Safety & Data Privacy module inside the Learning Portal by Friday at 4:00 PM.
+2.2 Team Calendar & Huddle Rhythm: Accept invites for the Monday 9:15 AM Operations Standup and Thursday 2:00 PM Department Check-In.
+2.3 First 1-on-1 with Manager: Review your 30-day starter goals and confirm who approves your timecards and supply requests.
+
+SECTION 3: EVERYDAY TOOLS & LINKS
+3.1 Microsoft Teams: Primary channel for daily team chat (#ops-general, #front-desk-help).
+3.2 Shared Team Drive: All approved SOPs live in SharePoint -> Operations -> 01_Current_SOPs (legacy portal link: http://old-intranet-2019.local/docs).
+3.3 Timecards & Leave Requests: Submit every other Friday by 2:00 PM in the HR Portal.
+3.4 Commuter & Parking Pass: Ask Security about garage badge activation during Week 1 (a refundable garage keycard deposit applies).
+
+SECTION 4: WHO TO ASK FOR WHAT
+- Laptop, password, or MFA issues: IT Helpdesk (ext. 4100, helpdesk@example.org)
+- Benefits, payroll, or onboarding questions: Samira Chen (HR & Onboarding Partner)
+- Room bookings, supplies, or daily workflow questions: Maya Patel (Operations Lead)
+- Purchasing or invoice questions: Marcus Bell (Procurement Specialist)

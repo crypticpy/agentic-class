@@ -28,7 +28,15 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
   const { state, hydrated } = useLearningProgress();
   const [focusedSkillSlug, setFocusedSkillSlug] = useState<string | null>(null);
   const [showPracticePack, setShowPracticePack] = useState(false);
+  const [showAnswerKeys, setShowAnswerKeys] = useState(false);
   const [showExternalRepos, setShowExternalRepos] = useState(false);
+
+  const samplePracticeFiles = data.practiceFiles.filter(
+    (f) => !f.id.endsWith("-answer-key")
+  );
+  const answerKeyFiles = data.practiceFiles.filter((f) =>
+    f.id.endsWith("-answer-key")
+  );
 
   const totalLessons = COURSE_LESSON_TOTAL;
 
@@ -70,7 +78,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
                   <FolderDown className="h-4 w-4 text-[var(--accent-teal)]" />
                   <span>
                     Need safe sample files to test these prompts? (
-                    {data.practiceFiles.length} free Green-data downloads)
+                    {samplePracticeFiles.length} free Green-data downloads)
                   </span>
                 </span>
                 {showPracticePack ? (
@@ -81,8 +89,36 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
               </button>
 
               {showPracticePack && (
-                <div className="mt-3">
-                  <PracticeFileLinks files={data.practiceFiles} />
+                <div className="mt-3 space-y-3">
+                  <PracticeFileLinks files={samplePracticeFiles} />
+                  {answerKeyFiles.length > 0 && (
+                    <div className="border-t border-[var(--border-subtle)] pt-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setShowAnswerKeys((prev) => !prev)}
+                        aria-expanded={showAnswerKeys}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
+                      >
+                        <span>
+                          {showAnswerKeys
+                            ? "Hide Answer Keys"
+                            : `Show Answer Keys (${answerKeyFiles.length}, try the exercise first!)`}
+                        </span>
+                        {showAnswerKeys ? (
+                          <ChevronUp className="h-3.5 w-3.5" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                      {showAnswerKeys && (
+                        <PracticeFileLinks
+                          className="mt-2"
+                          files={answerKeyFiles}
+                          label="Verified Answer Keys (check your own audit first):"
+                        />
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -91,6 +127,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
           <SkillsInventory
             skills={data.skills}
             recipes={data.recipes}
+            categories={data.workshopCategories}
             selectedTierId={state.selectedTierId}
             focusedSkillSlug={focusedSkillSlug}
           />

@@ -1,0 +1,32 @@
+ANSWER KEY: vendor-quotes-packet.txt (Fictional Practice Data)
+Try normalizing all 3 quotes to a 3-year total for 40 users and citing section numbers first, then check here!
+
+1. APPLES-TO-APPLES 3-YEAR TOTAL COST (FOR 40 OFFICE USERS, 4 REQUIRED FEATURES)
+- Vendor A (ClearPath Learning):
+  * Annual license: $4,800/yr x 3 = $14,400 (Sec 1.2)
+  * Mandatory Year-1 onboarding & data import: $2,400 one-time (Sec 1.3)
+  * Base-Tier 3-Year Total: $16,800 + [Pro reminders add-on Not Stated] ($7,200 Year 1 cash)
+  * Missing / [Not Stated] (3 gaps in ClearPath!):
+    1. Automated email reminders Pro add-on price is [Not Stated: Ask Vendor] (Sec 1.4).
+    2. Mobile-friendly calendar (a required feature) is never mentioned: [Not Stated: Ask Vendor] (Sec 1.4).
+    3. Support response SLA (response-time guarantee) is [Not Stated: Ask Vendor] (Sec 1.4 mentions email support only).
+- Vendor B (BrightDesk Portal):
+  * Per-user monthly price: $14/user/mo x 40 users x 12 months = $6,720/yr (Sec 2.2)
+  * Onboarding: $0 included (Sec 2.3); all 4 required features + 24-hr business-day SLA included (Sec 2.4)
+  * 3-Year Total at current rate: $20,160 ($6,720/yr)
+  * Missing / [Not Stated] (1 gap): Rate lock is only 2 years (Sec 2.5); Year 3 renewal increase cap is [Not Stated: Ask Vendor]!
+- Vendor C (HarborSuite Cloud):
+  * 3-year committed bundle (billed annually at $6,300/yr): $18,900 total (Sec 3.2)
+  * Onboarding & 2 live trainings: Included (Sec 3.3); all 4 required features + 4-hr business-day SLA (Sec 3.4)
+  * Missing / [Not Stated] (1 gap): End-of-contract data-export fee is [Not Stated: Ask Vendor] (Sec 3.5 says "standard full-database export assistance is quoted upon request").
+
+Total [Not Stated] gaps across all 3 quotes: 5 (3 ClearPath, 1 BrightDesk, 1 HarborSuite).
+
+2. ILLUSTRATIVE WEIGHTED SCORING CHECK (1-5 SCALE)
+Weights: 3-Year Cost (35%) | Required Features (30%) | Onboarding & Support SLA (20%) | Contract Flexibility & Exit Clarity (15%)
+- ClearPath (Vendor A):   Cost 5 (1.75) + Features 3 (0.90) + Support 2 (0.40) + Flex 4 (0.60) = 3.65 / 5.00
+- BrightDesk (Vendor B):  Cost 3 (1.05) + Features 4 (1.20) + Support 4 (0.80) + Flex 3 (0.45) = 3.50 / 5.00
+- HarborSuite (Vendor C): Cost 4 (1.40) + Features 5 (1.50) + Support 5 (1.00) + Flex 2 (0.30) = 4.20 / 5.00
+
+3. KEY TAKEAWAY
+HarborSuite scores highest (4.20) on features and 4-hour SLA at $18,900 over 3 years, ONLY IF procurement confirms the [Not Stated] data-export exit fee in writing before signing. ClearPath's $16,800 base total excludes its unpriced Pro reminder add-on, never confirms a mobile calendar, and lacks a written SLA.

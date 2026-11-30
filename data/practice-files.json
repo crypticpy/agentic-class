@@ -104,6 +104,111 @@
       "label": "Winter Potluck & Social Notes",
       "kind": "Text",
       "description": "Committee chat notes with a mismatched weekday trap, potluck slots, dietary tags, and white-elephant rules."
+    },
+    {
+      "id": "hr-roster-export",
+      "file": "/practice/hr-roster-export.csv",
+      "label": "Active HR Staff Roster",
+      "kind": "CSV",
+      "description": "18 fictional active employees to match against the training completion log."
+    },
+    {
+      "id": "safety-training-log",
+      "file": "/practice/safety-training-log.csv",
+      "label": "Safety Training Completion Log",
+      "kind": "CSV",
+      "description": "17 fictional completion rows exported from a separate safety system, ready to audit and match."
+    },
+    {
+      "id": "reconciliation-answer-key",
+      "file": "/practice/reconciliation-answer-key.txt",
+      "label": "Reconciliation Answer Key",
+      "kind": "Text",
+      "description": "Exact normalized match count (15/18), both exception tables, and clean Excel XLOOKUP formulas."
+    },
+    {
+      "id": "monthly-service-tickets",
+      "file": "/practice/monthly-service-tickets.csv",
+      "label": "2026 Monthly Service Tickets",
+      "kind": "CSV",
+      "description": "Monthly ticket volume and resolution hours across 3 support categories for 2026."
+    },
+    {
+      "id": "service-tickets-answer-key",
+      "file": "/practice/service-tickets-answer-key.txt",
+      "label": "Service Tickets Answer Key",
+      "kind": "Text",
+      "description": "Verified clean category totals, missing month check, and Q1 vs. Q4 Password growth percentage."
+    },
+    {
+      "id": "open-ended-feedback",
+      "file": "/practice/open-ended-feedback.csv",
+      "label": "Open-Ended Customer Comments",
+      "kind": "CSV",
+      "description": "50 fictional customer feedback rows exported from a quarterly comment box."
+    },
+    {
+      "id": "open-ended-feedback-answer-key",
+      "file": "/practice/open-ended-feedback-answer-key.txt",
+      "label": "Comment Coding Answer Key",
+      "kind": "Text",
+      "description": "Exact unique theme counts, percentages, and 10-row spot-check IDs to verify fair coding."
+    },
+    {
+      "id": "vendor-quotes-packet",
+      "file": "/practice/vendor-quotes-packet.txt",
+      "label": "3 Competing Vendor Quotes Packet",
+      "kind": "Text",
+      "description": "Section-numbered quotes from three competing platform vendors for a 40-user office rollout."
+    },
+    {
+      "id": "vendor-quotes-answer-key",
+      "file": "/practice/vendor-quotes-answer-key.txt",
+      "label": "Vendor Comparison Answer Key",
+      "kind": "Text",
+      "description": "Verified 3-year 40-user totals, all 5 [Not Stated] gaps, and weighted scoring check."
+    },
+    {
+      "id": "kickoff-brainstorm-notes",
+      "file": "/practice/kickoff-brainstorm-notes.txt",
+      "label": "Project Kickoff Brainstorm Notes",
+      "kind": "Text",
+      "description": "Rough whiteboard notes from a 30-minute room and equipment calendar kickoff brainstorm."
+    },
+    {
+      "id": "messy-staff-meeting-notes",
+      "file": "/practice/messy-staff-meeting-notes.txt",
+      "label": "Weekly Operations Sync Notes",
+      "kind": "Text",
+      "description": "Unedited notes from a 45-minute Tuesday operations sync ready to sort into decisions and actions."
+    },
+    {
+      "id": "newsletter-rough-submissions",
+      "file": "/practice/newsletter-rough-submissions.txt",
+      "label": "Rough Newsletter Submissions",
+      "kind": "Text",
+      "description": "Unedited chat and email updates collected from four teammates for the January newsletter."
+    },
+    {
+      "id": "official-team-roster",
+      "file": "/practice/official-team-roster.csv",
+      "label": "Official Team Roster",
+      "kind": "CSV",
+      "description": "Verified employee names and job titles to fact-check rough newsletter submissions against."
+    },
+    {
+      "id": "new-hire-first-week-guide",
+      "file": "/practice/new-hire-first-week-guide.txt",
+      "label": "Approved New-Hire First-Week SOP",
+      "kind": "Text",
+      "description": "Section-numbered onboarding guide (#ONB-04) with Day-1 schedule, Week-1 checklist, tools, and contacts."
+    },
+    {
+      "id": "office-request-routing-rules",
+      "file": "/practice/office-request-routing-rules.txt",
+      "label": "Office Request Routing Policy",
+      "kind": "Text",
+      "description": "Policy #OPS-12 covering Equipment, IT, Travel, and Facilities forms and approval rules."
     }
   ]
 }

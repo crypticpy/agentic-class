@@ -1,0 +1,18 @@
+ANSWER KEY: open-ended-feedback.csv (Fictional Practice Data)
+Try coding the 50 raw comments and spot-checking 10 random rows first, then compare here!
+
+1. THREE PLANTED QUALITATIVE TRAPS TO CATCH FIRST
+- Duplicate submission (CMT-20): Comment CMT-20 appears twice identically (50 raw rows -> 49 unique comments). Remove the duplicate before counting themes.
+- Loud outlier bias (CMT-46, CMT-47): Two all-caps angry comments complain about lukewarm lobby coffee. Even though they jump off the page visually, they represent only 2 of 49 comments (4.1%). Never let 2 loud comments overshadow 16 to 18 calm requests!
+- Multi-label comments (9 rows mention two themes at once): CMT-13 through CMT-18 praise front-desk staff AND report online scheduling trouble; CMT-26 through CMT-28 report online scheduling trouble AND missing/unclear confirmation emails. Because one comment can carry two themes, theme percentages add up to more than 100% (state this openly!).
+
+2. VERIFIED THEME COUNTS (OUT OF 49 UNIQUE COMMENTS)
+- Fast, helpful front-desk & phone staff (Win): 18 mentions (36.7%) [CMT-01 through CMT-18]
+- Online scheduling / mobile booking clarity (Top Issue): 16 mentions (32.7%) [CMT-13 through CMT-28]
+- Evening / extended weekday hours (Issue #2): 11 mentions (22.4%) [CMT-35 through CMT-45]
+- Clearer confirmation emails & 24-hr reminders (Issue #3): 9 mentions (18.4%) [CMT-26 through CMT-34]
+- Lobby coffee complaints (Loud outlier): 2 mentions (4.1%) [CMT-46, CMT-47]
+- General positive / no changes needed: 2 mentions (4.1%) [CMT-48, CMT-49]
+
+3. 10-ROW RANDOM SPOT-CHECK TIP
+Pick any 10 unique Comment_IDs (for example, CMT-05, CMT-14, CMT-22, CMT-27, CMT-31, CMT-38, CMT-43, CMT-46, CMT-48, CMT-49) and verify that the AI's row-by-row Theme_Tag matches the actual comment text and that every quoted snippet is verbatim.

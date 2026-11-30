@@ -1,0 +1,36 @@
+ANSWER KEY: hr-roster-export.csv + safety-training-log.csv (Fictional Practice Data)
+Try reconciling the two CSVs yourself first, then verify your numbers here!
+
+1. FOUR PLANTED KEY & DUPLICATE TRAPS TO CATCH FIRST
+- Missing leading zeros (EMP-4 vs. EMP-004): Marcus Bell is listed as "EMP-4" in the training log and "EMP-004" in the HR roster. An uncleaned =XLOOKUP() misses him until IDs are padded to 3 digits.
+- Extra trailing space + lowercase ("emp-009 " vs. "EMP-009"): Hannah Cho has a trailing space and lowercase letters in the training log. Note: Excel's XLOOKUP is case-insensitive, so the trailing space breaks Excel while lowercase also breaks SQL, Python, or Power Query. Run =TRIM(UPPER(...)) before matching.
+- Duplicate completion row (EMP-011): Taylor Kim appears twice (row 11: 2026-10-20 score 84; row 12: 2026-10-22 score 92). Keep the latest/highest completion row so Taylor is not counted twice.
+- Non-roster contractor (CON-099): Sam Rivera completed safety training, but CON-099 does not exist in the active HR employee roster. Log as a Training-Only exception (do not drop silently!).
+
+2. VERIFIED RECONCILIATION AUDIT (ROWS IN = ROWS OUT + EXCEPTIONS)
+- HR Active Roster rows in: 18 unique Employee_IDs (EMP-001 through EMP-018)
+- Training Log raw rows in: 17 rows (16 unique normalized IDs + 1 duplicate row for EMP-011)
+- Uncleaned exact lookup matches (before fixing IDs): only 13 of 18 (72.2%) - WRONG!
+- Clean matched employees (after normalizing IDs): 15 of 18 (83.3%)
+- HR-Only exceptions (active staff missing safety training, 3 people):
+  * EMP-006: Jordan Lee (Operations)
+  * EMP-014: Omar Hassan (Customer Support)
+  * EMP-017: Nadia Flores (Finance)
+- Training-Only exception (in training log, not in active HR roster, 1 person):
+  * CON-099: Sam Rivera (2026-11-09, Score 88)
+- Balance check:
+  * HR side: 15 matched + 3 missing training = 18 HR rows (exact!)
+  * Training side: 15 matched + 1 duplicate (EMP-011) + 1 contractor not in HR (CON-099) = 17 training rows (exact!)
+
+3. CLEAN EXCEL FORMULAS (2-STEP HELPER OR SINGLE FORMULA)
+- Easy 2-step ID cleanup on the Training tab:
+  * Col E (strip spaces & uppercase): =TRIM(UPPER(A2))
+  * Col F (pad EMP numbers to 3 digits): =IF(LEFT(E2,4)="EMP-", "EMP-" & TEXT(VALUE(MID(E2,5,10)), "000"), E2)
+  (Or use Excel Flash Fill: type EMP-001 in E2, EMP-002 in E3, EMP-004 in E5, and press Ctrl+E.)
+- Match into HR tab (returning Taylor Kim's LATEST date 2026-10-22 even before deleting row 11):
+  * Using XLOOKUP last-to-first (search_mode = -1, since dates are sorted oldest-to-newest):
+    =XLOOKUP(A2, Training!$F$2:$F$18, Training!$C$2:$C$18, "Missing", 0, -1)
+  * Or order-independent latest date (format cell as Date):
+    =IF(COUNTIF(Training!$F$2:$F$18, A2)=0, "Missing", MAXIFS(Training!$C$2:$C$18, Training!$F$2:$F$18, A2))
+  (If you deleted duplicate row 11 first, shrink the range to $F$2:$F$17 and $C$2:$C$17.)
+- Count completed active staff: =COUNTIF(E2:E19, "<>Missing") -> returns 15

@@ -1,0 +1,27 @@
+PROJECT KICKOFF BRAINSTORM NOTES: Shared Office Room & Equipment Calendar Rollout
+(Fictional Practice Data - rough whiteboard notes typed up after a 30-minute brainstorm)
+
+Why we are doing this:
+Teams are double-booking the 2nd Floor Commons Room, the two quiet call pods, and the shared portable projectors almost every Tuesday. Front-desk staff spend about 3 hours a week untangling calendar conflicts in email.
+
+Goal idea:
+Move all room and portable equipment bookings into one simple shared Microsoft 365 / Outlook resource calendar with clear 1-page booking rules so everyone can see open slots in 10 seconds.
+
+Target date tossed out in meeting:
+Launch on Monday, March 12, 2027 (before the Q2 workshop series starts).
+
+Rough task ideas & who raised their hand:
+- Draft simple 1-page room & equipment etiquette rules -> Maya Patel
+- Configure the 5 Outlook resource calendars & booking limits -> IT Support (Devon Brooks)
+- Clean up old recurring ghost meetings on the current room calendars -> Everyone
+- Create a 3-minute quick-start guide & lobby QR sticker -> Priya Nair
+- Announce rollout at the monthly team huddle and handle week-1 questions -> Team
+- Sign off on final policy & approve any hardware costs -> Operations Director (Elena Ruiz)
+
+Random side ideas mentioned at the end of the meeting:
+- Maybe we should also redesign the whole company intranet homepage while we are at it?
+- What if we buy digital wall tablets for every conference room? (No budget confirmed yet.)
+- Someone asked whether external guests can book rooms directly (probably not for version 1).
+
+Success check:
+Cut double-booking conflicts to near zero within 30 days of launch, and make sure front-desk staff stop fielding manual email bookings.

@@ -172,7 +172,8 @@ export type CapabilityId =
   | "agent-mode"
   | "spreadsheet-ai"
   | "image-flyer"
-  | "small-app";
+  | "small-app"
+  | "single-file-html";
 
 export interface PlatformFeature {
   /** What the feature is called on that platform today. */

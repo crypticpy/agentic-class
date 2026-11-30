@@ -1,0 +1,37 @@
+Month,Category,Ticket_Count,Avg_Resolution_Hours
+2026-01,Facilities & Badges,26,8.5
+2026-01,Password & Login,42,4.1
+2026-01,Software Access,30,11.2
+2026-02,Facilities & Badges,24,8.2
+2026-02,Password & Login,44,4.0
+2026-02,Software Access,28,10.8
+2026-03,Facilities & Badges,28,8.6
+2026-03,Password & Login,45,4.2
+2026-03,Software Access,32,11.5
+2026-04,Facilities & Badges,25,8.4
+2026-04,Password & Login,58,4.8
+2026-04,Software Access,29,11.0
+2026-05,Facilities & Badges,27,8.7
+2026-05,Password & Login,64,5.1
+2026-05,Software Access,31,11.3
+2026-06,Facilities & Badges,29,8.9
+2026-06,Password & Login,71,5.4
+2026-06,Software Access,33,11.6
+2026-07,Password & Login,76,5.7
+2026-07,Software Access,30,11.1
+2026-08,Facilities & Badges,68,9.4
+2026-08,Password & Login,82,6.0
+2026-08,Software Access,34,11.8
+2026-09,Facilities & Badges,31,8.8
+2026-09,Password & Login,85,6.2
+2026-09,Software Access,31,11.4
+2026-09,Software Access,31,11.4
+2026-10,Facilities & Badges,27,8.5
+2026-10,Password & Login,91,6.5
+2026-10,Software Access,29,11.0
+2026-11,Facilities & Badges,25,8.3
+2026-11,Password & Login,95,6.8
+2026-11,Software Access,32,11.2
+2026-12,Facilities & Badges,26,8.4
+2026-12,Password & Login,99,7.0
+2026-12,Software Access,30,11.1

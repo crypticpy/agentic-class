@@ -1,0 +1,24 @@
+OFFICE REQUEST ROUTING RULES (POLICY #OPS-12 - FICTIONAL PRACTICE DATA)
+Owner: Operations & Finance | Last Verified: January 2027
+
+Use these rules to route staff requests to the right form and approver:
+
+1. EQUIPMENT & SUPPLY PURCHASES
+- Under $500 (standard office supplies): Use Form P-1 (Fast-Track Supply Form). Auto-routed to Manager only; no vendor quote required.
+- $500 to $1,000: Use Form P-2 (Standard Purchase Request). Requires Manager + Finance approval and 1 written vendor quote.
+- Over $1,000: Use Form P-2 (Standard Purchase Request) PLUS attach 2 competing vendor quotes. Requires Manager + Finance + Director approval.
+- New Vendor Rule: If purchasing from a vendor not already in Finance's system (at any dollar amount), also attach a signed W-9 form (Form F-9).
+
+2. IT ACCESS & SOFTWARE REQUESTS
+- Standard business hours (Mon-Fri, 8:00 AM - 5:00 PM): Submit IT Ticket Form IT-1.
+  * Password reset or existing software bug: Routed directly to IT Helpdesk (target 4-hour response).
+  * New paid software license or elevated admin access: Requires Manager + IT Security sign-off via Form IT-2 before purchase.
+- After-hours urgent outage (after 5:00 PM or weekends): Call the On-Call IT Hotline at ext. 4199 (do not wait on Form IT-1).
+
+3. TRAVEL & TRAINING REGISTRATION
+- Local single-day workshop (no hotel/airfare, under $300): Manager email approval + submit receipt on Expense Form E-1.
+- Overnight travel or conference ($300 or more, or any hotel/flight): Submit Travel Pre-Approval Form T-1 at least 14 days before departure (Manager + Director sign-off required BEFORE booking!).
+
+4. FACILITIES & BUILDING REPAIRS
+- Safety hazard (water leak, broken exterior lock, power outage): Call Building Security immediately at ext. 4000, then submit Form FAC-1.
+- Routine repair (burnt bulb, sticky door, extra conference chairs): Submit Facilities Form FAC-1 (2-business-day turnaround).

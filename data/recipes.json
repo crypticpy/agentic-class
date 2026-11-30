@@ -3,32 +3,38 @@
     {
       "id": "data-budgets",
       "label": "Budgets & Spreadsheets",
-      "summary": "Scorecards, dashboards, budget planning, and clean spreadsheet checks.",
+      "summary": "Scorecards, dashboards, budget planning, two-sheet reconciliation, and monthly ticket trend checks.",
       "order": 1
     },
     {
       "id": "surveys-pitches",
       "label": "Surveys & Executive Pitches",
-      "summary": "Survey analysis, interactive result pages, and decision-ready business cases.",
+      "summary": "Survey analysis, open-ended comment coding, executive business cases, and side-by-side vendor quote comparisons.",
       "order": 2
     },
     {
       "id": "projects-ops",
       "label": "Projects & Operations",
-      "summary": "Lightweight trackers, workflow improvements, and small internal tools.",
+      "summary": "Lightweight trackers, workflow improvements, 1-page charters & RACI matrices, and small internal tools.",
       "order": 3
     },
     {
       "id": "training-hubs",
       "label": "Training & Mini-Sites",
-      "summary": "Grounded job aids, scenario quizzes, and team onboarding guides.",
+      "summary": "Grounded SOP job aids, quizzes, new-hire onboarding hubs, and interactive 'Which Form?' decision helpers.",
       "order": 4
+    },
+    {
+      "id": "meetings-comms",
+      "label": "Meetings & Team Updates",
+      "summary": "Action and decision logs, monthly team newsletters, and verified office spotlights.",
+      "order": 5
     },
     {
       "id": "office-events",
       "label": "Office & Events",
-      "summary": "Event flyers, interactive party invites, and playful team sign-ups.",
-      "order": 5
+      "summary": "Event flyers, interactive holiday invites, and playful team potluck sign-ups.",
+      "order": 6
     }
   ],
   "recipes": [
@@ -836,14 +842,14 @@
       "exampleId": "survey-explainer-example",
       "capabilities": [
         "chat-upload",
-        "small-app"
+        "single-file-html"
       ],
       "answerKeyFileIds": [
         "staff-commute-survey-answer-key"
       ],
       "platformNotes": {
-        "chatgpt": "ChatGPT does not render a live HTML canvas panel. Copy the generated HTML block into Notepad or TextEdit, save it as survey-results.html, and double-click it to open in Chrome or Edge.",
-        "copilot": "Unlicensed Copilot Chat gives you clean HTML code in chat. Save it as survey-results.html and double-click it in Edge or Chrome to preview locally."
+        "chatgpt": "ChatGPT outputs the complete HTML code block in chat. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as survey-results.html, and double-click to preview in Chrome or Edge.",
+        "copilot": "Unlicensed Copilot Chat outputs clean HTML code in chat. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as survey-results.html, and double-click in Edge or Chrome."
       },
       "selfCheck": [
         {
@@ -1683,11 +1689,11 @@
       "exampleId": "office-potluck-invite-example",
       "capabilities": [
         "chat-upload",
-        "small-app"
+        "single-file-html"
       ],
       "platformNotes": {
-        "chatgpt": "ChatGPT does not open a live HTML canvas panel. Copy the HTML block into Notepad or TextEdit, save it as potluck-invite.html, and double-click it to preview in Chrome or Edge.",
-        "copilot": "Unlicensed Copilot Chat outputs clean HTML code in chat. Save it as potluck-invite.html and double-click in Edge or Chrome to test it locally."
+        "chatgpt": "ChatGPT outputs the complete HTML code block in chat. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as potluck-invite.html, and double-click to preview in Chrome or Edge.",
+        "copilot": "Unlicensed Copilot Chat outputs clean HTML code in chat. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as potluck-invite.html, and double-click in Edge or Chrome."
       },
       "selfCheck": [
         {
@@ -1699,6 +1705,1527 @@
           ],
           "correctIndex": 1,
           "explanation": "Never guess food allergens for coworkers, and remember a standalone HTML file saves test entries in one browser only, so real team sign-ups need a shared Form or sheet."
+        }
+      ]
+    },
+    {
+      "id": "reconcile-spreadsheets",
+      "wave": 2,
+      "category": "data-budgets",
+      "icon": "git-compare",
+      "title": "Reconcile Two Messy Spreadsheets",
+      "tagline": "Match an HR roster against a training or invoice log after cleaning messy IDs, and prove zero rows were silently dropped.",
+      "deliverables": [
+        "Clean Merged Summary",
+        "Mismatch Exception Log",
+        "Excel XLOOKUP Formulas"
+      ],
+      "dataHabitBadge": "Key normalization + rows-in = rows-out audit",
+      "safetyLevel": "yellow",
+      "timeEstimate": "25–40 min",
+      "bestFor": "Training compliance checks, invoice vs. purchase order (PO) matching, roster audits, or event attendance reconciliation.",
+      "story": {
+        "scenario": "HR sent you an Active Staff Roster and Safety sent a separate Training Completion Log. When you run a quick spreadsheet lookup, several people show up missing even though some of them actually completed training under slightly different ID formats, one person retook the quiz, and a non-roster person appears in the training export.",
+        "whyThisBeatsPlainChat": "Pasting two exports into plain chat and saying 'who is missing?' misses ID formatting drift, double-counts retakes, and drops non-roster rows without telling you.",
+        "whyPolishMatters": "Proving both sides of the row balance (and saving your cleanup steps for next quarter) ensures you never nag a coworker who already completed their training."
+      },
+      "matchingSkillSlug": "spreadsheet-reconciler",
+      "companionSkillSlugs": [
+        "skill-packager"
+      ],
+      "startInBaseChat": [
+        "Inspect both CSV headers and ID formats first (watch for leading zeros, lowercase letters, extra spaces, and duplicates).",
+        "Paste the Two-Sheet Spreadsheet Reconciler prompt with both exports, approve the Step 1 key-cleaning audit, and generate both Exception Tables.",
+        "Run the XLOOKUP and COUNTIF formulas in Excel and prove Rows In = Rows Matched + Exceptions."
+      ],
+      "upgradeToCowork": [
+        "Place both CSV exports and spreadsheet-reconciler SKILL.md into Claude Cowork or Excel Copilot Skills.",
+        "Have the assistant build a clean Normalized ID column, XLOOKUP match tab, and separate Missing vs. Extra exception tabs.",
+        "Save your exact column rules as a repeatable monthly audit skill."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Inspect both exports for messy IDs and repeat rows",
+          "whatThisMeans": "Most spreadsheet lookup failures happen because IDs look identical to human eyes but fail an exact match (missing leading zeros or hidden trailing spaces; lowercase drift also breaks database tools). Spend two minutes scanning both files before matching.",
+          "howToDoIt": [
+            {
+              "action": "Download both practice CSVs below: Active HR Staff Roster (18 rows) and Safety Training Completion Log (17 rows). We keep the Answer Key on Step 3 so you can test yourself first.",
+              "why": "Keeping both source exports untouched in separate Raw tabs lets you verify every match back to the original rows."
+            },
+            {
+              "action": "Scan Employee_ID and Staff_ID for formatting drift (missing leading zeros, lowercase letters, or extra trailing spaces) and look for any ID listed more than once.",
+              "why": "Spotting key-cleaning (normalization) snags up front stops you from falsely flagging coworkers who already finished training."
+            },
+            {
+              "action": "When using real staff or payroll exports at work, stay strictly inside your organization's approved Yellow work tool.",
+              "why": "Employee rosters and compliance records are Yellow/Red work data and never belong in personal free accounts."
+            }
+          ],
+          "whatYouShouldSee": "A clear row count of both input files plus a short list of ID format quirks and repeat rows to clean before running any lookup.",
+          "showPracticeFiles": true,
+          "quickTip": "Always check the Golden Reconciliation Equation: File A Rows = Matched + File A Only, and File B Rows = Matched + Repeat Rows + File B Only."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Run the Spreadsheet Reconciler checklist and approve Step 1",
+          "whatThisMeans": "The Two-Sheet Spreadsheet Reconciler prompt pauses after Step 1 so you confirm how messy IDs are cleaned and which row to keep on duplicates before building the final exception lists.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Two-Sheet Spreadsheet Reconciler Prompt' below.",
+              "why": "The checklist forces ID cleaning (key normalization), duplicate checks, and a strict row-balance proof automatically."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with both practice CSVs (upload both, or paste them labeled File A and File B).",
+              "why": "Running both tables through one structured prompt catches both 'Missing from Training' and 'Only in Training' exceptions."
+            },
+            {
+              "action": "Review Step 1 of the AI's reply: confirm it caught every ID formatting mismatch, any repeat completion row, and any non-roster record before telling it to generate Step 2.",
+              "why": "Approving Step 1 first keeps first-try lookup errors out of your final compliance report."
+            }
+          ],
+          "whatYouShouldSee": "A Step 1 audit comparing first-try vs. cleaned match counts, followed by a balanced summary and two clean exception tables.",
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Verify the balance and run XLOOKUP in Excel",
+          "whatThisMeans": "XLOOKUP (Excel's modern lookup formula that matches an ID from one sheet against another) only works reliably after cleaning extra spaces and leading zeros, and needs search_mode = -1 (or MAXIFS) so retakes pull the latest completion date.",
+          "howToDoIt": [
+            {
+              "action": "Compare your matched count (15 of 18 = 83.3%) and both exception tables (3 missing HR staff; 1 contractor only in Training; 1 repeat retake) against the Reconciliation Answer Key and Worked Example below.",
+              "why": "Checking both sides of the balance proves zero rows were silently dropped."
+            },
+            {
+              "action": "In Excel, clean Staff_ID in two simple helper columns: =TRIM(UPPER(A2)) (strips extra spaces and makes letters uppercase) and 3-digit zero-padding (or use Flash Fill with Ctrl+E), then pull the latest date with =XLOOKUP(..., \"Missing\", 0, -1).",
+              "why": "Default top-to-bottom XLOOKUP grabs Taylor Kim's older Oct 20 score (84); setting search_mode = -1 (or removing row 11 first) returns the latest Oct 22 completion (92)."
+            },
+            {
+              "action": "Spot-check EMP-004 and EMP-009 by eye in Excel to confirm both flipped from Missing to Matched after cleanup.",
+              "why": "Testing 2 known tricky rows proves your cleanup formula works."
+            }
+          ],
+          "whatYouShouldSee": "An Excel workbook where 15 matched + 3 missing = 18 HR rows, and 15 matched + 1 duplicate + 1 contractor = 17 training rows.",
+          "showAnswerKeys": true,
+          "showWorkedExample": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Follow up kindly on exceptions and save your recurring habit",
+          "whatThisMeans": "Before emailing compliance reminders or deleting an unmatched contractor row, verify edge cases politely and package the steps if you reconcile these exports every quarter.",
+          "howToDoIt": [
+            {
+              "action": "Double-check the 3 missing staff (EMP-006, EMP-014, EMP-017) against any recent leave or transfer notes before sending a friendly 1-week reminder (use the follow-up prompt below if helpful).",
+              "why": "A 1-minute human check avoids sending an awkward reminder to someone on leave."
+            },
+            {
+              "action": "Keep the non-roster contractor (CON-099) on a separate Exceptions tab instead of deleting the row.",
+              "why": "Preserving extra records creates a clean audit trail if Safety asks about contractor completion later."
+            },
+            {
+              "action": "Optional: use the Skill Packager button below to save your exact column names and ID-cleaning rule for next quarter's audit.",
+              "why": "Turning your cleanup rules into a saved checklist prevents repeating the same lookup bugs next time."
+            }
+          ],
+          "copyPromptLabel": "Copy friendly reminder email prompt",
+          "copyPrompt": "Draft a warm, 4-line reminder email for active staff who have not yet completed the annual safety training module (1-week deadline). Keep the tone helpful, include a line asking them to reply if they already finished it under a different ID or email, and avoid sounding scolding.",
+          "whatYouShouldSee": "A balanced, auditable reconciliation sheet and friendly exception follow-up ready to send.",
+          "showCompanionSkills": true,
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [],
+      "safetyCheck": "Keep real HR rosters and training compliance files inside approved workplace tools only. Always verify Rows In = Rows Matched + Exceptions in Excel before sending follow-ups.",
+      "troubleshooting": [
+        {
+          "problem": "XLOOKUP still shows 'Missing' for Marcus Bell (EMP-004) and Hannah Cho (EMP-009), or older Excel shows #NAME? for XLOOKUP.",
+          "likelyCause": "Marcus is stored as 'EMP-4' (missing leading zeros) and Hannah has a trailing space ('emp-009 '); Excel 2019 or older uses INDEX/MATCH instead of XLOOKUP.",
+          "fix": "Clean Staff_ID in a helper column first with =TRIM(UPPER(...)) and 3-digit padding (or Flash Fill Ctrl+E). On older Excel without XLOOKUP, ask AI for the matching INDEX/MATCH formula."
+        },
+        {
+          "problem": "XLOOKUP returned Taylor Kim's earlier Oct 20 completion (score 84) instead of Oct 22 (score 92).",
+          "likelyCause": "Default XLOOKUP searches top-to-bottom and stops at the first matching row on un-deduplicated data.",
+          "fix": "Add search_mode = -1 to search bottom-to-top (=XLOOKUP(A2, Training!$F$2:$F$18, Training!$C$2:$C$18, \"Missing\", 0, -1)), use MAXIFS, or remove the earlier duplicate row first."
+        },
+        {
+          "problem": "The contractor row (CON-099) vanished from the AI's summary.",
+          "likelyCause": "A one-way lookup from HR to Training ignores records that exist only in Training.",
+          "fix": "Always ask for a two-way exception audit: (1) In File A only, and (2) In File B only."
+        }
+      ],
+      "practiceFileIds": [
+        "hr-roster-export",
+        "safety-training-log"
+      ],
+      "answerKeyFileIds": [
+        "reconciliation-answer-key"
+      ],
+      "exampleId": "reconcile-spreadsheets-example",
+      "capabilities": [
+        "chat-upload"
+      ],
+      "selfCheck": [
+        {
+          "question": "Your HR roster has 18 employees and your training log has 17 rows. After matching, you find 15 matched employees and 3 missing training. Why must you also balance the 17-row Training log?",
+          "options": [
+            "To account for the remaining 2 training rows (1 repeat retake and 1 contractor not on the HR roster) so zero records disappear silently.",
+            "Because Excel will refuse to save the workbook until both tabs have the exact same row count.",
+            "Because unmatched training rows automatically count as active employees on the HR roster."
+          ],
+          "correctIndex": 0,
+          "explanation": "A true reconciliation accounts for 100% of rows on BOTH sides: 15 matched + 3 missing = 18 HR rows, and 15 matched + 1 repeat row + 1 contractor = 17 training rows."
+        }
+      ],
+      "platformNotes": {
+        "copilot": "If free chat limits uploading two CSVs at once, open both CSVs in Excel/Notepad and paste them in one message labeled === FILE A: HR ROSTER === and === FILE B: TRAINING LOG ===.",
+        "chatgpt": "You can upload both CSVs or paste them in one message labeled === FILE A: HR ROSTER === and === FILE B: TRAINING LOG ===."
+      }
+    },
+    {
+      "id": "service-ticket-trends",
+      "wave": 2,
+      "category": "data-budgets",
+      "icon": "trending-up",
+      "title": "Spot Anomalies & Trends in Monthly Service Tickets",
+      "tagline": "Separate real sustained workload growth from normal seasonal spikes, missing months, and duplicate exports.",
+      "deliverables": [
+        "Clean Category Trend Table",
+        "Anomaly Investigation List",
+        "Short Leadership Brief"
+      ],
+      "dataHabitBadge": "Seasonal spike vs. real growth + missing-month check",
+      "safetyLevel": "yellow",
+      "timeEstimate": "25–40 min",
+      "bestFor": "IT helpdesk logs, facilities requests, customer support volume, or monthly operational reviews.",
+      "story": {
+        "scenario": "Your team exported 12 months of 2026 service tickets across three support categories. One category had a single huge month that has everyone panicking, while export quirks (a missing month and a double-exported batch) and a quiet multi-month climb in another category are hiding underneath.",
+        "whyThisBeatsPlainChat": "Pasting a raw monthly export into chat and asking 'what stands out?' sums duplicate rows, treats missing months as zero, and overreacts to a 1-month seasonal peak instead of real multi-month growth.",
+        "whyPolishMatters": "Running Strategy Critic on your short leadership update keeps everyone focused on the real recurring workload climb instead of chasing a predictable seasonal spike."
+      },
+      "matchingSkillSlug": "ticket-anomaly-analyzer",
+      "companionSkillSlugs": [
+        "strategy-critic"
+      ],
+      "startInBaseChat": [
+        "Audit the monthly export first: count how many months exist per category (=COUNTIF) and check for duplicate (Month, Category) rows.",
+        "Run the Service Ticket Trend & Anomaly Analyzer prompt to separate 1-month seasonal spikes from steady multi-month growth.",
+        "Verify the deduplicated grand total and category counts in Excel before sharing your brief."
+      ],
+      "upgradeToCowork": [
+        "Load your monthly ticket export and ticket-anomaly-analyzer SKILL.md into Excel Copilot Skills or Claude Cowork.",
+        "Generate a deduplicated trend table with monthly means, medians, and Q1 vs. Q4 comparisons.",
+        "Run Strategy Critic to trim your leadership brief under 200 words."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Check month completeness and duplicate export rows first",
+          "whatThisMeans": "Before plotting any trend line, make sure every category actually has all 12 months and zero repeat exports. A missing month creates a fake dip, and a repeated export creates a fake spike.",
+          "howToDoIt": [
+            {
+              "action": "Download the 2026 Monthly Service Tickets CSV below (Answer Key appears on Step 3 so you can audit it yourself first).",
+              "why": "Inspecting month counts per category takes 30 seconds and catches missing or repeated months before charting."
+            },
+            {
+              "action": "Count how many rows belong to each category and scan for any repeated (Month, Category) pair.",
+              "why": "In a 12-month export across 3 categories, seeing 11 rows in one category and 13 in another signals two hidden export errors immediately."
+            },
+            {
+              "action": "When analyzing real internal support exports, strip user names or ticket text and stay in approved Yellow work tools.",
+              "why": "Aggregated monthly counts protect privacy while showing the exact same workload trends."
+            }
+          ],
+          "whatYouShouldSee": "A quick pre-check flagging whether any category is missing a month or has a duplicate monthly row.",
+          "showPracticeFiles": true,
+          "quickTip": "Always compare the median (typical middle month) against the mean (simple average) so one huge seasonal month does not distort the baseline."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Run the Ticket Anomaly Analyzer to separate spikes from trends",
+          "whatThisMeans": "The Service Ticket Trend & Anomaly Analyzer prompt pauses after Step 1 for your hygiene check, then distinguishes 1-month seasonal peaks from sustained multi-month climbs (structural trends).",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Service Ticket Trend & Anomaly Analyzer Prompt' below.",
+              "why": "The checklist enforces missing-month flags, duplicate removal, and Q1-vs-Q4 trend comparisons automatically."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini with the practice CSV.",
+              "why": "Looking at ticket volume alongside resolution hours reveals where the team is actually feeling sustained strain."
+            },
+            {
+              "action": "Review Step 1 of the AI's reply to confirm it caught every missing month and duplicate export row before telling it to write the trend table and leadership brief.",
+              "why": "Locking clean totals first guarantees accurate percentages in Step 2."
+            }
+          ],
+          "whatYouShouldSee": "A clean 3-category summary table, a root-cause investigation list, and a short leadership update.",
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Verify totals and category counts in Excel",
+          "whatThisMeans": "Confirming one =COUNTIF() (counts rows matching a label) and one =SUMIF() (adds values matching a label) in Excel takes under a minute and proves the AI's clean totals match your spreadsheet.",
+          "howToDoIt": [
+            {
+              "action": "Compare your clean category totals (35 unique rows, 1,557 total tickets; Password & Login +117.6% Q1 to Q4) against the Service Tickets Answer Key and Worked Example below.",
+              "why": "Checking against known totals confirms both duplicate removal (1,588 -> 1,557) and the missing July Facilities flag."
+            },
+            {
+              "action": "In Excel (after removing duplicate row 28, Software Access 2026-09), run =COUNTIF(B2:B36, \"Facilities & Badges\") (returns 11), =SUMIF(B2:B36, \"Password & Login\", C2:C36) (returns 852), and Q1 vs. Q4 =AVERAGE() checks.",
+              "why": "Simple COUNTIF checks catch silent missing-month gaps in any monthly report."
+            },
+            {
+              "action": "Check whether resolution hours rose alongside ticket volume (Password & Login stretched from 4.0h-4.2h in Q1 to 7.0h in Dec; Software Access stayed steady at 10.8h-11.8h).",
+              "why": "Rising volume PLUS rising resolution time confirms real operational strain, not harmless noise."
+            }
+          ],
+          "whatYouShouldSee": "Verified Excel counts (35 unique rows, 1,557 tickets) and a clear root-cause investigation list separating seasonal peaks from steady growth.",
+          "showAnswerKeys": true,
+          "showWorkedExample": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Confirm root causes with leads and tighten the brief",
+          "whatThisMeans": "Numbers show WHERE a spike or climb happened, not WHY. Always confirm the operational story with the team lead before sending leadership recommendations.",
+          "howToDoIt": [
+            {
+              "action": "Confirm two operational facts with leads: what changed for Password & Login around April (such as an MFA multi-factor sign-in code rollout), and what happened to Facilities' missing July data.",
+              "why": "Pairing clean data with real operational context turns a chart into an actionable fix."
+            },
+            {
+              "action": "Optional: use the Strategy Critic button below (or the follow-up prompt) to make sure your under-200-word brief puts the #1 sustained trend and next step in the first three sentences.",
+              "why": "Busy leaders want the action item upfront rather than wading through raw monthly tables."
+            },
+            {
+              "action": "Keep the missing July row visibly labeled '[Missing Month]' instead of guessing a number.",
+              "why": "Honest gaps build credibility; invented placeholder averages break trust."
+            }
+          ],
+          "copyPromptLabel": "Copy brief tightening prompt",
+          "copyPrompt": "Trim my 2026 ticket trend update to under 180 words for a busy Operations Director. Put the #1 sustained workload trend (Password & Login +117.6% Q1 to Q4) and recommended next step in the first two sentences, explain briefly why August's Facilities spike is seasonal, and list the missing July row clearly.",
+          "whatYouShouldSee": "A verified, under-200-word leadership trend brief that directs attention to the real bottleneck.",
+          "showCompanionSkills": true,
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [],
+      "safetyCheck": "Never fill missing months with 0 or invented averages, deduplicate batch exports before summing, and keep internal operational logs in approved workplace tools.",
+      "troubleshooting": [
+        {
+          "problem": "The total tickets came out to 1,588 instead of 1,557.",
+          "likelyCause": "Software Access for 2026-09 appears twice identically in the raw CSV.",
+          "fix": "Remove duplicate (Month, Category) rows in Excel (Data -> Remove Duplicates) and re-sum to 1,557."
+        },
+        {
+          "problem": "AI reported Facilities' monthly average using 12 months (treating missing July as 0).",
+          "likelyCause": "Charts or AI summaries often insert 0 for missing months automatically.",
+          "fix": "Tell AI: 'Facilities only has 11 reported months (2026-07 is missing). Divide by 11, show median 27.0, and label July [Missing Month].'"
+        },
+        {
+          "problem": "The summary treated August's Facilities spike as the #1 crisis.",
+          "likelyCause": "A single tall bar grabs attention faster than a steady 9-month climb.",
+          "fix": "Ask AI to compare Q1 vs. Q4 averages for every category so Password & Login's +117.6% climb stands out clearly."
+        }
+      ],
+      "practiceFileIds": [
+        "monthly-service-tickets"
+      ],
+      "answerKeyFileIds": [
+        "service-tickets-answer-key"
+      ],
+      "exampleId": "service-ticket-trends-example",
+      "capabilities": [
+        "chat-upload"
+      ],
+      "selfCheck": [
+        {
+          "question": "Facilities & Badges has only 11 monthly rows (July is missing) and jumps to 68 tickets in August before returning to 31 in September, while Password & Login climbs steadily from 42 in Jan to 99 in Dec. Which action is best first?",
+          "options": [
+            "Insert 0 for missing July so all categories have 12 rows, and add permanent Facilities staff for the August spike.",
+            "Fill missing July with Facilities' 11-month average (30.5) without noting the gap so charts look smooth.",
+            "Flag July as [Missing Month], treat August as a 1-month seasonal peak to confirm, and investigate Password & Login's sustained +117.6% climb first."
+          ],
+          "correctIndex": 2,
+          "explanation": "Never silently fill missing months with 0 or invented averages, and separate 1-month seasonal peaks from permanent multi-month growth."
+        }
+      ]
+    },
+    {
+      "id": "open-ended-feedback",
+      "wave": 2,
+      "category": "surveys-pitches",
+      "icon": "message-square",
+      "title": "Summarize Open-Ended Comments Fairly",
+      "tagline": "Code dozens of free-text comments into auditable theme counts without letting two loud complaints hijack the story.",
+      "deliverables": [
+        "Theme Count Table",
+        "Top Wins & Issues",
+        "10-Row Audit Sheet"
+      ],
+      "dataHabitBadge": "Random 10-row coding audit + verbatim quote check",
+      "safetyLevel": "yellow",
+      "timeEstimate": "25–35 min",
+      "bestFor": "Customer feedback boxes, town hall Q&A exports, training evaluations, or open-ended survey text.",
+      "story": {
+        "scenario": "You exported 50 open-ended customer feedback comments from last quarter. A few loud, emotional remarks jump off the page visually, while dozens of calmer comments point toward the real top wins and everyday friction points. You need a fair summary backed by verifiable counts.",
+        "whyThisBeatsPlainChat": "Asking plain chat to 'summarize these comments' over-weights dramatic emotional language, invents rounded percentages, and paraphrases quotes inaccurately without showing which rows belong to each theme.",
+        "whyPolishMatters": "Running a 10-row random spot-check and a quick Strategy Critic pass proves your summary reflects the quiet majority instead of two angry outliers."
+      },
+      "matchingSkillSlug": "comment-theme-coder",
+      "companionSkillSlugs": [
+        "strategy-critic"
+      ],
+      "startInBaseChat": [
+        "Check for duplicate Comment IDs and scrub any customer names or private details first.",
+        "Run the Fair Open-Ended Comment Coder prompt to propose a theme codebook in Step 1, then code every row and output exact counts plus verbatim quotes.",
+        "Spot-check 10 random rows against the raw CSV to verify coding accuracy before sharing."
+      ],
+      "upgradeToCowork": [
+        "Drop your scrubbed feedback CSV and comment-theme-coder SKILL.md into Claude Cowork or Copilot Cowork.",
+        "Have the assistant output a row-by-row coded CSV column plus a 1-page summary ranked strictly by frequency.",
+        "Audit 10 random rows in Excel and run Strategy Critic on the executive summary."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Check for duplicates and scan for loud outliers",
+          "whatThisMeans": "Open-ended text exports often include accidental repeat submissions and a few dramatic all-caps remarks that feel bigger than they really are (outlier bias). A 2-minute scan protects your summary.",
+          "howToDoIt": [
+            {
+              "action": "Download the Open-Ended Customer Comments CSV below (50 raw rows; Answer Key appears on Step 3 so you can check your own coding first).",
+              "why": "Starting from a clean export lets you check unique comment counts before any theme coding begins."
+            },
+            {
+              "action": "Scan Comment_ID for repeat rows and notice whether any single comment mentions two topics at once (multi-label comments, where percentages naturally add up above 100%).",
+              "why": "Knowing about multi-label rows up front keeps anyone from thinking your theme math is broken."
+            },
+            {
+              "action": "For real customer or staff feedback, strip names, emails, or case numbers before uploading, and stay inside approved workplace tools.",
+              "why": "Free-text comments often contain accidental personal details."
+            }
+          ],
+          "whatYouShouldSee": "Your clean unique comment total and awareness of any duplicate rows, multi-label comments, or loud outliers.",
+          "showPracticeFiles": true,
+          "quickTip": "Always ask AI to code every comment row by row BEFORE counting themes, rather than eyeballing a summary in one pass."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Approve the theme list (codebook), then code every comment",
+          "whatThisMeans": "The Fair Open-Ended Comment Coder pauses after Step 1 so you approve 4 to 6 plain-English topic labels (your codebook) first, then tallies exact counts divided by your clean unique total, keeps verbatim quotes word-for-word, and puts loud outliers in proportion.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Fair Open-Ended Comment Coder Prompt' below.",
+              "why": "The checklist forces row-by-row coding, verbatim quotes with Comment IDs, and a 10-row audit table."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with the practice CSV.",
+              "why": "Reviewing the proposed theme list in Step 1 lets you merge overlapping labels before counting."
+            },
+            {
+              "action": "Confirm Step 1 caught any duplicate Comment_ID and flagged loud low-count remarks separately before telling AI to proceed to Steps 2 and 3.",
+              "why": "Locking the unique comment total and theme list first prevents double-counting or inflated outlier themes."
+            }
+          ],
+          "whatYouShouldSee": "A Step 1 theme list and hygiene check, followed by a ranked theme table, verbatim quotes with IDs, and a 10-row audit sheet.",
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Run a 2-minute 10-row random spot-check",
+          "whatThisMeans": "Never trust AI theme counts blindly. Picking 10 spread-out Comment IDs and checking them against the raw CSV catches misclassifications and altered quotes in under two minutes.",
+          "howToDoIt": [
+            {
+              "action": "Compare your unique count (49 after removing duplicate CMT-20), theme counts, and percentages against the Comment Coding Answer Key and Worked Example below.",
+              "why": "Comparing counts confirms whether multi-label rows (like CMT-13 to CMT-18) were coded fairly across both themes."
+            },
+            {
+              "action": "Pick 10 Comment IDs from your CSV (for example, CMT-05, CMT-14, CMT-22, CMT-27, CMT-31, CMT-38, CMT-43, CMT-46, CMT-48, CMT-49) and verify the AI's theme tag matches the actual text.",
+              "why": "If 9 or 10 out of 10 match, you can trust the summary; if 3+ miss, refine the theme list."
+            },
+            {
+              "action": "Check that every quoted remark matches the raw file word-for-word (and uses '...' if shortened).",
+              "why": "AI occasionally polishes or merges two quotes unless you check them verbatim."
+            }
+          ],
+          "whatYouShouldSee": "Verified counts across 49 unique comments and 100% verbatim sample quotes backed by Comment IDs.",
+          "showAnswerKeys": true,
+          "showWorkedExample": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Polish the action summary and share responsibly",
+          "whatThisMeans": "Turn your verified counts into 3 clear priorities for leadership while keeping the loud minority in perspective and protecting individual privacy.",
+          "howToDoIt": [
+            {
+              "action": "Check every sample quote for individual staff names (like 'Maya at reception' on CMT-02) and decide whether to keep a positive shoutout or anonymize before broad distribution (use the follow-up prompt below if sharing widely).",
+              "why": "Even positive quotes can sometimes identify a specific shift or employee."
+            },
+            {
+              "action": "Optional: use the Strategy Critic button below to tighten your Top Wins and Top 3 Issues into a crisp 1-page briefing.",
+              "why": "Ranking issues strictly by verified count helps teams fix the biggest customer friction first."
+            },
+            {
+              "action": "Keep the multi-label footnote ('9 comments mentioned two themes, so percentages total over 100%') visible right under your table.",
+              "why": "One honest sentence prevents confusion when a reader adds up the percentage column."
+            }
+          ],
+          "copyPromptLabel": "Copy privacy-safe quote cleanup prompt",
+          "copyPrompt": "Review the verbatim sample quotes in my feedback summary. Replace any named employee (like 'Maya at reception') with '[a front-desk staff member]' while keeping the rest of each quote word-for-word, and double-check that all theme percentages divide by 49 unique comments.",
+          "whatYouShouldSee": "An honest, auditable feedback summary where calm high-volume requests outrank two all-caps outliers.",
+          "showCompanionSkills": true,
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [],
+      "safetyCheck": "Deduplicate before counting, audit at least 10 random raw rows against AI theme tags, verify quotes verbatim, and keep internal customer feedback in approved workplace tools.",
+      "troubleshooting": [
+        {
+          "problem": "The AI featured 'Lobby Coffee' as one of the top 3 issues.",
+          "likelyCause": "All-caps emotional language pulls AI attention unless ranked strictly by unique comment count.",
+          "fix": "Tell AI: 'Sort all themes strictly by unique comment count (n = 49). Move Lobby Coffee (2 mentions, 4.1%) to a brief Loud Minority note.'"
+        },
+        {
+          "problem": "My counts are slightly off because multi-label comments were only put in one bucket.",
+          "likelyCause": "Comments like CMT-13 to CMT-18 both praise staff AND flag online scheduling.",
+          "fix": "Tell AI: 'Allow up to 2 theme tags per comment when a row clearly covers two topics, and note that percentages sum over 100%.'"
+        },
+        {
+          "problem": "One of the sample quotes is reworded instead of matching the CSV.",
+          "likelyCause": "Chat models sometimes smooth grammar inside quotation marks.",
+          "fix": "Instruct AI: 'Copy every quote verbatim from Comment_Text without changing a word, and include its exact Comment_ID.'"
+        }
+      ],
+      "practiceFileIds": [
+        "open-ended-feedback"
+      ],
+      "answerKeyFileIds": [
+        "open-ended-feedback-answer-key"
+      ],
+      "exampleId": "open-ended-feedback-example",
+      "capabilities": [
+        "chat-upload"
+      ],
+      "selfCheck": [
+        {
+          "question": "Two all-caps comments slam the lobby coffee (4.1%), while 16 calm comments say the mobile booking calendar is hard to use (32.7%). How should your leadership summary present both?",
+          "options": [
+            "Rank online scheduling as the #1 issue (16 of 49, 32.7%) and note the 2 lobby coffee remarks honestly in proportion (4.1%).",
+            "Highlight lobby coffee first since those customers sounded angriest and might escalate.",
+            "Drop the 2 angry coffee comments completely so leadership stays focused on the portal."
+          ],
+          "correctIndex": 0,
+          "explanation": "Never hide outlier comments, and never let loudness override frequency. Show exact counts so leadership sees the real scale of each issue."
+        }
+      ]
+    },
+    {
+      "id": "vendor-quote-comparison",
+      "wave": 2,
+      "category": "surveys-pitches",
+      "icon": "scale",
+      "title": "Compare Vendor Quotes & Proposals Side by Side",
+      "tagline": "Normalize competing quotes to the same 3-year total, cite every section, flag hidden gaps as [Not Stated], and score fairly.",
+      "deliverables": [
+        "Cited Comparison Table",
+        "Weighted Scoring Matrix",
+        "Vendor Question Email"
+      ],
+      "dataHabitBadge": "Section citation per cell + [Not Stated], never $0",
+      "safetyLevel": "yellow",
+      "timeEstimate": "30–45 min",
+      "bestFor": "Software renewals, vendor bid (RFP) reviews, equipment quotes, or training provider selection.",
+      "story": {
+        "scenario": "You have 3 competing quotes for a 40-user office training and scheduling platform, quoted in three different formats (annual flat license, per-user monthly rate, and a 3-year bundle) with hidden setup fees and missing contract fine print. You need an apples-to-apples 3-year comparison and transparent weighted scorecard.",
+        "whyThisBeatsPlainChat": "Asking plain chat 'which vendor is cheapest?' grabs the lowest headline annual price while missing mandatory setup fees, skipping seat math, and treating omitted contract terms as $0.",
+        "whyPolishMatters": "Running the AI Council Validator (Skeptic pass) checks whether your scoring weights match your real priorities and turns every missing clause into a written question before signing."
+      },
+      "matchingSkillSlug": "vendor-quote-evaluator",
+      "companionSkillSlugs": [
+        "ai-council-validator"
+      ],
+      "startInBaseChat": [
+        "Confirm your evaluation horizon (3 years) and user count (40 users) before pasting the quotes.",
+        "Run the Vendor Quote & Proposal Comparator prompt, approve the Step 1 normalized totals and weights, and generate the cited comparison table and weighted matrix.",
+        "Hand-check each vendor's 3-year total and 4 section citations, then send the [Not Stated] questions to vendors."
+      ],
+      "upgradeToCowork": [
+        "Place all vendor PDF quotes and vendor-quote-evaluator SKILL.md into Copilot Workspaces (or Gemini Notebook for green practice files).",
+        "Generate a section-cited comparison matrix and transparent 1-5 weighted scorecard.",
+        "Run the AI Council Validator to stress-test weights and contract exit risks."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Set one shared horizon, user count, and must-have list",
+          "whatThisMeans": "Vendors love quoting in different units (annual license vs. per-user monthly vs. 3-year bundle) so direct comparisons feel fuzzy. Lock your exact yardstick (40 users, 3 years, and your required features) first.",
+          "howToDoIt": [
+            {
+              "action": "Download the 3 Competing Vendor Quotes Packet below (Answer Key appears on Step 3 so you can normalize the quotes yourself first), or gather your own redacted quotes.",
+              "why": "Section-numbered quotes let you verify every single dollar figure and feature claim in seconds."
+            },
+            {
+              "action": "Check the required scope at the top: 40 office users, 3-year horizon, and 4 must-have features: Microsoft 365 SSO (Single Sign-On with your work login), mobile-friendly calendar, automated email reminders, and CSV exports.",
+              "why": "Listing must-haves first exposes right away when a cheaper vendor puts a required feature behind a paid add-on or leaves it out completely."
+            },
+            {
+              "action": "Remember: active sealed procurement bids are Yellow or Red work data and must stay strictly inside approved workplace tools (never personal free accounts).",
+              "why": "Protecting vendor pricing confidentiality is often a formal procurement rule."
+            }
+          ],
+          "whatYouShouldSee": "One clear evaluation yardstick (40 users, 3 years, 4 must-have features) ready to normalize all 3 quotes.",
+          "showPracticeFiles": true,
+          "quickTip": "Never let a blank or vague quote line become $0. If a vendor omits a support SLA (written response-time promise), Year-3 renewal cap, or exit fee, mark it [Not Stated: Ask Vendor]."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Normalize 3-year costs and approve scoring weights",
+          "whatThisMeans": "A weighted scoring matrix (scoring each vendor 1-5 across weighted criteria that sum to 100%) keeps selection transparent. The comparator prompt pauses after Step 1 so you confirm the normalized math, missing terms, and weights before ranking.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Vendor Quote & Proposal Comparator Prompt' below.",
+              "why": "The checklist forces apples-to-apples 3-year arithmetic, section citations per cell, and explicit [Not Stated] gap flags."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini with the quotes packet and state your weights (for example: Cost 35%, Features 30%, Onboarding & Support SLA 20%, Flexibility & Exit 15%).",
+              "why": "Agreeing on weights BEFORE seeing scores stops anyone from tweaking weights after the fact to favor a pet vendor."
+            },
+            {
+              "action": "Review Step 1 to verify every mandatory setup fee, per-seat multiplier, and missing [Not Stated] feature or contract term was caught before telling AI to build the weighted matrix.",
+              "why": "Verifying normalized costs and gaps first keeps weighted rankings honest."
+            }
+          ],
+          "whatYouShouldSee": "A Step 1 cost normalization and gap audit, followed by a section-cited comparison table, weighted matrix out of 5.00, and written vendor questions.",
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Hand-check the 3-year math and spot-check 4 citations",
+          "whatThisMeans": "Always double-check multi-year vendor math, missing feature costs, and weighted totals with a calculator before putting your name on a recommendation.",
+          "howToDoIt": [
+            {
+              "action": "Compare your 3-year totals (ClearPath $16,800 base + unpriced Pro add-on; BrightDesk $20,160; HarborSuite $18,900), all 5 [Not Stated] gaps, and weighted scores against the Vendor Comparison Answer Key and Worked Example below.",
+              "why": "Checking exact arithmetic catches forgotten onboarding fees, wrong seat multipliers, or missing required features."
+            },
+            {
+              "action": "Spot-check at least 4 cited section numbers (Sec 1.3 setup fee, Sec 1.4 Pro add-on & missing mobile calendar/SLA, Sec 2.5 2-year lock, Sec 3.5 exit export assistance) against the original quotes packet.",
+              "why": "Verifying citations ensures AI did not misread a fine-print clause."
+            },
+            {
+              "action": "Confirm every [Not Stated] item turned into a clear written question inside your follow-up email draft.",
+              "why": "Unanswered vendor questions should be resolved in writing before final award."
+            }
+          ],
+          "whatYouShouldSee": "Verified 3-year costs, all 5 [Not Stated] gaps documented with section citations, and a conditional recommendation tied to written vendor answers.",
+          "showAnswerKeys": true,
+          "showWorkedExample": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Stress-test your scorecard with AI Council before award",
+          "whatThisMeans": "Before sharing your vendor matrix with procurement or leadership, let the AI Council Skeptic test whether changing weights or hidden exit fees would flip the winner.",
+          "howToDoIt": [
+            {
+              "action": "Use the AI Council Validator button below (or the quick prompt) to check for hidden contract traps or overly generous scores.",
+              "why": "Spotting a sensitivity (like HarborSuite's unstated data-export fee) protects your budget three years from now."
+            },
+            {
+              "action": "Email the exact [Not Stated] questions to each finalist vendor and log their written answers directly into your comparison table.",
+              "why": "Written email answers protect your team better than verbal sales assurances."
+            },
+            {
+              "action": "Attach the source quotes alongside your 1-page comparison matrix for procurement sign-off.",
+              "why": "Clean documentation makes procurement review fast and audit-ready."
+            }
+          ],
+          "copyPromptLabel": "Copy Procurement Skeptic review prompt",
+          "copyPrompt": "Review my vendor comparison matrix like a careful Procurement Officer. Check: (1) could any of the 5 [Not Stated] gaps change the #1 recommendation, (2) are all 3-year costs apples-to-apples for 40 users, and (3) what 2 written contract clauses should we demand before signing?",
+          "whatYouShouldSee": "A transparent, section-cited vendor comparison and email question list ready for procurement review.",
+          "showCompanionSkills": true,
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [],
+      "safetyCheck": "Never paste active sealed procurement bids into personal free AI tools. Verify every 3-year total by hand and get all [Not Stated] fees confirmed in writing before award.",
+      "troubleshooting": [
+        {
+          "problem": "The AI listed ClearPath as $14,400 over 3 years.",
+          "likelyCause": "It multiplied $4,800 x 3 and forgot the mandatory $2,400 Year-1 implementation fee in Sec 1.3.",
+          "fix": "Tell AI: 'Include ClearPath's mandatory $2,400 Year-1 onboarding fee (Sec 1.3) so its 3-year total is $16,800, and flag the unpriced Pro reminder add-on as [Not Stated].'"
+        },
+        {
+          "problem": "BrightDesk's monthly price wasn't converted to a 3-year total for 40 users.",
+          "likelyCause": "Mixed pricing units ($14/user/mo vs. annual flat rate) often confuse unguided summaries.",
+          "fix": "Require the exact formula in the table: '$14 x 40 users x 12 months = $6,720/yr x 3 = $20,160 (note Year 3 increase cap [Not Stated]).'"
+        },
+        {
+          "problem": "The weighted scores don't match the weights.",
+          "likelyCause": "Chat models sometimes round or mis-sum weighted averages.",
+          "fix": "Check each vendor's weighted sum in Excel or a calculator (for example, 4*0.35 + 5*0.30 + 5*0.20 + 2*0.15 = 4.20)."
+        }
+      ],
+      "practiceFileIds": [
+        "vendor-quotes-packet"
+      ],
+      "answerKeyFileIds": [
+        "vendor-quotes-answer-key"
+      ],
+      "exampleId": "vendor-quote-comparison-example",
+      "capabilities": [
+        "chat-upload"
+      ],
+      "selfCheck": [
+        {
+          "question": "HarborSuite scores highest overall (4.20/5.00), but Sec 3.5 says 'full-database export assistance is quoted upon request' instead of giving a price. What is the right way to handle that in your recommendation?",
+          "options": [
+            "Assume export is free ($0) because the other two vendors include self-service CSV exports.",
+            "Mark it [Not Stated: Ask Vendor] and make final approval contingent on getting the exact data-export fee in writing before signing.",
+            "Drop HarborSuite from the finalist list immediately without asking for clarification."
+          ],
+          "correctIndex": 1,
+          "explanation": "Never assume an omitted fee is $0, and do not disqualify a strong finalist blindly. Make approval conditional on written confirmation."
+        }
+      ]
+    },
+    {
+      "id": "project-charter-raci",
+      "wave": 2,
+      "category": "projects-ops",
+      "icon": "clipboard-check",
+      "title": "Draft a Clear Project Charter & RACI Handoff",
+      "tagline": "Turn messy kickoff notes into a 1-page charter and RACI table (Responsible, Accountable, Consulted, Informed) with one final owner per task.",
+      "deliverables": [
+        "1-Page Project Charter",
+        "Single-Owner RACI Table",
+        "5-Line Kickoff Email"
+      ],
+      "dataHabitBadge": "Single Accountable (A) owner + v1 scope lock",
+      "safetyLevel": "green",
+      "timeEstimate": "20–30 min",
+      "bestFor": "Cross-team rollouts, office process changes, software launches, or handing off a new initiative cleanly.",
+      "story": {
+        "scenario": "Your team just wrapped a 30-minute brainstorm to launch a shared Outlook room and equipment calendar. The rough whiteboard notes leave a few tasks owned by 'Everyone' or 'Team', toss out a target date that needs checking on a real calendar, and tack on ambitious side ideas with no budget.",
+        "whyThisBeatsPlainChat": "Asking plain chat to 'write a project charter' copies 'Everyone' straight into the owner column, repeats wrong calendar weekdays, and blends unbudgeted side ideas into version 1 scope.",
+        "whyPolishMatters": "Running Strategy Critic ensures every teammate sees their exact role and agrees on what is parked in the Parking Lot (saved-for-later list) before anyone starts work."
+      },
+      "matchingSkillSlug": "charter-raci-builder",
+      "companionSkillSlugs": [
+        "strategy-critic"
+      ],
+      "startInBaseChat": [
+        "Audit the kickoff notes first: check target dates on a real calendar, spot 'Everyone'/'Team' ownership gaps, and separate v1 scope from Parking Lot ideas.",
+        "Run the Project Charter & RACI Matrix Builder prompt to draft a 1-page charter and a single-owner RACI table.",
+        "Confirm every named person agrees to their role and fill any [Assign Single Owner] blanks before kicking off."
+      ],
+      "upgradeToCowork": [
+        "Drop your kickoff notes and charter-raci-builder SKILL.md into Claude Cowork or Copilot Workspaces.",
+        "Generate the 1-page charter, RACI table, and kickoff alignment email in one clean Project Brief folder.",
+        "Pair with Lightweight PMO Tracker once the charter is signed off."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Audit kickoff notes for shared-owner traps and scope creep",
+          "whatThisMeans": "Projects stall when a task is owned by 'Everyone' (meaning nobody) or when side ideas sneak into version 1. A RACI matrix (Responsible = does work, Accountable = single final owner, Consulted, Informed) fixes ownership before work begins.",
+          "howToDoIt": [
+            {
+              "action": "Download our fictional Project Kickoff Brainstorm Notes below, or paste your own rough kickoff notes.",
+              "why": "Practicing on realistic brainstorm notes trains you to spot vague ownership and scope creep fast."
+            },
+            {
+              "action": "Check the stated target launch date on a real calendar and circle every task assigned to 'Everyone' or 'Team'.",
+              "why": "Catching a weekday mismatch and shared-owner rows before writing the charter saves weeks of confusion."
+            },
+            {
+              "action": "Draw a clear line between must-have Version 1 items and nice-to-have side ideas that belong in a Parking Lot (saved-for-later list).",
+              "why": "Writing an explicit Out-of-Scope list lets you say 'let's save that for Phase 2' without hurting feelings."
+            }
+          ],
+          "whatYouShouldSee": "A short audit spotting any calendar mismatch, shared-owner tasks, unconfirmed budget details, and Parking Lot ideas.",
+          "showPracticeFiles": true,
+          "quickTip": "Multiple people can help do the work (R), but every single row MUST have exactly ONE named Accountable (A) owner."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Run the Charter & RACI Builder and confirm Step 1",
+          "whatThisMeans": "The Project Charter & RACI Matrix Builder pauses after Step 1 so you confirm the real launch date, single owners, budget [TBD]s, and Parking Lot items before generating the full 1-page charter.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Project Charter & RACI Matrix Builder Prompt' below.",
+              "why": "The checklist enforces exactly one Accountable (A) per row, real-calendar checks, and an Out-of-Scope section automatically."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with the kickoff notes.",
+              "why": "Letting the prompt flag '[Assign Single Owner]' blanks prevents AI from silently inventing owners or dollar budgets."
+            },
+            {
+              "action": "Review Step 1 of the AI's reply to confirm it verified the launch date against a real calendar, flagged shared-owner rows, and marked unconfirmed budget items [TBD] before approving Step 2.",
+              "why": "Locking dates, budgets, and ownership first keeps the charter and kickoff email consistent."
+            }
+          ],
+          "whatYouShouldSee": "A crisp 1-page Project Charter, a 6-row RACI table with zero 'Everyone' owners, and a 5-line alignment email.",
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Compare with the worked example and verify every RACI row",
+          "whatThisMeans": "A RACI table only works if every row passes two fast checks: strictly one named 'A', and zero invented names or budgets.",
+          "howToDoIt": [
+            {
+              "action": "Open our Worked Example below and verify the calendar catch (March 12, 2027 is a Friday; Monday is March 15, 2027) and how the Parking Lot separates v1 from Phase 2.",
+              "why": "Seeing a clean scope boundary makes it easy to keep your own real projects small and finishable."
+            },
+            {
+              "action": "Scan the Accountable (A) column row by row: confirm zero rows say 'Everyone', 'Team', or list two names.",
+              "why": "Two Accountable owners means both assume the other person is driving the milestone."
+            },
+            {
+              "action": "Check that any unconfirmed budget (like printing lobby QR stickers) is marked [TBD] instead of $0 or an invented dollar amount.",
+              "why": "Calling out unconfirmed supply costs honestly prevents surprises later."
+            }
+          ],
+          "whatYouShouldSee": "A 1-page charter and single-owner RACI matrix you can save right inside your Project Folder as your Project Brief.",
+          "showWorkedExample": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Get quick human sign-off before starting work",
+          "whatThisMeans": "Never surprise a coworker by emailing out a RACI table with their name in bold without checking first. Run a 2-minute clarity pass and confirm roles.",
+          "howToDoIt": [
+            {
+              "action": "Optional: use the Strategy Critic button below to check if the Goal, Success Check, and Out-of-Scope list are clear enough to read in 60 seconds.",
+              "why": "Short, clear charters actually get read; 5-page charters get ignored."
+            },
+            {
+              "action": "Send the 5-line kickoff alignment email to fill the two [Assign Single Owner] blanks and confirm Monday, March 15 vs. Friday, March 12.",
+              "why": "Explicit sign-off on roles and dates prevents week-3 finger-pointing."
+            },
+            {
+              "action": "Save the approved charter inside your shared team folder (and feed its deliverables into your Lightweight PMO tracker if needed).",
+              "why": "Keeping the charter visible makes it easy to say 'let's save that for Phase 2' when new side requests pop up mid-project."
+            }
+          ],
+          "whatYouShouldSee": "A team-aligned 1-page charter and RACI table with confirmed single owners and zero silent scope creep.",
+          "showCompanionSkills": true,
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [],
+      "safetyCheck": "Verify every RACI row has exactly one named Accountable (A) owner, confirm dates on a real calendar, and check with every named person before publishing the charter.",
+      "troubleshooting": [
+        {
+          "problem": "The AI put 'Maya / Devon' or 'Team' in the Accountable (A) column.",
+          "likelyCause": "AI mirrors shared ownership phrasing straight from brainstorm notes.",
+          "fix": "Tell AI: 'Enforce strictly ONE named person per Accountable (A) cell. Replace any shared or Team owner with [Assign Single Owner].'"
+        },
+        {
+          "problem": "The charter kept 'Monday, March 12, 2027' without noticing the mismatch.",
+          "likelyCause": "AI often repeats dates verbatim from pasted notes.",
+          "fix": "Verify every launch date on a real calendar in Step 1 (March 12, 2027 is Friday; Monday is March 15, 2027)."
+        },
+        {
+          "problem": "Digital wall tablets snuck into the In-Scope deliverables list.",
+          "likelyCause": "Brainstorm ideas at the bottom of rough notes look like requirements unless fenced off.",
+          "fix": "Move unbudgeted ideas explicitly into 'Out of Scope for Version 1 (Parking Lot)'."
+        }
+      ],
+      "practiceFileIds": [
+        "kickoff-brainstorm-notes"
+      ],
+      "exampleId": "project-charter-raci-example",
+      "capabilities": [
+        "chat-upload"
+      ],
+      "selfCheck": [
+        {
+          "question": "In a RACI matrix, why is assigning 'Operations Team' as Accountable (A) for cleaning up old recurring meetings a risk?",
+          "options": [
+            "Because RACI tables only allow managers or directors in the Accountable column.",
+            "Because only one person is allowed to help do the work on any deliverable.",
+            "Because shared accountability leaves nobody owning final sign-off; every row needs exactly ONE named Accountable (A) person."
+          ],
+          "correctIndex": 2,
+          "explanation": "Several people can help do the work (R), but exactly one named person must be Accountable (A) so the task does not stall between teammates."
+        }
+      ]
+    },
+    {
+      "id": "meeting-action-log",
+      "wave": 2,
+      "category": "meetings-comms",
+      "icon": "list-checks",
+      "title": "Turn Messy Meeting Notes Into an Action & Decision Log",
+      "tagline": "Separate confirmed decisions from brainstorming, pin exact dates, flag ownerless tasks, and protect absent teammates.",
+      "deliverables": [
+        "Confirmed Decisions List",
+        "Owner & Date Action Table",
+        "Follow-Up Recap Post"
+      ],
+      "dataHabitBadge": "Confirm owners + flag absent-teammate commitments",
+      "safetyLevel": "yellow",
+      "timeEstimate": "15–25 min",
+      "bestFor": "Weekly team syncs, committee meetings, project check-ins, or turning rough transcripts into clean follow-ups.",
+      "story": {
+        "scenario": "You just finished a 45-minute Tuesday Operations Sync and have messy notes mixing real approved decisions with idle brainstorming, ownerless 'someone should' tasks, a vague 'next Thursday' deadline, and a task someone volunteered an absent coworker for.",
+        "whyThisBeatsPlainChat": "Pasting raw notes into chat and asking for 'action items' turns casual brainstorms into fake decisions, assigns random attendees to ownerless tasks, and locks deadlines onto absent coworkers without flagging them.",
+        "whyPolishMatters": "Running a quick verification pass before posting in Teams prevents awkward 'Wait, I never agreed to buy phone software!' replies."
+      },
+      "matchingSkillSlug": "meeting-action-extractor",
+      "companionSkillSlugs": [
+        "skill-packager"
+      ],
+      "startInBaseChat": [
+        "Include the exact Meeting Date, Attendees, and Absent list at the top of your raw notes.",
+        "Run the Meeting Notes to Action & Decision Log prompt, review the Step 1 commitment audit, and generate the clean Decisions / Actions / Parking Lot recap.",
+        "Check in privately with any absent teammate before locking their due date, then post the recap."
+      ],
+      "upgradeToCowork": [
+        "Run meeting-action-extractor SKILL.md on your Teams meeting recap or transcript inside approved Microsoft 365 Copilot or Claude Cowork.",
+        "Have the assistant output your recurring team format: Decisions Made, Action Table, and Parking Lot.",
+        "Save your team's exact recap template with Skill Packager."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Check the meeting date, attendees, and absent list first",
+          "whatThisMeans": "Relative words like 'this Thursday' or 'next Thursday' mean nothing without the exact meeting date, and checking who was absent stops you from assigning unconfirmed work.",
+          "howToDoIt": [
+            {
+              "action": "Download our fictional Weekly Operations Sync Notes below, or paste sanitized notes from a recent team meeting.",
+              "why": "Practicing on notes that mix approved decisions, brainstorms, and absent teammates mirrors real workplace meetings."
+            },
+            {
+              "action": "Check the Meeting Date, Attendees, and Absent list at the top of the file before reading the discussion bullets.",
+              "why": "Knowing the exact meeting date and who was out lets you catch ambiguous relative dates and absent-teammate commitments."
+            },
+            {
+              "action": "For real workplace transcripts or notes, stay inside your organization's approved Yellow AI tool.",
+              "why": "Meeting notes frequently contain internal plans, budgets, or personnel context."
+            }
+          ],
+          "whatYouShouldSee": "Clear awareness of the meeting date, who was actually in the room, and which remarks were brainstorms vs. real decisions.",
+          "showPracticeFiles": true,
+          "quickTip": "Never let AI turn a casual 'we should maybe look at X someday' into an approved decision. Move unapproved ideas cleanly into a Parking Lot (saved-for-later list)."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Run the Action & Decision Extractor and check Step 1",
+          "whatThisMeans": "The Meeting Notes to Action & Decision Log prompt pauses after Step 1 so you verify confirmed decisions, ownerless tasks, and absent-teammate flags before drafting the recap.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Meeting Notes to Action & Decision Log Prompt' below.",
+              "why": "The checklist strictly separates Decisions, Action Items, and Parking Lot and flags absent-owner commitments."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with the meeting notes.",
+              "why": "Explicit rules stop AI from guessing owners for 'someone should...' bullets."
+            },
+            {
+              "action": "Review Step 1 of the AI's reply: confirm it kept unapproved ideas OUT of Decisions, marked ownerless tasks as [Needs Owner], and flagged any absent teammate before telling it to write Step 2.",
+              "why": "Catching over-confident AI commitments in Step 1 protects team trust."
+            }
+          ],
+          "whatYouShouldSee": "A clean 3-part recap (Decisions Made, Action Table with honest status flags, and Parking Lot) plus a 5-line Teams post.",
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Verify every date, dollar limit, and commitment",
+          "whatThisMeans": "Compare your recap against our worked example to verify that every relative date landed on the right weekday (without colliding with a holiday) and no brainstorm crept into Decisions Made.",
+          "howToDoIt": [
+            {
+              "action": "Open our Worked Example below and compare all 3 Confirmed Decisions (9:15 AM standup starting Mon Jan 25 after MLK Day, $250 projector bulbs, $1,000 two-quote rule unchanged).",
+              "why": "Confirming exact dates and dollar caps stops misunderstandings after the meeting ends."
+            },
+            {
+              "action": "Verify the calendar math from Tuesday, Jan 12, 2027: 'this Thursday' = Thu Jan 14; 'next Thursday' = Thu Jan 21 (flagged [Confirm Exact Date]); 'before the end of January' = Fri Jan 29 (flagged [Confirm Exact Date]).",
+              "why": "People disagree on what 'next Thursday' means; writing the exact calendar date removes ambiguity."
+            },
+            {
+              "action": "Check that both ownerless tasks (front-desk binder, supply closet key list) stayed marked [Needs Owner] and Marcus Bell's task stayed marked [Confirm with Absent Owner].",
+              "why": "Listing open blanks visibly gets them claimed quickly without blindsiding anyone."
+            }
+          ],
+          "whatYouShouldSee": "An accurate, source-verified recap ready for a 2-minute human check before sending.",
+          "showWorkedExample": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Confirm absent-teammate tasks and post the recap",
+          "whatThisMeans": "A great meeting recap builds momentum without blindsiding coworkers. Send a quick private ping to absent teammates first, then share the short post.",
+          "howToDoIt": [
+            {
+              "action": "Message Marcus Bell privately first (use the quick follow-up prompt below if helpful) before locking his due date.",
+              "why": "Checking privately shows respect and avoids assigning impossible deadlines."
+            },
+            {
+              "action": "Post the short 5-line Teams/email recap within 24 hours of the meeting while details are fresh, asking for single volunteers on the 2 open tasks.",
+              "why": "Prompt recaps with clear Decisions at the top save everyone from re-debating the same topic next week."
+            },
+            {
+              "action": "Optional: use the Skill Packager button below if you want to reuse your team's exact weekly recap format every Tuesday.",
+              "why": "Consistent recaps take under 3 minutes once saved as a checklist."
+            }
+          ],
+          "copyPromptLabel": "Copy absent-teammate check-in prompt",
+          "copyPrompt": "Draft a brief, friendly 3-line Teams message to Marcus Bell (who was out at vendor training during Tuesday's sync). Mention his name came up for revising the vendor invoice PDF template, ask if Thursday, January 21 works for him or if another date fits better, and thank him.",
+          "whatYouShouldSee": "A crisp, trusted weekly recap habit where every decision, owner, and date is verified.",
+          "showCompanionSkills": true,
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [],
+      "safetyCheck": "Keep internal meeting transcripts inside approved workplace tools, separate approved decisions from brainstorms, and confirm any commitment made on behalf of an absent teammate before locking it.",
+      "troubleshooting": [
+        {
+          "problem": "The AI listed 'Buy a new automated phone tree menu' under Decisions Made.",
+          "likelyCause": "AI often treats any discussed proposal as an agreed action unless told to check for explicit approval.",
+          "fix": "Tell AI: 'Move the phone tree and AI tips ideas to the Parking Lot. Only list items explicitly approved by the group under Decisions Made.'"
+        },
+        {
+          "problem": "The AI guessed an owner for the front-desk binder or key list.",
+          "likelyCause": "Models try to be helpful by filling blank cells with frequent speakers' names.",
+          "fix": "Instruct AI: 'Never guess owners for \"someone should\" items. Mark them [Needs Owner] so we can ask for volunteers.'"
+        },
+        {
+          "problem": "Marcus Bell was listed as a confirmed owner with no warning.",
+          "likelyCause": "AI missed comparing the Absent line against the discussion notes.",
+          "fix": "Always cross-check every action owner against the Absent list and flag any absent person as [Confirm with Absent Owner]."
+        }
+      ],
+      "practiceFileIds": [
+        "messy-staff-meeting-notes"
+      ],
+      "exampleId": "meeting-action-log-example",
+      "capabilities": [
+        "chat-upload"
+      ],
+      "selfCheck": [
+        {
+          "question": "During Tuesday's operations sync (Jan 12, 2027), Maya says 'Marcus can probably finish the PDF form by next Thursday,' while Marcus is out at training. How should your recap log that item?",
+          "options": [
+            "Flag it [Confirm with Absent Owner] and [Confirm Exact Date: Thu Jan 21], and message Marcus privately before locking it.",
+            "Assign Marcus a confirmed deadline of Thursday, Jan 14 so the action table has no blanks.",
+            "Move the PDF form to the Parking Lot and wait until next month's meeting to mention it."
+          ],
+          "correctIndex": 0,
+          "explanation": "Tracking the item while visibly flagging absent-owner and exact-date confirmation keeps work from slipping without blindsiding a teammate."
+        }
+      ]
+    },
+    {
+      "id": "team-newsletter",
+      "wave": 2,
+      "category": "meetings-comms",
+      "icon": "newspaper",
+      "title": "Create a Monthly Team Newsletter or Win Spotlight",
+      "tagline": "Turn rough chat updates into a warm 2-minute newsletter after fact-checking names, titles, dates, and confidential leaks.",
+      "deliverables": [
+        "Verified 2-Minute Newsletter",
+        "Roster & Date Audit",
+        "3-Line Teams Teaser"
+      ],
+      "dataHabitBadge": "Roster fact-check + calendar check + leak scrub",
+      "safetyLevel": "yellow",
+      "timeEstimate": "20–30 min",
+      "bestFor": "Monthly team updates, staff shoutouts, department newsletters, or internal milestone digests.",
+      "story": {
+        "scenario": "Four coworkers sent rough chat blurbs for the January 2027 Team Newsletter. Buried inside are spelling/title mistakes, a calendar weekday conflict on the Q1 Town Hall, over-the-top buzzword fluff, and a confidential internal budget note someone accidentally pasted from another email!",
+        "whyThisBeatsPlainChat": "Asking plain chat to 'polish these updates into a newsletter' repeats misspelled coworker names, publishes the wrong weekday, amplifies hype buzzwords, and can happily broadcast an accidentally pasted confidential note to the whole office.",
+        "whyPolishMatters": "Cross-checking against an official roster and running Design & Story Critic turns rough chat notes into a warm, accurate 2-minute read people actually enjoy opening."
+      },
+      "matchingSkillSlug": "team-newsletter-builder",
+      "companionSkillSlugs": [
+        "design-story-critic"
+      ],
+      "startInBaseChat": [
+        "Grab your official team roster CSV alongside the rough chat submissions before opening AI.",
+        "Run the Monthly Team Newsletter & Win Spotlight prompt, confirm the Step 1 roster/calendar/safety audit, and generate the under-300-word newsletter.",
+        "Double-check every coworker's name, title, and event date one last time before hitting Send."
+      ],
+      "upgradeToCowork": [
+        "Place your rough submissions, official roster CSV, and team-newsletter-builder SKILL.md into Claude Cowork or Copilot Workspaces.",
+        "Have the assistant run the roster/calendar/safety audit first, strip confidential notes, and draft both the newsletter and 3-line Teams teaser.",
+        "Run Design & Story Critic to keep formatting crisp and mobile-friendly."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Cross-check rough submissions against the official roster",
+          "whatThisMeans": "Misspelling a teammate's name or getting their job title wrong undercuts a shoutout instantly, and pasted chat threads often carry accidental internal-only notes. Always pair rough updates with your official roster.",
+          "howToDoIt": [
+            {
+              "action": "Download both practice files below: Rough Newsletter Submissions and Official Team Roster CSV.",
+              "why": "Having an authoritative roster beside rough submissions gives both you and AI a single source of truth for names and titles."
+            },
+            {
+              "action": "Scan the rough submissions for anything marked internal or confidential and check any upcoming event date against a real calendar.",
+              "why": "Catching a leaked budget note or wrong weekday BEFORE drafting protects your team from an embarrassing recall email."
+            },
+            {
+              "action": "Keep real employee directories inside approved Yellow workplace tools when running this on your actual team (our practice files are 100% fictional).",
+              "why": "Internal staff rosters are Yellow work data."
+            }
+          ],
+          "whatYouShouldSee": "A clear list of any name/title mismatches, calendar conflicts, confidential side notes to remove, and hype phrases to tone down.",
+          "showPracticeFiles": true,
+          "quickTip": "Good recognition names the concrete win ('cut Monday morning wait times by 35%') instead of empty hype."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Run the Newsletter Builder and approve Step 1 audit",
+          "whatThisMeans": "The Monthly Team Newsletter & Win Spotlight prompt pauses after Step 1 so you see every spelling fix, calendar conflict, and stripped confidential line before any draft is written.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Monthly Team Newsletter & Win Spotlight Builder Prompt' below.",
+              "why": "The checklist enforces roster cross-checking, real calendar checks, leak removal, and plain-English warmth."
+            },
+            {
+              "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with both practice files.",
+              "why": "Giving AI both the rough blurbs and the official roster CSV lets it verify every coworker's name and title automatically."
+            },
+            {
+              "action": "Review Step 1 of the AI's reply: confirm it caught every roster mismatch, flagged the Town Hall weekday conflict for host confirmation, and stripped the accidental confidential note before approving Step 2.",
+              "why": "Verifying the audit first ensures zero sensitive lines or typos leak into the finished newsletter."
+            }
+          ],
+          "whatYouShouldSee": "A clean Step 1 audit followed by a warm, under-300-word newsletter and a 3-line Teams teaser.",
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Compare with the worked example and verify every detail",
+          "whatThisMeans": "Even after AI cleans a draft, spend 60 seconds checking every proper noun, date, and factual claim with your own eyes.",
+          "howToDoIt": [
+            {
+              "action": "Open our Worked Example below and verify the roster fixes (Maya Patel, Operations Lead; Noah Alvarez, Intake Systems Specialist) plus Priya Nair, Elena Ruiz, and Samira Chen.",
+              "why": "Checking every single name and title against the roster guarantees respectful, accurate shoutouts."
+            },
+            {
+              "action": "Verify the Town Hall date flag: Jan 21, 2027 is Thursday and Jan 22, 2027 is Friday, so the draft flags [Confirm with Elena Ruiz: Thu, Jan 21 vs. Fri, Jan 22] rather than guessing which one she meant.",
+              "why": "Confirming ambiguous dates with the host prevents dozens of confused calendar replies."
+            },
+            {
+              "action": "Confirm zero mention of the 6% vendor negotiation or $8,000 contingency appears anywhere, and confirm no unstated details were invented.",
+              "why": "One final privacy and grounding scan prevents accidental leaks or cross-topic errors."
+            }
+          ],
+          "whatYouShouldSee": "A warm, accurate, buzzword-free 2-minute update ready for final polish.",
+          "showWorkedExample": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Run a quick clarity pass and send",
+          "whatThisMeans": "Busy teammates skim newsletters in under two minutes, often on a phone. Keep headings crisp, paragraphs short, and confirm the Town Hall date with Elena before hitting Send.",
+          "howToDoIt": [
+            {
+              "action": "Optional: use the Design & Story Critic button below to verify the subject line is clear, bullets are scannable, and total length stays under 300 words.",
+              "why": "Short, structured updates get read; long walls of text get archived unread."
+            },
+            {
+              "action": "Confirm Thursday Jan 21 vs. Friday Jan 22 with Elena Ruiz, update that single line, then send the newsletter in email or SharePoint News and post the 3-line teaser in Teams.",
+              "why": "Meeting coworkers in Teams with a 3-line summary doubles readership."
+            },
+            {
+              "action": "Keep your verified roster workflow for next month so every issue stays accurate.",
+              "why": "A 2-minute roster check builds a reputation for reliable team communications."
+            }
+          ],
+          "whatYouShouldSee": "A trustworthy, warm monthly team update that spotlights real wins with zero typos or leaks.",
+          "showCompanionSkills": true,
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [],
+      "safetyCheck": "Verify every name and title against an official roster, check event dates on a real calendar, and scan every submission for accidentally pasted confidential notes before sending.",
+      "troubleshooting": [
+        {
+          "problem": "The AI kept 'Operations Manager' or 'Maia Patel' from the rough notes.",
+          "likelyCause": "AI skimmed the submissions without comparing every name cell-by-cell against the roster CSV.",
+          "fix": "Tell AI: 'Compare every person's spelling and job title strictly against official-team-roster.csv and list every difference in Step 1.'"
+        },
+        {
+          "problem": "The newsletter sounds cheesy or full of corporate hype.",
+          "likelyCause": "The rough submission included buzzwords like 'seamless, game-changing synergy'.",
+          "fix": "Ask AI to cut all adjectives and recognize the exact measurable win in plain English instead."
+        },
+        {
+          "problem": "The internal budget contingency note stayed in the draft.",
+          "likelyCause": "Without an explicit safety check, AI tries to include every detail you pasted.",
+          "fix": "Always strip or ask AI to flag any confidential, draft-negotiation, or HR note in Step 1 before drafting."
+        }
+      ],
+      "practiceFileIds": [
+        "newsletter-rough-submissions",
+        "official-team-roster"
+      ],
+      "exampleId": "team-newsletter-example",
+      "capabilities": [
+        "chat-upload"
+      ],
+      "selfCheck": [
+        {
+          "question": "A teammate pastes a great win spotlight into your newsletter intake form, along with a copied side note about an unannounced 6% vendor negotiation. What should you do?",
+          "options": [
+            "Soften the wording of the vendor negotiation so it sounds upbeat and keep it in the Finance blurb.",
+            "Leave the note in the newsletter but add '(Internal: Do Not Forward)' at the top of the email.",
+            "Strip the confidential side note completely during Step 1 audit, alert the sender, and publish only the approved milestone."
+          ],
+          "correctIndex": 2,
+          "explanation": "Never publish confidential or Yellow draft negotiations in an all-staff newsletter, even with a 'Do Not Forward' label."
+        }
+      ],
+      "platformNotes": {
+        "copilot": "If free chat limits uploading two files at once, paste both files into one message labeled === FILE A: ROUGH SUBMISSIONS === and === FILE B: OFFICIAL TEAM ROSTER ===.",
+        "chatgpt": "Upload both files or paste them into one message labeled === FILE A: ROUGH SUBMISSIONS === and === FILE B: OFFICIAL TEAM ROSTER ===."
+      }
+    },
+    {
+      "id": "new-hire-onboarding-hub",
+      "wave": 2,
+      "category": "training-hubs",
+      "icon": "compass",
+      "title": "Build a Mini Team Training Website / New-Hire Hub",
+      "tagline": "Turn an approved Standard Operating Procedure (SOP) into a welcoming, tabbed single-file HTML onboarding site with Owner and Last Verified stamps.",
+      "deliverables": [
+        "4-Tab Interactive HTML Hub",
+        "SOP Grounding Audit",
+        "Maintenance & Sharing Plan"
+      ],
+      "dataHabitBadge": "Source-locked SOP facts + Last Verified & Owner stamp",
+      "safetyLevel": "yellow",
+      "timeEstimate": "30–45 min",
+      "bestFor": "New-hire first-week guides, volunteer onboarding hubs, team playbooks, or department resource mini-sites.",
+      "story": {
+        "scenario": "New hires currently receive a dense multi-section Standard Operating Procedure (SOP #ONB-04) buried in email, and half of them ask the same Day-1 questions about badges, IT setup, and who to message. You want a welcoming, clickable 4-tab mini-site that sticks strictly to approved SOP facts, flags any dead link or unstated fee, and stamps the Owner and Next Review Date right on the page.",
+        "whyThisBeatsPlainChat": "Asking plain chat to 'make a new-hire onboarding website' invents fake benefits rules, links straight to dead intranet URLs, guesses missing dollar amounts, and leaves zero freshness date so the site goes stale silently.",
+        "whyPolishMatters": "Running Design & Story Critic makes sure a nervous new hire on Day 1 can find their check-in time, IT helpdesk extension, and buddy tour in five seconds."
+      },
+      "matchingSkillSlug": "onboarding-hub-builder",
+      "companionSkillSlugs": [
+        "design-story-critic"
+      ],
+      "startInBaseChat": [
+        "Audit your approved SOP first: confirm Owner, Effective Date, Next Review Date, dead links, and missing figures.",
+        "Run the Mini Training Website & New-Hire Hub prompt in Claude Artifacts or Gemini Canvas (or save the HTML locally and open in Chrome/Edge) after approving Step 1.",
+        "Test all 4 tabs against the SOP, confirm the Owner/Review stamp is visible, and share inside approved workplace channels."
+      ],
+      "upgradeToCowork": [
+        "Place your approved onboarding SOP and onboarding-hub-builder SKILL.md into Claude Cowork, Gemini Canvas, or Copilot Workspaces.",
+        "Generate both the tabbed HTML mini-site and a printable PDF handout for Day-1 folders.",
+        "Set a recurring 6-month calendar reminder for the Document Owner to re-verify every link."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Verify the approved SOP, owner, and stale-link traps",
+          "whatThisMeans": "An outdated training website is worse than no website. Before building anything visual, confirm you are starting from an approved Standard Operating Procedure (SOP) and spot any dead URLs or missing policy numbers.",
+          "howToDoIt": [
+            {
+              "action": "Download our fictional Approved New-Hire First-Week SOP (#ONB-04) below, or grab one approved internal onboarding guide of your own (keep real internal SOPs in approved Yellow work tools).",
+              "why": "Starting from a numbered, owner-stamped SOP keeps every single fact verifiable."
+            },
+            {
+              "action": "Note the Document Owner, Effective Date, and Next Review Date at the top, and scan the tools/links section for any outdated URL or unstated fee amount.",
+              "why": "Flagging stale links and missing dollar amounts up front stops AI from publishing dead buttons or guessed fees."
+            },
+            {
+              "action": "Never put private internal passwords, Wi-Fi keys, or building door codes into an onboarding mini-site.",
+              "why": "Security credentials belong in live IT onboarding, never static web pages."
+            }
+          ],
+          "whatYouShouldSee": "A verified SOP header (Owner + Review Date) plus any outdated links or unstated fees flagged to confirm before publishing.",
+          "showPracticeFiles": true,
+          "quickTip": "Every internal training hub should display 'Owner + Last Verified + Next Review Date' in the footer so readers know it is current."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Build the 4-tab single-file HTML onboarding hub",
+          "whatThisMeans": "You can turn a plain SOP into a clickable 4-tab mini-site (Day 1, Week 1 Checklist, Everyday Tools, Who to Ask) in one single HTML file that previews live in Claude Artifacts or Gemini Canvas, or opens locally in Chrome or Edge.",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Mini Training Website & New-Hire Hub Builder Prompt' below.",
+              "why": "The checklist pauses after Step 1 for your grounding audit, enforces zero invented policies, and builds the mandatory Freshness Stamp automatically."
+            },
+            {
+              "action": "Paste it into Claude (Artifacts), Gemini (Canvas), ChatGPT, or Copilot Chat along with SOP #ONB-04.",
+              "why": "Approving the Step 1 audit first guarantees legacy links and missing fees stay flagged instead of guessed."
+            },
+            {
+              "action": "Confirm Step 1 cited every section accurately and flagged any stale link or missing fee before telling AI to generate the single-file HTML mini-site.",
+              "why": "Grounding every tab in the SOP prevents misleading a new employee on their first morning."
+            }
+          ],
+          "whatYouShouldSee": "A warm, high-contrast 4-tab HTML onboarding hub with an interactive Week-1 checklist, clean Who-to-Ask cards, and a visible Owner & Review Date footer.",
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Test all 4 tabs and verify every contact against the SOP",
+          "whatThisMeans": "Click through every tab, checkbox, and contact card yourself and compare against our worked example before showing HR or your manager.",
+          "howToDoIt": [
+            {
+              "action": "Open our Worked Example below and verify every time (8:45 AM badge, 9:30 AM Room 204 IT/MFA setup, 11:00 AM buddy coffee), extension (ext. 4100), and contact name.",
+              "why": "One wrong room number or start time on Day 1 creates unnecessary stress for a new hire."
+            },
+            {
+              "action": "Click all 4 tabs and check off two Week-1 items, then confirm the page displays an honest note that checkboxes save in this browser only.",
+              "why": "Setting clear expectations prevents a new hire from thinking HR automatically sees their local checkmarks."
+            },
+            {
+              "action": "Confirm the retired 2019 link (Sec 3.2) and unstated garage deposit (Sec 3.4) remain clearly marked [Confirm Before Publishing] until verified with IT and HR / Security.",
+              "why": "Visible placeholders make it easy for the policy owner to fill in the final two facts."
+            }
+          ],
+          "whatYouShouldSee": "A fully working 4-tab onboarding hub where every fact traces cleanly back to SOP #ONB-04.",
+          "showWorkedExample": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Polish readability and set your 6-month freshness reminder",
+          "whatThisMeans": "Before sharing with new hires, check visual clarity, choose an IT-approved sharing channel, and put the Next Review Date on the calendar.",
+          "howToDoIt": [
+            {
+              "action": "Optional: use the Design & Story Critic button below (or the print-safe follow-up prompt) to make sure Day 1 essentials pop immediately and print cleanly to PDF.",
+              "why": "A calm, uncluttered Day-1 page helps new teammates feel welcomed instead of overwhelmed."
+            },
+            {
+              "action": "Once IT/HR confirm the 2 flagged items, share the mini-site inside your internal SharePoint/intranet folder (or print to a clean 2-page PDF if Outlook/Teams blocks .html files).",
+              "why": "Internal team guides belong inside your workplace boundary, not public personal links."
+            },
+            {
+              "action": "Put a 15-minute calendar reminder on the Owner's calendar for the Next Scheduled Review Date (July 1, 2027).",
+              "why": "Scheduled reviews keep your mini-site accurate long after launch day."
+            }
+          ],
+          "copyPromptLabel": "Copy print-friendly PDF layout prompt",
+          "copyPrompt": "Add a clean @media print style section to my single-file HTML onboarding hub so that if someone chooses Print -> Save as PDF, all 4 tabs display neatly in order with clear headings and the Source & Last Verified footer stays visible.",
+          "whatYouShouldSee": "A welcoming, source-locked onboarding hub with a clear owner, verified facts, and a built-in review cycle.",
+          "showCompanionSkills": true,
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [
+        "gemini-canvas-app",
+        "srinivasan-notebooklm"
+      ],
+      "safetyCheck": "Ground every fact strictly in an approved SOP, never include passwords or door codes, stamp the Owner and Next Review Date visibly, and share internal guides only inside workplace tools.",
+      "troubleshooting": [
+        {
+          "problem": "The AI invented a $25 garage keycard deposit amount.",
+          "likelyCause": "SOP Sec 3.4 mentions a refundable deposit without stating a dollar figure, so AI guessed a common number.",
+          "fix": "Tell AI: 'Remove the guessed $25 figure. Mark the garage keycard deposit as [Deposit Amount: Confirm with HR / Security].'"
+        },
+        {
+          "problem": "The HTML page turned http://old-intranet-2019.local/docs into a clickable button.",
+          "likelyCause": "AI automatically turns any URL in the source text into a live link.",
+          "fix": "Replace legacy URLs with a plain-text placeholder '[Confirm Current SharePoint Link with IT]' until verified."
+        },
+        {
+          "problem": "Coworkers cannot open a .html attachment in Outlook or Teams.",
+          "likelyCause": "Many workplace security filters block interactive buttons inside emailed .html files.",
+          "fix": "Host the approved page inside SharePoint/intranet with IT, or open it locally in Chrome/Edge and Print to PDF for an email-safe handout."
+        }
+      ],
+      "practiceFileIds": [
+        "new-hire-first-week-guide"
+      ],
+      "exampleId": "new-hire-onboarding-hub-example",
+      "capabilities": [
+        "chat-upload",
+        "single-file-html"
+      ],
+      "platformNotes": {
+        "chatgpt": "ChatGPT outputs the complete HTML code block in chat. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as onboarding-hub.html, and double-click to open in Chrome or Edge.",
+        "copilot": "Unlicensed Copilot Chat gives you clean HTML code in chat. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as onboarding-hub.html, and double-click in Edge or Chrome."
+      },
+      "selfCheck": [
+        {
+          "question": "Why should every mini training website or onboarding hub display a visible Owner, Source SOP #, and Next Review Date in the footer?",
+          "options": [
+            "So new hires know the guidance is current and the owner knows exactly when to re-verify contacts, links, and policy rules.",
+            "Because SharePoint will not open an HTML file unless it includes a footer date.",
+            "So new hires can edit the policy themselves whenever a phone extension changes."
+          ],
+          "correctIndex": 0,
+          "explanation": "A visible freshness stamp and calendar reminder prevent helpful team mini-sites from drifting out of date."
+        }
+      ]
+    },
+    {
+      "id": "decision-helper-router",
+      "wave": 2,
+      "category": "training-hubs",
+      "icon": "git-branch",
+      "title": "Create a \"Which Form / Which Process?\" Decision Helper",
+      "tagline": "Turn confusing office routing rules into a clickable 3-question HTML helper after auditing every edge case in a Truth Table.",
+      "deliverables": [
+        "Audited Truth Table",
+        "3-Click HTML Decision Helper",
+        "5-Scenario Test Script"
+      ],
+      "dataHabitBadge": "Complete Truth Table + boundary edge-case audit",
+      "safetyLevel": "green",
+      "timeEstimate": "30–45 min",
+      "bestFor": "Purchase forms, travel pre-approvals, IT ticket routing, facilities requests, or HR intake triage.",
+      "story": {
+        "scenario": "Every week, staff submit the wrong purchase, travel, IT, or facilities form because Policy #OPS-12 mixes dollar cutoffs, stacked tax-form rules, and after-hours emergency hotlines. Before building a clickable 3-question 'Which Form?' HTML helper, you prove every single combination and boundary number in a Truth Table so nobody gets routed to the wrong form.",
+        "whyThisBeatsPlainChat": "Asking plain chat directly to 'make a Which Form? web helper' misses exact dollar cutoffs, drops stacked attachment rules, and can send non-urgent evening IT requests to an emergency outage hotline.",
+        "whyPolishMatters": "Clicking through a 5-scenario boundary test script proves every single edge case routes cleanly before sharing the helper with busy staff."
+      },
+      "matchingSkillSlug": "decision-router-builder",
+      "companionSkillSlugs": [
+        "design-story-critic",
+        "ai-council-validator"
+      ],
+      "startInBaseChat": [
+        "Read the routing policy and list every dollar threshold, urgency rule, and stacked attachment rule (like New Vendor W-9).",
+        "Run the Interactive Form & Process Decision Router prompt, audit the Step 1 Truth Table and boundary cases first, then generate the 3-click single-file HTML helper.",
+        "Click through all 5 boundary test cases in your browser before sharing with teammates."
+      ],
+      "upgradeToCowork": [
+        "Load your approved routing policy and decision-router-builder SKILL.md into Claude Artifacts, Gemini Canvas, or Copilot Workspaces.",
+        "Approve the complete Truth Table first, then generate both the clickable HTML router and a printable 1-page quick-reference table.",
+        "Run the AI Council (End-User Advocate) to test clarity for a brand-new employee."
+      ],
+      "walkthroughSteps": [
+        {
+          "stepNumber": 1,
+          "title": "Spot every threshold, stacked rule, and boundary case",
+          "whatThisMeans": "A Truth Table (a plain grid listing every possible combination of user answers and the exact resulting form) catches policy gaps before a single line of HTML is written.",
+          "howToDoIt": [
+            {
+              "action": "Download our fictional Office Request Routing Policy (#OPS-12) below, or grab a non-sensitive routing checklist from your own team.",
+              "why": "Starting from real multi-rule text teaches you to catch boundary overlaps and stacked rules."
+            },
+            {
+              "action": "Circle every dollar threshold, any stacked add-on rule (like attaching tax form W-9 for a brand-new vendor), and any special trigger (such as overnight travel or urgent safety hazards).",
+              "why": "Boundary numbers and stacked rules are where 90% of interactive decision helpers break."
+            },
+            {
+              "action": "Scan the IT and Travel sections for timing gaps (for example, what happens to non-urgent requests submitted outside standard business hours, or urgent trips under the advance-notice window?).",
+              "why": "Spotting gaps upfront stops staff from calling an emergency hotline for routine requests."
+            }
+          ],
+          "whatYouShouldSee": "A clear list of 4 request categories, exact dollar cutoffs, stacked rules, and timing gaps ready for your Truth Table.",
+          "showPracticeFiles": true,
+          "quickTip": "Never skip the Truth Table! Fixing a boundary rule in a 12-row table takes 10 seconds; finding it buried inside HTML code takes 10 times longer."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Approve the Truth Table, then generate the 3-click HTML helper",
+          "whatThisMeans": "The Interactive Form & Process Decision Router pauses after Step 1 so you verify every path, timeline, and boundary in the Truth Table, then generates a clean single-file HTML page (live in Claude Artifacts or Gemini Canvas, or save as form-helper.html and double-click in Chrome or Edge).",
+          "howToDoIt": [
+            {
+              "action": "Click 'Copy Interactive Form & Process Decision Router Prompt' below.",
+              "why": "The checklist forces a complete Truth Table audit first, a max-3-click screen layout, and a 5-scenario test script."
+            },
+            {
+              "action": "Paste it into Claude (Artifacts), Gemini (Canvas), ChatGPT, or Copilot Chat along with Policy #OPS-12.",
+              "why": "Reviewing the Truth Table in Step 1 ensures exact cutoffs and stacked rules are explicitly agreed before generating code."
+            },
+            {
+              "action": "Confirm Step 1 caught all exact dollar cutoffs, stacked new-vendor W-9 rules, turnaround timelines, and after-hours vs. business-hours IT gaps before approving Step 2.",
+              "why": "A verified Truth Table makes the generated interactive HTML helper almost bug-free on the first try."
+            }
+          ],
+          "whatYouShouldSee": "A complete 12-row Truth Table, a clean 3-question interactive HTML router with a Start Over button and Policy Owner footer, plus 5 boundary test scenarios.",
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
+        },
+        {
+          "stepNumber": 3,
+          "title": "Click through all 5 boundary test scenarios by hand",
+          "whatThisMeans": "Treat your clickable helper like a real tool: run every tricky edge case yourself and verify the Result Card matches the Truth Table 100%.",
+          "howToDoIt": [
+            {
+              "action": "Open our Worked Example below and run all 5 manual test cases in your preview ($450 new vendor -> Form P-1 + Form F-9; exact $1,000 -> Form P-2 + 1 quote; Saturday software license -> Form IT-2, NOT ext. 4199; $250 trip with hotel -> Form T-1; broken exterior lock -> ext. 4000 + FAC-1).",
+              "why": "Testing combined and boundary conditions proves the step-by-step routing rules actually work."
+            },
+            {
+              "action": "Click 'Start Over' between tests to make sure earlier checkbox choices clear completely.",
+              "why": "A stuck checkbox from a previous test (like 'New Vendor = Yes') can silently corrupt the next answer."
+            },
+            {
+              "action": "Check that every Form ID (P-1, P-2, F-9, IT-1, IT-2, E-1, T-1, FAC-1), hotline extension (ext. 4000, ext. 4199), turnaround timeline, and Policy Owner footer matches Policy #OPS-12.",
+              "why": "One typo in a phone extension or form code creates immediate confusion for staff."
+            }
+          ],
+          "whatYouShouldSee": "5 out of 5 boundary test cases passing cleanly with exact form IDs, attachments, timelines, and approvers.",
+          "showWorkedExample": true
+        },
+        {
+          "stepNumber": 4,
+          "title": "Confirm policy boundaries with owners and share safely",
+          "whatThisMeans": "Before rolling out a form helper to your department, confirm any clarified policy boundary with Operations/Finance and pick a clean internal home.",
+          "howToDoIt": [
+            {
+              "action": "Confirm the flagged policy edge cases ($500.00 / $1,000.00 cutoffs, non-standard equipment < $500, in-hours IT outage, and <14-day urgent travel) with Finance, IT, and Operations.",
+              "why": "Policy owners appreciate when you surface fuzzy wording and lock down a single clear answer."
+            },
+            {
+              "action": "Optional: use the Design & Story Critic or AI Council Validator button below to test whether a brand-new employee understands every question label in under 15 seconds.",
+              "why": "Plain-English button labels beat internal policy jargon every time."
+            },
+            {
+              "action": "Publish inside your approved SharePoint/intranet space with the Policy #OPS-12 Owner (Operations & Finance) and Last Verified date stamped in the footer (or export the Truth Table as a 1-page printable cheat sheet if IT blocks .html hosting).",
+              "why": "Even if you never host HTML, the audited Truth Table alone makes a high-value 1-page office job aid."
+            }
+          ],
+          "whatYouShouldSee": "A battle-tested, policy-verified 'Which Form?' helper and Truth Table that cuts intake rework across the office.",
+          "showCompanionSkills": true,
+          "showSafetyAndFixes": true
+        }
+      ],
+      "featuredResourceIds": [
+        "claude-artifacts-app"
+      ],
+      "safetyCheck": "Verify every boundary and stacked rule in a Truth Table before coding, test all 5 edge cases by hand, confirm fuzzy policy boundaries with the owner, and stamp Last Verified in the footer.",
+      "troubleshooting": [
+        {
+          "problem": "Selecting a $200 purchase with a new vendor only showed Form P-1 and forgot the tax form W-9 (Form F-9).",
+          "likelyCause": "Simple step-by-step rules often stop after matching 'Under $500' without checking stacked rules.",
+          "fix": "Tell AI: 'Always check the New Vendor toggle independently across ALL dollar tiers and append Form F-9 (Signed W-9) whenever New Vendor = Yes.'"
+        },
+        {
+          "problem": "Selecting 'After 5:00 PM' for a routine new software license told the user to call the emergency outage hotline.",
+          "likelyCause": "Time-of-day was checked before distinguishing 'Urgent Outage' from 'Non-Urgent License or Password Request'.",
+          "fix": "Ask AI to route ONLY 'Active Urgent Outage after 5:00 PM or weekends' to ext. 4199, route routine licenses to Form IT-2, and route non-urgent after-hours password/bug tickets to Form IT-1 for next business day."
+        },
+        {
+          "problem": "Old selections stayed checked after clicking Start Over.",
+          "likelyCause": "The Start Over button jumped back to Question 1 without clearing earlier checkbox choices.",
+          "fix": "Tell AI: 'Make Start Over reset every selected category, dollar tier, and special checkbox back to empty.'"
+        }
+      ],
+      "practiceFileIds": [
+        "office-request-routing-rules"
+      ],
+      "exampleId": "decision-helper-router-example",
+      "capabilities": [
+        "chat-upload",
+        "single-file-html"
+      ],
+      "platformNotes": {
+        "chatgpt": "ChatGPT outputs the self-contained HTML file in chat. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as form-helper.html, and double-click to test in Chrome or Edge.",
+        "copilot": "Unlicensed Copilot Chat provides the single-file HTML code cleanly. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as form-helper.html, and double-click in Edge or Chrome."
+      },
+      "selfCheck": [
+        {
+          "question": "Why should you audit a complete Truth Table in Step 1 BEFORE generating an interactive 'Which Form?' HTML helper?",
+          "options": [
+            "Because once you approve a Truth Table, you no longer need to click-test the finished HTML helper.",
+            "Because a Truth Table exposes fuzzy cutoff numbers ($500, $1,000) and stacked rules (like New Vendor W-9) in 10 seconds before they get buried inside HTML code.",
+            "Because free AI chat tools only generate HTML if you paste a table in Markdown format first."
+          ],
+          "correctIndex": 1,
+          "explanation": "A Truth Table catches boundary overlaps and stacked rules upfront, and your 5-scenario click test then verifies the HTML code matches the table."
         }
       ]
     }

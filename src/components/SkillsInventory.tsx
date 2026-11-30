@@ -15,11 +15,17 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import type { AccessTierId, RecipeItem, SkillAsset } from "@/lib/types";
+import type {
+  AccessTierId,
+  RecipeItem,
+  SkillAsset,
+  WorkshopCategory,
+} from "@/lib/types";
 
 interface SkillsInventoryProps {
   skills: SkillAsset[];
   recipes?: RecipeItem[];
+  categories?: WorkshopCategory[];
   selectedTierId: AccessTierId;
   focusedSkillSlug: string | null;
 }
@@ -63,6 +69,7 @@ function renderPlainPreview(bodyMarkdown: string) {
 export function SkillsInventory({
   skills,
   recipes = [],
+  categories = [],
   selectedTierId,
   focusedSkillSlug,
 }: SkillsInventoryProps) {
@@ -87,6 +94,11 @@ export function SkillsInventory({
     }
   }, [focusedSkillSlug, skills]);
 
+  const categoryLabelMap = useMemo(
+    () => new Map(categories.map((c) => [c.id, c.label])),
+    [categories]
+  );
+
   const recipeBySkillSlug = useMemo(() => {
     const map = new Map<string, RecipeItem>();
     for (const r of recipes) {
@@ -106,17 +118,21 @@ export function SkillsInventory({
       if (filter !== "all" && s.category !== filter) return false;
       if (!q) return true;
       const pairedRecipe = recipeBySkillSlug.get(s.slug);
+      const pairedCategory = pairedRecipe
+        ? categoryLabelMap.get(pairedRecipe.category) ?? ""
+        : "";
       const haystack = [
         s.plainTitle,
         s.description,
         s.slug,
         pairedRecipe?.title ?? "",
+        pairedCategory,
       ]
         .join(" ")
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [skills, filter, searchQuery, recipeBySkillSlug]);
+  }, [skills, filter, searchQuery, recipeBySkillSlug, categoryLabelMap]);
 
   const processCount = skills.filter((s) => s.category === "process").length;
   const deliverableCount = skills.filter(
@@ -569,17 +585,24 @@ export function SkillsInventory({
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${
-                        skill.category === "process"
-                          ? "bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
-                          : "bg-[var(--bg-amber-tint)] text-[var(--accent-terracotta-dark)]"
-                      }`}
-                    >
-                      {skill.category === "process"
-                        ? "Process & Critique"
-                        : "Deliverable"}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${
+                          skill.category === "process"
+                            ? "bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
+                            : "bg-[var(--bg-amber-tint)] text-[var(--accent-terracotta-dark)]"
+                        }`}
+                      >
+                        {skill.category === "process"
+                          ? "Process & Critique"
+                          : "Deliverable"}
+                      </span>
+                      {pairedRecipe && categoryLabelMap.get(pairedRecipe.category) && (
+                        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
+                          {categoryLabelMap.get(pairedRecipe.category)}
+                        </span>
+                      )}
+                    </div>
                     <span className="text-xs font-medium text-[var(--ink-muted)]">
                       Saved Checklist · {skill.lineCount} lines
                     </span>

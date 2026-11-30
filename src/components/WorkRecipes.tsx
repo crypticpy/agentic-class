@@ -12,21 +12,30 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  ClipboardCheck,
   Clock,
+  Compass,
   Copy,
   Download,
   ExternalLink,
+  GitBranch,
+  GitCompareArrows,
   GitMerge,
   Kanban,
   LayoutGrid,
+  ListChecks,
   Megaphone,
+  MessageSquareText,
+  Newspaper,
   PartyPopper,
   PieChart,
   Play,
+  Scale,
   Search,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  TrendingUp,
   Wrench,
   X,
 } from "lucide-react";
@@ -86,6 +95,15 @@ const ICON_MAP: Record<string, typeof LayoutGrid> = {
   kanban: Kanban,
   "git-merge": GitMerge,
   "party-popper": PartyPopper,
+  "git-compare": GitCompareArrows,
+  "trending-up": TrendingUp,
+  "message-square": MessageSquareText,
+  scale: Scale,
+  "clipboard-check": ClipboardCheck,
+  "list-checks": ListChecks,
+  newspaper: Newspaper,
+  compass: Compass,
+  "git-branch": GitBranch,
 };
 
 const DATA_HYGIENE_RULES = [
@@ -794,6 +812,10 @@ export function WorkRecipes({
                           );
                         })}
                       </ul>
+                      <RenameLabels
+                        className="mt-2.5"
+                        texts={featuredVideos.map((v) => v.title)}
+                      />
                     </div>
                   )}
                 </div>
@@ -1036,10 +1058,17 @@ export function WorkRecipes({
           </div>
         </div>
 
-        {selectedCategory !== "all" && categoryMap.get(selectedCategory) && (
-          <p className="mt-2.5 text-xs text-[var(--ink-muted)]">
-            {categoryMap.get(selectedCategory)?.summary}
-          </p>
+        {(selectedCategory !== "all" || searchQuery.trim()) && (
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+            <span>
+              {selectedCategory !== "all" && categoryMap.get(selectedCategory)
+                ? categoryMap.get(selectedCategory)?.summary
+                : `Search results for "${searchQuery.trim()}"`}
+            </span>
+            <span className="font-semibold text-[var(--ink-secondary)]">
+              Showing {filteredRecipes.length} of {recipes.length} workshops
+            </span>
+          </div>
         )}
 
         {filteredRecipes.length === 0 ? (

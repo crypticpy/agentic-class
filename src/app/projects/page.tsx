@@ -3,9 +3,9 @@ import { loadPortalData } from "@/lib/portalData";
 import { ProjectsStepper } from "@/components/ProjectsStepper";
 
 export const metadata: Metadata = {
-  title: "Work Recipes | Getting Started with AI at Work",
+  title: "Work Recipes & Use Case Catalog | Getting Started with AI at Work",
   description:
-    "Copy-and-go step-by-step desk walkthroughs for a mini-app plan, KPI dashboard, staff training handout, and 5-second event flyer.",
+    "19 practical 4-step office workshops across 6 categories (budgets, spreadsheets, surveys, vendor quotes, PMO trackers, meeting logs, training hubs, and events) with safe practice files and data-handling habits.",
 };
 
 export default function ProjectsPage() {

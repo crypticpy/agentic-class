@@ -1,0 +1,30 @@
+OFFICE TRAINING & SCHEDULING PLATFORM - VENDOR QUOTES PACKET (Fictional Practice Data)
+Target Scope: 40 office staff users | Evaluation horizon: 3 years
+Required Features: Single sign-on (Microsoft 365), mobile-friendly calendar, automated email reminders, CSV completion exports.
+
+======================================================================
+SECTION 1: VENDOR A - CLEARPATH LEARNING (Quote #CP-409)
+======================================================================
+Sec 1.1 Overview: Lightweight cloud training and session booking tool built for small teams.
+Sec 1.2 License Pricing: $4,800 per year for up to 50 active users (billed annually, 1-year renewable term).
+Sec 1.3 Setup & Onboarding: Mandatory one-time Year-1 implementation and CSV import fee of $2,400.
+Sec 1.4 Support & Features: Includes Microsoft 365 single sign-on and CSV exports. Automated email reminders are available on the Pro add-on tier (pricing not included in this quote). Email support available during business hours.
+Sec 1.5 Exit Terms: 30-day written cancellation notice prior to annual renewal; self-service CSV export included at no extra fee.
+
+======================================================================
+SECTION 2: VENDOR B - BRIGHTDESK PORTAL (Quote #BD-218)
+======================================================================
+Sec 2.1 Overview: Modern workplace scheduling and micro-training hub with mobile-first interface.
+Sec 2.2 License Pricing: $14 per user per month, billed annually based on active seat count (minimum 25 seats).
+Sec 2.3 Setup & Onboarding: Guided onboarding, template import, and 1 live admin session included at $0.
+Sec 2.4 Support & Features: Includes Microsoft 365 single sign-on, mobile calendar, automated email reminders, and self-service CSV exports. Guaranteed 24-hour business-day email and chat support SLA.
+Sec 2.5 Contract Terms: 2-year rate lock guaranteed. Standard annual renewal pricing applies in Year 3 and beyond; customers may export all CSV data at any time.
+
+======================================================================
+SECTION 3: VENDOR C - HARBORSUITE CLOUD (Quote #HS-774)
+======================================================================
+Sec 3.1 Overview: Full-featured scheduling, training tracking, and automated reminder platform for mid-size offices.
+Sec 3.2 License Pricing: 3-year committed bundle at $18,900 total (covers up to 60 users; payable $6,300/year over 3 years).
+Sec 3.3 Setup & Onboarding: Dedicated implementation specialist, custom branding, and 2 live staff training sessions included at $0.
+Sec 3.4 Support & Features: Includes Microsoft 365 single sign-on, mobile-friendly calendar, automated email/Teams reminders, custom CSV reports, and a guaranteed 4-hour business-day phone & ticket SLA.
+Sec 3.5 Contract & Exit Terms: 3-year minimum commitment. Upon contract termination, standard full-database export assistance is quoted upon request.

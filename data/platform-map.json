@@ -351,6 +351,45 @@
         "sourceUrl": "https://support.google.com/gemini/answer/16047321?hl=en",
         "verified": true
       }
+    },
+    "single-file-html": {
+      "plain": "Build and preview a self-contained single-file HTML page (no developer tools or paid plan needed).",
+      "copilot": {
+        "name": "HTML code block + browser preview",
+        "whereToFind": "Ask Copilot Chat for one single-file HTML page → Copy code → Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format → Make Plain Text) → save as page.html → double-click in Edge or Chrome",
+        "freeTier": "yes",
+        "planNote": "Works in free unlicensed Copilot Chat and licensed M365 Copilot",
+        "caveat": "If Outlook or Teams blocks raw .html email attachments, print the page to PDF from Chrome/Edge or host inside SharePoint with IT.",
+        "sourceUrl": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "HTML code block + browser preview",
+        "whereToFind": "Ask ChatGPT for one single-file HTML page → Copy code → Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format → Make Plain Text) → save as page.html → double-click in Chrome or Edge",
+        "freeTier": "yes",
+        "planNote": "Works on Free, Plus, Pro, and Work ChatGPT plans",
+        "caveat": "ChatGPT no longer opens a side-by-side HTML canvas; saving as a local .html file works reliably on every computer.",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "verified": true
+      },
+      "claude": {
+        "name": "Claude Artifacts (live preview)",
+        "whereToFind": "Ask Claude for one single-file HTML page → it renders live right beside your chat in Artifacts",
+        "freeTier": "yes",
+        "planNote": "Works on Free, Pro, Max, and Team plans",
+        "caveat": "You can also click Download to save the .html file locally or Print to PDF.",
+        "sourceUrl": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Gemini Canvas (live preview)",
+        "whereToFind": "gemini.google.com → turn on Canvas → ask for one single-file HTML page → preview live",
+        "freeTier": "yes",
+        "planNote": "Free for all Gemini users",
+        "caveat": "You can copy or export the single HTML file anytime to open locally in Chrome or Edge.",
+        "sourceUrl": "https://support.google.com/gemini/answer/16047321?hl=en",
+        "verified": true
+      }
     }
   }
 }

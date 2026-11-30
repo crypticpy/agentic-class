@@ -493,5 +493,40 @@ export const BUZZWORDS: BuzzwordEntry[] = [
     term: "Single-File HTML & Mermaid Diagram",
     plainEnglish: "One Clickable Webpage File & Text-to-Flowchart",
     example: "A single-file HTML page puts design and interactive buttons in one file you can save on your computer and double-click to open in Chrome or Edge. A Mermaid diagram is a short block of plain text that tools turn into a clean flowchart."
+  },
+  {
+    term: "XLOOKUP & Key Normalization (TRIM / UPPER)",
+    plainEnglish: "Matching Two Spreadsheets After Cleaning IDs",
+    example: "XLOOKUP looks up an Employee ID from Sheet A inside Sheet B. Key normalization uses =TRIM(UPPER(...)) to strip extra spaces, match letter case, and fix missing leading zeros (like EMP-4 vs. EMP-004) first so real matches aren't missed."
+  },
+  {
+    term: "RACI Matrix",
+    plainEnglish: "Clear Project Roles (One Final Owner Per Task)",
+    example: "Stands for Responsible (does the work), Accountable (the single final owner), Consulted (gives input), and Informed (kept updated). Every row gets exactly one Accountable person, never 'Everyone'."
+  },
+  {
+    term: "Truth Table",
+    plainEnglish: "Complete Rule Grid Checked Before Building",
+    example: "A simple table listing every combination of policy rules and boundary numbers (like exact $500 or $1,000) so an interactive 'Which Form?' helper never routes someone to the wrong form."
+  },
+  {
+    term: "Weighted Scoring Matrix",
+    plainEnglish: "Apples-to-Apples Vendor Scorecard",
+    example: "Scores competing vendor quotes on a 1-5 scale across weighted criteria (such as Cost 35%, Features 30%, Support 20%, Flexibility 15%) so priorities stay transparent and auditable."
+  },
+  {
+    term: "SSO & MFA",
+    plainEnglish: "Work Login (Single Sign-On) & Extra Sign-In Code",
+    example: "SSO lets staff sign into a new tool using their normal Microsoft 365 work account. MFA (Multi-Factor Authentication) is the extra phone code or app approval that protects your account."
+  },
+  {
+    term: "SOP (Standard Operating Procedure)",
+    plainEnglish: "Official Step-by-Step Team Guide",
+    example: "Your organization's approved written instructions for a repeatable task, stamped with an Owner and Next Review Date so staff know it is current."
+  },
+  {
+    term: "Codebook, Deduplicate & Parking Lot",
+    plainEnglish: "Topic List, Remove Repeats, and Save-for-Later List",
+    example: "A codebook is an agreed list of 4 to 6 short theme labels for coding open comments. Deduplicate means removing exact repeat rows before counting. A Parking Lot holds good side ideas so they don't derail your current project."
   }
 ];
