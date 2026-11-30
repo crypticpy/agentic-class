@@ -106,6 +106,80 @@ export function HomeHub({ data }: HomeHubProps) {
             </div>
           </section>
 
+          {/* Conversational AI Rhythm Strip: Set the Scene -> Brainstorm -> Plan -> Build -> Polish -> Repeat */}
+          <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-8 sm:py-10">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div className="max-w-3xl">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+                    The Big Shift · Have the Conversation with AI
+                  </p>
+                  <h2 className="mt-1 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
+                    Better results come from a conversation, not a single prompt
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    Instead of typing one wish into a blank chat box, walk AI
+                    through the same rhythm you use with a trusted colleague—and
+                    repeat the loop even on a finished draft to keep leveling it
+                    up. Throughout this guide, we follow one fictional city
+                    department (<strong>Cedar Hollow Parks &amp; Recreation</strong>
+                    ) so every file and lesson flows together.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+                {[
+                  {
+                    step: "01",
+                    name: "Set the scene",
+                    desc: "Share who is in the room, what files you have, and what you need.",
+                  },
+                  {
+                    step: "02",
+                    name: "Brainstorm",
+                    desc: "Talk through 2–3 angles with AI before committing to one.",
+                  },
+                  {
+                    step: "03",
+                    name: "Plan",
+                    desc: "Use a Saved Checklist to approve a short blueprint first.",
+                  },
+                  {
+                    step: "04",
+                    name: "Build",
+                    desc: "Generate the doc, dashboard, handout, or small prototype.",
+                  },
+                  {
+                    step: "05",
+                    name: "Polish",
+                    desc: "Use review lenses to see around corners and catch blind spots.",
+                  },
+                  {
+                    step: "↻",
+                    name: "Repeat",
+                    desc: "Run another quick round on a finished draft to level it up.",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.name}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5"
+                  >
+                    <span className="font-mono text-xs font-bold text-[var(--accent-teal)]">
+                      {item.step}
+                    </span>
+                    <p className="mt-1 font-editorial text-sm font-semibold text-[var(--ink-primary)]">
+                      {item.name}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
           {/* Clean 3-Door Chapter Hub */}
           <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/45 py-12 sm:py-16">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">

@@ -171,6 +171,15 @@ export interface LessonGuide {
   platformNotes?: Partial<Record<PlatformId, string>>;
 }
 
+export interface PathComparisonCallout {
+  title: string;
+  plainChatLabel: string;
+  plainChatPoints: string[];
+  workflowLabel: string;
+  workflowPoints: string[];
+  takeaway: string;
+}
+
 export interface LearningLesson {
   id: string;
   stepNumber: number;
@@ -178,6 +187,14 @@ export interface LearningLesson {
   watchMinutes: number;
   practiceMinutes: number;
   safetyLevel: "green" | "yellow";
+  /** Plain-English lesson headline shown first on the card (above the video title). */
+  lessonTitle?: string;
+  /** 1-2 sentences setting up the workplace situation and why we are doing this step now. */
+  scenarioHook?: string;
+  /** Concrete benefit of this setup over typing a one-off prompt in a blank chat. */
+  whyBetterThanPlainChat?: string;
+  /** Short handoff showing what you have now and what comes next. */
+  nextBridge?: string;
   tryExercise: string;
   takeawayCheck: string;
   linkedSkillSlug?: string;
@@ -212,6 +229,11 @@ export interface LearningPath {
   title: string;
   levelLabel: string;
   whoItsFor: string;
+  /** Story-driven framing shown at the top of the path before Module 1. */
+  storyTitle?: string;
+  whyStartHere?: string;
+  whyThisBeatsPlainChat?: string;
+  comparisonCallout?: PathComparisonCallout;
   recommendedForTiers: AccessTierId[];
   /** Work Recipe that serves as this path's final project. */
   capstone?: PathCapstone;

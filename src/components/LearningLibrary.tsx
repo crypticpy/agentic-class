@@ -254,6 +254,68 @@ export function LearningLibrary({
                 />
               </div>
 
+              {/* Story-Driven Path Setup Card */}
+              {(activePath.whyStartHere || activePath.whyThisBeatsPlainChat) && (
+                <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/65 p-4 sm:p-5">
+                  {activePath.storyTitle && (
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                      The Story · {activePath.storyTitle}
+                    </p>
+                  )}
+                  {activePath.whyStartHere && (
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
+                      {activePath.whyStartHere}
+                    </p>
+                  )}
+                  {activePath.whyThisBeatsPlainChat && (
+                    <p className="mt-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      <strong className="font-semibold text-[var(--accent-teal-dark)]">
+                        Why set it up this way vs. a quick chat prompt:
+                      </strong>{" "}
+                      {activePath.whyThisBeatsPlainChat}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* Optional Side-by-Side Comparison (e.g., Path C One-Shot Chat vs. Multi-Step Folder Workflow) */}
+              {activePath.comparisonCallout && (
+                <div className="mt-4 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] p-4 sm:p-5">
+                  <p className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
+                    {activePath.comparisonCallout.title}
+                  </p>
+                  <div className="mt-3 grid gap-3 md:grid-cols-2">
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-xs">
+                      <p className="font-semibold text-[var(--ink-muted)]">
+                        {activePath.comparisonCallout.plainChatLabel}
+                      </p>
+                      <ul className="mt-2 space-y-1.5 text-[var(--ink-secondary)]">
+                        {activePath.comparisonCallout.plainChatPoints.map(
+                          (pt) => (
+                            <li key={pt}>• {pt}</li>
+                          )
+                        )}
+                      </ul>
+                    </div>
+                    <div className="rounded-xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/75 p-3.5 text-xs">
+                      <p className="font-semibold text-[var(--accent-teal-dark)]">
+                        {activePath.comparisonCallout.workflowLabel}
+                      </p>
+                      <ul className="mt-2 space-y-1.5 text-[var(--ink-primary)]">
+                        {activePath.comparisonCallout.workflowPoints.map(
+                          (pt) => (
+                            <li key={pt}>• {pt}</li>
+                          )
+                        )}
+                      </ul>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-xs font-medium text-[var(--ink-primary)]">
+                    {activePath.comparisonCallout.takeaway}
+                  </p>
+                </div>
+              )}
+
               {/* Modules (Module 1 visible by default = 3 lessons; Module 2 collapsible) */}
               <div className="mt-5 space-y-5">
                 {activePath.modules.map((mod) => {

@@ -16,6 +16,8 @@ import { PlatformHelp } from "../PlatformHelp";
 interface LessonGuideProps {
   lessonId: string;
   guide: LessonGuideData;
+  /** Short handoff showing what you have now and how it sets up the next lesson. */
+  nextBridge?: string;
   /** Short name of the lesson that must be done first, e.g. "Lesson 2". */
   prerequisiteTitle?: string;
   linkedSkill?: SkillAsset;
@@ -29,6 +31,7 @@ interface LessonGuideProps {
 export function LessonGuide({
   lessonId,
   guide,
+  nextBridge,
   prerequisiteTitle,
   linkedSkill,
   practiceFiles,
@@ -199,13 +202,22 @@ export function LessonGuide({
         </ol>
       </div>
 
-      <p className="flex items-start gap-2 rounded-lg bg-[var(--bg-sage-tint)] px-3 py-2.5 text-[var(--ink-primary)]">
-        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal)]" />
-        <span>
-          <strong className="font-semibold">What you just did, and why:</strong>{" "}
-          {guide.whyItMatters}
-        </span>
-      </p>
+      <div className="space-y-2 rounded-lg bg-[var(--bg-sage-tint)] px-3.5 py-3 text-[var(--ink-primary)]">
+        <p className="flex items-start gap-2">
+          <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal)]" />
+          <span>
+            <strong className="font-semibold">
+              What you should have now (and why it worked):
+            </strong>{" "}
+            {guide.whyItMatters}
+          </span>
+        </p>
+        {nextBridge && (
+          <p className="border-t border-[var(--accent-teal)]/20 pt-2 pl-6 text-xs font-medium text-[var(--accent-teal-dark)]">
+            <strong className="font-semibold">Up next:</strong> {nextBridge}
+          </p>
+        )}
+      </div>
 
       {guide.stuck.length > 0 && (
         <div>

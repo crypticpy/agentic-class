@@ -1,3 +1,44 @@
+export interface RecipeStoryIntro {
+  scenario: string;
+  whyThisBeatsPlainChat: string;
+  whyPolishMatters: string;
+}
+
+export const RECIPE_STORIES: Record<string, RecipeStoryIntro> = {
+  "mini-app": {
+    scenario:
+      "At Cedar Hollow Parks & Recreation, the shared equipment checkout spreadsheet keeps getting overwritten every week. Before opening any app tool, you set the scene with a short sample, brainstorm and lock a 3-screen plan, build a clickable prototype in your primary AI tool, and run a quick Polish check.",
+    whyThisBeatsPlainChat:
+      "Typing 'build me a checkout app' in a blank chat creates unwanted logins and messy screens. Having a 2-minute scoping conversation first keeps version 1 small, clear, and easy to show leadership or City IT.",
+    whyPolishMatters:
+      "Polishing your plan or prototype with the AI Council helps you see around corners—catching missing fields, confusing button labels, or data-privacy snags from a front-desk clerk's and IT reviewer's perspective. Repeat this Polish step anytime you want to level up a finished draft.",
+  },
+  dashboard: {
+    scenario:
+      "Your director at Cedar Hollow needs a 5-minute attendance and revenue snapshot for Monday's leadership meeting—not a 15-chart wall. You clean up the export first, talk through who is in the room so AI picks 3–5 focused KPIs with exact Excel formulas, verify one grand total by hand, and polish the executive takeaway.",
+    whyThisBeatsPlainChat:
+      "Pasting a raw CSV into plain chat and asking for a dashboard often double-counts subtotal rows or skips text-formatted numbers. Setting up a clean table and asking for verifiable Excel formulas keeps every figure trustworthy.",
+    whyPolishMatters:
+      "Running a Polish pass with Strategy Critic lets you read your own dashboard summary through your director's eyes—putting the main decision in the first paragraph and flagging any numbers that need context. You can repeat this pass before any big meeting.",
+  },
+  training: {
+    scenario:
+      "New front-desk staff at Cedar Hollow need a clear 1-page job aid and realistic practice quiz based on the official Facility Booking Policy—without misquoting a single refund or safety rule. You ground AI in the exact PDF first, build the handout and scenarios, and polish for scannability.",
+    whyThisBeatsPlainChat:
+      "Open chat blends your policy with general internet memory and can quietly invent procedures. Locking AI to your exact PDF ensures every step cites a real policy section and flags unclear lines instead of guessing.",
+    whyPolishMatters:
+      "A quick Polish pass with Design & Story Critic trims walls of text so busy front-desk staff can actually scan the sheet while a resident is standing at the counter—and you can repeat the pass when turning the handout into training slides.",
+  },
+  "event-flyer": {
+    scenario:
+      "A colleague at Cedar Hollow emailed a messy paragraph of notes for an upcoming staff Lunch & Learn and needs a clean 8.5×11 flyer by tomorrow. Instead of opening a design tool cold, you verify the 5 fast facts, brainstorm 3 punchy headline angles with AI, build the layout, and polish for a 5-second hallway glance.",
+    whyThisBeatsPlainChat:
+      "Asking a design tool cold to 'make a poster' produces crowded text, awkward hierarchy, and misspelled dates. Settling the exact facts and headline wording in a quick chat conversation first makes the visual layout clean immediately.",
+    whyPolishMatters:
+      "Polishing your flyer wording with Design & Story Critic helps you see it like someone walking past a break-room bulletin board—cutting extra words so the headline, date, time, and RSVP stand out in five seconds.",
+  },
+};
+
 export interface RecipeWalkthroughStep {
   stepNumber: number;
   title: string;

@@ -885,6 +885,36 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     </div>
                   </div>
 
+                  {/* Workplace Story + Why Conversation Beats One-Shot Prompting */}
+                  <div className="mt-5 grid gap-3.5 lg:grid-cols-12">
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/65 p-4 lg:col-span-5">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                        The Cedar Hollow Scenario
+                      </p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-primary)]">
+                        {activeExample.workplaceScenario}
+                      </p>
+                    </div>
+                    <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
+                      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-xs">
+                        <p className="font-semibold text-[var(--ink-muted)]">
+                          If you just type one prompt in chat
+                        </p>
+                        <p className="mt-1 leading-relaxed text-[var(--ink-secondary)]">
+                          {activeExample.whyConversationBeatsOneShot.oneShot}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/75 p-3.5 text-xs">
+                        <p className="font-semibold text-[var(--accent-teal-dark)]">
+                          The conversational loop (Set scene → Plan → Polish)
+                        </p>
+                        <p className="mt-1 leading-relaxed text-[var(--ink-primary)]">
+                          {activeExample.whyConversationBeatsOneShot.conversationWay}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
                   {/* LIVE CLICKABLE MINI-PREVIEW */}
                   <div className="mt-5 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-canvas)] p-4 sm:p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1123,7 +1153,14 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                         </button>
                       </div>
 
-                      <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+                      <p className="mt-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/65 px-3 py-2 text-xs leading-relaxed text-[var(--ink-primary)]">
+                        <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
+                          Why we do this step:
+                        </strong>{" "}
+                        {currentLoopStep.whyThisStepMatters}
+                      </p>
+
+                      <p className="mt-2.5 text-sm text-[var(--ink-secondary)]">
                         {currentLoopStep.whatHappens}
                       </p>
 

@@ -21,7 +21,10 @@ import {
   Sparkles,
   Wrench,
 } from "lucide-react";
-import { RECIPE_WALKTHROUGHS } from "@data/recipe-walkthroughs";
+import {
+  RECIPE_STORIES,
+  RECIPE_WALKTHROUGHS,
+} from "@data/recipe-walkthroughs";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import { copyText } from "@/lib/clipboard";
 import type {
@@ -154,6 +157,7 @@ export function WorkRecipes({
 
     if (recipe && currentStep) {
       const Icon = RECIPE_ICONS[recipe.id] ?? LayoutGrid;
+      const recipeStory = RECIPE_STORIES[recipe.id];
       const matchingSkill = skillMap.get(recipe.matchingSkillSlug);
       const recipePracticeFiles = (recipe.practiceFileIds ?? [])
         .map((id) => practiceMap.get(id))
@@ -220,6 +224,24 @@ export function WorkRecipes({
                   style={{ width: `${pct}%` }}
                 />
               </div>
+
+              {/* Cedar Hollow Story Setup & Why This Beats Plain Chat */}
+              {recipeStory && (
+                <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4 text-xs leading-relaxed">
+                  <p className="text-[var(--ink-primary)]">
+                    <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
+                      The scenario:
+                    </strong>{" "}
+                    {recipeStory.scenario}
+                  </p>
+                  <p className="mt-1.5 text-[var(--ink-secondary)]">
+                    <strong className="font-semibold text-[var(--accent-teal-dark)]">
+                      Why this setup beats a blank chat prompt:
+                    </strong>{" "}
+                    {recipeStory.whyThisBeatsPlainChat}
+                  </p>
+                </div>
+              )}
 
               {/* Clickable step tabs */}
               <div
@@ -397,13 +419,13 @@ export function WorkRecipes({
 
               {currentStep.showCompanionSkills &&
                 recipe.companionSkillSlugs.length > 0 && (
-                  <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
-                    <p className="text-xs font-semibold text-[var(--ink-primary)]">
-                      Optional polish: copy a review prompt
+                  <div className="mt-5 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/55 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                      Polish &amp; See Around Corners (Repeat Anytime to Level Up)
                     </p>
-                    <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-                      Paste your draft into one of these review checklists to
-                      catch gaps before sharing.
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
+                      {recipeStory?.whyPolishMatters ??
+                        "Paste your draft into one of these review checklists to catch blind spots from another perspective before sharing."}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {recipe.companionSkillSlugs.map((slug) => {

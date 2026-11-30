@@ -196,12 +196,18 @@ const allLessonIds = new Set(
 const stampPattern = /^(\d{1,2}:)?\d{1,2}:\d{2}$/;
 
 for (const learningPath of pathsJson.paths) {
+  if (!learningPath.storyTitle || !learningPath.whyStartHere) {
+    errors.push(`Path ${learningPath.id} needs v3 story framing (storyTitle, whyStartHere)`);
+  }
   const capstone = learningPath.capstone;
   if (!capstone || !recipesJson.recipes.some((r) => r.id === capstone.recipeId)) {
     errors.push(`Path ${learningPath.id} needs a capstone with a valid recipeId`);
   }
   for (const mod of learningPath.modules) {
     for (const lesson of mod.lessons) {
+      if (!lesson.lessonTitle || !lesson.scenarioHook || !lesson.whyBetterThanPlainChat) {
+        errors.push(`Lesson ${lesson.id} needs v3 story framing (lessonTitle, scenarioHook, whyBetterThanPlainChat)`);
+      }
       const res = resourceMap.get(lesson.resourceId);
       if (!Array.isArray(lesson.selfCheck) || lesson.selfCheck.length < 2) {
         errors.push(`Lesson ${lesson.id} needs at least 2 selfCheck questions`);

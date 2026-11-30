@@ -197,11 +197,24 @@ export function LessonCard({
             </div>
 
             <h5 className="mt-1 font-editorial text-base font-semibold text-[var(--ink-primary)]">
-              {resource.title}
+              {lesson.lessonTitle ?? resource.title}
             </h5>
-            <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
-              {resource.why}
+            {lesson.lessonTitle && (
+              <p className="mt-0.5 text-xs font-medium text-[var(--ink-muted)]">
+                {isVideo ? "Video" : "Guide"}: {resource.title}
+              </p>
+            )}
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {lesson.scenarioHook ?? resource.why}
             </p>
+            {lesson.whyBetterThanPlainChat && (
+              <p className="mt-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]/65 px-3 py-2 text-xs leading-relaxed text-[var(--ink-primary)]">
+                <strong className="font-semibold text-[var(--accent-teal-dark)]">
+                  Why this beats a blank chat prompt:
+                </strong>{" "}
+                {lesson.whyBetterThanPlainChat}
+              </p>
+            )}
             <RenameLabels
               texts={[resource.title, lesson.tryExercise, lesson.bridgingLine]}
               className="mt-1.5"
@@ -359,6 +372,7 @@ export function LessonCard({
               <LessonGuide
                 lessonId={lesson.id}
                 guide={lesson.guide}
+                nextBridge={lesson.nextBridge}
                 prerequisiteTitle={prerequisiteTitle}
                 linkedSkill={linkedSkill}
                 practiceFiles={practiceFiles}
