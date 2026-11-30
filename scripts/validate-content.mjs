@@ -12,6 +12,7 @@ const expectedSkills = [
   "ai-council-validator",
   "plan-before-build",
   "skill-packager",
+  "first-app-coach",
   "mini-app-spec",
   "dashboard-kpi-builder",
   "training-sop-packager",
@@ -250,6 +251,7 @@ for (const img of [
   "hero-playbook.jpg",
   "playbook-journey.jpg",
   "building-blocks-visual.jpg",
+  "app-safety-gear.jpg",
 ]) {
   const imgPath = path.join(root, "public", "images", img);
   if (!fs.existsSync(imgPath)) {
@@ -265,5 +267,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), and 3 editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), and 4 editorial visuals.`
 );

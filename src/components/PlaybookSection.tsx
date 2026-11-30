@@ -303,10 +303,10 @@ export function PlaybookSection({
                       Watch this stage in action
                     </span>
                     <a
-                      href="#library"
+                      href="/learn"
                       className="text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
                     >
-                      All paths ↓
+                      All paths →
                     </a>
                   </div>
                   <ul className="mt-2.5 space-y-2.5">

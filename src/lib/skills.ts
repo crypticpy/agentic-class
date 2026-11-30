@@ -10,6 +10,7 @@ const SKILL_ORDER = [
   "ai-council-validator",
   "plan-before-build",
   "skill-packager",
+  "first-app-coach",
   "mini-app-spec",
   "dashboard-kpi-builder",
   "training-sop-packager",

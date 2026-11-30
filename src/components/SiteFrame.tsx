@@ -1,0 +1,154 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight, GraduationCap } from "lucide-react";
+import type { LearningProgressState } from "@/lib/useLearningProgress";
+import { HeaderNav } from "./HeaderNav";
+import { BuzzwordDrawer } from "./BuzzwordDrawer";
+
+interface SiteFrameProps {
+  children: (controls: { openTranslator: (term?: string) => void }) => ReactNode;
+  progressState?: LearningProgressState;
+  hydrated?: boolean;
+  totalLessons?: number;
+  printSummary?: {
+    generatedOn: string;
+    totalDone: number;
+    totalLessons: number;
+    bodyText: string;
+  };
+}
+
+export function SiteFrame({
+  children,
+  progressState,
+  hydrated = false,
+  totalLessons = 24,
+  printSummary,
+}: SiteFrameProps) {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [highlightedTerm, setHighlightedTerm] = useState<string | null>(null);
+
+  function openTranslator(term?: string) {
+    setHighlightedTerm(term ?? null);
+    setDrawerOpen(true);
+  }
+
+  const completedLessons = progressState?.completedLessonIds.length ?? 0;
+  const completedStages = progressState?.completedStages ?? [];
+  const setupDone = completedStages.includes(0);
+  const stagesDone = completedStages.filter((n) => n > 0).length;
+  const hasSavedProgress =
+    hydrated && (completedLessons > 0 || completedStages.length > 0);
+
+  return (
+    <>
+      <div className="screen-root flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+        <HeaderNav onOpenTranslator={openTranslator} />
+
+        {hasSavedProgress && (
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]">
+            <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
+              <span className="inline-flex items-center gap-2 font-medium text-[var(--accent-teal-dark)]">
+                <GraduationCap className="h-4 w-4 shrink-0" />
+                <span>
+                  Saved progress: <strong>{completedLessons}</strong> of{" "}
+                  {totalLessons} guided lessons &amp;{" "}
+                  <strong>{stagesDone}</strong> of 6 playbook stages checked
+                  {setupDone ? " (plus Stage 0)" : ""}.
+                </span>
+              </span>
+              <Link
+                href={`/learn?path=${encodeURIComponent(
+                  progressState?.activePathId ?? "path-foundations"
+                )}`}
+                className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
+              >
+                <span>Resume guided paths</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        )}
+
+        <main className="flex-1">{children({ openTranslator })}</main>
+
+        <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-10">
+          <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-4 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-6">
+            <div>
+              <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)]">
+                Getting Started with AI at Work
+              </p>
+              <p className="mt-1">
+                Bookmarkable chapters · Open-standard{" "}
+                <code className="font-mono text-xs">SKILL.md</code> bundles ·
+                Built for home or office access
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/projects"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                AI Projects
+              </Link>
+              <Link
+                href="/build-an-app"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Build an App
+              </Link>
+              <Link
+                href="/skills"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Skills
+              </Link>
+              <Link
+                href="/learn"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Guided Paths
+              </Link>
+              <button
+                type="button"
+                onClick={() => openTranslator()}
+                className="font-semibold text-[var(--accent-teal-dark)] hover:underline"
+              >
+                Buzzword Translator
+              </button>
+            </div>
+          </div>
+        </footer>
+
+        <BuzzwordDrawer
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          highlightedTerm={highlightedTerm}
+        />
+      </div>
+
+      {printSummary && (
+        <div className="print-summary">
+          <h1 style={{ fontSize: "18pt", fontWeight: 700 }}>
+            Getting Started with AI at Work: my progress
+          </h1>
+          <p>
+            As of {printSummary.generatedOn} · {printSummary.totalDone} of{" "}
+            {printSummary.totalLessons} guided lessons completed
+          </p>
+          <pre
+            style={{
+              whiteSpace: "pre-wrap",
+              fontFamily: "inherit",
+              marginTop: "1rem",
+            }}
+          >
+            {printSummary.bodyText}
+          </pre>
+        </div>
+      )}
+    </>
+  );
+}

@@ -85,7 +85,7 @@ export const ACCESS_TIERS: AccessTier[] = [
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "base",
-    ctaHref: "#recipes",
+    ctaHref: "/projects?step=recipes",
     ctaLabel: "Jump to 4 Work Recipes"
   },
   {
@@ -103,7 +103,7 @@ export const ACCESS_TIERS: AccessTier[] = [
     recommendedPathId: "path-docs-dashboards",
     watchFirstResourceId: "srinivasan-notebooklm",
     defaultRecipeMode: "base",
-    ctaHref: "#playbook",
+    ctaHref: "/projects?step=playbook",
     ctaLabel: "Follow the 6-Stage Playbook"
   },
   {
@@ -121,8 +121,8 @@ export const ACCESS_TIERS: AccessTier[] = [
     recommendedPathId: "path-cowork-skills",
     watchFirstResourceId: "genai-nerd-build-skills",
     defaultRecipeMode: "cowork",
-    ctaHref: "#skills",
-    ctaLabel: "Browse 11 Starter Skills"
+    ctaHref: "/skills",
+    ctaLabel: "Browse 12 Starter Skills"
   },
   {
     id: "cowork-agents",
@@ -139,8 +139,8 @@ export const ACCESS_TIERS: AccessTier[] = [
     recommendedPathId: "path-next-level-app",
     watchFirstResourceId: "lisa-crosbie-cowork",
     defaultRecipeMode: "cowork",
-    ctaHref: "#library",
-    ctaLabel: "Open Guided Learning Paths"
+    ctaHref: "/build-an-app",
+    ctaLabel: "Build Your First Real App"
   }
 ];
 
@@ -403,5 +403,20 @@ export const BUZZWORDS: BuzzwordEntry[] = [
     term: "Row-Level Security (RLS)",
     plainEnglish: "Per-Person Database Lock",
     example: "Database rules ensuring logged-in people can only view or edit their own records—critical in AI-built apps."
+  },
+  {
+    term: "Virtual Environment (.venv / node_modules)",
+    plainEnglish: "Separate Project Toolbox",
+    example: "An isolated folder of add-on packages per project so installing a new library for App B never breaks App A."
+  },
+  {
+    term: "Sandbox",
+    plainEnglish: "Safe Practice Room",
+    example: "An isolated cloud container or dedicated AI-Projects/ folder where AI can test code without touching your personal files or live work systems."
+  },
+  {
+    term: "Local vs. Cloud Session",
+    plainEnglish: "Your Laptop vs. Browser Workspace",
+    example: "Cloud sessions (Replit, Lovable, Codespaces) need zero installs; local tools (Cursor, Claude Code, Antigravity) keep files directly on your machine."
   }
 ];
