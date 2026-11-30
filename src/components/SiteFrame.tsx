@@ -107,29 +107,20 @@ export function SiteFrame({
                 <GraduationCap className="h-4 w-4 shrink-0" />
                 <span>
                   Your progress: <strong>{completedLessons}</strong>/{totalLessons}{" "}
-                  lessons
+                  course lessons
                   {stagesDone > 0 && (
                     <>
                       {" · "}
-                      <strong>{stagesDone}</strong>/6 project stages
-                    </>
-                  )}
-                  {completedAppSteps.length > 0 && (
-                    <>
-                      {" · "}
-                      <strong>{completedAppSteps.length}</strong>/5 app-builder
-                      screens
+                      <strong>{stagesDone}</strong>/6 playbook stages
                     </>
                   )}
                 </span>
               </span>
               <Link
-                href={`/learn?path=${encodeURIComponent(
-                  progressState?.activePathId ?? "path-foundations"
-                )}`}
+                href="/learn"
                 className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
               >
-                <span>Resume guided paths</span>
+                <span>Resume The Course</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -152,28 +143,22 @@ export function SiteFrame({
             </div>
             <div className="flex flex-wrap items-center gap-4">
               <Link
+                href="/learn"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                The Course
+              </Link>
+              <Link
                 href="/projects"
                 className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
-                AI Projects
-              </Link>
-              <Link
-                href="/build-an-app"
-                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              >
-                Build an App
+                Work Recipes
               </Link>
               <Link
                 href="/skills"
                 className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
-                Skills
-              </Link>
-              <Link
-                href="/learn"
-                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              >
-                Guided Paths
+                Starter Skills
               </Link>
               <button
                 type="button"

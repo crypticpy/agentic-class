@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -108,6 +108,16 @@ export function WorkRecipes({
   const [openExtras, setOpenExtras] = useState<
     Record<string, "trouble" | "example" | undefined>
   >({});
+  const didMountRef = useRef(false);
+
+  // Post-render scroll-to-top fix for recipe walkthrough navigation
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [activeWalkthroughId, walkthroughStepIdx]);
 
   const practiceMap = new Map(practiceFiles.map((f) => [f.id, f]));
   const exampleMap = new Map(examples.map((e) => [e.id, e]));
@@ -123,7 +133,7 @@ export function WorkRecipes({
     }, 2200);
   }
 
-  // Sync bookmarkable ?step=recipes&recipe=<id> URL parameter
+  // Sync bookmarkable ?recipe=<id> URL parameter
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requested = params.get("recipe");
@@ -137,10 +147,9 @@ export function WorkRecipes({
     setActiveWalkthroughId(recipeId);
     setWalkthroughStepIdx(0);
     const url = new URL(window.location.href);
-    url.searchParams.set("step", "recipes");
+    url.searchParams.delete("step");
     url.searchParams.set("recipe", recipeId);
     window.history.replaceState({}, "", url.toString());
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function closeWalkthrough() {
@@ -594,7 +603,6 @@ export function WorkRecipes({
                         );
                       }
                       setWalkthroughStepIdx((i) => i + 1);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                     className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
                   >
@@ -610,10 +618,10 @@ export function WorkRecipes({
                   </button>
                 ) : recipe.id === "mini-app" ? (
                   <Link
-                    href="/build-an-app"
+                    href="/learn?part=4"
                     className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
                   >
-                    <span>Ready to build it for real? Open Build an App</span>
+                    <span>Ready to build it for real? Open Part 4: Build an App</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 ) : (
@@ -644,11 +652,11 @@ export function WorkRecipes({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-              Track 1 · Step 4 of 4 · Everyday Work Recipes
+              Desk Shortcuts · Everyday Work Recipes
             </p>
-            <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+            <h1 className="mt-2 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
               Four Everyday Work Recipes
-            </h2>
+            </h1>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
               Never built one of these before? Click{" "}
               <strong>Walk me through this step-by-step</strong> on any card to

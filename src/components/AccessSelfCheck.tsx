@@ -21,7 +21,8 @@ interface AccessSelfCheckProps {
   resources: ResourceItem[];
   watchedResourceIds: string[];
   onToggleWatched: (resourceId: string) => void;
-  onJumpToPath: (pathId: string) => void;
+  onJumpToPath?: (pathId: string) => void;
+  embeddedInCourse?: boolean;
 }
 
 export function AccessSelfCheck({
@@ -31,6 +32,7 @@ export function AccessSelfCheck({
   watchedResourceIds,
   onToggleWatched,
   onJumpToPath,
+  embeddedInCourse = false,
 }: AccessSelfCheckProps) {
   const activeTier =
     ACCESS_TIERS.find((t) => t.id === selectedTierId) ?? ACCESS_TIERS[0];
@@ -44,23 +46,27 @@ export function AccessSelfCheck({
   return (
     <section
       id="start-here"
-      className="border-t border-[var(--border-subtle)] py-14 sm:py-18"
+      className={
+        embeddedInCourse
+          ? "py-2"
+          : "border-t border-[var(--border-subtle)] py-14 sm:py-18"
+      }
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
+      <div className={embeddedInCourse ? "" : "mx-auto max-w-6xl px-4 sm:px-6"}>
+        <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-            Track 1 · Step 1 of 4 · Start Here
+            Part 1 · Screen 1.1 · Setup &amp; Data Safety
           </p>
-          <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-            Check what tools you have today
+          <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
+            Pick your current AI setup &amp; check data safety
           </h2>
-          <p className="mt-3 text-base text-[var(--ink-secondary)]">
-            Pick whichever setup matches your current work or home account.
-            These are <strong>not skill levels</strong>—whether you use free
-            chat or a paid enterprise license, everyone starts at Step 1 (and
-            Path A) and walks through Steps 1 to 4 in order. Selecting your
-            setup simply adjusts whether Starter Skills highlight Copy as Prompt
-            or Download SKILL.md first.
+          <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+            Choose whichever setup matches your work or personal account today.
+            These are <strong>not skill levels or tracks to skip</strong>—everyone
+            starts right here and moves through Parts 1, 2, 3, and 4 in order.
+            Picking your setup simply tunes whether Starter Skills highlight{" "}
+            <strong>Copy as Prompt</strong> or <strong>Download SKILL.md</strong>{" "}
+            first.
           </p>
         </div>
 
@@ -188,28 +194,30 @@ export function AccessSelfCheck({
               <div className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/70 p-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                    Recommended first step
+                    How this course works with your setup
                   </p>
                   <p className="mt-1.5 text-sm font-medium text-[var(--ink-primary)]">
                     {activeTier.recommendedStart}
                   </p>
                 </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onJumpToPath("path-foundations")}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
-                  >
-                    <span>Start Path A: Foundations</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                  <a
-                    href={activeTier.ctaHref}
-                    className="inline-flex items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
-                  >
-                    {activeTier.ctaLabel}
-                  </a>
-                </div>
+                {!embeddedInCourse && onJumpToPath && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onJumpToPath("path-foundations")}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
+                    >
+                      <span>Start Part 1: Foundations</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                    <a
+                      href={activeTier.ctaHref}
+                      className="inline-flex items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+                    >
+                      {activeTier.ctaLabel}
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           </div>

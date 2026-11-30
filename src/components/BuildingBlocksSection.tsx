@@ -18,25 +18,33 @@ import { ConnectorMatrix } from "./ConnectorMatrix";
 
 interface BuildingBlocksSectionProps {
   onOpenTranslator: (term?: string) => void;
+  embeddedInCourse?: boolean;
 }
 
 export function BuildingBlocksSection({
   onOpenTranslator,
+  embeddedInCourse = false,
 }: BuildingBlocksSectionProps) {
   const [showTechDeepDive, setShowTechDeepDive] = useState(false);
 
   return (
     <section
       id="building-blocks"
-      className="border-t border-[var(--border-subtle)] py-14 sm:py-18"
+      className={
+        embeddedInCourse
+          ? "py-2"
+          : "border-t border-[var(--border-subtle)] py-14 sm:py-18"
+      }
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className={embeddedInCourse ? "" : "mx-auto max-w-6xl px-4 sm:px-6"}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-              Track 1 · Step 3 of 4 · Mental Models
+              {embeddedInCourse
+                ? "Part 3 · Screen 3.1 · Mental Models & Trust"
+                : "Mental Models · Modern Building Blocks"}
             </p>
-            <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
               Beginner&apos;s Guide to Modern Building Blocks
             </h2>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">

@@ -102,75 +102,75 @@ export interface BuzzwordEntry {
 export const ACCESS_TIERS: AccessTier[] = [
   {
     id: "base-chat",
-    tierLabel: "Setup A · Free Chat",
-    title: "Free Copilot Chat, ChatGPT, Claude, or Gemini",
-    examples: "Unlicensed Microsoft 365 Copilot Chat, free ChatGPT, Claude, or Gemini",
-    plainEnglish: "A standard chat window where you paste context and copy answers out—everything in this guide works here.",
+    tierLabel: "Setup A · Free",
+    title: "Free Accounts (Home or Unlicensed Work Chat)",
+    examples: "Free ChatGPT, Claude, Gemini, or unlicensed Microsoft 365 Copilot Chat at work",
+    plainEnglish: "A free chat account where you paste context and copy answers out. Every part of this course works here.",
     whatWorksHere: [
-      "Every stage of the AI Project Playbook and Paths A–D works by pasting your Project Brief and checklists.",
-      "Use 1-click 'Copy as Prompt' on any of our 12 Starter Skills.",
-      "Export clean, non-sensitive snapshots (or anonymized samples) instead of connecting live apps."
+      "Every lesson in Parts 1–4 works using 1-click Copy as Prompt and clean exported files.",
+      "Starter Skills automatically highlight Copy as Prompt first so you never need file uploads.",
+      "Stick to Green (public or made-up) sample data whenever using a personal free account."
     ],
-    recommendedStart: "Start with the 10-minute AI Agents overview below, then walk through Steps 1 to 4 in order (and start at Path A in Guided Paths).",
+    recommendedStart: "You are in the right place. Check the Data Safety cards below, then click Next to start Screen 1.2 (Chat vs. Workflow vs. Agent).",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "base",
-    ctaHref: "/projects?step=playbook",
-    ctaLabel: "Continue to Step 2: Playbook"
+    ctaHref: "/learn?part=1&screen=a-1-agents-explained",
+    ctaLabel: "Next: Chat vs. Workflow vs. Agent"
   },
   {
     id: "grounded-notebooks",
-    tierLabel: "Setup B · Notebooks & Folders",
-    title: "Grounded Notebooks & Project Folders",
-    examples: "Microsoft Copilot Workspaces (formerly Copilot Notebooks), Gemini Notebook (formerly NotebookLM), ChatGPT Projects, Claude Projects",
-    plainEnglish: "A dedicated folder where AI reads the exact files you drop in—great alongside the same step-by-step foundations.",
+    tierLabel: "Setup B · Basic / $20 mo",
+    title: "Basic Work License or $20/mo Entry Subscription",
+    examples: "Work-provided Microsoft 365 Copilot, ChatGPT Plus ($20/mo), Claude Pro ($20/mo), or Google AI Pro ($20/mo)",
+    plainEnglish: "Your everyday paid plan with Projects/Workspaces, higher upload limits, and Office or Docs helpers—built on the same core habits.",
     whatWorksHere: [
-      "Upload policies, SOPs, and clean data exports so AI cites your real sources.",
-      "Keep your Project_Brief.md pinned inside the workspace across multi-day work.",
-      "Still start at Path A Lesson 1 so Chat vs. Workflow vs. Agent and folder setup click first."
+      "Use Projects, Workspaces, or Gemini Notebook to keep policies and drafts grounded in one folder.",
+      "Starter Skills highlight Copy as Prompt first, with 1-click SKILL.md downloads ready whenever your tool supports uploads.",
+      "Work-provided Microsoft 365 Copilot covers internal Yellow city documents inside your agency's security boundary."
     ],
-    recommendedStart: "Watch the 10-minute AI Agents overview first, then move through Steps 1 to 4 in order (and start at Path A in Guided Paths).",
+    recommendedStart: "Having a paid plan gives you nicer workspaces, not a shortcut past the foundations. Review Data Safety below, then click Next.",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "base",
-    ctaHref: "/projects?step=playbook",
-    ctaLabel: "Continue to Step 2: Playbook"
+    ctaHref: "/learn?part=1&screen=a-1-agents-explained",
+    ctaLabel: "Next: Chat vs. Workflow vs. Agent"
   },
   {
     id: "paid-suite",
-    tierLabel: "Setup C · Paid Suite + Skills",
-    title: "Paid Suite with Reusable Skills",
-    examples: "Licensed Microsoft 365 Copilot, Claude Pro/Team, ChatGPT Plus/Enterprise",
-    plainEnglish: "AI works inside your everyday docs, spreadsheets, slides, and saved checklists—with the same core foundations underneath.",
+    tierLabel: "Setup C · Pro+ / Ultra",
+    title: "Advanced Pro+, Max, or Ultra Plans",
+    examples: "Claude Max, ChatGPT Pro, Google AI Ultra, or Enterprise Team seats with Cowork & reusable Skills",
+    plainEnglish: "High-capacity subscriptions with reusable SKILL.md uploads, Cowork modes, and bigger context windows for multi-step projects.",
     whatWorksHere: [
-      "Download any SKILL.md bundle from Starter Skills and load it once for consistent quality every time.",
-      "Build interactive Excel dashboards, polished slide decks, and branded flyers in-app.",
-      "Start at Path A Lesson 1 just like everyone else—having a paid license unlocks extra buttons, not a shortcut past the core habits."
+      "Starter Skills automatically highlight Download SKILL.md first so you can install checklists once and reuse them.",
+      "Work Recipes default to the Cowork / Agent view alongside the Quick Base Chat option.",
+      "Always pair higher-power modes with Manual / Checkpoint approval and our Part 1–3 folder habits."
     ],
-    recommendedStart: "Watch the 10-minute AI Agents overview first, then continue to Step 2 (Playbook) and start Guided Paths at Path A.",
+    recommendedStart: "Start at Part 1 just like everyone else so your Project Folder, grounding, and review habits are solid before delegating multi-step work.",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "cowork",
-    ctaHref: "/projects?step=playbook",
-    ctaLabel: "Continue to Step 2: Playbook"
+    ctaHref: "/learn?part=1&screen=a-1-agents-explained",
+    ctaLabel: "Next: Chat vs. Workflow vs. Agent"
   },
   {
     id: "cowork-agents",
-    tierLabel: "Setup D · Cowork & Agents",
-    title: "Cowork & Multi-Step Agents",
-    examples: "Microsoft Copilot Cowork, Claude Cowork, or personal coding tools",
-    plainEnglish: "An AI coworker that plans multi-step work across files while you review checkpoints—most effective once you master Steps 1–4.",
+    tierLabel: "Setup D · Builder Tools",
+    title: "Already Using Coding & App Tools",
+    examples: "Claude Code, Copilot Cowork / Studio, OpenAI Codex, Cursor, Replit, or Lovable",
+    plainEnglish: "You are already experimenting with coding agents or browser app builders—this course gives you the structure, safety checks, and City IT habits to use them calmly.",
     whatWorksHere: [
-      "Hand over a full Project Folder (Context Packet) and SKILL.md files to draft complete deliverables.",
-      "Always pair multi-step tools with Manual / Checkpoint mode, Plan-Before-Build, and the AI Council.",
-      "Walk through Path A → B → C → D in order so your folders, grounding, and review habits are rock-solid before delegating."
+      "Starter Skills highlight Download SKILL.md first so you can drop checklists straight into your workspace.",
+      "Part 1–3 build the exact Project Brief, Plan-Before-Build, and AI Council habits that keep coding tools on track.",
+      "Part 4 dives deep into Version Control (Git, GitHub, Azure DevOps), centralized City IT realities, and starter app labs."
     ],
-    recommendedStart: "Watch the 10-minute AI Agents overview first, then walk through Steps 1 to 4 in order (and Path A → B → C → D).",
+    recommendedStart: "Review Data Safety below and move through Parts 1–4 in order—or jump straight to Part 4 anytime using the Part bar at the top.",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "cowork",
-    ctaHref: "/projects?step=playbook",
-    ctaLabel: "Continue to Step 2: Playbook"
+    ctaHref: "/learn?part=1&screen=a-1-agents-explained",
+    ctaLabel: "Next: Chat vs. Workflow vs. Agent"
   }
 ];
 

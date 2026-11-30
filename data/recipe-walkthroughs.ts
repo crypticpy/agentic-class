@@ -146,7 +146,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 4,
       title: "Test with sample rows and run the safety check",
       whatThisMeans:
-        "Prototypes often look finished before real storage or permissions are hooked up, and centralized City IT usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm zero real staff or resident data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Track 2.",
+        "Prototypes often look finished before real storage or permissions are hooked up, and centralized City IT usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm zero real staff or resident data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Part 4 of The Course.",
       howToDoIt: [
         {
           action:
@@ -165,7 +165,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         },
       ],
       whatYouShouldSee:
-        "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT—or to take further on your own in Track 2 (Build an App).",
+        "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT—or to take further on your own in Part 4 (Build an App).",
       showSafetyAndFixes: true,
     },
   ],

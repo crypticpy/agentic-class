@@ -24,6 +24,7 @@ interface PlaybookSectionProps {
   onToggleWatched: (resourceId: string) => void;
   onOpenTranslator: (term?: string) => void;
   onJumpToSkill: (slug: string) => void;
+  embeddedInCourse?: boolean;
 }
 
 export function PlaybookSection({
@@ -34,6 +35,7 @@ export function PlaybookSection({
   onToggleWatched,
   onOpenTranslator,
   onJumpToSkill,
+  embeddedInCourse = false,
 }: PlaybookSectionProps) {
   const [activeStage, setActiveStage] = useState<number>(0);
   const [showDeepDive, setShowDeepDive] = useState(false);
@@ -70,15 +72,21 @@ export function PlaybookSection({
   return (
     <section
       id="playbook"
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/45 py-14 sm:py-18"
+      className={
+        embeddedInCourse
+          ? "rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/45 p-5 sm:p-6"
+          : "border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/45 py-14 sm:py-18"
+      }
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className={embeddedInCourse ? "" : "mx-auto max-w-6xl px-4 sm:px-6"}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-              Track 1 · Step 2 of 4 · The Method
+              {embeddedInCourse
+                ? "Part 1 · Screen 1.3 · The 6-Stage Project Method"
+                : "The Method · 6-Stage Project Playbook"}
             </p>
-            <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+            <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
               The 6-Stage AI Project Playbook
             </h2>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">

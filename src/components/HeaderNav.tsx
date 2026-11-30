@@ -4,10 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpen,
-  Code2,
   Compass,
-  FolderKanban,
   GraduationCap,
+  Hammer,
   Home,
   Wrench,
 } from "lucide-react";
@@ -20,10 +19,9 @@ interface HeaderNavProps {
 
 const NAV_LINKS = [
   { href: "/", label: "Home", Icon: Home },
-  { href: "/projects", label: "AI Projects", Icon: FolderKanban },
-  { href: "/build-an-app", label: "Build an App", Icon: Code2, badge: "New" },
+  { href: "/learn", label: "The Course", Icon: GraduationCap },
+  { href: "/projects", label: "Work Recipes", Icon: Hammer },
   { href: "/skills", label: "Starter Skills", Icon: Wrench },
-  { href: "/learn", label: "Guided Paths", Icon: GraduationCap },
 ];
 
 export function HeaderNav({
@@ -53,10 +51,10 @@ export function HeaderNav({
           </div>
         </Link>
 
-        {/* Desktop Primary Nav with Unmistakable Active Indicator */}
+        {/* Desktop Primary Nav — 4 Clean Destinations */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-0.5 text-sm font-medium lg:flex"
+          className="hidden items-center gap-1 text-sm font-medium lg:flex"
         >
           {NAV_LINKS.map((link) => {
             const active =
@@ -74,9 +72,9 @@ export function HeaderNav({
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 transition-colors ${
+                className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 transition-colors ${
                   active
-                    ? "bg-[var(--accent-terracotta)] text-white font-semibold shadow-xs"
+                    ? "bg-[var(--accent-terracotta)] font-semibold text-white shadow-xs"
                     : "text-[var(--ink-secondary)] hover:bg-[var(--bg-warm-tint)] hover:text-[var(--ink-primary)]"
                 }`}
               >
@@ -86,11 +84,6 @@ export function HeaderNav({
                   }`}
                 />
                 <span>{link.label}</span>
-                {link.badge && !active && (
-                  <span className="hidden rounded-full bg-[var(--accent-teal)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white xl:inline">
-                    {link.badge}
-                  </span>
-                )}
                 {showProgressPill && (
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${

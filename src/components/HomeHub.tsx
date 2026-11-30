@@ -6,11 +6,15 @@ import {
   ArrowDownRight,
   ArrowRight,
   BookOpenCheck,
+  Check,
   Code2,
+  FileSpreadsheet,
   GraduationCap,
   Hammer,
+  Layers,
   Wrench,
 } from "lucide-react";
+import { COURSE_PARTS } from "@data/course-outline";
 import type { PortalData } from "@/lib/portalData";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
@@ -18,6 +22,8 @@ import { SiteFrame } from "./SiteFrame";
 interface HomeHubProps {
   data: PortalData;
 }
+
+const PART_ICONS = [BookOpenCheck, FileSpreadsheet, Layers, Code2];
 
 export function HomeHub({ data }: HomeHubProps) {
   const { state, hydrated } = useLearningProgress();
@@ -34,13 +40,13 @@ export function HomeHub({ data }: HomeHubProps) {
     >
       {({ openTranslator }) => (
         <>
-          {/* Calm Dual-Intent Editorial Hero */}
+          {/* Calm Editorial Hero */}
           <section className="animate-editorial-in pt-10 pb-12 sm:pt-14 sm:pb-16">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
               <div className="grid items-center gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-6">
                   <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-warm-tint)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-                    At Work or Home · Step-by-Step Guide
+                    At Work or Home · 4-Part Self-Paced Course
                   </p>
 
                   <h1 className="mt-5 text-4xl font-semibold leading-[1.12] text-[var(--ink-primary)] sm:text-5xl">
@@ -48,27 +54,29 @@ export function HomeHub({ data }: HomeHubProps) {
                   </h1>
 
                   <p className="mt-5 text-lg leading-relaxed text-[var(--ink-secondary)]">
-                    A practical guide to using AI for everyday office and city
-                    work, from reports, dashboards, and staff handouts to your
-                    first small team app.
+                    A practical, page-by-page course for everyday office and
+                    city staff—moving calmly from data safety and grounded
+                    policies to dashboards, reusable checklists, and your first
+                    real team app.
                   </p>
 
                   {/* Primary Entry Actions */}
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                     <Link
-                      href="/projects?step=recipes"
-                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent-terracotta)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-terracotta-dark)]"
+                      href="/learn?part=1"
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent-terracotta)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-terracotta-dark)]"
                     >
-                      <Hammer className="h-4 w-4" />
-                      <span>I want to build something today</span>
+                      <GraduationCap className="h-4 w-4" />
+                      <span>Start the Course (Part 1)</span>
+                      <ArrowRight className="h-4 w-4" />
                     </Link>
 
                     <Link
-                      href="/projects?step=start"
+                      href="/projects"
                       className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                     >
-                      <BookOpenCheck className="h-4 w-4 text-[var(--accent-teal)]" />
-                      <span>Teach me the process first</span>
+                      <Hammer className="h-4 w-4 text-[var(--accent-teal)]" />
+                      <span>I need a quick Work Recipe</span>
                     </Link>
                   </div>
 
@@ -79,7 +87,9 @@ export function HomeHub({ data }: HomeHubProps) {
                       onClick={() => openTranslator("Skill")}
                       className="inline-flex items-center gap-1 font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
                     >
-                      <span>New to terms like Skills, Connectors, or Save Points?</span>
+                      <span>
+                        New to terms like Skills, Connectors, or Save Points?
+                      </span>
                       <ArrowDownRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -97,8 +107,9 @@ export function HomeHub({ data }: HomeHubProps) {
                       />
                     </div>
                     <figcaption className="px-3 py-2.5 text-xs text-[var(--ink-muted)]">
-                      Pick a chapter below and move forward one clear step at a
-                      time, whether you are at your desk or learning from home.
+                      Move through Parts 1–4 one short, open screen at a
+                      time—no login required, progress saved right in your
+                      browser.
                     </figcaption>
                   </figure>
                 </div>
@@ -109,25 +120,21 @@ export function HomeHub({ data }: HomeHubProps) {
           {/* Conversational AI Rhythm Strip: Set the Scene -> Brainstorm -> Plan -> Build -> Polish -> Repeat */}
           <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-8 sm:py-10">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div className="max-w-3xl">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                    The Big Shift · Have the Conversation with AI
-                  </p>
-                  <h2 className="mt-1 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
-                    Better results come from a conversation, not a single prompt
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    Instead of typing one wish into a new chat, walk AI through
-                    the same everyday rhythm you use with a colleague, and
-                    repeat the loop even on a finished draft to keep
-                    strengthening it. Both Track 1&apos;s Project Playbook and
-                    Track 2&apos;s App Build Loop follow this exact habit using
-                    one fictional city department (
-                    <strong>Cedar Hollow Parks &amp; Recreation</strong>) so
-                    every file and lesson connects smoothly.
-                  </p>
-                </div>
+              <div className="max-w-3xl">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+                  The Big Shift · Have the Conversation with AI
+                </p>
+                <h2 className="mt-1 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
+                  Better results come from a conversation, not a single prompt
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  Instead of typing one wish into a blank chat, walk AI through
+                  the same everyday rhythm you use with a colleague—and repeat
+                  the loop on a finished draft to keep sharpening it. Every
+                  part of the course follows one fictional city department (
+                  <strong>Cedar Hollow Parks &amp; Recreation</strong>) so every
+                  practice file and lesson connects smoothly.
+                </p>
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
@@ -182,161 +189,153 @@ export function HomeHub({ data }: HomeHubProps) {
             </div>
           </section>
 
-          {/* Clean 3-Door Chapter Hub */}
+          {/* Unified 4-Part Course Map */}
           <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/45 py-12 sm:py-16">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-                  Choose Your Chapter
-                </p>
-                <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                  Where would you like to start?
-                </h2>
-                <p className="mt-2.5 text-sm text-[var(--ink-secondary)]">
-                  Every chapter has its own bookmarkable link and walks you
-                  forward one screen at a time, with no login required.
-                </p>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
+                    One Clear Course · 4 Parts in Order
+                  </p>
+                  <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+                    Start at Part 1 and go at your own pace
+                  </h2>
+                  <p className="mt-2.5 text-sm text-[var(--ink-secondary)]">
+                    Every screen is short, open, and focused on one hands-on
+                    habit, with supporting videos right at the bottom when you
+                    want to see it in action.
+                  </p>
+                </div>
+
+                <Link
+                  href="/learn?part=1"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
+                >
+                  <span>Open The Course</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
 
-              <div className="mt-7 grid gap-5 lg:grid-cols-3">
-                {/* Door 1: Track 1 — Master AI Projects */}
-                <article className="editorial-card editorial-card-interactive flex flex-col justify-between p-6">
+              <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {COURSE_PARTS.map((part, index) => {
+                  const Icon = PART_ICONS[index] ?? GraduationCap;
+                  const doneCount = hydrated
+                    ? part.screens.filter((s) =>
+                        s.lessonId
+                          ? state.completedLessonIds.includes(s.lessonId)
+                          : s.progressStepKey
+                            ? state.completedAppSteps.includes(s.progressStepKey)
+                            : false
+                      ).length
+                    : 0;
+                  const isComplete =
+                    hydrated && doneCount === part.screens.length;
+
+                  return (
+                    <article
+                      key={part.id}
+                      className="editorial-card editorial-card-interactive flex flex-col justify-between p-5"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-sage-tint)] text-[var(--accent-teal)]">
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                              isComplete
+                                ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                                : "bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta-dark)]"
+                            }`}
+                          >
+                            {isComplete && <Check className="h-3 w-3" />}
+                            <span>
+                              Part {part.number} ·{" "}
+                              {doneCount > 0
+                                ? `${doneCount}/${part.screens.length} done`
+                                : `${part.screens.length} screens`}
+                            </span>
+                          </span>
+                        </div>
+
+                        <h3 className="mt-4 font-editorial text-xl font-semibold leading-snug text-[var(--ink-primary)]">
+                          {part.title.replace(/^Part \d+:\s*/, "")}
+                        </h3>
+                        <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                          {part.summary}
+                        </p>
+                      </div>
+
+                      <Link
+                        href={`/learn?part=${part.number}`}
+                        className={`mt-5 inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                          part.number === 1
+                            ? "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
+                            : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                        }`}
+                      >
+                        <span>
+                          {part.number === 1
+                            ? "Start Part 1"
+                            : `Open Part ${part.number}`}
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Clean 2-Card Desk Tools Strip */}
+              <div className="mt-8 grid gap-4 md:grid-cols-2">
+                <div className="editorial-card flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta)]">
-                        <BookOpenCheck className="h-5 w-5" />
-                      </span>
-                      <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-terracotta-dark)]">
-                        Track 1 · 4 Screens
-                      </span>
-                    </div>
-
-                    <h3 className="mt-4 text-2xl font-semibold text-[var(--ink-primary)]">
-                      Master AI Projects
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      Start here for a simple, repeatable routine for everyday
-                      deliverables: dashboards, training handouts, event flyers,
-                      and scoped app plans.
+                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                      <Hammer className="h-3.5 w-3.5" />
+                      <span>Desk Shortcut · 4 Walkthroughs</span>
                     </p>
-
-                    <ul className="mt-4 space-y-1.5 text-xs text-[var(--ink-muted)]">
-                      <li>1. Access Self-Check &amp; Data Safety</li>
-                      <li>2. The 6-Stage AI Project Playbook</li>
-                      <li>3. Modern Building Blocks &amp; Trust Ladder</li>
-                      <li>4. Four Everyday Work Recipes + Practice Files</li>
-                    </ul>
+                    <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                      Everyday Work Recipes
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      Need a deliverable right now? Copy-and-go step-by-step
+                      walkthroughs for a mini-app plan, KPI dashboard, training
+                      handout, or event flyer—complete with safe practice files.
+                    </p>
                   </div>
-
                   <Link
                     href="/projects"
-                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-terracotta)] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-terracotta-dark)]"
+                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
                   >
-                    <span>Start AI Projects</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <span>Open Work Recipes</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                </article>
+                </div>
 
-                {/* Door 2: Track 2 — Beyond Artifacts: Build Your First Real App */}
-                <article className="editorial-card editorial-card-interactive flex flex-col justify-between border-[var(--accent-teal)]/50 p-6 ring-1 ring-[var(--accent-teal)]/20">
+                <div className="editorial-card flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-sage-tint)] text-[var(--accent-teal)]">
-                        <Code2 className="h-5 w-5" />
-                      </span>
-                      <span className="rounded-full bg-[var(--accent-teal)] px-2.5 py-0.5 text-xs font-semibold text-white">
-                        New · Track 2 · 5 Screens
-                      </span>
-                    </div>
-
-                    <h3 className="mt-4 text-2xl font-semibold text-[var(--ink-primary)]">
-                      Build Your First Real App
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      Made a Claude Artifact or Gemini Canvas and ready to go
-                      further? Learn what it really takes to build, save,
-                      check, and publish a small team app.
+                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                      <Wrench className="h-3.5 w-3.5" />
+                      <span>Reusable Checklists · {data.skills.length} Skills</span>
                     </p>
-
-                    <ul className="mt-4 space-y-1.5 text-xs text-[var(--ink-muted)]">
-                      <li>1. Artifact vs. Real App (What Changes?)</li>
-                      <li>2. Primary AI Tools First &amp; City IT Reality</li>
-                      <li>3. Version Control, GitHub, Azure DevOps &amp; Safety Gear</li>
-                      <li>
-                        4. Interactive Lab: Equipment Sign-Out &amp; Idea Board
-                      </li>
-                      <li>5. Setup Videos by Path (Gemini, Claude, ChatGPT, Replit &amp; Lovable)</li>
-                    </ul>
+                    <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                      Starter Skills (<code className="font-mono text-base">SKILL.md</code>)
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      One-click Copy as Prompt for any free or basic chat, or
+                      one-click Download{" "}
+                      <code className="font-mono text-xs">SKILL.md</code> for
+                      Claude, Copilot, Gemini, and coding tools.
+                    </p>
                   </div>
-
                   <Link
-                    href="/build-an-app"
-                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-teal)] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
+                    href="/skills"
+                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                   >
-                    <span>Explore Building an App</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <span>Browse {data.skills.length} Skills</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                </article>
-
-                {/* Door 3: Toolkit — Starter Skills & Self-Paced Video Paths */}
-                <article className="editorial-card editorial-card-interactive flex flex-col justify-between p-6">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-amber-tint)] text-[var(--accent-ochre)]">
-                        <GraduationCap className="h-5 w-5" />
-                      </span>
-                      <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
-                        Toolkit &amp; Videos
-                      </span>
-                    </div>
-
-                    <h3 className="mt-4 text-2xl font-semibold text-[var(--ink-primary)]">
-                      Skills &amp; Guided Paths
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      Copy ready-to-use prompts, download reusable{" "}
-                      <code className="font-mono text-xs">SKILL.md</code>{" "}
-                      checklists, grab safe sample files, and follow self-paced
-                      video lessons at your own speed.
-                    </p>
-
-                    <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs">
-                      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
-                        <span className="block font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-                          {data.skills.length}
-                        </span>
-                        <span className="text-[var(--ink-muted)]">
-                          Starter Skills
-                        </span>
-                      </div>
-                      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
-                        <span className="block font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-                          {totalLessons}
-                        </span>
-                        <span className="text-[var(--ink-muted)]">
-                          Guided Lessons
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    <Link
-                      href="/skills"
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
-                    >
-                      <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
-                      <span>Skills ({data.skills.length})</span>
-                    </Link>
-                    <Link
-                      href="/learn"
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                    >
-                      <GraduationCap className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                      <span>Paths (4)</span>
-                    </Link>
-                  </div>
-                </article>
+                </div>
               </div>
             </div>
           </section>

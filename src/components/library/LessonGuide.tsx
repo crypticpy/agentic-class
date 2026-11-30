@@ -28,6 +28,8 @@ interface LessonGuideProps {
   example?: WorkedExample;
   platform: PlatformId | null;
   onSelectPlatform: (platform: PlatformId) => void;
+  /** When true (single-lesson screen mode), show worked examples open by default. */
+  defaultOpenExample?: boolean;
 }
 
 /** The full walk-through for one exercise: goal, setup, steps, and why it matters. */
@@ -42,9 +44,10 @@ export function LessonGuide({
   example,
   platform,
   onSelectPlatform,
+  defaultOpenExample = false,
 }: LessonGuideProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [exampleOpen, setExampleOpen] = useState(false);
+  const [exampleOpen, setExampleOpen] = useState(defaultOpenExample);
 
   async function copy(key: string, text?: string) {
     if (!text) return;

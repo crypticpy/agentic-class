@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { loadPortalData } from "@/lib/portalData";
-import { AppBuilderStepper } from "@/components/AppBuilderStepper";
+import { BuildAnAppRedirect } from "@/components/BuildAnAppRedirect";
 
 export const metadata: Metadata = {
-  title: "Beyond Artifacts: Build Your First Real App — AI at Work Playbook",
+  title: "Part 4: Build Your First Real App — Getting Started with AI at Work",
   description:
-    "Plain-English guide to moving beyond Claude Artifacts into building real apps: Local vs. Cloud sessions, Git, Virtual Environments, Sandboxes, and two interactive starter app walkthroughs.",
+    "Build Your First Real App is now Part 4 of the unified 4-Part Course.",
 };
 
 export default function BuildAnAppPage() {
-  const data = loadPortalData();
-  return <AppBuilderStepper data={data} />;
+  return <BuildAnAppRedirect />;
 }

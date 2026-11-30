@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import {
+  COURSE_PARTS,
+  resolveCourseScreen,
+  type CourseScreenDef,
+} from "@data/course-outline";
 import { PLAYBOOK_STAGES } from "@data/portal-content";
 import type { PortalData } from "@/lib/portalData";
 import { copyText } from "@/lib/clipboard";
 import { buildProgressSummary, summaryToText } from "@/lib/progressSummary";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
-import { LearningLibrary } from "./LearningLibrary";
+import { CoursePlayer } from "./CoursePlayer";
 
 interface LearnPageClientProps {
   data: PortalData;
@@ -18,14 +21,20 @@ interface LearnPageClientProps {
 
 export function LearnPageClient({ data }: LearnPageClientProps) {
   const router = useRouter();
-  const [focusLessonId, setFocusLessonId] = useState<string | null>(null);
+  const [activeScreenId, setActiveScreenId] = useState<string>(
+    COURSE_PARTS[0].screens[0].id
+  );
 
   const {
     state,
     hydrated,
+    setSelectedTierId,
     setPlatform,
     setActivePathId,
     toggleLesson,
+    toggleStage,
+    toggleAppStep,
+    toggleWatchedResource,
     setLessonNote,
     setSelfCheckAnswer,
     replaceProgress,
@@ -53,27 +62,60 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
     0
   );
 
+  // Resolve URL query params (?part=, ?screen=, legacy ?path=, ?lesson=, #lesson-...)
   useEffect(() => {
     if (!hydrated) return;
     const params = new URLSearchParams(window.location.search);
-    const requestedPath = params.get("path");
-    if (requestedPath && data.paths.some((p) => p.id === requestedPath)) {
-      setActivePathId(requestedPath);
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const hasExplicitTarget = Boolean(
+      params.get("part") ||
+        params.get("screen") ||
+        params.get("path") ||
+        params.get("lesson") ||
+        hash.startsWith("lesson-")
+    );
+
+    if (hasExplicitTarget) {
+      const resolved = resolveCourseScreen({
+        part: params.get("part"),
+        screen: params.get("screen"),
+        path: params.get("path"),
+        lesson: params.get("lesson"),
+        hash,
+      });
+      setActiveScreenId(resolved.id);
+      const part = COURSE_PARTS.find((p) => p.id === resolved.partId);
+      if (part) setActivePathId(part.legacyPathId);
+      return;
     }
 
-    const hash = decodeURIComponent(window.location.hash.slice(1));
-    if (hash.startsWith("lesson-")) {
-      const lessonId = hash.slice("lesson-".length);
-      const path = data.paths.find((p) =>
-        p.modules.some((m) => m.lessons.some((l) => l.id === lessonId))
+    // Returning learner with no explicit URL params: resume their active Part's first unfinished screen
+    const savedPart = COURSE_PARTS.find(
+      (p) => p.legacyPathId === state.activePathId
+    );
+    if (savedPart && state.completedLessonIds.length > 0) {
+      const firstUnfinished = savedPart.screens.find((s) =>
+        s.lessonId ? !state.completedLessonIds.includes(s.lessonId) : false
       );
-      if (path) {
-        setActivePathId(path.id);
-        setFocusLessonId(`${lessonId}@${Date.now()}`);
-      }
+      setActiveScreenId((firstUnfinished ?? savedPart.screens[0]).id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated]);
+
+  function handleSelectScreen(screen: CourseScreenDef) {
+    setActiveScreenId(screen.id);
+    const part = COURSE_PARTS.find((p) => p.id === screen.partId);
+    if (part) {
+      setActivePathId(part.legacyPathId);
+      const url = new URL(window.location.href);
+      url.searchParams.set("part", String(part.number));
+      url.searchParams.set("screen", screen.id);
+      url.searchParams.delete("path");
+      url.searchParams.delete("lesson");
+      url.hash = "";
+      window.history.replaceState({}, "", url.toString());
+    }
+  }
 
   function handlePrintSummary() {
     const root = document.documentElement;
@@ -111,16 +153,24 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
   }
 
   function handleJumpToRecipe(recipeId: string) {
-    router.push(
-      `/projects?step=recipes&recipe=${encodeURIComponent(recipeId)}`
-    );
+    router.push(`/projects?recipe=${encodeURIComponent(recipeId)}`);
   }
+
+  const activePart =
+    COURSE_PARTS.find((p) =>
+      p.screens.some((s) => s.id === activeScreenId)
+    ) ?? COURSE_PARTS[0];
+  const activeScreen =
+    activePart.screens.find((s) => s.id === activeScreenId) ??
+    activePart.screens[0];
 
   return (
     <SiteFrame
       breadcrumbs={[
         { label: "Home", href: "/" },
-        { label: "Guided Learning Paths" },
+        { label: "The Course", href: "/learn" },
+        { label: activePart.shortLabel },
+        { label: activeScreen.shortLabel },
       ]}
       progressState={state}
       hydrated={hydrated}
@@ -132,65 +182,48 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
         bodyText: summaryToText(summary).split("\n").slice(3).join("\n"),
       }}
     >
-      {() => (
-        <div>
-          <LearningLibrary
-            paths={data.paths}
-            tracks={data.tracks}
-            resources={data.resources}
-            skills={data.skills}
-            recipes={data.recipes}
-            practiceFiles={data.practiceFiles}
-            examples={data.examples}
-            activePathId={state.activePathId}
-            completedLessonIds={state.completedLessonIds}
-            lessonNotes={state.lessonNotes}
-            selfCheckAnswers={state.selfCheckAnswers}
-            hasAnyProgress={
-              state.lastUpdatedAt !== null ||
-              state.completedLessonIds.length > 0 ||
-              state.completedStages.length > 0
-            }
-            platform={state.platform}
-            onSelectPlatform={setPlatform}
-            focusLessonId={focusLessonId}
-            onSelectPath={(pathId) => {
-              setActivePathId(pathId);
-              const url = new URL(window.location.href);
-              url.searchParams.set("path", pathId);
-              window.history.replaceState({}, "", url.toString());
-            }}
-            onToggleLesson={toggleLesson}
-            onNoteChange={setLessonNote}
-            onSelfCheckAnswer={setSelfCheckAnswer}
-            onCopySummary={() => copyText(summaryToText(summary))}
-            onPrintSummary={handlePrintSummary}
-            onExportProgress={handleExportProgress}
-            onImportProgress={handleImportProgress}
-            onResetProgress={resetProgress}
-            onJumpToSkill={handleJumpToSkill}
-            onJumpToRecipe={handleJumpToRecipe}
-          />
-
-          <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-6">
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
-              <Link
-                href="/build-an-app"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                <span>Back to Build an App</span>
-              </Link>
-              <Link
-                href="/skills"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-terracotta)] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
-              >
-                <span>Browse All {data.skills.length} Starter Skills</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
+      {({ openTranslator }) => (
+        <CoursePlayer
+          paths={data.paths}
+          tracks={data.tracks}
+          resources={data.resources}
+          skills={data.skills}
+          recipes={data.recipes}
+          practiceFiles={data.practiceFiles}
+          examples={data.examples}
+          activeScreenId={activeScreen.id}
+          selectedTierId={state.selectedTierId}
+          platform={state.platform}
+          completedLessonIds={state.completedLessonIds}
+          completedStages={state.completedStages}
+          completedAppSteps={state.completedAppSteps}
+          watchedResourceIds={state.watchedResourceIds}
+          lessonNotes={state.lessonNotes}
+          selfCheckAnswers={state.selfCheckAnswers}
+          hasAnyProgress={
+            state.lastUpdatedAt !== null ||
+            state.completedLessonIds.length > 0 ||
+            state.completedStages.length > 0 ||
+            state.completedAppSteps.length > 0
+          }
+          onSelectScreen={handleSelectScreen}
+          onSelectTier={setSelectedTierId}
+          onSelectPlatform={setPlatform}
+          onToggleLesson={toggleLesson}
+          onToggleStage={toggleStage}
+          onToggleAppStep={toggleAppStep}
+          onToggleWatched={toggleWatchedResource}
+          onNoteChange={setLessonNote}
+          onSelfCheckAnswer={setSelfCheckAnswer}
+          onCopySummary={() => copyText(summaryToText(summary))}
+          onPrintSummary={handlePrintSummary}
+          onExportProgress={handleExportProgress}
+          onImportProgress={handleImportProgress}
+          onResetProgress={resetProgress}
+          onOpenTranslator={openTranslator}
+          onJumpToSkill={handleJumpToSkill}
+          onJumpToRecipe={handleJumpToRecipe}
+        />
       )}
     </SiteFrame>
   );

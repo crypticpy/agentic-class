@@ -3,9 +3,9 @@ import { loadPortalData } from "@/lib/portalData";
 import { LearnPageClient } from "@/components/LearnPageClient";
 
 export const metadata: Metadata = {
-  title: "Guided Self-Paced Learning Paths — Getting Started with AI at Work",
+  title: "The 4-Part Course — Getting Started with AI at Work",
   description:
-    "Self-paced YouTube lessons with 10–20 minute Green-data practice exercises, downloadable practice files, worked examples, and saved browser progress.",
+    "One sequential, page-by-page course moving from setup and data safety to everyday city work, building blocks, reusable skills, and building your first real app.",
 };
 
 export default function LearnPage() {
