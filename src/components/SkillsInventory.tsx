@@ -20,7 +20,12 @@ interface SkillsInventoryProps {
 }
 
 type FilterKey = "deliverable" | "process" | "all";
-type InstallTool = "claude" | "copilot" | "antigravity";
+type InstallTool =
+  | "claude"
+  | "copilot"
+  | "chatgpt"
+  | "gemini"
+  | "antigravity";
 
 function renderPlainPreview(bodyMarkdown: string) {
   const lines = bodyMarkdown.split(/\r?\n/).filter((l) => l.trim().length > 0);
@@ -339,6 +344,8 @@ export function SkillsInventory({
                 {[
                   { id: "claude" as const, label: "Claude / Claude Cowork" },
                   { id: "copilot" as const, label: "Microsoft Copilot" },
+                  { id: "chatgpt" as const, label: "ChatGPT" },
+                  { id: "gemini" as const, label: "Google Gemini" },
                   {
                     id: "antigravity" as const,
                     label: "Antigravity / Codex / Cursor",
@@ -396,6 +403,47 @@ export function SkillsInventory({
                     <li>
                       3. Using unlicensed Copilot Chat? Just click{" "}
                       <strong>Copy as Prompt</strong> instead—no upload needed!
+                    </li>
+                  </>
+                )}
+                {installTool === "chatgpt" && (
+                  <>
+                    <li>
+                      1. On a personal plan (Free, Go, Plus or Pro) you
+                      can&apos;t upload a skill file, so click{" "}
+                      <strong>Copy as Prompt</strong> and paste it into your
+                      chat. That works every time.
+                    </li>
+                    <li>
+                      2. To reuse it without pasting, open{" "}
+                      <strong>Projects → New project</strong> and paste the
+                      checklist into the project&apos;s instructions. Every chat
+                      in that project then follows it.
+                    </li>
+                    <li>
+                      3. On a work plan (Business, Enterprise or Edu), open{" "}
+                      <strong>Plugins → Skills → Add → Upload</strong> and pick
+                      the downloaded{" "}
+                      <code className="font-mono text-xs">SKILL.md</code>.
+                    </li>
+                  </>
+                )}
+                {installTool === "gemini" && (
+                  <>
+                    <li>
+                      1. Download the file (it saves as{" "}
+                      <code className="font-mono text-xs">SKILL.md</code>).
+                    </li>
+                    <li>
+                      2. At gemini.google.com (on the web or the Mac app), open{" "}
+                      <strong>Customize → Skills → Create → Upload</strong> and
+                      pick the file. Gemini takes the single file as it is; no
+                      folder or ZIP needed.
+                    </li>
+                    <li>
+                      3. On a phone, or if you don&apos;t see Skills yet, click{" "}
+                      <strong>Copy as Prompt</strong> and paste it into your
+                      chat instead.
                     </li>
                   </>
                 )}

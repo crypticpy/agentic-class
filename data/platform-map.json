@@ -1,0 +1,356 @@
+{
+  "checkedOn": "2026-11-30",
+  "capabilities": {
+    "chat-upload": {
+      "plain": "Attach a PDF or spreadsheet file to a normal chat and ask questions about it.",
+      "copilot": {
+        "name": "File upload in Microsoft Copilot Chat",
+        "whereToFind": "Copilot Chat → + (attach) in the message box → upload a file from your device or OneDrive",
+        "freeTier": "yes",
+        "planNote": "Included with work accounts; free personal Copilot has daily upload limits",
+        "caveat": "Sign in with your work account first. Without the paid licence, Copilot only sees work files you upload yourself.",
+        "sourceUrl": "https://learn.microsoft.com/en-us/copilot/features",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "File uploads",
+        "whereToFind": "Chat box → + → Add photos & files → pick your PDF or CSV",
+        "freeTier": "limited",
+        "planNote": "Free plan has a separate, tighter upload and data-analysis limit",
+        "caveat": "Free users hit a file limit before a chat limit; ChatGPT shows when it resets.",
+        "sourceUrl": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+        "verified": true
+      },
+      "claude": {
+        "name": "Upload files",
+        "whereToFind": "Message box → + (paperclip) → Upload a file",
+        "freeTier": "yes",
+        "planNote": "All plans; spreadsheets need 'Create and edit files' turned on",
+        "caveat": "For Excel or detailed CSV work, turn on Settings → Capabilities → Create and edit files.",
+        "sourceUrl": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Add files",
+        "whereToFind": "gemini.google.com → Add files (below the text box) → Upload files",
+        "freeTier": "yes",
+        "planNote": "Free; up to 10 files per prompt, paid plans get higher limits",
+        "caveat": "On work accounts, attaching from Google Drive only works if your administrator allows it.",
+        "sourceUrl": "https://support.google.com/gemini/answer/14903178?hl=en",
+        "verified": true
+      }
+    },
+    "grounded-workspace": {
+      "plain": "A notebook-style space that answers only from the files you add and shows where each answer came from.",
+      "copilot": {
+        "name": "Copilot Workspaces",
+        "whereToFind": "Microsoft Copilot app → Workspaces → New workspace → add files or pages",
+        "freeTier": "limited",
+        "planNote": "Work accounts with OneDrive; personal needs Microsoft 365 Personal or Family",
+        "caveat": "Uses only the files you add, but rollout is uneven: some screens still say 'Notebooks'.",
+        "sourceUrl": "https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "No source-only notebook; use Projects",
+        "whereToFind": "Left sidebar → Projects → + New project → add files",
+        "freeTier": "yes",
+        "planNote": "Projects on all plans; Free allows 5 files per project",
+        "caveat": "ChatGPT may mix in general knowledge. Ask it to answer only from your files and quote them.",
+        "sourceUrl": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+        "verified": false
+      },
+      "claude": {
+        "name": "No source-only notebook; use Projects",
+        "whereToFind": "Left sidebar → Projects → New project → add files to project knowledge",
+        "freeTier": "limited",
+        "planNote": "Free allows up to 5 projects",
+        "caveat": "Claude may use general knowledge too. Add an instruction to answer only from project files.",
+        "sourceUrl": "https://support.claude.com/en/articles/9517075-what-are-projects",
+        "verified": false
+      },
+      "gemini": {
+        "name": "Gemini Notebook",
+        "whereToFind": "notebooklm.google.com → Create new notebook → Upload a source",
+        "freeTier": "yes",
+        "planNote": "Free: 100 notebooks, 50 sources each; Google AI plans raise limits",
+        "caveat": "Many 2025-26 videos call it NotebookLM. Answers include clickable citations back to your sources.",
+        "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/",
+        "verified": true
+      }
+    },
+    "project-space": {
+      "plain": "A lasting project area that keeps files and standing instructions together across many chats.",
+      "copilot": {
+        "name": "Projects (personal) and Workspaces (shared)",
+        "whereToFind": "Microsoft Copilot → left menu → Projects → + → name it → Edit instructions",
+        "freeTier": "no",
+        "planNote": "Projects need Microsoft 365 Copilot licence with Cowork; else use Workspaces",
+        "caveat": "Projects are private to you; Workspaces are for teams. Without the licence, use a Workspace instead.",
+        "sourceUrl": "https://learn.microsoft.com/copilot/cowork/cowork-projects",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "Projects",
+        "whereToFind": "Sidebar → hover Projects → + New project; instructions under ••• → Project settings",
+        "freeTier": "yes",
+        "planNote": "All plans; files per project: Free 5, Plus 25, Pro/Business 40",
+        "caveat": "Project instructions override your general custom instructions, but only inside that project.",
+        "sourceUrl": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+        "verified": true
+      },
+      "claude": {
+        "name": "Projects",
+        "whereToFind": "Left sidebar → Projects → New project → add instructions and files",
+        "freeTier": "limited",
+        "planNote": "Free: up to 5 projects; bigger project knowledge on paid plans",
+        "caveat": "Project chats still count toward your normal usage limit, which resets every five hours on Free.",
+        "sourceUrl": "https://support.claude.com/en/articles/9517075-what-are-projects",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Notebooks in Gemini",
+        "whereToFind": "Gemini → Menu → Notebooks → New notebook → Add sources; instructions in Notebook settings",
+        "freeTier": "yes",
+        "planNote": "Source limits depend on Google AI plan; still rolling out",
+        "caveat": "Same notebook appears in Gemini Notebook too. Google Drive files cannot be added as sources here.",
+        "sourceUrl": "https://support.google.com/gemini/answer/16972047?hl=en",
+        "verified": true
+      }
+    },
+    "editable-page": {
+      "plain": "A side page where an AI draft becomes a document you can edit, instead of scrolling chat.",
+      "copilot": {
+        "name": "Copilot Pages",
+        "whereToFind": "Under a Copilot Chat reply → ... → Edit in Pages",
+        "freeTier": "limited",
+        "planNote": "Work accounts with OneDrive; personal needs Microsoft 365 subscription",
+        "caveat": "Pages save to OneDrive or SharePoint, so they follow your organisation's sharing rules.",
+        "sourceUrl": "https://support.microsoft.com/microsoft-copilot/using-copilot-pages",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "Writing blocks",
+        "whereToFind": "Ask for a long draft; it appears as a writing block in chat, open full screen",
+        "freeTier": "yes",
+        "planNote": "Built into chat replies; OpenAI does not state plan limits",
+        "caveat": "Canvas was retired in May 2026. Older videos showing a side-by-side canvas panel are out of date.",
+        "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "verified": true
+      },
+      "claude": {
+        "name": "Artifacts (Docs template)",
+        "whereToFind": "Sidebar → Artifacts, or message box → Output → Docs",
+        "freeTier": "yes",
+        "planNote": "All plans; Docs, Slides and Design templates included",
+        "caveat": "Artifacts stop working unless Settings → Capabilities → 'Create and edit files' is on.",
+        "sourceUrl": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Canvas",
+        "whereToFind": "gemini.google.com → Add files → Canvas → type your request",
+        "freeTier": "yes",
+        "planNote": "All Gemini users; Pro and Ultra get stronger model",
+        "caveat": "Use Share & export → Export to Docs to turn the draft into a normal Google Doc.",
+        "sourceUrl": "https://support.google.com/gemini/answer/16047321?hl=en",
+        "verified": true
+      }
+    },
+    "saved-checklist": {
+      "plain": "Save reusable instructions (a Skill, or saved checklist) so you do not retype them every time.",
+      "copilot": {
+        "name": "Agents (Agent Builder); Skills in Cowork",
+        "whereToFind": "Agents → Create agent. Licensed: Cowork → Plugins → Skills → Add → Upload skill",
+        "freeTier": "limited",
+        "planNote": "Simple agents free with Copilot Chat; Cowork skills need Copilot licence",
+        "caveat": "SKILL.md upload works only in Cowork (.md, .zip, .skill, or OneDrive Cowork/skills folder). Others use an agent.",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "Skills (work plans); custom instructions (personal)",
+        "whereToFind": "Work: Sidebar → Plugins → Skills → Add → Upload. Personal: Settings → Personalization",
+        "freeTier": "limited",
+        "planNote": "Skills: Business, Enterprise, Healthcare, Edu only; personal gets custom instructions",
+        "caveat": "Personal plans cannot upload SKILL.md or create new GPTs. Paste the checklist into Project instructions instead.",
+        "sourceUrl": "https://help.openai.com/articles/20001066-skills-in-chatgpt",
+        "verified": true
+      },
+      "claude": {
+        "name": "Skills",
+        "whereToFind": "Customize → Skills → + → Create skill → Upload a skill (ZIP)",
+        "freeTier": "yes",
+        "planNote": "All plans; needs 'Create and edit files' turned on",
+        "caveat": "Upload a ZIP of the skill folder, not a lone SKILL.md. Folder name must match the skill name.",
+        "sourceUrl": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Skills",
+        "whereToFind": "gemini.google.com → Customize → Skills → Create → Upload → pick SKILL.md",
+        "freeTier": "yes",
+        "planNote": "Signed-in adults; help page does not list plan limits",
+        "caveat": "Accepts a single SKILL.md directly. Upload only on web or Mac. Gems become Skills from November 2026.",
+        "sourceUrl": "https://support.google.com/gemini/answer/17094296?hl=en",
+        "verified": true
+      }
+    },
+    "agent-mode": {
+      "plain": "The assistant carries out a multi-step task for you and stops to ask before important actions.",
+      "copilot": {
+        "name": "Copilot Cowork",
+        "whereToFind": "Microsoft Copilot (copilot.cloud.microsoft) → Cowork → describe the task",
+        "freeTier": "no",
+        "planNote": "Microsoft 365 Copilot licence plus usage-based billing; personal preview with subscription",
+        "caveat": "IT must switch it on and set a spending policy. It asks approval before sending emails or posts.",
+        "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "ChatGPT Work",
+        "whereToFind": "ChatGPT desktop app or web → switch to Work → describe the task",
+        "freeTier": "limited",
+        "planNote": "Free and Go: desktop app only, limited; web and mobile need paid plan",
+        "caveat": "ChatGPT agent (agent mode) was retired. Set check-ins, e.g. 'stop before sending anything'.",
+        "sourceUrl": "https://openai.com/index/chatgpt-for-your-most-ambitious-work/",
+        "verified": true
+      },
+      "claude": {
+        "name": "Claude Cowork",
+        "whereToFind": "Message box → Cowork (instead of Chat) → choose Manual approval → describe task",
+        "freeTier": "no",
+        "planNote": "Pro, Max, Ultra, Team or Enterprise; Enterprise needs owner to enable",
+        "caveat": "Pick 'Manual' so Claude asks before each action. Local files and browser use need the desktop app.",
+        "sourceUrl": "https://support.claude.com/en/articles/13345190-get-started-with-cowork",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Task",
+        "whereToFind": "gemini.google.com or Mac app → Task (below the text box) → describe the task",
+        "freeTier": "limited",
+        "planNote": "Free only in US, Canada, Australia, India, Japan, Korea; else Pro/Ultra",
+        "caveat": "Not available on work or school Google accounts, or in the UK, EEA or Switzerland.",
+        "sourceUrl": "https://support.google.com/gemini/answer/16596215?hl=en",
+        "verified": true
+      }
+    },
+    "spreadsheet-ai": {
+      "plain": "Get formulas, summaries and charts from a spreadsheet by asking in plain words.",
+      "copilot": {
+        "name": "Copilot in Excel",
+        "whereToFind": "Open workbook in Excel → Copilot button on the Home ribbon → ask",
+        "freeTier": "no",
+        "planNote": "Microsoft 365 Copilot licence (work) or Personal/Family with AI credits",
+        "caveat": "Chat-only work accounts get no Copilot inside Excel; upload the file to Copilot Chat instead.",
+        "sourceUrl": "https://learn.microsoft.com/en-us/copilot/features",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "ChatGPT for Excel and Google Sheets; data analysis",
+        "whereToFind": "Excel: Home → Add-ins → search ChatGPT. Or upload a CSV in chat",
+        "freeTier": "limited",
+        "planNote": "All plans; Free and Go have limited use",
+        "caveat": "The add-in is OpenAI's own; several look-alike third-party 'ChatGPT for Excel' add-ins exist.",
+        "sourceUrl": "https://help-lb.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets",
+        "verified": true
+      },
+      "claude": {
+        "name": "File analysis in chat; Claude in Excel",
+        "whereToFind": "Upload CSV or XLSX in chat. Paid: Excel → Add-ins → Claude",
+        "freeTier": "limited",
+        "planNote": "Chat analysis on all plans; Excel add-in needs Pro, Max, Team, Enterprise",
+        "caveat": "Turn on 'Create and edit files' first, or Claude cannot open Excel files.",
+        "sourceUrl": "https://support.claude.com/en/articles/12650343-use-claude-in-excel",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Gemini in Sheets",
+        "whereToFind": "Open a Google Sheet → Ask Gemini (top right) → describe the formula",
+        "freeTier": "no",
+        "planNote": "Eligible Google Workspace or Google AI plan; free via Workspace Experiments",
+        "caveat": "Free users can upload a CSV to the Gemini app instead. Click 'Analysis steps' to check its working.",
+        "sourceUrl": "https://support.google.com/docs/answer/14356410?hl=en",
+        "verified": true
+      }
+    },
+    "image-flyer": {
+      "plain": "Make a flyer, poster or eye-catching image for an event or notice.",
+      "copilot": {
+        "name": "Create (Design a poster)",
+        "whereToFind": "m365.cloud.microsoft/create → Design a poster → pick template → describe it",
+        "freeTier": "limited",
+        "planNote": "Work accounts included; personal needs Microsoft 365 subscription",
+        "caveat": "The Teams Designer bot was retired in 2026. Organisation brand kits need the Premium licence.",
+        "sourceUrl": "https://support.microsoft.com/en-au/microsoft-365-copilot/get-started-with-create-in-the-microsoft-365-copilot-app",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "ChatGPT Images",
+        "whereToFind": "Ask in any chat, or Sidebar → Images → choose a template or type a prompt",
+        "freeTier": "limited",
+        "planNote": "Free has a separate, tighter image limit",
+        "caveat": "Check every word on the image; small text and dates can come out wrong.",
+        "sourceUrl": "https://help.openai.com/en/articles/11084440-images-in-chatgpt",
+        "verified": true
+      },
+      "claude": {
+        "name": "Artifacts Design template; Canva connector",
+        "whereToFind": "Message box → Output → Design. Or Settings → Connectors → Canva",
+        "freeTier": "limited",
+        "planNote": "Design template all plans; Canva connector needs a paid Canva plan",
+        "caveat": "Claude cannot draw photos or illustrations. It lays out text and shapes, or builds the design in Canva.",
+        "sourceUrl": "https://support.claude.com/en/articles/9002504-can-claude-generate-images",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Create image (Nano Banana)",
+        "whereToFind": "gemini.google.com → Create image → describe the flyer",
+        "freeTier": "limited",
+        "planNote": "Free uses Nano Banana 2; Nano Banana Pro needs a paid plan",
+        "caveat": "Canvas can also make an infographic. Slides, Vids and Google Pics image tools need a Workspace or AI plan.",
+        "sourceUrl": "https://support.google.com/gemini/answer/14286560",
+        "verified": true
+      }
+    },
+    "small-app": {
+      "plain": "Build a small clickable tool, like a tracker or quiz, without writing code.",
+      "copilot": {
+        "name": "App skill in Copilot Cowork",
+        "whereToFind": "Copilot → Cowork → describe the app you want → refine → publish to colleagues",
+        "freeTier": "no",
+        "planNote": "Microsoft 365 Copilot licence; Frontier early-access programme",
+        "caveat": "Most staff will not see it unless IT enrolled them. Power Apps and Copilot Studio are the IT-managed alternatives.",
+        "sourceUrl": "https://support.microsoft.com/en-au/microsoft-365-copilot/build-apps-with-microsoft-365-copilot-frontier",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "ChatGPT Sites",
+        "whereToFind": "ChatGPT web → Work → describe your 'website' or type @Sites → preview → deploy",
+        "freeTier": "no",
+        "planNote": "Plus, Pro, Business, Enterprise; not Free or Go",
+        "caveat": "New Sites are private until you change Share settings. Canvas-based mini apps from older videos are gone.",
+        "sourceUrl": "https://help.openai.com/articles/20001339-creating-and-managing-chatgpt-sites",
+        "verified": true
+      },
+      "claude": {
+        "name": "Artifacts",
+        "whereToFind": "Ask Claude to build the tool; find it later in Sidebar → Artifacts",
+        "freeTier": "yes",
+        "planNote": "All plans; Data and Sheets templates need Pro or higher",
+        "caveat": "Apps that call Claude use each user's own Claude account and limits. Artifacts start private to you.",
+        "sourceUrl": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Canvas apps; Opal",
+        "whereToFind": "gemini.google.com → Add files → Canvas → describe the app",
+        "freeTier": "yes",
+        "planNote": "Canvas free for all Gemini users; adding AI to apps needs age 18+",
+        "caveat": "Anyone with a public app link can view and edit its data. Opal (Google Labs) handles step-by-step AI apps.",
+        "sourceUrl": "https://support.google.com/gemini/answer/16047321?hl=en",
+        "verified": true
+      }
+    }
+  }
+}

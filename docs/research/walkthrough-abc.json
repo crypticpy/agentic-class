@@ -1,0 +1,326 @@
+[
+  {
+    "lessonId": "a-1-agents-explained",
+    "severity": "minor",
+    "where": "guide.youNeed[0]",
+    "problem": "Says the optional AI check is in Step 3, but Step 3 is the 'who decides?' test; the AI check is Step 4. A learner skimming youNeed looks for AI in the wrong step.",
+    "evidence": "guide.steps[2].title = 'Apply the who decides? test'; guide.steps[3].title = 'Check your thinking with AI' (detail starts 'Optional.').",
+    "fix": "Paper, Notepad or a Word document. AI is optional: any free chat (ChatGPT, Claude, Gemini or Copilot) for the check in Step 4"
+  },
+  {
+    "lessonId": "a-2-copilot-notebooks",
+    "severity": "blocker",
+    "where": "guide.goal; guide.steps[4].expect",
+    "problem": "Learner is told to end with five numbered sub-folders, but the skill and the worked example produce four folders plus a brief file, so a correct result looks like a failure.",
+    "evidence": "project-scaffolder SKILL.md layout: `00_Project_Brief.md` (a file), then 01_Sources/, 02_Research_and_Notes/, 03_Drafts_and_Critique/, 04_Final_Deliverable/. public/examples/project-brief.md shows the same: one file plus 4 folders.",
+    "fix": "goal: \"By the end you will have a saved 1-page Project Brief and a project folder with four numbered sub-folders, ready before any drafting starts.\" steps[4].expect: \"Booking Card Project holds Project_Brief plus four numbered folders (01 to 04), with the policy PDF in 01_Sources.\""
+  },
+  {
+    "lessonId": "a-2-copilot-notebooks",
+    "severity": "major",
+    "where": "guide.steps[0] (same pattern in b-1 steps[2], b-3 steps[1], c-2 steps[1])",
+    "problem": "The step's 'Type or paste this' box with its own Copy button appears ABOVE the 'Copy prompt: Project Scaffolder' button. A novice told to 'Click Copy prompt' is likely to click the first Copy and paste only the one project line, so the AI never sees the skill and writes something random.",
+    "evidence": "LessonGuide.tsx renders step.prompt (labelled 'Type or paste this', button 'Copy') before the show==='skillPrompt' button ('Copy prompt: <plainTitle>'). Detail says 'Click Copy prompt below ... type the project line below'.",
+    "fix": "detail: \"First click the green 'Copy prompt: Project Scaffolder' button (under the grey box). Paste it into your AI chat. At the very bottom of what you pasted, delete the line in square brackets. Then copy the line in the grey box and paste it in its place. Press Enter.\" Apply the same wording pattern (name the green button, say the grey box is pasted second) to b-1 steps[2], b-3 steps[1] and c-2 steps[1]."
+  },
+  {
+    "lessonId": "a-2-copilot-notebooks",
+    "severity": "minor",
+    "where": "guide.stuck[0].fix",
+    "problem": "Blames the problem on leaving the bracket line in, which is not why an AI skips questions (a left-in placeholder makes it more likely to ask). Gives the learner a wrong mental model.",
+    "evidence": "Copied text ends 'My project context / draft:\\n[Paste your notes, brief, data sample, or draft here]'; the skill itself says 'Ask ... these 5 questions ... and wait'.",
+    "fix": "Reply: 'Please stop and ask me your 5 intake questions first, then wait for my answers.' Free tools sometimes rush ahead; that one line puts it back on track."
+  },
+  {
+    "lessonId": "a-3-notebooks-setup",
+    "severity": "major",
+    "where": "guide.steps[2].prompt; guide.steps[3]",
+    "problem": "Both practice PDFs use the same section numbers (1.1 to 5.x), so 'cite the exact section number' gives citations like '4.1' that could mean either document. Checking citations (the point of the lesson) becomes confusing.",
+    "evidence": "pdftotext: Facility policy 4.1 = hourly fees, 5.3 = late-cancellation refund; Volunteer handbook 4.1 = 'Arrive 15 minutes before your shift', 5.3 = incident report form.",
+    "fix": "steps[2].prompt: \"Summarize the key rules in these two documents as short bullets. After every bullet, name the document and section, for example (Booking Policy 3.2) or (Volunteer Handbook 4.1). If something is not in the sources, say so instead of guessing.\" steps[2].expect: \"Bullets with small numbered markers, each ending with a document name and section number such as (Booking Policy 3.2).\""
+  },
+  {
+    "lessonId": "a-3-notebooks-setup",
+    "severity": "major",
+    "where": "guide.steps[1].detail (also b-1 steps[1], b-2 steps[0], youNeed in b-1)",
+    "problem": "The web address 'notebook.google.com' disagrees with data/platform-map.json ('notebook.google') and with Google's own rename announcement, which still links notebooklm.google. A wrong address stops a novice at step 2.",
+    "evidence": "platform-map grounded-workspace.gemini.whereToFind = 'notebook.google → Create new notebook'. Google blog 'NotebookLM is now Gemini Notebook' links only https://notebooklm.google/; neither notebook.google.com nor notebook.google appears there.",
+    "fix": "\"Go to notebooklm.google.com (now called Gemini Notebook; you can also open it from the Gemini app sidebar under Notebooks) and sign in with your Google account. Click Create new notebook. In the pop-up choose Upload a source and pick both PDFs. To add more later, select Add sources on the left.\" Use the same address in b-1, b-2 and platform-map.json."
+  },
+  {
+    "lessonId": "a-3-notebooks-setup",
+    "severity": "minor",
+    "where": "guide.steps[0].detail",
+    "problem": "Asks the learner to download the policy into 01_Sources again, but Lesson 2 step 5 already put it there; they end up with a duplicate file.",
+    "evidence": "a-2 steps[4]: 'Download the policy PDF below into 01_Sources.'",
+    "fix": "Click the practice files below. Download Volunteer Handbook Excerpt into the 01_Sources folder you made in Lesson 2 (the Facility Booking Policy is already there). No project folder? Download both into AI Practice."
+  },
+  {
+    "lessonId": "a-3-notebooks-setup",
+    "severity": "major",
+    "where": "guide.whyItMatters (vs b-1 guide.steps[1], youNeed[2])",
+    "problem": "Promises the learner will reuse this two-PDF notebook in Path B, but Path B Lesson 1 tells them to create a new notebook with only the policy ('Use one clean document only'). The learner does not know which to use, and reusing it brings back the clashing section numbers.",
+    "evidence": "a-3 whyItMatters: 'You will reuse this notebook in Path B'. b-1 steps[1]: 'Create a notebook with only this policy ... Use one clean document only.' b-1 youNeed: 'Optional: the ... notebook from Path A, Lessons 2 and 3'.",
+    "fix": "a-3 whyItMatters: \"You saw the difference between open chat and a grounded workspace: answers tied to your own documents, with sources you can check. In Path B you will make a fresh notebook with just the booking policy and build a training card from it.\" b-1 youNeed[2]: \"Optional: the Booking Card Project folder from Path A, Lesson 2 (make a new notebook here; don't reuse the two-PDF one)\""
+  },
+  {
+    "lessonId": "a-4-ms-learn-chat",
+    "severity": "major",
+    "where": "guide.steps[0].detail",
+    "problem": "Says '(link below)' but nothing is shown under the step. The only link is the 'Open Guide' button above the guide, and it opens the 4-module learning path, not the unit. The learner has to find the module and unit alone.",
+    "evidence": "Step has no show value. LessonCard renders resource.url as 'Open Guide' in the Try box above the guide. resources.json url = .../training/paths/explore-microsoft-365-copilot-business-chat/ ('Build foundational generative AI skills', 4 modules). Module 4 'Work smarter with Microsoft Copilot Chat', unit 3 'Create and collaborate with Copilot Pages' (checked online). The page gives no total duration, so '2.5-hour path' could not be confirmed.",
+    "fix": "\"Click Open Guide above. On the path page, open the last module, 'Work smarter with Microsoft Copilot Chat', and read only unit 3, 'Create and collaborate with Copilot Pages'. No sign-in is needed. Skip the other modules for now.\" Or set resources.json url to https://learn.microsoft.com/en-us/training/modules/work-smarter-with-microsoft-365-copilot-chat/"
+  },
+  {
+    "lessonId": "a-4-ms-learn-chat",
+    "severity": "major",
+    "where": "guide.platformNotes.chatgpt; guide.steps[2].detail",
+    "problem": "The ChatGPT note sends users to 'Open this in canvas', but platform-map says canvas was retired in May 2026 and the free feature is now writing blocks. Step 3 gives no ChatGPT route at all.",
+    "evidence": "platform-map editable-page.chatgpt: name 'Writing blocks', caveat 'Canvas was retired in May 2026.' a-4 note: 'ChatGPT's canvas was released to free users in 2024 ... If Open this in canvas fails...'",
+    "fix": "platformNotes.chatgpt: \"Canvas was retired in 2026. Ask for the outline as a long draft; it appears as a writing block you can open full screen and edit. If you cannot edit it, paste it into Word and edit there.\" steps[2].detail: append \" ChatGPT: ask 'Show this as a writing block I can edit' and open it full screen.\""
+  },
+  {
+    "lessonId": "a-4-ms-learn-chat",
+    "severity": "minor",
+    "where": "practiceFileIds (missing); guide.youNeed[1]",
+    "problem": "youNeed and step 2 offer the policy PDF as a fallback ('attach the policy PDF'), but this lesson has no practice files, so a learner without Lesson 3's summary has nothing to download.",
+    "evidence": "a-4 has no practiceFileIds; steps[1].detail: 'or attach the policy PDF with the + button'.",
+    "fix": "Add \"practiceFileIds\": [\"facility-booking-policy\"] and add \"show\": \"practiceFiles\" to guide.steps[1]."
+  },
+  {
+    "lessonId": "a-5-free-copilot",
+    "severity": "major",
+    "where": "guide.steps[4]",
+    "problem": "Tells the learner to paste Project_Brief (the booking quick-reference card project) together with a Restart_Note about late equipment returns. These are two unrelated projects, so 'what should I do next?' gets a muddled answer, and the expect ('picks up your project correctly') can't be judged.",
+    "evidence": "a-2 brief = 'one-page quick-reference card ... booking questions'; a-5 restart note = CSV late-return analysis (steps[3].prompt).",
+    "fix": "detail: \"Start a new chat (look for New chat or a + near the top). Paste only your Restart_Note, then type: 'Carry on from here: what should I do next?' (On a real project you would paste your Project_Brief too.)\" expect: \"The new chat knows which file you used, what you found and your next step, without the old conversation.\""
+  },
+  {
+    "lessonId": "b-1-notebooklm",
+    "severity": "major",
+    "where": "guide.steps[1].detail",
+    "problem": "Same unconfirmed address 'notebook.google.com' as Path A Lesson 3 (see a-3 finding); it contradicts platform-map's 'notebook.google'.",
+    "evidence": "See a-3 evidence.",
+    "fix": "\"Go to notebooklm.google.com (now called Gemini Notebook) and sign in with your Google account. Click Create new notebook. In the pop-up choose Upload a source and pick the policy PDF. Use one clean document only.\""
+  },
+  {
+    "lessonId": "b-2-study-agent",
+    "severity": "major",
+    "where": "guide.steps[0]; guide.platformNotes (chatgpt/claude missing)",
+    "problem": "youNeed allows 'any free chat with the policy PDF attached', but step 1 only explains reopening Gemini Notebook and the prompt says 'the policy in my sources'. A ChatGPT or Claude user is never told to attach the PDF, so the AI writes section numbers from the card alone and the check in step 3 means little.",
+    "evidence": "No chatgpt/claude platformNotes; steps[0].detail mentions only notebook.google.com; steps[1].detail says only 'paste your Quick_Reference_Card'.",
+    "fix": "steps[0].detail: \"Gemini Notebook: go to notebooklm.google.com and open the notebook holding the booking policy. Other chats: start a new chat and attach the policy PDF with + (or paperclip). Either way, also open the PDF on your computer (double-click it) so you can search it while checking.\" Add platformNotes.chatgpt: \"Attach the policy PDF with + (free accounts get a few uploads a day), paste your Quick_Reference_Card, then the prompt. Add 'Answer only from this file.'\" Add platformNotes.claude: \"Attach the policy PDF with +, paste your Quick_Reference_Card, then the prompt. There are no clickable citations, so the Ctrl+F check in step 3 matters.\""
+  },
+  {
+    "lessonId": "b-4-excel-skills",
+    "severity": "major",
+    "where": "practiceFileIds",
+    "problem": "Steps 1 and 4 and youNeed all send the learner to the Metrics Answer Key, but the step-1 practice-file links only offer Monthly Program Metrics.",
+    "evidence": "b-4 practiceFileIds = ['monthly-program-metrics']; steps[0].detail: 'Open the Metrics Answer Key and copy the list'; steps[3].expect: 'Check against the answer key.'",
+    "fix": "\"practiceFileIds\": [\"monthly-program-metrics\", \"monthly-program-metrics-answer-key\"]"
+  },
+  {
+    "lessonId": "b-4-excel-skills",
+    "severity": "major",
+    "where": "guide.steps[1].prompt; guide.stuck[1].fix",
+    "problem": "The format asked for ('name: monthly-data-checks' as the first line, then a sentence) is not a valid SKILL.md: there are no --- lines and no 'description:' key. The Claude and Gemini routes in platformNotes (upload as a skill) will reject it. The stuck tip says only the filename matters, which is not true.",
+    "evidence": "agentskills/Claude skills need YAML frontmatter between --- lines with name and description (as in every public/skills/*/SKILL.md). Prompt: \"Format: first line 'name: monthly-data-checks', then a one-sentence description starting 'Use this when'\".",
+    "fix": "prompt: \"Turn the data-cleaning checks below into a short Saved Checklist I can reuse every month. Format it as a SKILL.md file: a line with three dashes, then 'name: monthly-data-checks', then 'description: Use this when' plus one sentence, then another line of three dashes, then numbered steps. Cover mixed date formats, duplicate rows, blank cells, numbers stored as text, and missing months. The AI must report what it finds and ask before changing or filling anything. Under 25 lines. My checks: [paste]\" stuck[1].fix: \"That is fine for pasting into chat. To install it as a skill, rename the file to exactly SKILL.md and put it in a folder called monthly-data-checks. The file must start with the --- name/description lines.\""
+  },
+  {
+    "lessonId": "b-4-excel-skills",
+    "severity": "major",
+    "where": "guide.platformNotes.claude; guide.platformNotes.copilot",
+    "problem": "The Claude note says 'Code execution must be on', but platform-map names the setting 'Create and edit files'. The Copilot note describes Copilot-in-Excel custom skills, but platform-map says SKILL.md upload works only in Cowork, and Copilot in Excel has no free tier. A free Copilot Chat user gets no workable route.",
+    "evidence": "platform-map saved-checklist.claude.planNote: \"needs 'Create and edit files' turned on\"; saved-checklist.copilot.caveat: 'SKILL.md upload works only in Cowork ... Others use an agent'; spreadsheet-ai.copilot.freeTier = 'no'.",
+    "fix": "claude: \"Free plan includes Skills. Turn on Settings > Capabilities > Create and edit files. Put SKILL.md in a folder named monthly-data-checks, zip the folder, then Customize > Skills > + > Create skill > Upload a skill.\" copilot: \"Free Copilot Chat cannot load a SKILL.md. Paste the checklist at the top of a new chat each month, or save it as a simple agent (Agents > Create agent) if your organisation allows it. Copilot in Excel custom skills need a paid licence.\""
+  },
+  {
+    "lessonId": "b-5-canva-poster",
+    "severity": "minor",
+    "where": "guide.steps[1].expect",
+    "problem": "Tells the learner to confirm 'Riley's email address is left out', but Riley's notes contain no email address, only a request not to use one. The learner hunts for something that isn't there.",
+    "evidence": "lunch-and-learn-event-details.txt: '(that's the only way to sign up, please don't put my email on it)'; there is no @ address in the file.",
+    "fix": "A details table, three headline options, a top-middle-bottom layout, and a checklist. The only sign-up route is the RSVP link; no personal email or Riley's name appears."
+  },
+  {
+    "lessonId": "b-5-canva-poster",
+    "severity": "minor",
+    "where": "guide.steps[3].detail",
+    "problem": "Step 1 has the learner check the RSVP deadline (Friday, March 5), but the Canva step never says to put it on the flyer. It also leaves out 'No tech experience needed', which Riley asked for.",
+    "evidence": "steps[3].detail lists headline, Thursday date, time and room, RSVP. Notes: 'RSVP BY FRIDAY MARCH 5 2027' and 'Please make the flyer say that somewhere.' The example's Tier 3 shows 'RSVP by Friday, March 5, 2027'.",
+    "fix": "At canva.com, sign up free, type 'event flyer' in the search bar and pick a template with no crown icon. Click each text box and replace it: headline at top; Thursday date, time and room in the middle with 'No tech experience needed'; at the bottom 'RSVP by Friday, March 5, 2027' and the RSVP link."
+  },
+  {
+    "lessonId": "c-1-skills-vs-mcp",
+    "severity": "minor",
+    "where": "takeawayCheck; guide.steps[4]",
+    "problem": "'Trust Ladder' and its 'safest rung' are used in takeawayCheck, the selfCheck and whyItMatters but never explained in this lesson. A learner arriving at Path C directly can't tell what the ladder is.",
+    "evidence": "No gloss in c-1 guide; the term is defined only in HomeHub/BuildingBlocks components.",
+    "fix": "guide.steps[4].detail: \"Write one sentence for a colleague: why is a Saved Checklist safer than a live App Keycard? (The Trust Ladder ranks AI setups from safest, plain instructions you can read, up to tools with live access to your systems.) Hint: a checklist is plain text you can read line by line, and it carries no passwords or access.\""
+  },
+  {
+    "lessonId": "c-2-copilot-cowork",
+    "severity": "minor",
+    "where": "guide.whyItMatters",
+    "problem": "Says the checkpoint habit is used again in Lesson 4, but Lesson 4 is the AI Council critique and never runs the Plan-Before-Build gate. Its own whyItMatters says the council comes before the plan.",
+    "evidence": "c-4 guide has no plan/approval step; c-4 whyItMatters: 'this review comes before the plan from Lesson 2'.",
+    "fix": "You practised the checkpoint habit: fixing one line of a plan is far cheaper than untangling a finished draft. You will use it before every Path D build, and whenever an agent works on real files."
+  },
+  {
+    "lessonId": "c-3-build-skill-md",
+    "severity": "major",
+    "where": "guide.steps[2].detail",
+    "problem": "'Copy the block from the first --- to the end' leads novices to copy the AI's closing ``` fence and its self-check or explanation text into SKILL.md. That breaks the file and fails the 'reads in a minute' check.",
+    "evidence": "skill-packager SKILL.md shows the file inside a ```markdown block and has a Step 3 self-check, so replies usually end with fence plus commentary. The custom-skill example also has explanation above and a fenced block.",
+    "fix": "Make a new folder named exactly like the name line, such as friday-program-update. Copy only the file itself: from the first --- line down to the last line of the instructions. Easiest: use the copy icon on the grey code box. Do not include ``` marks or any notes the AI wrote after it. In Notepad, paste, choose File > Save As, set 'Save as type' to All files, and save as SKILL.md inside that folder."
+  },
+  {
+    "lessonId": "c-3-build-skill-md",
+    "severity": "major",
+    "where": "guide.platformNotes.claude",
+    "problem": "The setting name 'Code execution and file creation' contradicts platform-map and Path A Lesson 4, which both say 'Create and edit files'. The learner looks for a toggle with a different label.",
+    "evidence": "platform-map saved-checklist.claude: \"needs 'Create and edit files' turned on\"; a-4 stuck: \"Settings > Capabilities > 'Create and edit files'\".",
+    "fix": "Works on the Free plan. Turn on Settings > Capabilities > Create and edit files. Zip the folder, then go to Customize > Skills > + > Create skill > Upload a skill."
+  },
+  {
+    "lessonId": "c-3-build-skill-md",
+    "severity": "minor",
+    "where": "guide.steps[4].prompt",
+    "problem": "The test prompt hard-codes 'friday-program-update', but step 2 says the name will be 'such as' that. If the AI picked another name, the test refers to a checklist that doesn't exist.",
+    "evidence": "steps[1].expect: 'a name line such as friday-program-update'.",
+    "fix": "Use my attached Saved Checklist on these notes. Week of March 8. Total attendance 212, last week 198. Youth soccer: 48 players, one goal net torn. Swim lessons: 36, a lifeguard was out sick Tuesday. Community garden: 15 volunteers planted new beds. Good news: the senior fitness waitlist is cleared."
+  },
+  {
+    "lessonId": "c-3-build-skill-md",
+    "severity": "minor",
+    "where": "guide.platformNotes.gemini",
+    "problem": "'Work accounts get skills in 2027' is a dated claim that platform-map does not support (its note says only 'Signed-in adults').",
+    "evidence": "platform-map saved-checklist.gemini.planNote: 'Signed-in adults; help page does not list plan limits'.",
+    "fix": "Personal accounts, 18 and over: Customize > Skills > Create > Upload, then pick SKILL.md or its folder. Upload works on web or Mac. Type / in a chat to use it. Work accounts may not have Skills yet."
+  },
+  {
+    "lessonId": "c-4-claude-cowork",
+    "severity": "minor",
+    "where": "guide.steps[0].detail; guide.steps[1].detail; youNeed[1]",
+    "problem": "Refers to 'your flyer plan from Lesson 2', but Lesson 2 never asks the learner to save the plan. Step 2 also says 'paste into a new chat ... with your outline' without saying to copy the outline from the step-1 chat first.",
+    "evidence": "c-2 steps have no save instruction; c-4 steps[1] opens a new chat.",
+    "fix": "steps[1].detail: \"Copy the six-line outline from the last reply. Click Copy prompt below and paste it into a new chat. Replace the line in square brackets with your outline, then add: 'Audience: all Parks & Rec staff, many not technical.' Press Enter.\" steps[0].detail: replace 'If you kept your flyer plan from Lesson 2' with 'If you still have the Lesson 2 chat open, you can copy its approved plan instead.'"
+  },
+  {
+    "lessonId": "a-2-copilot-notebooks",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 10 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 10 minutes'. The Path A module subtitle also promises '5-minute' exercises.",
+    "fix": "\"practiceMinutes\": 10 (and change the path-a-core subtitle to 'Watch in order, try each short Green-data exercise, and check off your progress.')"
+  },
+  {
+    "lessonId": "a-3-notebooks-setup",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 10 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 10 minutes'. The Path A module subtitle also promises '5-minute' exercises.",
+    "fix": "\"practiceMinutes\": 10"
+  },
+  {
+    "lessonId": "a-4-ms-learn-chat",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 20 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 20 minutes'. The Path A module subtitle also promises '5-minute' exercises.",
+    "fix": "\"practiceMinutes\": 20"
+  },
+  {
+    "lessonId": "a-5-free-copilot",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 10 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 10 minutes'. The Path A module subtitle also promises '5-minute' exercises.",
+    "fix": "\"practiceMinutes\": 10"
+  },
+  {
+    "lessonId": "b-1-notebooklm",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 10 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 10 minutes'.",
+    "fix": "\"practiceMinutes\": 10"
+  },
+  {
+    "lessonId": "b-2-study-agent",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 15 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 15 minutes'.",
+    "fix": "\"practiceMinutes\": 15"
+  },
+  {
+    "lessonId": "b-3-excel-dashboard",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (10 min)' and '+ 10m practice', but the guide says 'About 15 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 10; guide youNeed: 'About 15 minutes'.",
+    "fix": "\"practiceMinutes\": 15"
+  },
+  {
+    "lessonId": "b-4-excel-skills",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 15 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 15 minutes'.",
+    "fix": "\"practiceMinutes\": 15"
+  },
+  {
+    "lessonId": "b-5-canva-poster",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 20 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 20 minutes'.",
+    "fix": "\"practiceMinutes\": 20"
+  },
+  {
+    "lessonId": "c-1-skills-vs-mcp",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 10 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 10 minutes'.",
+    "fix": "\"practiceMinutes\": 10"
+  },
+  {
+    "lessonId": "c-2-copilot-cowork",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 10 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 10 minutes'.",
+    "fix": "\"practiceMinutes\": 10"
+  },
+  {
+    "lessonId": "c-3-build-skill-md",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (10 min)' and '+ 10m practice', but the guide says 'About 15 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 10; guide youNeed: 'About 15 minutes'.",
+    "fix": "\"practiceMinutes\": 15"
+  },
+  {
+    "lessonId": "c-4-claude-cowork",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 15 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 15 minutes'.",
+    "fix": "\"practiceMinutes\": 15"
+  },
+  {
+    "lessonId": "c-5-effective-agents",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed (last item)",
+    "problem": "The card shows 'Try it (5 min)' and '+ 5m practice', but the guide says 'About 10 minutes'. Learners plan around the shorter figure.",
+    "evidence": "practiceMinutes = 5; guide youNeed: 'About 10 minutes'.",
+    "fix": "\"practiceMinutes\": 10"
+  },
+  {
+    "lessonId": "_summary",
+    "overall": "Yes, mostly. Path A builds a folder, brief, grounded notebook and restart habit. Path B reuses those for a cited card, a checked quiz, a verified total and a saved checklist. Path C moves on to source audits, plan gates, critique and packaging skills. The facts hold up: 124,080 and 121,605, 7 late returns, CO-006 and the March 2027 weekdays all check out. The biggest gap: learners write a Saved Checklist twice (B-4, C-3) but are never shown the frontmatter shape that makes a file installable. B-4's format is invalid. C-5 also repeats A-1's sorting exercise instead of building on it, for example by judging an existing checklist. The guide times run 2–4 times longer than the card says."
+  }
+]

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type {
   LearningPath,
+  PlatformId,
   PracticeFile,
   RecipeItem,
   ResourceItem,
@@ -41,6 +42,8 @@ interface LearningLibraryProps {
   lessonNotes: Record<string, string>;
   selfCheckAnswers: Record<string, number>;
   hasAnyProgress: boolean;
+  platform: PlatformId | null;
+  onSelectPlatform: (platform: PlatformId) => void;
   /** Lesson to open, scroll to and highlight (from "Resume" or a shared link). */
   focusLessonId: string | null;
   onSelectPath: (pathId: string) => void;
@@ -73,6 +76,8 @@ export function LearningLibrary({
   lessonNotes,
   selfCheckAnswers,
   hasAnyProgress,
+  platform,
+  onSelectPlatform,
   focusLessonId,
   onSelectPath,
   onToggleLesson,
@@ -94,6 +99,15 @@ export function LearningLibrary({
 
   const resourceMap = new Map(resources.map((r) => [r.id, r]));
   const skillMap = new Map(skills.map((s) => [s.slug, s]));
+  const lessonTitles = new Map(
+    paths.flatMap((p) =>
+      p.modules.flatMap((m) =>
+        m.lessons.map(
+          (l) => [l.id, `Lesson ${l.stepNumber}`] as const
+        )
+      )
+    )
+  );
   const practiceMap = new Map(practiceFiles.map((f) => [f.id, f]));
   const exampleMap = new Map(examples.map((e) => [e.id, e]));
 
@@ -156,7 +170,7 @@ export function LearningLibrary({
             </h2>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
               Learn on your own at home or work: follow a step-by-step path with
-              5-minute practice exercises and saved browser progress, or switch
+              10–20 minute practice exercises and saved browser progress, or switch
               to the full categorized library anytime.
             </p>
           </div>
@@ -322,6 +336,15 @@ export function LearningLibrary({
                                   focusLessonId?.split("@")[0] === lesson.id
                                 }
                                 upNext={lesson.id === nextLessonId}
+                                platform={platform}
+                                onSelectPlatform={onSelectPlatform}
+                                prerequisiteTitle={
+                                  lesson.guide?.prerequisiteLessonId
+                                    ? lessonTitles.get(
+                                        lesson.guide.prerequisiteLessonId
+                                      )
+                                    : undefined
+                                }
                                 note={lessonNotes[lesson.id] ?? ""}
                                 selfCheckAnswers={Object.fromEntries(
                                   (lesson.selfCheck ?? [])

@@ -18,6 +18,36 @@ export const TOOL_RENAMES: ToolRename[] = [
     sourceUrl:
       "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/",
   },
+  {
+    oldName: "ChatGPT agent",
+    newName: "ChatGPT Work",
+    since: "July 2026",
+    note: "OpenAI retired ChatGPT agent (agent mode). Multi-step tasks now run in ChatGPT Work.",
+    sourceUrl: "https://help.openai.com/en/articles/11752874-chatgpt-agent",
+  },
+  {
+    oldName: "ChatGPT Canvas",
+    newName: "writing blocks",
+    since: "May 2026",
+    note: "ChatGPT no longer opens a side-by-side canvas panel. Long drafts now appear as a writing block in the chat that you can open full screen.",
+    sourceUrl:
+      "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  },
+  {
+    oldName: "Custom GPTs",
+    newName: "Plugins and Skills",
+    since: "late 2026",
+    note: "OpenAI is retiring custom GPTs. Work plans use Plugins and Skills; on a personal plan, paste your checklist into a Project's instructions.",
+    sourceUrl:
+      "https://help.openai.com/en/articles/8554397-creating-a-custom-gpt",
+  },
+  {
+    oldName: "Gemini Gems",
+    newName: "Skills",
+    since: "November 2026",
+    note: "On personal Google accounts, Gems are becoming Skills. A Skill can be made by uploading a SKILL.md file.",
+    sourceUrl: "https://support.google.com/gemini/answer/15146780?hl=en",
+  },
 ];
 
 export interface AccessTier {

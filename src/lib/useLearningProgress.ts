@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { AccessTierId } from "./types";
+import type { AccessTierId, PlatformId } from "./types";
 
 const STORAGE_KEY = "agentic-class:progress:v2";
 /** Earlier saves are read once and carried forward; the old entry is left untouched. */
@@ -9,6 +9,8 @@ const LEGACY_STORAGE_KEYS = ["agentic-class:progress:v1"];
 
 export interface LearningProgressState {
   selectedTierId: AccessTierId;
+  /** Which AI assistant the learner uses; drives "on your platform" help. */
+  platform: PlatformId | null;
   activePathId: string;
   completedLessonIds: string[];
   watchedResourceIds: string[];
@@ -26,6 +28,7 @@ export interface LearningProgressState {
 
 const DEFAULT_STATE: LearningProgressState = {
   selectedTierId: "base-chat",
+  platform: null,
   activePathId: "path-foundations",
   completedLessonIds: [],
   watchedResourceIds: [],
@@ -48,6 +51,11 @@ export function normalizeProgress(input: unknown): LearningProgressState {
     : {};
   return {
     selectedTierId: parsed.selectedTierId ?? DEFAULT_STATE.selectedTierId,
+    platform:
+      parsed.platform &&
+      ["copilot", "chatgpt", "claude", "gemini"].includes(parsed.platform)
+        ? parsed.platform
+        : null,
     activePathId: parsed.activePathId ?? DEFAULT_STATE.activePathId,
     completedLessonIds: Array.isArray(parsed.completedLessonIds)
       ? parsed.completedLessonIds
@@ -128,6 +136,13 @@ export function useLearningProgress() {
         selectedTierId: tierId,
         activePathId: recommendedPathId ?? prev.activePathId,
       }));
+    },
+    [persist]
+  );
+
+  const setPlatform = useCallback(
+    (platform: PlatformId) => {
+      persist((prev) => ({ ...prev, platform }));
     },
     [persist]
   );
@@ -279,6 +294,7 @@ export function useLearningProgress() {
     state,
     hydrated,
     setSelectedTierId,
+    setPlatform,
     setActivePathId,
     toggleLesson,
     toggleWatchedResource,

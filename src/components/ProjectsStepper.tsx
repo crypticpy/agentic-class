@@ -32,6 +32,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
   const {
     state,
     hydrated,
+    setPlatform,
     setSelectedTierId,
     toggleWatchedResource,
     toggleStage,
@@ -191,6 +192,8 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
               examples={data.examples}
               recipeStepChecks={state.recipeStepChecks}
               onToggleRecipeStep={toggleRecipeStep}
+              platform={state.platform}
+              onSelectPlatform={setPlatform}
             />
           )}
 

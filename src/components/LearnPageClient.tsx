@@ -23,6 +23,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
   const {
     state,
     hydrated,
+    setPlatform,
     setActivePathId,
     toggleLesson,
     setLessonNote,
@@ -150,6 +151,8 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
               state.completedLessonIds.length > 0 ||
               state.completedStages.length > 0
             }
+            platform={state.platform}
+            onSelectPlatform={setPlatform}
             focusLessonId={focusLessonId}
             onSelectPath={(pathId) => {
               setActivePathId(pathId);

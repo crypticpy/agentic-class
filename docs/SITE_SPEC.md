@@ -69,3 +69,12 @@ Interactive cards for **Small Internal App**, **Working Dashboard**, **Training 
 - **Renamed tools:** `TOOL_RENAMES` in `data/portal-content.ts` drives the "is now called" labels and the Renamed tools list in the Buzzword Translator.
 - **Progress:** saved in the browser only; learners can copy or print a summary, save progress to a file and restore it. Links such as `#lesson-<id>` and `#path-<id>` open that lesson or path.
 - **Upkeep:** `npm run validate` checks all of the above; `npm run check-links` tests every resource link (`-- --write` stamps `lastVerified`).
+
+## Lesson guides and platform help (v2.3)
+
+- **Every lesson has a `guide`** in `data/learning-paths.json`: a goal, what you need before starting, numbered steps (each with an optional copyable prompt and a "You should see" check), "What you just did, and why", and "If you get stuck" fixes. It renders inside the lesson card under "Show me how, step by step" (`src/components/library/LessonGuide.tsx`) and opens by default on the up-next lesson.
+- **Free tools first.** Each exercise must be finishable on a free tier with the fictional Cedar Hollow practice files. Paid features are optional extras, named in the platform notes.
+- **"Which AI tool are you using?"** (`src/components/PlatformHelp.tsx`) remembers the learner's choice (Copilot, ChatGPT, Claude or Gemini) and shows what each needed feature is called there, where to find it, whether it is free, and a link to official help. Facts live in `data/platform-map.json` with a `checkedOn` date; re-check them when vendors rename things.
+- **Validation.** `npm run validate` fails if a lesson lacks a guide, a step points to a missing skill, practice file or example, or the platform map has an empty cell.
+- **Audience guard.** Path D and Build an App teach making a small useful tool safely, not software development: no command line, plain words first, made-up data, and "ask IT" before anything real.
+

@@ -26,6 +26,7 @@ import { onTabListKeyDown } from "@/lib/tabKeys";
 import { copyText } from "@/lib/clipboard";
 import type {
   AccessTierId,
+  PlatformId,
   PracticeFile,
   RecipeItem,
   ResourceItem,
@@ -39,6 +40,7 @@ import {
   RenameLabels,
   TroubleshootingList,
 } from "./learning-extras";
+import { PlatformHelp } from "./PlatformHelp";
 
 interface WorkRecipesProps {
   recipes: RecipeItem[];
@@ -53,6 +55,8 @@ interface WorkRecipesProps {
   practiceFiles: PracticeFile[];
   examples: WorkedExample[];
   recipeStepChecks: Record<string, number[]>;
+  platform: PlatformId | null;
+  onSelectPlatform: (platform: PlatformId) => void;
   onToggleRecipeStep: (
     recipeId: string,
     mode: "base" | "cowork",
@@ -80,6 +84,8 @@ export function WorkRecipes({
   practiceFiles,
   examples,
   recipeStepChecks,
+  platform,
+  onSelectPlatform,
   onToggleRecipeStep,
 }: WorkRecipesProps) {
   const defaultMode: "base" | "cowork" =
@@ -328,6 +334,16 @@ export function WorkRecipes({
                 </div>
               )}
 
+              {currentStep.showSkillPrompt &&
+                (recipe.capabilities?.length ?? 0) > 0 && (
+                  <PlatformHelp
+                    className="mt-6"
+                    platform={platform}
+                    onSelectPlatform={onSelectPlatform}
+                    capabilities={recipe.capabilities ?? []}
+                  />
+                )}
+
               {currentStep.showSkillPrompt && matchingSkill && (
                 <div className="mt-6 rounded-2xl border border-[var(--accent-terracotta)]/35 bg-[var(--bg-canvas)] p-5">
                   <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
@@ -335,7 +351,7 @@ export function WorkRecipes({
                   </p>
                   <p className="mt-1 text-xs text-[var(--ink-secondary)]">
                     Click Copy below, then paste straight into Copilot Chat,
-                    ChatGPT, or Claude. Using Cowork or Antigravity? Download
+                    ChatGPT, Claude, or Gemini. Using Cowork or Antigravity? Download
                     the <code className="font-mono">SKILL.md</code> file instead.
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-2.5">

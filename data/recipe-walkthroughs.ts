@@ -37,7 +37,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         "If you open an app builder cold and type 'make me a tracker', it guesses wildly and adds logins or extra tabs you never asked for. Running the Mini-App Spec prompt first gives you a clear 1-page blueprint to hand the builder.",
       howToDoIt: [
         "Click 'Copy Mini-App Spec Prompt' below.",
-        "Open Microsoft Copilot Chat, ChatGPT, or Claude and paste the prompt.",
+        "Open Microsoft Copilot Chat, ChatGPT, Claude, or Gemini and paste the prompt.",
         "At the bottom where it says '[Paste your notes...]', paste your 5 to 10 sample rows and add one sentence about who enters data vs. who reviews it.",
       ],
       whatYouShouldSee:
@@ -54,7 +54,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       howToDoIt: [
         "Open the finished sample spec below and check that your version lists clear fields and 3 or fewer screens.",
         "If you have Copilot Cowork, Claude Cowork, or Antigravity, paste the Plan-Before-Build prompt first so the tool asks clarifying questions before creating files.",
-        "Open Copilot Studio (inside Microsoft 365) or Lovable (for a practice web prototype) and paste your starter build prompt with dummy data.",
+        "Paste your starter build prompt, with dummy data only, into one builder: Lovable (free, personal account) for a practice web prototype; Claude Artifacts or Gemini Canvas if you use those for free; or Copilot Studio or Power Apps if your organisation has given you access. On free ChatGPT or free Copilot, use Lovable.",
       ],
       whatYouShouldSee:
         "A clickable 3-screen prototype you can test with fake entries, without extra login screens you didn't ask for.",
@@ -85,8 +85,8 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         "Most dashboard errors happen because the raw CSV has blank lines, subtotal rows mixed into the data, or dates formatted two different ways. Spend two minutes checking your export (or grab our practice CSV with 5 planted issues).",
       howToDoIt: [
         "Download the Monthly Program Metrics practice CSV below (plus the Answer Key to check yourself later), or open your own non-sensitive export.",
-        "Scan the bottom and middle of the sheet for 'Total' or subtotal rows and delete them so they don't get double-counted.",
-        "Copy just the column headers and 5 sample rows (with no personal names or IDs) to paste into chat.",
+        "Scan the sheet for 'Total' or subtotal rows (delete them so they don't get double-counted), rows that appear twice, blank cells, numbers stored as text, and months written different ways or missing. Note each one; don't let AI fill gaps by guessing.",
+        "Copy just the column headers and 5 sample rows (with no personal names or IDs) to paste into chat. Using our made-up practice file? Upload or paste the whole sheet.",
       ],
       whatYouShouldSee:
         "One clean table where every row is a single record and every column has one clear header.",
@@ -101,7 +101,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         "A good dashboard answers 3 to 5 clear questions instead of cramming 15 charts onto one page. The Dashboard KPI Builder prompt audits your columns and writes the exact Excel formulas for you to check.",
       howToDoIt: [
         "Click 'Copy Dashboard KPI Builder Prompt' below.",
-        "Paste it into Copilot Chat, ChatGPT, or Claude along with your column headers and 5 sample rows.",
+        "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with your column headers and 5 sample rows.",
         "Tell the AI who reads this report (for example, 'my director in a 5-minute Monday meeting').",
       ],
       whatYouShouldSee:
@@ -129,7 +129,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       whatThisMeans:
         "Before sending the dashboard out, verify date ranges (make sure partial months are clearly labeled) and check the troubleshooting notes if any column didn't sum properly.",
       howToDoIt: [
-        "Confirm row count and grand totals match your original export.",
+        "Confirm the row count and grand totals match your cleaned data: the original export minus any duplicates you removed. For the practice file, compare with the Answer Key.",
         "Check that no numeric columns were stored as text (use Excel's 'Convert to Number' if a sum looks too low).",
         "If you'll build this same dashboard next month, save your rules using the Skill Packager.",
       ],
@@ -144,11 +144,11 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 1,
       title: "Put your approved policy into a grounded notebook",
       whatThisMeans:
-        "Regular open chat pulls from general internet memory and can accidentally invent policy steps. A 'grounded workspace' like Microsoft Copilot Notebooks or Google NotebookLM locks AI to the exact PDF you upload.",
+        "Regular open chat pulls from general internet memory and can accidentally invent policy steps. A 'grounded workspace' like Copilot Workspaces (formerly Notebooks) or Gemini Notebook (formerly NotebookLM) locks AI to the exact PDF you upload.",
       howToDoIt: [
         "Gather the single current, approved version of your SOP or policy PDF (or download our Facility Booking Policy practice PDF below).",
-        "Open Copilot Notebooks (for internal Yellow docs) or Google NotebookLM (for public Green policies) and create a new notebook.",
-        "Upload only the current policy file so older versions don't get mixed in.",
+        "Open Copilot Workspaces (for internal Yellow docs) or Gemini Notebook (for public Green policies) and create a new notebook. On ChatGPT or Claude, create a Project, add the file, and add the instruction 'Answer only from this file and quote the section.'",
+        "Upload only the current policy file (for practice, the Facility Booking Policy) so older versions or other documents don't get mixed in.",
       ],
       whatYouShouldSee:
         "A dedicated notebook showing your exact source document in the sources panel, ready to answer with section citations.",
@@ -223,7 +223,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         "Instead of typing 'make me a poster' straight into Canva or Designer, the Event Flyer Brief prompt gives you punchy headlines, a clear top-to-bottom visual hierarchy, and a tailored design prompt.",
       howToDoIt: [
         "Click 'Copy Event Flyer Brief Prompt' below.",
-        "Paste it into Copilot Chat, ChatGPT, or Claude along with your event facts from Step 1.",
+        "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with your event facts from Step 1.",
         "Pick the one headline that best fits your audience (benefit-first, direct, or warm).",
       ],
       whatYouShouldSee:
@@ -237,7 +237,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         "Take your chosen wording into Canva, Microsoft Designer, Copilot Create, or Adobe Express. Keep generous white space so someone walking past a hallway bulletin board gets the point in five seconds.",
       howToDoIt: [
         "Peek at the finished Flyer Brief example below to see how concise the copy should stay.",
-        "Paste your layout brief into Canva, Microsoft Designer, or Copilot Create and pick the cleanest template.",
+        "Paste your layout brief into Canva, Microsoft Designer, or Copilot Create and pick the cleanest template. ChatGPT and Gemini can also draw a flyer image; Claude can lay out the text but cannot draw pictures.",
         "Optional: paste your final draft text into Design & Story Critic to cut extra words.",
       ],
       whatYouShouldSee:

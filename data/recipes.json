@@ -30,7 +30,7 @@
         {
           "problem": "Your prototype looks finished, but every record you added disappears when you refresh the page or open it on another computer.",
           "likelyCause": "The builder saved data only in your browser until a real data source was connected, as Copilot Studio says openly at 04:01 in the lesson video.",
-          "fix": "Ask the builder 'Where is my data stored right now?' and, once you're happy with the design, connect a proper data source such as a Microsoft List, Dataverse table or Lovable Cloud."
+          "fix": "Ask the builder 'Where is my data stored right now?' and, once you're happy with the design, for practice, tell it: 'Save records in this browser's local storage so they survive a reload. No database.' Before real team use, ask IT where shared records should live, usually a Microsoft List or Dataverse table they already support."
         },
         {
           "problem": "You shared the app link with a teammate, but they see an empty screen or an access error.",
@@ -40,7 +40,7 @@
         {
           "problem": "The builder stops halfway through a change and says you are out of credits.",
           "likelyCause": "Lovable-style builders charge credits for each build message and pause work when the daily and monthly allowance runs out, until it resets or you top up.",
-          "fix": "Use the free chat or plan mode to think things through first, send one clear change at a time, and save bigger edits for when your allowance resets."
+          "fix": "Think changes through in Chat mode or any free AI chat first, send one clear change at a time, and save bigger edits for when your allowance resets."
         },
         {
           "problem": "The first build has extra screens, logins or features you never asked for.",
@@ -51,7 +51,11 @@
       "practiceFileIds": [
         "equipment-checkout-log"
       ],
-      "exampleId": "mini-app-spec"
+      "exampleId": "mini-app-spec",
+      "capabilities": [
+        "chat-upload",
+        "small-app"
+      ]
     },
     {
       "id": "dashboard",
@@ -105,7 +109,11 @@
         "monthly-program-metrics",
         "monthly-program-metrics-answer-key"
       ],
-      "exampleId": "kpi-spec"
+      "exampleId": "kpi-spec",
+      "capabilities": [
+        "chat-upload",
+        "spreadsheet-ai"
+      ]
     },
     {
       "id": "training",
@@ -119,7 +127,7 @@
         "design-story-critic"
       ],
       "startInBaseChat": [
-        "Gather the approved SOP or policy PDF into a grounded workspace (Copilot Notebook or NotebookLM).",
+        "Gather the approved SOP or policy PDF into a grounded workspace (Copilot Workspaces, Gemini Notebook, or a ChatGPT or Claude Project).",
         "Paste the Training SOP Packager prompt with the strict rule: 'Only use facts from the attached source—flag any gaps.'",
         "Generate a 1-page quick-reference card, a 5-question comprehension check, and slide outline."
       ],
@@ -159,7 +167,11 @@
         "facility-booking-policy",
         "volunteer-handbook-excerpt"
       ],
-      "exampleId": "quick-reference-card"
+      "exampleId": "quick-reference-card",
+      "capabilities": [
+        "grounded-workspace",
+        "chat-upload"
+      ]
     },
     {
       "id": "event-flyer",
@@ -211,7 +223,10 @@
       "practiceFileIds": [
         "lunch-and-learn-event-details"
       ],
-      "exampleId": "flyer-brief"
+      "exampleId": "flyer-brief",
+      "capabilities": [
+        "image-flyer"
+      ]
     }
   ]
 }

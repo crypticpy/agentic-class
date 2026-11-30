@@ -179,6 +179,20 @@ for (const file of practiceJson.files) {
 }
 const exampleExists = (id) =>
   fs.existsSync(path.join(root, "public", "examples", `${id}.md`));
+const platformMap = JSON.parse(
+  fs.readFileSync(path.join(root, "data", "platform-map.json"), "utf8")
+);
+for (const [capId, cap] of Object.entries(platformMap.capabilities)) {
+  for (const platform of ["copilot", "chatgpt", "claude", "gemini"]) {
+    const cell = cap[platform];
+    if (!cell?.name || !cell.whereToFind || !["yes", "limited", "no"].includes(cell.freeTier)) {
+      errors.push(`Platform map: ${capId} is incomplete for ${platform}`);
+    }
+  }
+}
+const allLessonIds = new Set(
+  pathsJson.paths.flatMap((p) => p.modules.flatMap((m) => m.lessons.map((l) => l.id)))
+);
 const stampPattern = /^(\d{1,2}:)?\d{1,2}:\d{2}$/;
 
 for (const learningPath of pathsJson.paths) {
@@ -216,6 +230,39 @@ for (const learningPath of pathsJson.paths) {
       for (const id of lesson.practiceFileIds ?? []) {
         if (!practiceIds.has(id)) {
           errors.push(`Lesson ${lesson.id} references unknown practice file: ${id}`);
+        }
+      }
+      const guide = lesson.guide;
+      if (
+        !guide ||
+        !guide.goal ||
+        !guide.whyItMatters ||
+        !(guide.youNeed?.length > 0) ||
+        !(guide.steps?.length >= 3)
+      ) {
+        errors.push(`Lesson ${lesson.id} needs a step-by-step guide (goal, youNeed, 3+ steps, whyItMatters)`);
+      } else {
+        for (const step of guide.steps) {
+          if (!step.title || !step.detail) {
+            errors.push(`Lesson ${lesson.id} has a guide step without a title or detail`);
+          }
+          if (step.show === "skillPrompt" && !lesson.linkedSkillSlug) {
+            errors.push(`Lesson ${lesson.id} shows a skill prompt in a step but has no linked skill`);
+          }
+          if (step.show === "practiceFiles" && !(lesson.practiceFileIds?.length > 0)) {
+            errors.push(`Lesson ${lesson.id} shows practice files in a step but lists none`);
+          }
+          if (step.show === "example" && !lesson.exampleId) {
+            errors.push(`Lesson ${lesson.id} shows an example in a step but has none`);
+          }
+        }
+        if (guide.prerequisiteLessonId && !allLessonIds.has(guide.prerequisiteLessonId)) {
+          errors.push(`Lesson ${lesson.id} has an unknown prerequisite: ${guide.prerequisiteLessonId}`);
+        }
+        for (const cap of guide.capabilities ?? []) {
+          if (!platformMap.capabilities[cap]) {
+            errors.push(`Lesson ${lesson.id} uses capability "${cap}" that is missing from data/platform-map.json`);
+          }
         }
       }
       if (lesson.exampleId && !exampleExists(lesson.exampleId)) {

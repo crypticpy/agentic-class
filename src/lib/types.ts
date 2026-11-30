@@ -48,6 +48,8 @@ export interface RecipeItem {
   practiceFileIds?: string[];
   /** Id of a worked example under public/examples/. */
   exampleId?: string;
+  /** Feature types the recipe relies on, for "on your platform" help. */
+  capabilities?: CapabilityId[];
 }
 
 /** A fictional, Green-data file learners can download to practise with. */
@@ -105,6 +107,70 @@ export interface SelfCheckQuestion {
   explanation: string;
 }
 
+/** The four AI assistants learners are most likely to have. */
+export type PlatformId = "copilot" | "chatgpt" | "claude" | "gemini";
+
+/** A kind of feature a lesson relies on; each platform has its own name for it. */
+export type CapabilityId =
+  | "chat-upload"
+  | "grounded-workspace"
+  | "project-space"
+  | "editable-page"
+  | "saved-checklist"
+  | "agent-mode"
+  | "spreadsheet-ai"
+  | "image-flyer"
+  | "small-app";
+
+export interface PlatformFeature {
+  /** What the feature is called on that platform today. */
+  name: string;
+  whereToFind: string;
+  freeTier: "yes" | "limited" | "no";
+  planNote: string;
+  caveat: string;
+  sourceUrl: string;
+  verified: boolean;
+}
+
+export interface PlatformCapability {
+  /** Plain-English description of the feature. */
+  plain: string;
+  copilot: PlatformFeature;
+  chatgpt: PlatformFeature;
+  claude: PlatformFeature;
+  gemini: PlatformFeature;
+}
+
+export interface PlatformMap {
+  checkedOn: string;
+  capabilities: Partial<Record<CapabilityId, PlatformCapability>>;
+}
+
+export interface LessonGuideStep {
+  title: string;
+  detail: string;
+  /** Exact text to paste into the AI, written to work on any platform. */
+  prompt?: string;
+  /** What the learner should see if the step worked. */
+  expect?: string;
+  /** Renders the matching button or links inside the step. */
+  show?: "skillPrompt" | "practiceFiles" | "example";
+}
+
+/** Everything a beginner needs to finish a lesson's exercise on their own. */
+export interface LessonGuide {
+  goal: string;
+  youNeed: string[];
+  prerequisiteLessonId?: string | null;
+  steps: LessonGuideStep[];
+  whyItMatters: string;
+  stuck: { problem: string; fix: string }[];
+  capabilities: CapabilityId[];
+  /** Only where this exercise differs on a platform. */
+  platformNotes?: Partial<Record<PlatformId, string>>;
+}
+
 export interface LearningLesson {
   id: string;
   stepNumber: number;
@@ -129,6 +195,7 @@ export interface LearningLesson {
   /** Id of a worked example under public/examples/. */
   exampleId?: string;
   selfCheck?: SelfCheckQuestion[];
+  guide?: LessonGuide;
 }
 
 export interface LearningModule {

@@ -58,7 +58,7 @@ export interface ExampleAppWalkthrough {
 export const ARTIFACT_VS_APP_ROWS: ArtifactComparisonRow[] = [
   {
     dimension: "Where it lives",
-    artifact: "Inside a single chat panel (Claude Artifact, ChatGPT Canvas, Copilot Page).",
+    artifact: "Inside a single chat panel (Claude Artifact, Gemini Canvas, Copilot Page).",
     realApp: "A multi-file Project Folder in a cloud workspace or on your laptop.",
   },
   {
@@ -129,7 +129,7 @@ export const SAFETY_GEAR_ITEMS: SafetyGearItem[] = [
     whyItMatters:
       "AI coding tools sometimes fix one button while accidentally breaking another. Git gives you a quick undo, and GitHub keeps a safe cloud backup of your work.",
     starterHabit:
-      "Before asking AI for any big new feature, say: 'Save a Git commit of our working version first.'",
+      "Before asking AI for any big new feature, save a named snapshot first. In Lovable, bookmark the version in History; in Cursor or Claude Code, say: 'Save a Git commit of our working version first.'",
   },
   {
     id: "virtual-env",
@@ -167,7 +167,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
     practiceFileLabel: "Download practice CSV (40 fake rows)",
     workedExampleUrl: "/examples/mini-app-spec.md",
     storageRecommendation:
-      "Practice with browser localStorage or seed JSON first; for a real team rollout, store rows in Microsoft Lists, SharePoint, or a Row-Level-Secured Supabase table.",
+      "Practice with browser localStorage or seed JSON first; for a real team rollout, ask IT: usually Microsoft Lists or SharePoint, or a secured database they support.",
     files: [
       {
         path: "Project_Brief.md",
@@ -249,14 +249,14 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whatHappens:
           "Once the list renders cleanly on screen, save a Git commit ('v1: working equipment list') so you have a guaranteed undo point.",
         promptExample:
-          "Initialize Git, make sure .gitignore excludes node_modules and .env.local, and commit this working version as 'Working v1: equipment list'.",
-        safetyNote: "Verify `git status` shows zero private `.env` files before committing.",
+          "Save this working version as a named snapshot called 'Working v1: equipment list'. If you are a coding tool, make a Git commit and confirm no secret files are included. If you are Lovable, tell me how to bookmark it in History.",
+        safetyNote: "Ask the AI to confirm in plain words that no passwords or keys are in the saved files.",
       },
       {
         step: 4,
         title: "Add Sign-Out & Filter (And Debug Safely)",
         whatHappens:
-          "Add the 'Check Out Item' form and 'Available Only' toggle. If anything errors, copy the exact Browser Console (F12) message to AI instead of starting over.",
+          "Add the 'Check Out Item' form and 'Available Only' toggle. If anything errors, copy the exact error message from the browser's error log (the Console) to AI instead of starting over.",
         promptExample:
           "Add a Check Out button and Available/Checked-Out filter. Keep edits small. After you finish, tell me the 3 clicks I should test.",
         safetyNote: "Make Save Point #2 as soon as all 3 clicks work.",
@@ -265,10 +265,10 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         step: 5,
         title: "3-Point Security Check & Live URL",
         whatHappens:
-          "Run the pre-launch check (F12 Network tab for zero leaked keys, confirm dummy/Green data, confirm GitHub backup), then connect to Vercel for a live link.",
+          "Run the pre-launch check (your builder's security check for zero leaked keys, confirm dummy/Green data, confirm GitHub backup). For practice, publish to a free Vercel link; anyone with the link can open it. Before real records or a real team rollout, ask IT which approved storage and hosting to use.",
         promptExample:
-          "Run a plain-English security and build check (`npm run build`). Confirm there are zero exposed secrets or real PII before I deploy to Vercel.",
-        safetyNote: "Only connect a real database after enabling authentication and Row-Level Security (RLS).",
+          "Run a plain-English safety check: confirm there are no passwords, keys or real personal details anywhere in the app, and tell me whether it would build without errors before I publish it.",
+        safetyNote: "Only connect a shared database after IT agrees, and after sign-ins and access rules (who may see which records) are switched on.",
       },
     ],
     starterPrompt: [

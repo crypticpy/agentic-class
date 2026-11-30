@@ -178,7 +178,7 @@ export function HomeHub({ data }: HomeHubProps) {
                       Build Your First Real App
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      Made a Claude Artifact or ChatGPT Canvas and ready to go
+                      Made a Claude Artifact or Gemini Canvas and ready to go
                       further? Learn what it really takes to build, save,
                       secure, and publish a multi-file app.
                     </p>

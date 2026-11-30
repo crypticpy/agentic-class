@@ -13,12 +13,14 @@ import {
   FileText,
   HelpCircle,
   Link2,
+  ListChecks,
   PencilLine,
   ShieldAlert,
   Wrench,
 } from "lucide-react";
 import type {
   LearningLesson,
+  PlatformId,
   PracticeFile,
   ResourceItem,
   SkillAsset,
@@ -33,6 +35,7 @@ import {
   SelfCheck,
 } from "../learning-extras";
 import { LessonVideo } from "../video";
+import { LessonGuide } from "./LessonGuide";
 
 type PanelKey = "watch" | "example" | "check" | "notes";
 
@@ -49,6 +52,10 @@ interface LessonCardProps {
   upNext: boolean;
   note: string;
   selfCheckAnswers: Record<number, number>;
+  platform: PlatformId | null;
+  /** Title of the lesson whose output this one builds on. */
+  prerequisiteTitle?: string;
+  onSelectPlatform: (platform: PlatformId) => void;
   onToggleLesson: (lessonId: string, resourceId?: string) => void;
   onJumpToSkill: (slug: string) => void;
   onNoteChange: (lessonId: string, note: string) => void;
@@ -70,6 +77,9 @@ export function LessonCard({
   upNext,
   note,
   selfCheckAnswers,
+  platform,
+  prerequisiteTitle,
+  onSelectPlatform,
   onToggleLesson,
   onJumpToSkill,
   onNoteChange,
@@ -79,6 +89,9 @@ export function LessonCard({
   const [startSeconds, setStartSeconds] = useState(0);
   const [openPanel, setOpenPanel] = useState<PanelKey | null>(null);
   const [copied, setCopied] = useState<"prompt" | "link" | null>(null);
+  // The lesson you're on opens with its steps showing; the rest stay tidy
+  const [guideToggled, setGuideToggled] = useState<boolean | null>(null);
+  const guideOpen = guideToggled ?? ((upNext || focused) && !completed);
 
   const isVideo = resource.mediaType === "video";
   const videoId = isVideo ? getYouTubeId(resource.url) : null;
@@ -263,7 +276,7 @@ export function LessonCard({
             {lesson.takeawayCheck}
           </p>
 
-          {(!videoId || linkedSkill) && (
+          {(!videoId || (linkedSkill && !lesson.guide)) && (
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {!videoId && (
                 <a
@@ -278,7 +291,7 @@ export function LessonCard({
                 </a>
               )}
 
-              {linkedSkill && (
+              {linkedSkill && !lesson.guide && (
                 <>
                   <button
                     type="button"
@@ -316,6 +329,47 @@ export function LessonCard({
           <PracticeFileLinks files={practiceFiles} className="mt-3" />
         </div>
       </div>
+
+      {lesson.guide && (
+        <div className="mt-3 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-canvas)]">
+          <button
+            type="button"
+            onClick={() => setGuideToggled(!guideOpen)}
+            aria-expanded={guideOpen}
+            aria-controls={`lesson-${lesson.id}-guide`}
+            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+          >
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-teal-dark)]">
+              <ListChecks className="h-4 w-4" />
+              {guideOpen
+                ? "Step-by-step guide"
+                : `Show me how, step by step (${lesson.guide.steps.length} steps)`}
+            </span>
+            {guideOpen ? (
+              <ChevronUp className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+            )}
+          </button>
+          {guideOpen && (
+            <div
+              id={`lesson-${lesson.id}-guide`}
+              className="border-t border-[var(--border-subtle)] px-4 py-4"
+            >
+              <LessonGuide
+                lessonId={lesson.id}
+                guide={lesson.guide}
+                prerequisiteTitle={prerequisiteTitle}
+                linkedSkill={linkedSkill}
+                practiceFiles={practiceFiles}
+                example={example}
+                platform={platform}
+                onSelectPlatform={onSelectPlatform}
+              />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Extras stay tucked away until asked for */}
       <div className="mt-3 flex flex-wrap items-center gap-2">

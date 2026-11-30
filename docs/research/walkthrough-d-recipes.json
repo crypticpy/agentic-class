@@ -1,0 +1,246 @@
+[
+  {
+    "target": "path-next-level-app",
+    "severity": "blocker",
+    "where": "guide.youNeed / guide.stuck of d-3, d-4, d-6, d-7, d-8",
+    "problem": "A learner whose work laptop blocks Lovable (or who cannot sign up) is sent to the 'watch-and-decide' fallback in Lesson 2, but every later hands-on lesson (3, 4, 6, 7, 8) starts with 'Your Lovable prototype' and has no fallback for someone who has no prototype. Only Lessons 5 and 9 can be done. The path stops for exactly the locked-down-laptop learner the site is aimed at.",
+    "evidence": "d-2 stuck[0]: 'Watch 11:52 to 22:58 instead...'. d-3 youNeed[0] 'Your Lovable prototype from Lesson 2'; d-3 stuck only covers a blocked GitHub. d-4 youNeed[0] 'Your prototype connected to GitHub in Lesson 3'; d-6 youNeed[0] 'Your Lovable prototype from Lesson 2'; d-7 youNeed[0] 'Your Lovable prototype...'; d-8 youNeed[0] 'Your GitHub-connected prototype'. None has a 'no prototype' stuck entry.",
+    "fix": "Add this stuck entry to d-3, d-4, d-6, d-7 and d-8 (same text in each): {\"problem\": \"I could not build a prototype in Lesson 2 (Lovable blocked).\", \"fix\": \"Watch this lesson's video at the times listed, then write three lines in your plan: what the presenter clicked, what could go wrong, and what you would ask IT before trying it. Try the hands-on steps later on a personal computer with made-up data, or ask IT which approved builder you may use.\"}"
+  },
+  {
+    "target": "d-4-git-checkpoints",
+    "severity": "major",
+    "where": "guide.steps[0]-[4] (order of bookmark vs GitHub commit) and steps[3].title",
+    "problem": "Step 1 bookmarks the newest Lovable version, then Step 2 creates SAVE-POINTS.md on GitHub. Lovable syncs that GitHub change back in as a newer version, so the bookmark sits before it. When Step 4 reverts to the bookmark, the code goes back to a version without SAVE-POINTS.md, so the 'named Save Point' file vanishes from the file list. The learner checks GitHub in Step 5 and may think their Save Point was deleted. The lesson also gives two different things the name 'Save Point': the rollback uses the unnamed Lovable bookmark, never the 'working v1' commit.",
+    "evidence": "docs.lovable.dev/integrations/github: 'Changes pushed to the active GitHub branch sync back into Lovable.' docs.lovable.dev/features/projects/history: 'Revert restores the project's code'; the docs do not say whether a revert creates a commit (so Step 5's expect line, 'the redesign and your rollback', is also unconfirmed). Step 1 is done before Step 2 in the current order.",
+    "fix": "Swap Steps 1 and 2 and reword. New steps[0]: {\"title\": \"Make a named Save Point on GitHub\", \"detail\": \"Check your three tests from Lesson 2 (add, filter, edit) still pass. Open your repository on github.com. Click Add file, then Create new file. Name it SAVE-POINTS.md and type 'Working v1: add, filter and edit tested'. Click Commit changes, type 'working v1' as the message, leave 'Commit directly to the main branch' selected (main is your project's main copy), and click Commit changes.\", \"expect\": \"'working v1' appears as the latest change at the top of your file list.\"}. New steps[1]: {\"title\": \"Bookmark that version in Lovable\", \"detail\": \"Back in Lovable, wait a few seconds for the change to arrive, then open History (top bar, or the menu next to the chat box). Click the bookmark icon on the newest version, the one that added SAVE-POINTS.md. Lovable bookmarks have no name, so this bookmark is your 'working v1'.\", \"expect\": \"That version now appears in History's Bookmarks tab.\"}. steps[4].expect: \"A list of saves that includes 'working v1'. Lovable's own saves appear around it.\""
+  },
+  {
+    "target": "d-7-debugging-ai",
+    "severity": "major",
+    "where": "guide.youNeed[0] and guide.steps[4].detail",
+    "problem": "Both lines refer to a 'working v1' bookmark. Lovable bookmarks cannot be named, so no bookmark called 'working v1' exists in the Bookmarks tab. The name only exists as a GitHub commit message. A learner looking for that label will not find it.",
+    "evidence": "docs.lovable.dev/features/projects/history describes a bookmark toggle and Bookmarks tab but does not mention naming bookmarks; d-4 step 1 only says 'click the bookmark icon'. d-7 youNeed[0]: \"your 'working v1' bookmark from Lesson 4\"; steps[4]: \"Revert to your 'working v1' version\".",
+    "fix": "youNeed[0]: \"Your Lovable prototype and the version you bookmarked in Lesson 4\". steps[4].detail: \"Rather than spending a credit on the fix, open History, go to the Bookmarks tab, and click Revert on the version you bookmarked in Lesson 4. Reload your app with the Console open and click around.\""
+  },
+  {
+    "target": "d-2-lovable-build",
+    "severity": "major",
+    "where": "guide.stuck (missing entry) and guide.youNeed[1]",
+    "problem": "Lesson 2 is where a learner can run out of credits: a first build, then one 'Remove [feature]' prompt per extra feature, then the local-storage fix. Lovable charges by how complex each request is, so a day's 5 credits can run out partway through. Neither the lesson nor youNeed says what happens then, that the limit resets at 00:00 UTC, or that there is also a 30-a-month cap. Over the whole path a learner needs about 4–9 build credits (build 1–2+, removals ~0.5–1 each, fix ~0.5–1, Lesson 4 redesign 1–2+, Lesson 7 test button ~0.5, Lesson 8 title ~0.5). That fits the monthly cap but can go past one day's allowance. Lesson 2 also gives no warning not to use Plan mode, which the video shows and which costs 1+ credit per message.",
+    "evidence": "docs.lovable.dev/introduction/plans-and-credits: Free = '5 per day, up to 30 per month', refresh 00:00 UTC; Build mode is usage-based (examples 0.50, 0.90, 1.20, 2.00 credits); Plan mode '1 credit per message, plus... subagent research'. d-2 watchFor[0] highlights Plan mode. d-2 stuck has no out-of-credits entry. d-2 stuck[1] says the fix 'uses one credit', which is not a fixed price.",
+    "fix": "youNeed[1]: \"Free Lovable account (lovable.dev): 5 build credits a day, at most 30 a month. Use a personal account and made-up data unless IT has approved it\". Add stuck entry: {\"problem\": \"Lovable says I am out of credits.\", \"fix\": \"Stop for today; your work is saved. Credits come back at midnight UTC (late afternoon or evening in North America). Send one change per message, and use Chat mode, not Plan mode, to ask questions.\"}. stuck[1].fix: \"Send: 'Save records in this browser's local storage so they survive a reload. No database.' That costs about one credit.\""
+  },
+  {
+    "target": "d-6-vibe-security",
+    "severity": "major",
+    "where": "guide.steps[0].detail",
+    "problem": "The step says quick checks finish in seconds and then to read the findings. Lovable's checks for exposed secrets and API keys are part of the Advanced checks, which take 3–13 minutes (up to 15). A learner who reads the results after a few seconds and moves on has not had the secrets check, which is the first goal of the lesson.",
+    "evidence": "docs.lovable.dev/features/security-view: 'Automatic checks take a few seconds. Advanced checks usually take 3 to 13 minutes, and at most 15.' Advanced covers 'exposed secrets and API keys'. Automatic covers database access rules, vulnerable packages and open MCP servers.",
+    "fix": "\"In Lovable, click More, then Security, and click Run checks on the Security check card. Quick checks finish in seconds; the deeper checks, which look for exposed keys, can take up to 15 minutes. Do Steps 2 and 3 while you wait, then come back and read the plain summary of each finding.\""
+  },
+  {
+    "target": "d-6-vibe-security",
+    "severity": "major",
+    "where": "guide.steps[4].expect (and detail)",
+    "problem": "The skill pasted here, AI Council Validator, requires each of its 4 roles to raise at least 2 objections and ends by sending the learner to 'Stage 5 (plan-before-build)'. So the 'nothing to fix before sharing' outcome the expect line promises cannot happen. The learner always gets 8 or more objections about a tiny practice app, and may wrongly decide it is unsafe to publish in Lesson 8. The detail also says 'four results', but the goal and whyItMatters describe three checks.",
+    "evidence": "public/skills/ai-council-validator/SKILL.md: 'Every council member must raise at least 2 concrete, specific objections'; Final Synthesis item 3: 'before moving to Stage 5 (plan-before-build)'. d-6 goal and whyItMatters: 'three checks'. steps[4].detail: 'your four results'.",
+    "fix": "detail: \"Click Copy prompt below and paste it into a new chat. Replace the line in square brackets with your app's one-line purpose and your results from Steps 1 to 4. The council always raises at least two points per reviewer, so read the Skeptic's points closely and ignore the step about Stage 5.\" expect: \"Eight or more objections from four reviewers. Sort them: anything about real data, secrets or who can see records must be fixed before Lesson 8; the rest can wait for a later version.\""
+  },
+  {
+    "target": "d-8-deploy-vercel",
+    "severity": "major",
+    "where": "guide.steps[4] and guide.stuck",
+    "problem": "Step 5 relies on a change made in Lovable reaching GitHub and Vercel redeploying by itself. Lovable's commits are authored by its bot (lovable-dev[bot]), and Vercel's knowledge base says that on Hobby 'only the account owner can trigger deployments'. Vercel's Git page says the commit-author check applies only to organisation repositories, not personal ones. I could not confirm which rule wins for a personal private repo with bot commits, and community threads report Hobby deploys blocked as 'does not support collaboration'. If it is blocked, the learner sees no new deployment and has no stuck entry for it.",
+    "evidence": "docs.lovable.dev/integrations/github: commits 'authored by the Lovable GitHub app identity (for example, lovable-dev[bot])'. vercel.com/kb/guide/commits-not-triggering-deployments: 'On a Hobby account, only the account owner can trigger deployments'. vercel.com/docs/git: the private-repo check 'does not apply to collaborators on personal Git accounts'. community.vercel.com/t/production-deploys-blocked-with-does-not-support-collaboration/43227. Not confirmed either way.",
+    "fix": "Add stuck entry: {\"problem\": \"No new deployment appeared after my Lovable change, or Vercel says the commit author has no access.\", \"fix\": \"In Vercel, open Deployments, click the three dots on the latest deployment and choose Redeploy. This publishes the newest version from GitHub. If it keeps happening, use Lovable's Publish button for practice instead.\"}"
+  },
+  {
+    "target": "d-8-deploy-vercel",
+    "severity": "minor",
+    "where": "guide.youNeed[2] vs d-4 guide.stuck[1].fix",
+    "problem": "Lesson 4 tells a learner who skipped GitHub 'You will need GitHub before Lesson 8', but Lesson 8 offers Lovable's Publish as a no-GitHub route. The Publish route also doesn't say that the link is open to anyone by default or that Free can limit it to invited people.",
+    "evidence": "d-4 stuck[1]: 'You will need GitHub before Lesson 8.' d-8 youNeed[2]: 'No GitHub? Lovable's Publish button gives a free lovable.app link instead'. docs.lovable.dev/features/publish: first-publish row 'Visible to anyone with the link'; 'Free plans can use Public or Invite only.'",
+    "fix": "d-4 stuck[1].fix: \"Do Steps 2, 4 and 5 only; Lovable's bookmark is your Save Point. In Lesson 8 you can publish with Lovable's Publish button instead of GitHub.\" (step numbers after the reorder in the d-4 finding above). d-8 youNeed[2]: \"No GitHub? Use Lovable's Publish button for a free lovable.app link. Choose Invite only so just the people you add can open it, then do Step 4's check.\""
+  },
+  {
+    "target": "d-3-cursor-noncoders",
+    "severity": "major",
+    "where": "guide.steps[3].detail ('see Build an App, Screen 4')",
+    "problem": "The lesson sends learners to Build an App Screen 4 'for a guided tour of each file'. That screen tours a Next.js project (Project_Brief.md, package.json with 'next dev', src/app/page.tsx, .env.local, data/seed-equipment.json) that a Lovable repository does not have. Lesson 8 itself expects the framework to be Vite. The learner will look for files that are not there.",
+    "evidence": "data/app-dev-guide.ts EXAMPLE_APPS[0].files: 'src/app/page.tsx', previewSnippet '\"dev\": \"next dev\"', '.gitignore & .env.local', 'data/seed-equipment.json'. AppBuilderStepper.tsx line 756: 'Try the finished preview (what src/app/page.tsx draws)'. d-8 steps[1].expect: 'a framework already chosen, such as Vite'. d-3 steps[1].expect: 'src and public... package.json and README.md'.",
+    "fix": "\"Paste the explanations under your plan in the same document. Note that Lovable's preview is your private preview, like the localhost link in the video. Build an App, Screen 4 shows a similar project folder; your names will differ slightly, because Lovable uses a different starter kit.\""
+  },
+  {
+    "target": "app-dev-guide",
+    "severity": "major",
+    "where": "SAFETY_GEAR_ITEMS[0].starterHabit and EXAMPLE_APPS[0].buildSteps[2] (Save Point advice)",
+    "problem": "The Build an App track says to make Save Points by asking the AI 'Save a Git commit of our working version first' or 'Initialize Git... commit', and to check 'git status'. Path D, which this track links to, teaches the opposite: 'No terminal', bookmark in Lovable History, name a commit on github.com. In Lovable, every change is already committed automatically, so asking for a commit uses a credit and still gives no named Save Point.",
+    "evidence": "app-dev-guide.ts starterHabit: \"Before asking AI for any big new feature, say: 'Save a Git commit of our working version first.'\"; buildSteps[2].promptExample: \"Initialize Git, make sure .gitignore excludes node_modules and .env.local, and commit...\"; safetyNote: \"Verify `git status` shows zero private `.env` files\". d-4 youNeed[1]: 'No terminal: everything happens in Lovable and on github.com'. docs.lovable.dev/integrations/github: Lovable commits are authored by lovable-dev[bot] automatically.",
+    "fix": "starterHabit: \"Before asking AI for any big change, save a named snapshot first. In Lovable, bookmark the version in History; in Cursor or Claude Code, ask: 'Save a Git commit of our working version first.'\" buildSteps[2].promptExample: \"Save this working version as a named snapshot called 'Working v1: equipment list'. If you are a coding tool, make a Git commit and confirm no secret files are included. If you are Lovable, tell me how to bookmark it in History.\" buildSteps[2].safetyNote: \"Ask the AI to confirm in plain words that no passwords or keys are in the saved files.\""
+  },
+  {
+    "target": "app-dev-guide",
+    "severity": "major",
+    "where": "ENVIRONMENT_OPTIONS, SAFETY_GEAR_ITEMS[1], EXAMPLE_APPS[*].files and buildSteps (developer vocabulary)",
+    "problem": "The track is meant for city office staff, but it is written for developers. Terms with no plain gloss in the same sentence include: 'Node, Python, Git', 'isolated cloud container', 'dependencies', '.venv', 'node_modules', 'npm install', 'npm run build', 'git status', '.env.local', 'Scaffold', 'Initialize Git', 'authentication', 'RLS'. Tools offered are GitHub Codespaces, Claude Code CLI and Google Antigravity. A whole Safety Gear card covers Python virtual environments, which no Path D lesson uses.",
+    "evidence": "app-dev-guide.ts lines 90, 141, 143, 186, 197, 239-243, 252-253, 270-271, 392-394; AppBuilderStepper.tsx line 478 recommends 'Lovable, Replit Agent, or GitHub Codespaces' to someone who answered 'work laptop / unsure'.",
+    "fix": "Example replacements. buildSteps[4].promptExample (equipment): \"Run a plain-English safety check: confirm there are no passwords, keys or real personal details anywhere in the app, and tell me whether it would build without errors before I publish it.\" buildSteps[4].safetyNote: \"Only connect a shared database after IT agrees, and after sign-ins and access rules (who may see which records) are switched on.\" ENVIRONMENT_OPTIONS[0].tools: \"Lovable or Replit (in your web browser, nothing to install)\". ENVIRONMENT_OPTIONS[0].pros[0]: \"Nothing to install. The building tools and a live preview are ready in your web browser.\" Move the 'virtual-env' card into a collapsed 'For the curious' section."
+  },
+  {
+    "target": "app-dev-guide",
+    "severity": "major",
+    "where": "EXAMPLE_APPS[0].buildSteps[4] and starterPrompt (publishing / real data without IT)",
+    "problem": "The equipment example ends with 'then connect to Vercel for a live link' and suggests a Row-Level-Secured Supabase table. It never says the free Vercel plan is personal and non-commercial, never says to check with IT before using real records or hosting a team tool, and never says the link is public. Path D Lesson 8 says 'real team tools need IT-approved hosting'.",
+    "evidence": "app-dev-guide.ts buildSteps[4].whatHappens: '...then connect to Vercel for a live link.' storageRecommendation: '...or a Row-Level-Secured Supabase table.' d-8 youNeed[1]: 'personal, non-commercial use only, so practise here; real team tools need IT-approved hosting'. d-5 steps[3]: 'add which team you would ask before using real records'.",
+    "fix": "buildSteps[4].whatHappens: \"Run the pre-launch check (no leaked keys, made-up data only, GitHub backup confirmed). For practice, publish to a free Vercel link; anyone with the link can open it. Before real records or a real team rollout, ask IT which approved storage and hosting to use.\" storageRecommendation: \"Practise with browser storage first. For a real team rollout, ask IT: usually a Microsoft List or SharePoint, or a secured database they support.\""
+  },
+  {
+    "target": "mini-app",
+    "severity": "major",
+    "where": "recipes.json troubleshooting[0].fix vs d-2 stuck[1] and d-5",
+    "problem": "When records vanish on refresh, the recipe tells the learner to 'connect a proper data source such as a Microsoft List, Dataverse table or Lovable Cloud'. Path D says the opposite for the same symptom: keep browser storage, no database, and decide storage with IT in Lesson 5. Connecting Lovable Cloud from a personal account creates a real database on a personal account, with access rules the learner has not learned to set up.",
+    "evidence": "recipes.json: \"connect a proper data source such as a Microsoft List, Dataverse table or Lovable Cloud.\" d-2 stuck[1]: \"Send: 'Save records in this browser's local storage so they survive a reload. No database.'\" d-2 steps[0].prompt: 'no logins, no database'. d-5 steps[2]: 'would a List your IT team already supports do?'",
+    "fix": "\"For practice, ask the builder: 'Save records in this browser's local storage so they survive a reload. No database.' Before real team use, ask IT where shared records should live, usually a Microsoft List or Dataverse table they already support.\""
+  },
+  {
+    "target": "mini-app",
+    "severity": "major",
+    "where": "recipes.json troubleshooting[2].fix",
+    "problem": "The out-of-credits fix says to 'Use the free chat or plan mode'. Plan mode is not free: Lovable charges 1 credit per message plus research. Chat mode draws from a daily chat allowance and then from build credits. Following this advice uses up the credits the learner just ran out of.",
+    "evidence": "docs.lovable.dev/introduction/plans-and-credits: Plan mode 'Costs 1 credit per message, plus the cost of any subagent research'. docs.lovable.dev/features/chat-mode: once the allowance runs out, 'messages draw on your daily build credits'.",
+    "fix": "\"Think changes through in Chat mode (it uses a small daily allowance) or in any free AI chat, send one clear change per message, and wait for your credits to reset at midnight UTC for bigger edits.\""
+  },
+  {
+    "target": "mini-app",
+    "severity": "major",
+    "where": "recipe-walkthroughs.ts mini-app step 3 howToDoIt[2] and whatThisMeans",
+    "problem": "The build step offers only Copilot Studio or Lovable. Copilot Studio needs an organisational licence or maker access that free-tier staff do not have. The recipe's own 'small-app' capability lists free routes the step never mentions (Claude Artifacts, Gemini Canvas), and ChatGPT's route (Sites) is not on Free. A ChatGPT-Free or personal-Copilot learner is not told that the build step needs Lovable or another tool.",
+    "evidence": "data/platform-map.json small-app: copilot freeTier 'no' ('Microsoft 365 Copilot licence; Frontier'); chatgpt 'no' ('Plus, Pro, Business, Enterprise; not Free or Go'); claude 'yes' (Artifacts); gemini 'yes' (Canvas, with caveat 'Anyone with a public app link can view and edit its data').",
+    "fix": "howToDoIt[2]: \"Paste your starter build prompt, with made-up data only, into one builder: Lovable (free, personal account) for a practice web prototype; Claude Artifacts or Gemini Canvas if you use those for free; or Copilot Studio or Power Apps if your organisation has given you access. On free ChatGPT or free Copilot, use Lovable.\""
+  },
+  {
+    "target": "training",
+    "severity": "major",
+    "where": "recipe-walkthroughs.ts training step 1 whatThisMeans and howToDoIt[1]; recipes.json training startInBaseChat[0], upgradeToCowork[0]",
+    "problem": "The step names 'Microsoft Copilot Notebooks' and 'Google NotebookLM'. The current names are Copilot Workspaces and Gemini Notebook (notebook.google). The step also gives no route for ChatGPT or Claude users, who have no source-only notebook and must use Projects with an 'answer only from these files' instruction. Step 3's 'click citations in your notebook' does not work the same way there.",
+    "evidence": "data/platform-map.json grounded-workspace: copilot 'Copilot Workspaces' (caveat: 'some screens still say Notebooks'); gemini 'Gemini Notebook' at 'notebook.google' ('Many 2025-26 videos call it NotebookLM'); chatgpt and claude 'No source-only notebook; use Projects'.",
+    "fix": "howToDoIt[1]: \"Open a grounded workspace: Copilot Workspaces (some screens still say Notebooks; for internal Yellow docs on your work account) or Gemini Notebook at notebook.google, formerly NotebookLM (for public Green policies). On ChatGPT or Claude, create a Project, add the file, and add the instruction 'Answer only from this file and quote the section.'\" whatThisMeans: \"Regular open chat pulls from general internet memory and can invent policy steps. A grounded workspace, such as Copilot Workspaces or Gemini Notebook, answers only from the file you add.\" recipes.json startInBaseChat[0]: \"Gather the approved SOP or policy PDF into a grounded workspace (Copilot Workspaces, Gemini Notebook, or a ChatGPT or Claude Project).\""
+  },
+  {
+    "target": "training",
+    "severity": "minor",
+    "where": "recipe-walkthroughs.ts training step 1 howToDoIt[2]",
+    "problem": "The recipe offers two practice PDFs (Facility Booking Policy and Volunteer Handbook Excerpt), but Step 1 says to upload 'only the current policy file'. A learner who downloads both does not know which to use, and uploading both breaks the one-source rule the step teaches.",
+    "evidence": "recipes.json training practiceFileIds: ['facility-booking-policy','volunteer-handbook-excerpt']; step 1 howToDoIt[0] names only the Facility Booking Policy.",
+    "fix": "\"Upload only one file, the current policy (for practice, the Facility Booking Policy), so older versions or other documents don't get mixed in.\""
+  },
+  {
+    "target": "dashboard",
+    "severity": "major",
+    "where": "recipe-walkthroughs.ts dashboard step 1 howToDoIt[1]-[2]",
+    "problem": "Step 1 tells the learner to hunt for 'Total' or subtotal rows. The practice CSV has none. Its 5 planted problems are mixed month formats, a duplicate row, a blank cell, a number stored as text and a missing row. The step then has them paste only headers plus 5 rows, so neither they nor the AI can see the duplicate (rows 16–17), the text number (row 11), the blank (row 24) or the missing month.",
+    "evidence": "grep -ci total public/practice/monthly-program-metrics.csv → 0. public/practice/monthly-program-metrics-answer-key.txt lists the 5 problems: mixed months, duplicate Swim Lessons Sep 2026, blank revenue row 24, '2,072' as text row 11, missing Senior Fitness Nov 2026.",
+    "fix": "howToDoIt[1]: \"Scan the whole sheet for rows that appear twice, blank cells, numbers with stray commas or stored as text, months written different ways, and months that are missing. Note each one; don't let AI fill gaps by guessing.\" howToDoIt[2]: \"Upload the whole CSV if your chat allows it (it is made-up data). For real exports, copy just the headers and 5 sample rows with no names or IDs.\""
+  },
+  {
+    "target": "dashboard",
+    "severity": "blocker",
+    "where": "recipe-walkthroughs.ts dashboard step 4 howToDoIt[0]",
+    "problem": "The final check says to 'Confirm row count and grand totals match your original export'. After the cleanup the recipe asks for (removing the duplicate, filling the blank, fixing the text number), the correct figures cannot match the original export: 30 rows instead of 31, and registrations of 2,045 instead of 2,115. A learner who did everything right will think their numbers are wrong, or will undo the cleanup.",
+    "evidence": "public/practice/monthly-program-metrics-answer-key.txt: 'Data rows that should remain: 30'; 'IF YOU SKIP THE CLEAN-UP, YOU WILL PROBABLY GET THESE WRONG TOTALS Registrations: 2,115... Revenue: $124,080' vs cleaned '2,045... $121,605'.",
+    "fix": "\"Confirm the row count and grand totals match your cleaned data: the original export minus any duplicates you removed. For the practice file, compare with the Answer Key.\""
+  },
+  {
+    "target": "event-flyer",
+    "severity": "minor",
+    "where": "recipe-walkthroughs.ts event-flyer step 3 howToDoIt[1] / whatYouShouldSee",
+    "problem": "The step says to paste the layout brief into Canva, Microsoft Designer or Copilot Create. It doesn't say that Claude cannot draw images (Claude users must use one of those outside tools), or that Canva and Express need a free sign-up. It also promises a 'Teams banner', but Microsoft retired the Designer banners in Teams in February 2026.",
+    "evidence": "data/platform-map.json image-flyer: claude caveat 'Claude cannot draw photos or illustrations'; copilot caveat 'The Teams Designer bot was retired in 2026'. Microsoft message center MC1197104 (mc.merill.net/message/MC1197104): Designer bot and Designer banners in Teams retired by 27 Feb 2026.",
+    "fix": "howToDoIt[1]: \"Paste your layout brief into Canva, Copilot Create or Adobe Express (free sign-up), or ChatGPT Images or Gemini's Create image. Claude can lay out text but cannot draw pictures. Pick the cleanest template.\""
+  },
+  {
+    "target": "path-next-level-app",
+    "severity": "major",
+    "where": "guide.capabilities of d-3, d-4, d-7, d-8 (and d-6) = ['small-app']",
+    "problem": "These lessons happen in Lovable, GitHub and Vercel, but the 'Which AI tool are you using?' panel shows each learner's chat-app feature for 'small-app': Claude Artifacts, Gemini Canvas, ChatGPT Sites (marked 'not free'), or Copilot Cowork App skill. A ChatGPT-Free learner reads that the feature is not on their plan, and a Claude learner is pointed to Artifacts, which have no History, GitHub or Vercel. The panel suggests the lesson needs something it doesn't.",
+    "evidence": "src/components/PlatformHelp.tsx renders PLATFORM_MAP.capabilities[id][platform].name/planNote for each id in guide.capabilities. platform-map small-app chatgpt: 'ChatGPT Sites', freeTier 'no'. d-4 and d-7 steps use only Lovable History and github.com.",
+    "fix": "Set guide.capabilities to [] for d-3, d-4, d-7 and d-8, and to [\"saved-checklist\"] for d-6, keeping 'small-app' only on d-2. Add platformNotes for each chat platform on d-2, e.g. \"claude\": \"This path uses Lovable for every build step, whatever chat tool you use. Claude Artifacts can make a quick preview, but cannot do Lessons 3, 4, 7 or 8.\""
+  },
+  {
+    "target": "d-1-copilot-apps",
+    "severity": "minor",
+    "where": "guide.steps[2].prompt / d-2 steps[1].prompt vs public/examples/mini-app-spec.md",
+    "problem": "Lessons 1 and 2 define the 3 screens as 'a list of items, a sign-out form, and a way to mark items returned'. The worked example the learner compares against in Step 4 has 'What's out', 'Sign out / return form' and 'Loan details' (with the Mark returned button). Its 'In version 1' list also includes searching past loans. The learner can't tell which is right. The example also cites 'Policy FR-01 section 9.3' and a 7-day rule from a PDF that Path D never gives the learner.",
+    "evidence": "public/examples/mini-app-spec.md section 4 'The 3 screens'; section 'What I learned': 'since Policy FR-01 section 9.3 says...'. FR-01 is public/practice/facility-booking-policy.pdf, used only by the training recipe.",
+    "fix": "d-1 steps[2].prompt: \"Cut this to 3 screens at most: a list of what is out, a sign-out and return form, and a loan details page with a Mark returned button. Move everything else to Out of Scope for v1, and update the starter build prompt to match.\" d-1 steps[3].detail add: \"The example also uses a 7-day loan rule from a practice policy you don't have; your plan won't include it, and that is fine.\" d-2 steps[1].prompt: \"Remove [the extra feature]. Keep only the 'what is out' list, the sign-out and return form, and the loan details page, as in my plan.\""
+  },
+  {
+    "target": "d-4-git-checkpoints",
+    "severity": "minor",
+    "where": "guide.steps[1].detail SAVE-POINTS text vs d-2 tests",
+    "problem": "The Save Point text says 'list, sign-out and return tested', but Lesson 2 tested add, filter and edit. Return was never tested, so the label doesn't match what the learner checked.",
+    "evidence": "d-2 steps[2]: 'add one fake loan... Filter... edit your loan's due date'. d-4 steps[1].detail: \"type 'Working v1: list, sign-out and return tested'\".",
+    "fix": "Covered by the d-4 reorder fix: use 'Working v1: add, filter and edit tested'."
+  },
+  {
+    "target": "d-4-git-checkpoints",
+    "severity": "minor",
+    "where": "guide.steps[1].detail ('commit to main'); d-8 steps[1].expect ('Vite'), steps[4] ('deployment'); bridgingLine ('terminal')",
+    "problem": "Developer words appear with no plain gloss in the same sentence: 'main' (GitHub's main branch), 'Vite', 'deployment' and 'build log' (d-8 stuck), and 'terminal' (d-4 bridgingLine).",
+    "evidence": "d-4 steps[1]: '...and commit to main.' d-8 steps[1].expect: 'a framework already chosen, such as Vite.' d-8 steps[4]: 'When the newest deployment shows Ready'.",
+    "fix": "d-8 steps[1].expect: \"A setup page showing your repository, with a framework already chosen, such as Vite (the starter kit Lovable uses). Leave it as it is.\" d-8 steps[4].detail: \"In Lovable, send the prompt below. Then open your project's Deployments page in Vercel (its list of published versions). When the newest one shows Ready, reload your .vercel.app link.\" d-4: see the reorder fix for the 'main' gloss."
+  },
+  {
+    "target": "d-9-automate-instead",
+    "severity": "minor",
+    "where": "guide.prerequisiteLessonId (missing); guide.stuck[1]",
+    "problem": "Lesson 9 needs 'Your plan from Lesson 1' but has no prerequisiteLessonId, the only Path D lesson after Lesson 1 without one. Its stuck item 'What is n8n?' answers a question nothing in the lesson raises: the video is Kevin Stratvert's 2020 Power Automate tutorial, and n8n appears only in a different resource.",
+    "evidence": "d-9 guide has no prerequisiteLessonId key; grep shows 'n8n' only in resources.json id 'oladokun-n8n-25min' and in this stuck entry.",
+    "fix": "Add \"prerequisiteLessonId\": \"d-8-deploy-vercel\". Replace stuck[1] with: {\"problem\": \"The video's screens look different from mine.\", \"fix\": \"The video is from 2020. Look for Create, then Automated cloud flow; the trigger and action names are the same.\"}"
+  },
+  {
+    "target": "d-9-automate-instead",
+    "severity": "minor",
+    "where": "guide.steps[3].detail",
+    "problem": "The Microsoft route in the main step leaves out 'Get response details', so the email the learner gets has none of the form answers. The fix is only in the Copilot platform note, which other learners never see.",
+    "evidence": "d-9 platformNotes.copilot: \"Microsoft also needs 'Get response details' before the email if you want the answers included.\" Microsoft: support.microsoft.com/en-US/Forms/create-an-automated-workflow-for-microsoft-forms (cited in docs/research/guides-c-d.json).",
+    "fix": "\"Microsoft: in Power Automate choose Create, then Automated cloud flow, trigger 'When a new response is submitted', add 'Get response details', then 'Send an email (V2)'. Google: in your form's Responses tab, open the three-dot menu and turn on email notifications.\""
+  },
+  {
+    "target": "path-next-level-app",
+    "severity": "minor",
+    "where": "practiceMinutes vs guide.youNeed 'About N minutes' (d-1..d-9)",
+    "problem": "The lesson card shows 'Try it (N min)' from practiceMinutes, but the guide says something different. The gap is up to three times for d-4, d-7 and d-9.",
+    "evidence": "practiceMinutes / guide: d-1 10/15, d-2 15/20, d-3 10/15, d-4 5/15, d-5 10/10, d-6 10/15, d-7 5/15, d-8 10/15, d-9 5/15 (LessonCard.tsx lines 181, 268 render practiceMinutes).",
+    "fix": "Set practiceMinutes to match the guide: d-1 15, d-2 20, d-3 15, d-4 15, d-6 15, d-7 15, d-8 15, d-9 15."
+  },
+  {
+    "target": "path-next-level-app",
+    "severity": "minor",
+    "where": "tryExercise of d-2, d-3 vs guide",
+    "problem": "tryExercise offers tools the guide never uses. d-2: 'Lovable, Replit, or Cursor' (the guide is Lovable only). d-3: 'Explore how an AI code workspace organizes files... local previews' (the guide uses GitHub's file list).",
+    "evidence": "d-2 tryExercise; d-3 tryExercise vs d-3 steps[0]-[1] (GitHub).",
+    "fix": "d-2 tryExercise: \"Paste your Mini-App Spec starter prompt into Lovable using ONLY made-up data, then test adding, filtering and editing one record.\" d-3 tryExercise: \"Connect your prototype to GitHub, open its file list, and ask AI to explain each top-level folder in plain English.\""
+  },
+  {
+    "target": "path-next-level-app",
+    "severity": "minor",
+    "where": "d-3 steps[2], d-6 steps[1], d-7 steps[3] ('Chat mode, which changes nothing')",
+    "problem": "Chat mode itself doesn't edit code, but when you ask it for a change (Lesson 7's prompt asks for 'the smallest fix') Lovable shows a 'Start building' card with a Build button. A learner who clicks it spends credits and changes the app, which defeats Lesson 7's 'revert instead of fix'.",
+    "evidence": "docs.lovable.dev/features/chat-mode: 'When you ask for a change in Chat mode, a Start building card appears. Select Build to make the change, or Stay in Chat mode'.",
+    "fix": "d-7 steps[3].detail: \"Switch Lovable's chat box to Chat mode so nothing changes, or use any AI chat, and send the prompt below with your error pasted in. If a 'Start building' card appears, click Stay in Chat mode.\" Add the same last sentence to d-6 steps[1].detail."
+  },
+  {
+    "target": "d-8-deploy-vercel",
+    "severity": "minor",
+    "where": "guide.steps (no clean-up step)",
+    "problem": "The prototype is now on the open internet at a .vercel.app address, described in the example prompt as a 'parks department' tool, with no note that it is unofficial and no step to take it down after practice. A member of the public could mistake it for a real City service.",
+    "evidence": "public/examples/mini-app-spec.md starter prompt: 'Build a simple equipment sign-out tracker for a parks department front desk.' d-8 has no unpublish or delete instruction; the title change adds '(practice)' only in Step 5.",
+    "fix": "Add steps[5]: {\"title\": \"Take it down when you're done\", \"detail\": \"When you have finished practising, open the project in Vercel, go to Settings, and delete the project (or keep it only while you need it). Never share the link outside your team.\", \"expect\": \"The .vercel.app link no longer opens.\"}"
+  },
+  {
+    "target": "_summary",
+    "overall": "Mostly yes. Path D reads as one calm, dummy-data project: plan, build, save, decide storage, check, fix, publish, and question whether an app is needed at all. The steps are concrete and most tool claims match the vendors' docs. The biggest gap is the locked-down work laptop: after Lesson 2's watch-only fallback, Lessons 3, 4, 6, 7 and 8 have no route for someone without a Lovable prototype. Next are the Save Point muddle (unnamed bookmark vs named commit, revert wiping SAVE-POINTS.md), the Build an App track's Next.js and 'ask for a git commit' advice contradicting Path D, and credits possibly running out in Lesson 2 with no warning."
+  }
+]

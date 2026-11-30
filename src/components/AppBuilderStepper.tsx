@@ -284,7 +284,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                   <p className="mt-3 text-base text-[var(--ink-secondary)]">
                     If you have ever built a quick tool inside a{" "}
                     <strong>Claude Artifact</strong> or{" "}
-                    <strong>ChatGPT Canvas</strong>, you already know how it
+                    <strong>Gemini Canvas</strong>, you already know how it
                     feels to direct AI. Moving from a single-file preview to a
                     real app adds four straightforward pieces so teammates can
                     bookmark it, save real updates, and rely on it next week.
