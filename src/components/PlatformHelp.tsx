@@ -7,6 +7,7 @@ import type {
   PlatformMap,
 } from "@/lib/types";
 import { onTabListKeyDown } from "@/lib/tabKeys";
+import { NotebookVsProject } from "./Explainers";
 
 const PLATFORM_MAP = platformMapData as unknown as PlatformMap;
 
@@ -98,6 +99,10 @@ export function PlatformHelp({
           anything that works differently. We&apos;ll remember your choice.
         </p>
       )}
+
+      {capabilities.some(
+        (id) => id === "grounded-workspace" || id === "project-space"
+      ) && <NotebookVsProject className="mt-3" />}
 
       {platform && (
         <div className="mt-3 space-y-2.5 text-sm leading-relaxed">

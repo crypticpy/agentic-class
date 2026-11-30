@@ -12,6 +12,7 @@ import { AccessSelfCheck } from "./AccessSelfCheck";
 import { PlaybookSection } from "./PlaybookSection";
 import { BuildingBlocksSection } from "./BuildingBlocksSection";
 import { WorkRecipes } from "./WorkRecipes";
+import { NotebookVsProject } from "./Explainers";
 
 interface ProjectsStepperProps {
   data: PortalData;
@@ -174,7 +175,12 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
           )}
 
           {stepId === "blocks" && (
-            <BuildingBlocksSection onOpenTranslator={openTranslator} />
+            <>
+              <BuildingBlocksSection onOpenTranslator={openTranslator} />
+              <div className="mx-auto max-w-5xl px-4 pb-10 sm:px-6">
+                <NotebookVsProject defaultOpen />
+              </div>
+            </>
           )}
 
           {stepId === "recipes" && (

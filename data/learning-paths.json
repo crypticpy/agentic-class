@@ -227,7 +227,9 @@
                     "fix": "You don't need to. Paste the brief into Word or Notepad and save it normally. '.md' is only plain text with simple marks like # for headings."
                   }
                 ],
-                "capabilities": [],
+                "capabilities": [
+                  "project-space"
+                ],
                 "prerequisiteLessonId": "a-1-agents-explained",
                 "platformNotes": {
                   "copilot": "The video uses a Copilot Notebook, now called Copilot Workspaces. Work accounts get it (a cut-down version without the Copilot add-on). If you see it, create one and add your Project_Brief as its first file.",

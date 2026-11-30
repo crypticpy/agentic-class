@@ -34,6 +34,7 @@ import { copyText } from "@/lib/clipboard";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
+import { ChatVsCodingProject } from "./Explainers";
 import { LessonVideo } from "./video";
 import { getYouTubeId } from "@/lib/youtube";
 
@@ -479,6 +480,8 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                       : "You're ready for a Local Workspace (Cursor, Claude Code, or Antigravity) inside a dedicated AI-Projects/ folder. You'll own the files directly and push straight to GitHub and Vercel."}
                   </p>
                 </div>
+
+                <ChatVsCodingProject defaultOpen className="mt-6" />
 
                 {/* Comparison Cards */}
                 <div className="mt-6 grid gap-4 md:grid-cols-2">

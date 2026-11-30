@@ -47,7 +47,7 @@
         "whereToFind": "Microsoft Copilot app → Workspaces → New workspace → add files or pages",
         "freeTier": "limited",
         "planNote": "Work accounts with OneDrive; personal needs Microsoft 365 Personal or Family",
-        "caveat": "Uses only the files you add, but rollout is uneven: some screens still say 'Notebooks'.",
+        "caveat": "A shared team space for files and ongoing work. Open the citations to check answers. Some screens still say 'Notebooks'.",
         "sourceUrl": "https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces",
         "verified": true
       },

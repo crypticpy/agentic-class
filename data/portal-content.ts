@@ -407,7 +407,7 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   {
     term: "Grounded Workspace",
     plainEnglish: "Source-Locked Notebook",
-    example: "Tools like Copilot Notebooks or NotebookLM that answer strictly from the documents you provide."
+    example: "Tools like Gemini Notebook (formerly NotebookLM) that answer from the documents you provide and show where each answer came from. A Project is different: it remembers your files and instructions, but can also draw on general knowledge."
   },
   {
     term: "Plan-Before-Build Gate",
