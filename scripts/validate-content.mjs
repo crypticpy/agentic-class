@@ -119,6 +119,50 @@ for (const recipe of recipesJson.recipes) {
     errors.push(`Duplicate recipe id: ${recipe.id}`);
   }
   recipeIds.add(recipe.id);
+  if (![1, 2, 3].includes(recipe.level)) {
+    errors.push(`Recipe ${recipe.id} must have a valid complexity level (1, 2, or 3)`);
+  }
+  if (recipe.annotatedPrompt) {
+    const ap = recipe.annotatedPrompt;
+    if (!ap.intro || !ap.starterPrompt || !ap.whySkillGoesFurther || !Array.isArray(ap.highlights) || ap.highlights.length < 3) {
+      errors.push(`Recipe ${recipe.id} annotatedPrompt is incomplete (needs intro, starterPrompt, whySkillGoesFurther, and >=3 highlights)`);
+    } else {
+      const spans = [];
+      for (const h of ap.highlights) {
+        if (!h.id || !h.label || !h.exactText || !h.whyItIsHere || !h.ifYouSkipIt || !h.reuseAnywhere) {
+          errors.push(`Recipe ${recipe.id} annotatedPrompt highlight "${h.id || "?"}" is missing required fields`);
+          continue;
+        }
+        if (!["terracotta", "teal", "ochre"].includes(h.tone)) {
+          errors.push(`Recipe ${recipe.id} annotatedPrompt highlight "${h.id}" has invalid tone "${h.tone}"`);
+        }
+        const idx = ap.starterPrompt.indexOf(h.exactText);
+        if (idx === -1) {
+          errors.push(`Recipe ${recipe.id} annotatedPrompt highlight "${h.id}" exactText was not found verbatim in starterPrompt`);
+        } else {
+          spans.push({ id: h.id, start: idx, end: idx + h.exactText.length });
+        }
+      }
+      spans.sort((a, b) => a.start - b.start);
+      for (let i = 1; i < spans.length; i++) {
+        if (spans[i].start < spans[i - 1].end) {
+          errors.push(`Recipe ${recipe.id} annotatedPrompt highlights "${spans[i - 1].id}" and "${spans[i].id}" overlap`);
+        }
+      }
+    }
+  }
+  if (recipe.legoBlocks) {
+    const lb = recipe.legoBlocks;
+    if (lb.level !== recipe.level || !lb.levelLabel || !Array.isArray(lb.buildsOn) || !Array.isArray(lb.newBlocks) || lb.newBlocks.length < 1) {
+      errors.push(`Recipe ${recipe.id} legoBlocks is malformed or level mismatches recipe.level`);
+    }
+  }
+  if (recipe.scaleUp) {
+    const su = recipe.scaleUp;
+    if (!Array.isArray(su.adaptPromptSwaps) || su.adaptPromptSwaps.length < 2 || !su.authorYourOwnSkill || !su.connectToolsNext) {
+      errors.push(`Recipe ${recipe.id} scaleUp is incomplete`);
+    }
+  }
   if (!categoryIds.has(recipe.category)) {
     errors.push(`Recipe ${recipe.id} references unknown category: ${recipe.category}`);
   }

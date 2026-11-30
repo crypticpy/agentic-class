@@ -200,7 +200,8 @@
       "relatedCoursePart": {
         "label": "Go deeper in Part 4: Build an App",
         "href": "/learn?part=4"
-      }
+      },
+      "level": 3
     },
     {
       "id": "dashboard",
@@ -366,7 +367,8 @@
       ],
       "answerKeyFileIds": [
         "monthly-program-metrics-answer-key"
-      ]
+      ],
+      "level": 2
     },
     {
       "id": "training",
@@ -527,7 +529,8 @@
       "capabilities": [
         "grounded-workspace",
         "chat-upload"
-      ]
+      ],
+      "level": 2
     },
     {
       "id": "event-flyer",
@@ -684,7 +687,8 @@
       "exampleId": "flyer-brief",
       "capabilities": [
         "image-flyer"
-      ]
+      ],
+      "level": 1
     },
     {
       "id": "survey-explainer",
@@ -862,7 +866,8 @@
           "correctIndex": 1,
           "explanation": "That is a classic differencing leak. Roll the small group into a related larger group (such as Operations & Facilities, n = 13) so no one can subtract to isolate the 3 respondents."
         }
-      ]
+      ],
+      "level": 3
     },
     {
       "id": "budget-planner",
@@ -1035,7 +1040,80 @@
           "correctIndex": 1,
           "explanation": "Keep your Raw tab untouched, exclude one-time expenses from recurring spend with =SUMIFS(), and keep open TBD quotes visible in a labeled Assumptions block."
         }
-      ]
+      ],
+      "level": 2,
+      "legoBlocks": {
+        "level": 2,
+        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "buildsOn": [
+          "Advise & Interview First (Level 1)",
+          "Audit & STOP Gate (Level 1)"
+        ],
+        "newBlocks": [
+          "Domain Methodology (Fixed Actuals vs. Editable Assumptions)",
+          "Embedded Excel Tool Formulas (SUMIFS / COUNTIF)"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Notice how Level 2 keeps Level 1's advisor + STOP gate, and stacks two new Lego blocks on top: asking AI to bring budget methodology and exact Excel tool formulas. Click each highlight to inspect.",
+        "starterPrompt": "Act as a practical finance advisor helping me prepare next year's operating budget proposal for leadership, keeping recurring growth under 4% if possible. Before building any scenarios, audit my prior-year CSV for budgeting blind spots (numbers stored as text, one-time expenses that shouldn't carry forward, and open TBD quotes) and ask me 2 to 3 clarifying questions. Strictly separate verified recurring actuals from editable assumptions, and never treat TBD as $0. Show your baseline audit table first and STOP for my confirmation. Once approved, build Lean, Current Service, and Growth scenarios, include copy-paste Excel formulas (SUMIFS, COUNTIF, and cell-based variance %) I can check by hand, and draft a concise Finance memo.",
+        "highlights": [
+          {
+            "id": "advisor-constraint",
+            "label": "Finance advisor + real constraint",
+            "exactText": "Act as a practical finance advisor helping me prepare next year's operating budget proposal for leadership, keeping recurring growth under 4% if possible.",
+            "tone": "terracotta",
+            "whyItIsHere": "Giving AI your real-world constraint (under 4% growth) shapes realistic trade-offs instead of generic percentage cuts.",
+            "ifYouSkipIt": "AI invents arbitrary 10% across-the-board cuts that ignore what leadership actually asked for.",
+            "reuseAnywhere": "Always share your real boundary condition upfront: budget cap, headcount limit, deadline, or 'no new software budget'."
+          },
+          {
+            "id": "blind-spot-audit",
+            "label": "Ask AI to catch specialist traps",
+            "exactText": "Before building any scenarios, audit my prior-year CSV for budgeting blind spots (numbers stored as text, one-time expenses that shouldn't carry forward, and open TBD quotes) and ask me 2 to 3 clarifying questions.",
+            "tone": "teal",
+            "whyItIsHere": "You don't need to be a financial analyst; telling AI to audit common budget traps and interview you surfaces the exact issues before math starts.",
+            "ifYouSkipIt": "One-time prior expenses sneak into next year's baseline and text-formatted dollar cells drop silently out of totals.",
+            "reuseAnywhere": "On any spreadsheet job, ask AI: 'Before calculating anything, audit my file for common data traps and ask me 2-3 clarifying questions.'"
+          },
+          {
+            "id": "methodology-split",
+            "label": "Methodology rule (Facts vs. Guesses)",
+            "exactText": "Strictly separate verified recurring actuals from editable assumptions, and never treat TBD as $0.",
+            "tone": "ochre",
+            "whyItIsHere": "This is a core financial-modeling methodology: locked facts live in one block, and guesses live in editable cells leadership can tweak.",
+            "ifYouSkipIt": "Hard-coded totals mix real invoices with silent guesses, so Finance cannot trust or update your model when a real quote arrives.",
+            "reuseAnywhere": "Use 'Strictly separate verified facts from editable assumptions' on business cases, staffing forecasts, and vendor comparisons."
+          },
+          {
+            "id": "baseline-stop-gate",
+            "label": "Verify baseline before building",
+            "exactText": "Show your baseline audit table first and STOP for my confirmation.",
+            "tone": "terracotta",
+            "whyItIsHere": "Every downstream scenario multiplies off your baseline. Locking the baseline first prevents one small error from cascading across all three options.",
+            "ifYouSkipIt": "AI builds three polished scenarios on top of a wrong baseline, wasting your time regenerating everything.",
+            "reuseAnywhere": "Whenever Stage 2 depends on Stage 1's numbers, place a hard STOP gate right between them."
+          },
+          {
+            "id": "excel-tool-rules",
+            "label": "Explicit tool instructions (Excel)",
+            "exactText": "include copy-paste Excel formulas (SUMIFS, COUNTIF, and cell-based variance %) I can check by hand",
+            "tone": "teal",
+            "whyItIsHere": "Chat AI is a modeling partner, not a calculator. Requiring real Excel formulas turns static text into a live, inspectable spreadsheet.",
+            "ifYouSkipIt": "AI types hard-coded dollar totals that break the moment one vendor quote changes on Friday.",
+            "reuseAnywhere": "Tell AI WHICH office tool you will finish in (Excel, PowerPoint, Microsoft Lists) and ask for native formulas or setup steps for that tool."
+          }
+        ],
+        "whySkillGoesFurther": "A Level 2 Skill is more than a prompt: budget-scenario-planner/SKILL.md embeds the full 3-scenario financial methodology (Lean, Current Service, Growth), strict valid Excel formula syntax (like =SUMIFS and =(B20-$B$19)/$B$19, blocking broken $102500 syntax), and a manual verification checklist you can reuse every budget cycle."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Grant or event budget? Swap 'Lean / Current / Growth' to 'Minimum Viable / Full Program / Expanded Outreach' and keep fixed venue quotes separate from estimated attendance costs.",
+          "Mid-year re-forecast? Feed 6 months of actuals and tell AI: 'Annualize recurring lines clearly, keep one-time Q1 purchases out of Q3-Q4, and flag any seasonal spikes.'"
+        ],
+        "authorYourOwnSkill": "Once you refine your department's exact cost categories and Excel tab names (Raw, Assumptions, Scenarios), save them into your own department-budget/SKILL.md so next year's kickoff starts from your real chart of accounts.",
+        "connectToolsNext": "In Excel Copilot Skills or Claude Cowork with approved file access, the agent reads your budget workbook directly, writes live formulas across tabs, pauses for your sign-off on assumptions, and outputs both the workbook and Finance memo."
+      }
     },
     {
       "id": "executive-business-case",
@@ -1203,7 +1281,8 @@
           "correctIndex": 1,
           "explanation": "Separating hard invoices from soft time estimates and flagging omitted vendor fees as [Not Stated] builds immediate trust with Finance."
         }
-      ]
+      ],
+      "level": 2
     },
     {
       "id": "lightweight-pmo",
@@ -1367,7 +1446,81 @@
           "correctIndex": 1,
           "explanation": "Checking in with the owner first catches real delays early and builds trust instead of surprising teammates in front of leadership."
         }
-      ]
+      ],
+      "level": 3,
+      "legoBlocks": {
+        "level": 3,
+        "levelLabel": "Level 3 · Systems, Build Loops & Connected Skills",
+        "buildsOn": [
+          "Advise & Interview First (Level 1)",
+          "Audit Before Counting & Excel Tool Rules (Level 2)"
+        ],
+        "newBlocks": [
+          "Executable Multi-Deliverable Plan",
+          "Automated Build & Self-Check Loop",
+          "Chaining Tool Setup + Your Own Skill / Connector"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Level 3 stacks everything together: you act as the Orchestrator, have AI interview you, lock an executable multi-deliverable plan, and instruct AI to run its own self-check loop before handing back a polished tracker and Friday rollup.",
+        "starterPrompt": "Act as an experienced operations advisor helping me turn a messy team project log into a clean tracking system and a 5-minute Friday leadership rollup for my director (Reference Date: Friday, 2026-12-04). First, inspect the log for project-tracking blind spots (messy status text, missing single owners, stale updates over 14 days, or past-due milestones still marked On Track) and ask me 3 quick questions about what decisions leadership needs each week. Next, propose a plain-English executable plan covering both our tracker setup and weekly rollup, and STOP for my approval. Once I say Approved, build the 8-column tracker schema with exact Excel Data Validation and conditional-formatting formulas (or Microsoft Lists column types) plus the exception-first Friday rollup. Before showing me the final output, self-check that status counts equal total projects, Blocked and At Risk decisions sit at the top, and date formulas are formatted as Numbers.",
+        "highlights": [
+          {
+            "id": "advisor-ref-date",
+            "label": "Advisor + pinned reference date",
+            "exactText": "Act as an experienced operations advisor helping me turn a messy team project log into a clean tracking system and a 5-minute Friday leadership rollup for my director (Reference Date: Friday, 2026-12-04).",
+            "tone": "terracotta",
+            "whyItIsHere": "Sets both the leadership audience (5-minute executive scan) and pins an exact reference date so stale and past-due math is rock-solid.",
+            "ifYouSkipIt": "AI guesses today's date (or uses TODAY() formulas that rot next month) and writes a long 14-row status wall.",
+            "reuseAnywhere": "Whenever a task checks deadlines, ages, or schedules, pin an explicit Reference Date right in sentence one."
+          },
+          {
+            "id": "pmo-blind-spots",
+            "label": "Surface specialist traps + interview",
+            "exactText": "First, inspect the log for project-tracking blind spots (messy status text, missing single owners, stale updates over 14 days, or past-due milestones still marked On Track) and ask me 3 quick questions about what decisions leadership needs each week.",
+            "tone": "teal",
+            "whyItIsHere": "Lets AI apply real PMO hygiene rules (controlled dropdowns, single owners, freshness checks) and interview you on what leadership actually cares about.",
+            "ifYouSkipIt": "Stale projects look healthy and past-due contradictions get copied straight into your director's briefing.",
+            "reuseAnywhere": "Even when you don't know a discipline's jargon, ask AI to 'inspect my file for [domain] blind spots and interview me with 3 questions first.'"
+          },
+          {
+            "id": "executable-plan-gate",
+            "label": "Lock the executable plan first",
+            "exactText": "Next, propose a plain-English executable plan covering both our tracker setup and weekly rollup, and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "On multi-deliverable builds (or longer 20-minute agent runs), approving an executable plan first guarantees the AI builds the exact system you want.",
+            "ifYouSkipIt": "An agent can spend 15 minutes building complex columns or dashboards you never wanted.",
+            "reuseAnywhere": "For any multi-part project (website, tracker, deck + report), require an approved executable plan before execution starts."
+          },
+          {
+            "id": "multi-tool-instructions",
+            "label": "Interwoven tool instructions",
+            "exactText": "Once I say Approved, build the 8-column tracker schema with exact Excel Data Validation and conditional-formatting formulas (or Microsoft Lists column types) plus the exception-first Friday rollup.",
+            "tone": "ochre",
+            "whyItIsHere": "Combines two connected deliverables (the reusable office tool setup + the recurring executive output) in one coordinated run.",
+            "ifYouSkipIt": "You get a one-time summary without fixing the underlying free-text spreadsheet that caused the mess.",
+            "reuseAnywhere": "Pair 'fix the underlying office template (Excel/Lists/Forms)' with 'produce this week's summary' so the mess stays fixed."
+          },
+          {
+            "id": "self-check-loop",
+            "label": "Automated self-check loop",
+            "exactText": "Before showing me the final output, self-check that status counts equal total projects, Blocked and At Risk decisions sit at the top, and date formulas are formatted as Numbers.",
+            "tone": "teal",
+            "whyItIsHere": "Telling AI to run a structured self-check pass before presenting means you come back to a polished, verified draft instead of debugging basic mistakes.",
+            "ifYouSkipIt": "Counts silently miss blank rows, and Excel date subtraction displays '1/15/1900' instead of days.",
+            "reuseAnywhere": "End every Level 3 prompt with 'Before presenting your final draft, self-check [3 exact pass/fail criteria] and fix any gaps yourself.'"
+          }
+        ],
+        "whySkillGoesFurther": "A Level 3 Skill weaves together multiple building blocks: pmo-tracker-builder/SKILL.md encodes the full 8-column tool schema, controlled dropdown rules, live Excel/Lists formulas, an internal self-check loop, and optional Connector guidance so an agent can run the entire Friday workflow autonomously once you approve."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Event launch or hiring pipeline? Swap the 5 statuses to your real stages (e.g., Screening, Interviewing, Offer, Hired, Paused) and tighten the stale-update flag from 14 days to 5 days.",
+          "Want a visual web prototype to show IT? Add 'Also draft a single-file HTML mock-up using 5 made-up rows so we can review the layout with IT before building a Microsoft List.'"
+        ],
+        "authorYourOwnSkill": "At Level 3, you are ready to author your own SKILL.md! Run Skill Packager on your approved tracker schema + Friday rollup format so your skill embeds your team's exact column names, tool rules, and self-check rubric.",
+        "connectToolsNext": "When your organization approves Microsoft Lists / SharePoint Connectors (App Keycards) in Copilot Cowork or an agent, the AI can read your live List every Friday morning, run the hygiene & self-check loop automatically, and place a polished draft rollup in your inbox for your 2-minute sign-off."
+      }
     },
     {
       "id": "process-improvement",
@@ -1535,7 +1688,8 @@
           "correctIndex": 1,
           "explanation": "Fix the measured root cause first: stopping incomplete requests at intake and nudging buried manager emails cuts both rework and wait time with tools you already own."
         }
-      ]
+      ],
+      "level": 3
     },
     {
       "id": "office-potluck-invite",
@@ -1706,7 +1860,8 @@
           "correctIndex": 1,
           "explanation": "Never guess food allergens for coworkers, and remember a standalone HTML file saves test entries in one browser only, so real team sign-ups need a shared Form or sheet."
         }
-      ]
+      ],
+      "level": 1
     },
     {
       "id": "reconcile-spreadsheets",
@@ -1880,7 +2035,8 @@
       "platformNotes": {
         "copilot": "If free chat limits uploading two CSVs at once, open both CSVs in Excel/Notepad and paste them in one message labeled === FILE A: HR ROSTER === and === FILE B: TRAINING LOG ===.",
         "chatgpt": "You can upload both CSVs or paste them in one message labeled === FILE A: HR ROSTER === and === FILE B: TRAINING LOG ===."
-      }
+      },
+      "level": 2
     },
     {
       "id": "service-ticket-trends",
@@ -2049,7 +2205,8 @@
           "correctIndex": 2,
           "explanation": "Never silently fill missing months with 0 or invented averages, and separate 1-month seasonal peaks from permanent multi-month growth."
         }
-      ]
+      ],
+      "level": 2
     },
     {
       "id": "open-ended-feedback",
@@ -2218,7 +2375,8 @@
           "correctIndex": 0,
           "explanation": "Never hide outlier comments, and never let loudness override frequency. Show exact counts so leadership sees the real scale of each issue."
         }
-      ]
+      ],
+      "level": 2
     },
     {
       "id": "vendor-quote-comparison",
@@ -2387,7 +2545,8 @@
           "correctIndex": 1,
           "explanation": "Never assume an omitted fee is $0, and do not disqualify a strong finalist blindly. Make approval conditional on written confirmation."
         }
-      ]
+      ],
+      "level": 2
     },
     {
       "id": "project-charter-raci",
@@ -2550,7 +2709,8 @@
           "correctIndex": 2,
           "explanation": "Several people can help do the work (R), but exactly one named person must be Accountable (A) so the task does not stall between teammates."
         }
-      ]
+      ],
+      "level": 1
     },
     {
       "id": "meeting-action-log",
@@ -2715,7 +2875,78 @@
           "correctIndex": 0,
           "explanation": "Tracking the item while visibly flagging absent-owner and exact-date confirmation keeps work from slipping without blindsiding a teammate."
         }
-      ]
+      ],
+      "level": 1,
+      "legoBlocks": {
+        "level": 1,
+        "levelLabel": "Level 1 · Core Orchestrator Habits",
+        "buildsOn": [],
+        "newBlocks": [
+          "Advise & Interview First",
+          "Decisions vs. Parking Lot Boundary",
+          "Audit Pause Gate"
+        ]
+      },
+      "annotatedPrompt": {
+        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same move on any future meeting or project.",
+        "starterPrompt": "Act as a sharp operations advisor helping me turn rough meeting notes into a clean recap for my team. Before drafting anything, inspect the meeting date, attendee list, and absent list, and ask me up to 3 quick questions about anything ambiguous. Separate confirmed decisions from casual brainstorming, flag any ownerless tasks as [Needs Owner], and mark any task assigned to an absent teammate as [Confirm with Absent Owner]. Propose your audit list first and STOP for my approval. Once I confirm the owners and exact calendar dates, draft the 1-page recap and a 5-line Teams post.",
+        "highlights": [
+          {
+            "id": "advisor-audience",
+            "label": "Advisor role + audience",
+            "exactText": "Act as a sharp operations advisor helping me turn rough meeting notes into a clean recap for my team.",
+            "tone": "terracotta",
+            "whyItIsHere": "Naming the role (operations advisor) and the real reader (your team) sets a crisp, practical workplace tone instead of a bloated executive essay.",
+            "ifYouSkipIt": "AI defaults to generic textbook prose that buries action items inside long paragraphs.",
+            "reuseAnywhere": "Start any new work prompt with: 'Act as a [domain advisor] helping me create [deliverable] for [exact reader].'"
+          },
+          {
+            "id": "interview-ambiguities",
+            "label": "Interview me on blind spots",
+            "exactText": "Before drafting anything, inspect the meeting date, attendee list, and absent list, and ask me up to 3 quick questions about anything ambiguous.",
+            "tone": "teal",
+            "whyItIsHere": "You are telling AI to look for hidden traps (like relative dates or who was out of the room) and interview you before writing.",
+            "ifYouSkipIt": "AI guesses what 'next Thursday' means and never checks whether a named owner was even in the meeting.",
+            "reuseAnywhere": "On any unfamiliar task, tell AI: 'Before drafting, inspect my notes and ask me 3 quick questions about blind spots or unclear details.'"
+          },
+          {
+            "id": "guardrail-boundaries",
+            "label": "Separate facts from guesses",
+            "exactText": "Separate confirmed decisions from casual brainstorming, flag any ownerless tasks as [Needs Owner], and mark any task assigned to an absent teammate as [Confirm with Absent Owner].",
+            "tone": "ochre",
+            "whyItIsHere": "Explicit guardrails stop AI from filling blank spots with polite fiction or turning casual side ideas into fake approvals.",
+            "ifYouSkipIt": "Casual brainstorms show up as approved purchases, and random attendees get assigned to 'someone should' tasks.",
+            "reuseAnywhere": "Give AI explicit bracketed tags (like [Needs Owner], [TBD], or [Not Stated]) whenever you want honest gaps instead of guesses."
+          },
+          {
+            "id": "pause-gate",
+            "label": "Audit & STOP gate",
+            "exactText": "Propose your audit list first and STOP for my approval.",
+            "tone": "terracotta",
+            "whyItIsHere": "This single sentence puts you in the orchestrator chair so you approve the facts before AI spends effort drafting the final output.",
+            "ifYouSkipIt": "AI dumps the whole recap in one giant reply, forcing you to hunt through polished sentences to spot wrong commitments.",
+            "reuseAnywhere": "Add 'Show your audit/plan first and STOP for my approval' to almost every multi-step workplace request."
+          },
+          {
+            "id": "execute-shape",
+            "label": "Clear deliverable shape",
+            "exactText": "Once I confirm the owners and exact calendar dates, draft the 1-page recap and a 5-line Teams post.",
+            "tone": "teal",
+            "whyItIsHere": "Naming the exact output format and length (1-page recap + 5-line Teams post) lets AI execute cleanly once you say Approved.",
+            "ifYouSkipIt": "AI writes a 900-word summary nobody reads in Teams.",
+            "reuseAnywhere": "Always end your orchestrator prompt by naming the exact length and format you want back after approval."
+          }
+        ],
+        "whySkillGoesFurther": "A SKILL.md file saves these exact orchestrator moves plus your team's repeatable Decisions/Actions/Parking Lot table format, date-translation rules, and manual verification checklist into one portable file so Copilot or Claude follows them automatically every Tuesday."
+      },
+      "scaleUp": {
+        "adaptPromptSwaps": [
+          "Client or vendor call? Swap 'for my team' to 'for a client follow-up' and add 'flag any unpriced scope changes as [Needs Quote]'.",
+          "Committee brainstorm? Swap 'Decisions Made' to 'Shortlisted Ideas' and ask AI to cluster proposals by effort vs. impact."
+        ],
+        "authorYourOwnSkill": "Once your team loves a recap layout, paste your favorite finished recap into Skill Packager and ask AI to save your exact column headers, tone, and absent-owner checks as your own weekly-sync/SKILL.md.",
+        "connectToolsNext": "Inside an agentic workspace with Microsoft 365 Connectors (App Keycards) approved by IT, the AI can read your Teams transcript directly, pause for your approval on the audit, and post the approved recap straight into your team channel or Planner board."
+      }
     },
     {
       "id": "team-newsletter",
@@ -2883,7 +3114,8 @@
       "platformNotes": {
         "copilot": "If free chat limits uploading two files at once, paste both files into one message labeled === FILE A: ROUGH SUBMISSIONS === and === FILE B: OFFICIAL TEAM ROSTER ===.",
         "chatgpt": "Upload both files or paste them into one message labeled === FILE A: ROUGH SUBMISSIONS === and === FILE B: OFFICIAL TEAM ROSTER ===."
-      }
+      },
+      "level": 1
     },
     {
       "id": "new-hire-onboarding-hub",
@@ -3056,7 +3288,8 @@
           "correctIndex": 0,
           "explanation": "A visible freshness stamp and calendar reminder prevent helpful team mini-sites from drifting out of date."
         }
-      ]
+      ],
+      "level": 3
     },
     {
       "id": "decision-helper-router",
@@ -3227,7 +3460,8 @@
           "correctIndex": 1,
           "explanation": "A Truth Table catches boundary overlaps and stacked rules upfront, and your 5-scenario click test then verifies the HTML code matches the table."
         }
-      ]
+      ],
+      "level": 3
     }
   ]
 }

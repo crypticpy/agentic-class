@@ -22,6 +22,7 @@ import {
   GitCompareArrows,
   GitMerge,
   Kanban,
+  Layers,
   LayoutGrid,
   ListChecks,
   Megaphone,
@@ -30,6 +31,7 @@ import {
   PartyPopper,
   PieChart,
   Play,
+  Plug,
   Scale,
   Search,
   ShieldAlert,
@@ -50,7 +52,9 @@ import type {
   SkillAsset,
   WorkedExample,
   WorkshopCategory,
+  WorkshopLevel,
 } from "@/lib/types";
+import { AnnotatedPromptXRay } from "./AnnotatedPromptXRay";
 import { ResourceRowMedia } from "./video";
 import {
   ExamplePanel,
@@ -115,6 +119,30 @@ const DATA_HYGIENE_RULES = [
   "Separate fixed actuals from editable assumptions in every estimate.",
 ];
 
+const LEVEL_META: Record<
+  WorkshopLevel,
+  { short: string; label: string; badgeClass: string }
+> = {
+  1: {
+    short: "Level 1",
+    label: "Level 1 · Core Habits",
+    badgeClass:
+      "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]",
+  },
+  2: {
+    short: "Level 2",
+    label: "Level 2 · Methods & Tools",
+    badgeClass:
+      "border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]",
+  },
+  3: {
+    short: "Level 3",
+    label: "Level 3 · Systems & Skills",
+    badgeClass:
+      "border border-[var(--accent-terracotta)]/35 bg-[var(--bg-amber-tint)] text-[var(--accent-terracotta-dark)]",
+  },
+};
+
 export function WorkRecipes({
   categories,
   recipes,
@@ -137,6 +165,7 @@ export function WorkRecipes({
       : "base";
 
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedLevel, setSelectedLevel] = useState<"all" | WorkshopLevel>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showDataRules, setShowDataRules] = useState<boolean>(false);
   const [showQuickSummary, setShowQuickSummary] = useState<boolean>(false);
@@ -173,6 +202,9 @@ export function WorkRecipes({
       if (selectedCategory !== "all" && r.category !== selectedCategory) {
         return false;
       }
+      if (selectedLevel !== "all" && r.level !== selectedLevel) {
+        return false;
+      }
       if (!q) return true;
       const catLabel = categoryMap.get(r.category)?.label ?? "";
       const haystack = [
@@ -181,13 +213,14 @@ export function WorkRecipes({
         r.bestFor,
         r.dataHabitBadge,
         catLabel,
+        `level ${r.level}`,
         ...r.deliverables,
       ]
         .join(" ")
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [recipes, selectedCategory, searchQuery, categoryMap]);
+  }, [recipes, selectedCategory, selectedLevel, searchQuery, categoryMap]);
 
   // Post-render scroll-to-top fix for recipe walkthrough navigation
   useEffect(() => {
@@ -323,6 +356,35 @@ export function WorkRecipes({
                     Data &amp; verification habit: {recipe.dataHabitBadge}
                   </p>
                 </div>
+              </div>
+
+              {/* Stackable Lego Blocks Strip */}
+              <div className="mt-3.5 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-xs">
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                    LEVEL_META[recipe.level].badgeClass
+                  }`}
+                >
+                  <Layers className="h-3 w-3" />
+                  <span>
+                    {recipe.legoBlocks?.levelLabel ??
+                      LEVEL_META[recipe.level].label}
+                  </span>
+                </span>
+                {recipe.legoBlocks && recipe.legoBlocks.buildsOn.length > 0 && (
+                  <span className="text-[11px] text-[var(--ink-secondary)]">
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      Builds on:
+                    </strong>{" "}
+                    {recipe.legoBlocks.buildsOn.join(" + ")}
+                  </span>
+                )}
+                {recipe.legoBlocks && recipe.legoBlocks.newBlocks.length > 0 && (
+                  <span className="text-[11px] text-[var(--accent-teal-dark)]">
+                    <strong className="font-semibold">New block:</strong>{" "}
+                    {recipe.legoBlocks.newBlocks.join(" + ")}
+                  </span>
+                )}
               </div>
 
               {/* Progress bar */}
@@ -590,51 +652,63 @@ export function WorkRecipes({
                   />
                 )}
 
-              {currentStep.showSkillPrompt && matchingSkill && (
-                <div className="mt-6 rounded-2xl border border-[var(--accent-terracotta)]/35 bg-[var(--bg-canvas)] p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-                    Your ready-to-paste prompt ({matchingSkill.plainTitle})
-                  </p>
-                  <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-                    Click Copy below, then paste straight into Copilot Chat,
-                    ChatGPT, Claude, or Gemini. Using Cowork or a supported
-                    workspace? Download the{" "}
-                    <code className="font-mono">SKILL.md</code> file instead.
-                  </p>
-                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => copySkill(`wt-${recipe.id}`, matchingSkill)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
-                        copiedKey === `wt-${recipe.id}`
-                          ? "bg-[var(--safety-green-ink)] text-white"
-                          : "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
-                      }`}
-                    >
-                      {copiedKey === `wt-${recipe.id}` ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" />
-                          <span>Copied Prompt! Now paste it in chat</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>Copy {matchingSkill.plainTitle} Prompt</span>
-                        </>
-                      )}
-                    </button>
+              {currentStep.showSkillPrompt &&
+                (recipe.annotatedPrompt ? (
+                  <AnnotatedPromptXRay
+                    annotatedPrompt={recipe.annotatedPrompt}
+                    matchingSkill={matchingSkill}
+                    onOpenTranslator={onOpenTranslator}
+                  />
+                ) : (
+                  matchingSkill && (
+                    <div className="mt-6 rounded-2xl border border-[var(--accent-terracotta)]/35 bg-[var(--bg-canvas)] p-5">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                        Your ready-to-paste prompt ({matchingSkill.plainTitle})
+                      </p>
+                      <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                        Click Copy below, then paste straight into Copilot Chat,
+                        ChatGPT, Claude, or Gemini. Using Cowork or a supported
+                        workspace? Download the{" "}
+                        <code className="font-mono">SKILL.md</code> file
+                        instead.
+                      </p>
+                      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            copySkill(`wt-${recipe.id}`, matchingSkill)
+                          }
+                          className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
+                            copiedKey === `wt-${recipe.id}`
+                              ? "bg-[var(--safety-green-ink)] text-white"
+                              : "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
+                          }`}
+                        >
+                          {copiedKey === `wt-${recipe.id}` ? (
+                            <>
+                              <Check className="h-3.5 w-3.5" />
+                              <span>Copied Prompt! Now paste it in chat</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>Copy {matchingSkill.plainTitle} Prompt</span>
+                            </>
+                          )}
+                        </button>
 
-                    <a
-                      href={matchingSkill.downloadUrl}
-                      download="SKILL.md"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                    >
-                      <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                      <span>Download SKILL.md</span>
-                    </a>
-                  </div>
-                </div>
-              )}
+                        <a
+                          href={matchingSkill.downloadUrl}
+                          download="SKILL.md"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                        >
+                          <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                          <span>Download SKILL.md</span>
+                        </a>
+                      </div>
+                    </div>
+                  )
+                ))}
 
               {currentStep.copyPrompt && (
                 <div className="mt-6 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-canvas)] p-4">
@@ -734,6 +808,63 @@ export function WorkRecipes({
                       {recipe.safetyCheck}
                     </span>
                   </div>
+
+                  {recipe.scaleUp && (
+                    <div className="rounded-2xl border border-[var(--accent-teal)]/30 bg-[var(--bg-canvas)] p-4 sm:p-5">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                        <Layers className="h-3.5 w-3.5" />
+                        <span>Level Up &amp; Own It (Beyond Copy-Paste)</span>
+                      </p>
+                      <div className="mt-3 grid gap-3 md:grid-cols-3">
+                        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs">
+                          <p className="font-semibold text-[var(--accent-terracotta-dark)]">
+                            1. Adapt It Yourself Next Time
+                          </p>
+                          <ul className="mt-1.5 space-y-1.5 leading-relaxed text-[var(--ink-secondary)]">
+                            {recipe.scaleUp.adaptPromptSwaps.map((swap) => (
+                              <li key={swap} className="flex items-start gap-1.5">
+                                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-terracotta)]" />
+                                <span>{swap}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs">
+                          <p className="font-semibold text-[var(--accent-teal-dark)]">
+                            2. Save or Author Your Own Skill
+                          </p>
+                          <p className="mt-1.5 leading-relaxed text-[var(--ink-secondary)]">
+                            {recipe.scaleUp.authorYourOwnSkill}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => onOpenTranslator("Skill")}
+                            className="mt-2 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
+                          >
+                            How SKILL.md works →
+                          </button>
+                        </div>
+
+                        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs">
+                          <p className="inline-flex items-center gap-1 font-semibold text-[var(--ink-primary)]">
+                            <Plug className="h-3.5 w-3.5 text-[var(--accent-ochre)]" />
+                            <span>3. Connect Tools &amp; Automate</span>
+                          </p>
+                          <p className="mt-1.5 leading-relaxed text-[var(--ink-secondary)]">
+                            {recipe.scaleUp.connectToolsNext}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => onOpenTranslator("Connector")}
+                            className="mt-2 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
+                          >
+                            App Keycards &amp; MCP →
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   {recipe.selfCheck && recipe.selfCheck.length > 0 && (
                     <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
@@ -1058,12 +1189,52 @@ export function WorkRecipes({
           </div>
         </div>
 
-        {(selectedCategory !== "all" || searchQuery.trim()) && (
+        {/* Complexity Level Filter Strip (Lego Blocks Ladder) */}
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+          <span className="mr-1 inline-flex items-center gap-1 font-semibold text-[var(--ink-muted)]">
+            <Layers className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>Skill ladder:</span>
+          </span>
+          {(
+            [
+              { id: "all" as const, label: "All Levels" },
+              { id: 1 as const, label: LEVEL_META[1].label },
+              { id: 2 as const, label: LEVEL_META[2].label },
+              { id: 3 as const, label: LEVEL_META[3].label },
+            ] as const
+          ).map((lvl) => {
+            const active = selectedLevel === lvl.id;
+            const count =
+              lvl.id === "all"
+                ? recipes.length
+                : recipes.filter((r) => r.level === lvl.id).length;
+            return (
+              <button
+                key={String(lvl.id)}
+                type="button"
+                onClick={() => setSelectedLevel(lvl.id)}
+                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                  active
+                    ? "bg-[var(--accent-terracotta)] text-white"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                {lvl.label} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        {(selectedCategory !== "all" ||
+          selectedLevel !== "all" ||
+          searchQuery.trim()) && (
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
             <span>
               {selectedCategory !== "all" && categoryMap.get(selectedCategory)
                 ? categoryMap.get(selectedCategory)?.summary
-                : `Search results for "${searchQuery.trim()}"`}
+                : selectedLevel !== "all"
+                  ? `Showing ${LEVEL_META[selectedLevel].label} workshops`
+                  : `Search results for "${searchQuery.trim()}"`}
             </span>
             <span className="font-semibold text-[var(--ink-secondary)]">
               Showing {filteredRecipes.length} of {recipes.length} workshops
@@ -1074,16 +1245,18 @@ export function WorkRecipes({
         {filteredRecipes.length === 0 ? (
           <div className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center">
             <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-              No workshops match &ldquo;{searchQuery}&rdquo;
+              No workshops match these filters
             </p>
             <p className="mt-1 text-xs text-[var(--ink-muted)]">
-              Try clearing your search or switching back to All categories.
+              Try clearing your search or switching back to All categories and
+              All levels.
             </p>
             <button
               type="button"
               onClick={() => {
                 setSearchQuery("");
                 setSelectedCategory("all");
+                setSelectedLevel("all");
               }}
               className="mt-4 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white"
             >
@@ -1111,9 +1284,16 @@ export function WorkRecipes({
                   className="editorial-card editorial-card-interactive flex scroll-mt-28 flex-col justify-between p-5"
                 >
                   <div>
-                    {/* Category + Safety + Time + Progress Strip */}
+                    {/* Level + Category + Safety + Time + Progress Strip */}
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
                       <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 ${
+                            LEVEL_META[recipe.level].badgeClass
+                          }`}
+                        >
+                          {LEVEL_META[recipe.level].short}
+                        </span>
                         <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[var(--accent-terracotta-dark)]">
                           {categoryLabel}
                         </span>
@@ -1128,6 +1308,11 @@ export function WorkRecipes({
                             ? "Green data practice"
                             : "Yellow work tool"}
                         </span>
+                        {recipe.annotatedPrompt && (
+                          <span className="rounded-full bg-[var(--bg-sage-tint)] px-2 py-0.5 text-[var(--accent-teal-dark)]">
+                            Prompt X-Ray
+                          </span>
+                        )}
                         {completedCount > 0 && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[var(--safety-green-ink)]">
                             <Check className="h-3 w-3" />

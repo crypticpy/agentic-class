@@ -35,12 +35,21 @@ Output a simple 8-column table blueprint with exact column types and allowed dro
 
 Include exact Excel Data Validation steps (or Microsoft List column types) plus a simple `Days_Since_Update` formula formatted as Number (for live sheets: `=IF(OR(G2="", D2="Complete"), "", TODAY() - G2)`) and conditional formatting to highlight `Blocked`, `At Risk`, and stale dates (`> 14`).
 
-## Step 3: Weekly 5-Minute Leadership Rollup
+## Step 3: Weekly 5-Minute Leadership Rollup & Self-Check Loop
+Before presenting the final tracker setup and Friday rollup, run an internal self-check pass and fix any gap yourself:
+- Verify total status counts across all buckets equal the exact number of project rows (zero silently dropped blanks).
+- Verify **Blocked** and **At Risk** decisions appear at the very top of the rollup, before healthy On Track highlights.
+- Verify every date-subtraction formula reminds the user to format the column as **Number** (not Date) and includes an explicit Reference Date or guarded `TODAY()` check.
+
 Generate a clean 1-page weekly summary grouped by priority:
 1. **Status Count Bar** (`On Track`, `At Risk`, `Blocked`, `Not Started`, `Needs Attention`)
 2. **Decisions & Unblocking Needed This Week** (Blocked and At Risk items with owner and exact ask)
 3. **Data Hygiene Follow-Ups** (missing owners, stale rows, and past-due dates to confirm before sharing)
 4. **On-Track Highlights** (brief 1-line summary of healthy milestones due within 14 days)
+
+## Optional Tool & Connector Handoff (Agent / Cowork Mode)
+- If running inside an approved agent workspace with a SharePoint, Excel, or Microsoft Lists Connector (App Keycard), read the live tracker in read-only mode first, run Step 1's Hygiene Audit, pause for human approval, and save the draft rollup to a review folder rather than emailing leadership automatically.
+- If the user wants to reuse this format every Friday with their own column names, offer to pair with `skill-packager` to author a custom team `SKILL.md`.
 
 ## Step 4: Manual Verification Checklist
 - [ ] Confirm status counts equal the total number of active projects in the sheet

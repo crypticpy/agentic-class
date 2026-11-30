@@ -66,9 +66,42 @@ export interface RecipeWalkthroughStep {
   quickTip?: string;
 }
 
+export type WorkshopLevel = 1 | 2 | 3;
+
+export interface PromptHighlight {
+  id: string;
+  label: string;
+  exactText: string;
+  tone: "terracotta" | "teal" | "ochre";
+  whyItIsHere: string;
+  ifYouSkipIt: string;
+  reuseAnywhere: string;
+}
+
+export interface AnnotatedPrompt {
+  intro: string;
+  starterPrompt: string;
+  highlights: PromptHighlight[];
+  whySkillGoesFurther: string;
+}
+
+export interface LegoBlockMeta {
+  level: WorkshopLevel;
+  levelLabel: string;
+  buildsOn: string[];
+  newBlocks: string[];
+}
+
+export interface ScaleUpPath {
+  adaptPromptSwaps: string[];
+  authorYourOwnSkill: string;
+  connectToolsNext: string;
+}
+
 export interface RecipeItem {
   id: string;
   wave: number;
+  level: WorkshopLevel;
   category: string;
   icon?: string;
   title: string;
@@ -79,6 +112,9 @@ export interface RecipeItem {
   timeEstimate: string;
   bestFor: string;
   story: RecipeStoryIntro;
+  legoBlocks?: LegoBlockMeta;
+  annotatedPrompt?: AnnotatedPrompt;
+  scaleUp?: ScaleUpPath;
   walkthroughSteps: RecipeWalkthroughStep[];
   matchingSkillSlug: string;
   companionSkillSlugs: string[];

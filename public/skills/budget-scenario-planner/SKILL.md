@@ -34,11 +34,19 @@ Build a clean comparison table across three options, naming every assumption exp
 - **Option B: Current Service Scenario** (maintains today's service level with realistic inflation and renewal assumptions)
 - **Option C: Targeted Growth Scenario** (adds 1 to 2 high-impact investments tied to clear team goals)
 
-## Step 3: 1-Page Leadership Budget Memo
-Write a concise memo (under 250 words) containing:
+## Step 3: 1-Page Leadership Budget Memo & Self-Check Loop
+Before presenting the final memo and scenarios, run a quick internal self-check:
+- Confirm recurring actuals exclude one-time expenses and match `=SUMIFS(D2:D17, F2:F17, "Recurring")`.
+- Confirm every Excel variance formula references cells (like `=(B20 - $B$19) / $B$19`), never `$` before a raw number.
+- Confirm every open `TBD` quote is visibly flagged with a lock-in date.
+
+Then write a concise memo (under 250 words) containing:
 - Recommended scenario and exact dollar variance vs. prior-year recurring baseline
 - Top 3 cost drivers
 - Explicit list of open `TBD` quotes and deadlines to lock them down
+
+## Optional Agent & Tool Guidance (When Running in Cowork or Excel Copilot)
+- If connected to an approved Excel workbook, keep the original export on a read-only `Raw_Actuals` tab, place editable renewal rates in an `Assumptions` block, and link all `Scenarios` formulas back to `Assumptions`.
 
 ## Step 4: Manual Verification Checklist
 - [ ] Convert any text-formatted dollar cells to real numbers in Excel and verify one plain `=SUM()` against the raw tab
