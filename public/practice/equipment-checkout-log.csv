@@ -1,0 +1,41 @@
+Checkout ID,Date Out,Item,Qty,Borrowed By,For,Due Back,Date Returned,Condition on Return,Notes
+CO-001,2026-09-03,Cooler,3,Lionel Brandt,Movie Night at Lakeside Pavilion,2026-09-06,2026-09-05,Good,
+CO-002,2026-09-03,Cooler,1,Dana Whitlock,Adult Pickleball,2026-09-08,2026-09-07,Good,
+CO-003,2026-09-06,Chairs (folding),33,Lionel Brandt,Youth Soccer,2026-09-10,2026-09-09,Good,
+CO-004,2026-09-08,Folding tables,6,Lionel Brandt,Community Garden,2026-09-09,2026-09-08,Good,
+CO-005,2026-09-09,Cooler,2,Lionel Brandt,Swim Lessons,2026-09-12,2026-09-11,Good,
+CO-006,2026-09-12,Chairs (folding),24,Marcus Oyelaran,Movie Night at Lakeside Pavilion,2026-09-17,2026-09-20,Damaged,Torn carry bag
+CO-007,2026-09-12,Folding tables,11,Marcus Oyelaran,Movie Night at Lakeside Pavilion,2026-09-15,2026-09-15,Good,
+CO-008,2026-09-15,Projector,1,Lionel Brandt,Volunteer Orientation,2026-09-17,2026-09-17,Good,
+CO-009,2026-09-16,Folding tables,10,Priya Venkataraman,Community Garden,2026-09-17,2026-09-18,Good,Returned late
+CO-010,2026-09-18,Folding tables,2,Priya Venkataraman,Fall Festival,2026-09-23,2026-09-22,Needs cleaning,
+CO-011,2026-09-20,PA System,1,Priya Venkataraman,Adult Pickleball,2026-09-24,2026-09-24,Good,
+CO-012,2026-09-23,Canopy Tent,2,Priya Venkataraman,Summer Day Camp,2026-09-25,2026-09-29,Good,Returned late
+CO-013,2026-09-24,Canopy Tent,1,Dana Whitlock,Community Garden,2026-09-29,2026-09-28,Good,
+CO-014,2026-09-24,Cooler,1,Priya Venkataraman,Youth Soccer,2026-09-27,2026-09-26,Damaged,Missing power cable
+CO-015,2026-09-24,Cooler,3,Noel Castellanos,Summer Day Camp,2026-09-28,2026-09-28,Good,
+CO-016,2026-09-25,Chairs (folding),5,Lionel Brandt,Youth Soccer,2026-09-29,2026-09-29,Good,
+CO-017,2026-09-25,Soccer goal set,1,Marcus Oyelaran,Youth Soccer,2026-09-26,2026-09-26,Good,
+CO-018,2026-09-27,Folding chairs,2,Noel Castellanos,Movie Night at Lakeside Pavilion,2026-10-02,2026-10-01,Good,
+CO-019,2026-09-30,Cooler,3,Priya Venkataraman,Volunteer Orientation,2026-10-02,2026-10-05,Good,Returned late
+CO-020,2026-10-01,Soccer goal set,2,Dana Whitlock,Youth Soccer,2026-10-03,2026-10-05,Good,Returned late
+CO-021,2026-10-01,PA System,1,Noel Castellanos,Youth Soccer,2026-10-03,2026-10-03,Good,
+CO-022,2026-10-03,PA System,1,Tomás Ferreira,Movie Night at Lakeside Pavilion,2026-10-06,2026-10-05,Good,
+CO-023,2026-10-04,Projector,1,Noel Castellanos,Youth Soccer,2026-10-07,2026-10-06,Needs cleaning,
+CO-024,2026-10-07,Soccer goal set,1,Tomás Ferreira,Senior Fitness,2026-10-09,2026-10-08,Damaged,Torn carry bag
+CO-025,2026-10-10,Projector,1,Priya Venkataraman,Volunteer Orientation,2026-10-13,2026-10-13,Good,
+CO-026,2026-10-13,Folding chairs,2,Farah Idris,Youth Soccer,2026-10-16,2026-10-17,Good,Returned late
+CO-027,2026-10-13,Cone set,1,June Akagi,Youth Soccer,2026-10-18,2026-10-17,Needs cleaning,
+CO-028,2026-10-13,Canopy tent,1,Lionel Brandt,Fall Festival,2026-10-15,2026-10-15,Good,
+CO-029,2026-10-14,Cone set,3,Noel Castellanos,Movie Night at Lakeside Pavilion,2026-10-19,2026-10-19,Good,
+CO-030,2026-10-17,Soccer goal set,2,Lionel Brandt,Adult Pickleball,2026-10-18,2026-10-17,Good,
+CO-031,2026-10-20,Soccer goal set,1,Noel Castellanos,Swim Lessons,2026-10-22,2026-10-22,Good,
+CO-032,2026-10-22,Folding tables,6,Tomás Ferreira,Movie Night at Lakeside Pavilion,2026-10-27,2026-10-31,Good,Returned late
+CO-033,2026-10-23,Cone set,1,Priya Venkataraman,Senior Fitness,2026-10-25,2026-10-25,Needs cleaning,
+CO-034,2026-10-23,PA System,1,Priya Venkataraman,Volunteer Orientation,2026-10-26,2026-10-25,Good,
+CO-035,2026-10-24,PA system,1,Marcus Oyelaran,Senior Fitness,2026-10-26,2026-10-26,Good,
+CO-036,2026-10-25,Soccer goal set,1,Priya Venkataraman,Volunteer Orientation,2026-10-29,2026-10-29,Damaged,One leg bent
+CO-037,2026-10-25,Folding chairs,8,Marcus Oyelaran,Movie Night at Lakeside Pavilion,2026-10-30,,,Still out
+CO-038,2026-10-27,Cooler,2,Priya Venkataraman,Summer Day Camp,2026-10-28,,,Still out
+CO-039,2026-10-27,Folding chairs,6,Marcus Oyelaran,Fall Festival,2026-10-28,,,Still out
+CO-040,2026-10-29,Folding chairs,35,Lionel Brandt,Adult Pickleball,2026-10-31,,,Still out

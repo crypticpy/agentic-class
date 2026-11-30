@@ -165,6 +165,86 @@ for (const learningPath of pathsJson.paths) {
   }
 }
 
+// 4b. Lesson extras, practice files and worked examples
+const practiceJson = JSON.parse(
+  fs.readFileSync(path.join(root, "data", "practice-files.json"), "utf8")
+);
+const practiceIds = new Set();
+for (const file of practiceJson.files) {
+  practiceIds.add(file.id);
+  if (!fs.existsSync(path.join(root, "public", file.file))) {
+    errors.push(`Practice file ${file.id} is missing: public${file.file}`);
+  }
+}
+const exampleExists = (id) =>
+  fs.existsSync(path.join(root, "public", "examples", `${id}.md`));
+const stampPattern = /^(\d{1,2}:)?\d{1,2}:\d{2}$/;
+
+for (const learningPath of pathsJson.paths) {
+  const capstone = learningPath.capstone;
+  if (!capstone || !recipesJson.recipes.some((r) => r.id === capstone.recipeId)) {
+    errors.push(`Path ${learningPath.id} needs a capstone with a valid recipeId`);
+  }
+  for (const mod of learningPath.modules) {
+    for (const lesson of mod.lessons) {
+      const res = resourceMap.get(lesson.resourceId);
+      if (!Array.isArray(lesson.selfCheck) || lesson.selfCheck.length < 2) {
+        errors.push(`Lesson ${lesson.id} needs at least 2 selfCheck questions`);
+      }
+      for (const q of lesson.selfCheck ?? []) {
+        if (
+          !q.question ||
+          !q.explanation ||
+          !Array.isArray(q.options) ||
+          q.options.length < 2 ||
+          !Number.isInteger(q.correctIndex) ||
+          q.correctIndex < 0 ||
+          q.correctIndex >= q.options.length
+        ) {
+          errors.push(`Lesson ${lesson.id} has a malformed selfCheck question`);
+        }
+      }
+      if (res?.mediaType === "video" && !(lesson.watchFor?.length > 0)) {
+        errors.push(`Video lesson ${lesson.id} needs "watchFor" notes`);
+      }
+      for (const stamp of lesson.timestamps ?? []) {
+        if (!stampPattern.test(stamp.start) || !stamp.label) {
+          errors.push(`Lesson ${lesson.id} has a bad timestamp: ${stamp.start}`);
+        }
+      }
+      for (const id of lesson.practiceFileIds ?? []) {
+        if (!practiceIds.has(id)) {
+          errors.push(`Lesson ${lesson.id} references unknown practice file: ${id}`);
+        }
+      }
+      if (lesson.exampleId && !exampleExists(lesson.exampleId)) {
+        errors.push(`Lesson ${lesson.id} references missing example: ${lesson.exampleId}`);
+      }
+    }
+  }
+}
+for (const recipe of recipesJson.recipes) {
+  if (!(recipe.troubleshooting?.length > 0)) {
+    errors.push(`Recipe ${recipe.id} needs "troubleshooting" notes`);
+  }
+  for (const id of recipe.practiceFileIds ?? []) {
+    if (!practiceIds.has(id)) {
+      errors.push(`Recipe ${recipe.id} references unknown practice file: ${id}`);
+    }
+  }
+  if (recipe.exampleId && !exampleExists(recipe.exampleId)) {
+    errors.push(`Recipe ${recipe.id} references missing example: ${recipe.exampleId}`);
+  }
+}
+for (const res of resourcesJson.resources) {
+  if (/youtube\.com\/watch|youtu\.be\//.test(res.url) && !res.duration) {
+    errors.push(`Video ${res.id} needs a "duration"`);
+  }
+  if (res.lastVerified && !/^\d{4}-\d{2}-\d{2}$/.test(res.lastVerified)) {
+    errors.push(`Resource ${res.id} has a bad lastVerified date`);
+  }
+}
+
 // 5. Validate editorial images
 for (const img of [
   "hero-playbook.jpg",

@@ -84,7 +84,7 @@ export function BuildingBlocksSection({
                   <span className="block text-xs font-semibold text-[var(--ink-primary)]">
                     {step.label}
                   </span>
-                  <span className="block text-[11px] text-[var(--ink-muted)]">
+                  <span className="block text-xs text-[var(--ink-muted)]">
                     {step.sub}
                   </span>
                 </div>
@@ -153,11 +153,11 @@ export function BuildingBlocksSection({
                   {row.term}
                 </span>
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
+                  <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-teal-dark)]">
                     = {row.plainName}
                   </span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                       row.trustLevel === "Low Risk"
                         ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
                         : row.trustLevel === "Medium Risk"
@@ -205,7 +205,7 @@ export function BuildingBlocksSection({
                   <span className="text-sm font-semibold text-[var(--ink-primary)]">
                     {item.rung}
                   </span>
-                  <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
+                  <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-terracotta-dark)]">
                     {item.badge}
                   </span>
                 </div>
@@ -247,7 +247,7 @@ export function BuildingBlocksSection({
                 </h4>
                 <p className="mt-1.5 text-xs">
                   Each skill lives in its own folder matching its lowercase{" "}
-                  <code className="font-mono text-[11px]">name</code>, begins
+                  <code className="font-mono text-xs">name</code>, begins
                   with short YAML metadata (so Claude Cowork, Copilot, Codex,
                   and Antigravity know when to load it), and keeps plain
                   Markdown instructions under 500 lines.

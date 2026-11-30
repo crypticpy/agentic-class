@@ -1,0 +1,303 @@
+[
+  {
+    "lessonId": "c-4-claude-cowork",
+    "resourceId": "ai-foundations-claude-cowork",
+    "url": "https://www.youtube.com/watch?v=JdQ_FHgP5ms",
+    "liveTitle": "FULL Claude Cowork Tutorial For Beginners in 2026! (Zero to PRO)",
+    "durationSeconds": 2458,
+    "source": "chapters",
+    "summary": "A full tour of Claude Cowork, the desktop mode where Claude works on tasks inside a folder you choose instead of chatting. It shows sub-agents researching in parallel, Live Artifacts (mini apps on live data), connecting Gmail as a Connector, saving a 'daily brief' Skill, and Projects with scheduled tasks.",
+    "watchFor": [
+      "How Cowork works inside one folder you choose, and why he gives it a 'playground' folder, not your whole computer.",
+      "How one request becomes several helpers (sub-agents) working at once, each writing its own files.",
+      "How a repeated routine is saved as a Skill (Saved Checklist) you can run again with one short command."
+    ],
+    "timestamps": [
+      { "label": "Prompting in Cowork: picking a safe 'playground' folder", "start": "03:48" },
+      { "label": "Cowork sub-agents and research", "start": "07:55" },
+      { "label": "Idea: have extra sub-agents check each other's work", "start": "10:12" },
+      { "label": "Creating Skills in Claude Cowork", "start": "26:09" }
+    ],
+    "skippable": "11:56–12:59 is a promotion for the creator's paid course (chapter 'Claude Automation Course'). 00:42–01:49 is pricing and download, skippable if you already have access.",
+    "alignment": "mismatched",
+    "alignmentEvidence": "The exercise runs the AI Council Validator critique panel on an outline, but the video never shows a critique panel; its closest moment is a passing suggestion at 10:12 to have more sub-agents validate each other's research.",
+    "bridgingLine": "At around 10:12 the presenter suggests having extra sub-agents double-check each other's work. The AI Council does the same thing on purpose: four reviewers with different jobs, and you make the final call.",
+    "exerciseRewrite": null,
+    "safetyNote": "The exercise text is fine (an outline), but it does not say 'public or dummy outline' on a green lesson; consider adding that. More importantly, the video connects a personal Gmail account (17:46–26:09), sets up a calendar and email briefing, and gives Claude read/edit/delete access to a folder (04:28). Learners copying that with work accounts would be putting internal information into a tool that may not be approved. Green lessons should say: use a personal test folder and no work accounts or Connectors (App Keycards).",
+    "notes": "Video runs 41 minutes, but the lesson says watchMinutes 20. The four timestamps above cover what this lesson needs in about 15 minutes. At 00:42 the presenter says Cowork needs a paid Claude plan (not the free plan) and the desktop app.",
+    "confidence": "high — creator chapter markers plus a full auto-caption transcript; the mismatch is clear from both."
+  },
+  {
+    "lessonId": "c-5-effective-agents",
+    "resourceId": "anthropic-effective-agents",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "liveTitle": "Building effective AI agents",
+    "durationSeconds": null,
+    "source": "transcript",
+    "summary": "Anthropic's December 2024 engineering essay separates 'workflows' (AI steps along a fixed, predefined path) from 'agents' (AI that decides its own steps and tool use). It catalogues five workflow patterns: prompt chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer. Its core advice is to start with the simplest solution, often a single well-prepared prompt, and add complexity only when it clearly improves results.",
+    "watchFor": [
+      "The 'When (and when not) to use agents' section: start simple, often one good prompt is enough.",
+      "The difference between a workflow (fixed steps you set) and an agent (AI picks its own steps).",
+      "The warning that agents cost more and their mistakes can compound, so test them in a safe sandbox first."
+    ],
+    "timestamps": [],
+    "skippable": "The 'When and how to use frameworks' section and Appendix 2 ('Prompt Engineering your Tools') are written for developers and can be skipped.",
+    "alignment": "aligned",
+    "alignmentEvidence": "The article's central rule ('find the simplest solution possible… this might mean not building agentic systems at all') is exactly what the exercise asks learners to apply.",
+    "bridgingLine": null,
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "notes": "This is an article, not a video. I read the full article text, so 'transcript' here means full text. 'Prompt vs. Workflow vs. Agent decision rule' is the site's paraphrase; the article doesn't use that phrase, and it predates Skills, so it never mentions them. The page now opens with a note that 'much of the tooling landscape described in this post has changed since December 2024' and links to Anthropic's newer Managed Agents material. Live page title is 'Building effective AI agents' (resources.json says 'Building Effective Agents'). The text is about 2,700 words, so the 12-minute estimate is fair.",
+    "confidence": "high — full article text read directly."
+  },
+  {
+    "lessonId": "d-1-copilot-apps",
+    "resourceId": "dorrani-copilot-studio-apps",
+    "url": "https://www.youtube.com/watch?v=ClcdJt3U-SY",
+    "liveTitle": "Microsoft Copilot Studio Can Build Apps Now! 🚀",
+    "durationSeconds": 870,
+    "source": "chapters",
+    "summary": "Reza builds an IT software-access request app in Copilot Studio's new Apps experience (public preview). He starts by attaching a mock Excel file and describing the app in plain English. He then connects it to Dataverse tables and the Office 365 Users Connector so records actually save, refines the design by chat, and publishes and shares it with an approval workflow.",
+    "watchFor": [
+      "He starts with a small mock spreadsheet and a clear description; your spec does that groundwork first.",
+      "At first the app only saves data in the browser, so records vanish until a real data source is connected.",
+      "Sharing the app doesn't share the data; people still need permission to the underlying tables."
+    ],
+    "timestamps": [
+      { "label": "App scenario: starting from a mock Excel file", "start": "01:02" },
+      { "label": "Build apps with natural language", "start": "02:51" },
+      { "label": "'Only saved in the browser' until you pick a data source", "start": "04:01" },
+      { "label": "Data access runs as the signed-in user", "start": "08:30" }
+    ],
+    "skippable": "05:52–08:15 walks through Dataverse table names and generated code. It's useful for builders with Dataverse access, but non-technical learners can skim it.",
+    "alignment": "partial",
+    "alignmentEvidence": "The exercise asks learners to write a spec before touching any builder, while the video jumps straight into the builder (though it does start from mock data and a written description at 01:06–02:25).",
+    "bridgingLine": "Reza's first move is handing the builder a small mock spreadsheet and a clear description. The Mini-App Spec helps you prepare both on paper first, so your first build stays small and focused.",
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "notes": "The description says the Apps experience is in Public Preview. It needs Copilot Studio access, which many staff won't have. The 04:01 'browser-only storage' moment is a good real example for the mini-app troubleshooting note.",
+    "confidence": "high — creator chapters plus a full transcript (retrieved via a transcript library after yt-dlp captions hit rate limits)."
+  },
+  {
+    "lessonId": "d-2-lovable-build",
+    "resourceId": "james-nocode-lovable",
+    "url": "https://www.youtube.com/watch?v=Tw_5H6d4PRU",
+    "liveTitle": "Lovable Tutorial for Beginners (2026): Build a Real App with AI",
+    "durationSeconds": 1687,
+    "source": "chapters",
+    "summary": "A beginner walk-through of Lovable covering chat mode (talk it through without changing anything), editing from the preview, version history and drafts, and how credits are used. It then builds a 'Trivia Night Host' app. The app is planned in Plan mode, approved, built with a saved database so a refresh doesn't wipe scores, extended with one feature, security-scanned and published.",
+    "watchFor": [
+      "The build prompt uses Plan mode and says what NOT to build ('no logins'), then he approves the plan.",
+      "Every change is saved in history with a revert button, so a bad edit is easy to undo.",
+      "Before publishing he runs the free deep security scan and reads what it flags about who can see data."
+    ],
+    "timestamps": [
+      { "label": "History and drafts (undoing a bad change)", "start": "09:42" },
+      { "label": "Part 3: build a real app (Plan-mode prompt at 12:38)", "start": "11:52" },
+      { "label": "Add a feature: one clear request, then check it", "start": "19:58" },
+      { "label": "Run a security scan", "start": "22:58" }
+    ],
+    "skippable": "00:41–03:41 (company background and dashboard tour) and 24:34–end (publishing and custom domains) can be skipped for this exercise.",
+    "alignment": "aligned",
+    "alignmentEvidence": "The video builds an app from a short structured plan (12:38) and tests adding and editing records against a saved database, which is what the exercise asks learners to do with their spec and dummy data.",
+    "bridgingLine": null,
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "notes": "Video runs 28 minutes, but the lesson says watchMinutes 18. The credits chapter (10:39) and 'What it all cost' (21:47) are useful context: the whole demo app used about 12 credits.",
+    "confidence": "high — creator chapters plus a full transcript."
+  },
+  {
+    "lessonId": "d-3-cursor-noncoders",
+    "resourceId": "riley-cursor-noncoders",
+    "url": "https://www.youtube.com/watch?v=faezjTHA5SU",
+    "liveTitle": "Complete Guide to Cursor For Non-Coders (Vibe Coding 101)",
+    "durationSeconds": 8897,
+    "source": "chapters",
+    "summary": "A very long (about 2.5 hour) guide by a self-described non-coder that covers four projects in Cursor. The early chapters show the AI creating and editing files and folders, opening a starter template, running it as a local preview (localhost:3000), and restoring from checkpoints. Later chapters cover API keys, reading browser Console errors, GitHub, Vercel deployment and a Firebase database.",
+    "watchFor": [
+      "The file list on the left is just your project folder; the AI can create and move files there.",
+      "Asking the AI to 'run this locally' gives you a private preview link (localhost) to click and test.",
+      "The Restore checkpoint button lets you go back if an AI edit breaks something."
+    ],
+    "timestamps": [
+      { "label": "What is Composer? (AI creates files and folders)", "start": "06:09" },
+      { "label": "Keep AI chat threads small", "start": "10:47" },
+      { "label": "Open a template: folders explained, local preview at 26:37", "start": "23:59" },
+      { "label": "Accept All vs Save All, and restoring checkpoints", "start": "32:10" }
+    ],
+    "skippable": "Everything after 51:03 (landing page, deploy, Firebase, second project) is optional for this lesson. 16:35–23:59 (voice dictation and a fun landing page) can also be skipped.",
+    "alignment": "aligned",
+    "alignmentEvidence": "Between 06:09 and 33:54 the video shows exactly what the exercise asks for: the file and folder panel, a local preview link, and small scoped AI edits with restore points.",
+    "bridgingLine": null,
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "notes": "Big time mismatch: the video is 2h28m but watchMinutes is 20. Learners need the four timestamps above or they will get lost. Uploaded Feb 2025, so Cursor's 'Composer' labels and layout may look different today (not verified against the current app). The 43:20 chapter 'Inspect - Console, In Browser Debugging Hack' (recapped at 51:34) is a closer match to lesson d-7's exercise than d-7's own video.",
+    "confidence": "high — creator chapters plus a full auto-caption transcript for the relevant segments."
+  },
+  {
+    "lessonId": "d-4-git-checkpoints",
+    "resourceId": "kobina-git-12min",
+    "url": "https://www.youtube.com/watch?v=e-wlVS8Atf8",
+    "liveTitle": "Git and GitHub Tutorial for Beginners — Explained Simply in 12 Minutes",
+    "durationSeconds": 704,
+    "source": "chapters",
+    "summary": "A quick visual tour of Git, which takes snapshots of your project so you can rewind, and GitHub, the website that stores those snapshots online. It demonstrates the everyday terminal commands: init, status, add, commit, log, .gitignore, branches, clone, push, pull and pull requests.",
+    "watchFor": [
+      "Git keeps every saved snapshot, so you can rewind to how things looked earlier.",
+      "A 'commit' is a named save point. Write a short message saying what works at that moment.",
+      "Pushing copies your save points to GitHub, so they're safe even if your laptop isn't."
+    ],
+    "timestamps": [
+      { "label": "What is Git? (snapshots and rewinding)", "start": "00:26" },
+      { "label": "git commit: saving snapshots", "start": "03:54" },
+      { "label": "git log: seeing your save history", "start": "04:28" },
+      { "label": "git push: uploading to GitHub", "start": "08:50" }
+    ],
+    "skippable": "05:29–07:41 (branches, switching, merging, deleting branches) and 10:02–10:55 (pull requests) are optional for this exercise.",
+    "alignment": "partial",
+    "alignmentEvidence": "The video teaches commit and push clearly, but only in a terminal. It describes rewinding (01:18) without ever showing a rollback, which is the point of the exercise.",
+    "bridgingLine": "The video types commands in a terminal, but in GitHub Desktop, Cursor or Lovable the same 'commit' is usually a button. The habit that matters is saving a named snapshot before any big AI change.",
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "notes": "Real length is 11:44, which matches watchMinutes 12.",
+    "confidence": "high — creator chapters plus a full auto-caption transcript."
+  },
+  {
+    "lessonId": "d-5-supabase-data",
+    "resourceId": "mikey-supabase-2026",
+    "url": "https://www.youtube.com/watch?v=hVrSGKGU24g",
+    "liveTitle": "Supabase Tutorial for Beginners 2026: How to Use Supabase",
+    "durationSeconds": 1938,
+    "source": "chapters",
+    "summary": "Explains Supabase as a ready-made 'backend' (database, logins, file storage) and builds a small app with tables, sign-up and login, Row Level Security (RLS) and realtime updates. It closes with security advice: the public 'anon' key is safe in the browser, but the 'service role' key must never be exposed, and forgetting RLS is a common mistake.",
+    "watchFor": [
+      "A database table is like a shared spreadsheet that every teammate's app reads from and writes to.",
+      "Row Level Security is the rule that decides which rows each signed-in person may see or change.",
+      "One key is safe in the browser; the 'service role' key is a master key and must stay hidden."
+    ],
+    "timestamps": [
+      { "label": "What is Supabase? Backend as a service", "start": "01:48" },
+      { "label": "Creating tables visually", "start": "07:18" },
+      { "label": "Row Level Security (RLS)", "start": "12:36" },
+      { "label": "API keys and environment variables", "start": "24:29" }
+    ],
+    "skippable": "14:01–21:14 is hands-on JavaScript front-end coding, and 26:41–end covers deployment, performance and scaling; both can be skipped for this decision exercise. There is also a course promotion at about 01:17 (from the transcript).",
+    "alignment": "partial",
+    "alignmentEvidence": "The exercise asks learners to choose between browser storage, Microsoft Lists/Sheets and a database, but the video only covers the database option and never mentions browser storage or Lists.",
+    "bridgingLine": "This video shows what a real shared database involves: tables, logins and access rules. Use that picture to decide whether your app truly needs one, or whether browser storage or a Microsoft List is enough.",
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "notes": "Video runs 32 minutes, but watchMinutes is 16. The four timestamps above cover about 10 minutes of the most relevant material.",
+    "confidence": "high — creator chapters plus a full auto-caption transcript."
+  },
+  {
+    "lessonId": "d-6-vibe-security",
+    "resourceId": "siteground-vibecoding-security",
+    "url": "https://www.youtube.com/watch?v=S5nc1edKyww",
+    "liveTitle": "The vibe coding security checklist every beginner needs",
+    "durationSeconds": 715,
+    "source": "chapters",
+    "summary": "A hosting company's video about four beginner security mistakes in AI-built apps. They are pasting secret keys into the prompt (keep them in an environment-variables panel), a paywall that only lives in the browser (real checks must happen on the server), AI-installed packages that are outdated or fake, and forms that accept code instead of checking input. It ends with a four-step pre-publish checklist and a pitch for the sponsor's hosting.",
+    "watchFor": [
+      "Never paste passwords or keys into the AI chat; use the tool's secrets or environment-variables panel.",
+      "If a check happens only in the visitor's browser, anyone can switch it off; real checks run on the server.",
+      "The four-step checklist at 09:40: scan for keys, try an incognito visit, ask about packages, test a form."
+    ],
+    "timestamps": [
+      { "label": "Mistake #1: pasting secret keys in the prompt", "start": "04:10" },
+      { "label": "Mistake #2: a paywall that isn't a real paywall", "start": "05:47" },
+      { "label": "Your pre-publish security checklist", "start": "09:40" }
+    ],
+    "skippable": "10:38–end is a sponsored pitch for the creator's own hosting, and 03:11–03:43 is a product promotion (from the transcript).",
+    "alignment": "partial",
+    "alignmentEvidence": "The exercise checks for exposed keys, Red/PII data and Row-Level Security, but the video never mentions RLS, PII or the DevTools Network tab. It covers keys (04:10), server-side checks (05:47), packages and form input instead.",
+    "bridgingLine": "The video's checklist covers secret keys and server-side checks. This exercise adds two the video doesn't mention: keep personal data out of the prototype, and confirm database Row-Level Security is on (see lesson 5 at 12:36).",
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "notes": "resources.json says this video covers 'turning on RLS'. It doesn't, so consider editing the 'why' text. For non-technical learners, the video's own tests (View Source at 00:32, incognito visit at 09:48) are gentler than F12 → Network; consider offering them as the first step. Also, the video comes from a hosting company and partly promotes its own builder.",
+    "confidence": "high — creator chapters plus creator-uploaded English captions (full transcript)."
+  },
+  {
+    "lessonId": "d-7-debugging-ai",
+    "resourceId": "ailabs-vibecoding-debug",
+    "url": "https://www.youtube.com/watch?v=2h8WSChA1-o",
+    "liveTitle": "Vibe Coding Debugging: The Only Tutorial You Need for 10X Fast Debugging",
+    "durationSeconds": 568,
+    "source": "chapters",
+    "summary": "Explains that AI-built apps often break because the AI loses track of its own code. It shows Sentry, an error-tracking service, connected to Cursor through Sentry's MCP server (an App Keycard for the AI), so the AI can read full error details and stack traces and fix the bug itself. Most of the runtime is developer setup (SDK, DSN, installing the MCP server).",
+    "watchFor": [
+      "Why AI-built apps break: the AI can forget what it already wrote, so bugs are normal, not your fault.",
+      "The AI fixed the bug once it had the exact error details, not a vague 'it's broken'.",
+      "Sentry and MCP are optional developer tools; copying the error text yourself gives the AI the same clue."
+    ],
+    "timestamps": [
+      { "label": "The risks of vibe coding", "start": "00:00" },
+      { "label": "Error tracking: what a full error record contains", "start": "01:10" },
+      { "label": "Fixing code with AI using the error details", "start": "07:34" }
+    ],
+    "skippable": "02:29–07:34 is developer setup (project creation, SDK and DSN, installing the Sentry MCP server). Non-technical learners can safely skip it.",
+    "alignment": "partial",
+    "alignmentEvidence": "The core idea, giving the AI the exact error details and letting it propose a fix (07:34–08:46), matches the exercise. But the video gets errors through Sentry and MCP, never shows the browser Console, and is aimed at developers.",
+    "bridgingLine": "You don't need Sentry to do this. The lesson is that AI fixes bugs far better with the exact error message, which you can copy from your browser's Console yourself.",
+    "exerciseRewrite": null,
+    "safetyNote": "Error messages can include web addresses, record contents or even keys. Remind learners to glance over the error text and remove anything sensitive before pasting it into a chat tool.",
+    "notes": "resources.json says this video teaches 'how to read browser console errors'. It doesn't. Riley Brown's Cursor video (lesson d-3) has a chapter at 43:20 'Inspect - Console, In Browser Debugging Hack' that matches this exercise directly; consider adding it as a pointer or swapping the resource.",
+    "confidence": "high — creator chapters plus a full auto-caption transcript."
+  },
+  {
+    "lessonId": "d-8-deploy-vercel",
+    "resourceId": "ojay-vercel-deploy",
+    "url": "https://www.youtube.com/watch?v=GfozcfMFPVI",
+    "liveTitle": "How to Deploy a GitHub Project to Vercel (Step-by-Step Tutorial for Beginners)",
+    "durationSeconds": 352,
+    "source": "transcript",
+    "summary": "A short click-through of importing a GitHub repository into Vercel (Create new → Project → Import → Deploy) and opening the live site. It closes with a plain analogy: GitHub stores your code, Vercel shows your site to the world, and Supabase holds the behind-the-scenes data.",
+    "watchFor": [
+      "Your GitHub account has to be connected to Vercel before your projects show up to import.",
+      "Project names must be all lowercase, or the import won't go through.",
+      "The analogy at the end: GitHub is the safe, Vercel is the shop window, Supabase is the back office."
+    ],
+    "timestamps": [
+      { "label": "Start a new project in Vercel (Create new → Projects)", "start": "00:46" },
+      { "label": "Import a repo (names must be lowercase)", "start": "01:53" },
+      { "label": "Deploy and visit the live site", "start": "02:08" },
+      { "label": "How GitHub, Vercel and Supabase fit together", "start": "03:56" }
+    ],
+    "skippable": null,
+    "alignment": "partial",
+    "alignmentEvidence": "The video covers connecting and deploying a repo, but it never shows environment variables or automatic redeploys when you push changes, two of the exercise's three steps.",
+    "bridgingLine": "The video shows the import-and-deploy clicks. For the last two steps, adding settings (environment variables) and checking that a new commit redeploys, follow Vercel's own short guide.",
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "notes": "There are no chapter markers; the timestamps come from the auto-caption transcript. The captions read like an auto-translation (odd phrasing such as 'They click on create new'), so the narration may not be in English. Worth spot-checking before relying on it. yt-dlp reports an upload date of 2026-11-27 and a slightly different title than resources.json ('…Step-by-Step Tutorial for Beginners'). Real length is under 6 minutes, versus watchMinutes 12.",
+    "confidence": "medium — full transcript, but the captions are low quality and possibly machine-translated, with no chapters."
+  },
+  {
+    "lessonId": "d-9-automate-instead",
+    "resourceId": "stratvert-power-automate",
+    "url": "https://www.youtube.com/watch?v=dDO4Y4aDYXw",
+    "liveTitle": "Power Automate Tutorial for Beginners",
+    "durationSeconds": 1043,
+    "source": "chapters",
+    "summary": "A friendly beginner tour of Microsoft Power Automate from 2020. It shows how to build a flow from a template, then automated flows (something happens → an action runs), instant flows (you press a button) and scheduled flows (for example, a recurring email), and briefly covers templates and Connectors.",
+    "watchFor": [
+      "Every flow is the same pattern: a trigger (something happens) followed by one or more actions.",
+      "The three flow types: automated, instant (button press) and scheduled. Which fits your task?",
+      "Connectors (App Keycards) let a flow reach Outlook, Teams or Forms without building an app."
+    ],
+    "timestamps": [
+      { "label": "Create an automated flow from blank", "start": "08:50" },
+      { "label": "Create an instant flow from blank", "start": "10:05" },
+      { "label": "Create a scheduled flow (email action at 13:13)", "start": "12:10" },
+      { "label": "Connectors", "start": "16:29" }
+    ],
+    "skippable": "01:43–03:29 (how to get Power Automate, dated 2020 licensing details) and 14:28–16:00 (UI and business process flows) can be skipped.",
+    "alignment": "partial",
+    "alignmentEvidence": "The video teaches the trigger → action pattern well, but it never compares automation against building a custom app and doesn't mention n8n, which is the decision the exercise asks for.",
+    "bridgingLine": "Kevin's examples (a new video posts a tweet, a timer sends an email) all follow one pattern: something happens, then an action runs. Picture 'form submitted, then email the team' and ask whether that's all your app really needed.",
+    "exerciseRewrite": null,
+    "safetyNote": null,
+    "notes": "Uploaded July 2020. The Power Automate interface has changed a lot since then (it now has a Copilot-assisted designer), and examples like the Twitter connector are dated. Worth looking for a newer replacement video.",
+    "confidence": "high — creator chapters plus a full transcript; medium on how current the interface details are."
+  }
+]

@@ -1,0 +1,38 @@
+Cedar Hollow Parks & Recreation — Monthly Program Metrics
+ANSWER KEY (fictional practice data)
+
+Use this to check your own totals after you clean monthly-program-metrics.csv.
+Try the exercise first, then compare.
+
+THE 5 PLANTED PROBLEMS
+1. Mixed month formats: July–August are written like "Jul 2026", September–October like "2026-09", and November–December like "11/2026". Sorting or grouping by month goes wrong until they match.
+2. Duplicate row: Swim Lessons, Sep 2026 appears twice (spreadsheet rows 16 and 17). Counting both adds 70 registrations, 280 visits and $4,200 that never happened.
+3. Blank cell: Revenue is empty for Adult Pickleball, Oct 2026 (row 24). The correct figure is $1,725 (69 registrations × $25).
+4. Number stored as text: Attendance for Summer Day Camp, Aug 2026 (row 11) is typed as "2,072" with a comma, so Excel may skip it in a SUM.
+5. Missing row: Senior Fitness has no row for Nov 2026 (every other month is present). The real figures were 40 registrations, 240 visits and $800. Ask the program lead rather than letting AI fill it in.
+
+CORRECT TOTALS (after removing the duplicate, filling the blank revenue cell,
+and fixing the text number; the missing November row is still missing)
+  Data rows that should remain: 30
+  Total registrations: 2,045
+  Total attendance (visits): 10,946
+  Total revenue: $121,605
+  Average satisfaction (simple average of the 30 rows): 4.31
+
+IF YOU SKIP THE CLEAN-UP, YOU WILL PROBABLY GET THESE WRONG TOTALS
+  Registrations: 2,115 (duplicate counted twice)
+  Attendance: 9,154 (duplicate counted, text number skipped)
+  Revenue: $124,080 (duplicate counted, blank cell treated as zero)
+
+TOTALS BY PROGRAM (cleaned)
+  Youth Soccer        6 months |  612 registrations |  2042 visits |  $27,540
+  Senior Fitness      5 months |  216 registrations |  1292 visits |   $4,320
+  Swim Lessons        6 months |  449 registrations |  1578 visits |  $26,940
+  Summer Day Camp     2 months |  291 registrations |  4074 visits |  $52,380
+  Community Garden    5 months |  150 registrations |   364 visits |   $2,250
+  Adult Pickleball    6 months |  327 registrations |  1596 visits |   $8,175
+
+WORTH NOTICING
+  - Summer Day Camp only runs in July and August, and Community Garden closes in
+    December. Those gaps are real, not errors. Senior Fitness in November is the error.
+  - A good AI answer points these gaps out and asks, instead of quietly filling them in.

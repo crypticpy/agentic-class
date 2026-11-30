@@ -15,7 +15,7 @@
 
 ### Section 1: Start Here & Access Self-Check
 - Interactive 4-option check (*Base Copilot/ChatGPT* → *Grounded Notebooks* → *Paid Suite/Skills* → *Cowork/Agents*) showing how the playbook works at every tier.
-- Short callout explaining **November 2026 daily fair-use limits** on unlicensed Microsoft 365 Copilot Chat so staff don't mistake fair-use limits for outages.
+- Short callout explaining **November 2026 fair-use limits** on unlicensed Microsoft 365 Copilot Chat so staff don't mistake fair-use limits for outages.
 - Compact **Green / Yellow / Red** work-vs.-home data safety card.
 
 ### Section 2: The 6-Stage AI Project Playbook (with Embedded Feedback Loops)
@@ -33,17 +33,18 @@
 - Mini **Trust Ladder** explaining why plain-text Skills are safer to inspect than live Connectors or Plugins.
 
 ### Section 4: Starter Prompt & `SKILL.md` Inventory
-- Filterable library of the 10 starter assets (6 process/critique skills + 4 deliverable skills) with 1-click **Copy as Prompt** and **Download `SKILL.md`** actions:
+- Filterable library of the 11 starter assets (7 process/critique skills + 4 deliverable skills) with 1-click **Copy as Prompt** and **Download `SKILL.md`** actions:
   1. `project-scaffolder`
   2. `source-connector-auditor`
   3. `strategy-critic`
   4. `design-story-critic`
   5. `ai-council-validator`
   6. `plan-before-build`
-  7. `mini-app-spec`
-  8. `dashboard-kpi-builder`
-  9. `training-sop-packager`
-  10. `event-flyer-brief`
+  7. `skill-packager`
+  8. `mini-app-spec`
+  9. `dashboard-kpi-builder`
+  10. `training-sop-packager`
+  11. `event-flyer-brief`
 
 ### Section 5: Four Everyday Work Recipes
 Interactive cards for **Small Internal App**, **Working Dashboard**, **Training Material**, and **Event Flyer**—each showing:
@@ -57,3 +58,14 @@ Interactive cards for **Small Internal App**, **Working Dashboard**, **Training 
 - Tabbed resource directory by Track (enforcing ≤ 3 featured videos visible per track by default, with expandable full list).
 - Collapsible **"Working in Government or Regulated Orgs?"** panel linking to InnovateUS, Microsoft Copilot for US Gov, AI in City Work, and TX DIR Training.
 - Lightweight feedback box for topic requests supporting both pre-filled `mailto:` email and pre-filled GitHub Issue creation.
+
+## Lesson & Recipe Learning Aids (v1.2)
+- **Audience reminder:** learners are city and office staff, not developers. Lessons, quiz questions and examples describe projects and useful tools in plain words.
+- **Practice pack:** fictional Cedar Hollow Parks & Recreation files in `public/practice/`, listed in `data/practice-files.json`. Sources and generators live in `scripts/practice-src/`.
+- **Worked examples:** `public/examples/<id>.md` (frontmatter: `title`, `intro`, `skill`), loaded at build time and shown behind a "See an example" toggle.
+- **Per lesson (in `data/learning-paths.json`):** `bridgingLine`, `watchFor`, `timestamps` (start the in-place player at that moment), `skipNote`, `safetyNote`, `practiceFileIds`, `exampleId`, and two `selfCheck` questions. The quick check is encouraged but never blocks Mark Complete.
+- **Per path:** a `capstone` final project pointing at a Work Recipe.
+- **Per recipe:** tick-off steps saved in the browser, `troubleshooting` ("When it goes wrong"), practice files and an example.
+- **Renamed tools:** `TOOL_RENAMES` in `data/portal-content.ts` drives the "is now called" labels and the Renamed tools list in the Buzzword Translator.
+- **Progress:** saved in the browser only; learners can copy or print a summary, save progress to a file and restore it. Links such as `#lesson-<id>` and `#path-<id>` open that lesson or path.
+- **Upkeep:** `npm run validate` checks all of the above; `npm run check-links` tests every resource link (`-- --write` stamps `lastVerified`).

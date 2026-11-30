@@ -30,7 +30,7 @@ export function HeaderNav({ onOpenTranslator }: HeaderNavProps) {
             <span className="block font-editorial text-base font-semibold">
               AI at Work Playbook
             </span>
-            <span className="hidden text-[11px] text-[var(--ink-muted)] sm:block">
+            <span className="hidden text-xs text-[var(--ink-muted)] sm:block">
               Plain-English Field Guide
             </span>
           </div>

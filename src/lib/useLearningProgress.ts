@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import type { AccessTierId } from "./types";
 
-const STORAGE_KEY = "agentic-class:progress:v1";
+const STORAGE_KEY = "agentic-class:progress:v2";
+/** Earlier saves are read once and carried forward; the old entry is left untouched. */
+const LEGACY_STORAGE_KEYS = ["agentic-class:progress:v1"];
 
 export interface LearningProgressState {
   selectedTierId: AccessTierId;
@@ -11,6 +13,12 @@ export interface LearningProgressState {
   completedLessonIds: string[];
   watchedResourceIds: string[];
   completedStages: number[];
+  /** Checked recipe steps, keyed by `${recipeId}:${mode}` → step indexes. */
+  recipeStepChecks: Record<string, number[]>;
+  /** Learner's own notes, keyed by lesson id. */
+  lessonNotes: Record<string, string>;
+  /** Chosen option index, keyed by `${lessonId}:${questionIndex}`. */
+  selfCheckAnswers: Record<string, number>;
   lastUpdatedAt: string | null;
 }
 
@@ -20,8 +28,43 @@ const DEFAULT_STATE: LearningProgressState = {
   completedLessonIds: [],
   watchedResourceIds: [],
   completedStages: [],
+  recipeStepChecks: {},
+  lessonNotes: {},
+  selfCheckAnswers: {},
   lastUpdatedAt: null,
 };
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Accepts a save from any version and fills in whatever it is missing. */
+export function normalizeProgress(input: unknown): LearningProgressState {
+  const parsed = isPlainObject(input)
+    ? (input as Partial<LearningProgressState>)
+    : {};
+  return {
+    selectedTierId: parsed.selectedTierId ?? DEFAULT_STATE.selectedTierId,
+    activePathId: parsed.activePathId ?? DEFAULT_STATE.activePathId,
+    completedLessonIds: Array.isArray(parsed.completedLessonIds)
+      ? parsed.completedLessonIds
+      : [],
+    watchedResourceIds: Array.isArray(parsed.watchedResourceIds)
+      ? parsed.watchedResourceIds
+      : [],
+    completedStages: Array.isArray(parsed.completedStages)
+      ? parsed.completedStages
+      : [],
+    recipeStepChecks: isPlainObject(parsed.recipeStepChecks)
+      ? parsed.recipeStepChecks
+      : {},
+    lessonNotes: isPlainObject(parsed.lessonNotes) ? parsed.lessonNotes : {},
+    selfCheckAnswers: isPlainObject(parsed.selfCheckAnswers)
+      ? parsed.selfCheckAnswers
+      : {},
+    lastUpdatedAt: parsed.lastUpdatedAt ?? null,
+  };
+}
 
 export function useLearningProgress() {
   const [state, setState] = useState<LearningProgressState>(DEFAULT_STATE);
@@ -29,23 +72,23 @@ export function useLearningProgress() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      let raw = window.localStorage.getItem(STORAGE_KEY);
+      let fromLegacy = false;
+      if (!raw) {
+        for (const legacyKey of LEGACY_STORAGE_KEYS) {
+          raw = window.localStorage.getItem(legacyKey);
+          if (raw) {
+            fromLegacy = true;
+            break;
+          }
+        }
+      }
       if (raw) {
-        const parsed = JSON.parse(raw) as Partial<LearningProgressState>;
-        setState({
-          selectedTierId: parsed.selectedTierId ?? DEFAULT_STATE.selectedTierId,
-          activePathId: parsed.activePathId ?? DEFAULT_STATE.activePathId,
-          completedLessonIds: Array.isArray(parsed.completedLessonIds)
-            ? parsed.completedLessonIds
-            : [],
-          watchedResourceIds: Array.isArray(parsed.watchedResourceIds)
-            ? parsed.watchedResourceIds
-            : [],
-          completedStages: Array.isArray(parsed.completedStages)
-            ? parsed.completedStages
-            : [],
-          lastUpdatedAt: parsed.lastUpdatedAt ?? null,
-        });
+        const restored = normalizeProgress(JSON.parse(raw));
+        setState(restored);
+        if (fromLegacy) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+        }
       }
     } catch {
       // Ignore storage read errors in restricted browsers
@@ -143,10 +186,69 @@ export function useLearningProgress() {
     [persist]
   );
 
+  const toggleRecipeStep = useCallback(
+    (recipeId: string, mode: "base" | "cowork", stepIndex: number) => {
+      persist((prev) => {
+        const key = `${recipeId}:${mode}`;
+        const current = prev.recipeStepChecks[key] ?? [];
+        const next = current.includes(stepIndex)
+          ? current.filter((n) => n !== stepIndex)
+          : [...current, stepIndex].sort((a, b) => a - b);
+        return {
+          ...prev,
+          recipeStepChecks: { ...prev.recipeStepChecks, [key]: next },
+        };
+      });
+    },
+    [persist]
+  );
+
+  const setLessonNote = useCallback(
+    (lessonId: string, note: string) => {
+      persist((prev) => ({
+        ...prev,
+        lessonNotes: { ...prev.lessonNotes, [lessonId]: note },
+      }));
+    },
+    [persist]
+  );
+
+  const setSelfCheckAnswer = useCallback(
+    (lessonId: string, questionIndex: number, optionIndex: number) => {
+      persist((prev) => ({
+        ...prev,
+        selfCheckAnswers: {
+          ...prev.selfCheckAnswers,
+          [`${lessonId}:${questionIndex}`]: optionIndex,
+        },
+      }));
+    },
+    [persist]
+  );
+
+  /** Replaces everything with a previously saved progress file. Returns false if it isn't one. */
+  const replaceProgress = useCallback((input: unknown): boolean => {
+    if (!isPlainObject(input) || !Array.isArray(input.completedLessonIds)) {
+      return false;
+    }
+    const restored = normalizeProgress(input);
+    setState(restored);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+    } catch {
+      // Ignore storage quota errors
+    }
+    return true;
+  }, []);
+
   const resetProgress = useCallback(() => {
     setState(DEFAULT_STATE);
     try {
       window.localStorage.removeItem(STORAGE_KEY);
+      // Clear older saves too, so a reset doesn't get restored on the next visit
+      for (const legacyKey of LEGACY_STORAGE_KEYS) {
+        window.localStorage.removeItem(legacyKey);
+      }
     } catch {
       // Ignore
     }
@@ -160,6 +262,10 @@ export function useLearningProgress() {
     toggleLesson,
     toggleWatchedResource,
     toggleStage,
+    toggleRecipeStep,
+    setLessonNote,
+    setSelfCheckAnswer,
+    replaceProgress,
     resetProgress,
   };
 }

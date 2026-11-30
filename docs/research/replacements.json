@@ -1,0 +1,219 @@
+{
+  "_meta": {
+    "generatedOn": "2026-11-29",
+    "method": "Candidates found with yt-dlp YouTube search. Metadata (title, channel, duration, upload date, chapters, description) taken from yt-dlp. Transcripts taken from youtube_transcript_api (auto or creator captions). Embeddability checked against the YouTube oEmbed endpoint; every URL below returned HTTP 200. Nobody watched these videos. Every judgement is based on chapters, description and transcript text only. Timestamps are creator chapter markers or caption timestamps, never estimates.",
+    "sponsorshipNote": "Both Gamma picks are sponsored by Gamma; nearly every recent English Gamma tutorial from an established creator is sponsored or uses affiliate links.",
+    "audienceCheck": "Checked again against the coordinator's guidance (learners are office staff, not developers). No pick needed swapping. None of the picks uses a terminal or code editor. The jargon in whyItFits, watchFor, bridgingLine and timestamp labels is now translated in the same sentence."
+  },
+  "b-3-excel-dashboard": {
+    "pick": {
+      "url": "https://www.youtube.com/watch?v=YgcEesCDIkw",
+      "liveTitle": "How to Create an Excel Dashboard with Copilot",
+      "creator": "Kevin Stratvert",
+      "durationSeconds": 385,
+      "publishedDate": "2026-10-29",
+      "embeddable": true,
+      "whyItFits": "A calm step-by-step build of a sales dashboard with KPI cards from one Copilot prompt. Then a whole chapter where Kevin filters the raw data and checks the revenue total on the status bar against the dashboard figure ($41,586 matches).",
+      "source": "chapters",
+      "why": "Builds a Copilot KPI dashboard, then checks the total by hand.",
+      "watchFor": [
+        "Watch the four KPI cards across the top; your exercise asks for 3–5 KPIs like these.",
+        "At 03:04 he filters the raw rows and reads the total off the status bar.",
+        "He uses a personal Microsoft 365 plan, so menus may look slightly different at work."
+      ],
+      "timestamps": [
+        {
+          "label": "Create the dashboard with Copilot",
+          "start": "01:02"
+        },
+        {
+          "label": "Explore sales metrics and charts",
+          "start": "01:55"
+        },
+        {
+          "label": "Verify the dashboard results",
+          "start": "03:04"
+        },
+        {
+          "label": "Add new data and see automatic updates",
+          "start": "05:00"
+        }
+      ],
+      "alignment": "partial",
+      "bridgingLine": "Kevin checks one Copilot total against the raw data; in this exercise you also ask for the formula behind each KPI so you know what you are checking.",
+      "confidence": "high",
+      "confidenceReason": "Creator chapters (including one called 'Verify the dashboard results'), the prompts in the description, and the full transcript all show the manual spot-check. Caveat: at 6:25 it is shorter than the 8–20 min asked for, so lower the lesson's watchMinutes (currently 15) to about 7. The transcript never mentions the KPI formulas being shown."
+    },
+    "runnerUp": {
+      "url": "https://www.youtube.com/watch?v=cr1W1CdO2bw",
+      "liveTitle": "Excel Copilot Edit Mode Builds Full Dashboards Automatically (Formerly Agent Mode)",
+      "creator": "Chris Menard",
+      "durationSeconds": 625,
+      "publishedDate": "2026-02-27",
+      "embeddable": true,
+      "whyItFits": "A corporate trainer has Copilot build a full dashboard from about 2,000 rows, then says 'always trust and verify'. He filters to January and checks revenue and profit on the status bar, points out the SUMIFS formula (a 'sum where these conditions match' formula) Copilot wrote, and checks the row count.",
+      "source": "chapters",
+      "why": "Copilot builds a dashboard; the trainer verifies totals and formulas.",
+      "watchFor": [
+        "At 07:13 he filters one month and compares the status-bar total with the dashboard.",
+        "Notice the SUMIFS formula in the formula bar; ask your AI to show formulas like this.",
+        "The first half covers menus and Office update settings that have since changed; skip ahead."
+      ],
+      "timestamps": [
+        {
+          "label": "Use Chat to analyze a workbook",
+          "start": "02:06"
+        },
+        {
+          "label": "Build a full dashboard with Agent Mode",
+          "start": "06:30"
+        },
+        {
+          "label": "Verify the dashboard results",
+          "start": "07:13"
+        }
+      ],
+      "alignment": "partial",
+      "bridgingLine": "Chris checks Copilot's totals against filtered raw data; you do the same on a smaller scale with your 5 dummy rows and the KPI formulas your AI suggested.",
+      "confidence": "medium",
+      "confidenceReason": "Chapters and full transcript confirm the verification segment (07:13–08:40) and the visible SUMIFS formula. But about 6 of the 10 minutes cover UI (dropdowns, Office update settings, 'Agent Mode', now renamed 'Edit with Copilot') that is already out of date, and it needs a paid Copilot licence."
+    }
+  },
+  "b-2-study-agent": {
+    "pick": null,
+    "runnerUp": null,
+    "note": "No clearly better video found. I searched NotebookLM / Gemini Notebook, Copilot Notebooks, Copilot in Forms, ChatGPT and Claude for 'turn a document into a quiz' content. The results fell into three groups. (1) Established creators (Jeff Su, Stewart Gauld, The Tech Girl, Kevin Stratvert, Pragmatic Works) give the quiz feature 20–90 seconds inside a general tour; Pragmatic Works' Copilot Notebooks tutorial only mentions quizzes, while working with HR documents. (2) Dedicated quiz videos are aimed at teachers and students (Russell Stannard, Integrate This!, Microsoft Education's own Teach-module quiz tools, which need an education tenant). (3) Videos that match the exercise exactly, including checking the answer key against the source (e.g. 'How to Create a NotebookLM Quiz — Check the Answer Key', Nexivo, 2026-11-26; 'How to Study a PDF with NotebookLM (and Check the AI)', InTwoTech, 2026-11-28), come from brand-new channels with fewer than 100 subscribers, so they fail the track-record rule. Recommendation: keep the current video with its bridging line, or use the short official Google Workspace clip below as a supplement and lower watchMinutes.",
+    "nearMisses": [
+      {
+        "url": "https://www.youtube.com/watch?v=udxqq4Ljloc",
+        "liveTitle": "Turn training docs into study guides, flashcards, and quizzes with NotebookLM",
+        "creator": "Google Workspace",
+        "durationSeconds": 153,
+        "publishedDate": "2026-01-22",
+        "embeddable": true,
+        "source": "transcript",
+        "whyNotPicked": "Exactly the right workplace framing (upload onboarding or policy training docs, then Study Guide, Flashcards and Quiz; quiz at 01:28) with a free tool. But it runs only 2.5 minutes, it is the same 'short promo' problem fixed in b-3, and it never checks the answer key against the source."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=q093ES6jTW0",
+        "liveTitle": "NotebookLM  Update -Make Interactive Quizzes, Flashcards & Worksheets",
+        "creator": "Russell Stannard (TTVideos)",
+        "durationSeconds": 720,
+        "publishedDate": "2026-10-17",
+        "embeddable": true,
+        "source": "chapters",
+        "whyNotPicked": "A calm, experienced teacher-trainer, but the video is about classroom language-learning worksheets built from a YouTube video, not workplace documents, and it has no answer-key check."
+      }
+    ]
+  },
+  "d-7-debugging-ai": {
+    "pick": {
+      "url": "https://www.youtube.com/watch?v=eMX7JZytTd0",
+      "liveTitle": "How to Fix ANY Bug in Lovable, Bolt or Replit (And Escape the AI Bug Doom Loop)",
+      "creator": "Build Great Products",
+      "durationSeconds": 777,
+      "publishedDate": "2025-08-14",
+      "embeddable": true,
+      "whyItFits": "Made for non-coders using AI app builders (Lovable, Bolt, Replit). Step 1 asks the AI to 'investigate why this is happening and propose a plan to fix it' before changing anything. Step 2 opens the browser's built-in error log (right-click > Inspect > Console, or F12), repeats the broken action, and pastes the red error lines back into the app builder's chat, one at a time.",
+      "source": "chapters",
+      "why": "Copy the browser's error message; ask AI to investigate first.",
+      "watchFor": [
+        "Ask the AI to investigate and suggest a plan first, not just 'fix it'.",
+        "The Console is the browser's error log: right-click, Inspect, Console, then look for red lines.",
+        "Paste one error at a time so the AI has one clear thing to fix."
+      ],
+      "timestamps": [
+        {
+          "label": "Why AI coding tools get stuck",
+          "start": "01:15"
+        },
+        {
+          "label": "Step 1: Change your prompting approach (investigate, then plan)",
+          "start": "02:03"
+        },
+        {
+          "label": "Step 2: Open the browser's error log (Dev Tools > Console)",
+          "start": "03:44"
+        },
+        {
+          "label": "Step 4: Try again in a fresh chat",
+          "start": "07:15"
+        }
+      ],
+      "alignment": "aligned",
+      "bridgingLine": null,
+      "confidence": "medium",
+      "confidenceReason": "Chapters plus full transcript confirm the Console copy-paste workflow (03:44–06:26) and the 'investigate and propose a plan' prompt, which together match the exercise. Medium rather than high because his demo page has no real error to show, steps 5–6 (moving code to another tool, rebuilding) go beyond the exercise, and the video ends with a pitch for his paid community. The title is louder than the delivery, which reads as calm in the transcript."
+    },
+    "runnerUp": {
+      "url": "https://www.youtube.com/watch?v=hTPkkeQOJ98",
+      "liveTitle": "Stuck in an Error Loop? My Top 5 Debugging Hacks for Vibe Coders",
+      "creator": "Zach Babiarz",
+      "durationSeconds": 395,
+      "publishedDate": "2025-09-05",
+      "embeddable": true,
+      "whyItFits": "A short walkthrough for no-code builders (Lovable, Bolt and similar): go back to an earlier saved version, then open the app in a browser, right-click > Inspect > Console (the browser's error log), click through the broken feature and give what it shows to the AI with a plain description of what went wrong.",
+      "source": "chapters",
+      "why": "Five calm fixes for AI error loops, including console logs.",
+      "watchFor": [
+        "Going back to an earlier saved version is a normal, safe first move when the AI keeps looping.",
+        "At 01:08 he opens the browser's error log (Console) and clicks through the app.",
+        "He pastes a screenshot; copying the exact error text gives the AI even more to go on."
+      ],
+      "timestamps": [
+        {
+          "label": "Restore an earlier version",
+          "start": "00:20"
+        },
+        {
+          "label": "Copy your console log (browser error log)",
+          "start": "01:08"
+        },
+        {
+          "label": "Ask a different AI tool",
+          "start": "02:22"
+        }
+      ],
+      "alignment": "partial",
+      "bridgingLine": "Zach screenshots the browser's error log; in this exercise you copy the exact error text instead and ask the AI what caused it and what the smallest fix is.",
+      "confidence": "medium",
+      "confidenceReason": "Chapters plus full transcript. The core move matches, but the console segment is only about 75 seconds, it uses screenshots rather than copied text, and the channel is smaller (about 8.7k subscribers). He says 'IDE' (the app-building tool) a couple of times without explaining it; otherwise the language is plain."
+    }
+  },
+  "gorbina-gamma-2026": {
+    "pick": {
+      "url": "https://www.youtube.com/watch?v=0FoVX8QcV7w",
+      "liveTitle": "This Is the Best AI Presentation Tool (Gamma 5 Tutorial)",
+      "creator": "Kenny Gunderman",
+      "durationSeconds": 763,
+      "publishedDate": "2026-11-16",
+      "embeddable": true,
+      "whyItFits": "A current (Gamma 5) English start-to-finish tutorial: rough idea, agent asks questions, review the outline, try designs, edit single slides, import notes and restyle an existing PowerPoint, export to PowerPoint. The delivery is calm and steady.",
+      "source": "chapters",
+      "why": "Rough idea to polished Gamma deck, exported to PowerPoint.",
+      "watchFor": null,
+      "timestamps": [],
+      "alignment": "aligned",
+      "bridgingLine": null,
+      "confidence": "high",
+      "confidenceReason": "Chapters plus full transcript; uses the current Gamma 5 interface (Gamma 5 videos first appear in late October 2026). Sponsored by Gamma, which he says at 00:18. His sample topic is web design for developers rather than office work. No code is involved; the tool and his language suit non-coders, even though his example deck is about website design."
+    },
+    "runnerUp": {
+      "url": "https://www.youtube.com/watch?v=Slr6iP5roLU",
+      "liveTitle": "Gamma AI Tutorial: Create Presentations with AI",
+      "creator": "Kevin Stratvert",
+      "durationSeconds": 514,
+      "publishedDate": "2026-07-13",
+      "embeddable": true,
+      "whyItFits": "Shows how to build a Gamma deck from your own documents instead of placeholder text: import a document, draft a source document in Gemini, Claude or Copilot, then revise and present. This suits the training-materials recipe.",
+      "source": "chapters",
+      "why": "Turn your own documents into a polished Gamma presentation.",
+      "watchFor": null,
+      "timestamps": [],
+      "alignment": "aligned",
+      "bridgingLine": null,
+      "confidence": "medium",
+      "confidenceReason": "Chapters plus transcript. Very beginner-friendly, but it predates Gamma 5 (July 2026), so the interface may differ. It is a paid partnership with Gamma, and the chapter on connecting Gamma to Claude or ChatGPT (04:48, 'MCP' = an App Keycard) is more technical than this audience needs."
+    }
+  }
+}

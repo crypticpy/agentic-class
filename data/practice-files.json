@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "id": "facility-booking-policy",
+      "file": "/practice/facility-booking-policy.pdf",
+      "label": "Facility Booking Policy",
+      "kind": "PDF",
+      "description": "A short rental policy with numbered sections, ready to upload and cite."
+    },
+    {
+      "id": "volunteer-handbook-excerpt",
+      "file": "/practice/volunteer-handbook-excerpt.pdf",
+      "label": "Volunteer Handbook Excerpt",
+      "kind": "PDF",
+      "description": "Two pages of sign-up, check-in and incident steps."
+    },
+    {
+      "id": "equipment-checkout-log",
+      "file": "/practice/equipment-checkout-log.csv",
+      "label": "Equipment Checkout Log",
+      "kind": "CSV",
+      "description": "40 rows of a shared sign-out sheet, with the usual inconsistencies."
+    },
+    {
+      "id": "monthly-program-metrics",
+      "file": "/practice/monthly-program-metrics.csv",
+      "label": "Monthly Program Metrics",
+      "kind": "CSV",
+      "description": "Six months of program numbers with 5 planted problems to find."
+    },
+    {
+      "id": "monthly-program-metrics-answer-key",
+      "file": "/practice/monthly-program-metrics-answer-key.txt",
+      "label": "Metrics Answer Key",
+      "kind": "Text",
+      "description": "The correct totals, so you can check your own. Try first, then compare."
+    },
+    {
+      "id": "lunch-and-learn-event-details",
+      "file": "/practice/lunch-and-learn-event-details.txt",
+      "label": "Lunch & Learn Event Details",
+      "kind": "Text",
+      "description": "A colleague's slightly messy notes for an event flyer."
+    },
+    {
+      "id": "prompt-that-worked",
+      "file": "/practice/prompt-that-worked.txt",
+      "label": "A Prompt That Worked",
+      "kind": "Text",
+      "description": "A reused prompt to turn into your first Saved Checklist."
+    }
+  ]
+}

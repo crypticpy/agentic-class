@@ -1,5 +1,6 @@
 "use client";
 
+import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useState } from "react";
 import Image from "next/image";
 import {
@@ -7,11 +8,11 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
-  PlayCircle,
   RefreshCw,
   Sparkles,
   Wrench,
 } from "lucide-react";
+import { ResourceRowMedia } from "./video";
 import { PLAYBOOK_STAGES } from "@data/portal-content";
 import type { ResourceItem } from "@/lib/types";
 
@@ -81,7 +82,9 @@ export function PlaybookSection({
           </div>
 
           <div className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
-            {completedStages.length} of {PLAYBOOK_STAGES.length} stages checked
+            {completedStages.includes(0) ? "Setup done" : "Setup to do"} ·{" "}
+            {completedStages.filter((n) => n > 0).length} of {mainStages.length}{" "}
+            stages checked
           </div>
         </div>
 
@@ -109,6 +112,7 @@ export function PlaybookSection({
         {/* Stage 0 Pre-Flight Pill + Balanced 6-Stage Grid (Fixes 7-card orphan on mobile) */}
         <div
           role="tablist"
+          onKeyDown={onTabListKeyDown}
           aria-label="Playbook stages 0 through 6"
           className="mt-6 space-y-2.5"
         >
@@ -129,7 +133,7 @@ export function PlaybookSection({
             }`}
           >
             <span className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
+              <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
                 Pre-Flight · Stage 0
               </span>
               <span className="text-sm font-semibold text-[var(--ink-primary)]">
@@ -137,7 +141,7 @@ export function PlaybookSection({
               </span>
             </span>
             {completedStages.includes(0) && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--safety-green-ink)]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--safety-green-ink)]">
                 <Check className="h-3 w-3" /> Done
               </span>
             )}
@@ -167,7 +171,7 @@ export function PlaybookSection({
                 >
                   <div className="flex items-center justify-between gap-1">
                     <span
-                      className={`block text-[11px] font-semibold uppercase tracking-wide ${
+                      className={`block text-xs font-semibold uppercase tracking-wide ${
                         isSelected
                           ? "text-[var(--accent-terracotta)]"
                           : "text-[var(--ink-muted)]"
@@ -201,7 +205,8 @@ export function PlaybookSection({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <span className="inline-block rounded-full bg-[var(--bg-warm-tint)] px-3 py-1 text-xs font-semibold text-[var(--accent-terracotta-dark)]">
-                Stage {stage.stage} · {stage.plainTag}
+                {stage.stage === 0 ? "Pre-Flight · Stage 0" : `Stage ${stage.stage}`}{" "}
+                · {stage.plainTag}
               </span>
               <h3 className="mt-2.5 text-2xl font-semibold text-[var(--ink-primary)]">
                 {stage.title}
@@ -274,12 +279,12 @@ export function PlaybookSection({
               {stageResources.length > 0 && (
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                       Watch this stage in action
                     </span>
                     <a
                       href="#library"
-                      className="text-[11px] font-semibold text-[var(--accent-teal-dark)] hover:underline"
+                      className="text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
                     >
                       All paths ↓
                     </a>
@@ -298,7 +303,7 @@ export function PlaybookSection({
                             rel="noopener noreferrer"
                             className="group flex items-start gap-2 text-[var(--ink-primary)] hover:text-[var(--accent-terracotta)]"
                           >
-                            <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)]" />
+                            <ResourceRowMedia resource={res} />
                             <span>
                               <strong className="font-semibold group-hover:underline">
                                 {res.title}
@@ -318,7 +323,7 @@ export function PlaybookSection({
                                 ? `Unmark ${res.title} as watched`
                                 : `Mark ${res.title} as watched`
                             }
-                            className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
                               watched
                                 ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
                                 : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
@@ -377,7 +382,9 @@ export function PlaybookSection({
               ← Previous stage
             </button>
             <span className="text-[var(--ink-muted)]">
-              Stage {stage.stage} of 6
+              {stage.stage === 0
+                ? "Pre-Flight · Setup"
+                : `Stage ${stage.stage} of ${mainStages.length}`}
             </span>
             <button
               type="button"

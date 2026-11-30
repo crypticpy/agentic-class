@@ -1,0 +1,106 @@
+{
+  "mini-app": [
+    {
+      "problem": "Your prototype looks finished, but every record you added disappears when you refresh the page or open it on another computer.",
+      "likelyCause": "The builder saved data only in your browser until a real data source was connected, as Copilot Studio says openly at 04:01 in the lesson video.",
+      "fix": "Ask the builder 'Where is my data stored right now?' and, once you're happy with the design, connect a proper data source such as a Microsoft List, Dataverse table or Lovable Cloud.",
+      "sourceUrl": "https://www.youtube.com/watch?v=ClcdJt3U-SY"
+    },
+    {
+      "problem": "You shared the app link with a teammate, but they see an empty screen or an access error.",
+      "likelyCause": "Sharing the app doesn't share the data behind it, because the app reads data as whoever is signed in and that person has no permission yet.",
+      "fix": "Give teammates access to the underlying list or table as well (or ask your admin to), then test the link while signed in as a second account.",
+      "sourceUrl": "https://www.youtube.com/watch?v=ClcdJt3U-SY"
+    },
+    {
+      "problem": "The builder stops halfway through a change and says you are out of credits.",
+      "likelyCause": "Lovable-style builders charge credits for each build message and pause work when the daily and monthly allowance runs out, until it resets or you top up.",
+      "fix": "Use the free chat or plan mode to think things through first, send one clear change at a time, and save bigger edits for when your allowance resets.",
+      "sourceUrl": "https://docs.lovable.dev/introduction/out-of-credits"
+    },
+    {
+      "problem": "The first build has extra screens, logins or features you never asked for.",
+      "likelyCause": "A short or vague prompt leaves the AI to fill the gaps with common extras, and it doesn't know what you didn't want.",
+      "fix": "Paste your Mini-App Spec with its 'Out of Scope for v1' list, add plain 'do not build' lines such as 'no logins', and approve the plan before it builds.",
+      "sourceUrl": "https://www.youtube.com/watch?v=Tw_5H6d4PRU"
+    }
+  ],
+  "dashboard": [
+    {
+      "problem": "The KPI total the AI gives you doesn't match the total in your spreadsheet.",
+      "likelyCause": "The export often contains subtotal or blank rows, or duplicate IDs, which get counted twice, or the AI used a different date range than you expected.",
+      "fix": "Remove subtotal and blank rows, then check that the row count and a plain SUM on the raw tab match the AI's figure before writing any summary.",
+      "sourceUrl": null
+    },
+    {
+      "problem": "A column of numbers is ignored in a total, or sorts in a strange order.",
+      "likelyCause": "Excel is treating those numbers as text, which Microsoft notes can cause errors in calculations and sorting.",
+      "fix": "Select the column and use Excel's 'Convert to Number' option (or the VALUE function) before asking the AI to calculate anything.",
+      "sourceUrl": "https://support.microsoft.com/en-us/topic/40105f2a-fe79-4477-a171-c5bad0f0a885"
+    },
+    {
+      "problem": "Copilot in Excel is greyed out or says it can't work with your data.",
+      "likelyCause": "Copilot needs the data formatted as an Excel table (or a supported range) in a file saved to OneDrive or SharePoint with AutoSave on.",
+      "fix": "Click inside your data, choose Home > Format as Table, save the file to OneDrive or SharePoint, and try again.",
+      "sourceUrl": "https://support.microsoft.com/article/1604c8eb-57f1-4db1-8363-d53336228c65"
+    },
+    {
+      "problem": "Your free or personal chat tool hits its usage limit halfway through building the dashboard.",
+      "likelyCause": "Free tiers cap how much you can use the strongest model and tools like file uploads and data analysis, then pause until the limit resets.",
+      "fix": "Do the heavy work in your organisation's approved, licensed tool, and keep a running note of the chosen KPIs and formulas so you can pick up in a fresh chat.",
+      "sourceUrl": "https://help.openai.com/en/articles/9275245"
+    }
+  ],
+  "training": [
+    {
+      "problem": "The quick-reference card includes a procedure step that isn't in the official policy.",
+      "likelyCause": "In an open chat the AI fills gaps with steps that sound plausible from general knowledge instead of sticking to your document.",
+      "fix": "Work in a grounded notebook that answers only from your sources, require a section citation for every step, and ask a policy owner to check anything marked [Needs Clarification].",
+      "sourceUrl": "https://support.google.com/notebooklm/answer/16179559?hl=en"
+    },
+    {
+      "problem": "The citations point to the wrong section, or the answer mixes in an older version of the policy.",
+      "likelyCause": "More than one version of the document, or unrelated files, are switched on as sources in the same notebook.",
+      "fix": "Keep only the current approved policy selected as a source, then click a few citations to confirm they land on the right passage.",
+      "sourceUrl": "https://support.google.com/notebooklm/answer/16179559?hl=en"
+    },
+    {
+      "problem": "The AI answers a staff question with 'I can't find that' or gives a thin, vague summary.",
+      "likelyCause": "The answer genuinely isn't in the source, or the PDF is a scanned image the tool can't read as text.",
+      "fix": "Treat 'not in the source' as a useful gap to raise with the policy owner, and replace scanned PDFs with a text-based copy.",
+      "sourceUrl": null
+    },
+    {
+      "problem": "Quiz questions test trivia, like section numbers or jargon, instead of real on-the-job judgment.",
+      "likelyCause": "Without guidance the AI writes questions that are easy to check, not ones about realistic situations.",
+      "fix": "Ask for short workplace scenarios ('A new hire asks you…') and have each answer key cite the policy section that supports it.",
+      "sourceUrl": null
+    }
+  ],
+  "event-flyer": [
+    {
+      "problem": "Words inside the AI-generated image come out misspelled or garbled.",
+      "likelyCause": "Image generators draw lettering as pixels rather than typing it, and OpenAI's own documentation notes the models still struggle with precise text placement and clarity.",
+      "fix": "Ask for an image with no text, then add the headline, date and details as normal editable text in Canva, Designer or Express.",
+      "sourceUrl": "https://platform.openai.com/docs/guides/image-generation"
+    },
+    {
+      "problem": "The flyer says 'Tuesday, March 12' but March 12 is a Wednesday that year.",
+      "likelyCause": "AI tools often pair dates and weekdays incorrectly, especially when you change the date late in the process.",
+      "fix": "Check every date against a real calendar by hand, and re-check after any edit to the date or time.",
+      "sourceUrl": null
+    },
+    {
+      "problem": "The QR code on the printed flyer won't scan, or opens the wrong page.",
+      "likelyCause": "The code was made from an old or mistyped link, or printed too small, and design tools don't check where the link goes.",
+      "fix": "Scan a printed proof at the real size with two different phones, and print the short web address under the code as a backup.",
+      "sourceUrl": null
+    },
+    {
+      "problem": "The text is hard to read: light letters on a busy photo, or tiny print for the key details.",
+      "likelyCause": "AI layouts favour eye-catching visuals over contrast and readable text sizes.",
+      "fix": "Put the text on a solid panel with dark-on-light contrast, keep body text at least 12–14 pt for a letter-size print, and run the Design & Story Critic before printing.",
+      "sourceUrl": null
+    }
+  ]
+}

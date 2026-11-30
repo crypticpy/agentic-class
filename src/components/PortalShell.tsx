@@ -1,14 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import type {
   LearningPath,
+  PracticeFile,
   RecipeItem,
   ResourceItem,
   ResourceTrack,
   SkillAsset,
+  WorkedExample,
 } from "@/lib/types";
+import { PLAYBOOK_STAGES } from "@data/portal-content";
+import { copyText } from "@/lib/clipboard";
+import { buildProgressSummary, summaryToText } from "@/lib/progressSummary";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { HeaderNav } from "./HeaderNav";
 import { HeroSection } from "./HeroSection";
@@ -26,6 +31,8 @@ interface PortalShellProps {
   tracks: ResourceTrack[];
   resources: ResourceItem[];
   recipes: RecipeItem[];
+  practiceFiles: PracticeFile[];
+  examples: WorkedExample[];
 }
 
 export function PortalShell({
@@ -34,10 +41,14 @@ export function PortalShell({
   tracks,
   resources,
   recipes,
+  practiceFiles,
+  examples,
 }: PortalShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [highlightedTerm, setHighlightedTerm] = useState<string | null>(null);
   const [focusedSkillSlug, setFocusedSkillSlug] = useState<string | null>(null);
+  // "<lessonId>@<n>" so asking for the same lesson twice still scrolls to it
+  const [focusLessonId, setFocusLessonId] = useState<string | null>(null);
 
   const {
     state,
@@ -47,8 +58,28 @@ export function PortalShell({
     toggleLesson,
     toggleWatchedResource,
     toggleStage,
+    toggleRecipeStep,
+    setLessonNote,
+    setSelfCheckAnswer,
+    replaceProgress,
     resetProgress,
   } = useLearningProgress();
+
+  const summary = useMemo(
+    () =>
+      buildProgressSummary({
+        progress: state,
+        paths,
+        resources,
+        skills,
+        recipes,
+        stageTitles: PLAYBOOK_STAGES.map((s) => ({
+          stage: s.stage,
+          title: s.title,
+        })),
+      }),
+    [state, paths, resources, skills, recipes]
+  );
 
   const totalLessons = paths.reduce(
     (sum, p) => sum + p.modules.reduce((ms, m) => ms + m.lessons.length, 0),
@@ -57,6 +88,9 @@ export function PortalShell({
   const hasSavedProgress =
     hydrated &&
     (state.completedLessonIds.length > 0 || state.completedStages.length > 0);
+
+  const setupDone = state.completedStages.includes(0);
+  const stagesDone = state.completedStages.filter((n) => n > 0).length;
 
   function openTranslator(term?: string) {
     setHighlightedTerm(term ?? null);
@@ -81,8 +115,85 @@ export function PortalShell({
     }
   }
 
+  function focusLesson(lessonId: string) {
+    const path = paths.find((p) =>
+      p.modules.some((m) => m.lessons.some((l) => l.id === lessonId))
+    );
+    if (!path) return false;
+    if (path.id !== state.activePathId) setActivePathId(path.id);
+    setFocusLessonId(`${lessonId}@${Date.now()}`);
+    return true;
+  }
+
+  /** Takes a returning learner to the first lesson they haven't finished. */
+  function handleResume() {
+    const done = new Set(state.completedLessonIds);
+    const active = paths.find((p) => p.id === state.activePathId) ?? paths[0];
+    const next = active.modules
+      .flatMap((m) => m.lessons)
+      .find((l) => !done.has(l.id));
+    if (next) focusLesson(next.id);
+    else handleJumpToPath(active.id);
+  }
+
+  function handleJumpToRecipe(recipeId: string) {
+    document
+      .getElementById(`recipe-${recipeId}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // Shared links: #lesson-<id> opens that lesson, #path-<id> opens that path
+  useEffect(() => {
+    if (!hydrated) return;
+    function applyHash() {
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      if (hash.startsWith("lesson-")) {
+        focusLesson(hash.slice("lesson-".length));
+      } else if (paths.some((p) => p.id === hash)) {
+        handleJumpToPath(hash);
+      }
+    }
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+    // Runs once progress has loaded; the handlers only read stable data
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated]);
+
+  function handlePrintSummary() {
+    const root = document.documentElement;
+    root.classList.add("print-summary-mode");
+    const cleanup = () => {
+      root.classList.remove("print-summary-mode");
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    window.print();
+  }
+
+  function handleExportProgress() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "ai-at-work-progress.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function handleImportProgress(fileText: string) {
+    try {
+      return replaceProgress(JSON.parse(fileText));
+    } catch {
+      return false;
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+    <>
+    <div className="screen-root min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <HeaderNav onOpenTranslator={openTranslator} />
 
       {/* Subtle Returning-Learner Resume Bar */}
@@ -94,16 +205,16 @@ export function PortalShell({
               <span>
                 Welcome back: <strong>{state.completedLessonIds.length}</strong>{" "}
                 of {totalLessons} guided lessons &amp;{" "}
-                <strong>{state.completedStages.length}</strong> of 7 playbook
-                stages checked off.
+                <strong>{stagesDone}</strong> of 6 playbook stages checked off
+                {setupDone ? " (plus Stage 0 Setup)" : ""}.
               </span>
             </span>
             <button
               type="button"
-              onClick={() => handleJumpToPath(state.activePathId)}
+              onClick={handleResume}
               className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
             >
-              <span>Resume learning path</span>
+              <span>Resume where you left off</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -150,6 +261,10 @@ export function PortalShell({
           onOpenTranslator={openTranslator}
           onJumpToSkill={handleJumpToSkill}
           onJumpToPath={handleJumpToPath}
+          practiceFiles={practiceFiles}
+          examples={examples}
+          recipeStepChecks={state.recipeStepChecks}
+          onToggleRecipeStep={toggleRecipeStep}
         />
 
         <LearningLibrary
@@ -158,11 +273,25 @@ export function PortalShell({
           resources={resources}
           skills={skills}
           activePathId={state.activePathId}
+          recipes={recipes}
+          practiceFiles={practiceFiles}
+          examples={examples}
           completedLessonIds={state.completedLessonIds}
+          lessonNotes={state.lessonNotes}
+          selfCheckAnswers={state.selfCheckAnswers}
+          hasAnyProgress={state.lastUpdatedAt !== null}
+          focusLessonId={focusLessonId}
           onSelectPath={setActivePathId}
           onToggleLesson={toggleLesson}
+          onNoteChange={setLessonNote}
+          onSelfCheckAnswer={setSelfCheckAnswer}
+          onCopySummary={() => copyText(summaryToText(summary))}
+          onPrintSummary={handlePrintSummary}
+          onExportProgress={handleExportProgress}
+          onImportProgress={handleImportProgress}
           onResetProgress={resetProgress}
           onJumpToSkill={handleJumpToSkill}
+          onJumpToRecipe={handleJumpToRecipe}
         />
       </main>
 
@@ -174,7 +303,7 @@ export function PortalShell({
             </p>
             <p className="mt-1">
               Open-standard{" "}
-              <code className="font-mono text-[11px]">SKILL.md</code> bundles ·
+              <code className="font-mono text-xs">SKILL.md</code> bundles ·
               Self-paced guided learning paths · Built for home or office access
             </p>
           </div>
@@ -202,5 +331,20 @@ export function PortalShell({
         highlightedTerm={highlightedTerm}
       />
     </div>
+
+    {/* Only appears on paper, when the learner chooses Print */}
+    <div className="print-summary">
+      <h1 style={{ fontSize: "18pt", fontWeight: 700 }}>
+        Getting Started with AI at Work: my progress
+      </h1>
+      <p>
+        As of {summary.generatedOn} · {summary.totalDone} of{" "}
+        {summary.totalLessons} guided lessons completed
+      </p>
+      <pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", marginTop: "1rem" }}>
+        {summaryToText(summary).split("\n").slice(3).join("\n")}
+      </pre>
+    </div>
+    </>
   );
 }
