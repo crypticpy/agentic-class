@@ -17,7 +17,7 @@ export const RECIPE_STORIES: Record<string, RecipeStoryIntro> = {
     scenario:
       "Your director at Cedar Hollow needs a 5-minute attendance and revenue snapshot for Monday's leadership meeting—not a 15-chart wall. You clean up the export first, talk through who is in the room so AI picks 3–5 focused KPIs with exact Excel formulas, verify one grand total by hand, and polish the executive takeaway.",
     whyThisBeatsPlainChat:
-      "Pasting a raw CSV into plain chat and asking for a dashboard often double-counts subtotal rows or skips text-formatted numbers. Setting up a clean table and asking for verifiable Excel formulas keeps every figure trustworthy.",
+      "Pasting a raw CSV into plain chat and asking for a dashboard often double-counts rows or skips text-formatted numbers. Setting up a clean table and asking for verifiable Excel formulas keeps every figure trustworthy.",
     whyPolishMatters:
       "Running a Polish pass with Strategy Critic lets you read your own dashboard summary through your director's eyes—putting the main decision in the first paragraph and flagging any numbers that need context. You can repeat this pass before any big meeting.",
   },
@@ -39,11 +39,16 @@ export const RECIPE_STORIES: Record<string, RecipeStoryIntro> = {
   },
 };
 
+export interface RecipeMicroStep {
+  action: string;
+  why: string;
+}
+
 export interface RecipeWalkthroughStep {
   stepNumber: number;
   title: string;
   whatThisMeans: string;
-  howToDoIt: string[];
+  howToDoIt: RecipeMicroStep[];
   whatYouShouldSee: string;
   showPracticeFiles?: boolean;
   showSkillPrompt?: boolean;
@@ -59,11 +64,23 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 1,
       title: "Prepare a clean, safe sample of your sheet",
       whatThisMeans:
-        "You do not want to upload a real work spreadsheet full of employee names, emails, or ID numbers into an app builder. A 'clean scrubbed sample' just means 5 to 10 fake rows that keep the same column headers so AI understands your layout.",
+        "You never want to paste real employee names, emails, or ID numbers into an app builder. A 'scrubbed sample' simply means 5 to 10 made-up rows that keep your exact column headers so AI understands the layout safely.",
       howToDoIt: [
-        "Open your tracking spreadsheet (or download our ready-made 40-row Equipment Checkout CSV below so you can practice right away).",
-        "Copy the top header row and 5 to 10 rows into a new blank sheet.",
-        "Replace real names, emails, or account numbers with fake placeholders like 'Alex M.' or 'Item-01', then save as a CSV or copy the rows.",
+        {
+          action:
+            "Open your tracking spreadsheet (or download our ready-made 40-row Cedar Hollow Equipment Checkout CSV below).",
+          why: "Starting from a real column layout gives AI the exact fields your team actually tracks instead of making guesses.",
+        },
+        {
+          action:
+            "Copy the top header row plus 5 to 10 rows into a new blank sheet.",
+          why: "AI only needs a handful of example rows to understand your structure—you never need to upload hundreds of rows.",
+        },
+        {
+          action:
+            "Replace real names, emails, or account numbers with made-up placeholders like 'Alex M.' or 'Item-01', then save or copy the rows.",
+          why: "Scrubbing real details first turns your file into safe sample data you can practice with anywhere without risking privacy.",
+        },
       ],
       whatYouShouldSee:
         "A tiny, safe table with clear column names (like Item, Status, Borrower, Due Date) and zero private work data.",
@@ -75,11 +92,22 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 2,
       title: "Turn your rows into a plain-English app plan",
       whatThisMeans:
-        "If you open an app builder cold and type 'make me a tracker', it guesses wildly and adds logins or extra tabs you never asked for. Running the Mini-App Spec prompt first gives you a clear 1-page blueprint to hand the builder.",
+        "If you open an app tool cold and type 'make me a tracker', it guesses wildly and adds logins or extra tabs you never asked for. Running the Mini-App Spec prompt first gives you a clear 1-page blueprint to hand the tool.",
       howToDoIt: [
-        "Click 'Copy Mini-App Spec Prompt' below.",
-        "Open Microsoft Copilot Chat, ChatGPT, Claude, or Gemini and paste the prompt.",
-        "At the bottom where it says '[Paste your notes...]', paste your 5 to 10 sample rows and add one sentence about who enters data vs. who reviews it.",
+        {
+          action: "Click 'Copy Mini-App Spec Prompt' below.",
+          why: "Our saved checklist asks for screens, fields, and a clear 'Leave out for version 1' list automatically.",
+        },
+        {
+          action:
+            "Open Microsoft Copilot Chat, ChatGPT, Claude, or Gemini and paste the prompt.",
+          why: "Writing the plan in a normal chat keeps things calm and fast before any code gets written.",
+        },
+        {
+          action:
+            "At the bottom where it says '[Paste your notes...]', paste your 5 to 10 sample rows and add one sentence about who enters data vs. who reviews it.",
+          why: "Naming the real people using the tool stops AI from designing a generic screen that misses how your front desk actually works.",
+        },
       ],
       whatYouShouldSee:
         "A short spec listing 3 simple screens, your exact form fields, a 'Leave out for version 1' list, and a ready-to-paste starter prompt at the bottom.",
@@ -91,11 +119,23 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 3,
       title: "Compare with a real example, then build your first prototype",
       whatThisMeans:
-        "You do not need to start in a separate developer tool like Lovable or Replit. Look at our worked example below first, then paste your starter prompt into the browser AI chat tool you already use: Gemini Canvas, Claude Artifacts, ChatGPT, or Microsoft Copilot Studio if IT provides it.",
+        "You do not need to start in a separate developer tool like Lovable or Replit. Look at our worked example first, then paste your starter prompt into the browser AI chat tool you already use: Gemini Canvas, Claude Artifacts, ChatGPT, or Microsoft Copilot Studio if IT provides it.",
       howToDoIt: [
-        "Open the finished sample spec below and check that your version lists clear fields and 3 or fewer screens.",
-        "If you use Copilot Cowork, Claude Cowork, or a personal coding tool, paste the Plan-Before-Build prompt first so the tool asks clarifying questions before creating files.",
-        "Paste your starter build prompt with made-up sample data only into Gemini (turn on Canvas to build right in the main panel), Claude Artifacts, ChatGPT, or Copilot Studio / Power Apps if your agency gives you access. Explore Replit or Lovable on your own later when you want to practice hosting a live link.",
+        {
+          action:
+            "Open the finished sample spec below and check that your version lists clear fields and 3 or fewer screens.",
+          why: "Checking your plan against a finished example catches overgrown scope before you spend time building.",
+        },
+        {
+          action:
+            "If you use Copilot Cowork, Claude Cowork, or a personal coding tool, paste the Plan-Before-Build prompt first so the tool asks clarifying questions before creating files.",
+          why: "Making multi-step tools pause for your approval prevents surprise login pages or unwanted extra folders.",
+        },
+        {
+          action:
+            "Paste your starter build prompt with made-up sample data only into Gemini (turn on Canvas to build right in the main panel), Claude Artifacts, ChatGPT, or Copilot Studio / Power Apps if your agency gives you access. Explore Replit or Lovable on your own later when you want to practice hosting a live link.",
+          why: "Starting in a browser tool you already know lets you test the 3 screens right away with zero setup friction.",
+        },
       ],
       whatYouShouldSee:
         "A clickable 3-screen prototype you can test with made-up entries, without extra login screens you didn't ask for.",
@@ -108,9 +148,21 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       whatThisMeans:
         "Prototypes often look finished before real storage or permissions are hooked up, and centralized City IT usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm zero real staff or resident data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Track 2.",
       howToDoIt: [
-        "Add one made-up item, refresh the browser tab, and check whether your entry stayed saved.",
-        "Confirm zero real employee details, passwords, or confidential records appear anywhere in the prototype.",
-        "If anything broke or disappeared on refresh, expand the 'When it goes wrong' fixes below—and talk with City IT before putting real work records into any app.",
+        {
+          action:
+            "Add one made-up item, refresh the browser tab, and check whether your entry stayed saved.",
+          why: "A 5-second reload test reveals immediately whether entries are saved in browser storage or quietly disappear on refresh.",
+        },
+        {
+          action:
+            "Confirm zero real employee details, passwords, or confidential records appear anywhere in the prototype.",
+          why: "Checking every screen yourself ensures no sensitive work data accidentally slipped in while testing.",
+        },
+        {
+          action:
+            "If anything broke or disappeared on refresh, expand the 'When it goes wrong' fixes below—and talk with City IT before putting real work records into any app.",
+          why: "Knowing common prototype snags saves frustration, and bringing a working visual mock-up to IT starts a much smoother conversation.",
+        },
       ],
       whatYouShouldSee:
         "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT—or to take further on your own in Track 2 (Build an App).",
@@ -123,41 +175,76 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 1,
       title: "Check your export before asking AI for numbers",
       whatThisMeans:
-        "Most dashboard errors happen because the raw CSV has blank lines, subtotal rows mixed into the data, or dates formatted two different ways. Spend two minutes checking your export (or grab our practice CSV with 5 planted issues).",
+        "Most dashboard errors happen because a raw CSV has mixed date formats, duplicate rows, blank cells, numbers stored as text, or missing months. Spend two minutes checking your export (or grab our Cedar Hollow practice CSV with those exact 5 planted issues).",
       howToDoIt: [
-        "Download the Monthly Program Metrics practice CSV below (plus the Answer Key to check yourself later), or open your own non-sensitive export.",
-        "Scan the sheet for 'Total' or subtotal rows (delete them so they don't get double-counted), rows that appear twice, blank cells, numbers stored as text, and months written different ways or missing. Note each one; don't let AI fill gaps by guessing.",
-        "Copy just the column headers and 5 sample rows (with no personal names or IDs) to paste into chat. Using our made-up practice file? Upload or paste the whole sheet.",
+        {
+          action:
+            "Download the Monthly Program Metrics practice CSV below (plus the Answer Key to check yourself later), or open your own non-sensitive export.",
+          why: "Having the Answer Key lets you prove whether you and AI caught every hidden spreadsheet snag.",
+        },
+        {
+          action:
+            "Scan the sheet for duplicate rows, blank cells, numbers stored as text, mixed month formats, or missing months—and remove any subtotal rows in your own exports.",
+          why: "AI can sound completely confident while double-counting a duplicate row or silently skipping text-formatted numbers.",
+        },
+        {
+          action:
+            "Copy just the column headers and 5 sample rows (with no personal names or IDs) to paste into chat. Using our made-up practice file? Upload or paste the whole sheet.",
+          why: "Showing AI the exact column headers lets it write working Excel formulas tailored to your real sheet.",
+        },
       ],
       whatYouShouldSee:
         "One clean table where every row is a single record and every column has one clear header.",
       showPracticeFiles: true,
       quickTip:
-        "Using Excel with Copilot? Click inside your data, pick Home > Format as Table, and save to OneDrive or SharePoint first.",
+        "Using Excel with Copilot? Click inside your data, pick Home > Format as Table (which tells Excel where your data starts and ends), and save to OneDrive or SharePoint first.",
     },
     {
       stepNumber: 2,
       title: "Pick 3 to 5 metrics and get exact formulas",
       whatThisMeans:
-        "A good dashboard answers 3 to 5 clear questions instead of cramming 15 charts onto one page. The Dashboard KPI Builder prompt audits your columns and writes the exact Excel formulas for you to check.",
+        "A good leadership dashboard answers 3 to 5 clear questions instead of cramming 15 charts onto one page. The Dashboard KPI Builder prompt audits your columns and writes exact Excel formulas (like SUMIFS or COUNTIFS) you can inspect.",
       howToDoIt: [
-        "Click 'Copy Dashboard KPI Builder Prompt' below.",
-        "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with your column headers and 5 sample rows.",
-        "Tell the AI who reads this report (for example, 'my director in a 5-minute Monday meeting').",
+        {
+          action: "Click 'Copy Dashboard KPI Builder Prompt' below.",
+          why: "This checklist forces AI to check data quality first and give you transparent Excel formulas instead of black-box numbers.",
+        },
+        {
+          action:
+            "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with your column headers and 5 sample rows.",
+          why: "Working out the KPIs and formulas in chat first keeps the dashboard focused before you touch charts.",
+        },
+        {
+          action:
+            "Tell the AI who reads this report (for example, 'my department director in a 5-minute Monday meeting').",
+          why: "Naming the reader keeps the metrics tied to real decisions instead of decorative vanity numbers.",
+        },
       ],
       whatYouShouldSee:
-        "A short data-cleanup list, 3 to 5 focused KPIs with exact Excel formulas (like SUMIFS or COUNTIFS), and a simple 3-row layout plan.",
+        "A short data-cleanup list, 3 to 5 focused KPIs with exact Excel formulas, and a simple 3-row layout plan.",
       showSkillPrompt: true,
     },
     {
       stepNumber: 3,
       title: "Build the charts and check the totals by hand",
       whatThisMeans:
-        "Never skip manual verification. AI can sound completely confident while summing a text column or missing 10 rows. Build the formulas in Excel and match one grand total against the raw tab before writing any commentary.",
+        "Never skip manual verification. Build the formulas in Excel and match one grand total against the raw tab before writing any leadership commentary.",
       howToDoIt: [
-        "Open our worked KPI example below to see what clean formulas and layout notes look like.",
-        "Paste the formulas into Excel (or let Excel Copilot build the table and charts) and check one plain =SUM() against the raw data tab.",
-        "Once the numbers match, fill in the 4-sentence executive summary and optionally run Strategy Critic so the main takeaway sits in the first paragraph.",
+        {
+          action:
+            "Open our worked KPI example below to see what clean formulas and layout notes look like.",
+          why: "Seeing a clean finished spec makes it easy to spot if AI gave you overly complicated formulas.",
+        },
+        {
+          action:
+            "Paste the formulas into Excel (or let Excel Copilot build the table and charts) and check one plain =SUM() against the raw data tab.",
+          why: "Matching one plain =SUM() by hand catches misread ranges or text columns in 30 seconds.",
+        },
+        {
+          action:
+            "Once the numbers match, fill in the 4-sentence executive summary and optionally run Strategy Critic so the main takeaway sits in the first paragraph.",
+          why: "Busy directors scan the opening two sentences first—putting the bottom line up top makes your report immediately useful.",
+        },
       ],
       whatYouShouldSee:
         "A 1-screen dashboard whose headline numbers match your source sheet to the exact dollar or count.",
@@ -168,11 +255,23 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 4,
       title: "Double-check formulas and common Excel snags",
       whatThisMeans:
-        "Before sending the dashboard out, verify date ranges (make sure partial months are clearly labeled) and check the troubleshooting notes if any column didn't sum properly.",
+        "Before sending the dashboard out, verify date ranges (make sure partial or missing months are clearly labeled) and check the troubleshooting notes if any column didn't sum properly.",
       howToDoIt: [
-        "Confirm the row count and grand totals match your cleaned data: the original export minus any duplicates you removed. For the practice file, compare with the Answer Key.",
-        "Check that no numeric columns were stored as text (use Excel's 'Convert to Number' if a sum looks too low).",
-        "If you'll build this same dashboard next month, save your rules using the Skill Packager.",
+        {
+          action:
+            "Confirm the row count and grand totals match your cleaned data (and compare against the Answer Key if using the practice file).",
+          why: "Checking row count alongside totals confirms no rows were silently dropped or double-counted.",
+        },
+        {
+          action:
+            "Check that no numeric columns were stored as text (use Excel's 'Convert to Number' if a sum looks too low).",
+          why: "Text-formatted numbers look normal to the eye but are quietly ignored by =SUM() formulas.",
+        },
+        {
+          action:
+            "If you will build this same dashboard next month, save your cleanup rules using the Skill Packager.",
+          why: "Saving your rules once turns a 20-minute monthly cleanup into a 2-minute repeatable check.",
+        },
       ],
       whatYouShouldSee:
         "A trustworthy dashboard and short written takeaway you can stand behind in a leadership meeting.",
@@ -185,11 +284,23 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 1,
       title: "Put your approved policy into a grounded notebook",
       whatThisMeans:
-        "Regular open chat pulls from general internet memory and can accidentally invent policy steps. A 'grounded workspace' like Copilot Workspaces (formerly Notebooks) or Gemini Notebook (formerly NotebookLM) locks AI to the exact PDF you upload.",
+        "Regular open chat pulls from general internet memory and can accidentally invent policy steps. A 'grounded workspace' (Copilot Workspaces or Gemini Notebook) locks AI strictly to the PDF you upload and gives clickable citations.",
       howToDoIt: [
-        "Gather the single current, approved version of your SOP or policy PDF (or download our Facility Booking Policy practice PDF below).",
-        "Open Copilot Workspaces (for internal Yellow docs) or Gemini Notebook (for public Green policies) and create a new notebook. On ChatGPT or Claude, create a Project, add the file, and add the instruction 'Answer only from this file and quote the section.'",
-        "Upload only the current policy file (for practice, the Facility Booking Policy) so older versions or other documents don't get mixed in.",
+        {
+          action:
+            "Gather the single current, approved version of your SOP or policy PDF (or download our Cedar Hollow Facility Booking Policy PDF below).",
+          why: "Using one approved file prevents outdated policy rules from mixing into staff training.",
+        },
+        {
+          action:
+            "Open Copilot Workspaces (for internal Yellow docs at work) or Gemini Notebook (for public/fictional Green policies on a personal device). On ChatGPT or Claude, create a Project, add the file, and instruct it: 'Answer only from this file and quote the section.'",
+          why: "Locking AI to your source document ensures every single step can be traced back to official text.",
+        },
+        {
+          action:
+            "Upload only the current policy file so older versions or unrelated handbooks don't get mixed in.",
+          why: "Fewer, cleaner sources yield much sharper citations and fewer contradictions.",
+        },
       ],
       whatYouShouldSee:
         "A dedicated notebook showing your exact source document in the sources panel, ready to answer with section citations.",
@@ -203,9 +314,20 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       whatThisMeans:
         "Instead of asking 'make a training', the Training & SOP Packager prompt forces AI to cite the exact policy section for every step and flag anything unclear as [Needs Clarification] instead of guessing.",
       howToDoIt: [
-        "Click 'Copy Training SOP Packager Prompt' below.",
-        "Paste it into your grounded notebook and add one line about who the training is for (for example, 'new front-desk staff in week one').",
-        "Ask for the 1-page quick-reference card first, then the 5-question scenario quiz.",
+        {
+          action: "Click 'Copy Training SOP Packager Prompt' below.",
+          why: "This checklist builds in mandatory citation rules and gap-flagging so AI cannot invent steps.",
+        },
+        {
+          action:
+            "Paste it into your grounded notebook and add one line about who the training is for (for example, 'new front-desk staff in week one').",
+          why: "Naming the exact audience keeps the tone practical, plain, and focused on real counter decisions.",
+        },
+        {
+          action:
+            "Ask for the 1-page quick-reference card first, then the 5-question scenario quiz.",
+          why: "Building one asset at a time produces tighter, cleaner formatting than asking for everything in one giant reply.",
+        },
       ],
       whatYouShouldSee:
         "A scannable numbered checklist citing real section numbers, plus realistic workplace scenario questions and an answer key.",
@@ -215,11 +337,23 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 3,
       title: "Compare with a worked job aid and trim clutter",
       whatThisMeans:
-        "Look at our sample quick-reference card below to check length and readability. If you're also turning the outline into slides (in PowerPoint or Gamma), run Design & Story Critic to keep one clear idea per slide.",
+        "Look at our sample quick-reference card below to check length and readability. If you're also turning the outline into slides, run Design & Story Critic to keep one clear idea per slide.",
       howToDoIt: [
-        "Open the worked Quick-Reference Card example below and compare formatting and citation style.",
-        "Click 3 to 5 citations in your notebook to verify they point to the right paragraphs in the policy.",
-        "Optional: paste your slide outline into the Design & Story Critic prompt to trim walls of text.",
+        {
+          action:
+            "Open the worked Quick-Reference Card example below and compare formatting and citation style.",
+          why: "Comparing side by side shows immediately whether your card fits cleanly on one scannable page.",
+        },
+        {
+          action:
+            "Click 3 to 5 citation markers in your notebook to verify they point to the right paragraphs in the policy.",
+          why: "Spot-checking citations yourself catches subtle misinterpretations before new staff memorize them.",
+        },
+        {
+          action:
+            "Optional: paste your draft or slide outline into the Design & Story Critic prompt to trim walls of text.",
+          why: "Polishing from a busy reader's perspective cuts clutter so staff can actually scan the card mid-shift.",
+        },
       ],
       whatYouShouldSee:
         "Clean, plain-language handouts that busy staff can actually scan during a real task.",
@@ -232,9 +366,21 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       whatThisMeans:
         "AI drafts the structure in minutes, which gives you time to have the policy owner review the tricky spots instead of writing from scratch.",
       howToDoIt: [
-        "Check every line marked [Needs Clarification] and send those specific questions to the policy owner.",
-        "Confirm no procedural steps were invented outside the official source document.",
-        "Review the troubleshooting tips below if citations looked off or quiz questions felt like trivia.",
+        {
+          action:
+            "Check every line marked [Needs Clarification] and send those specific questions to the policy owner.",
+          why: "Asking 2–3 targeted questions gets a much faster sign-off than emailing a whole policy draft.",
+        },
+        {
+          action:
+            "Confirm no procedural steps were invented outside the official source document.",
+          why: "You remain responsible for accuracy—a 60-second check ensures full policy compliance.",
+        },
+        {
+          action:
+            "Review the troubleshooting tips below if citations looked off or quiz questions felt like trivia.",
+          why: "Simple follow-up prompts turn trivia quizzes into realistic on-the-job judgment checks.",
+        },
       ],
       whatYouShouldSee:
         "An accurate, reviewed training pack ready to share with your team.",
@@ -247,11 +393,23 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 1,
       title: "Write down the 5 fast facts first",
       whatThisMeans:
-        "Design tools make messy posters when the wording isn't decided yet. Spend two minutes writing down the exact Who, What, When, Where, and RSVP action (or download our sample Lunch & Learn notes below).",
+        "Design tools make messy posters when the wording isn't decided yet. Spend two minutes writing down the exact Who, What, When, Where, and RSVP action (or download our Cedar Hollow Lunch & Learn notes below).",
       howToDoIt: [
-        "Jot down: Event name, who it's for, exact date + day of week + time, room or link, and the single action you want people to take.",
-        "Or download our 'Lunch & Learn Event Details' text file below to practice with realistic messy notes.",
-        "Double-check the date on a real calendar right now (for example, confirm Thursday really falls on that date).",
+        {
+          action:
+            "Jot down: Event name, who it's for, exact date + day of week + time, room or link, and the single action you want people to take.",
+          why: "Locking down all 5 facts before designing stops AI from filling gaps with placeholder dates or missing rooms.",
+        },
+        {
+          action:
+            "Or download our 'Lunch & Learn Event Details' text file below to practice with realistic messy notes.",
+          why: "Practicing with Riley's messy email notes mirrors how real event requests actually land in your inbox.",
+        },
+        {
+          action:
+            "Double-check the date on a real calendar right now (confirm the weekday really matches the date).",
+          why: "AI frequently pairs dates and weekdays incorrectly—checking a real calendar once saves an embarrassing reprint.",
+        },
       ],
       whatYouShouldSee:
         "One short block of verified facts with zero guesswork about times, locations, or registration links.",
@@ -261,28 +419,51 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 2,
       title: "Draft 3 headline options and a 3-tier layout brief",
       whatThisMeans:
-        "Instead of typing 'make me a poster' straight into Canva or Designer, the Event Flyer Brief prompt gives you punchy headlines, a clear top-to-bottom visual hierarchy, and a tailored design prompt.",
+        "Instead of typing 'make me a poster' straight into Canva or Designer, the Event Flyer Brief prompt gives you punchy headlines, a clear top-to-bottom visual hierarchy (Hook → Key Details → Call to Action), and a tailored design prompt.",
       howToDoIt: [
-        "Click 'Copy Event Flyer Brief Prompt' below.",
-        "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with your event facts from Step 1.",
-        "Pick the one headline that best fits your audience (benefit-first, direct, or warm).",
+        {
+          action: "Click 'Copy Event Flyer Brief Prompt' below.",
+          why: "The checklist forces short, scannable blocks and generates accessibility alt-text automatically.",
+        },
+        {
+          action:
+            "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with your event facts from Step 1.",
+          why: "Brainstorming headlines in chat takes 30 seconds and gives you choices instead of settling for the first generic title.",
+        },
+        {
+          action:
+            "Pick the one headline that best fits your audience (benefit-first, direct, or warm).",
+          why: "A clear, benefit-first headline is what makes someone actually pause at a break-room bulletin board.",
+        },
       ],
       whatYouShouldSee:
-        "Three short headline options, a clean Top / Middle / Bottom layout plan, a ready-to-paste image/layout prompt, and alt-text for email sharing.",
+        "Three short headline options, a clean Top / Middle / Bottom layout plan, a ready-to-paste design prompt, and alt-text for email sharing.",
       showSkillPrompt: true,
     },
     {
       stepNumber: 3,
       title: "Build the flyer and run the 5-second glance test",
       whatThisMeans:
-        "Take your chosen wording into Canva, Microsoft Designer, Copilot Create, or Adobe Express. Keep generous white space so someone walking past a hallway bulletin board gets the point in five seconds.",
+        "The '5-second glance test' simply means stepping back from your screen for five seconds to see if a busy coworker can immediately spot the What, When, Where, and how to RSVP without squinting.",
       howToDoIt: [
-        "Peek at the finished Flyer Brief example below to see how concise the copy should stay.",
-        "Paste your layout brief into Canva, Microsoft Designer, or Copilot Create and pick the cleanest template. ChatGPT and Gemini can also draw a flyer image; Claude can lay out the text but cannot draw pictures.",
-        "Optional: paste your final draft text into Design & Story Critic to cut extra words.",
+        {
+          action:
+            "Peek at the finished Flyer Brief example below to see how concise the copy should stay.",
+          why: "Seeing how few words belong on a flyer prevents cramming full email paragraphs onto a poster.",
+        },
+        {
+          action:
+            "Paste your layout brief into Canva (on a personal device), Microsoft Designer, or Copilot Create and pick the cleanest template. ChatGPT and Gemini can also draw flyer art; Claude lays out text cleanly but does not draw photos.",
+          why: "Starting from a clean template with pre-written wording makes layout quick and consistent.",
+        },
+        {
+          action:
+            "Optional: paste your final draft text into Design & Story Critic to cut extra words.",
+          why: "A quick Polish pass trims filler so your key details stay large and readable.",
+        },
       ],
       whatYouShouldSee:
-        "An uncluttered 8.5x11 flyer or Teams banner where the headline, date/time, and RSVP link stand out immediately.",
+        "An uncluttered 8.5×11 flyer or Teams banner where the headline, date/time, and RSVP link stand out immediately.",
       showWorkedExample: true,
       showCompanionSkills: true,
     },
@@ -292,9 +473,21 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       whatThisMeans:
         "AI design tools occasionally misspell words inside generated graphics or choose low-contrast pastel text that's hard to print. Run this 60-second check before hitting send.",
       howToDoIt: [
-        "Scan any QR code with your own phone camera and click the short link to verify it works.",
-        "Read every word on the graphic slowly to catch misspelled dates, room numbers, or AI text glitches.",
-        "Check contrast (dark text on a light background prints cleanly even in black and white) and include the alt-text if sending by email.",
+        {
+          action:
+            "Scan any QR code with your own phone camera and click the short link to verify it opens the right page.",
+          why: "Design tools never test whether a QR code actually works—testing it yourself avoids a dead link on printed flyers.",
+        },
+        {
+          action:
+            "Read every word on the graphic slowly to catch misspelled dates, room numbers, or AI text glitches.",
+          why: "Image generators draw letters like shapes and often scramble a digit or weekday.",
+        },
+        {
+          action:
+            "Check contrast (dark text on a light background prints cleanly even in black and white) and include the alt-text if sending by email.",
+          why: "High contrast and alt-text make your flyer accessible to all staff and readable on office printers.",
+        },
       ],
       whatYouShouldSee:
         "A sharp, accessible flyer that prints cleanly and leaves zero confusion about how to attend.",

@@ -359,9 +359,14 @@
                   },
                   {
                     "title": "Check three citations yourself",
-                    "detail": "Click or hover over three of the numbered markers. The source passage opens on the left. Check the bullet says the same thing. Then ask: 'What is the parking fee?'",
+                    "detail": "A citation marker (the little numbered badge like [1] or [2]) links an AI sentence straight back to the exact paragraph in your PDF. Click or hover over three markers to confirm the source passage says the same thing. Then run the 'Missing-Fact Test': ask 'What is the parking fee?' (a detail that is NOT in the PDF) to verify your notebook honestly says it is not found instead of guessing.",
                     "expect": "Each passage matches its bullet. For parking, it says the sources do not cover it, rather than inventing a fee.",
-                    "why": "Clicking three citations yourself—and testing a question whose answer is NOT in the PDF—proves the tool is quoting accurately instead of guessing."
+                    "why": "Clicking three citations yourself—and testing a question whose answer is NOT in the PDF—proves the tool is quoting accurately instead of guessing.",
+                    "visual": {
+                      "src": "/images/grounded-vs-open-chat.webp",
+                      "alt": "Diagram comparing Open Chat (pulls from general internet memory, can guess missing rules) vs. Grounded Notebook (reads only your uploaded PDFs, shows clickable [1] [2] citations, and admits when a fact is not in the document) with the Missing-Fact Test example below.",
+                      "caption": "Open Chat vs. Grounded Notebook: always click 2–3 citation markers and run one 'missing-fact' test before trusting policy answers."
+                    }
                   },
                   {
                     "title": "Save the summary outside the chat",
@@ -600,7 +605,7 @@
                   },
                   {
                     "title": "Write a Restart Note",
-                    "detail": "Paste the prompt below into the same chat. Copy the answer into Word or Notepad and save it as Restart_Note in your project folder, next to Project_Brief.",
+                    "detail": "A Restart Note is a 4-line handoff summary (what we decided, what is done, what is next, and any open questions) saved on your computer so you can pick up the exact same project in a brand-new chat. Paste the prompt below into the same chat, then copy the reply into Word or Notepad and save it as Restart_Note in your project folder next to Project_Brief.",
                     "prompt": "Summarize where we are in 5 short bullets I can paste into a brand-new chat tomorrow: which file we used, what we found, what I checked, and the next step. No names from the file.",
                     "expect": "Five bullets you could read aloud to a colleague and they would know where you left off.",
                     "why": "A 4-line Restart Note captures where you left off so a daily usage limit or browser timeout never wipes out half an hour of thinking."
@@ -988,10 +993,15 @@
                 "steps": [
                   {
                     "title": "Download and open the practice sheet",
-                    "detail": "Download Monthly Program Metrics and the Metrics Answer Key below. Do not open the key yet. Double-click the CSV to open it in Excel, or upload it to Google Sheets with File > Import.",
+                    "detail": "Before asking AI for totals, look over the raw table for the five common spreadsheet traps shown below: (1) mixed date formats, (2) duplicate rows, (3) blank cells, (4) numbers stored as text (which Excel's =SUM() silently skips), and (5) missing months. Download monthly-program-metrics.csv below and open it in Excel or Notepad to glance at the columns and rows before uploading.",
                     "expect": "A sheet with 31 rows of programs, July to December 2026, and columns like Registrations and Revenue ($).",
                     "show": "practiceFiles",
-                    "why": "Glancing at the raw spreadsheet first trains your eye to spot messy formatting before AI ever touches a number."
+                    "why": "Glancing at the raw spreadsheet first trains your eye to spot messy formatting before AI ever touches a number.",
+                    "visual": {
+                      "src": "/images/five-csv-traps.webp",
+                      "alt": "Diagram titled 5 Spreadsheet Traps to Catch First showing mini-spreadsheet cards for 1. Mixed Dates, 2. Duplicate Row, 3. Blank Cell, 4. Text as Number ('420' skipped by SUM()), and 5. Missing Month, with the golden rule to verify one plain =SUM() total by hand.",
+                      "caption": "All five traps are planted inside Cedar Hollow's practice CSV so you can practice catching them safely before working on real department reports."
+                    }
                   },
                   {
                     "title": "Give the AI the whole sheet",
@@ -1278,7 +1288,7 @@
                   },
                   {
                     "title": "Glance-test it, then download",
-                    "detail": "Zoom out until the flyer is small and look for 5 seconds: what, when, how to sign up? Fix anything unclear or pale. Then click Share > Download, choose PDF (Print) and save it to AI Practice.",
+                    "detail": "The '5-second glance test' means stepping back from your screen for five seconds and checking whether a busy coworker walking past a break-room board can immediately spot the What, When, Where, and how to RSVP without squinting. Run that quick check on your flyer, adjust any cramped text, and download it as a PDF.",
                     "expect": "Someone glancing for 5 seconds can say the event, day, time and how to RSVP. A PDF is saved.",
                     "why": "The 5-second glance test checks readability from across a hallway so busy staff spot the What, When, Where, and RSVP right away."
                   }
@@ -1417,7 +1427,7 @@
                   },
                   {
                     "title": "Question any Live recommendation",
-                    "detail": "Answer the AI's two questions in a sentence each. Then read the Recommended Method column. Anything one-off or monthly should say Snapshot. If a source says Live, send the prompt below.",
+                    "detail": "Here is the Trust Ladder rule of thumb (from safest to highest governance): Rung 1 = Plain-text Saved Checklists (Skills); Rung 2 = Clean exported file snapshots; Rung 3 = Live App Keycards (Connectors/MCP); Rung 4 = Autonomous third-party plugins. Answer the AI's two questions in a sentence each, then check the Recommended Method column. Anything one-off or monthly should stay on Rung 2 (Snapshot). If a source says Live, send the pushback prompt below.",
                     "prompt": "For any source you marked Live, explain in two sentences why a fresh export each time would not work. Then tell me the read-only, ask-first setting I should start with.",
                     "expect": "Either the AI switches that source to a snapshot, or it gives a clear reason the data changes too often.",
                     "why": "Pushing back on 'Live' recommendations teaches you to favor safer, simpler exported snapshots whenever data doesn't change hourly."
@@ -1539,7 +1549,7 @@
                   },
                   {
                     "title": "Run the Plan-Before-Build gate with your chosen angle",
-                    "detail": "Pick your favorite angle, then click Copy prompt below and paste it into the same chat (or a new chat with the notes) plus the request below. Press Enter.",
+                    "detail": "A 'Plan-Before-Build gate' is a simple rule you paste into chat telling AI: do NOT draft the final deliverable yet—ask up to 3 clarifying questions and show me a numbered step-by-step plan for my sign-off first. Pick your favorite angle from Step 2, click Copy prompt below, paste it into the chat along with the request below, and press Enter.",
                     "prompt": "The deliverable I want: the wording for a one-page staff flyer and a short announcement email. Treat the notes above as my Project Folder.",
                     "expect": "A short summary of the notes, a numbered plan of 4 to 8 steps, up to 3 questions with suggested answers, and no flyer yet.",
                     "show": "skillPrompt",
@@ -1806,10 +1816,15 @@
                   },
                   {
                     "title": "Run the AI Council on it",
-                    "detail": "Copy the six-line outline from the last reply. Click Copy prompt below and paste it into a new chat. Replace the line in square brackets with your outline, then add: 'Audience: all Parks & Rec staff, many not technical.' Press Enter.",
+                    "detail": "The 4-Role AI Council asks AI to review your draft from four distinct chairs—(1) Strategy Lead (goal & executive clarity), (2) Design Critic (readability & clutter), (3) Skeptic (weak evidence, risks & blind spots), and (4) End-User Advocate (will busy staff actually use this?)—with a mandatory rule that every role must raise at least 2 concrete fixes while YOU stay in the decision chair. Look at the diagram below, copy your 6-line outline, click Copy prompt, paste it into a new chat, and add: 'Audience: all Parks & Rec staff, many not technical.'",
                     "expect": "Four reviewers (Strategy Lead, Design & Clarity Critic, Skeptic, End-User Advocate), each with objections and fixes, then a Top 3 list.",
                     "show": "skillPrompt",
-                    "why": "Running four distinct reviewer roles (Strategy, Design, Skeptic, and End-User) breaks AI out of polite flattery so you see your draft from fresh chairs."
+                    "why": "Running four distinct reviewer roles (Strategy, Design, Skeptic, and End-User) breaks AI out of polite flattery so you see your draft from fresh chairs.",
+                    "visual": {
+                      "src": "/images/ai-council-roles.webp",
+                      "alt": "Diagram titled The 4-Role AI Council showing Strategy Lead, Design Critic, Skeptic, and End-User Advocate pointing inward to YOU in the central Decision Chair (Accept or Reject), with the rule that every reviewer must give at least 2 concrete fixes.",
+                      "caption": "The 4-Role AI Council breaks AI out of polite flattery—and keeps you firmly in the Decision Chair to accept or reject every suggestion."
+                    }
                   },
                   {
                     "title": "Hold each reviewer to two objections",
@@ -2084,7 +2099,7 @@
                   },
                   {
                     "title": "Keep version 1 small",
-                    "detail": "Read the Out of Scope list. Logins, email reminders and approvals belong there. If you see more than 3 screens, or those features in scope, send the prompt below.",
+                    "detail": "'Out of Scope for version 1' is your parking lot for good ideas you are intentionally saving for later so your first prototype actually gets finished. Read the Out of Scope list in AI's reply: logins, email reminders, and manager approvals belong there. If you see more than 3 screens, or those extras inside version 1, send the prompt below.",
                     "prompt": "Cut this to 3 screens at most: a list of what is out, a sign-out and return form, and a loan details page with a Mark returned button. Move everything else to Out of Scope for version 1, and update the starter build prompt to match.",
                     "expect": "Three screens, and an Out of Scope list that includes logins and email reminders.",
                     "why": "Cutting version 1 down to 3 screens (and pushing logins and email reminders out of scope) is the #1 secret to actually finishing your first prototype."
@@ -2744,10 +2759,15 @@
                   },
                   {
                     "title": "Ask the AI to compare three options",
-                    "detail": "Paste the prompt below into any chat, filling in your purpose and answers.",
+                    "detail": "Every small app stores its records in one of three places shown below: (1) Browser storage (saved only on this one laptop—great for solo practice), (2) a shared Microsoft List or Google Sheet (one shared table IT already supports for a small city team), or (3) a shared database like Supabase (powerful for larger apps, but requires sign-ins, Row-Level Security locks, and IT review). Paste the prompt below into any chat with your answers from Step 1.",
                     "prompt": "My small team app: [one-line purpose]. Shared by several people: [yes/no]. Several devices: [yes/no]. Must survive a cleared browser: [yes/no]. Personal details: [yes/no]. Compare browser storage, a Microsoft List or Google Sheet, and a database table like Supabase. Recommend the simplest that fits, in plain English, under 150 words.",
                     "expect": "A recommendation with a reason; for a shared team tracker, often a List or Sheet.",
-                    "why": "Having AI compare browser storage, Microsoft Lists/Sheets, and a database lays out the trade-offs in plain English before you over-build."
+                    "why": "Having AI compare browser storage, Microsoft Lists/Sheets, and a database lays out the trade-offs in plain English before you over-build.",
+                    "visual": {
+                      "src": "/images/where-app-data-lives.webp",
+                      "alt": "Diagram titled Where Does Your App's Data Live? showing three cards from left to right: 1. This Browser Only (Solo Practice), 2. Microsoft List / Sheet (Small City Team — IT already supports), and 3. Shared Database (Larger Multi-User Apps — needs sign-ins, access locks (RLS) and IT review).",
+                      "caption": "Always pick the simplest storage rung that fits who needs to see the records—and talk with City IT before storing any real agency data."
+                    }
                   },
                   {
                     "title": "Weigh what a database brings",
@@ -2863,7 +2883,7 @@
                   },
                   {
                     "title": "Check who can see the records",
-                    "detail": "Check your Lesson 7 storage note. Browser storage only? Write: 'No shared database, so no access rules needed yet.' If you connected a real database, confirm every table has access rules (Row-Level Security) turned on.",
+                    "detail": "Row-Level Security (RLS) is a per-person database lock ensuring signed-in visitors can only view or edit rows they are allowed to see. Check your Lesson 7 storage note: using browser storage only? Write 'No shared database, so no access rules needed yet.' If you connected a real database, confirm every table has Row-Level Security switched on.",
                     "expect": "One clear line on data access: browser only, or database with access rules verified.",
                     "why": "Checking your Lesson 7 storage note against database access rules ensures records cannot be read by people who shouldn't see them."
                   },
@@ -2972,7 +2992,7 @@
                   },
                   {
                     "title": "Open the browser's error log (Console)",
-                    "detail": "Click on your prototype preview, then press Ctrl+Shift+J on Windows (Cmd+Option+J on a Mac). This opens the Console, your browser's error log. Now click your Test error button.",
+                    "detail": "Every web browser has a built-in error log called the Console that records exact behind-the-scenes error messages whenever a button fails—giving AI real evidence instead of guesswork. Click on your prototype preview, press Ctrl+Shift+J on Windows (Cmd+Option+J on a Mac) to open the Console, and click your Test error button.",
                     "expect": "A red line appears in the Console containing 'Practice error: test button clicked'.",
                     "why": "Opening the browser's Console shows you the exact red clue the browser sees, instead of guessing why a screen went blank."
                   },
@@ -3097,7 +3117,7 @@
                   },
                   {
                     "title": "Leave secrets empty and click Deploy (Vercel route)",
-                    "detail": "Leave Environment Variables empty (a browser-storage prototype needs none; if a future personal app ever uses a secret key, it goes here, never in code or chat). Click Deploy and wait a minute or two.",
+                    "detail": "Environment Variables are a host's locked settings drawer for passwords and API keys—kept completely outside your code and chat history so visitors can never read them. For a browser-storage practice prototype, leave Environment Variables empty, click Deploy, and wait a minute or two.",
                     "expect": "A success screen with a live link ending in .vercel.app.",
                     "why": "Leaving secrets empty for a browser-storage prototype reinforces where real secrets belong (environment settings, never in code or chat)."
                   },
@@ -3226,7 +3246,7 @@
                   },
                   {
                     "title": "Sketch the three steps",
-                    "detail": "Draw three boxes: the trigger (form submitted), the action (email the team), and one optional extra (add a row to a List or Sheet). Then look at your Lesson 1 plan: which screens would you no longer need?",
+                    "detail": "Every lightweight automation follows a simple Trigger → Action pattern: a Trigger is the event that kicks things off (like a form being submitted), and an Action is what runs automatically right after (like emailing the front desk or adding a row to a Microsoft List). Draw those three boxes on paper, then check your Lesson 1 plan to see which app screens disappear.",
                     "expect": "Three boxes on paper and a short list of app screens the automation replaces.",
                     "why": "Sketching the three boxes on paper reveals how many app screens disappear when a form + automation handles the workflow."
                   },

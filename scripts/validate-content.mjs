@@ -325,6 +325,10 @@ const editorialImages = [
   "app-safety-gear.webp",
   "who-decides-diagram.webp",
   "project-folder-anatomy.webp",
+  "grounded-vs-open-chat.webp",
+  "five-csv-traps.webp",
+  "ai-council-roles.webp",
+  "where-app-data-lives.webp",
 ];
 for (const img of editorialImages) {
   const imgPath = path.join(root, "public", "images", img);
