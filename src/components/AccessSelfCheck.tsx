@@ -46,7 +46,7 @@ export function AccessSelfCheck({
       id="start-here"
       className="border-t border-[var(--border-subtle)] py-14 sm:py-18"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
             Track 1 · Step 1 of 4 · Start Here

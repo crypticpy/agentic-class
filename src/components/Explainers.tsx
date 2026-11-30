@@ -39,7 +39,7 @@ function Shell({
   return (
     <details
       open={defaultOpen}
-      className={`group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] ${className}`}
+      className={`group overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] ${className}`}
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-[var(--ink-primary)] [&::-webkit-details-marker]:hidden">
         <span>{title}</span>

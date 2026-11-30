@@ -58,15 +58,17 @@ export function RenameLabels({
 export function PracticeFileLinks({
   files,
   className = "",
+  label = "No file handy? Use our practice files (fictional, Green data):",
 }: {
   files: PracticeFile[];
   className?: string;
+  label?: string;
 }) {
   if (files.length === 0) return null;
   return (
     <div className={`text-xs ${className}`}>
       <p className="font-semibold text-[var(--ink-secondary)]">
-        No file handy? Use our practice files (fictional, Green data):
+        {label}
       </p>
       <ul className="mt-1.5 flex flex-wrap gap-2">
         {files.map((file) => {

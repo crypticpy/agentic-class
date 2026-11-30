@@ -36,7 +36,7 @@ export function HomeHub({ data }: HomeHubProps) {
         <>
           {/* Calm Dual-Intent Editorial Hero */}
           <section className="animate-editorial-in pt-10 pb-12 sm:pt-14 sm:pb-16">
-            <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
               <div className="grid items-center gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-6">
                   <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-warm-tint)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
@@ -54,10 +54,10 @@ export function HomeHub({ data }: HomeHubProps) {
                   </p>
 
                   {/* Primary Entry Actions */}
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                     <Link
                       href="/projects?step=recipes"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-terracotta)] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-terracotta-dark)]"
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent-terracotta)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-terracotta-dark)]"
                     >
                       <Hammer className="h-4 w-4" />
                       <span>I want to build something today</span>
@@ -65,7 +65,7 @@ export function HomeHub({ data }: HomeHubProps) {
 
                     <Link
                       href="/projects?step=start"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-3.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                     >
                       <BookOpenCheck className="h-4 w-4 text-[var(--accent-teal)]" />
                       <span>Teach me the process first</span>
@@ -74,13 +74,12 @@ export function HomeHub({ data }: HomeHubProps) {
 
                   <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--ink-muted)]">
                     <span>Works in Copilot, ChatGPT, Claude &amp; Gemini</span>
-                    <span aria-hidden="true">•</span>
                     <button
                       type="button"
                       onClick={() => openTranslator("Skill")}
                       className="inline-flex items-center gap-1 font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
                     >
-                      <span>New to terms like Skills, Git, or Sandboxes?</span>
+                      <span>New to terms like Skills, Connectors, or Save Points?</span>
                       <ArrowDownRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -109,7 +108,7 @@ export function HomeHub({ data }: HomeHubProps) {
 
           {/* Clean 3-Door Chapter Hub */}
           <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/45 py-12 sm:py-16">
-            <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
                   Choose Your Chapter
@@ -180,13 +179,13 @@ export function HomeHub({ data }: HomeHubProps) {
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       Made a Claude Artifact or Gemini Canvas and ready to go
                       further? Learn what it really takes to build, save,
-                      secure, and publish a multi-file app.
+                      check, and publish a small team app.
                     </p>
 
                     <ul className="mt-4 space-y-1.5 text-xs text-[var(--ink-muted)]">
                       <li>1. Artifact vs. Real App (What Changes?)</li>
-                      <li>2. Local Machine vs. Cloud Sessions</li>
-                      <li>3. Git, Virtual Environments &amp; Sandboxes</li>
+                      <li>2. Your Web Browser or Your Own Computer?</li>
+                      <li>3. Save Points, Toolboxes &amp; Practice Rooms</li>
                       <li>
                         4. Interactive Lab: Equipment Sign-Out &amp; Idea Board
                       </li>

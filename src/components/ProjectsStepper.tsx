@@ -91,7 +91,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
         <div>
           {/* Focused Top Stepper Rail with Progress Bar */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
+            <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
@@ -177,7 +177,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
           {stepId === "blocks" && (
             <>
               <BuildingBlocksSection onOpenTranslator={openTranslator} />
-              <div className="mx-auto max-w-5xl px-4 pb-10 sm:px-6">
+              <div className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
                 <NotebookVsProject defaultOpen />
               </div>
             </>
@@ -205,7 +205,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
 
           {/* Click-Forward Screen Navigation Footer */}
           <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-6">
-            <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
               {prevStep ? (
                 <button
                   type="button"

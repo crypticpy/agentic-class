@@ -136,3 +136,43 @@ h3,
     transform: none;
   }
 }
+
+/* ── Polish: calmer type and friendlier touch ───────────────────────────── */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--accent-teal) 22%, transparent);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled):active {
+  transform: translateY(0.5px);
+}
+
+summary {
+  transition: background-color 150ms ease;
+}
+
+summary:hover {
+  background-color: color-mix(in srgb, var(--bg-warm-tint) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    transform: none;
+  }
+}

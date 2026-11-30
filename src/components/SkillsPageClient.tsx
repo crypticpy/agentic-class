@@ -61,7 +61,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
         <div>
           {/* Collapsible Practice Pack Strip right above skills */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <div className="mx-auto max-w-5xl px-4 py-3.5 sm:px-6">
+            <div className="mx-auto max-w-6xl px-4 py-3.5 sm:px-6">
               <button
                 type="button"
                 onClick={() => setShowPracticePack((prev) => !prev)}
@@ -98,7 +98,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
 
           {/* Curated Third-Party Open-Source SKILL.md Directory (Progressive Disclosure) */}
           <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-10">
-            <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6">
               <button
                 type="button"
                 onClick={() => setShowExternalRepos((prev) => !prev)}
@@ -182,7 +182,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
           </section>
 
           <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-6">
-            <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
               <Link
                 href="/projects?step=recipes"
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"

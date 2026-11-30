@@ -173,7 +173,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
           />
 
           <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-6">
-            <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
               <Link
                 href="/build-an-app"
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"

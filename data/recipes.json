@@ -25,7 +25,7 @@
         "dorrani-copilot-studio-apps",
         "james-nocode-lovable"
       ],
-      "safetyCheck": "Never store personal identifiable data (PII), passwords, or confidential records in an external web prototype. Verify access controls and Row-Level Security before sharing any live link.",
+      "safetyCheck": "Never store personal details, passwords, or confidential records in an outside web prototype. Check who can open it and who can see the records before sharing any live link.",
       "troubleshooting": [
         {
           "problem": "Your prototype looks finished, but every record you added disappears when you refresh the page or open it on another computer.",

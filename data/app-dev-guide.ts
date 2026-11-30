@@ -164,7 +164,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
     timeEstimate: "45–60 min with an AI coach",
     replaces: "Shared Excel sheets where people overwrite rows or forget return dates.",
     practiceFileUrl: "/practice/equipment-checkout-log.csv",
-    practiceFileLabel: "Download practice CSV (40 fake rows)",
+    practiceFileLabel: "Download practice sheet (40 made-up rows)",
     workedExampleUrl: "/examples/mini-app-spec.md",
     storageRecommendation:
       "Practice with records saved in this browser, or a small sample file, first; for a real team rollout, ask IT: usually Microsoft Lists or SharePoint, or a secured database they support.",
@@ -189,7 +189,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       },
       {
         path: "node_modules/",
-        label: "Isolated project toolbox",
+        label: "Add-ons folder (hands off)",
         owner: "Auto-Generated (Don't Edit)",
         plainEnglish:
           "The add-ons themselves, downloaded automatically. The folder is large and can be rebuilt on demand, so it is left out of your Save Points and backup.",
@@ -314,7 +314,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       },
       {
         path: "node_modules/",
-        label: "Isolated project toolbox",
+        label: "Add-ons folder (hands off)",
         owner: "Auto-Generated (Don't Edit)",
         plainEnglish:
           "Keeps this app's add-ons completely separate from every other project on your computer.",

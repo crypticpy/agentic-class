@@ -66,7 +66,7 @@ export function SiteFrame({
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/35">
             <nav
               aria-label="Breadcrumb"
-              className="mx-auto flex max-w-5xl flex-wrap items-center gap-1.5 px-4 py-2 text-xs text-[var(--ink-muted)] sm:px-6"
+              className="mx-auto flex max-w-6xl flex-wrap items-center gap-1.5 px-4 py-2 text-xs text-[var(--ink-muted)] sm:px-6"
             >
               {breadcrumbs.map((crumb, idx) => {
                 const isLast = idx === breadcrumbs.length - 1;
@@ -102,7 +102,7 @@ export function SiteFrame({
         {/* Returning-Learner Progress Bar */}
         {hasSavedProgress && (
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]">
-            <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
               <span className="inline-flex items-center gap-2 font-medium text-[var(--accent-teal-dark)]">
                 <GraduationCap className="h-4 w-4 shrink-0" />
                 <span>
@@ -139,7 +139,7 @@ export function SiteFrame({
         <main className="flex-1">{children({ openTranslator })}</main>
 
         <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-10">
-          <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-4 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-6">
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-6">
             <div>
               <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)]">
                 Getting Started with AI at Work

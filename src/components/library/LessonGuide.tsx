@@ -48,7 +48,7 @@ export function LessonGuide({
   }
 
   return (
-    <div className="space-y-4 text-sm leading-relaxed">
+    <div className="max-w-3xl space-y-4 text-sm leading-relaxed">
       <p className="flex items-start gap-2 text-[var(--ink-primary)]">
         <Target className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)]" />
         <span>
@@ -90,7 +90,7 @@ export function LessonGuide({
       <div>
         <p className="flex items-center gap-2 font-semibold text-[var(--ink-primary)]">
           <ListChecks className="h-4 w-4 text-[var(--accent-teal)]" />
-          Step by step
+          The steps
         </p>
         <ol className="mt-2 space-y-3">
           {guide.steps.map((step, index) => {
@@ -159,7 +159,11 @@ export function LessonGuide({
                   )}
 
                   {step.show === "practiceFiles" && (
-                    <PracticeFileLinks files={practiceFiles} className="mt-2" />
+                    <PracticeFileLinks
+                      files={practiceFiles}
+                      className="mt-2"
+                      label="Practice files (fictional, Green data):"
+                    />
                   )}
 
                   {step.show === "example" && example && (

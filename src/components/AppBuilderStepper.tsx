@@ -186,7 +186,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
         <div>
           {/* Focused Top Stepper Rail with Progress Bar */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
+            <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
@@ -274,7 +274,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
           {/* SCREEN 1: Artifact vs. Real App */}
           {stepId === "artifact-vs-app" && (
             <section className="animate-editorial-in py-12 sm:py-16">
-              <div className="mx-auto max-w-5xl px-4 sm:px-6">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
                     Screen 1 of 5 · What Changes
@@ -399,7 +399,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
           {/* SCREEN 2: Local Machine vs. Cloud Sessions + Interactive 2-Click Picker */}
           {stepId === "local-vs-cloud" && (
             <section className="animate-editorial-in py-12 sm:py-16">
-              <div className="mx-auto max-w-5xl px-4 sm:px-6">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
                     Screen 2 of 5 · Where You Build
@@ -565,7 +565,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
           {/* SCREEN 3: Safety Gear (Git, Virtual Environments & Sandboxes) */}
           {stepId === "safety-gear" && (
             <section className="animate-editorial-in py-12 sm:py-16">
-              <div className="mx-auto max-w-5xl px-4 sm:px-6">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div className="max-w-2xl">
                     <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
@@ -658,7 +658,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
           {/* SCREEN 4: Interactive Example App Lab (BOTH Starter Apps + Live Mini-Preview!) */}
           {stepId === "example-apps" && (
             <section className="animate-editorial-in py-12 sm:py-16">
-              <div className="mx-auto max-w-5xl px-4 sm:px-6">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
                     Screen 4 of 5 · Interactive Example App Lab
@@ -745,7 +745,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                           className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                         >
                           <FileCode2 className="h-3.5 w-3.5" />
-                          <span>Sample Spec (.md)</span>
+                          <span>See a sample plan</span>
                         </a>
                       )}
                     </div>
@@ -756,7 +756,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                          Try the finished preview (what src/app/page.tsx draws)
+                          Try the finished preview (what the main screen file draws)
                         </p>
                         <p className="text-xs text-[var(--ink-muted)]">
                           Click the buttons below to see how a tiny v1 app feels
@@ -879,10 +879,12 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                       <FolderOpen className="h-4 w-4 text-[var(--accent-terracotta)]" />
                       <span>
                         1. Click around the Project Folder (what does each file
-                        do?) File names vary by builder, so yours may differ a
-                        little.
+                        do?)
                       </span>
                     </h3>
+                    <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                      File names vary by builder, so yours may differ a little.
+                    </p>
 
                     <div className="mt-3 grid gap-4 lg:grid-cols-12">
                       <div className="space-y-1.5 lg:col-span-5">
@@ -1061,7 +1063,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
           {/* SCREEN 5: Watchable Next-Level App-Builder Videos (With Path D watchFor & skipNote!) */}
           {stepId === "videos" && (
             <section className="animate-editorial-in py-12 sm:py-16">
-              <div className="mx-auto max-w-5xl px-4 sm:px-6">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div className="max-w-2xl">
                     <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
@@ -1171,7 +1173,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
 
           {/* Click-Forward Screen Navigation Footer */}
           <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-6">
-            <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
               {prevStep ? (
                 <button
                   type="button"
