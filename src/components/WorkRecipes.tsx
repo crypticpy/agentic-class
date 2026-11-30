@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -113,10 +113,31 @@ export function WorkRecipes({
     }, 2200);
   }
 
+  // Sync bookmarkable ?step=recipes&recipe=<id> URL parameter
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("recipe");
+    if (requested && recipes.some((r) => r.id === requested)) {
+      setActiveWalkthroughId(requested);
+      setWalkthroughStepIdx(0);
+    }
+  }, [recipes]);
+
   function startWalkthrough(recipeId: string) {
     setActiveWalkthroughId(recipeId);
     setWalkthroughStepIdx(0);
+    const url = new URL(window.location.href);
+    url.searchParams.set("step", "recipes");
+    url.searchParams.set("recipe", recipeId);
+    window.history.replaceState({}, "", url.toString());
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closeWalkthrough() {
+    setActiveWalkthroughId(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("recipe");
+    window.history.replaceState({}, "", url.toString());
   }
 
   // FOCUSED HAND-HOLDING WALKTHROUGH VIEW
@@ -151,7 +172,7 @@ export function WorkRecipes({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
-                onClick={() => setActiveWalkthroughId(null)}
+                onClick={closeWalkthrough}
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
@@ -520,7 +541,7 @@ export function WorkRecipes({
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setActiveWalkthroughId(null)}
+                    onClick={closeWalkthrough}
                     className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
                   >
                     <Check className="h-3.5 w-3.5" />

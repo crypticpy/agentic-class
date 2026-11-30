@@ -590,7 +590,7 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                 <figure className="mt-7 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-sm">
                   <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
                     <Image
-                      src="/images/app-safety-gear.jpg"
+                      src="/images/app-safety-gear.webp"
                       alt="Warm editorial illustration of a bookmarked notebook and pocket watch for Git save points, two separate craft toolboxes for virtual environments, and a bordered craft cutting mat for a safe sandbox."
                       fill
                       className="object-cover"

@@ -90,7 +90,7 @@ export function HomeHub({ data }: HomeHubProps) {
                   <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-sm">
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
                       <Image
-                        src="/images/hero-playbook.jpg"
+                        src="/images/hero-playbook.webp"
                         alt="Warm editorial illustration of scattered desk notes organizing smoothly into a project folder, checklist, dashboard chart, and event flyer."
                         fill
                         priority

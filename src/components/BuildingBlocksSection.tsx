@@ -14,6 +14,7 @@ import {
   FLOW_STEPS,
   TRUST_LADDER,
 } from "@data/portal-content";
+import { ConnectorMatrix } from "./ConnectorMatrix";
 
 interface BuildingBlocksSectionProps {
   onOpenTranslator: (term?: string) => void;
@@ -58,7 +59,7 @@ export function BuildingBlocksSection({
         <figure className="mt-7 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 shadow-sm">
           <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
             <Image
-              src="/images/building-blocks-visual.jpg"
+              src="/images/building-blocks-visual.webp"
               alt="Warm editorial illustration of a wooden clipboard checklist, brass app keycard, modular plug connector, and desk organizer tray reviewed by human hands."
               fill
               className="object-cover"
@@ -216,6 +217,9 @@ export function BuildingBlocksSection({
             ))}
           </div>
         </div>
+
+        {/* Interactive Connector Availability Matrix (Progressive Disclosure) */}
+        <ConnectorMatrix />
 
         {/* Collapsible Technical Deep Dive (Progressive Disclosure) */}
         <div className="mt-5">

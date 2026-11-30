@@ -111,7 +111,7 @@ export function PlaybookSection({
         <figure className="mt-7 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 shadow-sm">
           <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
             <Image
-              src="/images/playbook-journey.jpg"
+              src="/images/playbook-journey.webp"
               alt="Warm editorial pathway connecting six illustrated project stages from folder setup and brainstorming to grounded research, AI Council critique, blueprint sign-off, and finished deliverables."
               fill
               className="object-cover"

@@ -110,7 +110,9 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
   }
 
   function handleJumpToRecipe(recipeId: string) {
-    router.push(`/projects?step=recipes#recipe-${encodeURIComponent(recipeId)}`);
+    router.push(
+      `/projects?step=recipes&recipe=${encodeURIComponent(recipeId)}`
+    );
   }
 
   return (

@@ -248,10 +248,10 @@ for (const res of resourcesJson.resources) {
 
 // 5. Validate editorial images
 for (const img of [
-  "hero-playbook.jpg",
-  "playbook-journey.jpg",
-  "building-blocks-visual.jpg",
-  "app-safety-gear.jpg",
+  "hero-playbook.webp",
+  "playbook-journey.webp",
+  "building-blocks-visual.webp",
+  "app-safety-gear.webp",
 ]) {
   const imgPath = path.join(root, "public", "images", img);
   if (!fs.existsSync(imgPath)) {
