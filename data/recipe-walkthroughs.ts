@@ -9,33 +9,33 @@ export const RECIPE_STORIES: Record<string, RecipeStoryIntro> = {
     scenario:
       "At Cedar Hollow Parks & Recreation, the shared equipment checkout spreadsheet keeps getting overwritten every week. Before opening any app tool, you set the scene with a short sample, brainstorm and lock a 3-screen plan, build a clickable prototype in your primary AI chat tool, and run a quick Polish and Safety check.",
     whyThisBeatsPlainChat:
-      "Typing 'build me a checkout app' in a new chat creates unwanted logins and messy screens. Having a 2-minute scoping conversation first keeps version 1 small, clear, and easy to show leadership or City IT.",
+      "Typing 'build me a checkout app' in a new chat creates unwanted logins and messy screens. Having a 2-minute scoping conversation first keeps version 1 small, clear, and easy to show leadership or your IT team.",
     whyPolishMatters:
       "Reviewing your plan or prototype with the AI Council catches missing fields, confusing button labels, or data-privacy gaps from a front-desk clerk's and IT reviewer's perspective. Repeat this Polish step anytime you want to sharpen a finished draft.",
   },
   dashboard: {
     scenario:
-      "Your director at Cedar Hollow needs a 5-minute attendance and revenue snapshot for Monday's leadership meeting—not a 15-chart wall. You clean up the export first, talk through who is in the room so AI picks 3–5 focused KPIs with exact Excel formulas, verify one grand total by hand, and polish the executive takeaway.",
+      "Your director at Cedar Hollow needs a 5-minute attendance and revenue snapshot for Monday's leadership meeting, not a 15-chart wall. You clean up the export first, talk through who is in the room so AI picks 3–5 focused KPIs with exact Excel formulas, verify one grand total by hand, and polish the executive takeaway.",
     whyThisBeatsPlainChat:
       "Pasting a raw CSV into plain chat and asking for a dashboard often double-counts rows or skips text-formatted numbers. Setting up a clean table and asking for verifiable Excel formulas keeps every figure trustworthy.",
     whyPolishMatters:
-      "Running a Polish pass with Strategy Critic lets you read your own dashboard summary through your director's eyes—putting the main decision in the first paragraph and flagging any numbers that need context. You can repeat this pass before any big meeting.",
+      "Running a Polish pass with Strategy Critic lets you read your own dashboard summary through your director's eyes, putting the main decision in the first paragraph and flagging any numbers that need context. You can repeat this pass before any big meeting.",
   },
   training: {
     scenario:
-      "New front-desk staff at Cedar Hollow need a clear 1-page job aid and realistic practice quiz based on the official Facility Booking Policy—without misquoting a single refund or safety rule. You ground AI in the exact PDF first, build the handout and scenarios, and polish for scannability.",
+      "New front-desk staff at Cedar Hollow need a clear 1-page job aid and realistic practice quiz based on the official Facility Booking Policy, without misquoting a single refund or safety rule. You ground AI in the exact PDF first, build the handout and scenarios, and polish for scannability.",
     whyThisBeatsPlainChat:
-      "Open chat blends your policy with general internet memory and can quietly invent procedures. Locking AI to your exact PDF ensures every step cites a real policy section and flags unclear lines instead of guessing.",
+      "Open chat blends your policy with general internet memory and can invent procedures without warning. Locking AI to your exact PDF ensures every step cites a real policy section and flags unclear lines instead of guessing.",
     whyPolishMatters:
-      "A quick Polish pass with Design & Story Critic trims walls of text so busy front-desk staff can actually scan the sheet while a resident is standing at the counter—and you can repeat the pass when turning the handout into training slides.",
+      "A quick Polish pass with Design & Story Critic trims walls of text so busy front-desk staff can actually scan the sheet while someone is standing at the counter. You can repeat the pass when turning the handout into training slides.",
   },
   "event-flyer": {
     scenario:
-      "A colleague at Cedar Hollow emailed a messy paragraph of notes for an upcoming staff Lunch & Learn and needs a clean 8.5×11 flyer by tomorrow. Instead of opening a design tool cold, you verify the 5 fast facts, brainstorm 3 punchy headline angles with AI, build the layout, and polish for a 5-second hallway glance.",
+      "A colleague at Cedar Hollow emailed a messy paragraph of notes for an upcoming staff Lunch & Learn and needs a clean 8.5×11 flyer by tomorrow. Instead of opening a design tool cold, you verify the 5 fast facts, brainstorm 3 headline angles with AI, build the layout, and polish for a 5-second hallway glance.",
     whyThisBeatsPlainChat:
-      "Asking a design tool cold to 'make a poster' produces crowded text, awkward hierarchy, and misspelled dates. Settling the exact facts and headline wording in a quick chat conversation first makes the visual layout clean immediately.",
+      "Asking a design tool cold to 'make a poster' produces crowded text, awkward hierarchy, and misspelled dates. Settling the exact facts and headline wording in a quick chat conversation first makes the visual layout clean right away.",
     whyPolishMatters:
-      "Polishing your flyer wording with Design & Story Critic helps you see it like someone walking past a break-room bulletin board—cutting extra words so the headline, date, time, and RSVP stand out in five seconds.",
+      "Polishing your flyer wording with Design & Story Critic helps you see it like someone walking past a break-room bulletin board, cutting extra words so the headline, date, time, and RSVP stand out in five seconds.",
   },
 };
 
@@ -74,7 +74,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         {
           action:
             "Copy the top header row plus 5 to 10 rows into a new blank sheet.",
-          why: "AI only needs a handful of example rows to understand your structure—you never need to upload hundreds of rows.",
+          why: "AI only needs a handful of example rows to understand your structure. You never need to upload hundreds of rows.",
         },
         {
           action:
@@ -133,7 +133,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         },
         {
           action:
-            "Paste your starter build prompt with made-up sample data only into Gemini (turn on Canvas to build right in the main panel), Claude Artifacts, ChatGPT, or Copilot Studio / Power Apps if your agency gives you access. Explore Replit or Lovable on your own later when you want to practice hosting a live link.",
+            "Paste your starter build prompt with made-up sample data only into Gemini (turn on Canvas to build right in the main panel), Claude Artifacts, ChatGPT, or Copilot Studio / Power Apps if your workplace gives you access. Explore Replit or Lovable on your own later when you want to practice hosting a live link.",
           why: "Starting in a browser tool you already know lets you test the 3 screens right away with zero setup friction.",
         },
       ],
@@ -146,26 +146,26 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 4,
       title: "Test with sample rows and run the safety check",
       whatThisMeans:
-        "Prototypes often look finished before real storage or permissions are hooked up, and centralized City IT usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm zero real staff or resident data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Part 4 of The Course.",
+        "Prototypes often look finished before real storage or permissions are hooked up, and centralized IT teams usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm no real employee or customer data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Part 4 of The Course.",
       howToDoIt: [
         {
           action:
             "Add one made-up item, refresh the browser tab, and check whether your entry stayed saved.",
-          why: "A 5-second reload test reveals immediately whether entries are saved in browser storage or quietly disappear on refresh.",
+          why: "A 5-second reload test shows right away whether entries are saved in browser storage or disappear on refresh.",
         },
         {
           action:
-            "Confirm zero real employee details, passwords, or confidential records appear anywhere in the prototype.",
+            "Confirm no real employee details, passwords, or confidential records appear anywhere in the prototype.",
           why: "Checking every screen yourself ensures no sensitive work data accidentally slipped in while testing.",
         },
         {
           action:
-            "If anything broke or disappeared on refresh, expand the 'When it goes wrong' fixes below—and talk with City IT before putting real work records into any app.",
+            "If anything broke or disappeared on refresh, expand the 'When it goes wrong' fixes below, and talk with your IT team before putting real work records into any app.",
           why: "Knowing common prototype snags saves frustration, and bringing a working visual mock-up to IT starts a much smoother conversation.",
         },
       ],
       whatYouShouldSee:
-        "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT—or to take further on your own in Part 4 (Build an App).",
+        "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT, or to take further on your own in Part 4 (Build an App).",
       showSafetyAndFixes: true,
     },
   ],
@@ -184,8 +184,8 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         },
         {
           action:
-            "Scan the sheet for duplicate rows, blank cells, numbers stored as text, mixed month formats, or missing months—and remove any subtotal rows in your own exports.",
-          why: "AI can sound completely confident while double-counting a duplicate row or silently skipping text-formatted numbers.",
+            "Scan the sheet for duplicate rows, blank cells, numbers stored as text, mixed month formats, or missing months, and remove any subtotal rows in your own exports.",
+          why: "AI can sound completely confident while double-counting a duplicate row or skipping text-formatted numbers.",
         },
         {
           action:
@@ -243,7 +243,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         {
           action:
             "Once the numbers match, fill in the 4-sentence executive summary and optionally run Strategy Critic so the main takeaway sits in the first paragraph.",
-          why: "Busy directors scan the opening two sentences first—putting the bottom line up top makes your report immediately useful.",
+          why: "Busy directors scan the opening two sentences first. Putting the bottom line up top makes your report useful right away.",
         },
       ],
       whatYouShouldSee:
@@ -265,7 +265,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         {
           action:
             "Check that no numeric columns were stored as text (use Excel's 'Convert to Number' if a sum looks too low).",
-          why: "Text-formatted numbers look normal to the eye but are quietly ignored by =SUM() formulas.",
+          why: "Text-formatted numbers look normal to the eye, yet =SUM() formulas can skip them without warning.",
         },
         {
           action:
@@ -374,7 +374,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         {
           action:
             "Confirm no procedural steps were invented outside the official source document.",
-          why: "You remain responsible for accuracy—a 60-second check ensures full policy compliance.",
+          why: "You remain responsible for accuracy. A 60-second check ensures full policy compliance.",
         },
         {
           action:
@@ -408,7 +408,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         {
           action:
             "Double-check the date on a real calendar right now (confirm the weekday really matches the date).",
-          why: "AI frequently pairs dates and weekdays incorrectly—checking a real calendar once saves an embarrassing reprint.",
+          why: "AI frequently pairs dates and weekdays incorrectly. Checking a real calendar once saves an embarrassing reprint.",
         },
       ],
       whatYouShouldSee:
@@ -476,7 +476,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         {
           action:
             "Scan any QR code with your own phone camera and click the short link to verify it opens the right page.",
-          why: "Design tools never test whether a QR code actually works—testing it yourself avoids a dead link on printed flyers.",
+          why: "Design tools never test whether a QR code actually works. Testing it yourself avoids a dead link on printed flyers.",
         },
         {
           action:

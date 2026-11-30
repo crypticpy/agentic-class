@@ -201,13 +201,13 @@ export function WhereYouBuildScreen() {
         </p>
       </div>
 
-      {/* Plain-English progression banner — no fake branching picker */}
+      {/* Plain-English progression banner */}
       <div className="rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/75 px-5 py-3.5 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-sm">
         <strong className="font-semibold text-[var(--accent-teal-dark)]">
           Everyone follows the same screens next:
         </strong>{" "}
         Start with <strong>Stage 1</strong> below (the AI chat you already use).
-        Stages 2 and 3 are optional add-ons—you&apos;ll see where they fit
+        Stages 2 and 3 are optional add-ons, and you&apos;ll see where they fit
         around Screen 4.7 if you ever want to publish a personal practice link.
       </div>
 
@@ -294,7 +294,7 @@ export function WhereYouBuildScreen() {
         })}
       </div>
 
-      {/* Working with Centralized City IT Callout */}
+      {/* Working with Centralized IT Callout */}
       <div className="rounded-2xl border border-[#e3cca1] bg-[var(--bg-amber-tint)]/75 p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--accent-terracotta)] shadow-xs">
@@ -302,15 +302,15 @@ export function WhereYouBuildScreen() {
           </span>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-              City Government Reality Check
+              Workplace IT Reality Check
             </p>
             <h3 className="mt-0.5 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
-              Working with Centralized City IT: What to Expect
+              Working with Centralized IT: What to Expect
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
               Building small apps on your own is a great way to learn and
-              sharpen your ideas—just set realistic expectations about what can
-              become an official city tool.
+              sharpen your ideas, as long as you set realistic expectations
+              about what can become an official workplace tool.
             </p>
           </div>
         </div>
@@ -355,8 +355,8 @@ export function VersionControlGearScreen({
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
             As soon as you move past a single chat preview, a handful of terms
             will come up in every tutorial and IT conversation. Here is what
-            they mean in plain English—followed right below by a short
-            look around a real app folder.
+            they mean in plain English, followed right below by a short look
+            around a real app folder.
           </p>
         </div>
         <button
@@ -396,7 +396,7 @@ export function VersionControlGearScreen({
               <div className="mt-3.5 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--ink-primary)]">
                 <p className="leading-relaxed">
                   <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
-                    For city staff:
+                    For office teams:
                   </strong>{" "}
                   {concept.cityContext}
                 </p>
@@ -603,7 +603,7 @@ export function StarterAppLabScreen({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                Live preview — click a button to see how a small first version
+                Live preview: click a button to see how a small first version
                 feels
               </p>
               <p className="text-xs text-[var(--ink-muted)]">
@@ -728,7 +728,7 @@ export function StarterAppLabScreen({
             <span>What sits inside this app&apos;s project folder</span>
           </h4>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            You never have to write code by hand—you write the plain-English
+            You never have to write code by hand. You write the plain-English
             brief and supply sample data, and AI maintains the rest. (Exact file
             names vary by builder.)
           </p>
@@ -767,7 +767,7 @@ export function StarterAppLabScreen({
               How you&apos;ll build your own version next
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
-              Click <strong>Next</strong> below to keep moving in order—Screens{" "}
+              Click <strong>Next</strong> below to keep moving in order. Screens{" "}
               <strong>4.4 through 4.10</strong> walk you step by step through
               folders, your 1-page app plan, building your first prototype, save
               points, data storage, and the safety check.{" "}

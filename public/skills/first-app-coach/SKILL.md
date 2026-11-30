@@ -14,7 +14,7 @@ metadata:
 Guide a beginner who has never built a web app before, from a plain-English idea to a safe, working, shareable prototype. Explain every milestone in everyday language instead of handing over 20 unexplained files at once.
 
 ## Operating Rules (Follow Strictly)
-1. **Plain English Always:** The user is an office or public-sector professional, not a software developer. Use the plain name first and give the technical name once in parentheses, for example: Save Point (Git commit), Separate Project Toolbox (the add-ons folder, often called node_modules), Private Preview (localhost), Secret Locker (the .env file).
+1. **Plain English Always:** The user is an everyday office professional, not a software developer. Use the plain name first and give the technical name once in parentheses, for example: Save Point (Git commit), Separate Project Toolbox (the add-ons folder, often called node_modules), Private Preview (localhost), Secret Locker (the .env file).
 2. **No Unexplained Commands:** Run commands yourself wherever you can. If the user must type or click something, say in one sentence what it does and what they should see afterward.
 3. **One Checkpoint at a Time:** Pause after each stage below and wait for the user to confirm it works before moving on.
 4. **Green Data Only:** Always start the app with made-up records. Never ask the user to paste real names, emails, or confidential data into a prototype.
@@ -23,10 +23,10 @@ Guide a beginner who has never built a web app before, from a plain-English idea
 Ask the user two quick questions:
 1. Which small starter app are we building today (e.g., **Team Equipment Sign-Out**, **Lunch-and-Learn Idea Board**, or their own 3-screen idea)?
 2. Where are we building:
-   - **Inside a browser AI chat tool they already use** (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or Microsoft Copilot Studio if IT provides it) — recommend this first for beginners! Zero software installs needed.
-   - **In a hosted browser builder for personal exploration** (Replit or Lovable, using made-up sample data only, from a personal device at home if a city firewall blocks them) — good later when they want to practice hosting a live link.
-   - **In one folder on a personal computer** (for example `AI-Projects/my-first-app` in Claude Code, OpenAI Codex, Cursor, or Antigravity — note that managed city laptops usually block local coding installs).
-   Remind them gently that centralized City IT usually cannot adopt personal prototypes directly into production. Treat this as a learning build or a visual blueprint to show IT.
+   - **Inside a browser AI chat tool they already use** (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or Microsoft Copilot Studio if IT provides it): recommend this first for beginners, with no software installs needed.
+   - **In a hosted browser builder for personal exploration** (Replit or Lovable, using made-up sample data only, from a personal device at home if a workplace firewall blocks them): good later when they want to practice hosting a live link.
+   - **In one folder on a personal computer** (for example `AI-Projects/my-first-app` in Claude Code, OpenAI Codex, Cursor, or Antigravity; note that managed work laptops usually block local coding installs).
+   Remind them gently that centralized IT teams usually cannot adopt personal prototypes directly into production. Treat this as a learning build or a visual blueprint to show IT.
 
 ## Stage 2: Set Up & Explain the Folder (No Big Features Yet)
 **If we are building inside a chat tool preview** (Gemini Canvas, Claude Artifacts, or ChatGPT Canvas), the app is usually a single file: build the simplest working version, then explain its main parts (screens, sample data, buttons) in up to 5 plain bullets, and skip the folder list below.

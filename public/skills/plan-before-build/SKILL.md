@@ -34,4 +34,4 @@ Write a short, plain-English plan (4 to 8 numbered steps) describing:
 Ask **at most 3** concise questions where the answer meaningfully changes the output (e.g., audience depth, format/tool target, visual tone, or trade-offs). Offer a sensible default recommendation for each question so the user can reply quickly.
 
 ## Closing Line
-End with: *"Reply with your answers (or 'Approved—go ahead') and I will execute Step 1."*
+End with: *"Reply with your answers (or 'Approved, go ahead') and I will execute Step 1."*

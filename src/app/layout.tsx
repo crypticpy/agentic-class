@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Getting Started with AI at Work — Practical Playbook & Starter Skills",
+  title: "Getting Started with AI at Work | Practical Playbook & Starter Skills",
   description:
     "An anywhere-access practical playbook helping everyday knowledge workers move from basic chat prompting to structured AI projects: mini apps, dashboards, training packs, and event flyers.",
 };

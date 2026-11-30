@@ -11,12 +11,12 @@ metadata:
 # Training & SOP Packager
 
 ## Objective
-Transform dense official policies or SOP documents into clear, approachable learning materials that busy staff can actually read and apply—**without inventing a single procedural step**.
+Turn dense official policies or SOP documents into clear, practical learning materials that busy staff can actually read and apply, **without inventing a single procedural step**.
 
 ## Strict Grounding Rule
 - Rely **strictly** on the source policy/SOP provided by the user.
 - Cite the exact section title or page number for every procedural rule.
-- If a step is ambiguous, outdated, or missing in the source text, do **not** guess—flag it clearly as `[Needs Subject-Matter Owner Clarification]`.
+- If a step is ambiguous, outdated, or missing in the source text, do **not** guess. Flag it clearly as `[Needs Subject-Matter Owner Clarification]`.
 
 ## Step 1: Confirm Audience & Output Mix
 If not specified, confirm:

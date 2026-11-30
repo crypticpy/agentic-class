@@ -46,7 +46,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
     title: "Part 1: Start Safely & Everyday Foundations",
     legacyPathId: "path-foundations",
     summary:
-      "Check your setup & data safety, learn Chat vs. Workflow vs. Agent, organize a Project Folder, and ground AI in real city policies.",
+      "Check your setup and data safety, learn Chat vs. Workflow vs. Agent, organize a Project Folder, and ground AI in official policies.",
     screens: [
       {
         id: "setup-safety",
@@ -101,8 +101,8 @@ export const COURSE_PARTS: CoursePartDef[] = [
   {
     id: "part-2",
     number: 2,
-    shortLabel: "Part 2 · Everyday City Work",
-    title: "Part 2: Everyday City Work — Docs, Dashboards & Flyers",
+    shortLabel: "Part 2 · Everyday Office Work",
+    title: "Part 2: Everyday Office Work (Docs, Dashboards & Flyers)",
     legacyPathId: "path-docs-dashboards",
     summary:
       "Prep Cedar Hollow's leadership briefing and front-desk rollout: a cited 1-page job aid, scenario quiz, verified KPI dashboard, reusable data checks, and 5-second flyer.",
@@ -156,7 +156,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
     title: "Part 3: Building Blocks, Multi-Step Workflows & Polishing",
     legacyPathId: "path-cowork-skills",
     summary:
-      "Learn Skills, Connectors and MCP, and the Trust Ladder first—then steer a real multi-step workflow, package a reusable SKILL.md, and polish with the 4-Role AI Council. Every exercise works in a free chat tool; Cowork is optional.",
+      "Learn Skills, Connectors and MCP, and the Trust Ladder first. Then steer a real multi-step workflow, package a reusable SKILL.md, and polish with the 4-Role AI Council. Every exercise works in a free chat tool; Cowork is optional.",
     screens: [
       {
         id: "building-blocks",
@@ -215,13 +215,13 @@ export const COURSE_PARTS: CoursePartDef[] = [
     title: "Part 4: Build Your First Real App",
     legacyPathId: "path-next-level-app",
     summary:
-      "Start inside Gemini, Claude, or ChatGPT, understand City IT realities and version control (Git, GitHub, Azure DevOps), explore two live starter apps, and optionally practice hosting.",
+      "Start inside Gemini, Claude, or ChatGPT, understand workplace IT realities and version control (Git, GitHub, Azure DevOps), preview two starter apps, and optionally practice hosting.",
     screens: [
       {
         id: "artifact-vs-app",
         partId: "part-4",
         shortLabel: "4.1 Artifact vs. App",
-        title: "Artifact vs. Real App — What Changes?",
+        title: "Artifact vs. Real App: What Changes?",
         kind: "app-artifact-vs-app",
         progressStepKey: "artifact-vs-app",
       },
@@ -229,7 +229,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
         id: "local-vs-cloud",
         partId: "part-4",
         shortLabel: "4.2 Where You Build",
-        title: "Where You Build & City IT Reality",
+        title: "Where You Build & Workplace IT Reality",
         kind: "app-where-you-build",
         progressStepKey: "local-vs-cloud",
       },
@@ -303,7 +303,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
         id: "d-7-debugging-ai",
         partId: "part-4",
         shortLabel: "4.11 Fix Errors",
-        title: "Fix Errors Calmly (Browser Console)",
+        title: "Fix Errors Step by Step (Browser Console)",
         kind: "lesson",
         lessonId: "d-7-debugging-ai",
       },
@@ -311,7 +311,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
         id: "d-8-deploy-vercel",
         partId: "part-4",
         shortLabel: "4.12 Practice Hosting",
-        title: "Publish a Personal Practice Link & City IT Hosting",
+        title: "Publish a Personal Practice Link & Workplace IT Hosting",
         kind: "lesson",
         lessonId: "d-8-deploy-vercel",
       },

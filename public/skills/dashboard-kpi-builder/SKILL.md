@@ -11,7 +11,7 @@ metadata:
 # Dashboard & KPI Builder
 
 ## Objective
-Guide the user from a raw CSV or Excel export to a clear, trustworthy dashboard anchored on **3 to 5 decision-ready KPIs**—enforcing formula verification before any storytelling or summary text is written.
+Guide the user from a raw CSV or Excel export to a clear, trustworthy dashboard anchored on **3 to 5 decision-ready KPIs**, enforcing formula verification before any summary text is written.
 
 ## Step 1: Data Readiness Audit (Do Before Calculating)
 Inspect the provided headers and sample rows (never ask for unredacted PII) and flag:
@@ -24,7 +24,7 @@ For each KPI, output a structured card:
 - **KPI Name & Plain-English Question It Answers**
 - **Exact Formula / Calculation Logic** (e.g., Excel `SUMIFS`, `COUNTIFS`, `AVERAGEIFS`, or ratio definition)
 - **Target / Benchmark** (or `[TBD by owner]`)
-- **Best Visual Type** (KPI card, trend line, horizontal bar, or stacked bar—avoid cluttered 3D charts or overloaded pie charts)
+- **Best Visual Type** (KPI card, trend line, horizontal bar, or stacked bar; avoid cluttered 3D charts or overloaded pie charts)
 
 ## Step 3: Layout Blueprint (1-Screen Scannability)
 Organize the dashboard into 3 calm tiers:

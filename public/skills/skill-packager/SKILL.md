@@ -11,7 +11,7 @@ metadata:
 # Skill Packager (Turn a Winning Workflow into a Reusable SKILL.md)
 
 ## Objective
-Capture what actually worked during your project—your best questions, formatting rules, and error checks—and package them into a portable, plain-English `SKILL.md` file following the open `agentskills.io` standard.
+Capture what actually worked during your project (your best questions, formatting rules, and error checks) and package it into a portable, plain-English `SKILL.md` file following the open `agentskills.io` standard.
 
 ## Step 1: Review What Worked
 Ask the user to paste (or review from the current conversation):

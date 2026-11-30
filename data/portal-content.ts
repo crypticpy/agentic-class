@@ -123,11 +123,11 @@ export const ACCESS_TIERS: AccessTier[] = [
     tierLabel: "Setup B · Basic / $20 mo",
     title: "Basic Work License or $20/mo Entry Subscription",
     examples: "Work-provided Microsoft 365 Copilot, ChatGPT Plus ($20/mo), Claude Pro ($20/mo), or Google AI Pro ($20/mo)",
-    plainEnglish: "Your everyday paid plan with Projects/Workspaces, higher upload limits, and Office or Docs helpers—built on the same core habits.",
+    plainEnglish: "Your everyday paid plan with Projects/Workspaces, higher upload limits, and Office or Docs helpers, built on the same core habits.",
     whatWorksHere: [
       "Use Projects, Workspaces, or Gemini Notebook to keep policies and drafts grounded in one folder.",
       "Starter Skills highlight Copy as Prompt first, with 1-click SKILL.md downloads ready whenever your tool supports uploads.",
-      "Work-provided Microsoft 365 Copilot covers internal Yellow city documents inside your agency's security boundary."
+      "Work-provided Microsoft 365 Copilot covers internal Yellow work documents inside your organization's security boundary."
     ],
     recommendedStart: "Having a paid plan gives you nicer workspaces, not a shortcut past the foundations. Review Data Safety below, then click Next.",
     recommendedPathId: "path-foundations",
@@ -159,13 +159,13 @@ export const ACCESS_TIERS: AccessTier[] = [
     tierLabel: "Setup D · Builder Tools",
     title: "Already Using Coding & App Tools",
     examples: "Claude Code, Copilot Cowork / Studio, OpenAI Codex, Cursor, Replit, or Lovable",
-    plainEnglish: "You are already experimenting with coding agents or browser app builders—this course gives you the structure, safety checks, and City IT habits to use them calmly.",
+    plainEnglish: "You are already experimenting with coding agents or browser app builders. This course gives you the structure, safety checks, and IT habits to use them well.",
     whatWorksHere: [
       "Starter Skills highlight Download SKILL.md first so you can drop checklists straight into your workspace.",
       "Part 1–3 build the exact Project Brief, Plan-Before-Build, and AI Council habits that keep coding tools on track.",
-      "Part 4 dives deep into Version Control (Git, GitHub, Azure DevOps), centralized City IT realities, and starter app labs."
+      "Part 4 covers Version Control (Git, GitHub, Azure DevOps), centralized IT realities, and starter app previews."
     ],
-    recommendedStart: "Review Data Safety below and move through Parts 1–4 in order—or jump straight to Part 4 anytime using the Part bar at the top.",
+    recommendedStart: "Review Data Safety below and move through Parts 1–4 in order, or jump straight to Part 4 anytime using the Part bar at the top.",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "cowork",
@@ -177,7 +177,7 @@ export const ACCESS_TIERS: AccessTier[] = [
 export const SAFETY_ZONES: SafetyZone[] = [
   {
     level: "green",
-    label: "Green — Safe Anywhere",
+    label: "Green: Safe Anywhere",
     subtitle: "Work or personal AI tools",
     examples: [
       "Public webpages, published policies, blank templates, made-up sample numbers",
@@ -187,7 +187,7 @@ export const SAFETY_ZONES: SafetyZone[] = [
   },
   {
     level: "yellow",
-    label: "Yellow — Approved Work Tools Only",
+    label: "Yellow: Approved Work Tools Only",
     subtitle: "Signed-in org Copilot / enterprise workspace",
     examples: [
       "Internal SOPs, draft budgets, non-public project plans, meeting notes",
@@ -197,10 +197,10 @@ export const SAFETY_ZONES: SafetyZone[] = [
   },
   {
     level: "red",
-    label: "Red — Never Paste Without Explicit Clearance",
+    label: "Red: Never Paste Without Explicit Clearance",
     subtitle: "Restricted & regulated data",
     examples: [
-      "Employee HR/medical records, SSNs, constituent PII, passwords, API keys",
+      "Employee HR/medical records, SSNs, customer or client PII, passwords, API keys",
       "Sealed legal, procurement, or security vulnerability details"
     ],
     rule: "Keep out of prompts and external builders. Scrub or replace with made-up sample values first."
@@ -216,7 +216,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     whatYouDo: [
       "Create one dedicated folder or Notebook for the project (your Context Packet).",
       "Answer 5 quick intake questions: goal, audience, deadline, inputs, and 'what good looks like'.",
-      "Save the resulting Project_Brief.md so every future chat shares the same ground truth."
+      "Save the resulting Project_Brief.md so every future chat starts from the same baseline facts."
     ],
     feedbackLoop: "Review the Project Brief before moving on. Fixing a vague goal now prevents wasted drafts later.",
     relatedSkillSlug: "project-scaffolder"
@@ -228,7 +228,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     summary: "Clarify who this is for, what decision or action it should drive, and test 2–3 contrasting angles before locking into a single approach.",
     whatYouDo: [
       "State the audience, real-world constraint (time, budget, format), and success metric.",
-      "Ask for 3 distinct approaches—for example, a quick 1-page version vs. an executive version.",
+      "Ask for 3 distinct approaches (for example, a quick 1-page version vs. an executive version).",
       "Call out what is explicitly out of scope so the project stays small and finishable."
     ],
     feedbackLoop: "Pick the clearest option and add your decision back into Project_Brief.md."
@@ -239,7 +239,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     plainTag: "Decide live access vs. clean snapshot",
     summary: "List the exact files and numbers you need, then choose whether to export a clean snapshot into your folder or turn on a live Connector (App Keycard: a live link into another app, covered in Part 3).",
     whatYouDo: [
-      "Default to a clean, exported snapshot (CSV, PDF, Word doc) for one-off projects—it's safer and easier to verify.",
+      "Default to a clean, exported snapshot (CSV, PDF, Word doc) for one-off projects. It is safer and easier to verify.",
       "Use a live Connector only when data changes daily and your org has approved it.",
       "If you later use agent tools (Part 3), start them in Manual / Checkpoint permission mode so AI asks before editing or sending anything."
     ],
@@ -262,11 +262,11 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     stage: 4,
     title: "Review & Pressure-Test (The AI Council)",
     plainTag: "Check for blind spots before building",
-    summary: "AI tends to be overly polite unless you ask for candid feedback. Pair a clear rubric with a four-role review panel that must raise concrete concerns—run it here before planning, and run it again after drafting as a Polish pass.",
+    summary: "AI tends to be overly polite unless you ask for candid feedback. Pair a clear rubric with a four-role review panel that must raise concrete concerns. Run it here before planning, and run it again after drafting as a Polish pass.",
     whatYouDo: [
       "Run a Strategy Lens (executive clarity, logic gaps) and a Design Lens (visual hierarchy, clutter).",
       "Run the AI Council: Strategy Lead, Design & Clarity Critic, Skeptic & Evidence Checker, and End-User Advocate.",
-      "Require at least 2 concrete objections per role—then decide which fixes you actually accept."
+      "Require at least 2 concrete objections per role, then decide which fixes you actually accept."
     ],
     feedbackLoop: "Update your brief or outline with the fixes you agree with; dismiss ones that don't fit your context.",
     relatedSkillSlug: "ai-council-validator",
@@ -313,7 +313,7 @@ export const BUILDING_BLOCKS: BuildingBlock[] = [
     term: "Skill (SKILL.md)",
     plainName: "Saved Checklist",
     whatItDoes: "A plain-text instruction file (following the open agentskills.io format) that teaches AI your repeatable rules, rubric, and output structure.",
-    bestWhen: "Any task you repeat—executive critiques, dashboards, SOP training packs, or branded flyers.",
+    bestWhen: "Any task you repeat, such as executive critiques, dashboards, SOP training packs, or branded flyers.",
     trustLevel: "Low Risk"
   },
   {
@@ -326,7 +326,7 @@ export const BUILDING_BLOCKS: BuildingBlock[] = [
   {
     term: "MCP",
     plainName: "Universal Plug",
-    whatItDoes: "Model Context Protocol—the shared USB-C-like standard that lets different AI tools plug into connectors and data sources cleanly.",
+    whatItDoes: "Model Context Protocol: the shared USB-C-like standard that lets different AI tools plug into connectors and data sources cleanly.",
     bestWhen: "Behind the scenes when your IT team or power tools connect AI to internal systems.",
     trustLevel: "Medium Risk"
   },
@@ -340,7 +340,7 @@ export const BUILDING_BLOCKS: BuildingBlock[] = [
   {
     term: "Agent / Orchestrator",
     plainName: "Project Manager",
-    whatItDoes: "An AI system that breaks a goal into steps, applies Skills, uses approved tools, and checks progress—sometimes coordinating helper sub-agents.",
+    whatItDoes: "An AI system that breaks a goal into steps, applies Skills, uses approved tools, and checks progress, sometimes coordinating helper sub-agents.",
     bestWhen: "Multi-step projects with clear inputs, checkpoints, and a human reviewing the final output.",
     trustLevel: "Higher Risk"
   }
@@ -359,12 +359,12 @@ export const TRUST_LADDER = [
   {
     rung: "1. Plain-Text Skills (Safest to Inspect)",
     badge: "Read Every Line",
-    detail: "A SKILL.md file is just readable text—like a recipe card. You can open it, verify every instruction in 30 seconds, and share it without giving away passwords or live access."
+    detail: "A SKILL.md file is just readable text, like a recipe card. You can open it, verify every instruction in 30 seconds, and share it without giving away passwords or live access."
   },
   {
     rung: "2. Clean File Snapshots (Contained)",
     badge: "Bounded Scope",
-    detail: "Uploading exported PDFs or CSVs into a dedicated Project Folder or Notebook lets AI read only what you hand it—it cannot wander into the rest of your inbox or drive."
+    detail: "Uploading exported PDFs or CSVs into a dedicated Project Folder or Notebook lets AI read only what you hand it. It cannot wander into the rest of your inbox or drive."
   },
   {
     rung: "3. Live Connectors & MCP (Use Checkpoints)",
@@ -374,7 +374,7 @@ export const TRUST_LADDER = [
   {
     rung: "4. Third-Party Plugins & Autonomous Agents (Highest Governance)",
     badge: "IT-Approved Only",
-    detail: "Verify vendor approval before enabling third-party plugins or letting agents run unsupervised actions—especially with Yellow or Red work data."
+    detail: "Verify vendor approval before enabling third-party plugins or letting agents run unsupervised actions, especially with Yellow or Red work data."
   }
 ];
 
@@ -397,7 +397,7 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   {
     term: "MCP (Model Context Protocol)",
     plainEnglish: "Universal Plug",
-    example: "Think of it like USB-C for AI—one common plug format connecting AI tools to external apps."
+    example: "Think of it like USB-C for AI: one common plug format connecting AI tools to external apps."
   },
   {
     term: "Orchestrator",
@@ -437,7 +437,7 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   {
     term: "Azure DevOps",
     plainEnglish: "Microsoft's Enterprise Code & Project Hub",
-    example: "Microsoft's all-in-one platform (Boards, Repos, Pipelines) that many city governments and centralized IT departments use instead of public GitHub to store internal code, track work, and release approved agency apps."
+    example: "Microsoft's all-in-one platform (Boards, Repos, Pipelines) that many large organizations and centralized IT departments use instead of public GitHub to store internal code, track work, and release approved workplace apps."
   },
   {
     term: "Row-Level Security (RLS)",

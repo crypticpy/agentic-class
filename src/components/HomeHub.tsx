@@ -51,10 +51,10 @@ export function HomeHub({ data }: HomeHubProps) {
                   </h1>
 
                   <p className="mt-5 text-lg leading-relaxed text-[var(--ink-secondary)]">
-                    A practical, page-by-page course for everyday office and
-                    city staff—moving calmly from data safety and grounded
-                    policies to dashboards, reusable checklists, and your first
-                    real team app.
+                    A practical, page-by-page course for everyday office use,
+                    moving step by step from data safety and grounded policies
+                    to dashboards, reusable checklists, and your first real team
+                    app.
                   </p>
 
                   {/* Primary Entry Actions */}
@@ -104,8 +104,8 @@ export function HomeHub({ data }: HomeHubProps) {
                       />
                     </div>
                     <figcaption className="px-3 py-2.5 text-xs text-[var(--ink-muted)]">
-                      Move through Parts 1–4 one short, open screen at a
-                      time—no login required, progress saved right in your
+                      Move through Parts 1–4 one short, open screen at a time.
+                      No login required, and your progress stays saved in your
                       browser.
                     </figcaption>
                   </figure>
@@ -126,11 +126,11 @@ export function HomeHub({ data }: HomeHubProps) {
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   Instead of typing one wish into a blank chat, walk AI through
-                  the same everyday rhythm you use with a colleague—and repeat
+                  the same everyday rhythm you use with a colleague, and repeat
                   the loop on a finished draft to keep sharpening it. Every
-                  part of the course follows one fictional city department (
+                  part of the course follows one fictional department (
                   <strong>Cedar Hollow Parks &amp; Recreation</strong>) so every
-                  practice file and lesson connects smoothly.
+                  practice file and lesson connects.
                 </p>
               </div>
 
@@ -297,7 +297,7 @@ export function HomeHub({ data }: HomeHubProps) {
                     <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
                       Need a deliverable right now? Copy-and-go step-by-step
                       walkthroughs for a mini-app plan, KPI dashboard, training
-                      handout, or event flyer—complete with safe practice files.
+                      handout, or event flyer, with safe practice files included.
                     </p>
                   </div>
                   <Link

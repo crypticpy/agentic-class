@@ -82,37 +82,37 @@
                 "steps": [
                   {
                     "title": "Make your AI Practice folder",
-                    "why": "Chat threads disappear, time out, or get buried over a busy week. Starting with one dedicated folder on your computer keeps all your practice files, checklists, and drafts in one predictable home—and keeps experimental work separate from live city files.",
+                    "why": "Chat threads disappear, time out, or get buried over a busy week. Starting with one dedicated folder on your computer keeps your practice files, checklists, and drafts in one place and separate from live work files.",
                     "detail": "On your computer, open Documents, right-click an empty space, and choose New > Folder (on a Mac: File > New Folder). Name it AI Practice. Every screen in Parts 1 and 2 saves its work here.",
                     "expect": "An empty folder called AI Practice sitting inside Documents."
                   },
                   {
                     "title": "Pick one task you repeat each week or month",
                     "why": "One-off requests (like rewording a single email) are already easy in plain chat. Picking a recurring routine lets you feel the real payoff of deciding whether a job belongs in chat, a Saved Checklist, or an agent.",
-                    "detail": "Open a new Word document or Notepad. Write down one task you repeat every week or month in one plain sentence—with zero real names or private details. For example: 'Every Monday I turn last week's Cedar Hollow room bookings into a short summary for my manager.'",
+                    "detail": "Open a new Word document or Notepad. Write down one task you repeat every week or month in one plain sentence, with no real names or private details. For example: 'Every Monday I turn last week's Cedar Hollow room bookings into a short summary for my manager.'",
                     "expect": "One short sentence describing a real recurring routine, with no private work details."
                   },
                   {
                     "title": "Learn and apply the 'Who Decides?' test",
-                    "why": "People throw around the word 'AI agent' for almost everything, which makes simple tools sound intimidating. Asking one plain question—'Who chooses the steps?'—cuts through the hype so you pick the simplest tool that fits the job.",
+                    "why": "People call almost everything an 'AI agent,' which makes simple tools sound more complicated than they are. Asking one plain question ('Who chooses the steps?') helps you pick the simplest tool that fits the job.",
                     "detail": "Here is how the 'Who Decides?' test works: (1) One-Time Chat Prompt = You decide on the spot for a one-off task. (2) Saved Checklist (Workflow) = You write the fixed steps once, and AI follows the exact same routine every week. (3) Multi-Step Agent = You give AI a goal and guardrails, and AI chooses its own steps and tools to reach it. Look at the diagram below, write all three choices under your task, circle (or bold) the best fit, and add one sentence starting with 'Why:' explaining who decides the steps.",
                     "visual": {
                       "src": "/images/who-decides-diagram.webp",
-                      "alt": "Diagram of The Who Decides Test showing three cards: 1. One-Time Chat (You decide on the spot), 2. Saved Checklist (You set the steps once — circled as the most common office fit), and 3. Multi-Step Agent (AI chooses the steps), with a filled-in Monday room-booking summary example below.",
-                      "caption": "The 'Who Decides?' Test: most weekly office routines belong in the middle box—Saved Checklist—because you already know the exact steps."
+                      "alt": "Diagram of The Who Decides Test showing three cards: 1. One-Time Chat (You decide on the spot), 2. Saved Checklist (You set the steps once, circled as the most common office fit), and 3. Multi-Step Agent (AI chooses the steps), with a filled-in Monday room-booking summary example below.",
+                      "caption": "The 'Who Decides?' Test: most weekly office routines belong in the middle box (Saved Checklist) because you already know the exact steps."
                     },
                     "expect": "Three short lines under your task: your recurring routine, the choice you circled/bolded, and one sentence explaining who makes the decisions."
                   },
                   {
                     "title": "Check your thinking with AI",
-                    "why": "Practicing a quick two-way conversation early trains you to use AI as a sounding board—asking it to test your reasoning rather than blindly trusting a first guess.",
+                    "why": "Practicing a quick two-way conversation early gets you used to using AI as a sounding board, asking it to test your reasoning rather than accepting a first guess.",
                     "detail": "Optional. Open any free AI chat, paste the prompt below, and replace the brackets with your three lines.",
                     "prompt": "I am learning three ways to use AI at work: a one-time chat prompt; a Saved Checklist (steps I write once and AI follows every time); and a multi-step agent (AI chooses its own steps and tools). Here is a recurring task and my choice: [paste your 3 lines]. Using the test 'who makes the decisions, me or the AI?', tell me in 3 plain sentences whether you agree and why. No technical terms.",
                     "expect": "A short, plain-English reply confirming your choice or gently explaining why another option fits better."
                   },
                   {
                     "title": "Save the note in your AI Practice folder",
-                    "why": "Saving your work outside the chat box builds the habit that protects you from lost chats and free-tier resets—and gives you a real artifact to look back on as your skills grow.",
+                    "why": "Saving your work outside the chat box protects you from lost chats and free-tier resets, and leaves you with a file you can reuse later.",
                     "detail": "In Word or Notepad, choose File > Save As, open your AI Practice folder, name the file Task_Sort, and click Save.",
                     "expect": "A file called Task_Sort sitting inside your AI Practice folder."
                   }
@@ -234,8 +234,8 @@
                     "show": "practiceFiles",
                     "visual": {
                       "src": "/images/project-folder-anatomy.webp",
-                      "alt": "Diagram titled Your Project Folder (Context Packet) showing one Project Folder branching into five rows: the Project_Brief document (1-page goal, audience and limits) at the top, followed by four numbered folders—01_Sources (official PDFs and clean sample data), 02_Research_and_Notes (verified facts with citations), 03_Drafts_and_Critique (working drafts and AI Council feedback), and 04_Final_Deliverable (approved output and saved checklist).",
-                      "caption": "Your Project Folder keeps your 1-page Project_Brief at the top and separates official sources, verified notes, working drafts, and final deliverables so every future AI chat starts from the exact same ground truth."
+                      "alt": "Diagram titled Your Project Folder (Context Packet) showing one Project Folder branching into five rows: the Project_Brief document (1-page goal, audience and limits) at the top, followed by four numbered folders: 01_Sources (official PDFs and clean sample data), 02_Research_and_Notes (verified facts with citations), 03_Drafts_and_Critique (working drafts and AI Council feedback), and 04_Final_Deliverable (approved output and saved checklist).",
+                      "caption": "Your Project Folder keeps your 1-page Project_Brief at the top and separates official sources, verified notes, working drafts, and final deliverables so every future AI chat starts from the same reference files."
                     },
                     "why": "Separating sources, verified notes, and drafts into four numbered folders keeps messy working copies from ever getting mixed up with official policies."
                   }
@@ -266,7 +266,7 @@
               ],
               "lessonTitle": "Have the Setup Conversation & Build Your First Project Folder",
               "scenarioHook": "Imagine your manager at Cedar Hollow asks you to build a front-desk Booking Card Project from existing policies. Instead of asking AI for a draft right away, you set the scene out loud (goal, audience, deadline, and what to leave out) so AI helps you create a clean Project Folder and 1-page brief first.",
-              "whyBetterThanPlainChat": "A single Project Brief gives every future chat the same shared ground truth, so AI stops contradicting itself or forgetting who will read the final document.",
+              "whyBetterThanPlainChat": "A single Project Brief gives every future chat the same baseline facts, so AI stops contradicting itself or forgetting who will read the final document.",
               "nextBridge": "Your Project Folder is ready. On Screen 1.4, you will drop two fictional Cedar Hollow policy PDFs into a source-locked Notebook so AI answers strictly from those documents."
             },
             {
@@ -331,7 +331,7 @@
               "guide": {
                 "goal": "By the end you will have a notebook that answers only from two policy PDFs, plus a saved summary whose citations you checked yourself.",
                 "youNeed": [
-                  "At home on a personal device: a free personal Google account for Gemini Notebook (formerly NotebookLM). At work: Microsoft Copilot Workspaces if your agency enables it, or plain work Copilot Chat with the PDFs attached (see Copilot help below)",
+                  "At home on a personal device: a free personal Google account for Gemini Notebook (formerly NotebookLM). At work: Microsoft Copilot Workspaces if your workplace enables it, or plain work Copilot Chat with the PDFs attached (see Copilot help below)",
                   "The practice files Facility Booking Policy and Volunteer Handbook Excerpt",
                   "Your Booking Card Project folder from Screen 1.3 (optional but recommended)",
                   "About 10 minutes"
@@ -346,7 +346,7 @@
                   },
                   {
                     "title": "Create a notebook and add both files",
-                    "detail": "At home on a personal device, go to notebooklm.google.com and sign in with your personal Google account (or open Copilot Workspaces at work if your agency has it; work Copilot Chat users without it, follow the Copilot help above). Click Create new notebook, choose Upload a source, and pick both PDFs. To add more later, select Add sources on the left.",
+                    "detail": "At home on a personal device, go to notebooklm.google.com and sign in with your personal Google account (or open Copilot Workspaces at work if your workplace has it; work Copilot Chat users without it, follow the Copilot help above). Click Create new notebook, choose Upload a source, and pick both PDFs. To add more later, select Add sources on the left.",
                     "expect": "Both PDF names listed in the Sources panel on the left, each with a checkmark.",
                     "why": "Putting files inside a dedicated Notebook locks AI to those exact pages so it cannot blend your city policy with random internet advice."
                   },
@@ -361,7 +361,7 @@
                     "title": "Check three citations yourself",
                     "detail": "A citation marker (the little numbered badge like [1] or [2]) links an AI sentence straight back to the exact paragraph in your PDF. Click or hover over three markers to confirm the source passage says the same thing. Then run the 'Missing-Fact Test': ask 'What is the parking fee?' (a detail that is NOT in the PDF) to verify your notebook honestly says it is not found instead of guessing.",
                     "expect": "Each passage matches its bullet. For parking, it says the sources do not cover it, rather than inventing a fee.",
-                    "why": "Clicking three citations yourself—and testing a question whose answer is NOT in the PDF—proves the tool is quoting accurately instead of guessing.",
+                    "why": "Clicking three citations yourself, and testing a question whose answer is NOT in the PDF, proves the tool is quoting accurately instead of guessing.",
                     "visual": {
                       "src": "/images/grounded-vs-open-chat.webp",
                       "alt": "Diagram comparing Open Chat (pulls from general internet memory, can guess missing rules) vs. Grounded Notebook (reads only your uploaded PDFs, shows clickable [1] [2] citations, and admits when a fact is not in the document) with the Missing-Fact Test example below.",
@@ -398,7 +398,7 @@
                 }
               },
               "lessonTitle": "Lock AI to Your Official Policies (Grounded Notebook)",
-              "scenarioHook": "Why are we downloading Cedar Hollow's fictional Facility Booking Policy and Volunteer Handbook? In city work, close enough is not good enough. One made-up refund deadline or age rule can cause a real headache at the front desk, so here you load those exact PDFs into a grounded workspace where every answer carries a clickable citation.",
+              "scenarioHook": "Why are we downloading Cedar Hollow's fictional Facility Booking Policy and Volunteer Handbook? In office work, close enough is not good enough. One made-up refund deadline or age rule can cause a real headache at the front desk, so here you load those exact PDFs into a grounded workspace where every answer carries a clickable citation.",
               "whyBetterThanPlainChat": "Open chat blends your policy with general internet advice and can fill gaps by guessing; a grounded Notebook answers only from the exact documents you uploaded.",
               "nextBridge": "You now have verified policy facts with citations. On Screen 1.5, you move a draft out of scrolling chat into an editable page."
             }
@@ -595,13 +595,13 @@
                     "detail": "Open your AI chat and sign in, so your chat history is kept. Click the + or paperclip next to the message box, choose upload, pick the CSV, then paste the prompt below and send.",
                     "prompt": "This is a fictional equipment sign-out log. List every item returned after its Due Back date, and every item not returned yet. Show a short table with Checkout ID, item and dates. Tell me how many rows you read.",
                     "expect": "It reports 40 rows, 7 late returns and 4 items still out (CO-037 to CO-040).",
-                    "why": "Asking AI to inspect rows and totals first shows you how quickly it reads a table—and why you still need to double-check its math."
+                    "why": "Asking AI to inspect rows and totals first shows you how fast it reads a table, and why you still need to double-check its math."
                   },
                   {
                     "title": "Check one answer in the file",
                     "detail": "Open the CSV in Excel or Google Sheets. Find CO-006: it was due 2026-09-17 and came back 2026-09-20, yet its Notes column does not say 'Returned late'. Did the AI include it?",
                     "expect": "CO-006 appears in the AI's late list. If not, tell it, and note why you always spot-check.",
-                    "why": "Checking just one number manually in the raw CSV reveals slips (like trusting an incomplete Notes column) that AI can miss quietly."
+                    "why": "Checking just one number by hand in the raw CSV catches slips (like trusting an incomplete Notes column) that AI can miss without warning."
                   },
                   {
                     "title": "Write a Restart Note",
@@ -641,7 +641,7 @@
               },
               "lessonTitle": "Verify Uploaded Spreadsheets & Save a Restart Note",
               "scenarioHook": "Before we build leadership dashboards in Part 2, you need two survival habits for everyday work: never trust AI's first read of a CSV without checking a row count, and always keep a short Restart Note so a paused free session never costs you your progress.",
-              "whyBetterThanPlainChat": "Catching a misread column or subtotal row takes 30 seconds up front—and a Restart Note lets you pick up the exact same conversation in a fresh window without re-explaining your whole project.",
+              "whyBetterThanPlainChat": "Catching a misread column or subtotal row takes 30 seconds up front, and a Restart Note lets you pick up the same conversation in a fresh window without re-explaining your project.",
               "nextBridge": "You have finished Everyday AI Foundations! Screen 2.1 starts Part 2: the Cedar Hollow leadership briefing and front-desk rollout."
             }
           ]
@@ -652,7 +652,7 @@
         "brief": "Optional, on your own: set up a Project Folder for a real Green event of yours (public details only), then take the Event Flyer recipe from brief to finished flyer. Screen 2.5 walks through the practice version step by step, so you can also save this for after Part 2."
       },
       "storyTitle": "Why Plain Chat Hits a Wall",
-      "whyStartHere": "You have probably heard 'AI agents' and 'agentic workflows' everywhere, and you may already be using pieces of them without realizing it. Across all four Parts, we follow one fictional city department (Cedar Hollow Parks & Recreation) so every policy, spreadsheet, and lesson flows together naturally. Swap in your own non-sensitive department project anytime. We start here by untangling Chat vs. Workflow vs. Agent, then setting up a clean Project Folder and source-locked Notebook.",
+      "whyStartHere": "You have probably heard 'AI agents' and 'agentic workflows' everywhere, and you may already be using pieces of them without realizing it. Across all four Parts, we follow one fictional parks and recreation department (Cedar Hollow Parks & Recreation) so every policy, spreadsheet, and lesson connects cleanly. Swap in your own non-sensitive office project anytime. We start here by sorting out Chat vs. Workflow vs. Agent, then setting up a clean Project Folder and source-locked Notebook.",
       "whyThisBeatsPlainChat": "Typing a quick request into a fresh chat forces AI to guess your audience, tone, and rules every time. Spending five minutes setting the scene inside a Project Folder and Notebook keeps your facts grounded so you can pick up the same work cleanly next week."
     },
     {
@@ -679,7 +679,7 @@
               "practiceMinutes": 10,
               "safetyLevel": "green",
               "tryExercise": "Upload a public policy PDF into Gemini Notebook (formerly NotebookLM), paste the Training SOP Packager prompt, and generate a 1-page quick-reference card with section citations.",
-              "takeawayCheck": "Every procedural step cites a real source section—zero invented steps.",
+              "takeawayCheck": "Every procedural step cites a real source section, with no invented steps.",
               "linkedSkillSlug": "training-sop-packager",
               "watchFor": [
                 "Hear the key idea: output quality depends on your sources, so start with one clean policy document.",
@@ -730,7 +730,7 @@
               "guide": {
                 "goal": "By the end you will have a 1-page quick-reference card for front-desk staff where every step cites a real policy section you checked.",
                 "youNeed": [
-                  "At home on a personal device: a free personal Google account for Gemini Notebook (formerly NotebookLM) at notebooklm.google.com (or Copilot Workspaces at work if your agency provides it, or plain work Copilot Chat with the PDF attached; see Copilot help below)",
+                  "At home on a personal device: a free personal Google account for Gemini Notebook (formerly NotebookLM) at notebooklm.google.com (or Copilot Workspaces at work if your workplace provides it, or plain work Copilot Chat with the PDF attached; see Copilot help below)",
                   "The practice file Facility Booking Policy (fictional, so Green)",
                   "The Booking Card Project folder from Screen 1.3, if you made it (make a new notebook here; don't reuse the two-PDF one)",
                   "About 10 minutes"
@@ -790,7 +790,7 @@
                   "grounded-workspace"
                 ],
                 "platformNotes": {
-                  "copilot": "Copilot Workspaces works as written if your agency has it. Without it, attach the PDF in work Copilot Chat with + and add 'Answer only from this file.' The practice file is Green, so this is fine; check section numbers in the PDF yourself.",
+                  "copilot": "Copilot Workspaces works as written if your workplace has it. Without it, attach the PDF in work Copilot Chat with + and add 'Answer only from this file.' The practice file is Green, so this is fine; check section numbers in the PDF yourself.",
                   "chatgpt": "Free ChatGPT has no sources panel. Attach the PDF with the + button (free accounts have a tight daily upload limit) and add: 'Answer only from this file.' Check sections in the PDF yourself.",
                   "claude": "Free Claude: attach the PDF with the + button and add 'Answer only from this file.' There are no clickable citations, so open the PDF and check each section number yourself.",
                   "gemini": "Gemini Notebook is Google's tool, so the steps work as written. You can also open it from the Gemini app sidebar under Notebooks; notebooks made there stay in sync."
@@ -844,7 +844,7 @@
                     "Check each answer against the source, then send it for expert review"
                   ],
                   "correctIndex": 2,
-                  "explanation": "AI can write a confident answer key that is quietly wrong. Checking each answer against the source, then having a subject-matter expert look it over, makes the quiz safe to use."
+                  "explanation": "AI can write a confident answer key that is flat-out wrong. Checking each answer against the source, then having a subject-matter expert look it over, makes the quiz safe to use."
                 },
                 {
                   "question": "Which quiz question best checks that new lifeguards can actually apply the pool safety procedure?",
@@ -1058,7 +1058,7 @@
               },
               "lessonTitle": "Prep a Leadership Dashboard (And Verify the Math by Hand)",
               "scenarioHook": "Second asset for the Cedar Hollow leadership briefing: your director wants a 5-minute snapshot of monthly attendance and revenue, not a 15-chart wall. Before building anything, we inspect our practice CSV for five real planted snags (mixed month formats, a duplicate row, a blank revenue cell, a number stored as text, and a missing November row), have a quick KPI conversation with AI, and verify one grand total by hand in Excel.",
-              "whyBetterThanPlainChat": "Asking plain chat to 'make a dashboard from this spreadsheet' quietly double-counts subtotal rows or skips text-formatted numbers—checking the table first and asking for exact Excel formulas keeps your numbers trustworthy.",
+              "whyBetterThanPlainChat": "Asking plain chat to 'make a dashboard from this spreadsheet' can double-count subtotal rows or skip text-formatted numbers. Checking the table first and asking for exact Excel formulas keeps your numbers trustworthy.",
               "nextBridge": "Your leadership numbers match the raw sheet. On Screen 2.4, you save your data-cleanup checks so next month's report takes half the time."
             }
           ]
@@ -1168,7 +1168,7 @@
                     "title": "Keep it where your team works",
                     "detail": "Save a copy in your team's shared folder and add a monthly calendar reminder: 'Run monthly-data-checks before building the dashboard.' Real monthly data is Yellow, so use only your organization's approved tool for it.",
                     "expect": "One shared checklist and a reminder, so everyone runs the same checks every month.",
-                    "why": "Storing the checklist beside your monthly reports makes it effortless for you—or a colleague covering for you—to reuse every month."
+                    "why": "Storing the checklist beside your monthly reports makes it easy for you, or a colleague covering for you, to reuse every month."
                   }
                 ],
                 "whyItMatters": "You turned a one-off spreadsheet cleanup into a Saved Checklist anyone on your team can rerun, so accuracy no longer depends on memory.",
@@ -1270,7 +1270,7 @@
                     "detail": "Download Lunch & Learn Event Details below and open it. On any calendar, confirm March 11, 2027 is a Thursday and March 5, 2027 is a Friday.",
                     "expect": "Both dates match their days. You now know the facts the flyer must get right.",
                     "show": "practiceFiles",
-                    "why": "Checking dates and weekdays against a real calendar up front prevents the most embarrassing flyer mistake—wrong days or mismatched RSVP deadlines."
+                    "why": "Checking dates and weekdays against a real calendar up front prevents the most embarrassing flyer mistake: wrong days or mismatched RSVP deadlines."
                   },
                   {
                     "title": "Run the flyer brief prompt",
@@ -1288,7 +1288,7 @@
                   },
                   {
                     "title": "Fill a free Canva template",
-                    "detail": "On a personal device at canva.com (or in your agency's approved design tool at work), sign in, type 'event flyer' in the search bar and pick a template with no crown icon. Click each text box and replace it: headline at top; Thursday date, time and room in the middle with 'No tech experience needed'; at the bottom 'RSVP by Friday, March 5, 2027' and the RSVP link.",
+                    "detail": "On a personal device at canva.com (or in your organization's approved design tool at work), sign in, type 'event flyer' in the search bar and pick a template with no crown icon. Click each text box and replace it: headline at top; Thursday date, time and room in the middle with 'No tech experience needed'; at the bottom 'RSVP by Friday, March 5, 2027' and the RSVP link.",
                     "expect": "A flyer with your headline biggest, the date reading 'Thursday, March 11, 2027', and the RSVP link at the bottom.",
                     "why": "Dropping pre-written, short blocks into a clean template makes designing a professional flyer take five minutes instead of an hour."
                   },
@@ -1348,7 +1348,7 @@
         {
           "id": "path-c-core",
           "title": "Module 1: Delegation & SKILL.md Mastery (3 Guided Lessons)",
-          "subtitle": "Understand how Skills, Connectors, and Checkpoints fit together—then build your own SKILL.md.",
+          "subtitle": "Understand how Skills, Connectors, and Checkpoints fit together, then build your own SKILL.md.",
           "defaultOpen": true,
           "lessons": [
             {
@@ -1549,13 +1549,13 @@
                   {
                     "title": "Set the scene and brainstorm two angles first",
                     "detail": "Open a new chat and have a 30-second brainstorming conversation before locking a plan. Paste Riley's notes and ask for two contrasting angles so you pick the tone that actually fits your staff.",
-                    "prompt": "I'm prepping a Cedar Hollow Parks & Recreation staff Lunch & Learn (notes below). Many staff are busy and non-technical. Before drafting anything, brainstorm 2 quick framing angles for our flyer and announcement email—one practical and time-saving, one warm and community-focused. Keep each to 2 sentences.\n\n[Paste Riley's notes here]",
+                    "prompt": "I'm prepping a Cedar Hollow Parks & Recreation staff Lunch & Learn (notes below). Many staff are busy and non-technical. Before drafting anything, brainstorm 2 quick framing angles for our flyer and announcement email: one practical and time-saving, and one warm and community-focused. Keep each to 2 sentences.\n\n[Paste Riley's notes here]",
                     "expect": "Two short framing options you can react to before any writing starts.",
                     "why": "Taking 30 seconds to brainstorm two framing angles first ensures the flyer and email match your team's real voice before any plan is locked."
                   },
                   {
                     "title": "Run the Plan-Before-Build gate with your chosen angle",
-                    "detail": "A 'Plan-Before-Build gate' is a simple rule you paste into chat telling AI: do NOT draft the final deliverable yet—ask up to 3 clarifying questions and show me a numbered step-by-step plan for my sign-off first. Pick your favorite angle from Step 2, click Copy prompt below, paste it into the chat along with the request below, and press Enter.",
+                    "detail": "A 'Plan-Before-Build gate' is a simple rule you paste into chat telling AI not to draft the final deliverable yet. Instead, it asks up to 3 clarifying questions and shows you a numbered step-by-step plan for your sign-off first. Pick your favorite angle from Step 2, click Copy prompt below, paste it into the chat along with the request below, and press Enter.",
                     "prompt": "The deliverable I want: the wording for a one-page staff flyer and a short announcement email. Treat the notes above as my Project Folder.",
                     "expect": "A short summary of the notes, a numbered plan of 4 to 8 steps, up to 3 questions with suggested answers, and no flyer yet.",
                     "show": "skillPrompt",
@@ -1583,7 +1583,7 @@
                     "why": "Approving step 1 and comparing with our example shows what a crisp, reviewable multi-step plan looks like in practice."
                   }
                 ],
-                "whyItMatters": "Brainstorming for 30 seconds and approving a numbered plan catches wrong assumptions early—fixing one line of a plan is far faster than untangling a finished draft.",
+                "whyItMatters": "Brainstorming for 30 seconds and approving a numbered plan catches wrong assumptions early. Fixing one line of a plan is far faster than rewriting a finished draft.",
                 "stuck": [
                   {
                     "problem": "It asked fewer than 3 questions. Did something go wrong?",
@@ -1607,7 +1607,7 @@
               ],
               "lessonTitle": "Have the Planning Conversation: Set the Scene, Brainstorm & Approve",
               "scenarioHook": "Picture prepping Cedar Hollow's Lunch & Learn rollout from Riley's event notes, where you need both a staff flyer and an announcement email. Instead of letting AI sprint off and draft the wrong tone, you set the scene out loud, brainstorm two framing angles together, and require a numbered Plan-Before-Build blueprint for your sign-off first.",
-              "whyBetterThanPlainChat": "A 2-minute planning conversation catches wrong assumptions before AI writes ten pages—and lets a multi-step agent carry out the approved plan cleanly while you stay in charge.",
+              "whyBetterThanPlainChat": "A 2-minute planning conversation catches wrong assumptions before AI writes ten pages, and lets a multi-step agent carry out the approved plan while you stay in charge.",
               "nextBridge": "You just steered a multi-step plan before building. On Screen 3.4, you will capture a prompt that already works for you into a portable SKILL.md checklist you can reuse anytime."
             },
             {
@@ -1733,7 +1733,7 @@
                 }
               },
               "lessonTitle": "Package What Worked Into a Reusable SKILL.md Checklist",
-              "scenarioHook": "You have a weekly Cedar Hollow update prompt that consistently gives you great results, and your teammates keep asking you to email it to them. Here you package those steps into a single plain-text SKILL.md file—readable by humans and reusable across Claude, Copilot, ChatGPT, and Gemini.",
+              "scenarioHook": "You have a weekly Cedar Hollow update prompt that consistently gives you good results, and your teammates keep asking you to email it to them. Here you package those steps into a single plain-text SKILL.md file that anyone can read and reuse across Claude, Copilot, ChatGPT, and Gemini.",
               "whyBetterThanPlainChat": "Instead of hunting through old chat threads to copy-paste your favorite prompt, a saved SKILL.md checklist applies your exact standards automatically whenever you need it.",
               "nextBridge": "Now you can plan and package repeatable workflows. On Screen 3.5, you learn the secret to high-quality final deliverables: running a Polish pass with the 4-role AI Council."
             }
@@ -1822,14 +1822,14 @@
                   },
                   {
                     "title": "Run the AI Council on it",
-                    "detail": "The 4-Role AI Council asks AI to review your draft from four distinct chairs—(1) Strategy Lead (goal & executive clarity), (2) Design & Clarity Critic (readability & clutter), (3) Skeptic & Evidence Checker (weak evidence, risks & blind spots), and (4) End-User Advocate (will busy staff actually use this?)—with a mandatory rule that every role must raise at least 2 concrete fixes while YOU stay in the decision chair. Look at the diagram below, copy your 6-line outline, click Copy prompt, paste it into a new chat, and add: 'Audience: all Parks & Rec staff, many not technical.'",
+                    "detail": "The 4-Role AI Council asks AI to review your draft from four distinct chairs: (1) Strategy Lead (goal & executive clarity), (2) Design & Clarity Critic (readability & clutter), (3) Skeptic & Evidence Checker (weak evidence, risks & blind spots), and (4) End-User Advocate (will busy staff actually use this?). Each role must raise at least 2 concrete fixes while YOU stay in the decision chair. Look at the diagram below, copy your 6-line outline, click Copy prompt, paste it into a new chat, and add: 'Audience: all Parks & Rec staff, many not technical.'",
                     "expect": "Four reviewers (Strategy Lead, Design & Clarity Critic, Skeptic & Evidence Checker, End-User Advocate), each with objections and fixes, then a Top 3 list.",
                     "show": "skillPrompt",
-                    "why": "Running four distinct reviewer roles (Strategy, Design, Skeptic, and End-User) breaks AI out of polite flattery so you see your draft from fresh chairs.",
+                    "why": "Running four distinct reviewer roles (Strategy, Design, Skeptic, and End-User) stops AI from just agreeing with your draft so you hear useful pushback.",
                     "visual": {
                       "src": "/images/ai-council-roles.webp",
                       "alt": "Diagram titled The 4-Role AI Council showing Strategy Lead, Design & Clarity Critic, Skeptic & Evidence Checker, and End-User Advocate pointing inward to YOU in the central Decision Chair (Accept or Reject), with the rule that every reviewer must give at least 2 concrete fixes.",
-                      "caption": "The 4-Role AI Council breaks AI out of polite flattery—and keeps you firmly in the Decision Chair to accept or reject every suggestion."
+                      "caption": "The 4-Role AI Council stops AI from just praising your draft and keeps you in the Decision Chair to accept or reject every suggestion."
                     }
                   },
                   {
@@ -1844,7 +1844,7 @@
                     "detail": "In your notes, make two lists: Accept and Reject. Give each fix a one-line reason, such as 'reject bolder colors: the flyer must use our usual green'. Then send your decisions with the prompt below.",
                     "prompt": "Apply only these accepted fixes: [list]. I rejected [list] because [reasons]. Show the revised outline and mark what changed.",
                     "expect": "A revised outline with your accepted fixes and none of the rejected ones.",
-                    "why": "Writing Accept or Reject with a one-line reason keeps YOU in the decision chair—treating AI critique as advice, never automatic orders."
+                    "why": "Writing Accept or Reject with a one-line reason keeps YOU in the decision chair, treating AI critique as advice rather than automatic orders."
                   },
                   {
                     "title": "Compare with Jordan's decisions",
@@ -1877,7 +1877,7 @@
               ],
               "lessonTitle": "Polish & See Around Corners With the 4-Role AI Council",
               "scenarioHook": "AI loves to tell you your draft looks great, even when a budget director or front-desk clerk would spot three gaps right away. Here you run our 4-role AI Council on Cedar Hollow coordinator Jordan's rollout outline so you can review your own work from another perspective, catch blind spots early, and repeat the Polish step whenever you want to strengthen a draft.",
-              "whyBetterThanPlainChat": "Asking a plain chat 'is this good?' gets polite flattery. Requiring four distinct reviewers (Strategy, Design, Skeptic, and End-User) to raise concrete objections gives you candid feedback you can accept or reject as the decision-maker.",
+              "whyBetterThanPlainChat": "Asking a plain chat 'is this good?' usually gets generic praise. Requiring four distinct reviewers (Strategy, Design, Skeptic, and End-User) to raise concrete objections gives you candid feedback you can accept or reject as the decision-maker.",
               "nextBridge": "You have now practiced the Set the scene, Brainstorm, Plan and Polish steps of the loop; the Build step happens on your own real projects in between. Screen 3.6 shows when a single well-framed conversation beats a complex multi-agent setup."
             },
             {
@@ -1949,7 +1949,7 @@
                     "detail": "Paste the prompt below into any chat, adding your three tasks and how you sorted them.",
                     "prompt": "Here are three work tasks and how I sorted them: [paste]. Use this rule: start with the simplest option (one prompt, then fixed steps), and use an agent that picks its own steps only when the steps cannot be planned. Tell me where I over-complicated anything, in under 120 words.",
                     "expect": "Agreement, or a specific suggestion to move a task to a simpler option.",
-                    "why": "Asking AI to challenge your sorting surfaces edge cases you might overlook—like hidden approvals or sensitive data."
+                    "why": "Asking AI to challenge your sorting surfaces edge cases you might overlook, like hidden approvals or sensitive data."
                   },
                   {
                     "title": "Write your one-line flag",
@@ -1973,7 +1973,7 @@
               },
               "lessonTitle": "Right-Size Your Setup: When Simple Beats Complex",
               "scenarioHook": "On Screen 1.2 you sorted one task before trying any of this. Now that you have seen what multi-step workflows can do, it is tempting to over-engineer every task. Here you take three real tasks from your own desk (or Cedar Hollow) and apply Anthropic's and Microsoft's golden rule: start with the simplest setup that reliably gets the job done.",
-              "whyBetterThanPlainChat": "Matching the right level of setup to each task—prompt for one-offs, Skill for routines, multi-step workflow only when needed—saves time and keeps you out of brittle automation loops.",
+              "whyBetterThanPlainChat": "Matching the right level of setup to each task (a prompt for one-offs, a Skill for routines, and a multi-step workflow only when needed) saves time and keeps you out of brittle automation loops.",
               "nextBridge": "You have mastered structured AI projects and multi-step workflows! Ready to turn a painful shared spreadsheet into a small clickable app? Continue to Part 4: Build Your First Real App."
             }
           ]
@@ -2137,9 +2137,9 @@
                 }
               },
               "lessonTitle": "Have the Scoping Conversation Before Building Any App",
-              "scenarioHook": "At Cedar Hollow, the shared equipment checkout spreadsheet keeps getting overwritten every week. Before opening any app tool, we start with a short scoping conversation—sharing six made-up rows, naming who signs gear out vs. who reviews late items, and locking down a crisp 3-screen plan with a clear 'not in version 1' list.",
+              "scenarioHook": "At Cedar Hollow, the shared equipment checkout spreadsheet keeps getting overwritten every week. Before opening any app tool, we start with a short scoping conversation: sharing six made-up rows, naming who signs gear out vs. who reviews late items, and locking down a simple 3-screen plan with a clear 'not in version 1' list.",
               "whyBetterThanPlainChat": "Typing 'make me an equipment app' straight into a builder generates unwanted login walls and half-baked dashboards. Writing a 1-page plan first keeps your prototype small, clear, and finishable.",
-              "nextBridge": "Your 3-screen plan is locked in. On Screen 4.6, you will turn it into a clickable prototype right inside Gemini Canvas, Claude Artifacts, or ChatGPT Canvas—no outside builder account needed."
+              "nextBridge": "Your 3-screen plan is locked in. On Screen 4.6, you will turn it into a clickable prototype right inside Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, with no outside builder account needed."
             },
             {
               "id": "d-2-primary-tool-build",
@@ -2149,9 +2149,9 @@
               "practiceMinutes": 20,
               "safetyLevel": "green",
               "tryExercise": "Paste your Screen 4.5 starter prompt into Gemini Canvas, Claude Artifacts, or ChatGPT Canvas using made-up data only, and test adding, filtering, and editing one item.",
-              "takeawayCheck": "You built a clickable prototype right inside a primary AI tool you already know—without needing a separate app builder on day one.",
+              "takeawayCheck": "You built a clickable prototype right inside a primary AI tool you already know, without needing a separate app builder on day one.",
               "linkedSkillSlug": "mini-app-spec",
-              "bridgingLine": "You don't need to start in Replit or Lovable. Watch how a structured plain-English prompt builds a full interactive app right inside Gemini's main Canvas panel—and use the same steps in Claude or ChatGPT.",
+              "bridgingLine": "You don't need to start in Replit or Lovable. Watch how a structured plain-English prompt builds a full interactive app right inside Gemini's main Canvas panel, and use the same steps in Claude or ChatGPT.",
               "watchFor": [
                 "Turning on Canvas (or Claude Artifacts) puts a live clickable preview right beside your chat.",
                 "Starting with a clear, scoped prompt keeps the app focused on your 3 screens instead of bloated extras.",
@@ -2179,7 +2179,7 @@
                     "Ask the AI to add logins, email alerts, and three new reports before anyone tests it"
                   ],
                   "correctIndex": 1,
-                  "explanation": "Clicking through the real workflow—and testing a reload—shows whether your prototype actually behaves the way staff expect."
+                  "explanation": "Clicking through the real workflow and testing a reload shows whether your prototype actually behaves the way staff expect."
                 }
               ],
               "guide": {
@@ -2194,8 +2194,8 @@
                   {
                     "title": "Open your primary AI tool and turn on its app panel",
                     "detail": "In Gemini, click Tools under the prompt box and select Canvas (it builds working apps right inside the main panel). In Claude, start a normal chat with Artifacts enabled. In ChatGPT, start a chat and ask it to use Canvas.",
-                    "expect": "A clean workspace ready for your starter build prompt—no new builder account needed.",
-                    "why": "Turning on your chat tool's built-in preview panel lets you build a real clickable prototype right where you already work—zero new accounts or installs."
+                    "expect": "A clean workspace ready for your starter build prompt, with no new builder account needed.",
+                    "why": "Turning on your chat tool's built-in preview panel lets you build a clickable prototype right where you already work, with no new accounts or installs."
                   },
                   {
                     "title": "Paste your starter build prompt with strict boundaries",
@@ -2208,12 +2208,12 @@
                     "title": "Test the three everyday actions",
                     "detail": "Click through the preview like a front-desk colleague: sign out one made-up item (for example, 'Projector Kit A, Alex M.'), filter the list to show only checked-out items, and mark one item returned. Ask for one small fix at a time if anything looks off.",
                     "expect": "Each click updates the screen cleanly, without extra tabs or login walls you didn't ask for.",
-                    "why": "Clicking through sign-out, filter, and return like a real front-desk colleague reveals right away whether the workflow feels effortless."
+                    "why": "Clicking through sign-out, filter, and return like a real front-desk colleague shows right away whether the workflow feels smooth."
                   },
                   {
                     "title": "Decide what you want to do next",
                     "detail": "Write one sentence under your Screen 4.5 plan: 'My prototype works as a clickable demo for IT / leadership.' If you want to explore hosting a live practice link on your own (or learn multi-file projects when your work laptop blocks installs), continue to Screen 4.7 for step-by-step Replit or Lovable setup guides. It is optional; you can skip to Screen 4.8.",
-                    "expect": "A tested prototype you can demo—and a clear choice on whether to stop here or explore hosting on Screen 4.7.",
+                    "expect": "A tested prototype you can demo, and a clear choice on whether to stop here or explore hosting on Screen 4.7.",
                     "why": "Writing down your next-step choice clarifies whether a clickable demo for leadership/IT is all you need, or if you want to explore hosting on Screen 4.7."
                   }
                 ],
@@ -2228,7 +2228,7 @@
                     "fix": "Some chat previews (Claude Artifacts in particular) may not keep browser storage, so entries can reset when you refresh. That is fine for a demo: test your clicks in one sitting."
                   },
                   {
-                    "problem": "My city work account disables previews or Canvas.",
+                    "problem": "My work account disables previews or Canvas.",
                     "fix": "Try the exact same steps on a personal account at home using our made-up (Green) sample file, or explore Replit or Lovable on a personal computer (Screen 4.7)."
                   }
                 ],
@@ -2240,11 +2240,11 @@
                   "gemini": "Turn on Canvas from the Tools menu under the prompt box. Gemini builds and previews your app right in the main panel.",
                   "claude": "Claude Artifacts previews interactive apps right beside your chat. Entries may reset when you refresh; that is fine for a demo.",
                   "chatgpt": "ChatGPT Canvas can build and preview interactive prototypes right beside your chat.",
-                  "copilot": "With a Microsoft 365 Copilot license, Copilot Studio or Power Apps can turn your same Screen 4.5 spec into an internal app inside your agency's Microsoft 365 boundary."
+                  "copilot": "With a Microsoft 365 Copilot license, Copilot Studio or Power Apps can turn your same Screen 4.5 spec into an internal app inside your organization's Microsoft 365 boundary."
                 }
               },
               "lessonTitle": "Build Your First Prototype Inside Gemini, Claude, or ChatGPT",
-              "scenarioHook": "You do not need to start in Replit or Lovable to see Cedar Hollow's sign-out app come to life. Here you paste your Screen 4.5 starter prompt straight into the primary AI tool you already know (Gemini Canvas builds right in its main panel, and Claude Artifacts and ChatGPT Canvas do the same) so you can click, test, and refine your idea calmly.",
+              "scenarioHook": "You do not need to start in Replit or Lovable to see Cedar Hollow's sign-out app come to life. Here you paste your Screen 4.5 starter prompt straight into the primary AI tool you already know (Gemini Canvas builds right in its main panel, and Claude Artifacts and ChatGPT Canvas do the same) so you can click, test, and refine your idea at your own pace.",
               "whyBetterThanPlainChat": "Handing your primary AI tool a scoped 3-screen spec (instead of a vague 1-sentence wish) produces a clean, testable prototype in minutes without fighting unfamiliar developer menus.",
               "nextBridge": "You have a working clickable prototype! On Screen 4.7 (optional), you can try hosting a practice link in Replit or Lovable, or skip ahead to Screen 4.8 for Save Points."
             },
@@ -2255,7 +2255,7 @@
               "watchMinutes": 10,
               "practiceMinutes": 15,
               "safetyLevel": "green",
-              "tryExercise": "Look at a real app's file list (in the Starter App Lab on Screen 4.3) and ask AI to explain what each top-level folder does in plain English—plus note what version control (Git, GitHub, Azure DevOps) does.",
+              "tryExercise": "Look at a real app's file list (in the Starter App Preview on Screen 4.3) and ask AI to explain what each top-level folder does in plain English, plus note what version control (Git, GitHub, Azure DevOps) does.",
               "takeawayCheck": "Project folders, preview links, version control, and work-laptop boundaries feel clear rather than mysterious.",
               "watchFor": [
                 "The file list on the left is just your project folder; the AI can create and move files there.",
@@ -2304,7 +2304,7 @@
                 "youNeed": [
                   "The Starter App Lab on Screen 4.3 (interactive file explorer)",
                   "Any free AI chat",
-                  "No install needed—Cursor (shown in the video) is optional and best on a personal computer",
+                  "No install needed (Cursor, shown in the video, is optional and best on a personal computer)",
                   "About 15 minutes"
                 ],
                 "steps": [
@@ -2322,36 +2322,36 @@
                     "why": "Asking AI to translate unfamiliar filenames into one plain sentence each proves you never need to memorize coding jargon to stay in control."
                   },
                   {
-                    "title": "Note the version-control and City IT check",
-                    "detail": "Start a Word document or note called 'App notes' (you will keep your app plan next to it on Screen 4.5) and write three quick notes: (1) Git saves snapshots inside your folder, GitHub is the online vault for personal practice, and many City IT teams use Microsoft Azure DevOps for official city apps; (2) Managed city laptops often block local coding installs; (3) To explore hosting on your own later, Screen 4.7 (Replit or Lovable) is optional, with made-up data only.",
+                    "title": "Note the version-control and IT check",
+                    "detail": "Start a Word document or note called 'App notes' (you will keep your app plan next to it on Screen 4.5) and write three quick notes: (1) Git saves snapshots inside your folder, GitHub is the online vault for personal practice, and many IT teams use Microsoft Azure DevOps for official workplace apps; (2) Managed work laptops often block local coding installs; (3) To explore hosting on your own later, Screen 4.7 (Replit or Lovable) is optional, with made-up data only.",
                     "expect": "A clear mental map of project folders, version control, and your next step.",
-                    "why": "Capturing the Git / GitHub / Azure DevOps distinction and work-laptop boundaries sets realistic expectations before you explore hosting or talk with City IT."
+                    "why": "Writing down the Git / GitHub / Azure DevOps distinction and work-laptop boundaries sets realistic expectations before you explore hosting or talk with your IT team."
                   }
                 ],
                 "whyItMatters": "Multi-file app folders, GitHub, and Azure DevOps now make plain sense instead of feeling intimidating, and you know why managed city laptops often block local coding installs.",
                 "stuck": [
                   {
-                    "problem": "My city work laptop blocks installing Cursor, Claude Code, or Node.js.",
-                    "fix": "That is completely normal on managed municipal laptops. Do not try to bypass IT blocks—you will build your first prototype in a browser chat tool on Screen 4.6, and can optionally explore Replit or Lovable (Screen 4.7) with made-up data, or try local tools on a personal computer at home."
+                    "problem": "My work laptop blocks installing Cursor, Claude Code, or Node.js.",
+                    "fix": "That is completely normal on managed work laptops. Do not try to bypass IT blocks. You will build your first prototype in a browser chat tool on Screen 4.6, and can optionally explore Replit or Lovable (Screen 4.7) with made-up data, or try local tools on a personal computer at home."
                   },
                   {
-                    "problem": "I don't know whether my city IT team uses GitHub or Azure DevOps.",
-                    "fix": "You don't need to know yet! If you ever share a prototype with IT, you can ask: 'If we ever turn this into a real city tool, would it live in Power Apps, Microsoft Lists, or Azure DevOps?'"
+                    "problem": "I don't know whether my IT team uses GitHub or Azure DevOps.",
+                    "fix": "You don't need to know yet! If you ever share a prototype with IT, you can ask: 'If we ever turn this into a real workplace tool, would it live in Power Apps, Microsoft Lists, or Azure DevOps?'"
                   }
                 ],
                 "capabilities": []
               },
               "lessonTitle": "Peek Inside an App Folder (Plus GitHub, Azure DevOps & Work Laptops)",
-              "scenarioHook": "When you move beyond a single chat panel, an app becomes a small folder of files—and terms like Git, GitHub, and Azure DevOps start popping up everywhere. Here you learn what those files do in plain English and why managed city work laptops often block local coding installs.",
-              "whyBetterThanPlainChat": "Asking AI to translate unfamiliar filenames into one plain sentence each removes the mystery—and knowing how City IT uses Microsoft 365 and Azure DevOps sets realistic expectations from the start.",
+              "scenarioHook": "When you move beyond a single chat panel, an app becomes a small folder of files, and terms like Git, GitHub, and Azure DevOps start popping up everywhere. Here you learn what those files do in plain English and why managed work laptops often block local coding installs.",
+              "whyBetterThanPlainChat": "Asking AI to translate unfamiliar filenames into one plain sentence each removes the mystery, and knowing how IT teams use Microsoft 365 and Azure DevOps sets realistic expectations from the start.",
               "nextBridge": "You understand how real apps are organized. On Screen 4.5, you will write a 1-page plan for your own equipment sign-out app before building anything."
             }
           ]
         },
         {
           "id": "path-d-hosted-practice",
-          "title": "Optional Hosting Practice — Set Up Replit or Lovable (2 Paths)",
-          "subtitle": "Ready to host a live practice link on your own, or build something bigger when a city work laptop blocks local tools? Pick Replit OR Lovable below. Explore on your own with made-up sample data—these usually won't host official city apps.",
+          "title": "Optional Hosting Practice: Set Up Replit or Lovable (2 Paths)",
+          "subtitle": "Ready to host a live practice link on your own, or build something bigger when a work laptop blocks local tools? Pick Replit OR Lovable below. Explore on your own with made-up sample data, since these usually won't host official workplace apps.",
           "defaultOpen": false,
           "lessons": [
             {
@@ -2362,7 +2362,7 @@
               "practiceMinutes": 20,
               "safetyLevel": "green",
               "tryExercise": "Optional Lovable path: set up a free personal Lovable account, paste your Screen 4.5 starter prompt using made-up data only, and test adding, filtering, editing, and checking History.",
-              "takeawayCheck": "You know how to set up Lovable properly, keep version 1 scoped with Plan mode, and undo edits in History—for personal learning and practice hosting.",
+              "takeawayCheck": "You know how to set up Lovable properly, keep version 1 scoped with Plan mode, and undo edits in History for personal learning and practice hosting.",
               "linkedSkillSlug": "mini-app-spec",
               "bridgingLine": "Choose this lesson if you want to explore Lovable as your hosted practice builder. Treat it as a personal learning sandbox with made-up data, not an official city hosting platform.",
               "watchFor": [
@@ -2401,17 +2401,17 @@
                     "Last month's real city log with the phone numbers deleted"
                   ],
                   "correctIndex": 0,
-                  "explanation": "Personal browser builders like Lovable are strictly for made-up sample data. Real employee or resident records stay inside IT-approved city systems."
+                  "explanation": "Personal browser builders like Lovable are strictly for made-up sample data. Real employee or customer records stay inside IT-approved workplace systems."
                 },
                 {
-                  "question": "Your Lovable practice app works well. Can you ask centralized City IT to just move your Lovable account into production for the whole city?",
+                  "question": "Your Lovable practice app works well. Can you ask your IT team to just move your personal Lovable account into production for the whole organization?",
                   "options": [
                     "Yes, IT can always adopt any personal web app overnight",
-                    "Probably not—use it as a personal learning project and visual prototype to discuss official options with IT",
+                    "Probably not. Use it as a personal learning project and visual prototype to discuss official options with IT.",
                     "Only if you remove the login screen first"
                   ],
                   "correctIndex": 1,
-                  "explanation": "Centralized City IT has to manage security, accessibility, public records, sign-in, and long-term support. A personal Lovable prototype is a great way to learn and show what your team needs, even when IT builds the official tool elsewhere."
+                  "explanation": "Centralized IT has to manage security, accessibility, data retention, sign-in, and long-term support. A personal Lovable prototype is a great way to learn and show what your team needs, even when IT builds the official tool elsewhere."
                 }
               ],
               "guide": {
@@ -2444,7 +2444,7 @@
                   },
                   {
                     "title": "Bookmark your working version in History (and optional GitHub sync)",
-                    "detail": "Open History in the top bar and click the bookmark icon on your working version—this is your Save Point. If you also want to try the optional GitHub-to-Vercel route on Screen 4.12, open Project Settings > Git > GitHub and connect a personal practice-only GitHub account.",
+                    "detail": "Open History in the top bar and click the bookmark icon on your working version. That is your Save Point. If you also want to try the optional GitHub-to-Vercel route on Screen 4.12, open Project Settings > Git > GitHub and connect a personal practice-only GitHub account.",
                     "expect": "Your working version is bookmarked in History so you can revert any future mistake in one click.",
                     "why": "Bookmarking your working version in History gives you a 1-click undo button before you experiment with bigger edits."
                   }
@@ -2452,8 +2452,8 @@
                 "whyItMatters": "You set up Lovable cleanly without letting it invent logins or databases you did not ask for, and you know how to protect your work with History bookmarks before trying bigger edits.",
                 "stuck": [
                   {
-                    "problem": "My city work laptop blocks Lovable.",
-                    "fix": "That is common on municipal networks. Watch 11:52 to 22:58 to learn the workflow, or try the hands-on steps from a personal laptop at home with made-up data."
+                    "problem": "My work laptop blocks Lovable.",
+                    "fix": "That is common on office networks. Watch 11:52 to 22:58 to learn the workflow, or try the hands-on steps from a personal laptop at home with made-up data."
                   },
                   {
                     "problem": "My test loan disappears when I reload.",
@@ -2469,12 +2469,12 @@
                 ],
                 "prerequisiteLessonId": "d-2-primary-tool-build",
                 "platformNotes": {
-                  "copilot": "If your agency provides Microsoft 365 Copilot Cowork or Power Apps, you can build an internal work version there instead of using Lovable."
+                  "copilot": "If your workplace provides Microsoft 365 Copilot Cowork or Power Apps, you can build an internal work version there instead of using Lovable."
                 }
               },
               "lessonTitle": "Optional Hosting Practice: Set Up & Build in Lovable (Personal Practice)",
-              "scenarioHook": "Ready to explore how hosted browser builders work on your own—or practicing when a city laptop blocks local developer tools? Follow this path to set up Lovable properly on a personal account with Cedar Hollow's made-up data, using Plan mode and History bookmarks from minute one.",
-              "whyBetterThanPlainChat": "Lovable gives you live previews, multi-file editing, and built-in History revert buttons in one browser tab—just treat it as a personal learning sandbox, not official city hosting.",
+              "scenarioHook": "Ready to explore how hosted browser builders work on your own, or practicing when a work laptop blocks local developer tools? Follow this path to set up Lovable on a personal account with Cedar Hollow's made-up data, using Plan mode and History bookmarks from minute one.",
+              "whyBetterThanPlainChat": "Lovable gives you live previews, multi-file editing, and built-in History revert buttons in one browser tab. Just treat it as a personal learning sandbox, not official workplace hosting.",
               "nextBridge": "Your Lovable practice build is running and bookmarked in History. On Screen 4.8, you practice taking a Save Point and undoing a big AI change."
             },
             {
@@ -2487,9 +2487,9 @@
               "tryExercise": "Optional Replit path: set up a free personal Replit account, use Replit Agent's Plan step with your Screen 4.5 prompt and made-up data, test the live Preview, and explore Checkpoints.",
               "takeawayCheck": "You know how to set up Replit safely for personal learning, review the Agent's plan before it builds, inspect project files, and publish a practice link with Green data only.",
               "linkedSkillSlug": "mini-app-spec",
-              "bridgingLine": "Choose this lesson if you want to explore Replit as your hosted practice builder—especially helpful if your city laptop blocks local coding tools and you want to see real files, previews, and hosting in one browser tab.",
+              "bridgingLine": "Choose this lesson if you want to explore Replit as your hosted practice builder. It is especially helpful if your work laptop blocks local coding tools and you want to see real files, previews, and hosting in one browser tab.",
               "watchFor": [
-                "Replit Agent proposes an app plan before building—review and trim extra features before approving.",
+                "Replit Agent proposes an app plan before building; review and trim extra features before approving.",
                 "The Preview pane lets you click every button live while the Files panel shows the real folder behind the scenes.",
                 "Checkpoints act as automatic Save Points so you can roll back if a later change breaks something."
               ],
@@ -2502,7 +2502,7 @@
                   "options": [
                     "That the plan sticks to your 3 screens, uses made-up data only, and skips logins or databases you didn't ask for",
                     "That the Agent added as many extra features as possible",
-                    "Nothing—always approve immediately so it builds faster"
+                    "Nothing, always approve right away so it builds faster"
                   ],
                   "correctIndex": 0,
                   "explanation": "Trimming unwanted logins, databases, or extra dashboards during the Plan step keeps your practice app clean, fast, and easy to understand."
@@ -2511,18 +2511,18 @@
                   "question": "Why might a city professional choose Replit for personal learning even though it won't host an official city app?",
                   "options": [
                     "Because Replit automatically connects to city payroll and HR systems",
-                    "Because it runs in a browser sandbox with nothing to install—useful when a managed work laptop blocks local developer tools",
-                    "Because Replit replaces Microsoft 365 and Azure DevOps for city IT"
+                    "Because it runs in a browser sandbox with nothing to install, which helps when a managed work laptop blocks local developer tools",
+                    "Because Replit replaces Microsoft 365 and Azure DevOps for your IT team"
                   ],
                   "correctIndex": 1,
-                  "explanation": "Replit is a great browser-based sandbox for learning how multi-file apps, previews, checkpoints, and hosting work—strictly with made-up sample data."
+                  "explanation": "Replit is a good browser-based sandbox for learning how multi-file apps, previews, checkpoints, and hosting work, using made-up sample data only."
                 }
               ],
               "guide": {
                 "goal": "By the end you will have set up a personal Replit workspace, built your 3-screen practice app from your Screen 4.5 plan, tested the Preview, and located Checkpoints and Publish.",
                 "youNeed": [
                   "Your saved plan from Screen 4.5",
-                  "Free personal Replit account (replit.com) using a personal email—made-up sample data only",
+                  "Free personal Replit account (replit.com) using a personal email (made-up sample data only)",
                   "Work laptop blocks Replit? Try from a personal computer at home, or watch the video and take notes",
                   "About 20 minutes"
                 ],
@@ -2535,7 +2535,7 @@
                   },
                   {
                     "title": "Paste your Screen 4.5 prompt and review the Agent's plan",
-                    "detail": "Paste only the starter build prompt from Screen 4.5, add the guardrails below, and send. When Replit Agent replies with a proposed plan, read it carefully—uncheck or ask it to remove logins, email alerts, or extra databases before clicking Approve & Start.",
+                    "detail": "Paste only the starter build prompt from Screen 4.5, add the guardrails below, and send. When Replit Agent replies with a proposed plan, read it closely. Uncheck or ask it to remove logins, email alerts, or extra databases before clicking Approve & Start.",
                     "prompt": "Build this as a simple practice web app using ONLY made-up sample data. Save entries in browser local storage so they stay after reload. No logins, no backend database, no secrets. Keep strictly to the 3 screens in my plan.",
                     "expect": "Replit Agent builds the files, installs packages in its own sandbox, and opens a live Preview tab.",
                     "why": "Reviewing Replit Agent's proposed plan before clicking Approve keeps version 1 lean and stops unwanted features from creeping in."
@@ -2548,7 +2548,7 @@
                   },
                   {
                     "title": "Locate Checkpoints (Save Points) and optional practice Publish",
-                    "detail": "Look at the Agent timeline for the Rollback / Checkpoint option—that is your safety net before big edits. When you want to test how hosting works, click Publish (top right) to see how a shareable .replit.app practice link works—and remember to unpublish or delete it once you finish practicing.",
+                    "detail": "Look at the Agent timeline for the Rollback / Checkpoint option, which is your safety net before big edits. When you want to test how hosting works, click Publish (top right) to see how a shareable .replit.app practice link works, and remember to unpublish or delete it once you finish practicing.",
                     "expect": "You know how to roll back a bad change and understand what publishing a live link involves.",
                     "why": "Locating Checkpoints and the Publish button before making big changes shows you both your undo safety net and how browser hosting works."
                   }
@@ -2556,7 +2556,7 @@
                 "whyItMatters": "You now know how to set up and steer Replit cleanly on your own, giving you a browser sandbox whenever you want to practice multi-file apps or hosting without installing developer tools.",
                 "stuck": [
                   {
-                    "problem": "My city work laptop blocks replit.com.",
+                    "problem": "My work laptop blocks replit.com.",
                     "fix": "That is normal on managed networks. Watch the 16-minute walkthrough to see the full workflow, and try the hands-on build on a personal laptop at home with made-up data."
                   },
                   {
@@ -2575,15 +2575,15 @@
               },
               "lessonTitle": "Optional Hosting Practice: Set Up & Build in Replit (Personal Practice)",
               "scenarioHook": "Prefer to explore Replit as your hosted browser workspace? This guide walks you through creating a personal Replit account, reviewing Replit Agent's plan before it builds Cedar Hollow's sign-out tracker, checking the Files panel, and locating Checkpoints and practice Publish.",
-              "whyBetterThanPlainChat": "Reviewing Replit Agent's proposed plan before clicking Approve keeps it from inventing logins or databases you didn't ask for—and lets you learn real hosting safely in a browser sandbox.",
+              "whyBetterThanPlainChat": "Reviewing Replit Agent's proposed plan before clicking Approve keeps it from inventing logins or databases you didn't ask for, and lets you learn real hosting safely in a browser sandbox.",
               "nextBridge": "Your Replit practice workspace is up and running. On Screen 4.8, you practice taking a Save Point and undoing a big AI change."
             }
           ]
         },
         {
           "id": "path-d-shipping",
-          "title": "Version Control, Data, Security & City IT Checks (6 Essentials)",
-          "subtitle": "The practical habits that separate a fragile demo from a safe, maintainable project—and help you partner smoothly with City IT.",
+          "title": "Version Control, Data, Security & IT Checks (6 Essentials)",
+          "subtitle": "The practical habits that separate a fragile demo from a safe, maintainable project, and help you partner with your IT team.",
           "defaultOpen": false,
           "lessons": [
             {
@@ -2667,16 +2667,16 @@
                     "title": "Roll back to your Save Point",
                     "detail": "Restore the clean version you saved in Step 1: in Lovable, open History > Bookmarks and click Revert; in Replit, click Rollback on your earlier Checkpoint; in a Git folder, ask your coding tool to revert to your 'working v1' commit; in Gemini Canvas, Claude, or ChatGPT Canvas, paste your saved signout_working_v1.txt back in and ask it to restore exactly that version. Then run one quick click test.",
                     "expect": "Your clean 3-screen app is back, and your test click still passes.",
-                    "why": "Rolling back to your Save Point proves your safety net actually works—turning a potential afternoon lost into a 10-second fix."
+                    "why": "Rolling back to your Save Point proves your safety net actually works, turning a potential lost afternoon into a 10-second fix."
                   },
                   {
                     "title": "Check your save history (and remember Azure DevOps)",
-                    "detail": "Open your tool's version history (Lovable History, Replit Checkpoints, or a GitHub commits list) to see the timeline of saved snapshots. In a chat tool, your history is your dated text files in your AI Practice folder, so check that signout_working_v1.txt is there. Write one note in your App notes: 'Git tracks Save Points in my folder; GitHub is the cloud vault for personal practice; many City IT teams use Microsoft Azure DevOps for official city code.'",
+                    "detail": "Open your tool's version history (Lovable History, Replit Checkpoints, or a GitHub commits list) to see the timeline of saved snapshots. In a chat tool, your history is your dated text files in your AI Practice folder, so check that signout_working_v1.txt is there. Write one note in your App notes: 'Git tracks Save Points in my folder; GitHub is the cloud vault for personal practice; many IT teams use Microsoft Azure DevOps for official workplace code.'",
                     "expect": "You know exactly where your undo button lives before any future AI edit.",
-                    "why": "Checking your save timeline connects this habit directly to Git, GitHub, and Microsoft Azure DevOps used by city IT teams."
+                    "why": "Checking your save timeline connects this habit directly to Git, GitHub, and Microsoft Azure DevOps used by workplace IT teams."
                   }
                 ],
-                "whyItMatters": "Taking a Save Point before any big AI edit turns a broken redesign into a 10-second rewind instead of a lost afternoon. Git, GitHub, and City IT's Azure DevOps all rely on this exact snapshot habit.",
+                "whyItMatters": "Taking a Save Point before any big AI edit turns a broken redesign into a 10-second rewind instead of a lost afternoon. Git, GitHub, and enterprise Azure DevOps all rely on this exact snapshot habit.",
                 "stuck": [
                   {
                     "problem": "The Revert or Rollback button is grayed out.",
@@ -2684,15 +2684,15 @@
                   },
                   {
                     "problem": "My work laptop blocks GitHub, Lovable, and Replit.",
-                    "fix": "Practice the exact same habit inside Gemini Canvas, Claude Artifacts, or ChatGPT Canvas by saving your working code into a dated text file before asking for big changes—or watch the 12-minute Git video and try GitHub from a personal computer at home."
+                    "fix": "Practice the exact same habit inside Gemini Canvas, Claude Artifacts, or ChatGPT Canvas by saving your working code into a dated text file before asking for big changes, or watch the 12-minute Git video and try GitHub from a personal computer at home."
                   }
                 ],
                 "capabilities": [],
                 "prerequisiteLessonId": "d-2-primary-tool-build"
               },
               "lessonTitle": "Save Points & Undo: Practice the Habit Behind Git & GitHub",
-              "scenarioHook": "AI coding tools sometimes fix one button while accidentally breaking another. Before asking AI for a big redesign on your Cedar Hollow tracker, you take a named Save Point ('working v1') and practice rewinding once—so a bad AI edit costs ten seconds instead of an afternoon.",
-              "whyBetterThanPlainChat": "In plain chat you scroll up and hope the older version still runs; with Git Save Points (and GitHub or City IT's Azure DevOps), you have a guaranteed rewind button before every bold experiment.",
+              "scenarioHook": "AI coding tools sometimes fix one button while accidentally breaking another. Before asking AI for a big redesign on your Cedar Hollow tracker, you take a named Save Point ('working v1') and practice rewinding once so a bad AI edit costs ten seconds instead of an afternoon.",
+              "whyBetterThanPlainChat": "In plain chat you scroll up and hope the older version still runs; with Git Save Points (and GitHub or your IT team's Azure DevOps), you have a reliable rewind button before every big edit.",
               "nextBridge": "You have a reliable undo habit. On Screen 4.9, you decide where your app's records should actually live when more than one person needs to use it."
             },
             {
@@ -2768,14 +2768,14 @@
                   },
                   {
                     "title": "Ask the AI to compare three options",
-                    "detail": "Every small app stores its records in one of three places shown below: (1) Browser storage (saved only on this one laptop—great for solo practice), (2) a shared Microsoft List or Google Sheet (one shared table IT already supports for a small city team), or (3) a shared database like Supabase (powerful for larger apps, but requires sign-ins, Row-Level Security locks, and IT review). Paste the prompt below into any chat with your answers from Step 1.",
+                    "detail": "Every small app stores its records in one of three places shown below: (1) Browser storage (saved only on this one laptop, great for solo practice), (2) a shared Microsoft List or Google Sheet (one shared table IT already supports for a small team), or (3) a shared database like Supabase (helpful for larger apps, though it requires sign-ins, rules for who sees which records, and IT review). Paste the prompt below into any chat with your answers from Step 1.",
                     "prompt": "My small team app: [one-line purpose]. Shared by several people: [yes/no]. Several devices: [yes/no]. Must survive a cleared browser: [yes/no]. Personal details: [yes/no]. Compare browser storage, a Microsoft List or Google Sheet, and a database table like Supabase. Recommend the simplest that fits, in plain English, under 150 words.",
                     "expect": "A recommendation with a reason; for a shared team tracker, often a List or Sheet.",
                     "why": "Having AI compare browser storage, Microsoft Lists/Sheets, and a database lays out the trade-offs in plain English before you over-build.",
                     "visual": {
                       "src": "/images/where-app-data-lives.webp",
-                      "alt": "Diagram titled Where Does Your App's Data Live? showing three cards from left to right: 1. This Browser Only (Solo Practice), 2. Microsoft List / Sheet (Small City Team — IT already supports), and 3. Shared Database (Larger Multi-User Apps — needs sign-ins, rules for who sees which records, and IT review).",
-                      "caption": "Always pick the simplest storage rung that fits who needs to see the records—and talk with City IT before storing any real agency data."
+                      "alt": "Diagram titled Where Does Your App's Data Live? showing three cards from left to right: 1. This Browser Only (Solo Practice), 2. Microsoft List / Sheet (Small Team, IT already supports), and 3. Shared Database (Larger Multi-User Apps: needs sign-ins, rules for who sees which records, and IT review).",
+                      "caption": "Always pick the simplest storage option that fits who needs to see the records, and talk with your IT team before storing any real work data."
                     }
                   },
                   {
@@ -2788,7 +2788,7 @@
                     "title": "Write your decision in two lines",
                     "detail": "Add to your plan: 'Practice version: browser storage. Real team version: [choice], because [reason].' Then add which team you would ask before using real records, such as IT or your records officer.",
                     "expect": "A two-line storage decision in your plan, ready for the Safety Check on Screen 4.10.",
-                    "why": "Writing a two-line storage decision (and who in IT to ask) prepares you for the Safety Check on Screen 4.10 and real conversations with City IT."
+                    "why": "Writing a two-line storage decision (and who in IT to ask) prepares you for the Safety Check on Screen 4.10 and real conversations with your IT team."
                   }
                 ],
                 "whyItMatters": "Where records live decides who can view or edit them, making storage a privacy and governance decision rather than just a technical detail.",
@@ -2806,7 +2806,7 @@
                 "prerequisiteLessonId": "d-2-primary-tool-build"
               },
               "lessonTitle": "Where Does Data Live? Browser vs. Microsoft Lists vs. Database",
-              "scenarioHook": "Three Cedar Hollow staff test your equipment tracker, and each person sees a different list on their own laptop—because browser storage only lives on one device. Here you compare browser storage, Microsoft Lists/Sheets, and a real database so you pick the simplest option that fits (and know what to ask City IT).",
+              "scenarioHook": "Three Cedar Hollow staff test your equipment tracker, and each person sees a different list on their own laptop because browser storage only lives on one device. Here you compare browser storage, Microsoft Lists/Sheets, and a real database so you pick the simplest option that fits and know what to ask your IT team.",
               "whyBetterThanPlainChat": "Thinking through where records live *before* sharing a link prevents lost entries and avoids adding complex database logins when a Microsoft List IT already supports will do the job cleanly.",
               "nextBridge": "Your storage decision is written down. On Screen 4.10, you run a structured Safety & Security Check before anyone else ever opens a link."
             },
@@ -2887,8 +2887,8 @@
                   {
                     "title": "Confirm only made-up sample data appears",
                     "detail": "Click through every screen. Every name, phone number, and email must be fictional, like 'Alex M.' or the Cedar Hollow practice log. Delete any real details you typed while testing.",
-                    "expect": "Zero real employee, resident, or department records anywhere in the prototype.",
-                    "why": "Clicking through every screen confirms no real employee or resident details slipped in during testing."
+                    "expect": "No real employee, customer, or department records anywhere in the prototype.",
+                    "why": "Clicking through every screen confirms no real employee or customer details slipped in during testing."
                   },
                   {
                     "title": "Check who can see the records",
@@ -2901,14 +2901,14 @@
                     "detail": "Click Copy prompt below and paste it into a new chat. Replace the line in square brackets with your app's one-line purpose and your results from Steps 1 to 4. Read the Skeptic's points closely and ignore the closing line about Stage 5.",
                     "expect": "Eight or more concrete objections from four reviewers. Anything about real data, secrets, or who can see records must be fixed before Screen 4.12 (or before sharing any link); cosmetic ideas can wait.",
                     "show": "skillPrompt",
-                    "why": "Running the AI Council Skeptic pass surfaces blind spots you might miss when you are close to the prototype—before anyone else opens a link."
+                    "why": "Running the AI Council Skeptic pass surfaces blind spots you might miss when you are close to the prototype, before anyone else opens a link."
                   }
                 ],
                 "whyItMatters": "You ran the three checks that catch almost every beginner app leak: zero exposed secrets, zero real personal data, and records restricted to the right people.",
                 "stuck": [
                   {
                     "problem": "My tool does not have a built-in Security scan button.",
-                    "fix": "Use Step 2's prompt in chat and add: 'Also tell me whether anyone with the link could see data they should not see.' Note any open questions for City IT."
+                    "fix": "Use Step 2's prompt in chat and add: 'Also tell me whether anyone with the link could see data they should not see.' Note any open questions for your IT team."
                   },
                   {
                     "problem": "A security finding uses technical words I do not understand.",
@@ -2916,7 +2916,7 @@
                   },
                   {
                     "problem": "My work laptop blocks hosted builders (Screen 4.7).",
-                    "fix": "Run Steps 2 to 5 on your Screen 4.6 prototype in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, or watch the 12-minute checklist video and write down the three security questions you would ask City IT before launching any real tool."
+                    "fix": "Run Steps 2 to 5 on your Screen 4.6 prototype in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, or watch the 12-minute checklist video and write down the three security questions you would ask your IT team before launching any real tool."
                   }
                 ],
                 "capabilities": [
@@ -2927,7 +2927,7 @@
               "lessonTitle": "Safety & Security Check: Catch Leaks Before Sharing Any Link",
               "scenarioHook": "Prototypes look finished long before they are safe to share. Before letting anyone else open a link to your Cedar Hollow prototype, run this 3-point Safety & Security Check (no exposed keys, no real personal data, and clear data access rules), plus a skeptic's second opinion to catch blind spots.",
               "whyBetterThanPlainChat": "Asking AI 'is this secure?' rarely catches subtle gaps; running a structured security check plus our Skeptic review lens surfaces hidden risks before a link gets forwarded.",
-              "nextBridge": "Your prototype passed its Safety & Security Check. On Screen 4.11, you learn how to troubleshoot errors calmly whenever an AI edit breaks a screen."
+              "nextBridge": "Your prototype passed its Safety & Security Check. On Screen 4.11, you learn how to troubleshoot errors step by step whenever an AI edit breaks a screen."
             },
             {
               "id": "d-7-debugging-ai",
@@ -3001,7 +3001,7 @@
                   },
                   {
                     "title": "Open the browser's error log (Console)",
-                    "detail": "Every web browser has a built-in error log called the Console that records exact behind-the-scenes error messages whenever a button fails—giving AI real evidence instead of guesswork. Click on your prototype preview, press Ctrl+Shift+J on Windows (Cmd+Option+J on a Mac) to open the Console, and click your Test error button. If nothing opens (many managed work laptops switch the Console off), that is fine: copy the red error message your AI tool shows on screen instead and carry on with Step 3.",
+                    "detail": "Every web browser has a built-in error log called the Console that records exact behind-the-scenes error messages whenever a button fails, giving AI real evidence instead of guesswork. Click on your prototype preview, press Ctrl+Shift+J on Windows (Cmd+Option+J on a Mac) to open the Console, and click your Test error button. If nothing opens (many managed work laptops switch the Console off), that is fine: copy the red error message your AI tool shows on screen instead and carry on with Step 3.",
                     "expect": "A red line appears in the Console (or an error message in your AI tool's preview) containing 'Practice error: test button clicked'.",
                     "why": "Opening the browser's Console shows you the exact red clue the browser sees, instead of guessing why a screen went blank."
                   },
@@ -3029,7 +3029,7 @@
                 "stuck": [
                   {
                     "problem": "Nothing opens when I press the Console shortcut.",
-                    "fix": "Some managed work laptops disable browser developer tools. Try on a personal computer at home, or copy any red error banner your AI tool shows on screen—Step 4's prompt works identically."
+                    "fix": "Some managed work laptops disable browser developer tools. Try on a personal computer at home, or copy any red error banner your AI tool shows on screen. Step 4's prompt works identically."
                   },
                   {
                     "problem": "The Console is full of yellow and gray lines.",
@@ -3037,16 +3037,16 @@
                   },
                   {
                     "problem": "I skipped hosted builders on Screen 4.7.",
-                    "fix": "This exact workflow works on your Screen 4.6 prototype in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas—or watch the 13-minute video and keep Step 4's prompt in your notes."
+                    "fix": "This exact workflow works on your Screen 4.6 prototype in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, or watch the 13-minute video and keep Step 4's prompt in your notes."
                   }
                 ],
                 "capabilities": [],
                 "prerequisiteLessonId": "d-4-git-checkpoints"
               },
-              "lessonTitle": "Fix Errors Calmly (Stop Typing 'It's Broken')",
-              "scenarioHook": "Sooner or later, an AI edit will throw a red error or blank screen. Instead of panicking or starting over, you practice opening the browser's error log (the Console), copying the exact red line, and having a calm troubleshooting conversation—asking AI to explain the cause and propose the smallest fix first.",
+              "lessonTitle": "Fix Errors Step by Step (Stop Typing 'It's Broken')",
+              "scenarioHook": "Sooner or later, an AI edit will throw a red error or blank screen. Instead of panicking or starting over, you practice opening the browser's error log (the Console), copying the exact red line, and asking AI to explain the cause and propose the smallest fix first.",
               "whyBetterThanPlainChat": "Typing 'it's broken, fix it' makes AI guess and rewrite working screens; handing it the exact Console message and asking it to investigate before editing fixes the bug cleanly on the first try.",
-              "nextBridge": "Errors no longer derail your build. On Screen 4.12, you practice showing or publishing a personal Green-data prototype—and see how official city hosting differs."
+              "nextBridge": "Errors no longer derail your build. On Screen 4.12, you practice showing or publishing a personal Green-data prototype and see how official workplace hosting differs."
             },
             {
               "id": "d-8-deploy-vercel",
@@ -3056,7 +3056,7 @@
               "practiceMinutes": 15,
               "safetyLevel": "green",
               "tryExercise": "Pick the practice route that matches what you built (show it on your screen, your chat tool's own share link if IT allows, Replit or Lovable Publish, or GitHub → Vercel), use made-up data only, never put secret keys in the code, and check that a small change shows up.",
-              "takeawayCheck": "You know how your prototype can be shown or shared safely, and when a real link needs City IT.",
+              "takeawayCheck": "You know how your prototype can be shown or shared safely, and when a real link needs your IT team.",
               "bridgingLine": "The video shows the import-and-deploy clicks. This exercise adds two checks: visit your link the way a stranger would, and confirm a small change publishes on its own.",
               "watchFor": [
                 "Your GitHub account has to be connected to Vercel before your projects show up to import.",
@@ -3108,7 +3108,7 @@
                 "youNeed": [
                   "Your checked prototype from Screen 4.6 (or 4.7), backed up with a Save Point on Screen 4.8 and verified on Screen 4.10",
                   "Choose one practice route: (A) built only in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas: show it on your own screen, or use the chat tool's own share link only if IT allows it; (B) Replit Publish (from Screen 4.7) for a .replit.app link; (C) Lovable Publish (from Screen 4.7); or (D) free personal Vercel Hobby (vercel.com), only if you connected Lovable to a personal GitHub account on Screen 4.7",
-                  "Important: Personal Hobby/free tiers are strictly for solo personal learning with made-up sample data—official city apps require IT-approved hosting",
+                  "Important: Personal Hobby/free tiers are strictly for solo personal learning with made-up sample data; official workplace apps require IT-approved hosting",
                   "About 15 minutes"
                 ],
                 "steps": [
@@ -3126,7 +3126,7 @@
                   },
                   {
                     "title": "Leave secrets empty and click Deploy (Vercel route)",
-                    "detail": "Environment Variables are a host's locked settings drawer for passwords and API keys—kept completely outside your code and chat history so visitors can never read them. For a browser-storage practice prototype, leave Environment Variables empty, click Deploy, and wait a minute or two.",
+                    "detail": "Environment Variables are a host's locked settings drawer for passwords and API keys, kept outside your code and chat history so visitors can never read them. For a browser-storage practice prototype, leave Environment Variables empty, click Deploy, and wait a minute or two.",
                     "expect": "A success screen with a live link ending in .vercel.app.",
                     "why": "Leaving secrets empty for a browser-storage prototype reinforces where real secrets belong (environment settings, never in code or chat)."
                   },
@@ -3134,7 +3134,7 @@
                     "title": "Check what someone else would see",
                     "detail": "Showing it on your screen only? Click through every screen and confirm only made-up sample data appears. If you made a link, copy it, open a private/incognito window (Ctrl+Shift+N on Windows, Cmd+Shift+N on Mac), paste the link, and press Enter. A public link should open and show only made-up data; an invite-only link should NOT open for a signed-out visitor.",
                     "expect": "Only fictional Cedar Hollow rows appear, and your link behaves the way the sharing setting you chose says it should.",
-                    "why": "Testing your live link in a private/incognito window lets you see exactly what a stranger sees—catching accidental private data immediately."
+                    "why": "Testing your live link in a private/incognito window lets you see exactly what a stranger sees, catching accidental private data right away."
                   },
                   {
                     "title": "Make one tiny change and verify updates",
@@ -3144,7 +3144,7 @@
                   },
                   {
                     "title": "Take the practice link down when finished",
-                    "detail": "Treat this as a solo personal learning test and delete, unpublish, or stop sharing any link when you finish. Do not share a personal chat, Vercel Hobby, Replit, or Lovable link for city team use—show a live demo on your screen or talk with City IT about approved hosting instead.",
+                    "detail": "Treat this as a solo personal learning test and delete, unpublish, or stop sharing any link when you finish. Do not share a personal chat, Vercel Hobby, Replit, or Lovable link for team use at work. Show a live demo on your screen or talk with your IT team about approved hosting instead.",
                     "expect": "The temporary practice link is removed cleanly.",
                     "why": "Taking down the temporary practice link honors personal Hobby terms and keeps test links from floating around unattended."
                   }
@@ -3160,7 +3160,7 @@
                     "fix": "Copy the last few red lines from the build log and use the Screen 4.11 debugging prompt in Chat mode. Your earlier working version stays untouched."
                   },
                   {
-                    "problem": "My city work laptop blocks GitHub, Vercel, Replit, and Lovable.",
+                    "problem": "My work laptop blocks GitHub, Vercel, Replit, and Lovable.",
                     "fix": "Use Route A: demo your chat-tool prototype on your own screen. Watch the 6-minute video to learn the GitHub-to-host mental model, and try the hands-on publish test from a personal computer at home with made-up data if you like."
                   }
                 ],
@@ -3170,9 +3170,9 @@
                   "copilot": "Built inside Microsoft 365 Copilot Cowork or Power Apps? Use Publish and Share there so access stays inside your city's Microsoft 365 security boundary."
                 }
               },
-              "lessonTitle": "Publish a Personal Practice Link (And Understand City IT Hosting)",
+              "lessonTitle": "Publish a Personal Practice Link (And Understand Workplace IT Hosting)",
               "scenarioHook": "Want to see how a prototype gets shown or goes live? Here you demo your checked, made-up-data Cedar Hollow prototype on your screen or at a temporary practice link, check what someone else would see, watch an update show up, and take any link down when you're done.",
-              "whyBetterThanPlainChat": "Walking through a practice publish once demystifies how hosting works—while making crystal clear why official city tools require City IT governance, accessibility checks, and long-term support.",
+              "whyBetterThanPlainChat": "Walking through a practice publish once shows you how hosting works, and makes it clear why official workplace tools require IT review, accessibility checks, and long-term support.",
               "nextBridge": "You have seen how a live link goes up safely. On Screen 4.13, run the final sanity check: could a 3-step automation beat building a custom app?"
             },
             {
@@ -3249,7 +3249,7 @@
                   {
                     "title": "Ask the AI to compare both routes",
                     "detail": "Paste the prompt below into any chat, adding your When-then line.",
-                    "prompt": "Task: [your When-then line]. For a small city team, compare a 3-step automation (such as Microsoft Forms plus Power Automate, or Google Forms email alerts) with a custom web app. Cover setup time, who maintains it, data safety and cost. Recommend one in plain English, under 150 words.",
+                    "prompt": "Task: [your When-then line]. For a small office team, compare a 3-step automation (such as Microsoft Forms plus Power Automate, or Google Forms email alerts) with a custom web app. Cover setup time, who maintains it, data safety and cost. Recommend one in plain English, under 150 words.",
                     "expect": "A side-by-side comparison and a recommendation, usually the automation for simple intake.",
                     "why": "Asking AI to compare a 3-step automation against a custom app surfaces setup time, data safety, and long-term IT maintenance side by side."
                   },
@@ -3272,7 +3272,7 @@
                     "why": "Writing a one-sentence decision gives you a clear, confident recommendation you can share with your manager or IT in 30 seconds."
                   }
                 ],
-                "whyItMatters": "Knowing when NOT to build a custom app is just as valuable as knowing how to build one. Often a simple form plus a 3-step automation is faster, safer, and far easier for City IT to support.",
+                "whyItMatters": "Knowing when NOT to build a custom app is just as valuable as knowing how to build one. Often a simple form plus a 3-step automation is faster, safer, and far easier for your IT team to support.",
                 "stuck": [
                   {
                     "problem": "I can't find Power Automate at work.",
@@ -3291,7 +3291,7 @@
                 "prerequisiteLessonId": "d-1-copilot-apps"
               },
               "lessonTitle": "Know When a 3-Step Automation Beats a Custom App",
-              "scenarioHook": "Sometimes the smartest decision in city work is realizing you don't need a custom web app at all. Here you compare your Cedar Hollow sign-out workflow against a simple Microsoft Form + Power Automate flow—so you know when a lightweight trigger-and-action setup is faster, safer, and easier for IT to support.",
+              "scenarioHook": "Sometimes the smartest decision at work is realizing you don't need a custom web app at all. Here you compare your Cedar Hollow sign-out workflow against a simple Microsoft Form + Power Automate flow so you know when a lightweight trigger-and-action setup is faster, safer, and easier for IT to support.",
               "whyBetterThanPlainChat": "Comparing both routes in a quick conversation with AI saves weeks of unnecessary building when a 3-step form-to-email automation already solves the real problem.",
               "nextBridge": "You have finished Part 4! Keep using the same everyday rhythm on any future project: Set the scene → Brainstorm → Plan → Build → Polish (and repeat anytime you want to sharpen the work)."
             }
@@ -3303,8 +3303,8 @@
         "brief": "Finish Part 4 by taking the Small Internal App recipe from plan to a checked prototype built on made-up sample data."
       },
       "storyTitle": "Turning a Painful Shared Spreadsheet Into a Clickable Prototype",
-      "whyStartHere": "At Cedar Hollow, the shared equipment checkout spreadsheet keeps getting overwritten every week. Instead of emailing City IT a vague wish list, or jumping straight into an intimidating developer tool, you start with a short scoping conversation. You build your first clickable prototype inside Gemini Canvas, Claude, or ChatGPT, learn version control (Git, GitHub, and Azure DevOps) and City IT realities, and optionally explore hosting a practice link on your own in Replit or Lovable.",
-      "whyThisBeatsPlainChat": "Typing 'build me an equipment app' straight into a builder creates bloated login screens and extra tabs you never wanted. Talking through the workplace problem, setting a 3-screen boundary, and running a structured Safety Check gives you a clean prototype you can actually demo to your team or City IT."
+      "whyStartHere": "At Cedar Hollow, the shared equipment checkout spreadsheet keeps getting overwritten every week. Instead of emailing IT a vague wish list, or jumping straight into an intimidating developer tool, you start with a short scoping conversation. You build your first clickable prototype inside Gemini Canvas, Claude, or ChatGPT, learn version control (Git, GitHub, and Azure DevOps) and workplace IT realities, and optionally explore hosting a practice link on your own in Replit or Lovable.",
+      "whyThisBeatsPlainChat": "Typing 'build me an equipment app' straight into a builder creates bloated login screens and extra tabs you never wanted. Talking through the workplace problem, setting a 3-screen boundary, and running a structured Safety Check gives you a clean prototype you can actually demo to your team or IT."
     }
   ]
 }

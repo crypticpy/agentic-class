@@ -27,11 +27,11 @@ Once the user answers, produce three clean blocks they can save immediately:
 
 ### 1. Recommended Folder / Notebook Layout
 Provide a lightweight, 4-to-5 folder layout (or Notebook section list), for example:
-- `00_Project_Brief.md` — Goals, audience, constraints, decisions
-- `01_Sources/` — Clean exported docs, policies, scrubbed CSVs
-- `02_Research_and_Notes/` — Verified facts with citations
-- `03_Drafts_and_Critique/` — Working drafts and AI Council feedback
-- `04_Final_Deliverable/` — Approved output + saved `SKILL.md`
+- `Project_Brief.md` : Goals, audience, constraints, decisions
+- `01_Sources/` : Clean exported docs, policies, scrubbed CSVs
+- `02_Research_and_Notes/` : Verified facts with citations
+- `03_Drafts_and_Critique/` : Working drafts and AI Council feedback
+- `04_Final_Deliverable/` : Approved output + saved `SKILL.md`
 
 ### 2. Ready-to-Save `Project_Brief.md`
 Draft a crisp 1-page Markdown brief containing:

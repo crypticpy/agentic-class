@@ -120,7 +120,7 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
       "To host a live practice web link or manage multi-file folders, you will eventually explore a hosted browser builder or a local coding tool.",
     ],
     workLaptopNote:
-      "Runs inside a standard browser chat window with zero installs. Stick strictly to made-up sample data unless you are inside an IT-approved city environment.",
+      "Runs inside a standard browser chat window with no installs. Stick strictly to made-up sample data unless you are inside an IT-approved work environment.",
   },
   {
     id: "hosted-builder",
@@ -129,18 +129,18 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     plainTag: "Personal Learning & Practice Hosting · Nothing to Install",
     tools: "Replit or Lovable (in your web browser, on a personal account)",
     bestWhen:
-      "You have built a first prototype in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas and now want to learn how hosting, live web links, and multi-file apps work, or you want to build something bigger when a city laptop blocks local coding tools.",
+      "You have built a first prototype in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas and now want to learn how hosting, live web links, and multi-file apps work, or you want to build something bigger when a work laptop blocks local coding tools.",
     pros: [
       "Gives you a complete online workspace with files, preview, checkpoints, and a practice publish link with nothing to install.",
       "Runs in an isolated browser sandbox, making it a practical place to practice multi-file apps without touching your laptop settings.",
-      "Dedicated Replit and Lovable setup guides on Screen 4.7 walk you through setting up either tool cleanly.",
+      "Dedicated Replit and Lovable setup guides on Screen 4.7 walk you through setting up either tool.",
     ],
     tradeoffs: [
       "Can feel overwhelming if you jump here before trying a simple prototype in Gemini, Claude, or ChatGPT first.",
-      "Built for personal exploration, not official city apps. Free plans cap daily messages, and city IT generally cannot adopt apps hosted on personal Replit or Lovable accounts.",
+      "Built for personal learning, not official workplace apps. Free plans cap daily messages, and IT teams generally cannot adopt apps hosted on personal Replit or Lovable accounts.",
     ],
     workLaptopNote:
-      "Explore Replit or Lovable on your own with made-up sample data to build familiarity. Many city networks block them on work laptops; if yours does, try them from a personal computer at home.",
+      "Explore Replit or Lovable on your own with made-up sample data to get comfortable. Many workplace networks block them on work laptops; if yours does, try them from a personal computer at home.",
   },
   {
     id: "local",
@@ -153,33 +153,33 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
       "You are on a personal Mac or PC (or an IT-approved developer workstation), have a paid AI coding plan if required, and want full control over files and Git on your own machine.",
     pros: [
       "Files sit in one folder on your computer (for example, AI-Projects/my-first-app), so you own every line directly.",
-      "Works smoothly with Git, GitHub, and your own SKILL.md checklists, with private local previews before anything goes online.",
+      "Works well with Git, GitHub, and your own SKILL.md checklists, with private local previews before anything goes online.",
       "No daily browser-builder message caps locking up your workspace.",
     ],
     tradeoffs: [
-      "Tools like Claude Code, Codex, and Cursor require paid plans, software installs, or command-line access that managed city laptops routinely block.",
+      "Tools like Claude Code, Codex, and Cursor require paid plans, software installs, or command-line access that managed work laptops routinely block.",
       "Keep AI scoped to one dedicated AI-Projects/ folder. Never open your whole Desktop or Documents folder.",
     ],
     workLaptopNote:
-      "Managed city laptops routinely block developer installs, package downloads, and command-line tools. Practice locally on a personal laptop at home, or use Replit/Lovable in a browser with made-up sample data.",
+      "Managed work laptops routinely block developer installs, package downloads, and command-line tools. Practice locally on a personal laptop at home, or use Replit or Lovable in a browser with made-up sample data.",
   },
 ];
 
 export const CITY_IT_EXPECTATIONS: CityItExpectation[] = [
   {
-    title: "Why centralized City IT usually can't just host your app",
+    title: "Why centralized IT usually can't just host your app",
     detail:
-      "Even a well-built small app has to pass city-wide standards before going live: cybersecurity reviews, ADA/Section 508 accessibility, public records and data-retention rules, city single sign-on (Entra ID), licensing, and long-term support if you change departments next year.",
+      "Even a well-built small app has to pass organization-wide standards before going live: security reviews, accessibility checks, records and data-retention rules, workplace single sign-on, licensing, and long-term support if you change roles next year.",
   },
   {
     title: "Why coding steps get blocked on managed work laptops",
     detail:
-      "City IT protects the municipal network by blocking unapproved software installs, terminal package downloads, and personal cloud accounts. Hitting a block on a work laptop is normal security policy, not a sign you did something wrong.",
+      "IT protects the workplace network by blocking unapproved software installs, terminal package downloads, and personal cloud accounts. Hitting a block on a work laptop is normal security policy, not a sign you did something wrong.",
   },
   {
     title: "How building prototypes on your own still pays off at work",
     detail:
-      "Exploring app building with made-up sample data teaches you what is possible and gives you a clickable mock-up. Walking into a meeting with IT or leadership showing a working 3-screen prototype communicates your team's needs far better than a long email, even if IT builds the official version in Power Apps, Microsoft Lists, or an Azure DevOps-managed system.",
+      "Exploring app building with made-up sample data shows you what is possible and gives you a clickable mock-up. Walking into a meeting with IT or leadership showing a working 3-screen prototype communicates your team's needs far better than a long email, even if IT builds the official version in Power Apps, Microsoft Lists, or an Azure DevOps-managed system.",
   },
 ];
 
@@ -191,7 +191,7 @@ export const VERSION_CONTROL_PRIMER: VersionControlConcept[] = [
     summary:
       "A version control system keeps an exact timeline of every edit made to a project's files (what changed, when, and why) so teams never juggle folders named 'app_final_v3_FIXED'. Git is the version control system almost every modern AI coding tool uses behind the scenes.",
     cityContext:
-      "Think of it like legal redlines plus automatic archived drafts for an entire folder of files instead of one Word document.",
+      "Think of it like document redlines plus automatic archived drafts for an entire folder of files instead of a single Word document.",
   },
   {
     id: "github",
@@ -200,16 +200,16 @@ export const VERSION_CONTROL_PRIMER: VersionControlConcept[] = [
     summary:
       "Git runs on your project folder; GitHub is the website where that folder lives online. Once you start building apps, GitHub comes up constantly because it stores your online backup, lets teammates review changes, and connects to web hosts.",
     cityContext:
-      "Great for personal learning projects with made-up sample data. Never upload real city records, internal passwords, or private spreadsheets to any personal GitHub account, public or private.",
+      "Great for personal learning projects with made-up sample data. Never upload real work records, internal passwords, or private spreadsheets to a personal GitHub account, public or private.",
   },
   {
     id: "azure-devops",
     term: "Azure DevOps",
     plainName: "Microsoft's Enterprise Code & Work Hub",
     summary:
-      "Many city governments and Microsoft-based IT departments do not use public GitHub for internal apps. They use Azure DevOps, which combines private Git code storage (Repos), task tracking (Boards), and controlled software releases (Pipelines) inside your city's Microsoft security boundary.",
+      "Many large organizations and Microsoft-based IT departments do not use public GitHub for internal apps. They use Azure DevOps, which combines private Git code storage (Repos), task tracking (Boards), and controlled software releases (Pipelines) inside your organization's Microsoft security boundary.",
     cityContext:
-      "You do not need to configure Azure DevOps yourself, but knowing what it is helps you speak the same language if City IT ever turns your prototype into an official city tool.",
+      "You do not need to set up Azure DevOps yourself, but knowing what it is helps you speak the same language if your IT team ever turns your prototype into an official workplace tool.",
     learnMoreUrl:
       "https://learn.microsoft.com/en-us/azure/devops/user-guide/what-is-azure-devops?view=azure-devops",
     learnMoreLabel: "Microsoft Learn: What is Azure DevOps?",
@@ -237,14 +237,14 @@ export const SAFETY_GEAR_ITEMS: SafetyGearItem[] = [
     whyItMatters:
       "Modern apps rely on small ready-made add-ons. Keeping each project's add-ons in its own folder prevents Project B from breaking Project A. You may see that folder named node_modules or .venv; the AI manages it for you.",
     starterHabit:
-      "Leave the add-ons folder alone. Never edit, copy, or email it—the AI can rebuild it anytime from the project's short list of add-ons.",
+      "Leave the add-ons folder alone. Never edit, copy, or email it. The AI can rebuild it anytime from the project's short list of add-ons.",
   },
   {
     id: "sandbox",
     term: "Sandboxes & Private Previews",
     plainName: "Safe Practice Space",
     everydayAnalogy:
-      "Like a staging area separated from the public counter. Inside a sandbox (an isolated online workspace or one dedicated AI-Projects folder), AI can build and show you a private preview without touching your everyday files or live department data. On your own computer, the preview address starts with 'localhost', which simply means 'visible on this computer only'.",
+      "Like a staging area separated from the front desk. Inside a sandbox (an isolated online workspace or one dedicated AI-Projects folder), AI can build and show you a private preview without touching your everyday files or live department data. On your own computer, the preview address starts with 'localhost', which simply means 'visible on this computer only'.",
     whyItMatters:
       "Lets you test freely, click every button, and resolve errors privately before anyone else ever sees a live link.",
     starterHabit:
@@ -257,9 +257,9 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
     id: "equipment-signout",
     title: "Team Equipment Sign-Out",
     subtitle:
-      "Turn a messy shared checkout spreadsheet into a calm, searchable 3-screen tracker for projectors, laptops, and event kits.",
+      "Turn a messy shared checkout spreadsheet into a simple, searchable 3-screen tracker for projectors, laptops, and event kits.",
     workplaceScenario:
-      "Monday morning at Cedar Hollow Parks & Recreation, two coordinators show up for the same Projector Kit because someone accidentally overwrote row 14 on the shared checkout spreadsheet last Friday. You want a simple 3-screen tracker any front-desk clerk can use in 15 seconds—or a clear clickable prototype to show City IT.",
+      "Monday morning at Cedar Hollow Parks & Recreation, two coordinators show up for the same Projector Kit because someone accidentally overwrote row 14 on the shared checkout spreadsheet last Friday. You want a simple 3-screen tracker any front-desk clerk can use in 15 seconds, or a clear clickable prototype to show your IT team.",
     whyConversationBeatsOneShot: {
       oneShot:
         "Typing 'make me an equipment checkout app' into a new chat produces bloated login screens, fake analytics charts, and broken buttons when you ask for small edits.",
@@ -347,7 +347,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whyThisStepMatters:
           "Building the simplest list screen first lets you test the layout and understand what each file does before adding forms or filters.",
         whatHappens:
-          "Start in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas—or in Replit or Lovable if you are exploring on your own—let AI build the list screen, and open the live preview.",
+          "Start in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas (or in Replit or Lovable if you are exploring on your own), let AI build the list screen, and open the live preview.",
         promptExample:
           "Build the simplest working list view with 3 made-up equipment items, then explain each main part (or each file, if there are several) in 1 plain-English sentence.",
         safetyNote: "Never let an AI assistant work across your whole Desktop or Documents folder. Give it one project folder.",
@@ -356,7 +356,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         step: 3,
         title: "Take Save Point #1",
         whyThisStepMatters:
-          "Taking a Save Point right after something works gives you a guaranteed 10-second rewind button before asking AI for bigger edits.",
+          "Taking a Save Point right after something works gives you a quick rewind button before asking AI for bigger edits.",
         whatHappens:
           "Once the list shows cleanly on screen, save a named snapshot ('Working v1: equipment list') so you can roll back anytime.",
         promptExample:
@@ -365,9 +365,9 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       },
       {
         step: 4,
-        title: "Add Sign-Out & Filter (And Fix Errors Calmly)",
+        title: "Add Sign-Out & Filter (And Fix Errors Step by Step)",
         whyThisStepMatters:
-          "Adding one small feature at a time makes it obvious what changed—and if an error pops up, giving AI the exact error message fixes it in one turn instead of breaking other screens.",
+          "Adding one small feature at a time makes it obvious what changed. If an error pops up, giving AI the exact error message fixes it in one turn instead of breaking other screens.",
         whatHappens:
           "Add the 'Check Out Item' form and 'Available Only' toggle. If anything errors, copy the exact error message from the browser's error log (the Console) to AI instead of starting over.",
         promptExample:
@@ -378,12 +378,12 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         step: 5,
         title: "Polish, Safety Check & Next Step (Repeat to Strengthen)",
         whyThisStepMatters:
-          "A quick Polish pass from a front-desk user's perspective catches confusing labels and missing return dates, while a separate Safety Check confirms zero passwords or real records appear before anyone else sees it.",
+          "A quick Polish pass from a front-desk user's perspective catches confusing labels and missing return dates, while a separate Safety Check confirms no passwords or real records appear before anyone else sees it.",
         whatHappens:
-          "Run a plain-English Polish and Safety Check (zero passwords or keys exposed, made-up sample data only, clear buttons for busy front-desk staff). Use it as a clickable blueprint for leadership or City IT, or explore a personal practice link on your own.",
+          "Run a plain-English Polish and Safety Check (no passwords or keys exposed, made-up sample data only, clear buttons for busy front-desk staff). Use it as a clickable blueprint for leadership or your IT team, or explore a personal practice link on your own.",
         promptExample:
-          "Review our app from two perspectives: (1) a busy front-desk clerk pointing out 3 rough edges we can polish, and (2) a security-minded IT reviewer confirming zero passwords or real personal details appear anywhere before I share a preview.",
-        safetyNote: "Never assume City IT can host a personal prototype as-is. Use it as a clickable blueprint to align on requirements first.",
+          "Review our app from two perspectives: (1) a busy front-desk clerk pointing out 3 rough edges we can polish, and (2) a security-minded IT reviewer confirming no passwords or real personal details appear anywhere before I share a preview.",
+        safetyNote: "Never assume your IT team can host a personal prototype as-is. Use it as a clickable blueprint to agree on requirements first.",
       },
     ],
     starterPrompt: [
@@ -483,13 +483,13 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
           "Brainstorm 3 clear categories (Everyday AI, Data & Excel, Design & Comms) and draft Project_Brief.md with 6 realistic sample workshop cards.",
         promptExample:
           "Use first-app-coach rules. Here is our scene at Cedar Hollow: we want staff to pitch and upvote 20-minute Lunch-and-Learn topics without needing a login. First brainstorm 2 friendly layout options, then draft Project_Brief.md using made-up sample data only.",
-        safetyNote: "Use first names or team labels ('Operations Team')—no private emails.",
+        safetyNote: "Use first names or team labels ('Operations Team'), with no private emails.",
       },
       {
         step: 2,
         title: "Build the Board in Your Primary AI Tool or Practice Space",
         whyThisStepMatters:
-          "Getting the card grid and category filters right first gives you a clean visual foundation before adding interactive voting or forms.",
+          "Getting the card grid and category filters right first gives you a clean visual layout before adding interactive voting or forms.",
         whatHappens:
           "Generate the card grid and category filter buttons inside Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or your practice workspace and open the live preview.",
         promptExample:
@@ -511,7 +511,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         step: 4,
         title: "Add 1-Click Upvotes & Pitch Form",
         whyThisStepMatters:
-          "Adding upvoting and the 3-field Pitch form together—then testing a page reload—verifies that staff interactions actually feel effortless.",
+          "Adding upvoting and the 3-field Pitch form together, then testing a page reload, shows right away whether staff interactions actually work cleanly.",
         whatHappens:
           "Add upvoting, automatic sorting by top votes, and a 3-field Pitch form. Then check that a new card is still there after you reload the page.",
         promptExample:
@@ -522,7 +522,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         step: 5,
         title: "Polish, Safety Check & Decide Next Step",
         whyThisStepMatters:
-          "Stepping back for a Polish pass lets you see the board through a coworker's eyes—catching cluttered text, unclear buttons, or whether a simple Microsoft Form + Power Automate flow would be even easier for City IT to support.",
+          "Stepping back for a Polish pass lets you see the board through a coworker's eyes, catching cluttered text, unclear buttons, or whether a simple Microsoft Form + Power Automate flow would be even easier for your IT team to support.",
         whatHappens:
           "Run a quick Polish & Safety review (no passwords, keys, or personal details; clear 5-second readability), then decide whether to demo this prototype or move the real version into Microsoft Lists or Forms + Power Automate.",
         promptExample:

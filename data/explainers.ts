@@ -177,7 +177,7 @@ export const CHAT_VS_CODING_PROJECT = {
   ],
   meaningTitle: "What this means for you",
   meaning: [
-    "You do not need to become a programmer. Writing code is becoming something the assistant handles quietly in the background while helping with your project.",
+    "You do not need to become a programmer. Writing code is becoming something the assistant handles in the background while helping with your project.",
     "The habits you practiced in AI Projects carry right over: a clear Project Folder, a plan you approve before anything is built, Saved Checklists, review checkpoints, and safe Green data.",
     "The safety habits on the next screen matter even more here, because the assistant is editing real files instead of only replying in chat.",
   ],

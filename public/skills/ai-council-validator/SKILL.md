@@ -33,7 +33,7 @@ Prevent polite, surface-level AI agreement by pressure-testing a brief, outline,
 - **Must deliver:** At least 2 concrete objections + fixes.
 
 ### 4. End-User Advocate
-- **Focus:** Real-world usability for everyday non-technical staff—what will confuse them, slow them down, or make them ignore this deliverable?
+- **Focus:** Practical usability for everyday non-technical staff: what will confuse them, slow them down, or make them ignore this deliverable?
 - **Must deliver:** At least 2 concrete objections + fixes.
 
 ## Final Synthesis (For the Human Decision-Maker)

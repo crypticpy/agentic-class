@@ -104,7 +104,7 @@ export function buildProgressSummary({
 
 export function summaryToText(summary: ProgressSummary): string {
   const lines = [
-    "AI at Work Playbook — Self-Paced Progress",
+    "AI at Work Playbook: Self-Paced Progress",
     `As of ${summary.generatedOn}`,
     `Guided lessons completed: ${summary.totalDone} of ${summary.totalLessons}`,
     "",

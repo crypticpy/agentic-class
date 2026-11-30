@@ -14,12 +14,12 @@
       "startInBaseChat": [
         "Export a clean, scrubbed sample (5–10 made-up rows) of your spreadsheet.",
         "Paste the Mini-App Spec prompt to define screens, fields, roles, and what to leave out before building.",
-        "Build your first clickable prototype right inside Claude (Artifacts), ChatGPT, or Gemini Canvas—then explore Replit or Lovable on your own later if you want to practice hosting a live link."
+        "Build your first clickable prototype right inside Claude (Artifacts), ChatGPT, or Gemini Canvas, then explore Replit or Lovable on your own later if you want to practice hosting a live link."
       ],
       "upgradeToCowork": [
         "Drop the full Context Packet (Project Folder) and mini-app-spec SKILL.md into Copilot Cowork, Claude Cowork, or a personal coding tool.",
         "Run the Plan-Before-Build gate so the agent confirms screens, data storage, and security before generating code.",
-        "Ask the agent to generate the interactive prototype, made-up sample rows, and a plain-English user guide—then use it as a clickable blueprint when talking with City IT."
+        "Ask the agent to generate the interactive prototype, made-up sample rows, and a plain-English user guide, then use it as a clickable blueprint when talking with your IT team."
       ],
       "featuredResourceIds": [
         "dorrani-copilot-studio-apps",
@@ -128,19 +128,19 @@
       ],
       "startInBaseChat": [
         "Gather the approved SOP or policy PDF into a grounded workspace (Copilot Workspaces, Gemini Notebook, or a ChatGPT or Claude Project).",
-        "Paste the Training SOP Packager prompt with the strict rule: 'Only use facts from the attached source—flag any gaps.'",
+        "Paste the Training SOP Packager prompt with the strict rule: 'Only use facts from the attached source and flag any gaps.'",
         "Generate a 1-page quick-reference card, a 5-question comprehension check, and slide outline."
       ],
       "upgradeToCowork": [
         "Pair the training-sop-packager SKILL.md with Copilot Study & Learn Agent, Gemini Notebook (formerly NotebookLM), or Gamma.",
         "Generate a slide deck, audio overview, and role-specific cheat sheets from the same verified source folder.",
-        "Run the Design & Story Critic skill to ensure one clear idea per slide and zero wall-of-text pages."
+        "Run the Design & Story Critic skill to ensure one clear idea per slide and no wall-of-text pages."
       ],
       "featuredResourceIds": [
         "srinivasan-notebooklm",
         "ms-edu-study-agent"
       ],
-      "safetyCheck": "Require citations back to the official policy section. Have a subject-matter owner sign off on compliance steps—AI must never invent procedural steps.",
+      "safetyCheck": "Require citations back to the official policy section. Have a subject-matter owner sign off on compliance steps, since AI must never invent procedural steps.",
       "troubleshooting": [
         {
           "problem": "The quick-reference card includes a procedure step that isn't in the official policy.",

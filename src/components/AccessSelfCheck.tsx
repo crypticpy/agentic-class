@@ -62,11 +62,11 @@ export function AccessSelfCheck({
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
             Choose whichever setup matches your work or personal account today.
-            These are <strong>not skill levels or tracks to skip</strong>—everyone
-            starts right here and moves through Parts 1, 2, 3, and 4 in order.
-            Picking your setup simply tunes whether Starter Skills highlight{" "}
-            <strong>Copy as Prompt</strong> or <strong>Download SKILL.md</strong>{" "}
-            first.
+            These are <strong>not skill levels or tracks to skip</strong>.
+            Everyone starts right here and moves through Parts 1, 2, 3, and 4 in
+            order. Picking your setup simply tunes whether Starter Skills
+            highlight <strong>Copy as Prompt</strong> or{" "}
+            <strong>Download SKILL.md</strong> first.
           </p>
         </div>
 

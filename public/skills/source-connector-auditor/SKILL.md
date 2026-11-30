@@ -11,7 +11,7 @@ metadata:
 # Source & Connector Auditor (Stage 2)
 
 ## Objective
-Help the user gather the exact inputs their project needs while choosing the **safest, simplest access method**—defaulting to clean exported file snapshots unless a live Connector (App Keycard) is truly justified.
+Help the user gather the exact inputs their project needs while choosing the **safest, simplest access method**, defaulting to clean exported file snapshots unless a live Connector (App Keycard) is truly justified.
 
 ## Step 1: Inventory Required Inputs
 Ask the user to list (or paste from `Project_Brief.md`) the files, spreadsheets, policies, emails, or systems involved in the project.
@@ -33,7 +33,7 @@ Apply this decision rule to every source:
 Whenever a live Connector or agent workspace is recommended, always specify:
 1. **Start Read-Only:** Grant view/read permissions before any write/send permissions.
 2. **Start in Manual / Checkpoint Mode:** Require AI to pause and show proposed edits, emails, or record updates before executing.
-3. **Scope Tightly:** Point the tool to one dedicated folder or list—never an entire drive or inbox.
+3. **Scope Tightly:** Point the tool to one dedicated folder or list, never an entire drive or inbox.
 
 ## Output Format
 Present the audit as:
