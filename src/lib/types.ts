@@ -55,10 +55,14 @@ export interface RecipeWalkthroughStep {
   howToDoIt: RecipeMicroStep[];
   whatYouShouldSee: string;
   showPracticeFiles?: boolean;
+  showAnswerKeys?: boolean;
   showSkillPrompt?: boolean;
   showWorkedExample?: boolean;
   showCompanionSkills?: boolean;
   showSafetyAndFixes?: boolean;
+  showPlatformHelp?: boolean;
+  copyPrompt?: string;
+  copyPromptLabel?: string;
   quickTip?: string;
 }
 
@@ -84,12 +88,20 @@ export interface RecipeItem {
   safetyCheck: string;
   /** "When it goes wrong" notes shown behind a toggle. */
   troubleshooting?: TroubleshootingNote[];
-  /** Ids from data/practice-files.json. */
+  /** Practice files shown on Step 1 (ids from data/practice-files.json). */
   practiceFileIds?: string[];
+  /** Answer keys shown on Step 3 (ids from data/practice-files.json). */
+  answerKeyFileIds?: string[];
   /** Id of a worked example under public/examples/. */
   exampleId?: string;
   /** Feature types the recipe relies on, for "on your platform" help. */
   capabilities?: CapabilityId[];
+  /** Optional per-platform caveat notes shown inside PlatformHelp. */
+  platformNotes?: Partial<Record<PlatformId, string>>;
+  /** Optional link to a deeper part of The Course shown on Step 4. */
+  relatedCoursePart?: { label: string; href: string };
+  /** Optional 1-2 quick data-habit check questions shown on Step 4. */
+  selfCheck?: SelfCheckQuestion[];
 }
 
 /** A fictional, Green-data file learners can download to practice with. */

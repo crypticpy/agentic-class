@@ -61,14 +61,14 @@
       "file": "/practice/staff-commute-survey-answer-key.txt",
       "label": "Survey Answer Key",
       "kind": "Text",
-      "description": "Verified medians, means, suppressed subgroup check, and theme counts to compare against your analysis."
+      "description": "Verified medians, means, privacy-safe department roll-up, and theme counts to compare against your analysis."
     },
     {
       "id": "annual-operating-budget",
       "file": "/practice/annual-operating-budget.csv",
       "label": "Annual Operating Budget Sheet",
       "kind": "CSV",
-      "description": "16 fictional budget lines with a one-time FY26 expense, a TBD vendor renewal, and a text-formatted dollar amount."
+      "description": "16 fictional budget lines with a one-time FY26 expense, a TBD vendor renewal, and a text-formatted dollar cell (\"4,200 USD\")."
     },
     {
       "id": "annual-operating-budget-answer-key",

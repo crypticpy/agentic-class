@@ -53,6 +53,9 @@ for (const slug of expectedSkills) {
   if (!desc.startsWith("Use this skill")) {
     errors.push(`${slug}: description should begin with "Use this skill..."`);
   }
+  if (/chatgpt canvas/i.test(raw)) {
+    errors.push(`${slug}: references retired feature "ChatGPT Canvas"`);
+  }
 }
 
 // 2. Validate resources.json
@@ -163,13 +166,25 @@ for (const recipe of recipesJson.recipes) {
       errors.push(`Recipe ${recipe.id} references unknown companion skill: ${comp}`);
     }
   }
-  if (
-    recipe.featuredResourceIds.length < 1 ||
-    recipe.featuredResourceIds.length > 2
-  ) {
+  if (recipe.featuredResourceIds.length > 2) {
     errors.push(
-      `Recipe ${recipe.id} should reference 1-2 featured videos (found ${recipe.featuredResourceIds.length})`
+      `Recipe ${recipe.id} should reference at most 2 optional featured videos (found ${recipe.featuredResourceIds.length})`
     );
+  }
+  if (/chatgpt canvas/i.test(JSON.stringify(recipe))) {
+    errors.push(`Recipe ${recipe.id} references retired feature "ChatGPT Canvas"`);
+  }
+  const finalStep = recipe.walkthroughSteps?.[recipe.walkthroughSteps.length - 1];
+  if (finalStep) {
+    const stepText = JSON.stringify(finalStep);
+    if (
+      /(Design & Story Critic|Strategy Critic|AI Council|Skill Packager)/i.test(stepText) &&
+      !finalStep.showCompanionSkills
+    ) {
+      errors.push(
+        `Recipe ${recipe.id} final step mentions a companion skill but does not set showCompanionSkills: true`
+      );
+    }
   }
   for (const resId of recipe.featuredResourceIds) {
     const res = resourceMap.get(resId);
@@ -355,6 +370,29 @@ for (const recipe of recipesJson.recipes) {
   for (const id of recipe.practiceFileIds ?? []) {
     if (!practiceIds.has(id)) {
       errors.push(`Recipe ${recipe.id} references unknown practice file: ${id}`);
+    }
+  }
+  for (const id of recipe.answerKeyFileIds ?? []) {
+    if (!practiceIds.has(id)) {
+      errors.push(`Recipe ${recipe.id} references unknown answer key file: ${id}`);
+    }
+  }
+  for (const cap of recipe.capabilities ?? []) {
+    if (!platformMap.capabilities[cap]) {
+      errors.push(`Recipe ${recipe.id} uses capability "${cap}" that is missing from data/platform-map.json`);
+    }
+  }
+  for (const q of recipe.selfCheck ?? []) {
+    if (
+      !q.question ||
+      !q.explanation ||
+      !Array.isArray(q.options) ||
+      q.options.length < 2 ||
+      !Number.isInteger(q.correctIndex) ||
+      q.correctIndex < 0 ||
+      q.correctIndex >= q.options.length
+    ) {
+      errors.push(`Recipe ${recipe.id} has a malformed selfCheck question`);
     }
   }
   if (recipe.exampleId && !exampleExists(recipe.exampleId)) {

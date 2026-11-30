@@ -1,4 +1,4 @@
-Cedar Hollow Parks & Recreation — Monthly Program Metrics
+Cedar Hollow Parks & Recreation - Monthly Program Metrics
 ANSWER KEY (fictional practice data)
 
 Use this to check your own totals after you clean monthly-program-metrics.csv.
@@ -35,4 +35,4 @@ TOTALS BY PROGRAM (cleaned)
 WORTH NOTICING
   - Summer Day Camp only runs in July and August, and Community Garden closes in
     December. Those gaps are real, not errors. Senior Fitness in November is the error.
-  - A good AI answer points these gaps out and asks, instead of quietly filling them in.
+  - A good AI answer points these gaps out and asks, instead of silently filling them in.

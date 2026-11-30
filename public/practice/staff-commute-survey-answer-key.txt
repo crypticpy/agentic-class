@@ -3,24 +3,24 @@ Try cleaning and analyzing the CSV yourself first, then check your results here!
 
 1. FOUR PLANTED DATA TRAPS TO CATCH FIRST
 - Duplicate submission: RESP-1014 appears twice identically. Raw rows = 34; clean unique respondents = 33.
-- Small subgroup privacy risk (n < 5): Facilities has only 3 respondents (RESP-1031 to RESP-1033). Suppress Facilities from any department breakdown or quote callout so individual staff cannot be identified.
-- Skewed commute outlier: RESP-1005 entered 240 minutes (4 hours one-way). That single entry pulls Operations' mean commute up to 47.2 minutes, even though Operations' median is 27 minutes! Always show the median alongside the mean.
+- Small subgroup privacy risk (n < 5) + secondary suppression: Facilities has only 3 respondents (RESP-1031 to RESP-1033). Do NOT break Facilities out on its own, AND do not leave Facilities as the only omitted department next to the overall total (otherwise a reader can subtract the other 3 departments from the overall total to back-calculate Facilities' exact 4.0/5 score!). Combine Facilities into "Operations & Facilities (n = 13)" when showing department charts.
+- Skewed commute outlier + 1 remote entry: RESP-1005 entered 240 minutes (4 hours one-way), pulling the mean up even though the median stays steady. Also note RESP-1023 (Finance, Remote) has 0 min commute (and Work_Mode = Remote has n = 1, so suppress Remote if charting by work mode). Always show the median alongside the mean.
 - Formatting & blanks: 2 blank satisfaction scores (RESP-1010, RESP-1027 -> valid satisfaction n = 31) and inconsistent Work_Mode casing/spacing ("hybrid " on RESP-1003 and "hybrid" on RESP-1027).
 
 2. VERIFIED CLEAN NUMBERS (n = 33 unique respondents)
-- Overall Schedule Satisfaction (n = 31 valid, 2 blank): Mean = 4.0 / 5, Median = 4 / 5
+- Overall Schedule Satisfaction (n = 31 valid, 2 blank): Mean = 4.0 / 5, Median = 4.0 / 5
 - Overall One-Way Commute (all 33): Mean = 29.8 min, Median = 24.0 min
 - Overall One-Way Commute (excluding 240-min outlier, n = 32): Mean = 23.3 min, Median = 23.5 min
+  (Note: excluding both the 240-min outlier and the 1 full-remote 0-min entry gives n = 31 commuters: Mean = 24.0 min, Median = 24.0 min.)
 
-Department Breakdown (suppressing Facilities, n = 3):
-- Operations (n = 10; sat n = 9): Satisfaction Mean = 3.9 | Commute Mean = 47.2 min | Commute Median = 27.0 min
-- Customer Support (n = 10): Satisfaction Mean = 3.9 | Commute Mean = 24.2 min | Commute Median = 24.0 min
-- Finance (n = 10; sat n = 9): Satisfaction Mean = 4.2 | Commute Mean = 21.9 min | Commute Median = 23.0 min
-- Facilities (n = 3): SUPPRESSED (n < 5; included in overall totals only)
+Privacy-Safe Department Breakdown (rolling Facilities n = 3 into Operations & Facilities so no group can be back-calculated):
+- Operations & Facilities (n = 13; sat n = 12): Satisfaction Mean = 3.9 | Commute Mean = 40.3 min (23.7 min excl. outlier) | Commute Median = 24.0 min
+- Customer Support (n = 10; sat n = 10): Satisfaction Mean = 3.9 | Commute Mean = 24.2 min | Commute Median = 24.0 min
+- Finance (n = 10; sat n = 9): Satisfaction Mean = 4.2 | Commute Mean = 21.9 min (24.3 min for 9 commuters) | Commute Median = 23.0 min
 
 3. TOP OPEN-ENDED THEMES (SPOT-CHECK COUNTS ON 33 UNIQUE COMMENTS)
-- Flexible start times (7:30-9:00 AM): ~7 mentions
-- More quiet rooms / phone booths for calls: ~7 mentions
-- Parking congestion (especially Tuesdays/Wednesdays): ~6 mentions
-- Positive feedback on predictable Tue/Wed core days: ~6 mentions
-- Transit pass / stipend reminders: ~2 mentions
+- Flexible start times (7:30-9:00 AM): 7 mentions
+- More quiet rooms / phone booths for calls: 7 mentions
+- Parking (6 total mentions: 4 about Tue/Wed congestion, 1 overflow signage, 1 afternoon shift spaces)
+- Positive feedback on predictable Tue/Wed core days & core hours: 6 mentions (5 Tue/Wed core days + 1 core hours)
+- Transit pass / stipend reminders: 2 mentions (plus 1 mention of morning transit under flexible start times)

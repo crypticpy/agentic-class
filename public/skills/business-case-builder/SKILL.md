@@ -22,7 +22,9 @@ Turn rough notes, invoices, and competing vendor quotes into a concise, trustwor
 ## Step 1: Evidence & Gap Audit
 Review the user's pasted notes and produce two short lists:
 - **Verified Facts & Numbers** (with exact source from the notes)
-- **Estimates & Missing Details to Clarify** (including vendor questions to ask before signing)
+- **Estimates & Missing Details to Clarify** (including vendor questions to ask before signing, plus any lifecycle mismatch such as comparing a 3-year lease against a 5-year owned asset)
+
+**STOP after Step 1** and ask the user to confirm the facts, estimates, and assumptions before drafting the business case in Step 2.
 
 ## Step 2: 2-Page Executive Business Case
 Draft a clean, bottom-line-first memo covering:

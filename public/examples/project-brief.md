@@ -14,11 +14,11 @@ skill: project-scaffolder
 
 ## 1. Recommended folder layout
 
-- `00_Project_Brief.md` — this brief, plus decisions as we make them
-- `01_Sources/` — a clean copy of the FR-01 policy PDF (current version only)
-- `02_Research_and_Notes/` — facts pulled from the policy, each with its section number
-- `03_Drafts_and_Critique/` — card and quiz drafts, plus AI Council feedback
-- `04_Final_Deliverable/` — the approved card, the approved quiz, and a saved `SKILL.md`
+- `00_Project_Brief.md`: this brief, plus decisions as we make them
+- `01_Sources/`: a clean copy of the FR-01 policy PDF (current version only)
+- `02_Research_and_Notes/`: facts pulled from the policy, each with its section number
+- `03_Drafts_and_Critique/`: card and quiz drafts, plus AI Council feedback
+- `04_Final_Deliverable/`: the approved card, the approved quiz, and a saved `SKILL.md`
 
 ## 2. Project_Brief.md
 

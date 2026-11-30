@@ -90,6 +90,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
 
           <SkillsInventory
             skills={data.skills}
+            recipes={data.recipes}
             selectedTierId={state.selectedTierId}
             focusedSkillSlug={focusedSkillSlug}
           />

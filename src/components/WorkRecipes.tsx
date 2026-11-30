@@ -10,15 +10,15 @@ import {
   Briefcase,
   Calculator,
   Check,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Copy,
   Download,
   ExternalLink,
-  FileText,
   GitMerge,
   Kanban,
   LayoutGrid,
-  LifeBuoy,
   Megaphone,
   PartyPopper,
   PieChart,
@@ -47,6 +47,7 @@ import {
   ExamplePanel,
   PracticeFileLinks,
   RenameLabels,
+  SelfCheck,
   TroubleshootingList,
 } from "./learning-extras";
 import { PlatformHelp } from "./PlatformHelp";
@@ -90,7 +91,7 @@ const ICON_MAP: Record<string, typeof LayoutGrid> = {
 const DATA_HYGIENE_RULES = [
   "Keep your raw export untouched in a separate tab or folder.",
   "Scrub names, emails, and IDs before using external or free tools.",
-  "Suppress survey subgroups with fewer than 5 responses (n < 5).",
+  "Suppress survey subgroups under 5 (n < 5) and roll up single small groups.",
   "Check row counts, duplicates, blank cells, and text-as-numbers first.",
   "Verify at least one total, formula, or 10-row sample by hand.",
   "Separate fixed actuals from editable assumptions in every estimate.",
@@ -105,8 +106,6 @@ export function WorkRecipes({
   watchedResourceIds,
   onToggleWatched,
   onOpenTranslator,
-  onJumpToSkill,
-  onJumpToPath,
   practiceFiles,
   examples,
   recipeStepChecks,
@@ -121,17 +120,19 @@ export function WorkRecipes({
 
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [modeOverrides, setModeOverrides] = useState<
-    Record<string, "base" | "cowork">
-  >({});
+  const [showDataRules, setShowDataRules] = useState<boolean>(false);
+  const [showQuickSummary, setShowQuickSummary] = useState<boolean>(false);
+  const [quickSummaryMode, setQuickSummaryMode] = useState<"base" | "cowork">(
+    defaultMode
+  );
   const [activeWalkthroughId, setActiveWalkthroughId] = useState<string | null>(
     null
   );
   const [walkthroughStepIdx, setWalkthroughStepIdx] = useState<number>(0);
   const [showStoryReminder, setShowStoryReminder] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [openExtras, setOpenExtras] = useState<
-    Record<string, "trouble" | "example" | undefined>
+  const [selfCheckAnswers, setSelfCheckAnswers] = useState<
+    Record<string, Record<number, number>>
   >({});
   const didMountRef = useRef(false);
 
@@ -184,13 +185,17 @@ export function WorkRecipes({
   const resourceMap = new Map(resources.map((r) => [r.id, r]));
   const skillMap = new Map(skills.map((s) => [s.slug, s]));
 
-  async function copySkill(key: string, skill?: SkillAsset) {
-    if (!skill) return;
-    await copyText(skill.copyPromptText);
+  async function copyRaw(key: string, text: string) {
+    await copyText(text);
     setCopiedKey(key);
     setTimeout(() => {
       setCopiedKey((prev) => (prev === key ? null : prev));
     }, 2200);
+  }
+
+  async function copySkill(key: string, skill?: SkillAsset) {
+    if (!skill) return;
+    await copyRaw(key, skill.copyPromptText);
   }
 
   // Sync bookmarkable ?recipe=<id> URL parameter
@@ -206,6 +211,9 @@ export function WorkRecipes({
   function startWalkthrough(recipeId: string) {
     setActiveWalkthroughId(recipeId);
     setWalkthroughStepIdx(0);
+    setShowStoryReminder(false);
+    setShowQuickSummary(false);
+    setQuickSummaryMode(defaultMode);
     const url = new URL(window.location.href);
     url.searchParams.delete("step");
     url.searchParams.set("recipe", recipeId);
@@ -219,7 +227,7 @@ export function WorkRecipes({
     window.history.replaceState({}, "", url.toString());
   }
 
-  // FOCUSED HAND-HOLDING WALKTHROUGH VIEW
+  // FOCUSED 4-STEP WORKSHOP WALKTHROUGH VIEW
   if (activeWalkthroughId) {
     const recipe = recipes.find((r) => r.id === activeWalkthroughId);
     const guidedSteps = recipe?.walkthroughSteps ?? [];
@@ -233,6 +241,9 @@ export function WorkRecipes({
       const recipePracticeFiles = (recipe.practiceFileIds ?? [])
         .map((id) => practiceMap.get(id))
         .filter((f): f is PracticeFile => Boolean(f));
+      const recipeAnswerKeys = (recipe.answerKeyFileIds ?? [])
+        .map((id) => practiceMap.get(id))
+        .filter((f): f is PracticeFile => Boolean(f));
       const example = recipe.exampleId
         ? exampleMap.get(recipe.exampleId)
         : undefined;
@@ -242,14 +253,19 @@ export function WorkRecipes({
         .filter((r): r is ResourceItem => Boolean(r));
       const checkedSteps = recipeStepChecks[`${recipe.id}:walkthrough`] ?? [];
       const isStepChecked = checkedSteps.includes(walkthroughStepIdx);
+      const isFinalStep = walkthroughStepIdx === guidedSteps.length - 1;
       const pct = Math.round(
         ((walkthroughStepIdx + 1) / guidedSteps.length) * 100
       );
+      const quickSummaryBullets =
+        quickSummaryMode === "base"
+          ? recipe.startInBaseChat
+          : recipe.upgradeToCowork;
 
       return (
         <section id="recipes" className="py-10 sm:py-14">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
-            {/* Top bar: Return to all 4 recipes + progress */}
+            {/* Top bar: Return to catalog + progress */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
@@ -272,7 +288,7 @@ export function WorkRecipes({
               </div>
             </div>
 
-            {/* Recipe Walkthrough Header & Step Pills */}
+            {/* Workshop Walkthrough Header & Step Pills */}
             <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta)]">
@@ -299,7 +315,7 @@ export function WorkRecipes({
                 />
               </div>
 
-              {/* Cedar Hollow Story Setup (expanded on Step 1; tidy toggle on Steps 2-4) */}
+              {/* Scenario Setup (expanded on Step 1; tidy toggle on Steps 2-4) */}
               {recipeStory &&
                 (walkthroughStepIdx === 0 || showStoryReminder ? (
                   <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4 text-xs leading-relaxed">
@@ -328,14 +344,78 @@ export function WorkRecipes({
                     </p>
                   </div>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => setShowStoryReminder(true)}
-                    className="mt-3 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
-                  >
-                    Show Cedar Hollow scenario reminder
-                  </button>
+                  <div className="mt-3 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setShowStoryReminder(true)}
+                      className="text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
+                    >
+                      {recipe.wave === 0
+                        ? "Show Cedar Hollow scenario reminder"
+                        : "Show scenario reminder"}
+                    </button>
+                  </div>
                 ))}
+
+              {/* Optional Base Chat vs. Cowork 3-Bullet Cheat Sheet */}
+              <div className="mt-3">
+                <button
+                  type="button"
+                  onClick={() => setShowQuickSummary((prev) => !prev)}
+                  aria-expanded={showQuickSummary}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                >
+                  <span>
+                    {showQuickSummary
+                      ? "Hide 3-bullet Base Chat / Cowork overview"
+                      : "Want the 3-bullet Base Chat vs. Cowork overview?"}
+                  </span>
+                  {showQuickSummary ? (
+                    <ChevronUp className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  )}
+                </button>
+
+                {showQuickSummary && (
+                  <div className="mt-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setQuickSummaryMode("base")}
+                        className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                          quickSummaryMode === "base"
+                            ? "bg-[var(--ink-primary)] text-white"
+                            : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
+                        }`}
+                      >
+                        Base Chat (Free)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setQuickSummaryMode("cowork")}
+                        className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                          quickSummaryMode === "cowork"
+                            ? "bg-[var(--accent-teal)] text-white"
+                            : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
+                        }`}
+                      >
+                        Cowork / Agent
+                      </button>
+                    </div>
+                    <ol className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[var(--ink-primary)]">
+                      {quickSummaryBullets.map((line, i) => (
+                        <li key={line} className="flex items-start gap-2">
+                          <span className="font-semibold text-[var(--accent-terracotta-dark)]">
+                            {i + 1}.
+                          </span>
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </div>
 
               {/* Clickable step tabs */}
               <div
@@ -448,6 +528,14 @@ export function WorkRecipes({
                 </ol>
               </div>
 
+              <RenameLabels
+                className="mt-4"
+                texts={[
+                  currentStep.whatThisMeans,
+                  ...currentStep.howToDoIt.map((i) => i.action),
+                ]}
+              />
+
               {currentStep.quickTip && (
                 <p className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-xs text-[var(--ink-secondary)]">
                   <strong className="font-semibold text-[var(--ink-primary)]">
@@ -464,13 +552,23 @@ export function WorkRecipes({
                 </div>
               )}
 
-              {currentStep.showSkillPrompt &&
+              {currentStep.showAnswerKeys && recipeAnswerKeys.length > 0 && (
+                <div className="mt-6 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/45 p-4">
+                  <PracticeFileLinks
+                    files={recipeAnswerKeys}
+                    label="Check your audit against the Answer Key:"
+                  />
+                </div>
+              )}
+
+              {(currentStep.showSkillPrompt || currentStep.showPlatformHelp) &&
                 (recipe.capabilities?.length ?? 0) > 0 && (
                   <PlatformHelp
                     className="mt-6"
                     platform={platform}
                     onSelectPlatform={onSelectPlatform}
                     capabilities={recipe.capabilities ?? []}
+                    notes={recipe.platformNotes}
                   />
                 )}
 
@@ -520,6 +618,47 @@ export function WorkRecipes({
                 </div>
               )}
 
+              {currentStep.copyPrompt && (
+                <div className="mt-6 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-canvas)] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                      {currentStep.copyPromptLabel ?? "Copyable follow-up prompt"}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        copyRaw(
+                          `step-prompt-${recipe.id}-${currentStep.stepNumber}`,
+                          currentStep.copyPrompt ?? ""
+                        )
+                      }
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        copiedKey ===
+                        `step-prompt-${recipe.id}-${currentStep.stepNumber}`
+                          ? "bg-[var(--safety-green-ink)] text-white"
+                          : "bg-[var(--accent-teal)] text-white hover:bg-[var(--accent-teal-dark)]"
+                      }`}
+                    >
+                      {copiedKey ===
+                      `step-prompt-${recipe.id}-${currentStep.stepNumber}` ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" />
+                          <span>Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>Copy prompt</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <p className="mt-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-relaxed text-[var(--ink-primary)]">
+                    {currentStep.copyPrompt}
+                  </p>
+                </div>
+              )}
+
               {currentStep.showWorkedExample && example && (
                 <div className="mt-6">
                   <ExamplePanel example={example} />
@@ -528,7 +667,7 @@ export function WorkRecipes({
 
               {currentStep.showCompanionSkills &&
                 recipe.companionSkillSlugs.length > 0 && (
-                  <div className="mt-5 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/55 p-4">
+                  <div className="mt-6 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/55 p-4">
                     <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
                       Polish &amp; Review (Repeat Anytime to Strengthen Your Draft)
                     </p>
@@ -578,14 +717,41 @@ export function WorkRecipes({
                     </span>
                   </div>
 
+                  {recipe.selfCheck && recipe.selfCheck.length > 0 && (
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                      <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                        Quick Data-Habit Check (Optional)
+                      </p>
+                      <SelfCheck
+                        idPrefix={`recipe-${recipe.id}`}
+                        questions={recipe.selfCheck}
+                        answers={selfCheckAnswers[recipe.id] ?? {}}
+                        onAnswer={(qIdx, oIdx) =>
+                          setSelfCheckAnswers((prev) => ({
+                            ...prev,
+                            [recipe.id]: {
+                              ...(prev[recipe.id] ?? {}),
+                              [qIdx]: oIdx,
+                            },
+                          }))
+                        }
+                      />
+                    </div>
+                  )}
+
                   {troubleshooting.length > 0 && (
-                    <TroubleshootingList notes={troubleshooting} />
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                      <p className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                        When it goes wrong
+                      </p>
+                      <TroubleshootingList notes={troubleshooting} />
+                    </div>
                   )}
 
                   {featuredVideos.length > 0 && (
                     <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
                       <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                        Want to watch someone do this?
+                        Related tool tutorials (optional)
                       </p>
                       <ul className="mt-2.5 space-y-2.5">
                         {featuredVideos.map((vid) => {
@@ -636,12 +802,14 @@ export function WorkRecipes({
               {/* "What you should have now" self-check */}
               <div className="mt-6 rounded-xl border border-[#c7dfc9] bg-[var(--safety-green-bg)]/60 p-4 text-xs text-[var(--safety-green-ink)]">
                 <strong className="font-semibold">
-                  You&apos;re ready for the next step when:
+                  {isFinalStep
+                    ? "You're finished when:"
+                    : "You're ready for the next step when:"}
                 </strong>{" "}
                 {currentStep.whatYouShouldSee}
               </div>
 
-              {/* Walkthrough Prev / Next Bar */}
+              {/* Walkthrough Prev / Next / Finish Bar */}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
                 <button
                   type="button"
@@ -655,7 +823,7 @@ export function WorkRecipes({
                   <span>Previous step</span>
                 </button>
 
-                {walkthroughStepIdx < guidedSteps.length - 1 ? (
+                {!isFinalStep ? (
                   <button
                     type="button"
                     onClick={() => {
@@ -680,23 +848,44 @@ export function WorkRecipes({
                     </span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
-                ) : recipe.id === "mini-app" ? (
-                  <Link
-                    href="/learn?part=4"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
-                  >
-                    <span>Ready to build it for real? Open Part 4: Build an App</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={closeWalkthrough}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
-                  >
-                    <Check className="h-3.5 w-3.5" />
-                    <span>Finish &amp; return to all recipes</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {recipe.relatedCoursePart && (
+                      <Link
+                        href={recipe.relatedCoursePart.href}
+                        onClick={() => {
+                          if (!isStepChecked) {
+                            onToggleRecipeStep(
+                              recipe.id,
+                              "walkthrough",
+                              walkthroughStepIdx
+                            );
+                          }
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] hover:bg-[var(--accent-teal)] hover:text-white"
+                      >
+                        <span>{recipe.relatedCoursePart.label}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!isStepChecked) {
+                          onToggleRecipeStep(
+                            recipe.id,
+                            "walkthrough",
+                            walkthroughStepIdx
+                          );
+                        }
+                        closeWalkthrough();
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                      <span>Finish &amp; return to all workshops</span>
+                    </button>
+                  </div>
                 )}
               </div>
             </div>
@@ -706,11 +895,11 @@ export function WorkRecipes({
     }
   }
 
-  // OVERVIEW CATALOG OF ALL WORKSHOPS (DATA-DRIVEN CATEGORIES + SEARCH)
+  // COMPACT, SCANNABLE LEVEL A USE CASE CATALOG
   return (
     <section
       id="recipes"
-      className="border-t border-[var(--border-subtle)] py-12 sm:py-16"
+      className="border-t border-[var(--border-subtle)] py-10 sm:py-14"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -721,11 +910,10 @@ export function WorkRecipes({
             <h1 className="mt-2 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
               Work Recipes &amp; Use Case Catalog
             </h1>
-            <p className="mt-3 text-base text-[var(--ink-secondary)]">
-              Pick a real office job below. Every workshop walks you through 4
-              focused steps with a safe practice file, a copyable checklist, a
-              finished example, and one practical data-handling habit so you
-              never blindly trust raw AI output.
+            <p className="mt-2.5 text-base text-[var(--ink-secondary)]">
+              Pick a real office job below. Every workshop opens a focused
+              4-step walkthrough with a safe practice file, copyable checklist,
+              finished example, and one data-handling habit.
             </p>
           </div>
           <button
@@ -737,36 +925,51 @@ export function WorkRecipes({
           </button>
         </div>
 
-        {/* Compact 6 Data-Handling Rules Strip (Always Visible) */}
-        <div className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-              <ShieldCheck className="h-4 w-4 text-[var(--accent-teal)]" />
-              <span>6 Data-Handling Habits Used Across Every Workshop</span>
-            </p>
-            <span className="text-xs text-[var(--ink-muted)]">
-              Never dump raw files into AI without a quick check first
+        {/* Collapsible 1-Line Data-Handling Habits Bar */}
+        <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <button
+            type="button"
+            onClick={() => setShowDataRules((prev) => !prev)}
+            aria-expanded={showDataRules}
+            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-xs font-semibold text-[var(--ink-primary)] hover:text-[var(--accent-teal-dark)]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-teal)]" />
+              <span>
+                6 Data-Handling Habits Used Across Every Workshop
+              </span>
+              <span className="hidden font-normal text-[var(--ink-muted)] sm:inline">
+                (Never dump raw files into AI without a quick check first)
+              </span>
             </span>
-          </div>
-          <ul className="mt-3 grid gap-2 text-xs text-[var(--ink-secondary)] sm:grid-cols-2 lg:grid-cols-3">
-            {DATA_HYGIENE_RULES.map((rule, idx) => (
-              <li
-                key={rule}
-                className="flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2"
-              >
-                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--bg-sage-tint)] text-[10px] font-bold text-[var(--accent-teal-dark)]">
-                  {idx + 1}
-                </span>
-                <span className="leading-snug text-[var(--ink-primary)]">
-                  {rule}
-                </span>
-              </li>
-            ))}
-          </ul>
+            {showDataRules ? (
+              <ChevronUp className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+            )}
+          </button>
+
+          {showDataRules && (
+            <ul className="grid gap-2 border-t border-[var(--border-subtle)] px-4 py-3.5 text-xs text-[var(--ink-secondary)] sm:grid-cols-2 lg:grid-cols-3">
+              {DATA_HYGIENE_RULES.map((rule, idx) => (
+                <li
+                  key={rule}
+                  className="flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2"
+                >
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--bg-sage-tint)] text-[10px] font-bold text-[var(--accent-teal-dark)]">
+                    {idx + 1}
+                  </span>
+                  <span className="leading-snug text-[var(--ink-primary)]">
+                    {rule}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {/* Extensible Category Filter Pills + Keyword Search */}
-        <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             onKeyDown={onTabListKeyDown}
@@ -859,416 +1062,169 @@ export function WorkRecipes({
             </button>
           </div>
         ) : (
-        <div className="mt-7 grid gap-6 lg:grid-cols-2">
-          {filteredRecipes.map((recipe) => {
-            const mode = modeOverrides[recipe.id] ?? defaultMode;
-            const Icon = (recipe.icon && ICON_MAP[recipe.icon]) || LayoutGrid;
-            const categoryLabel =
-              categoryMap.get(recipe.category)?.label ?? recipe.category;
-            const matchingSkill = skillMap.get(recipe.matchingSkillSlug);
-            const featuredVideos = recipe.featuredResourceIds
-              .map((id) => resourceMap.get(id))
-              .filter((r): r is ResourceItem => Boolean(r));
-            const steps =
-              mode === "base" ? recipe.startInBaseChat : recipe.upgradeToCowork;
-            const isCopied = copiedKey === recipe.id;
-            const checkedSteps = recipeStepChecks[`${recipe.id}:${mode}`] ?? [];
-            const recipePracticeFiles = (recipe.practiceFileIds ?? [])
-              .map((id) => practiceMap.get(id))
-              .filter((f): f is PracticeFile => Boolean(f));
-            const example = recipe.exampleId
-              ? exampleMap.get(recipe.exampleId)
-              : undefined;
-            const troubleshooting = recipe.troubleshooting ?? [];
-            const openExtra = openExtras[recipe.id];
-            const walkthroughCount = recipe.walkthroughSteps.length;
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {filteredRecipes.map((recipe) => {
+              const Icon = (recipe.icon && ICON_MAP[recipe.icon]) || LayoutGrid;
+              const categoryLabel =
+                categoryMap.get(recipe.category)?.label ?? recipe.category;
+              const matchingSkill = skillMap.get(recipe.matchingSkillSlug);
+              const isCopied = copiedKey === recipe.id;
+              const walkthroughCount = recipe.walkthroughSteps.length;
+              const walkthroughChecks =
+                recipeStepChecks[`${recipe.id}:walkthrough`] ?? [];
+              const completedCount = walkthroughChecks.length;
+              const isCompleted = completedCount >= walkthroughCount;
 
-            return (
-              <article
-                key={recipe.id}
-                id={`recipe-${recipe.id}`}
-                className="editorial-card flex scroll-mt-28 flex-col justify-between p-6"
-              >
-                <div>
-                  {/* Category + Safety + Time Strip */}
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[var(--accent-terracotta-dark)]">
-                        {categoryLabel}
-                      </span>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 ${
-                          recipe.safetyLevel === "green"
-                            ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
-                            : "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)]"
-                        }`}
-                      >
-                        {recipe.safetyLevel === "green"
-                          ? "Green data practice"
-                          : "Yellow work tool"}
-                      </span>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[var(--accent-teal-dark)]">
-                      <Clock className="h-3 w-3" />
-                      {recipe.timeEstimate}
-                    </span>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta)]">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <h3 className="text-xl font-semibold leading-snug text-[var(--ink-primary)] sm:text-2xl">
-                        {recipe.title}
-                      </h3>
-                      <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-                        Best for: {recipe.bestFor}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {recipe.tagline}
-                  </p>
-
-                  {/* Deliverables + Data Best Practice Callout */}
-                  <div className="mt-3 space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-semibold text-[var(--ink-muted)]">
-                        You build:
-                      </span>
-                      {recipe.deliverables.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-primary)]"
-                        >
-                          {item}
+              return (
+                <article
+                  key={recipe.id}
+                  id={`recipe-${recipe.id}`}
+                  className="editorial-card editorial-card-interactive flex scroll-mt-28 flex-col justify-between p-5"
+                >
+                  <div>
+                    {/* Category + Safety + Time + Progress Strip */}
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[var(--accent-terracotta-dark)]">
+                          {categoryLabel}
                         </span>
-                      ))}
-                    </div>
-                    <p className="text-[11px] text-[var(--ink-secondary)]">
-                      <strong className="font-semibold text-[var(--accent-teal-dark)]">
-                        Data habit:
-                      </strong>{" "}
-                      {recipe.dataHabitBadge}
-                    </p>
-                  </div>
-
-                  {/* Primary Hand-Holding Walkthrough Launcher */}
-                  <button
-                    type="button"
-                    onClick={() => startWalkthrough(recipe.id)}
-                    className="mt-4 flex w-full items-center justify-between gap-2 rounded-xl bg-[var(--accent-terracotta)] px-4 py-3 text-left text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--accent-terracotta-dark)]"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <Play className="h-3.5 w-3.5 fill-current" />
-                      <span>
-                        Walk me through this step-by-step ({walkthroughCount}{" "}
-                        guided steps)
-                      </span>
-                    </span>
-                    <ArrowRight className="h-4 w-4 shrink-0" />
-                  </button>
-
-                  {/* Quick Summary View: Base Chat vs. Cowork/Agent Toggle */}
-                  <div
-                    role="tablist"
-                    onKeyDown={onTabListKeyDown}
-                    aria-label={`${recipe.title} quick summary`}
-                    className="mt-4 grid grid-cols-2 rounded-xl bg-[var(--bg-warm-tint)] p-1 text-xs font-semibold"
-                  >
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={mode === "base"}
-                      tabIndex={mode === "base" ? 0 : -1}
-                      onClick={() =>
-                        setModeOverrides((prev) => ({
-                          ...prev,
-                          [recipe.id]: "base",
-                        }))
-                      }
-                      className={`rounded-lg px-3 py-1.5 transition-colors ${
-                        mode === "base"
-                          ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs"
-                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                      }`}
-                    >
-                      Quick Base Chat view
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={mode === "cowork"}
-                      tabIndex={mode === "cowork" ? 0 : -1}
-                      onClick={() =>
-                        setModeOverrides((prev) => ({
-                          ...prev,
-                          [recipe.id]: "cowork",
-                        }))
-                      }
-                      className={`rounded-lg px-3 py-1.5 transition-colors ${
-                        mode === "cowork"
-                          ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs"
-                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                      }`}
-                    >
-                      Cowork / Agent view
-                    </button>
-                  </div>
-
-                  <ol className="mt-3.5 space-y-2">
-                    {steps.map((step, index) => {
-                      const done = checkedSteps.includes(index);
-                      return (
-                        <li key={step}>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onToggleRecipeStep(recipe.id, mode, index)
-                            }
-                            aria-pressed={done}
-                            className="flex w-full items-start gap-2.5 rounded-lg p-1 text-left text-xs text-[var(--ink-primary)] hover:bg-[var(--bg-warm-tint)]/40"
-                          >
-                            <span
-                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors ${
-                                done
-                                  ? "bg-[var(--safety-green-ink)] text-white"
-                                  : "bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta-dark)]"
-                              }`}
-                            >
-                              {done ? (
-                                <Check className="h-3 w-3" />
-                              ) : (
-                                index + 1
-                              )}
-                            </span>
-                            <span
-                              className={`leading-relaxed ${
-                                done ? "text-[var(--ink-muted)] line-through" : ""
-                              }`}
-                            >
-                              {step}
-                            </span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ol>
-
-                  <RenameLabels
-                    texts={[...steps, recipe.tagline, recipe.safetyCheck]}
-                  />
-
-                  {/* Companion Critique / Gate Skills */}
-                  {recipe.companionSkillSlugs.length > 0 && (
-                    <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-xs">
-                      <span className="inline-flex items-center gap-1 font-medium text-[var(--ink-muted)]">
-                        <Sparkles className="h-3 w-3 text-[var(--accent-ochre)]" />
-                        Pair with:
-                      </span>
-                      {recipe.companionSkillSlugs.map((slug) => (
-                        <button
-                          key={slug}
-                          type="button"
-                          onClick={() => onJumpToSkill(slug)}
-                          className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--accent-terracotta)]"
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 ${
+                            recipe.safetyLevel === "green"
+                              ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                              : "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)]"
+                          }`}
                         >
-                          {skillMap.get(slug)?.plainTitle ?? slug}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Practice files, sample output, and troubleshooting */}
-                  {(recipePracticeFiles.length > 0 ||
-                    example ||
-                    troubleshooting.length > 0) && (
-                    <div className="mt-4 space-y-2.5">
-                      {recipePracticeFiles.length > 0 && (
-                        <PracticeFileLinks files={recipePracticeFiles} />
-                      )}
-
-                      {(example || troubleshooting.length > 0) && (
-                        <div className="flex flex-wrap gap-2">
-                          {example && (
-                            <button
-                              type="button"
-                              aria-expanded={openExtra === "example"}
-                              onClick={() =>
-                                setOpenExtras((prev) => ({
-                                  ...prev,
-                                  [recipe.id]:
-                                    prev[recipe.id] === "example"
-                                      ? undefined
-                                      : "example",
-                                }))
-                              }
-                              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                                openExtra === "example"
-                                  ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
-                                  : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                              }`}
-                            >
-                              <FileText className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                              <span>See a finished example</span>
-                            </button>
-                          )}
-
-                          {troubleshooting.length > 0 && (
-                            <button
-                              type="button"
-                              aria-expanded={openExtra === "trouble"}
-                              onClick={() =>
-                                setOpenExtras((prev) => ({
-                                  ...prev,
-                                  [recipe.id]:
-                                    prev[recipe.id] === "trouble"
-                                      ? undefined
-                                      : "trouble",
-                                }))
-                              }
-                              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                                openExtra === "trouble"
-                                  ? "border-[var(--accent-terracotta)] bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta-dark)]"
-                                  : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
-                              }`}
-                            >
-                              <LifeBuoy className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
-                              <span>
-                                When it goes wrong ({troubleshooting.length})
-                              </span>
-                            </button>
-                          )}
-                        </div>
-                      )}
-
-                      {openExtra === "example" && example && (
-                        <ExamplePanel example={example} />
-                      )}
-                      {openExtra === "trouble" && troubleshooting.length > 0 && (
-                        <TroubleshootingList notes={troubleshooting} />
-                      )}
-                    </div>
-                  )}
-
-                  {/* 1–2 Featured Videos */}
-                  {featuredVideos.length > 0 && (
-                    <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                        Video walkthrough{featuredVideos.length > 1 ? "s" : ""}
-                      </p>
-                      <ul className="mt-2 space-y-2.5">
-                        {featuredVideos.map((vid) => {
-                          const watched = watchedResourceIds.includes(vid.id);
-                          return (
-                            <li
-                              key={vid.id}
-                              className="flex items-start justify-between gap-2 text-xs"
-                            >
-                              <a
-                                href={vid.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group flex items-start gap-2.5 text-[var(--ink-primary)] hover:text-[var(--accent-teal-dark)]"
-                              >
-                                <ResourceRowMedia resource={vid} />
-                                <span>
-                                  <strong className="font-semibold group-hover:underline">
-                                    {vid.title}
-                                  </strong>{" "}
-                                  <span className="text-[var(--ink-muted)]">
-                                    ({vid.creator}
-                                    {vid.duration ? ` · ${vid.duration}` : ""})
-                                  </span>
-                                  <ExternalLink className="ml-1 inline h-3 w-3 text-[var(--ink-muted)]" />
-                                </span>
-                              </a>
-                              <button
-                                type="button"
-                                onClick={() => onToggleWatched(vid.id)}
-                                className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
-                                  watched
-                                    ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
-                                    : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
-                                }`}
-                              >
-                                {watched ? "✓" : "Done?"}
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-
-                {/* Matching Skill + Safety Check */}
-                <div className="mt-5 space-y-3 border-t border-[var(--border-subtle)] pt-4">
-                  {matchingSkill && (
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => copySkill(recipe.id, matchingSkill)}
-                        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
-                          isCopied
-                            ? "bg-[var(--safety-green-ink)] text-white"
-                            : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
-                        }`}
-                      >
-                        {isCopied ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" />
-                            <span>Copied {matchingSkill.slug}!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
-                            <span>Copy the {matchingSkill.plainTitle} prompt</span>
-                          </>
+                          {recipe.safetyLevel === "green"
+                            ? "Green data practice"
+                            : "Yellow work tool"}
+                        </span>
+                        {completedCount > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[var(--safety-green-ink)]">
+                            <Check className="h-3 w-3" />
+                            {isCompleted
+                              ? "Completed"
+                              : `${completedCount}/${walkthroughCount} done`}
+                          </span>
                         )}
-                      </button>
-
-                      <a
-                        href={matchingSkill.downloadUrl}
-                        download="SKILL.md"
-                        className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
-                      >
-                        <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                        <span>SKILL.md</span>
-                      </a>
+                      </div>
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[var(--accent-teal-dark)]">
+                        <Clock className="h-3 w-3" />
+                        {recipe.timeEstimate}
+                      </span>
                     </div>
-                  )}
 
-                  {recipe.id === "mini-app" && (
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta)]">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <h3 className="text-lg font-semibold leading-snug text-[var(--ink-primary)] sm:text-xl">
+                          {recipe.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                          {recipe.tagline}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Deliverables + Data Habit Summary */}
+                    <div className="mt-3.5 space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-semibold text-[var(--ink-muted)]">
+                          You build:
+                        </span>
+                        {recipe.deliverables.map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-primary)]"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="text-[11px] text-[var(--ink-secondary)]">
+                        <strong className="font-semibold text-[var(--accent-teal-dark)]">
+                          Data habit:
+                        </strong>{" "}
+                        {recipe.dataHabitBadge}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Primary CTA + Compact Secondary Skill Links */}
+                  <div className="mt-4 space-y-2.5 border-t border-[var(--border-subtle)] pt-4">
                     <button
                       type="button"
-                      onClick={() => onJumpToPath("path-next-level-app")}
-                      className="flex w-full items-center justify-between rounded-xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)] px-3.5 py-2.5 text-left text-xs font-semibold text-[var(--accent-teal-dark)] transition-colors hover:bg-[var(--bg-sage-tint)]/80"
+                      onClick={() => startWalkthrough(recipe.id)}
+                      className="flex w-full items-center justify-between gap-2 rounded-xl bg-[var(--accent-terracotta)] px-4 py-2.5 text-left text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--accent-terracotta-dark)]"
                     >
-                      <span>
-                        Want the full video path on building &amp; testing a
-                        small prototype app? Open Part 4
+                      <span className="inline-flex items-center gap-2">
+                        <Play className="h-3.5 w-3.5 fill-current" />
+                        <span>
+                          {isCompleted
+                            ? `Review ${walkthroughCount}-step workshop`
+                            : completedCount > 0
+                              ? `Continue workshop (${completedCount}/${walkthroughCount} done)`
+                              : `Start ${walkthroughCount}-step workshop`}
+                        </span>
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0" />
                     </button>
-                  )}
 
-                  <div className="flex items-start gap-2.5 rounded-xl bg-[var(--safety-yellow-bg)] p-3 text-xs leading-relaxed text-[var(--safety-yellow-ink)]">
-                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span>
-                      <strong className="font-semibold">
-                        Safety &amp; Quality Check:
-                      </strong>{" "}
-                      {recipe.safetyCheck}
-                    </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      {matchingSkill ? (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => copySkill(recipe.id, matchingSkill)}
+                            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-semibold transition-colors ${
+                              isCopied
+                                ? "bg-[var(--safety-green-ink)] text-white"
+                                : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--ink-primary)]"
+                            }`}
+                          >
+                            {isCopied ? (
+                              <>
+                                <Check className="h-3 w-3" />
+                                <span>Copied prompt!</span>
+                              </>
+                            ) : (
+                              <>
+                                <Wrench className="h-3 w-3 text-[var(--accent-terracotta)]" />
+                                <span>Copy prompt</span>
+                              </>
+                            )}
+                          </button>
+
+                          <a
+                            href={matchingSkill.downloadUrl}
+                            download="SKILL.md"
+                            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                          >
+                            <Download className="h-3 w-3 text-[var(--accent-teal)]" />
+                            <span>SKILL.md</span>
+                          </a>
+                        </div>
+                      ) : (
+                        <span />
+                      )}
+
+                      {recipe.relatedCoursePart && (
+                        <Link
+                          href={recipe.relatedCoursePart.href}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-teal-dark)] hover:underline"
+                        >
+                          <Sparkles className="h-3 w-3" />
+                          <span>{recipe.relatedCoursePart.label}</span>
+                        </Link>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
         )}
       </div>
     </section>

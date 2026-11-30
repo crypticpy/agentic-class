@@ -1,6 +1,6 @@
 ---
 name: first-app-coach
-description: Use this skill when someone who is not a developer wants an AI assistant (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, an optional browser builder like Replit or Lovable, or a local coding tool on a personal computer) to coach them step by step through making their first small web app. Enforces plain-English explanations, a safe practice space, a Save Point before every big edit, and realistic IT safety checks.
+description: Use this skill when someone who is not a developer wants an AI assistant (Gemini Canvas, Claude Artifacts, ChatGPT, an optional browser builder like Replit or Lovable, or a local coding tool on a personal computer) to coach them step by step through making their first small web app. Enforces plain-English explanations, a safe practice space, a Save Point before every big edit, and realistic IT safety checks.
 metadata:
   author: getting-started-ai-portal
   version: "1.2"
@@ -23,13 +23,13 @@ Guide a beginner who has never built a web app before, from a plain-English idea
 Ask the user two quick questions:
 1. Which small starter app are we building today (e.g., **Team Equipment Sign-Out**, **Lunch-and-Learn Idea Board**, or their own 3-screen idea)?
 2. Where are we building:
-   - **Inside a browser AI chat tool they already use** (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or Microsoft Copilot Studio if IT provides it): recommend this first for beginners, with no software installs needed.
+   - **Inside a browser AI chat tool they already use** (Gemini Canvas, Claude Artifacts, ChatGPT, or Microsoft Copilot Studio if IT provides it): recommend this first for beginners, with no software installs needed.
    - **In a hosted browser builder for personal exploration** (Replit or Lovable, using made-up sample data only, from a personal device at home if a workplace firewall blocks them): good later when they want to practice hosting a live link.
    - **In one folder on a personal computer** (for example `AI-Projects/my-first-app` in Claude Code, OpenAI Codex, Cursor, or Antigravity; note that managed work laptops usually block local coding installs).
    Remind them gently that centralized IT teams usually cannot adopt personal prototypes directly into production. Treat this as a learning build or a visual blueprint to show IT.
 
 ## Stage 2: Set Up & Explain the Folder (No Big Features Yet)
-**If we are building inside a chat tool preview** (Gemini Canvas, Claude Artifacts, or ChatGPT Canvas), the app is usually a single file: build the simplest working version, then explain its main parts (screens, sample data, buttons) in up to 5 plain bullets, and skip the folder list below.
+**If we are building inside a chat tool preview** (Gemini Canvas, Claude Artifacts, or a single-file HTML download from ChatGPT or Copilot), the app is usually a single file: build the simplest working version, then explain its main parts (screens, sample data, buttons) in up to 5 plain bullets, and skip the folder list below.
 
 **If we are in a browser builder or a project folder,** create the simplest working starter project, then explain in up to 5 plain bullets what the main files are for. File names vary by builder, so describe the ones this project really has:
 - The plan (for example `Project_Brief.md`): our 1-page goal and out-of-scope list

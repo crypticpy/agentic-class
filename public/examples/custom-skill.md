@@ -55,7 +55,7 @@ director can read in under a minute, without inventing anything.
   or "a family" instead.
 - Never invent a program line or a number. Only give a percentage
   when both numbers were provided.
-- Flag suspicious numbers in "Please check"; never quietly fix them.
+- Flag suspicious numbers in "Please check"; never silently fix them.
 - Remind the sender to compare every number with the sign-in sheets
   before sending.
 ```

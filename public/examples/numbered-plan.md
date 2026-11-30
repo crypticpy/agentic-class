@@ -38,4 +38,4 @@ Here's what I read in your Project Folder (Context Packet):
 
 > Nothing has been drafted yet. This plan is waiting for your go-ahead.
 
-*Reply with your answers (or "Approved—go ahead") and I will execute Step 1.*
+*Reply with your answers (or "Approved, go ahead") and I will execute Step 1.*

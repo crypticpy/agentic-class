@@ -25,12 +25,15 @@ Inspect the pasted project rows and report:
 - Projects missing an owner
 - Stale projects (not updated in > 14 days)
 - Contradictions (such as a past-due milestone still marked `On Track`)
+- State the exact **Reference Date** used for all past-due and stale-update counts
+
+**STOP after Step 1** and ask the user to confirm the clean statuses and missing-owner flags before building the tracker and weekly rollup in Steps 2 and 3.
 
 ## Step 2: Clean Tracker Schema (Excel / Microsoft Lists Ready)
 Output a simple 8-column table blueprint with exact column types and allowed dropdown values:
 `Project_ID | Project_Name | Owner (1 person) | Status (Dropdown) | Next_Milestone | Milestone_Due (Date) | Last_Updated (Date) | Blocker_or_Decision_Needed`
 
-Include exact Excel Data Validation steps (or Microsoft List column types) plus a simple conditional-formatting rule to highlight `Blocked`, `At Risk`, and stale dates.
+Include exact Excel Data Validation steps (or Microsoft List column types) plus a simple `Days_Since_Update` formula formatted as Number (for live sheets: `=IF(OR(G2="", D2="Complete"), "", TODAY() - G2)`) and conditional formatting to highlight `Blocked`, `At Risk`, and stale dates (`> 14`).
 
 ## Step 3: Weekly 5-Minute Leadership Rollup
 Generate a clean 1-page weekly summary grouped by priority:

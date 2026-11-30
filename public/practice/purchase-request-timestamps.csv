@@ -1,16 +1,16 @@
 Request_ID,Department,Amount_USD,Submitted_Date,Manager_Approved_Date,Finance_Reviewed_Date,Completed_Date,Rework_Count,Delay_Reason
 REQ-201,Operations,420,2026-10-01,2026-10-05,2026-10-06,2026-10-07,0,Normal queue
 REQ-202,Training,1250,2026-10-02,2026-10-09,2026-10-14,2026-10-15,1,Missing second vendor quote for over $1000
-REQ-203,Support,310,2026-10-03,2026-10-06,2026-10-07,2026-10-07,0,Normal queue
+REQ-203,Support,310,2026-10-02,2026-10-06,2026-10-07,2026-10-07,0,Normal queue
 REQ-204,Operations,2400,2026-10-05,2026-10-12,2026-10-19,2026-10-21,2,Wrong budget code then missing quote
-REQ-205,Events,680,2026-10-06,2026-10-11,2026-10-12,2026-10-13,0,Manager out at conference
+REQ-205,Events,680,2026-10-06,2026-10-12,2026-10-13,2026-10-14,0,Manager out at conference
 REQ-206,Support,1500,2026-10-07,2026-10-13,2026-10-19,2026-10-20,1,Missing second vendor quote for over $1000
-REQ-207,Finance,290,2026-10-08,2026-10-09,2026-10-10,2026-10-10,0,Normal queue
-REQ-208,Operations,890,2026-10-09,2026-10-15,2026-10-16,2026-10-17,0,Email approval buried in inbox
+REQ-207,Finance,290,2026-10-08,2026-10-09,2026-10-12,2026-10-12,0,Normal queue
+REQ-208,Operations,890,2026-10-09,2026-10-15,2026-10-16,2026-10-19,0,Email approval buried in inbox
 REQ-209,Training,1850,2026-10-12,2026-10-16,2026-10-23,2026-10-26,1,Missing W-9 form for new vendor
 REQ-210,Events,540,2026-10-13,2026-10-19,2026-10-20,2026-10-20,0,Email approval buried in inbox
 REQ-211,Operations,1120,2026-10-14,2026-10-20,2026-10-26,2026-10-27,1,Missing second vendor quote for over $1000
-REQ-212,Support,275,2026-10-15,2026-10-18,2026-10-19,2026-10-19,0,Normal queue
+REQ-212,Support,275,2026-10-15,2026-10-19,2026-10-20,2026-10-20,0,Normal queue
 REQ-213,Events,1640,2026-10-16,2026-10-22,2026-10-28,2026-10-29,2,Wrong budget code then missing quote
-REQ-214,Training,460,2026-10-19,2026-10-23,2026-10-24,2026-10-24,0,Normal queue
+REQ-214,Training,460,2026-10-19,2026-10-23,2026-10-26,2026-10-26,0,Normal queue
 REQ-215,Operations,950,2026-10-20,2026-10-26,2026-10-27,2026-10-28,0,Email approval buried in inbox

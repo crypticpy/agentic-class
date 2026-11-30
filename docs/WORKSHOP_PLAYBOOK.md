@@ -39,7 +39,7 @@ People should never dump a raw spreadsheet or survey straight into AI and trust 
 
 1. **Keep raw data untouched.** Save exports in a read-only `Raw` tab (or `01_Sources/`) and work on a clean copy.
 2. **Scrub names, emails, and IDs first.** Replace real people and internal IDs with made-up placeholders before using any personal or external tool.
-3. **Protect small groups in surveys (`n < 5`).** Never break out survey scores or quotes for any subgroup with fewer than 5 responses, and always report sample size and response rate (for example, `n = 84, 62% response rate`).
+3. **Protect small groups in surveys (`n < 5`) and prevent back-calculation.** Never break out survey scores or quotes for any subgroup with fewer than 5 responses, always report sample size and response rate (for example, `n = 33 unique`), and if only one subgroup has `n < 5`, combine it with a related larger group so readers cannot subtract the other groups from the overall total to recover its score.
 4. **Check counts and traps before charting.** Audit row counts, duplicate rows, blank cells, mixed date formats, and numbers stored as text before asking AI for totals or trends.
 5. **Verify calculations by hand.** Use inspectable Excel formulas (`SUMIFS`, `COUNTIFS`, `MEDIAN`, `AVERAGE`) and verify at least one grand total or spot-check 10 coded survey comments against the raw file.
 6. **Separate facts from assumptions.** Put fixed actuals (prior spend, signed quotes) in one block and editable assumptions (growth %, headcount, time saved) in another so leadership can see what is real vs. estimated.
@@ -58,7 +58,7 @@ Every workshop follows the exact same two-level UI pattern already proven on `/p
 - **Deliverables strip** (1 to 3 short pills, such as `Slide Deck`, `Interactive HTML Page`, `Excel Table`)
 - **Data Habit pill** (1 short phrase naming the best practice taught, such as `Small-group privacy check (n < 5)`)
 - **Time estimate** (for example, `30–45 min`)
-- **Primary CTA:** `Start 4-step workshop` (opens the focused page-by-page walkthrough) plus quick links to **Copy Prompt**, **Download SKILL.md**, and **Practice File**.
+- **Primary CTA:** `Start 4-step workshop` (opens the focused page-by-page walkthrough) plus compact secondary links to **Copy Prompt** and **Download SKILL.md** (keep the 3-step summary, practice files, examples, troubleshooting, and optional videos inside the 4-step walkthrough so catalog cards stay fast to scan).
 
 ### Level B: Focused 4-Step Page-by-Page Walkthrough
 Every workshop uses the exact same 4-step rhythm (matching our course habit: *Set the scene, Brainstorm, Plan, Build, Polish, Repeat*):
@@ -73,8 +73,8 @@ Every workshop uses the exact same 4-step rhythm (matching our course habit: *Se
    - Shows the **Worked Example** (`public/examples/<id>.md`) and **Platform Help** (Copilot, ChatGPT, Claude, Gemini).
    - Includes a concrete manual verification check (hand-checking a total, testing a reload, spot-checking citations or quotes).
 4. **Step 4: Polish & Share Safely**
-   - Runs a quick review pass (Strategy Critic, Design & Story Critic, or AI Council) and checks data safety + where the real version should live (Excel, SharePoint/Microsoft Lists, PowerPoint, or approved hosting).
-   - Displays **When it goes wrong** (3 to 4 realistic troubleshooting fixes) and **Supporting Videos** (1 to 2 verified links at the bottom).
+   - Runs a quick review pass (Strategy Critic, Design & Story Critic, or AI Council, with companion-skill buttons rendered right on Step 4) and checks data safety + where the real version should live (Excel, SharePoint/Microsoft Lists, PowerPoint, or approved hosting).
+   - Displays **When it goes wrong** (3 to 4 realistic troubleshooting fixes), an optional 1–2 question data-habit self-check, and **Related tool tutorials (optional)** (0 to 2 genuinely matched direct videos at the bottom).
 
 Every single micro-step inside Steps 1 to 4 MUST include both:
 - `action`: the concrete step to take
@@ -118,10 +118,14 @@ export interface WorkshopPackage {
   // 3. Linked Assets (all checked by scripts/validate-content.mjs)
   matchingSkillSlug: string;         // public/skills/<slug>/SKILL.md
   companionSkillSlugs: string[];     // e.g. ["strategy-critic", "design-story-critic"]
-  practiceFileIds: string[];         // data/practice-files.json entries
+  practiceFileIds: string[];         // Step 1 practice files (data/practice-files.json)
+  answerKeyFileIds?: string[];       // Step 3 answer keys (data/practice-files.json)
   exampleId: string;                 // public/examples/<exampleId>.md
-  featuredResourceIds: string[];     // 1-2 verified direct videos/guides in data/resources.json
-  capabilities: CapabilityId[];      // Drives "On your platform" help automatically
+  featuredResourceIds: string[];     // 0-2 verified, genuinely matched direct videos/guides in data/resources.json
+  capabilities: CapabilityId[];      // Drives "On your platform" help automatically (validated against platform-map.json)
+  platformNotes?: Partial<Record<PlatformId, string>>; // Optional per-platform caveat notes
+  relatedCoursePart?: { label: string; href: string }; // Optional Step 4 link to a deeper Course part
+  selfCheck?: SelfCheckQuestion[];   // Optional 1-2 quick data-habit checks on Step 4
 
   // 4. Quick-Start Summaries + Full 4-Step Walkthrough
   startInBaseChat: string[];         // 3 quick bullets for free/basic chat
@@ -156,7 +160,7 @@ Every new workshop adds or links exactly five verifiable pieces:
 2. **Paired `SKILL.md` file** at `public/skills/<slug>/SKILL.md` (follows `agentskills.io` spec: lowercase hyphenated `name` matching folder, description starting with `"Use this skill..."`, body under 500 lines)
 3. **Practice file(s)** under `public/practice/<file>` + registered in `data/practice-files.json` (100% fictional Green data, ideally with 2 to 4 realistic planted data snags + optional answer key)
 4. **Worked example** at `public/examples/<exampleId>.md` (YAML frontmatter `title`, `intro`, `skill`, showing what a strong finished output actually looks like)
-5. **1 to 2 verified supporting resources** in `data/resources.json` (direct video or official guide, never a channel tab, with verified `url`, `duration`, and `lastVerified`)
+5. **0 to 2 verified supporting resources** in `data/resources.json` (optional; only attach direct videos or official guides that truly match the workshop steps, never pad with off-topic or paid-only clips)
 
 ---
 
@@ -243,17 +247,17 @@ skill: your-skill-slug
 
 ---
 
-### Wave 1 (Next 6 Workshops to Build First)
-Build these 6 after upgrading the catalog schema and validator, then run a short **Wave 1 Lessons Learned** review before starting Wave 2.
+### Wave 1 (Built & Adversarially Reviewed)
+Built first and audited by our 3-panel adversarial review (E-Learning Coach, Data Science & Fact-Check Skeptic, Everyday Office UX & Voice Critic) before Wave 2:
 
-| # | ID | Category | Workshop Title | Deliverable(s) | Core Data-Handling Habit | Practice File Idea | Paired Skill (New) |
+| # | ID | Category | Workshop Title | Deliverable(s) | Core Data-Handling Habit | Practice File | Paired Skill |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `survey-explainer` | `surveys-pitches` | **Turn Survey Data Into a Presentation + Interactive Webpage** | Leadership slide outline + clickable single-file HTML results explainer | Small-group suppression (`n < 5`), response rate & median vs. mean check, 10-row spot-check of open-ended themes | `staff-commute-survey.csv` (65 fictional rows with 1 tiny subgroup `n=3`, 2 duplicate submissions, skewed outlier, and 25 open comments) + answer key | `survey-story-builder` |
-| 2 | `budget-planner` | `data-budgets` | **Plan & Pressure-Test Next Year's Department Budget** | Baseline vs. 3 scenarios (Lean / Current / Growth) Excel model + 1-page budget memo | Strict split between **Fixed Actuals** and **Editable Assumptions** + inspectable variance formulas (`% change`, `$ delta`) | `annual-operating-budget.csv` (24 fictional line items across 4 cost categories with 1 missing contract renewal and 1 one-time prior expense) + answer key | `budget-scenario-planner` |
-| 3 | `executive-business-case` | `surveys-pitches` | **Build a Business Case to Pitch an Investment or Change** | 2-page executive memo + 6-slide pitch outline (Problem, Evidence, 3 Options, Cost/Benefit, Risks) | Showing baselines & denominators (never naked percentages), labeling estimates vs. verified data, Skeptic stress-test | `equipment-replacement-notes.txt` (messy rough notes, repair invoices, downtime log, and 2 competing quotes) | `business-case-builder` |
-| 4 | `lightweight-pmo` | `projects-ops` | **Spin Up a Lightweight PMO / Project Status Tracker** | Structured multi-project tracker schema (Excel / Microsoft List or clickable prototype) + weekly 5-minute rollup prompt | Controlled dropdown values (`On Track`, `At Risk`, `Blocked`), mandatory owner + next milestone date, separating stale rows (`Last Updated > 14 days`) | `team-projects-log.csv` (14 fictional projects with inconsistent status labels, missing owners, and 2 stale items) | `pmo-tracker-builder` |
-| 5 | `process-improvement` | `projects-ops` | **Map & Improve a Clunky Operations Process** | Current vs. future workflow diagram, bottleneck table, handoff checklist, and time-saved estimate | Using observed cycle-time timestamps from 10 real-style requests instead of guesses, flagging wait time vs. touch time | `purchase-request-timestamps.csv` (15 fictional requests showing intake, approval wait, rework, and completion dates) | `process-mapper` |
-| 6 | `office-potluck-invite` | `office-events` | **Build a Fun Office Potluck Sign-Up or Interactive Holiday Invite** | Playful interactive HTML sign-up / party invite (slots, dietary tags, "Still Needed" counter, schedule) + practical guide to real team hosting | Structured fields (category + dietary tags vs. messy free text), browser-only vs. shared sheet reality check, real-calendar date & contrast check | `holiday-potluck-notes.txt` (fun rough committee notes, dietary needs, white-elephant rules, and schedule) | `interactive-event-builder` |
+| 1 | `survey-explainer` | `surveys-pitches` | **Turn Survey Data Into a Presentation + Interactive Webpage** | Leadership slide outline + clickable single-file HTML results explainer | Small-group privacy (`n < 5`) + secondary-suppression roll-up, median vs. mean check, 10-row spot-check of open-ended themes | `staff-commute-survey.csv` (34 rows: 1 duplicate -> 33 unique, Facilities `n=3`, 240-min outlier, 2 blanks) + answer key | `survey-story-builder` |
+| 2 | `budget-planner` | `data-budgets` | **Department Budget & Trade-Off Scenarios** | Baseline vs. 3 scenarios (Lean / Current / Growth) Excel model + 1-page budget memo | Strict split between **Fixed Actuals** and **Editable Assumptions** + inspectable `SUMIFS` / `COUNTIF` variance formulas | `annual-operating-budget.csv` (16 line items across 4 categories with a one-time FY26 expense, `TBD` renewal, and `"4,200 USD"` text trap) + answer key | `budget-scenario-planner` |
+| 3 | `executive-business-case` | `surveys-pitches` | **Executive Business Case (Pitch an Investment)** | 2-page executive memo + 3-year/5-year cost table + 6-slide pitch outline | Showing denominators & timeframes, separating verified invoices from estimates, flagging missing quote fees as `[Not Stated]` | `equipment-replacement-notes.txt` (messy rough notes, 11 repair invoices, downtime estimates, and 2 incomplete quotes) | `business-case-builder` |
+| 4 | `lightweight-pmo` | `projects-ops` | **Lightweight PMO & Project Status Tracker** | Structured 8-column tracker schema (Excel / Microsoft Lists) + weekly 5-minute rollup | Controlled dropdown values (`On Track`, `At Risk`, `Blocked`), single owner, pinned reference date, stale-row flags (`> 14` days) | `team-projects-log.csv` (14 weekday-dated projects with 4 messy status strings, 1 blank, 2 missing owners, 4 stale rows, and 1 past-due milestone) | `pmo-tracker-builder` |
+| 5 | `process-improvement` | `projects-ops` | **Map & Improve a Clunky Operations Process** | Current vs. future workflow diagram, bottleneck audit, 5-item intake checklist, and 2-week pilot | Using observed calendar-day timestamps from 15 weekday requests instead of guesses, separating approval wait from rework | `purchase-request-timestamps.csv` (15 weekday October requests showing approval wait, 40% rework, and real delay reasons) | `process-mapper` |
+| 6 | `office-potluck-invite` | `office-events` | **Interactive Office Potluck & Holiday Party Invite** | Playful interactive HTML sign-up / party invite (slots, dietary tags, "Still Needed" counter) + Teams blurb & alt text | Real calendar weekday check (`Dec 18, 2026 = Friday`), honest unconfirmed allergen tags, browser preview vs. shared Form link | `holiday-potluck-notes.txt` (committee chat notes with unspoiled Wednesday/Friday date trap, slots, and white-elephant rules) | `interactive-event-builder` |
 
 ---
 
@@ -284,11 +288,15 @@ Before authoring the first Wave 1 workshop, make three small, clean infrastructu
 
 ---
 
-## 9. Wave 1 Lessons Learned (Fill In Before Wave 2)
+## 9. Wave 1 Lessons Learned (Locked In Before Wave 2)
 
-*To be completed after Wave 1's 6 workshops are built, tested, and reviewed:*
+Captured from our 3-panel adversarial review of Wave 1 (E-Learning Coach, Data Science & Fact-Check Skeptic, Everyday Office UX & Voice Critic):
 
-- **What worked cleanly in the template:** *(TBD)*
-- **What felt repetitive or clunky for learners:** *(TBD)*
-- **Practice-file patterns that taught data hygiene best:** *(TBD)*
-- **Template or UI tweaks to apply before Wave 2:** *(TBD)*
+- **What worked cleanly in the template:** Data-driven `categories` and `recipes` in `data/recipes.json` + auto-discovered `public/skills/*/SKILL.md` made adding 6 complete workshops require zero new page routes. The 4-step rhythm (`Prep & Audit -> Scope & Plan -> Build & Verify -> Polish & Share Safely`) paired cleanly with realistic fictional practice files and worked examples.
+- **Test every CSV trap and Excel formula in real Excel:** RFC 4180 `"$4,200"` is auto-parsed as numeric `4200` by US Excel on open; use `"4,200 USD"` when teaching a genuine text-as-number trap. Never put `$` before a raw number literal in an Excel formula (`$102500` fails to parse), and always remind learners to format date-subtraction columns as **Number** (not Date).
+- **Audit privacy exercises for complementary disclosure (differencing attacks):** Hiding one small subgroup (`n < 5`) while showing the overall total and every other subgroup still lets readers subtract to recover the hidden group's exact score. Combine single small groups into a larger related group (like `Operations & Facilities, n = 13`) and teach the secondary-suppression rule explicitly.
+- **Never put meta-spoilers inside practice files (and never invent allergens or unstated facts):** Keep practice files realistic (no `"(December 18 is actually a Friday!)"` or `"Formatted as text"` hints in the source file), save explanations for Answer Keys, and verify worked examples never invent dietary tags or omit sections required by the paired `SKILL.md`.
+- **Verify real calendar weekdays and pin a Reference Date:** Any `TODAY()` formula rots within weeks; pin `=DATE(Y,M,D)` for practice datasets, keep office timestamps on real weekdays (Mon-Fri), and provide a guarded `=IF(OR(...), "", TODAY() - G2)` formula for live team sheets.
+- **Every `SKILL.md` needs a `"STOP after Step 1"` gate:** Without an explicit pause-and-confirm instruction, AI models skip straight through Steps 1–4 before the learner verifies the source audit.
+- **Keep catalog cards compact and optional videos genuinely relevant:** Level A catalog cards should let someone pick a workshop in 3 seconds (no competing 3-step checkable widget on the card). Allow `0–2` optional videos in the validator instead of forcing off-topic or paid-only clips, and validate `capabilities`, retired tool names (`"ChatGPT Canvas"`), and Step 4 companion-skill placement automatically.
+- **Run a quick Python fact-check script on every Wave 2 dataset before writing the example or Answer Key:** Independently verifying means, medians, counts, weekdays, Excel formulas, and source fidelity takes 30 seconds and catches subtle trust-breakers before they ship.

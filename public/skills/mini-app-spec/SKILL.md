@@ -11,7 +11,7 @@ metadata:
 # Small Internal App Spec Builder
 
 ## Objective
-Convert a messy tracking spreadsheet or manual intake process into a clear, build-ready plan for a chat tool preview (Gemini Canvas, Claude Artifacts, or ChatGPT Canvas), Copilot Studio, Power Apps, Microsoft Lists, or a browser builder like Replit or Lovable, without over-building or exposing sensitive data.
+Convert a messy tracking spreadsheet or manual intake process into a clear, build-ready plan for a chat tool preview (Gemini Canvas, Claude Artifacts, or a single-file HTML export from ChatGPT or Copilot), Copilot Studio, Power Apps, Microsoft Lists, or a browser builder like Replit or Lovable, without over-building or exposing sensitive data.
 
 ## Step 1: Clarify the Everyday Workflow
 If not already provided, ask the user for:
@@ -36,7 +36,7 @@ Describe each screen in plain English (no more than 3; move anything else to Out
 - **Action View:** The one key action button (for example, Mark Returned or Mark Complete)
 
 ### 4. Starter Build Prompt (Ready for Any Tool)
-Include a concise copy-paste build prompt that works in whichever tool the user names (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, Copilot Studio, Replit, or Lovable). If no tool is named, write it for a chat tool preview using made-up data only, with no logins, no database, and no more than 3 screens.
+Include a concise copy-paste build prompt that works in whichever tool the user names (Gemini Canvas, Claude Artifacts, ChatGPT, Copilot Studio, Replit, or Lovable). If no tool is named, write it for a single-file HTML preview using made-up data only, with no logins, no database, and no more than 3 screens.
 
 ## Step 3: Mandatory Security & Privacy Checklist
 Always close with these 5 checks:

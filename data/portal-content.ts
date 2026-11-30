@@ -458,5 +458,40 @@ export const BUZZWORDS: BuzzwordEntry[] = [
     term: "Primary AI Tools vs. Hosted Builders",
     plainEnglish: "Start Where You Chat, Host Later",
     example: "Start your first prototype inside Claude (Artifacts / Claude Code), ChatGPT (Codex), or Gemini (Canvas). Explore hosted browser builders like Replit or Lovable on your own later when you want to practice hosting a live link or when a work laptop blocks local coding tools."
+  },
+  {
+    term: "Small-Group Suppression (n < 5) & Roll-Up",
+    plainEnglish: "Hiding Tiny Survey Groups (and Stopping Subtraction Leaks)",
+    example: "Never chart a separate average or quote for a team with fewer than 5 responses. If only one group has fewer than 5 people, combine it with a related larger group (like Operations & Facilities) so readers cannot subtract the other groups from the overall total to guess its score."
+  },
+  {
+    term: "Median vs. Mean",
+    plainEnglish: "Typical Middle Number vs. Simple Average",
+    example: "If 9 people commute 24 minutes and 1 person commutes 240 minutes, the mean (average) jumps to 45 minutes while the median (middle value) stays right at 24 minutes."
+  },
+  {
+    term: "PMO (Project Management Office)",
+    plainEnglish: "Shared Project Tracking & Weekly Rollup",
+    example: "Even a 5-person team can run a lightweight PMO using one shared spreadsheet or Microsoft List with 5 fixed status dropdowns and a Friday 5-minute summary."
+  },
+  {
+    term: "Excel Data Validation & Conditional Formatting",
+    plainEnglish: "Locked Dropdown Choices & Auto-Highlight Colors",
+    example: "Data Validation forces teammates to pick from a set list (like On Track, At Risk, Blocked) instead of free-typing. Conditional Formatting automatically turns rows yellow when a date is more than 14 days old."
+  },
+  {
+    term: "SUMIFS & COUNTIF",
+    plainEnglish: "Add or Count Only Rows That Match a Rule",
+    example: "=SUMIFS(D2:D17, F2:F17, \"Recurring\") totals only recurring budget lines while skipping one-time purchases automatically."
+  },
+  {
+    term: "Cycle Time & Approval SLA",
+    plainEnglish: "Start-to-Finish Days & Target Turnaround Promise",
+    example: "Cycle time measures how many days a request takes from submission to completion. An approval SLA (Service Level Agreement) is a simple team target, such as reviewing requests within 2 business days."
+  },
+  {
+    term: "Single-File HTML & Mermaid Diagram",
+    plainEnglish: "One Clickable Webpage File & Text-to-Flowchart",
+    example: "A single-file HTML page puts design and interactive buttons in one file you can save on your computer and double-click to open in Chrome or Edge. A Mermaid diagram is a short block of plain text that tools turn into a clean flowchart."
   }
 ];

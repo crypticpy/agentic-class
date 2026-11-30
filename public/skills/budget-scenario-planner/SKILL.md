@@ -14,10 +14,10 @@ metadata:
 Turn a prior-year budget export into a clean, auditable next-year baseline and three realistic trade-off scenarios (Lean, Current Service, Growth), with every formula and assumption visible to leadership.
 
 ## Budget & Data Integrity Rules
-1. **Audit Before Adding:** Flag any text-formatted numbers (like `"$4,200"`), blank cells, or `TBD` vendor quotes before calculating totals. Never silently treat `TBD` as `$0`.
+1. **Audit Before Adding:** Flag any text-formatted numbers (like `"4,200 USD"`), blank cells, or `TBD` vendor quotes before calculating totals. Never silently treat `TBD` as `$0`.
 2. **Strip Out One-Time Costs:** Separate one-time prior-year purchases (such as furniture or one-off equipment) from the recurring baseline so they do not carry forward by accident.
 3. **Separate Facts from Assumptions:** Place confirmed actuals and signed contract changes in one section, and editable assumptions (for example, `+5%` vs. `+8%` renewal estimate) in their own clearly labeled assumptions block.
-4. **Show Inspectable Excel Formulas:** Provide plain `=SUM()`, `=SUMIFS()`, and variance (`=New - Baseline` and `=(New - Baseline)/Baseline`) formulas the user can paste into Excel and verify by hand.
+4. **Show Inspectable Excel Formulas:** Provide valid, copy-paste Excel formulas (`=SUMIFS(...)`, `=COUNTIF(..., "TBD")`, and cell-based variance like `=(B20 - $B$19) / $B$19`, never `$` in front of raw numbers) that the user can verify by hand.
 
 ## Step 1: Baseline Audit Table
 Inspect the pasted budget rows and report:
@@ -25,6 +25,8 @@ Inspect the pasted budget rows and report:
 - One-time expenses removed from the recurring baseline
 - Confirmed recurring changes vs. open `TBD` items needing vendor quotes
 - Exact recurring baseline total before open `TBD` items
+
+**STOP after Step 1** and ask the user to confirm the recurring baseline and open `TBD` items before drafting the scenarios in Step 2.
 
 ## Step 2: Three Trade-Off Scenarios
 Build a clean comparison table across three options, naming every assumption explicitly:

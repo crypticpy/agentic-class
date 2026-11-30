@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   Check,
   ChevronDown,
   ChevronUp,
@@ -9,12 +11,15 @@ import {
   Download,
   FileText,
   HelpCircle,
+  Search,
   SlidersHorizontal,
+  X,
 } from "lucide-react";
-import type { AccessTierId, SkillAsset } from "@/lib/types";
+import type { AccessTierId, RecipeItem, SkillAsset } from "@/lib/types";
 
 interface SkillsInventoryProps {
   skills: SkillAsset[];
+  recipes?: RecipeItem[];
   selectedTierId: AccessTierId;
   focusedSkillSlug: string | null;
 }
@@ -57,11 +62,12 @@ function renderPlainPreview(bodyMarkdown: string) {
 
 export function SkillsInventory({
   skills,
+  recipes = [],
   selectedTierId,
   focusedSkillSlug,
 }: SkillsInventoryProps) {
-  // Default to Deliverables (4) to prevent a 10+ card scroll wall on first view
   const [filter, setFilter] = useState<FilterKey>("deliverable");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [previewSlug, setPreviewSlug] = useState<string | null>(null);
   const [showRawYaml, setShowRawYaml] = useState(false);
@@ -77,14 +83,40 @@ export function SkillsInventory({
     const target = skills.find((s) => s.slug === focusedSkillSlug);
     if (target) {
       setFilter(target.category);
+      setSearchQuery("");
     }
   }, [focusedSkillSlug, skills]);
+
+  const recipeBySkillSlug = useMemo(() => {
+    const map = new Map<string, RecipeItem>();
+    for (const r of recipes) {
+      if (r.matchingSkillSlug && !map.has(r.matchingSkillSlug)) {
+        map.set(r.matchingSkillSlug, r);
+      }
+    }
+    return map;
+  }, [recipes]);
 
   const prefersDownload =
     selectedTierId === "paid-suite" || selectedTierId === "cowork-agents";
 
-  const visibleSkills =
-    filter === "all" ? skills : skills.filter((s) => s.category === filter);
+  const visibleSkills = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return skills.filter((s) => {
+      if (filter !== "all" && s.category !== filter) return false;
+      if (!q) return true;
+      const pairedRecipe = recipeBySkillSlug.get(s.slug);
+      const haystack = [
+        s.plainTitle,
+        s.description,
+        s.slug,
+        pairedRecipe?.title ?? "",
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [skills, filter, searchQuery, recipeBySkillSlug]);
 
   const processCount = skills.filter((s) => s.category === "process").length;
   const deliverableCount = skills.filter(
@@ -180,39 +212,63 @@ export function SkillsInventory({
             </p>
           </div>
 
-          {/* Filter Pills */}
-          <div
-            role="group"
-            aria-label="Filter starter skills"
-            className="flex flex-wrap gap-2"
-          >
-            {[
-              {
-                key: "deliverable" as const,
-                label: `Deliverables (${deliverableCount})`,
-              },
-              {
-                key: "process" as const,
-                label: `Process & Critique (${processCount})`,
-              },
-              { key: "all" as const, label: `All (${skills.length})` },
-            ].map((tab) => {
-              const active = filter === tab.key;
-              return (
+          {/* Filter Pills + Search */}
+          <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:flex-col lg:items-end">
+            <div
+              role="group"
+              aria-label="Filter starter skills"
+              className="flex flex-wrap gap-2"
+            >
+              {[
+                {
+                  key: "deliverable" as const,
+                  label: `Deliverables (${deliverableCount})`,
+                },
+                {
+                  key: "process" as const,
+                  label: `Process & Critique (${processCount})`,
+                },
+                { key: "all" as const, label: `All (${skills.length})` },
+              ].map((tab) => {
+                const active = filter === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setFilter(tab.key)}
+                    className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                      active
+                        ? "bg-[var(--ink-primary)] text-white"
+                        : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative w-full sm:w-64">
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search checklists..."
+                aria-label="Search starter checklists"
+                className="w-full rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] py-1.5 pr-8 pl-9 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-teal)] focus:outline-none"
+              />
+              {searchQuery && (
                 <button
-                  key={tab.key}
                   type="button"
-                  onClick={() => setFilter(tab.key)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                    active
-                      ? "bg-[var(--ink-primary)] text-white"
-                      : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                  }`}
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
                 >
-                  {tab.label}
+                  <X className="h-3.5 w-3.5" />
                 </button>
-              );
-            })}
+              )}
+            </div>
           </div>
         </div>
 
@@ -477,11 +533,29 @@ export function SkillsInventory({
         </div>
 
         {/* Skill Cards Grid */}
+        {visibleSkills.length === 0 ? (
+          <div className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center">
+            <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+              No checklists match &ldquo;{searchQuery}&rdquo;
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setFilter("all");
+              }}
+              className="mt-3 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white"
+            >
+              Show all {skills.length} checklists
+            </button>
+          </div>
+        ) : (
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {visibleSkills.map((skill) => {
             const isCopied = copiedSlug === skill.slug;
             const isPreviewOpen = previewSlug === skill.slug;
             const isFocused = focusedSkillSlug === skill.slug;
+            const pairedRecipe = recipeBySkillSlug.get(skill.slug);
 
             return (
               <article
@@ -506,8 +580,8 @@ export function SkillsInventory({
                         ? "Process & Critique"
                         : "Deliverable"}
                     </span>
-                    <span className="font-mono text-xs text-[var(--ink-muted)]">
-                      {skill.slug}/SKILL.md
+                    <span className="text-xs font-medium text-[var(--ink-muted)]">
+                      Saved Checklist · {skill.lineCount} lines
                     </span>
                   </div>
 
@@ -518,6 +592,16 @@ export function SkillsInventory({
                   <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {skill.description}
                   </p>
+
+                  {pairedRecipe && (
+                    <Link
+                      href={`/projects?recipe=${pairedRecipe.id}`}
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
+                    >
+                      <span>Used in workshop: {pairedRecipe.title}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
                 </div>
 
                 <div className="mt-5 space-y-3 border-t border-[var(--border-subtle)] pt-4">
@@ -617,6 +701,7 @@ export function SkillsInventory({
             );
           })}
         </div>
+        )}
       </div>
     </section>
   );
