@@ -39,7 +39,7 @@ Provide 3 distinct headline + subheadline pairs (max 8 words for the headline):
 Include a concise prompt tailored for Canva Magic Design, Microsoft Designer, Copilot Create, or Adobe Express specifying calm composition, generous margins, and clean space for text.
 
 ## Step 3: Mandatory Accuracy & Accessibility Checklist
-- [ ] **Date vs. Day-of-Week Match:** Confirmed on a real calendar (e.g., Tuesday, Oct 14 is actually a Tuesday).
+- [ ] **Date vs. Day-of-Week Match:** Confirmed on a real calendar (e.g., Thursday, March 11, 2027 is actually a Thursday).
 - [ ] **QR Code & Short URL Tested:** Scanned with a phone camera before printing or sending.
 - [ ] **High Contrast & Legible Print Size:** Dark text on light background (or vice versa), body text at least 12–14pt for 8.5×11 print.
 - [ ] **AI Image Inspection:** Checked for garbled AI-generated text, awkward artifacts, or cropped faces.

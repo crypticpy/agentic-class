@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
+import { COURSE_LESSON_TOTAL,
   COURSE_PARTS,
   resolveCourseScreen,
   type CourseScreenDef,
@@ -57,10 +57,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
     [state, data]
   );
 
-  const totalLessons = data.paths.reduce(
-    (sum, p) => sum + p.modules.reduce((ms, m) => ms + m.lessons.length, 0),
-    0
-  );
+  const totalLessons = COURSE_LESSON_TOTAL;
 
   // Resolve URL query params (?part=, ?screen=, legacy ?path=, ?lesson=, #lesson-...)
   useEffect(() => {
@@ -175,6 +172,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
       progressState={state}
       hydrated={hydrated}
       totalLessons={totalLessons}
+      hideProgressBar
       printSummary={{
         generatedOn: summary.generatedOn,
         totalDone: summary.totalDone,

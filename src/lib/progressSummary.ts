@@ -1,3 +1,4 @@
+import { COURSE_PARTS, countCourseLessonsDone } from "@data/course-outline";
 import type { LearningPath, RecipeItem, ResourceItem, SkillAsset } from "./types";
 import type { LearningProgressState } from "./useLearningProgress";
 
@@ -42,6 +43,7 @@ export function buildProgressSummary({
 
   const pathRows = paths.map((path) => {
     const lessons = path.modules.flatMap((m) => m.lessons);
+    const part = COURSE_PARTS.find((p) => p.legacyPathId === path.id);
     for (const lesson of lessons) {
       if (done.has(lesson.id) && lesson.linkedSkillSlug) {
         const skill = skillMap.get(lesson.linkedSkillSlug);
@@ -50,9 +52,15 @@ export function buildProgressSummary({
     }
     return {
       id: path.id,
-      title: path.title,
-      done: lessons.filter((l) => done.has(l.id)).length,
-      total: lessons.length,
+      title: part?.title ?? path.title,
+      done: part
+        ? countCourseLessonsDone(
+            lessons.filter((l) => done.has(l.id)).map((l) => l.id)
+          )
+        : lessons.filter((l) => done.has(l.id)).length,
+      total: part
+        ? part.screens.filter((s) => s.lessonId).length
+        : lessons.length,
       lessons: lessons.map((lesson) => ({
         title: resourceMap.get(lesson.resourceId)?.title ?? lesson.id,
         done: done.has(lesson.id),

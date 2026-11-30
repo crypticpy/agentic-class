@@ -83,7 +83,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         },
       ],
       whatYouShouldSee:
-        "A tiny, safe table with clear column names (like Item, Status, Borrower, Due Date) and zero private work data.",
+        "A tiny, safe table with clear column names (like Item, Borrowed By, Due Back, Date Returned) and zero private work data.",
       showPracticeFiles: true,
       quickTip:
         "If you don't have a spreadsheet handy, just download the practice CSV below and use the first 8 rows.",
@@ -95,8 +95,8 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         "If you open an app tool cold and type 'make me a tracker', it guesses wildly and adds logins or extra tabs you never asked for. Running the Mini-App Spec prompt first gives you a clear 1-page blueprint to hand the tool.",
       howToDoIt: [
         {
-          action: "Click 'Copy Mini-App Spec Prompt' below.",
-          why: "Our saved checklist asks for screens, fields, and a clear 'Leave out for version 1' list automatically.",
+          action: "Click 'Copy Small Internal App Spec Prompt' below.",
+          why: "Our saved checklist asks for screens, fields, and a clear 'Out of Scope for Version 1' list automatically.",
         },
         {
           action:
@@ -110,7 +110,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         },
       ],
       whatYouShouldSee:
-        "A short spec listing 3 simple screens, your exact form fields, a 'Leave out for version 1' list, and a ready-to-paste starter prompt at the bottom.",
+        "A short spec listing 3 simple screens, your exact form fields, an 'Out of Scope for Version 1' list, and a ready-to-paste starter prompt at the bottom.",
       showSkillPrompt: true,
       quickTip:
         "Read the 'Out of Scope for version 1' section closely. Crossing off extra features now saves headaches later.",
@@ -206,12 +206,12 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         "A good leadership dashboard answers 3 to 5 clear questions instead of cramming 15 charts onto one page. The Dashboard KPI Builder prompt audits your columns and writes exact Excel formulas (like SUMIFS or COUNTIFS) you can inspect.",
       howToDoIt: [
         {
-          action: "Click 'Copy Dashboard KPI Builder Prompt' below.",
+          action: "Click 'Copy Dashboard & KPI Builder Prompt' below.",
           why: "This checklist forces AI to check data quality first and give you transparent Excel formulas instead of black-box numbers.",
         },
         {
           action:
-            "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with your column headers and 5 sample rows.",
+            "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with your column headers and 5 sample rows (or the whole practice sheet, so AI can see every planted problem).",
           why: "Working out the KPIs and formulas in chat first keeps the dashboard focused before you touch charts.",
         },
         {
@@ -312,10 +312,10 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       stepNumber: 2,
       title: "Generate a 1-page job aid and quiz strictly from the source",
       whatThisMeans:
-        "Instead of asking 'make a training', the Training & SOP Packager prompt forces AI to cite the exact policy section for every step and flag anything unclear as [Needs Clarification] instead of guessing.",
+        "Instead of asking 'make a training', the Training & SOP Packager prompt forces AI to cite the exact policy section for every step and flag anything unclear as [Needs Subject-Matter Owner Clarification] instead of guessing.",
       howToDoIt: [
         {
-          action: "Click 'Copy Training SOP Packager Prompt' below.",
+          action: "Click 'Copy Training & SOP Packager Prompt' below.",
           why: "This checklist builds in mandatory citation rules and gap-flagging so AI cannot invent steps.",
         },
         {
@@ -368,7 +368,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
       howToDoIt: [
         {
           action:
-            "Check every line marked [Needs Clarification] and send those specific questions to the policy owner.",
+            "Check every line marked [Needs Subject-Matter Owner Clarification] and send those specific questions to the policy owner.",
           why: "Asking 2–3 targeted questions gets a much faster sign-off than emailing a whole policy draft.",
         },
         {
@@ -422,7 +422,7 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         "Instead of typing 'make me a poster' straight into Canva or Designer, the Event Flyer Brief prompt gives you punchy headlines, a clear top-to-bottom visual hierarchy (Hook → Key Details → Call to Action), and a tailored design prompt.",
       howToDoIt: [
         {
-          action: "Click 'Copy Event Flyer Brief Prompt' below.",
+          action: "Click 'Copy Event Flyer & Poster Brief Prompt' below.",
           why: "The checklist forces short, scannable blocks and generates accessibility alt-text automatically.",
         },
         {

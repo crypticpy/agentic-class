@@ -108,7 +108,7 @@ export const ACCESS_TIERS: AccessTier[] = [
     plainEnglish: "A free chat account where you paste context and copy answers out. Every part of this course works here.",
     whatWorksHere: [
       "Every lesson in Parts 1–4 works using 1-click Copy as Prompt and clean exported files.",
-      "Starter Skills automatically highlight Copy as Prompt first so you never need file uploads.",
+      "Starter Skills automatically highlight Copy as Prompt first. Some exercises upload a practice file; if your tool blocks uploads, paste the file's text instead.",
       "Stick to Green (public or made-up) sample data whenever using a personal free account."
     ],
     recommendedStart: "You are in the right place. Check the Data Safety cards below, then click Next to start Screen 1.2 (Chat vs. Workflow vs. Agent).",
@@ -237,11 +237,11 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     stage: 2,
     title: "Sources & Connector Audit",
     plainTag: "Decide live access vs. clean snapshot",
-    summary: "List the exact files and numbers you need, then choose whether to export a clean snapshot into your folder or turn on a live Connector (App Keycard).",
+    summary: "List the exact files and numbers you need, then choose whether to export a clean snapshot into your folder or turn on a live Connector (App Keycard: a live link into another app, covered in Part 3).",
     whatYouDo: [
       "Default to a clean, exported snapshot (CSV, PDF, Word doc) for one-off projects—it's safer and easier to verify.",
       "Use a live Connector only when data changes daily and your org has approved it.",
-      "Always start agent tools in Manual / Checkpoint permission mode so AI asks before editing or sending anything."
+      "If you later use agent tools (Part 3), start them in Manual / Checkpoint permission mode so AI asks before editing or sending anything."
     ],
     feedbackLoop: "Confirm every source passes the Green/Yellow/Red data safety check before uploading.",
     relatedSkillSlug: "source-connector-auditor"
@@ -265,13 +265,13 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     summary: "AI tends to be overly polite unless you ask for candid feedback. Pair a clear rubric with a four-role review panel that must raise concrete concerns—run it here before planning, and run it again after drafting as a Polish pass.",
     whatYouDo: [
       "Run a Strategy Lens (executive clarity, logic gaps) and a Design Lens (visual hierarchy, clutter).",
-      "Run the AI Council: Strategy Lead, Design Critic, Skeptic/Evidence Checker, and End-User Advocate.",
+      "Run the AI Council: Strategy Lead, Design & Clarity Critic, Skeptic & Evidence Checker, and End-User Advocate.",
       "Require at least 2 concrete objections per role—then decide which fixes you actually accept."
     ],
     feedbackLoop: "Update your brief or outline with the fixes you agree with; dismiss ones that don't fit your context.",
     relatedSkillSlug: "ai-council-validator",
     deepDiveTitle: "Why expert personas need explicit critique rubrics (Wharton study)",
-    deepDiveBody: "Research from Wharton Generative AI Labs ('Playing Pretend') found that simply telling AI to 'act as an expert' does not reliably improve factual accuracy by itself. The authors suggest personas may still help with perspective and tone, and recommend clear task instructions instead. That's why we pair expert lenses with explicit rubrics (like MECE logic checks, citation audits, and our AI Council rule requiring at least two concrete objections per reviewer)."
+    deepDiveBody: "Research from Wharton Generative AI Labs ('Playing Pretend') found that simply telling AI to 'act as an expert' does not reliably improve factual accuracy by itself. The authors suggest personas may still help with perspective and tone, and recommend clear task instructions instead. That's why we pair expert lenses with explicit rubrics (like MECE logic checks, meaning no gaps and no overlaps, citation audits, and our AI Council rule requiring at least two concrete objections per reviewer)."
   },
   {
     stage: 5,
@@ -290,7 +290,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     stage: 6,
     title: "Execute, Critique & Capture",
     plainTag: "Build, verify, and save what worked",
-    summary: "Generate the deliverable (in Chat, Cowork, or an Agent), run one final critique and fact-check pass, and package repeatable steps into a reusable SKILL.md checklist.",
+    summary: "Generate the deliverable (in Chat, or in Cowork or an Agent, which Part 3 covers), run one final critique and fact-check pass, and package repeatable steps into a reusable SKILL.md checklist (Screen 3.4 shows how).",
     whatYouDo: [
       "Execute the approved plan one milestone at a time.",
       "Verify all numbers, dates, links, and policy claims against your original sources (run Strategy or Design Critic as a final pass).",

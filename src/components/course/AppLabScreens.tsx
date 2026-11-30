@@ -210,7 +210,7 @@ export function WhereYouBuildScreen() {
           or Lovable. Start by building your first small prototype right inside{" "}
           <strong>Gemini</strong> (Canvas builds in its main panel),{" "}
           <strong>Claude</strong> (Artifacts), or <strong>ChatGPT</strong>{" "}
-          (previews or Sites). Explore hosted browser builders later when you
+          (Canvas). Explore hosted browser builders later when you
           want to practice hosting a live link on your own, and save local
           coding tools like Claude Code or Codex for a personal computer.
         </p>
@@ -290,7 +290,7 @@ export function WhereYouBuildScreen() {
             Best place for you to start:
           </strong>{" "}
           {recommendedEnv === "primary-ai"
-            ? "Start inside a browser chat tool you already know with zero installs: Gemini Canvas (builds right in its main panel), Claude Artifacts, or ChatGPT previews (or Copilot Studio if IT provides it). Stick to made-up sample data."
+            ? "Start inside a browser chat tool you already know with zero installs: Gemini Canvas (builds right in its main panel), Claude Artifacts, or ChatGPT Canvas (or Copilot Studio if IT provides it). Stick to made-up sample data."
             : recommendedEnv === "hosted-builder"
               ? "Because managed work laptops block local coding installs, explore Replit or Lovable on your own (personal account, made-up sample data only, from a personal computer at home if your city firewall blocks them). Screen 4.7 walks through setup for both."
               : "You can build directly on your personal computer with Claude Code, OpenAI Codex, Cursor, or Antigravity inside one dedicated AI-Projects folder, or use Replit or Lovable if you want a browser workspace with zero local setup."}
@@ -433,7 +433,7 @@ export function VersionControlGearScreen({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-            Part 4 · Screen 4.3 · Key Terms &amp; Safety Gear
+            Part 4 · Screen 4.4 · Key Terms &amp; Safety Gear
           </p>
           <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
             Version Control, GitHub, Azure DevOps &amp; Safety Gear
@@ -441,8 +441,8 @@ export function VersionControlGearScreen({
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
             As soon as you move past a single chat preview, a handful of terms
             will come up in every tutorial and IT conversation. Here is what
-            they mean in plain English—followed right below by your hands-on
-            folder setup practice.
+            they mean in plain English—followed right below by a short
+            look around a real app folder.
           </p>
         </div>
         <button
@@ -603,7 +603,7 @@ export function StarterAppLabScreen({
     <div className="space-y-6">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-          Part 4 · Screen 4.4 · Interactive Starter App Lab
+          Part 4 · Screen 4.3 · Interactive Starter App Lab
         </p>
         <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
           Look inside two real starter apps
@@ -987,8 +987,8 @@ export function StarterAppLabScreen({
               Ready to build {activeExample.title} yourself?
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
-              Start by pasting this prompt into Claude (Artifacts or Claude
-              Code), ChatGPT (Codex), or Gemini Canvas—or into Replit or Lovable
+              Start by pasting this prompt into Gemini Canvas, Claude
+              Artifacts, or ChatGPT Canvas—or into Replit or Lovable
               if you are exploring hosted practice builders on your own. It
               pauses after each checkpoint so you stay in control.{" "}
               <span className="text-[var(--ink-secondary)]">

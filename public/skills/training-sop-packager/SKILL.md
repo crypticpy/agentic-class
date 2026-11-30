@@ -40,4 +40,4 @@ If not specified, confirm:
 - Include an **Answer Key** citing the exact SOP section for each correct answer.
 
 ## Step 3: Subject-Matter Sign-Off Box
-End with a short review box listing every `[Needs Clarification]` flag so a policy owner can verify accuracy before sharing with staff.
+End with a short review box listing every `[Needs Subject-Matter Owner Clarification]` flag so a policy owner can verify accuracy before sharing with staff.

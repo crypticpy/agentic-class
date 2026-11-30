@@ -31,13 +31,6 @@ export interface CityItExpectation {
   detail: string;
 }
 
-export interface AppDevVideoGroup {
-  id: "primary-tools" | "hosted-builders" | "foundations";
-  label: string;
-  subtitle: string;
-  videoIds: string[];
-}
-
 export interface SafetyGearItem {
   id: string;
   term: string;
@@ -114,11 +107,11 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     label: "Inside the AI Chat Tool You Already Use",
     plainTag: "Easiest First Prototype · Zero Installs Needed",
     tools:
-      "Gemini (Canvas builds right in the main panel), Claude (Artifacts), ChatGPT (previews or Sites), or Microsoft Copilot Studio if IT provides it",
+      "Gemini Canvas (builds right in the main panel), Claude Artifacts, ChatGPT Canvas, or Microsoft Copilot Studio if IT provides it",
     bestWhen:
       "You are building your first small prototype and want to focus on the idea, screens, and user flow without learning a developer platform first.",
     pros: [
-      "Zero new builder accounts or software installs. Gemini Canvas builds a clickable app right inside its main panel, and Claude Artifacts and ChatGPT do the same.",
+      "Zero new builder accounts or software installs. Gemini Canvas builds a clickable app right inside its main panel, and Claude Artifacts and ChatGPT Canvas do the same.",
       "Fastest way to turn a plain-English plan into something clickable you can test and show your supervisor.",
       "Great starting point before deciding whether you even want to explore multi-file coding tools later.",
     ],
@@ -136,11 +129,11 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     plainTag: "Personal Learning & Practice Hosting · Nothing to Install",
     tools: "Replit or Lovable (in your web browser, on a personal account)",
     bestWhen:
-      "You have built a first prototype in Gemini, Claude, or ChatGPT and now want to learn how hosting, live web links, and multi-file apps work, or you want to build something bigger when a city laptop blocks local coding tools.",
+      "You have built a first prototype in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas and now want to learn how hosting, live web links, and multi-file apps work, or you want to build something bigger when a city laptop blocks local coding tools.",
     pros: [
       "Gives you a complete online workspace with files, preview, checkpoints, and a practice publish link with nothing to install.",
       "Runs in an isolated browser sandbox, making it a practical place to practice multi-file apps without touching your laptop settings.",
-      "Dedicated Replit and Lovable setup videos on Screen 5 and in Path D Module 2 walk you through setting up either tool cleanly.",
+      "Dedicated Replit and Lovable setup guides on Screen 4.7 walk you through setting up either tool cleanly.",
     ],
     tradeoffs: [
       "Can feel overwhelming if you jump here before trying a simple prototype in Gemini, Claude, or ChatGPT first.",
@@ -207,7 +200,7 @@ export const VERSION_CONTROL_PRIMER: VersionControlConcept[] = [
     summary:
       "Git runs on your project folder; GitHub is the website where that folder lives online. Once you start building apps, GitHub comes up constantly because it stores your online backup, lets teammates review changes, and connects to web hosts.",
     cityContext:
-      "Great for personal learning projects with made-up sample data. Never upload real city records, internal passwords, or private spreadsheets to a public GitHub repository.",
+      "Great for personal learning projects with made-up sample data. Never upload real city records, internal passwords, or private spreadsheets to any personal GitHub account, public or private.",
   },
   {
     id: "azure-devops",
@@ -233,7 +226,7 @@ export const SAFETY_GEAR_ITEMS: SafetyGearItem[] = [
     whyItMatters:
       "AI building tools sometimes fix one button while accidentally breaking another. Git gives you a reliable undo, and GitHub keeps an online backup of your files.",
     starterHabit:
-      "Before asking AI for any big new feature, save a named snapshot first: bookmark the version in Lovable History, note a Checkpoint in Replit, save a copy of your working code in Gemini/Claude, or say 'Save a Git commit of our working version first' in a local coding tool.",
+      "Before asking AI for any big new feature, save a named snapshot first: bookmark the version in Lovable History, note a Checkpoint in Replit, save a copy of your working code in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, or say 'Save a Git commit of our working version first' in a local coding tool.",
   },
   {
     id: "virtual-env",
@@ -288,7 +281,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         plainEnglish:
           "Your plain-English anchor: who uses the sign-out app, the 3 screens in the first version, and what you are leaving out for now.",
         previewSnippet:
-          "# Team Equipment Sign-Out (v1)\nGoal: Let staff check out shared gear in 15 seconds.\nIn scope: Available/Checked-Out list, Sign-Out form, Return button.\nOut of scope: Email reminders, user logins (v2).",
+          "# Team Equipment Sign-Out (v1)\nGoal: Let staff check out shared gear in 15 seconds.\nIn scope: Equipment List, Sign-Out Form, Mark Returned.\nOut of scope: Email reminders, user logins (v2).",
       },
       {
         path: "package.json",
@@ -322,7 +315,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         label: "Clean Green sample rows",
         owner: "You + AI",
         plainEnglish:
-          "10 fictional items (Projector #1, Portable Mic Kit, Folding Canopy) so you can click and test safely without real employee info.",
+          "3 fictional items (Projector Kit A, Wireless Mic Set, Folding Canopy #2) so you can click and test safely without real employee info.",
         previewSnippet:
           '[\n  { "id": "EQ-01", "item": "Projector Kit A", "status": "Available" },\n  { "id": "EQ-02", "item": "Wireless Mic Set", "status": "Checked Out" }\n]',
       },
@@ -343,7 +336,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whyThisStepMatters:
           "Having a 2-minute scoping conversation first stops AI from guessing your workflow or adding login screens you never asked for.",
         whatHappens:
-          "Paste 5 made-up rows from equipment-checkout-log.csv, talk through who checks gear out vs. who follows up on late returns, brainstorm 2 simple screen layouts, and lock down 3 screens: Inventory List, Sign-Out Form, and Return Button.",
+          "Paste 5 made-up rows from equipment-checkout-log.csv, talk through who checks gear out vs. who follows up on late returns, brainstorm 2 simple screen layouts, and lock down 3 screens: Equipment List, Sign-Out Form, and Mark Returned.",
         promptExample:
           "Use the first-app-coach approach. Here is our situation at Cedar Hollow: front-desk staff check out shared gear and our lead checks late returns. First, brainstorm 2 simple ways to lay this out using made-up data only. Once I pick one, draft a 1-page Project_Brief.md and wait for my approval before building.",
         safetyNote: "Use made-up borrower names like 'Alex M.' Never include real employee emails or IDs.",
@@ -354,9 +347,9 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whyThisStepMatters:
           "Building the simplest list screen first lets you test the layout and understand what each file does before adding forms or filters.",
         whatHappens:
-          "Start in Gemini Canvas, Claude (Artifacts / Claude Code), or ChatGPT (Codex)—or in one clean project folder / browser builder—let AI build the list screen, and open the live preview.",
+          "Start in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas—or in Replit or Lovable if you are exploring on your own—let AI build the list screen, and open the live preview.",
         promptExample:
-          "Build the simplest working list view with 8 made-up equipment items, then explain each top-level file in 1 plain-English sentence.",
+          "Build the simplest working list view with 3 made-up equipment items, then explain each main part (or each file, if there are several) in 1 plain-English sentence.",
         safetyNote: "Never let an AI assistant work across your whole Desktop or Documents folder. Give it one project folder.",
       },
       {
@@ -367,7 +360,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whatHappens:
           "Once the list shows cleanly on screen, save a named snapshot ('Working v1: equipment list') so you can roll back anytime.",
         promptExample:
-          "Save this working version as a named snapshot called 'Working v1: equipment list'. If you are a coding tool, make a Git commit and confirm no secret files are included. If you are Lovable or Replit, tell me how to bookmark or checkpoint it.",
+          "Save this working version as a named snapshot called 'Working v1: equipment list'. If you are a chat tool (Gemini Canvas, Claude Artifacts, or ChatGPT Canvas), show me the full code so I can save a dated copy. If you are Lovable or Replit, tell me how to bookmark or checkpoint it. Confirm no passwords or keys are included.",
         safetyNote: "Ask the AI to confirm in plain words that no passwords or keys are in the saved files.",
       },
       {
@@ -403,7 +396,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       "2. Use ONLY made-up sample equipment and borrower names (Green data).",
       "3. Follow our rhythm: Set the scene -> Brainstorm -> Plan -> Build -> Polish, pausing for my approval at each milestone.",
       "",
-      "Step 1 (Start Here): Ask me 2 quick clarifying questions if needed, brainstorm 2 simple layout options for our 3 screens (Equipment List, Sign-Out Form, Mark Returned), list 3 things to leave out of version 1, and ask which tool I am starting in (Gemini Canvas, Claude Artifacts, ChatGPT, or an optional browser builder like Replit or Lovable).",
+      "Step 1 (Start Here): Ask me 2 quick clarifying questions if needed, brainstorm 2 simple layout options for our 3 screens (Equipment List, Sign-Out Form, Mark Returned), list 3 things to leave out of version 1, and ask which tool I am starting in (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or an optional browser builder like Replit or Lovable).",
     ].join("\n"),
   },
   {
@@ -498,9 +491,9 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whyThisStepMatters:
           "Getting the card grid and category filters right first gives you a clean visual foundation before adding interactive voting or forms.",
         whatHappens:
-          "Generate the card grid and category filter buttons inside Gemini Canvas, Claude, ChatGPT, or your practice workspace and open the live preview.",
+          "Generate the card grid and category filter buttons inside Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or your practice workspace and open the live preview.",
         promptExample:
-          "Create the starter Idea Board using 6 sample ideas and category filter buttons. Explain what each file does in plain English before we add upvoting.",
+          "Create the starter Idea Board using 6 sample ideas and category filter buttons. Explain what each main part (or file) does in plain English before we add upvoting.",
         safetyNote: "Confirm the board looks clean on both desktop and phone widths.",
       },
       {
@@ -511,7 +504,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whatHappens:
           "Save your clean working board before adding upvoting and the 'Pitch an Idea' form.",
         promptExample:
-          "Take a Save Point named 'Working v1: read-only idea board' (a Git commit if you are a coding tool, or bookmark/checkpoint in a browser builder) so we can rewind safely if our next feature breaks the layout.",
+          "Take a Save Point named 'Working v1: read-only idea board' (a saved copy of the full code if you are a chat tool, or a bookmark/checkpoint in a browser builder) so we can rewind safely if our next feature breaks the layout.",
         safetyNote: "One habit prevents most beginner frustration: take a Save Point before big edits.",
       },
       {
@@ -547,54 +540,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       "2. Keep version 1 simple, warm, and Green-data only (sample workshop topics, no real personal emails or logins yet).",
       "3. Follow our rhythm: Set the scene -> Brainstorm -> Plan -> Build -> Polish, pausing for my approval at each milestone.",
       "",
-      "Step 1 (Start Here): Brainstorm 2 simple layouts for our board, draft a 1-page Project_Brief.md (browse topics, filter by category, 1-click upvote, and pitch a new idea), list what we are leaving out of version 1, and ask which tool I want to start in (Gemini Canvas, Claude Artifacts, ChatGPT, or an optional browser builder like Replit or Lovable).",
+      "Step 1 (Start Here): Brainstorm 2 simple layouts for our board, draft a 1-page Project_Brief.md (browse topics, filter by category, 1-click upvote, and pitch a new idea), list what we are leaving out of version 1, and ask which tool I want to start in (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or an optional browser builder like Replit or Lovable).",
     ].join("\n"),
   },
 ];
-
-export const APP_DEV_VIDEO_GROUPS: AppDevVideoGroup[] = [
-  {
-    id: "primary-tools",
-    label: "1. Start in Primary AI Tools",
-    subtitle:
-      "Build your first clickable app inside Gemini Canvas, Claude (Artifacts or Claude Code), or ChatGPT Codex before trying outside app builders.",
-    videoIds: [
-      "gemini-canvas-app",
-      "claude-artifacts-app",
-      "claude-code-beginners",
-      "chatgpt-codex-beginners",
-    ],
-  },
-  {
-    id: "hosted-builders",
-    label: "2. Explore Replit & Lovable (Personal Hosting)",
-    subtitle:
-      "Ready to practice hosting a live web link on your own, or working around a locked-down work laptop? Pick either Replit or Lovable and follow its setup guide.",
-    videoIds: [
-      "mikey-replit-2026",
-      "james-nocode-lovable",
-      "vlasyev-lovable",
-      "irabor-github-codespaces",
-    ],
-  },
-  {
-    id: "foundations",
-    label: "3. Version Control, Safety & Next Steps",
-    subtitle:
-      "Understand Git & GitHub, separate project toolboxes, where data lives, pre-launch security checks, fixing bugs, publishing, and when Power Automate is simpler.",
-    videoIds: [
-      "kobina-git-12min",
-      "python-made-plain-venv",
-      "riley-cursor-noncoders",
-      "mikey-supabase-2026",
-      "siteground-vibecoding-security",
-      "bgp-fix-bugs-app-builders",
-      "ojay-vercel-deploy",
-      "stratvert-power-automate",
-    ],
-  },
-];
-
-export const APP_DEV_VIDEO_IDS = APP_DEV_VIDEO_GROUPS.flatMap(
-  (g) => g.videoIds
-);

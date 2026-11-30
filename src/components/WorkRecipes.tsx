@@ -1022,7 +1022,7 @@ export function WorkRecipes({
                     >
                       <span>
                         Want the full video path on building &amp; testing a
-                        small prototype app? Open Path D
+                        small prototype app? Open Part 4
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0" />
                     </button>

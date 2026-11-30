@@ -135,9 +135,9 @@ export function OpenLessonView({
                 <Clock className="h-3.5 w-3.5" />~{lesson.practiceMinutes}m
                 hands-on
                 {lesson.watchMinutes > 0
-                  ? ` (+ ~${lesson.watchMinutes}m optional ${
-                      isVideo ? "video" : "guide"
-                    } below)`
+                  ? isVideo
+                    ? ` (+ ~${lesson.watchMinutes}m optional video below)`
+                    : ` (+ ~${lesson.watchMinutes}m reading below)`
                   : ""}
               </span>
               <span

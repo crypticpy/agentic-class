@@ -39,7 +39,7 @@ skill: ai-council-validator
 
 **Where roles disagreed:** Strategy and Design want fewer words; End-User wants more topics (food, capacity). Adding topics pushes back toward small type.
 
-**Your decision:** Which fixes do you want to accept before we move on to the plan-before-you-build step?
+**Your decision:** Which fixes do you want to accept before we plan the next step or finalize the draft?
 
 ## Jordan's decisions
 

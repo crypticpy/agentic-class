@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, GraduationCap } from "lucide-react";
 import type { LearningProgressState } from "@/lib/useLearningProgress";
+import { COURSE_LESSON_TOTAL, countCourseLessonsDone } from "@data/course-outline";
 import { HeaderNav } from "./HeaderNav";
 import { BuzzwordDrawer } from "./BuzzwordDrawer";
 
@@ -18,6 +19,8 @@ interface SiteFrameProps {
   progressState?: LearningProgressState;
   hydrated?: boolean;
   totalLessons?: number;
+  /** The course page shows its own progress, so it hides the returning-learner bar. */
+  hideProgressBar?: boolean;
   printSummary?: {
     generatedOn: string;
     totalDone: number;
@@ -31,7 +34,8 @@ export function SiteFrame({
   breadcrumbs,
   progressState,
   hydrated = false,
-  totalLessons = 24,
+  totalLessons = COURSE_LESSON_TOTAL,
+  hideProgressBar = false,
   printSummary,
 }: SiteFrameProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -42,7 +46,9 @@ export function SiteFrame({
     setDrawerOpen(true);
   }
 
-  const completedLessons = progressState?.completedLessonIds.length ?? 0;
+  const completedLessons = countCourseLessonsDone(
+    progressState?.completedLessonIds ?? []
+  );
   const completedStages = progressState?.completedStages ?? [];
   const completedAppSteps = progressState?.completedAppSteps ?? [];
   const stagesDone = completedStages.filter((n) => n > 0).length;
@@ -100,7 +106,7 @@ export function SiteFrame({
         )}
 
         {/* Returning-Learner Progress Bar */}
-        {hasSavedProgress && (
+        {hasSavedProgress && !hideProgressBar && (
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
               <span className="inline-flex items-center gap-2 font-medium text-[var(--accent-teal-dark)]">

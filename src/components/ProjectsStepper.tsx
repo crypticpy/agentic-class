@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, GraduationCap, Wrench } from "lucide-react";
 import type { PortalData } from "@/lib/portalData";
 import { useLearningProgress } from "@/lib/useLearningProgress";
+import { COURSE_LESSON_TOTAL } from "@data/course-outline";
 import { SiteFrame } from "./SiteFrame";
 import { WorkRecipes } from "./WorkRecipes";
 
@@ -29,10 +30,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
     toggleRecipeStep,
   } = useLearningProgress();
 
-  const totalLessons = data.paths.reduce(
-    (sum, p) => sum + p.modules.reduce((ms, m) => ms + m.lessons.length, 0),
-    0
-  );
+  const totalLessons = COURSE_LESSON_TOTAL;
 
   // Seamless redirects for legacy /projects?step=start|playbook|blocks bookmarks
   useEffect(() => {

@@ -1,6 +1,6 @@
 ---
 name: ai-council-validator
-description: Use this skill when validating an important project brief, plan, or draft before building or sharing. Runs a 4-role AI Council (Strategy Lead, Design Critic, Skeptic/Evidence Checker, End-User Advocate) with a mandatory rule requiring at least 2 concrete objections per role before synthesizing improvements.
+description: Use this skill when validating an important project brief, plan, or draft before building or sharing. Runs a 4-role AI Council (Strategy Lead, Design & Clarity Critic, Skeptic & Evidence Checker, End-User Advocate) with a mandatory rule requiring at least 2 concrete objections per role before synthesizing improvements.
 metadata:
   author: getting-started-ai-portal
   version: "1.0"
@@ -40,4 +40,4 @@ Prevent polite, surface-level AI agreement by pressure-testing a brief, outline,
 After all 4 roles speak, provide:
 1. **Top 3 Must-Fix Changes** (consensus issues raised across multiple roles)
 2. **Trade-Offs Where Roles Disagreed** (present both sides concisely so the human can decide)
-3. **Human Decision Prompt:** Ask the user which fixes they want to accept before moving to Stage 5 (`plan-before-build`).
+3. **Human Decision Prompt:** Ask the user which fixes they want to accept before planning (Stage 5, `plan-before-build`) or finalizing the draft.

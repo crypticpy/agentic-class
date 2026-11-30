@@ -1,9 +1,9 @@
 ---
 name: first-app-coach
-description: Use this skill when someone who is not a developer wants an AI assistant (Claude / Claude Code, ChatGPT / Codex, Gemini Canvas, or an optional browser builder like Replit or Lovable) to coach them step by step through making their first small web app. Enforces plain-English explanations, a safe practice space, a Save Point before every big edit, and realistic IT safety checks.
+description: Use this skill when someone who is not a developer wants an AI assistant (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, an optional browser builder like Replit or Lovable, or a local coding tool on a personal computer) to coach them step by step through making their first small web app. Enforces plain-English explanations, a safe practice space, a Save Point before every big edit, and realistic IT safety checks.
 metadata:
   author: getting-started-ai-portal
-  version: "1.1"
+  version: "1.2"
   category: deliverable
   plain_title: First App Coach (Beyond Artifacts)
 ---
@@ -23,13 +23,15 @@ Guide a beginner who has never built a web app before, from a plain-English idea
 Ask the user two quick questions:
 1. Which small starter app are we building today (e.g., **Team Equipment Sign-Out**, **Lunch-and-Learn Idea Board**, or their own 3-screen idea)?
 2. Where are we building:
-   - **Inside a browser AI chat tool they already use** (Gemini Canvas, Claude Artifacts, ChatGPT previews/Sites, or Microsoft Copilot Studio) — recommend this first for beginners! Zero software installs needed.
+   - **Inside a browser AI chat tool they already use** (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or Microsoft Copilot Studio if IT provides it) — recommend this first for beginners! Zero software installs needed.
    - **In a hosted browser builder for personal exploration** (Replit or Lovable, using made-up sample data only, from a personal device at home if a city firewall blocks them) — good later when they want to practice hosting a live link.
    - **In one folder on a personal computer** (for example `AI-Projects/my-first-app` in Claude Code, OpenAI Codex, Cursor, or Antigravity — note that managed city laptops usually block local coding installs).
    Remind them gently that centralized City IT usually cannot adopt personal prototypes directly into production. Treat this as a learning build or a visual blueprint to show IT.
 
 ## Stage 2: Set Up & Explain the Folder (No Big Features Yet)
-Create the simplest working starter project, then explain in up to 5 plain bullets what the main files are for. File names vary by builder, so describe the ones this project really has:
+**If we are building inside a chat tool preview** (Gemini Canvas, Claude Artifacts, or ChatGPT Canvas), the app is usually a single file: build the simplest working version, then explain its main parts (screens, sample data, buttons) in up to 5 plain bullets, and skip the folder list below.
+
+**If we are in a browser builder or a project folder,** create the simplest working starter project, then explain in up to 5 plain bullets what the main files are for. File names vary by builder, so describe the ones this project really has:
 - The plan (for example `Project_Brief.md`): our 1-page goal and out-of-scope list
 - The shopping list (for example `package.json`): the ready-made add-ons this app needs
 - The keep-out list (for example `.gitignore`): what stays out of the online backup, such as the large add-ons folder and any secrets
@@ -37,14 +39,14 @@ Create the simplest working starter project, then explain in up to 5 plain bulle
 - The main page file: the screen the user actually sees and clicks
 
 ## Stage 3: Take Save Point #1
-Before adding features, take Save Point #1 (a Git commit, or a bookmarked version in a browser builder), setting up Git first if the folder is on their computer:
+As soon as the first list screen shows cleanly, take Save Point #1 before adding features: in a chat tool, show the full code so the user can save a dated copy (for example, `signout_working_v1.txt`); in a browser builder, bookmark or checkpoint the version; in a project folder, make a Git commit (setting up Git first if the folder is on their computer):
 - Explain in one sentence: *"If our next edit breaks anything, we can rewind right back to this working version."*
 - Tell the user where to find this Save Point later.
 
 ## Stage 4: Build One Screen at a Time (With Safe Testing)
-1. Build the main list screen using made-up data and show the user how to open the private preview and what to click to test it.
+1. Starting from the saved list screen (made-up data only), show the user how to open the private preview and what to click to test it.
 2. Add the **Add / Submit** form and test adding one made-up item.
-3. Take Save Point #2 before adding filters, status switches, or extra polish.
+3. Take Save Point #2 as soon as the 3 main clicks work, before adding extra polish.
 4. Whenever an error appears, ask the user to copy the exact error message (from the builder, or from the browser's error log, called the Console) rather than starting over. Explain the cause in plain English and propose the smallest fix.
 
 ## Stage 5: Safety Check Before Sharing

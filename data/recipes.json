@@ -14,7 +14,7 @@
       "startInBaseChat": [
         "Export a clean, scrubbed sample (5–10 made-up rows) of your spreadsheet.",
         "Paste the Mini-App Spec prompt to define screens, fields, roles, and what to leave out before building.",
-        "Build your first clickable prototype right inside Claude (Artifacts / Claude Code), ChatGPT (Codex), Gemini Canvas, or Copilot Studio—then explore Replit or Lovable on your own later if you want to practice hosting a live link."
+        "Build your first clickable prototype right inside Claude (Artifacts), ChatGPT, or Gemini Canvas—then explore Replit or Lovable on your own later if you want to practice hosting a live link."
       ],
       "upgradeToCowork": [
         "Drop the full Context Packet (Project Folder) and mini-app-spec SKILL.md into Copilot Cowork, Claude Cowork, or a personal coding tool.",
@@ -145,7 +145,7 @@
         {
           "problem": "The quick-reference card includes a procedure step that isn't in the official policy.",
           "likelyCause": "In an open chat the AI fills gaps with steps that sound plausible from general knowledge instead of sticking to your document.",
-          "fix": "Work in a grounded notebook that answers only from your sources, require a section citation for every step, and ask a policy owner to check anything marked [Needs Clarification]."
+          "fix": "Work in a grounded notebook that answers only from your sources, require a section citation for every step, and ask a policy owner to check anything marked [Needs Subject-Matter Owner Clarification]."
         },
         {
           "problem": "The citations point to the wrong section, or the answer mixes in an older version of the policy.",

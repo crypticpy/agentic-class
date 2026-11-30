@@ -14,7 +14,7 @@ import {
   Layers,
   Wrench,
 } from "lucide-react";
-import { COURSE_PARTS } from "@data/course-outline";
+import { COURSE_LESSON_TOTAL, isCourseScreenDone, COURSE_PARTS } from "@data/course-outline";
 import type { PortalData } from "@/lib/portalData";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
@@ -27,10 +27,7 @@ const PART_ICONS = [BookOpenCheck, FileSpreadsheet, Layers, Code2];
 
 export function HomeHub({ data }: HomeHubProps) {
   const { state, hydrated } = useLearningProgress();
-  const totalLessons = data.paths.reduce(
-    (sum, p) => sum + p.modules.reduce((ms, m) => ms + m.lessons.length, 0),
-    0
-  );
+  const totalLessons = COURSE_LESSON_TOTAL;
 
   return (
     <SiteFrame
@@ -221,11 +218,11 @@ export function HomeHub({ data }: HomeHubProps) {
                   const Icon = PART_ICONS[index] ?? GraduationCap;
                   const doneCount = hydrated
                     ? part.screens.filter((s) =>
-                        s.lessonId
-                          ? state.completedLessonIds.includes(s.lessonId)
-                          : s.progressStepKey
-                            ? state.completedAppSteps.includes(s.progressStepKey)
-                            : false
+                        isCourseScreenDone(
+                          s,
+                          state.completedLessonIds,
+                          state.completedAppSteps
+                        )
                       ).length
                     : 0;
                   const isComplete =

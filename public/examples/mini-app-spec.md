@@ -44,16 +44,16 @@ Your sheet has 10 columns and 40 loans (CO-001 to CO-040). Three things it can't
 - **Condition is required** before a return can be saved.
 
 ## 4. The 3 screens
-1. **What's out (home screen):** a list of open loans showing item, quantity, borrower, due date and an Overdue label. Search box plus filters for item and "overdue only".
-2. **Sign out / return form:** one short form. Sign-out fields first; return fields (date returned, condition, notes) appear when you mark it returned. Helper text under Due back: "7 days at most."
-3. **Loan details:** the full record, a "Mark returned" button, and the date and person for each change.
+1. **Equipment List (home screen, showing what's out):** a list of open loans showing item, quantity, borrower, due date and an Overdue label. Search box plus filters for item and "overdue only".
+2. **Sign-Out Form:** one short form. Sign-out fields first; return fields (date returned, condition, notes) appear when you mark it returned. Helper text under Due back: "7 days at most."
+3. **Mark Returned:** the full loan record, a "Mark returned" button, and the date and person for each change.
 
 ## 5. Starter prompt to paste into your builder
 ```
 Build a simple equipment sign-out tracker for a parks department front desk.
-Use only the fields, pick-lists and rules below. Three screens: a "What's out"
-list with an Overdue label and filters, a sign-out and return form, and a loan
-details page with a "Mark returned" button. Item must be a pick-list of:
+Use only the fields, pick-lists and rules below. Three screens: an Equipment
+List (what's out) with an Overdue label and filters, a Sign-Out Form, and a
+Mark Returned screen with a "Mark returned" button. Item must be a pick-list of:
 Folding tables, Folding chairs, Canopy tent, PA system, Projector, Soccer goal
 set, Cone set, Cooler. Due back cannot be more than 7 days after Date out.
 Load 10 rows of made-up sample data. Don't add email, fees or extra features.

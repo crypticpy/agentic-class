@@ -15,6 +15,7 @@ import {
 import { EXTERNAL_SKILL_REPOS } from "@data/connectors-and-ecosystems";
 import type { PortalData } from "@/lib/portalData";
 import { useLearningProgress } from "@/lib/useLearningProgress";
+import { COURSE_LESSON_TOTAL } from "@data/course-outline";
 import { SiteFrame } from "./SiteFrame";
 import { SkillsInventory } from "./SkillsInventory";
 import { PracticeFileLinks } from "./learning-extras";
@@ -29,10 +30,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
   const [showPracticePack, setShowPracticePack] = useState(false);
   const [showExternalRepos, setShowExternalRepos] = useState(false);
 
-  const totalLessons = data.paths.reduce(
-    (sum, p) => sum + p.modules.reduce((ms, m) => ms + m.lessons.length, 0),
-    0
-  );
+  const totalLessons = COURSE_LESSON_TOTAL;
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

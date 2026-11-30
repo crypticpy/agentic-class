@@ -14,7 +14,10 @@ import {
 } from "lucide-react";
 import {
   ALL_COURSE_SCREENS,
+  COURSE_LESSON_TOTAL,
   COURSE_PARTS,
+  countCourseLessonsDone,
+  isCourseScreenDone,
   type CoursePartDef,
   type CourseScreenDef,
 } from "@data/course-outline";
@@ -194,32 +197,16 @@ export function CoursePlayer({
       ? ALL_COURSE_SCREENS[activeScreenIndex + 1]
       : null;
 
-  const isScreenDone = (screen: CourseScreenDef): boolean => {
-    if (screen.kind === "app-hosting-choice") {
-      return Boolean(
-        (screen.lessonId && completedLessonIds.includes(screen.lessonId)) ||
-          (screen.secondaryLessonId &&
-            completedLessonIds.includes(screen.secondaryLessonId))
-      );
-    }
-    if (screen.lessonId) {
-      return completedLessonIds.includes(screen.lessonId);
-    }
-    if (screen.progressStepKey) {
-      return completedAppSteps.includes(screen.progressStepKey);
-    }
-    return false;
-  };
+  const isScreenDone = (screen: CourseScreenDef): boolean =>
+    isCourseScreenDone(screen, completedLessonIds, completedAppSteps);
 
   const partProgress = (part: CoursePartDef) => {
     const done = part.screens.filter(isScreenDone).length;
     return { done, total: part.screens.length };
   };
 
-  const totalCourseLessons = lessonMap.size;
-  const totalDoneLessons = completedLessonIds.filter((id) =>
-    lessonMap.has(id)
-  ).length;
+  const totalCourseLessons = COURSE_LESSON_TOTAL;
+  const totalDoneLessons = countCourseLessonsDone(completedLessonIds);
   const overallPct =
     totalCourseLessons > 0
       ? Math.round((totalDoneLessons / totalCourseLessons) * 100)
@@ -240,36 +227,34 @@ export function CoursePlayer({
   );
   const coachSkill = skillMap.get("first-app-coach");
 
-  function markCurrentScreenDoneIfUnchecked() {
-    if (activeScreenDone) return;
+  /** Explicit "mark this screen done" toggle. Moving to the next screen never marks anything by itself. */
+  function toggleCurrentScreenDone() {
     if (activeScreen.kind === "app-hosting-choice") {
+      const doneId = [activeScreen.lessonId, activeScreen.secondaryLessonId].find(
+        (id) => id && completedLessonIds.includes(id)
+      );
       const targetId =
-        hostingChoice === "replit"
+        doneId ??
+        (hostingChoice === "replit"
           ? activeScreen.lessonId
-          : activeScreen.secondaryLessonId;
-      if (targetId) {
-        const l = lessonMap.get(targetId);
-        onToggleLesson(targetId, l?.resourceId);
-      }
+          : activeScreen.secondaryLessonId);
+      if (targetId) onToggleLesson(targetId, lessonMap.get(targetId)?.resourceId);
       return;
     }
     if (activeScreen.lessonId) {
-      const l = lessonMap.get(activeScreen.lessonId);
-      onToggleLesson(activeScreen.lessonId, l?.resourceId);
+      onToggleLesson(
+        activeScreen.lessonId,
+        lessonMap.get(activeScreen.lessonId)?.resourceId
+      );
+      return;
     }
-    if (
-      activeScreen.progressStepKey &&
-      !completedAppSteps.includes(activeScreen.progressStepKey)
-    ) {
+    if (activeScreen.progressStepKey) {
       onToggleAppStep(activeScreen.progressStepKey);
     }
   }
 
   function handleNextClick() {
-    markCurrentScreenDoneIfUnchecked();
-    if (nextScreen) {
-      onSelectScreen(nextScreen);
-    }
+    if (nextScreen) onSelectScreen(nextScreen);
   }
 
   function renderLesson(lessonId: string, labelPrefix: string) {
@@ -322,20 +307,15 @@ export function CoursePlayer({
     <div>
       {/* Unified Course Top Rail: Mode Toggle + Progress + 4 Parts + Active Part Screen Strip */}
       <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
                 Self-Paced 4-Part Course · Cedar Hollow Parks &amp; Recreation
               </p>
-              <h1 className="mt-1 font-editorial text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
+              <h1 className="mt-0.5 font-editorial text-xl font-semibold text-[var(--ink-primary)] sm:text-2xl">
                 Getting Started with AI at Work
               </h1>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-                One clear path from data safety and everyday projects to
-                reusable skills and your first real app—one focused screen at a
-                time, with zero hidden menus.
-              </p>
             </div>
 
             <div className="flex flex-col items-start gap-2.5 sm:items-end">
@@ -378,17 +358,6 @@ export function CoursePlayer({
                 </button>
               </div>
 
-              <ProgressWidget
-                percent={overallPct}
-                doneInPath={totalDoneLessons}
-                totalInPath={totalCourseLessons}
-                hasAnyProgress={hasAnyProgress}
-                onCopySummary={onCopySummary}
-                onPrintSummary={onPrintSummary}
-                onExport={onExportProgress}
-                onImport={onImportProgress}
-                onReset={onResetProgress}
-              />
             </div>
           </div>
 
@@ -399,7 +368,7 @@ export function CoursePlayer({
                 role="tablist"
                 onKeyDown={onTabListKeyDown}
                 aria-label="Course parts 1 through 4"
-                className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"
+                className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"
               >
                 {COURSE_PARTS.map((part) => {
                   const isActive = part.id === activePart.id;
@@ -446,7 +415,7 @@ export function CoursePlayer({
               </div>
 
               {/* Always-Visible Screen Strip for the Active Part */}
-              <div className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 p-3">
+              <div className="mt-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 p-2.5">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-[var(--ink-primary)]">
                     {activePart.title}
@@ -634,7 +603,7 @@ export function CoursePlayer({
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="max-w-2xl">
                     <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                      Part 4 · Screen 4.7 · Optional Hosting Practice
+                      Part 4 · Screen {activeScreen.shortLabel.split(" ")[0]} · Optional Hosting Practice
                     </p>
                     <h2 className="mt-1 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
                       Choose Replit or Lovable (personal account, sample data
@@ -745,14 +714,21 @@ export function CoursePlayer({
             <div className="mt-8 rounded-2xl border border-[#b9d6be] bg-[var(--safety-green-bg)] p-6">
               <p className="inline-flex items-center gap-2 font-editorial text-xl font-semibold text-[var(--safety-green-ink)]">
                 <PartyPopper className="h-5 w-5" />
-                <span>You reached the finish line of all 4 Parts!</span>
+                <span>
+                  {totalDoneLessons >= totalCourseLessons
+                    ? "You finished all 4 Parts!"
+                    : "This is the last screen of the course"}
+                </span>
               </p>
               <p className="mt-1.5 max-w-2xl text-sm text-[var(--ink-secondary)]">
-                You have completed {totalDoneLessons} of {totalCourseLessons}{" "}
-                hands-on lessons. Print or copy your progress summary (including
-                your personal notes) to keep for your desk or share with your
-                supervisor—or grab a ready-made Work Recipe or Starter Skill
-                below.
+                You have marked {totalDoneLessons} of {totalCourseLessons}{" "}
+                hands-on lessons done
+                {totalDoneLessons >= totalCourseLessons
+                  ? "."
+                  : "; go back to any screen whenever you like."}{" "}
+                Print or copy your progress summary (including your personal
+                notes) to keep for your desk or share with your supervisor, or
+                grab a ready-made Work Recipe or Starter Skill below.
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <button
@@ -809,24 +785,25 @@ export function CoursePlayer({
             )}
 
             <div className="flex flex-wrap items-center gap-2">
-              {!activeScreen.lessonId && activeScreen.progressStepKey && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onToggleAppStep(activeScreen.progressStepKey!)
-                  }
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-colors ${
-                    activeScreenDone
-                      ? "bg-[var(--safety-green-ink)] text-white"
-                      : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                  }`}
-                >
-                  <Check className="h-3.5 w-3.5" />
-                  <span>
-                    {activeScreenDone ? "Screen done" : "Mark screen done"}
-                  </span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={toggleCurrentScreenDone}
+                aria-pressed={activeScreenDone}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-colors ${
+                  activeScreenDone
+                    ? "bg-[var(--safety-green-ink)] text-white"
+                    : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                }`}
+              >
+                <Check className="h-3.5 w-3.5" />
+                <span>
+                  {activeScreenDone
+                    ? "Done"
+                    : activeScreen.kind === "app-hosting-choice"
+                      ? "I did this optional practice"
+                      : "Mark this screen done"}
+                </span>
+              </button>
 
               {nextScreen && (
                 <button
@@ -834,14 +811,25 @@ export function CoursePlayer({
                   onClick={handleNextClick}
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-terracotta)] px-6 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[var(--accent-terracotta-dark)]"
                 >
-                  <span>
-                    {activeScreenDone ? "Next" : "Mark Done & Next"}:{" "}
-                    {nextScreen.shortLabel}
-                  </span>
+                  <span>Next: {nextScreen.shortLabel}</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               )}
             </div>
+          </div>
+
+          <div className="mt-8 flex justify-end">
+            <ProgressWidget
+              percent={overallPct}
+              doneInPath={totalDoneLessons}
+              totalInPath={totalCourseLessons}
+              hasAnyProgress={hasAnyProgress}
+              onCopySummary={onCopySummary}
+              onPrintSummary={onPrintSummary}
+              onExport={onExportProgress}
+              onImport={onImportProgress}
+              onReset={onResetProgress}
+            />
           </div>
         </div>
       ) : (

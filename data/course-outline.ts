@@ -156,7 +156,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
     title: "Part 3: Building Blocks, Multi-Step Workflows & Polishing",
     legacyPathId: "path-cowork-skills",
     summary:
-      "Learn Skills, Connectors/MCP, and the Trust Ladder first—then steer a real multi-step workflow, package a reusable SKILL.md, and polish with the 4-Role AI Council.",
+      "Learn Skills, Connectors and MCP, and the Trust Ladder first—then steer a real multi-step workflow, package a reusable SKILL.md, and polish with the 4-Role AI Council. Every exercise works in a free chat tool; Cowork is optional.",
     screens: [
       {
         id: "building-blocks",
@@ -234,21 +234,21 @@ export const COURSE_PARTS: CoursePartDef[] = [
         progressStepKey: "local-vs-cloud",
       },
       {
+        id: "example-apps",
+        partId: "part-4",
+        shortLabel: "4.3 Starter App Lab",
+        title: "Interactive Starter App Lab (Sign-Out & Idea Board)",
+        kind: "app-starter-lab",
+        progressStepKey: "example-apps",
+      },
+      {
         id: "safety-gear",
         partId: "part-4",
-        shortLabel: "4.3 Git, Azure DevOps & Folders",
+        shortLabel: "4.4 Git, Azure DevOps & Folders",
         title: "Version Control, GitHub, Azure DevOps & App Folders",
         kind: "app-vcs-and-lesson",
         lessonId: "d-3-cursor-noncoders",
         progressStepKey: "safety-gear",
-      },
-      {
-        id: "example-apps",
-        partId: "part-4",
-        shortLabel: "4.4 Starter App Lab",
-        title: "Interactive Starter App Lab (Sign-Out & Idea Board)",
-        kind: "app-starter-lab",
-        progressStepKey: "example-apps",
       },
       {
         id: "d-1-copilot-apps",
@@ -279,7 +279,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
         id: "d-4-git-checkpoints",
         partId: "part-4",
         shortLabel: "4.8 Save Points & Undo",
-        title: "Save Points & Undo With Git & GitHub",
+        title: "Save Points & Undo Before Any Big AI Edit",
         kind: "lesson",
         lessonId: "d-4-git-checkpoints",
       },
@@ -376,4 +376,34 @@ export function resolveCourseScreen(opts: {
   }
 
   return COURSE_PARTS[0].screens[0];
+}
+
+/** A screen counts as done when its lesson (either option on the optional hosting screen) or its concept step is checked off. */
+export function isCourseScreenDone(
+  screen: CourseScreenDef,
+  completedLessonIds: string[],
+  completedAppSteps: string[]
+): boolean {
+  if (screen.lessonId || screen.secondaryLessonId) {
+    return Boolean(
+      (screen.lessonId && completedLessonIds.includes(screen.lessonId)) ||
+        (screen.secondaryLessonId &&
+          completedLessonIds.includes(screen.secondaryLessonId))
+    );
+  }
+  return screen.progressStepKey
+    ? completedAppSteps.includes(screen.progressStepKey)
+    : false;
+}
+
+/** Screens that carry a hands-on lesson. The Replit / Lovable pair counts once. */
+export const COURSE_LESSON_SCREENS: CourseScreenDef[] =
+  ALL_COURSE_SCREENS.filter((s) => s.lessonId);
+
+export const COURSE_LESSON_TOTAL = COURSE_LESSON_SCREENS.length;
+
+export function countCourseLessonsDone(completedLessonIds: string[]): number {
+  return COURSE_LESSON_SCREENS.filter((s) =>
+    isCourseScreenDone(s, completedLessonIds, [])
+  ).length;
 }

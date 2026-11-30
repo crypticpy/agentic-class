@@ -1,6 +1,6 @@
 ---
 name: plan-before-build
-description: Use this skill before asking AI to draft a major deliverable, build a mini app, create a dashboard, or run a multi-step agent workflow. Forces AI to read the Project Folder (Context Packet), ask up to 3 clarifying questions, and wait for human approval on a numbered plan before generating work.
+description: Use this skill when you are about to ask AI to draft a major deliverable, build a mini app, create a dashboard, or run a multi-step agent workflow. Forces AI to read the Project Folder (Context Packet), ask up to 3 clarifying questions, and wait for human approval on a numbered plan before generating work.
 metadata:
   author: getting-started-ai-portal
   version: "1.0"

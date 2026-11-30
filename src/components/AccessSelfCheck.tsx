@@ -237,8 +237,8 @@ export function AccessSelfCheck({
               it&apos;s a normal usage limit, not an outage
             </span>
             . The message shows when it will be available again. Keep your
-            Project Brief saved locally (and use our built-in progress
-            checkboxes below) so you can pick right back up.{" "}
+            Project Brief saved locally (and use the Mark Complete button on
+            each lesson screen) so you can pick right back up.{" "}
             <a
               href="https://support.microsoft.com/en-us/microsoft-365-copilot/standard-versus-priority-access-to-features-in-microsoft-365-copilot-chat"
               target="_blank"

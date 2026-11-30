@@ -1,6 +1,6 @@
 ---
 name: skill-packager
-description: Use this skill at the end of a successful AI project (Stage 6) to turn winning prompts, lessons learned, and quality checks into a clean, portable agentskills.io SKILL.md checklist that you or your teammates can reuse next time.
+description: Use this skill when a successful AI project ends (Stage 6) and you want to turn winning prompts, lessons learned, and quality checks into a clean, portable agentskills.io SKILL.md checklist that you or your teammates can reuse next time.
 metadata:
   author: getting-started-ai-portal
   version: "1.0"
