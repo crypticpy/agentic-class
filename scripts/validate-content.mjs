@@ -203,10 +203,25 @@ for (const learningPath of pathsJson.paths) {
   if (!capstone || !recipesJson.recipes.some((r) => r.id === capstone.recipeId)) {
     errors.push(`Path ${learningPath.id} needs a capstone with a valid recipeId`);
   }
+  const pathTotalLessons = learningPath.modules.reduce(
+    (sum, m) => sum + m.lessons.length,
+    0
+  );
   for (const mod of learningPath.modules) {
     for (const lesson of mod.lessons) {
       if (!lesson.lessonTitle || !lesson.scenarioHook || !lesson.whyBetterThanPlainChat) {
         errors.push(`Lesson ${lesson.id} needs v3 story framing (lessonTitle, scenarioHook, whyBetterThanPlainChat)`);
+      }
+      // Catch out-of-bounds or self-referential "before Lesson N" cross-references inside a lesson guide
+      const guideText = JSON.stringify(lesson.guide ?? {});
+      for (const m of guideText.matchAll(/\bLesson\s+(\d+)\b/g)) {
+        const refNum = Number(m[1]);
+        if (refNum < 1 || refNum > pathTotalLessons) {
+          errors.push(`Lesson ${lesson.id} references out-of-range Lesson ${refNum} (path has ${pathTotalLessons})`);
+        }
+      }
+      if (new RegExp(`before Lesson ${lesson.stepNumber}\\b`, "i").test(guideText)) {
+        errors.push(`Lesson ${lesson.id} self-references "before Lesson ${lesson.stepNumber}"`);
       }
       const res = resourceMap.get(lesson.resourceId);
       if (!Array.isArray(lesson.selfCheck) || lesson.selfCheck.length < 2) {

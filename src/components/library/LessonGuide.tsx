@@ -18,6 +18,8 @@ interface LessonGuideProps {
   guide: LessonGuideData;
   /** Short handoff showing what you have now and how it sets up the next lesson. */
   nextBridge?: string;
+  /** Suppresses the top goal line when LessonCard already displays Done when right above. */
+  hideGoal?: boolean;
   /** Short name of the lesson that must be done first, e.g. "Lesson 2". */
   prerequisiteTitle?: string;
   linkedSkill?: SkillAsset;
@@ -32,6 +34,7 @@ export function LessonGuide({
   lessonId,
   guide,
   nextBridge,
+  hideGoal = false,
   prerequisiteTitle,
   linkedSkill,
   practiceFiles,
@@ -52,12 +55,14 @@ export function LessonGuide({
 
   return (
     <div className="max-w-3xl space-y-4 text-sm leading-relaxed">
-      <p className="flex items-start gap-2 text-[var(--ink-primary)]">
-        <Target className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)]" />
-        <span>
-          <strong className="font-semibold">Your goal:</strong> {guide.goal}
-        </span>
-      </p>
+      {!hideGoal && (
+        <p className="flex items-start gap-2 text-[var(--ink-primary)]">
+          <Target className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)]" />
+          <span>
+            <strong className="font-semibold">Your goal:</strong> {guide.goal}
+          </span>
+        </p>
+      )}
 
       {prerequisiteTitle && (
         <p className="rounded-lg bg-[var(--bg-amber-tint)] px-3 py-2 text-[var(--ink-primary)]">
@@ -206,9 +211,7 @@ export function LessonGuide({
         <p className="flex items-start gap-2">
           <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal)]" />
           <span>
-            <strong className="font-semibold">
-              What you should have now (and why it worked):
-            </strong>{" "}
+            <strong className="font-semibold">Why this worked:</strong>{" "}
             {guide.whyItMatters}
           </span>
         </p>

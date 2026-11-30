@@ -20,7 +20,7 @@ For every source, classify:
 1. **Source Name & Owner:** Where does it live today (SharePoint, Excel, PDF, inbox, database)?
 2. **Update Frequency:** Static / one-time, weekly, or changing daily?
 3. **Data Safety Tier:**
-   - **Green:** Public info, blank templates, or dummy/synthetic data (safe anywhere).
+   - **Green:** Public info, blank templates, or made-up sample data (safe anywhere).
    - **Yellow:** Internal org docs or non-PII metrics (approved work AI workspace only).
    - **Red:** PII, HR/medical records, credentials, or sealed legal/procurement info (must be scrubbed or excluded).
 

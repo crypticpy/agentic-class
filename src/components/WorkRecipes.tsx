@@ -62,7 +62,7 @@ interface WorkRecipesProps {
   onSelectPlatform: (platform: PlatformId) => void;
   onToggleRecipeStep: (
     recipeId: string,
-    mode: "base" | "cowork",
+    mode: "base" | "cowork" | "walkthrough",
     stepIndex: number
   ) => void;
 }
@@ -103,6 +103,7 @@ export function WorkRecipes({
     null
   );
   const [walkthroughStepIdx, setWalkthroughStepIdx] = useState<number>(0);
+  const [showStoryReminder, setShowStoryReminder] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [openExtras, setOpenExtras] = useState<
     Record<string, "trouble" | "example" | undefined>
@@ -169,7 +170,7 @@ export function WorkRecipes({
       const featuredVideos = recipe.featuredResourceIds
         .map((id) => resourceMap.get(id))
         .filter((r): r is ResourceItem => Boolean(r));
-      const checkedSteps = recipeStepChecks[`${recipe.id}:base`] ?? [];
+      const checkedSteps = recipeStepChecks[`${recipe.id}:walkthrough`] ?? [];
       const isStepChecked = checkedSteps.includes(walkthroughStepIdx);
       const pct = Math.round(
         ((walkthroughStepIdx + 1) / guidedSteps.length) * 100
@@ -225,23 +226,43 @@ export function WorkRecipes({
                 />
               </div>
 
-              {/* Cedar Hollow Story Setup & Why This Beats Plain Chat */}
-              {recipeStory && (
-                <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4 text-xs leading-relaxed">
-                  <p className="text-[var(--ink-primary)]">
-                    <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
-                      The scenario:
-                    </strong>{" "}
-                    {recipeStory.scenario}
-                  </p>
-                  <p className="mt-1.5 text-[var(--ink-secondary)]">
-                    <strong className="font-semibold text-[var(--accent-teal-dark)]">
-                      Why this setup beats a blank chat prompt:
-                    </strong>{" "}
-                    {recipeStory.whyThisBeatsPlainChat}
-                  </p>
-                </div>
-              )}
+              {/* Cedar Hollow Story Setup (expanded on Step 1; tidy toggle on Steps 2-4) */}
+              {recipeStory &&
+                (walkthroughStepIdx === 0 || showStoryReminder ? (
+                  <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4 text-xs leading-relaxed">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-[var(--ink-primary)]">
+                        <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
+                          The scenario:
+                        </strong>{" "}
+                        {recipeStory.scenario}
+                      </p>
+                      {walkthroughStepIdx > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setShowStoryReminder(false)}
+                          className="shrink-0 font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                        >
+                          Hide
+                        </button>
+                      )}
+                    </div>
+                    <p className="mt-1.5 text-[var(--ink-secondary)]">
+                      <strong className="font-semibold text-[var(--accent-teal-dark)]">
+                        Why this beats a one-off prompt:
+                      </strong>{" "}
+                      {recipeStory.whyThisBeatsPlainChat}
+                    </p>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowStoryReminder(true)}
+                    className="mt-3 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
+                  >
+                    Show Cedar Hollow scenario reminder
+                  </button>
+                ))}
 
               {/* Clickable step tabs */}
               <div
@@ -297,7 +318,11 @@ export function WorkRecipes({
                 <button
                   type="button"
                   onClick={() =>
-                    onToggleRecipeStep(recipe.id, "base", walkthroughStepIdx)
+                    onToggleRecipeStep(
+                      recipe.id,
+                      "walkthrough",
+                      walkthroughStepIdx
+                    )
                   }
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                     isStepChecked
@@ -373,8 +398,9 @@ export function WorkRecipes({
                   </p>
                   <p className="mt-1 text-xs text-[var(--ink-secondary)]">
                     Click Copy below, then paste straight into Copilot Chat,
-                    ChatGPT, Claude, or Gemini. Using Cowork or Antigravity? Download
-                    the <code className="font-mono">SKILL.md</code> file instead.
+                    ChatGPT, Claude, or Gemini. Using Cowork or a supported
+                    workspace? Download the{" "}
+                    <code className="font-mono">SKILL.md</code> file instead.
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-2.5">
                     <button
@@ -421,7 +447,7 @@ export function WorkRecipes({
                 recipe.companionSkillSlugs.length > 0 && (
                   <div className="mt-5 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/55 p-4">
                     <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                      Polish &amp; See Around Corners (Repeat Anytime to Level Up)
+                      Polish &amp; Review (Repeat Anytime to Strengthen Your Draft)
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
                       {recipeStory?.whyPolishMatters ??
@@ -551,7 +577,11 @@ export function WorkRecipes({
                     type="button"
                     onClick={() => {
                       if (!isStepChecked) {
-                        onToggleRecipeStep(recipe.id, "base", walkthroughStepIdx);
+                        onToggleRecipeStep(
+                          recipe.id,
+                          "walkthrough",
+                          walkthroughStepIdx
+                        );
                       }
                       setWalkthroughStepIdx((i) => i + 1);
                       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -973,8 +1003,8 @@ export function WorkRecipes({
                       className="flex w-full items-center justify-between rounded-xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)] px-3.5 py-2.5 text-left text-xs font-semibold text-[var(--accent-teal-dark)] transition-colors hover:bg-[var(--bg-sage-tint)]/80"
                     >
                       <span>
-                        Want the full video path on building &amp; shipping an
-                        app? Open Path D
+                        Want the full video path on building &amp; testing a
+                        small prototype app? Open Path D
                       </span>
                       <ArrowRight className="h-4 w-4 shrink-0" />
                     </button>

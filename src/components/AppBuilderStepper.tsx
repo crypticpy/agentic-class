@@ -429,11 +429,13 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                   <p className="mt-3 text-base text-[var(--ink-secondary)]">
                     You do not need to jump straight into a developer platform
                     like Replit or Lovable. Start by building your first small
-                    app inside <strong>Claude</strong> (Artifacts or Claude
-                    Code), <strong>ChatGPT</strong> (previews or Codex), or{" "}
-                    <strong>Gemini</strong> (Canvas builds right in its main
-                    panel). Explore hosted browser builders later when you want
-                    to practice hosting a live link on your own.
+                    prototype right inside <strong>Gemini</strong> (Canvas
+                    builds in its main panel), <strong>Claude</strong>{" "}
+                    (Artifacts), or <strong>ChatGPT</strong> (previews or Sites).
+                    Explore hosted browser builders later when you want to
+                    practice hosting a live link on your own, and save local
+                    coding tools like Claude Code or Codex for a personal
+                    computer.
                   </p>
                 </div>
 
@@ -511,10 +513,10 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                       Best place for you to start:
                     </strong>{" "}
                     {recommendedEnv === "primary-ai"
-                      ? "Start inside the primary AI tool you already know: Gemini Canvas (builds right in its main panel), Claude (Artifacts or Claude Code), or ChatGPT (previews or Codex)—or Copilot Studio if IT provides it. Keep it to made-up (Green) sample data."
+                      ? "Start inside a browser chat tool you already know with zero installs: Gemini Canvas (builds right in its main panel), Claude Artifacts, or ChatGPT previews (or Copilot Studio if IT provides it). Stick to made-up sample data."
                       : recommendedEnv === "hosted-builder"
-                        ? "Because managed work laptops often block local coding tools, explore Replit or Lovable on your own (personal account, made-up Green data only) to learn multi-file projects and practice hosting. Check Screen 5 or Path D Module 2 for step-by-step setup guides for both."
-                        : "You can build directly on your personal computer with Claude Code, OpenAI Codex, Cursor, or Antigravity inside one dedicated AI-Projects folder—or use Replit or Lovable if you want a browser workspace with zero local setup."}
+                        ? "Because managed work laptops block local coding installs, explore Replit or Lovable on your own (personal account, made-up sample data only, from a personal computer at home if your city firewall blocks them). Check Screen 5 or Path D Module 2 for step-by-step setup guides for both."
+                        : "You can build directly on your personal computer with Claude Code, OpenAI Codex, Cursor, or Antigravity inside one dedicated AI-Projects folder, or use Replit or Lovable if you want a browser workspace with zero local setup."}
                   </p>
                 </div>
 
@@ -1098,8 +1100,9 @@ export function AppBuilderStepper({ data }: AppBuilderStepperProps) {
                     <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--ink-primary)]">
                       <Sparkles className="h-4 w-4 text-[var(--accent-ochre)]" />
                       <span>
-                        2. Walk through the 5-Step Build Loop (Plan → Practice Space →
-                        Save Point → Publish)
+                        2. Walk through the 5-Step Build Loop (Set Scene &amp;
+                        Plan → Build → Save Point → Iterate → Polish &amp;
+                        Safety Check)
                       </span>
                     </h3>
 

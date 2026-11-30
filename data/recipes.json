@@ -17,7 +17,7 @@
         "Build your first clickable prototype right inside Claude (Artifacts / Claude Code), ChatGPT (Codex), Gemini Canvas, or Copilot Studio—then explore Replit or Lovable on your own later if you want to practice hosting a live link."
       ],
       "upgradeToCowork": [
-        "Drop the full Context Packet (Project Folder) and mini-app-spec SKILL.md into Claude Code, ChatGPT Codex, Copilot Cowork, or Antigravity.",
+        "Drop the full Context Packet (Project Folder) and mini-app-spec SKILL.md into Copilot Cowork, Claude Cowork, or a personal coding tool.",
         "Run the Plan-Before-Build gate so the agent confirms screens, data storage, and security before generating code.",
         "Ask the agent to generate the interactive prototype, made-up sample rows, and a plain-English user guide—then use it as a clickable blueprint when talking with City IT."
       ],
@@ -45,7 +45,7 @@
         {
           "problem": "The first build has extra screens, logins or features you never asked for.",
           "likelyCause": "A short or vague prompt leaves the AI to fill the gaps with common extras, and it doesn't know what you didn't want.",
-          "fix": "Paste your Mini-App Spec with its 'Out of Scope for v1' list, add plain 'do not build' lines such as 'no logins', and approve the plan before it builds."
+          "fix": "Paste your Mini-App Spec with its 'Out of Scope for version 1' list, add plain 'do not build' lines such as 'no logins', and approve the plan before it builds."
         }
       ],
       "practiceFileIds": [
@@ -95,7 +95,7 @@
           "fix": "Select the column and use Excel's 'Convert to Number' option (or the VALUE function) before asking the AI to calculate anything."
         },
         {
-          "problem": "Copilot in Excel is greyed out or says it can't work with your data.",
+          "problem": "Copilot in Excel is grayed out or says it can't work with your data.",
           "likelyCause": "Copilot needs the data formatted as an Excel table (or a supported range) in a file saved to OneDrive or SharePoint with AutoSave on.",
           "fix": "Click inside your data, choose Home > Format as Table, save the file to OneDrive or SharePoint, and try again."
         },
@@ -132,7 +132,7 @@
         "Generate a 1-page quick-reference card, a 5-question comprehension check, and slide outline."
       ],
       "upgradeToCowork": [
-        "Pair the training-sop-packager SKILL.md with Copilot Study & Learn Agent, NotebookLM, or Gamma.",
+        "Pair the training-sop-packager SKILL.md with Copilot Study & Learn Agent, Gemini Notebook (formerly NotebookLM), or Gamma.",
         "Generate a slide deck, audio overview, and role-specific cheat sheets from the same verified source folder.",
         "Run the Design & Story Critic skill to ensure one clear idea per slide and zero wall-of-text pages."
       ],
@@ -216,7 +216,7 @@
         },
         {
           "problem": "The text is hard to read: light letters on a busy photo, or tiny print for the key details.",
-          "likelyCause": "AI layouts favour eye-catching visuals over contrast and readable text sizes.",
+          "likelyCause": "AI layouts favor eye-catching visuals over contrast and readable text sizes.",
           "fix": "Put the text on a solid panel with dark-on-light contrast, keep body text at least 12–14 pt for a letter-size print, and run the Design & Story Critic before printing."
         }
       ],

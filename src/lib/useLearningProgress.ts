@@ -223,7 +223,11 @@ export function useLearningProgress() {
   );
 
   const toggleRecipeStep = useCallback(
-    (recipeId: string, mode: "base" | "cowork", stepIndex: number) => {
+    (
+      recipeId: string,
+      mode: "base" | "cowork" | "walkthrough",
+      stepIndex: number
+    ) => {
       persist((prev) => {
         const key = `${recipeId}:${mode}`;
         const current = prev.recipeStepChecks[key] ?? [];

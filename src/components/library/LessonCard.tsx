@@ -121,6 +121,13 @@ export function LessonCard({
     }
   }
 
+  const guideHasInlinePracticeFiles = Boolean(
+    lesson.guide?.steps.some((s) => s.show === "practiceFiles")
+  );
+  const guideHasInlineExample = Boolean(
+    lesson.guide?.steps.some((s) => s.show === "example")
+  );
+
   const panels: { key: PanelKey; label: string; Icon: typeof Eye }[] = [];
   if (hasWatchPanel) {
     panels.push({
@@ -129,7 +136,7 @@ export function LessonCard({
       Icon: Eye,
     });
   }
-  if (example) {
+  if (example && !(guideOpen && guideHasInlineExample)) {
     panels.push({ key: "example", label: "See an example", Icon: FileText });
   }
   if (selfCheck.length > 0) {
@@ -208,9 +215,9 @@ export function LessonCard({
               {lesson.scenarioHook ?? resource.why}
             </p>
             {lesson.whyBetterThanPlainChat && (
-              <p className="mt-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]/65 px-3 py-2 text-xs leading-relaxed text-[var(--ink-primary)]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
                 <strong className="font-semibold text-[var(--accent-teal-dark)]">
-                  Why this beats a blank chat prompt:
+                  Why this works better:
                 </strong>{" "}
                 {lesson.whyBetterThanPlainChat}
               </p>
@@ -339,7 +346,9 @@ export function LessonCard({
             </div>
           )}
 
-          <PracticeFileLinks files={practiceFiles} className="mt-3" />
+          {!(guideOpen && guideHasInlinePracticeFiles) && (
+            <PracticeFileLinks files={practiceFiles} className="mt-3" />
+          )}
         </div>
       </div>
 
@@ -373,6 +382,7 @@ export function LessonCard({
                 lessonId={lesson.id}
                 guide={lesson.guide}
                 nextBridge={lesson.nextBridge}
+                hideGoal
                 prerequisiteTitle={prerequisiteTitle}
                 linkedSkill={linkedSkill}
                 practiceFiles={practiceFiles}

@@ -107,8 +107,8 @@ export const ACCESS_TIERS: AccessTier[] = [
     examples: "Unlicensed Microsoft 365 Copilot Chat, free ChatGPT, Claude, or Gemini",
     plainEnglish: "A smart chat window where you paste context and copy answers out.",
     whatWorksHere: [
-      "Every stage of the 6-Stage Playbook works by pasting your Project Brief and checklists.",
-      "Use 1-click 'Copy as Prompt' on any of the 11 starter skills below.",
+      "Every stage of the AI Project Playbook works by pasting your Project Brief and checklists.",
+      "Use 1-click 'Copy as Prompt' on any of our 12 Starter Skills.",
       "Export clean, non-sensitive snapshots (or anonymized samples) instead of connecting live apps."
     ],
     recommendedStart: "Watch the 10-minute Agents overview, then try Stage 0 (Project Scaffolder) with one Work Recipe.",
@@ -122,14 +122,14 @@ export const ACCESS_TIERS: AccessTier[] = [
     id: "grounded-notebooks",
     tierLabel: "Tier 2",
     title: "Grounded Notebooks & Project Folders",
-    examples: "Microsoft Copilot Workspaces (formerly Copilot Notebooks), Google NotebookLM, ChatGPT Projects, Claude Projects",
+    examples: "Microsoft Copilot Workspaces (formerly Copilot Notebooks), Gemini Notebook (formerly NotebookLM), ChatGPT Projects, Claude Projects",
     plainEnglish: "A dedicated folder where AI only reads the exact files you drop in.",
     whatWorksHere: [
       "Upload policies, SOPs, and clean data exports so AI cites your real sources.",
       "Keep your Project_Brief.md pinned inside the workspace across multi-day work.",
       "Ideal for Training Materials, grounded research, and keeping facts accurate."
     ],
-    recommendedStart: "Watch the NotebookLM or Copilot Notebooks walkthrough and set up one dedicated folder per project.",
+    recommendedStart: "Watch the Gemini Notebook (formerly NotebookLM) or Copilot Workspaces walkthrough and set up one dedicated folder per project.",
     recommendedPathId: "path-docs-dashboards",
     watchFirstResourceId: "srinivasan-notebooklm",
     defaultRecipeMode: "base",
@@ -143,7 +143,7 @@ export const ACCESS_TIERS: AccessTier[] = [
     examples: "Licensed Microsoft 365 Copilot, Claude Pro/Team, ChatGPT Plus/Enterprise",
     plainEnglish: "AI works inside your everyday docs, spreadsheets, slides, and saved checklists.",
     whatWorksHere: [
-      "Download any SKILL.md bundle below and load it once for consistent quality every time.",
+      "Download any SKILL.md bundle from Starter Skills and load it once for consistent quality every time.",
       "Build interactive Excel dashboards, polished slide decks, and branded flyers in-app.",
       "Use Manual / Checkpoint mode before enabling any live App Keycard (Connector)."
     ],
@@ -180,7 +180,7 @@ export const SAFETY_ZONES: SafetyZone[] = [
     label: "Green — Safe Anywhere",
     subtitle: "Work or personal AI tools",
     examples: [
-      "Public webpages, published policies, blank templates, synthetic/dummy numbers",
+      "Public webpages, published policies, blank templates, made-up sample numbers",
       "Brainstorming headlines, outlines, structure, and learning exercises"
     ],
     rule: "Great for practicing at home or in any free/work chat."
@@ -203,7 +203,7 @@ export const SAFETY_ZONES: SafetyZone[] = [
       "Employee HR/medical records, SSNs, constituent PII, passwords, API keys",
       "Sealed legal, procurement, or security vulnerability details"
     ],
-    rule: "Keep out of prompts and external builders. Scrub or replace with dummy values first."
+    rule: "Keep out of prompts and external builders. Scrub or replace with made-up sample values first."
   }
 ];
 
@@ -250,7 +250,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     stage: 3,
     title: "Grounded Research",
     plainTag: "Facts with citations, not guesses",
-    summary: "Gather facts, policy rules, and benchmarks inside a grounded workspace (like Copilot Notebooks or NotebookLM) with mandatory citations.",
+    summary: "Gather facts, policy rules, and benchmarks inside a grounded workspace (like Copilot Workspaces or Gemini Notebook) with mandatory citations.",
     whatYouDo: [
       "Instruct AI: 'Use only the attached sources. Cite the document and section for every claim.'",
       "Ask AI to list missing information separately instead of filling gaps with assumptions.",
@@ -262,7 +262,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     stage: 4,
     title: "Review & Pressure-Test (The AI Council)",
     plainTag: "Check for blind spots before building",
-    summary: "AI tends to be overly polite unless you ask for candid feedback. Pair a clear rubric with a four-role review panel that must raise concrete concerns before you move forward.",
+    summary: "AI tends to be overly polite unless you ask for candid feedback. Pair a clear rubric with a four-role review panel that must raise concrete concerns—run it here before planning, and run it again after drafting as a Polish pass.",
     whatYouDo: [
       "Run a Strategy Lens (executive clarity, logic gaps) and a Design Lens (visual hierarchy, clutter).",
       "Run the AI Council: Strategy Lead, Design Critic, Skeptic/Evidence Checker, and End-User Advocate.",

@@ -267,14 +267,15 @@ export function LearningLibrary({
                       {activePath.whyStartHere}
                     </p>
                   )}
-                  {activePath.whyThisBeatsPlainChat && (
-                    <p className="mt-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                      <strong className="font-semibold text-[var(--accent-teal-dark)]">
-                        Why set it up this way vs. a quick chat prompt:
-                      </strong>{" "}
-                      {activePath.whyThisBeatsPlainChat}
-                    </p>
-                  )}
+                  {activePath.whyThisBeatsPlainChat &&
+                    !activePath.comparisonCallout && (
+                      <p className="mt-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                        <strong className="font-semibold text-[var(--accent-teal-dark)]">
+                          Why set it up this way vs. a quick chat prompt:
+                        </strong>{" "}
+                        {activePath.whyThisBeatsPlainChat}
+                      </p>
+                    )}
                 </div>
               )}
 

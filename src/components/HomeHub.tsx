@@ -118,12 +118,14 @@ export function HomeHub({ data }: HomeHubProps) {
                     Better results come from a conversation, not a single prompt
                   </h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    Instead of typing one wish into a blank chat box, walk AI
-                    through the same rhythm you use with a trusted colleague—and
-                    repeat the loop even on a finished draft to keep leveling it
-                    up. Throughout this guide, we follow one fictional city
-                    department (<strong>Cedar Hollow Parks &amp; Recreation</strong>
-                    ) so every file and lesson flows together.
+                    Instead of typing one wish into a new chat, walk AI through
+                    the same everyday rhythm you use with a colleague, and
+                    repeat the loop even on a finished draft to keep
+                    strengthening it. Both Track 1&apos;s Project Playbook and
+                    Track 2&apos;s App Build Loop follow this exact habit using
+                    one fictional city department (
+                    <strong>Cedar Hollow Parks &amp; Recreation</strong>) so
+                    every file and lesson connects smoothly.
                   </p>
                 </div>
               </div>
@@ -153,12 +155,12 @@ export function HomeHub({ data }: HomeHubProps) {
                   {
                     step: "05",
                     name: "Polish",
-                    desc: "Use review lenses to see around corners and catch blind spots.",
+                    desc: "Use review lenses to catch blind spots from another perspective.",
                   },
                   {
                     step: "↻",
                     name: "Repeat",
-                    desc: "Run another quick round on a finished draft to level it up.",
+                    desc: "Run another quick round on a finished draft to sharpen it.",
                   },
                 ].map((item) => (
                   <div

@@ -83,8 +83,9 @@ export function PlaybookSection({
             </h2>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
               Good results with AI rarely come from a clever one-line prompt.
-              They come from a simple routine where you check the work as you
-              go. Start with{" "}
+              This playbook turns our everyday conversational rhythm (
+              <em>Set the scene, Brainstorm, Plan, Build, Polish</em>) into a
+              repeatable project checklist. Start with{" "}
               <strong className="font-semibold text-[var(--ink-primary)]">
                 Stage 0 Setup
               </strong>{" "}
@@ -96,7 +97,7 @@ export function PlaybookSection({
               >
                 Context Packet (Project Folder)
               </button>
-              , then walk through Stages 1–6.
+              , then move through Stages 1–6.
             </p>
           </div>
 

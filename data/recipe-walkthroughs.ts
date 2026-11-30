@@ -7,11 +7,11 @@ export interface RecipeStoryIntro {
 export const RECIPE_STORIES: Record<string, RecipeStoryIntro> = {
   "mini-app": {
     scenario:
-      "At Cedar Hollow Parks & Recreation, the shared equipment checkout spreadsheet keeps getting overwritten every week. Before opening any app tool, you set the scene with a short sample, brainstorm and lock a 3-screen plan, build a clickable prototype in your primary AI tool, and run a quick Polish check.",
+      "At Cedar Hollow Parks & Recreation, the shared equipment checkout spreadsheet keeps getting overwritten every week. Before opening any app tool, you set the scene with a short sample, brainstorm and lock a 3-screen plan, build a clickable prototype in your primary AI chat tool, and run a quick Polish and Safety check.",
     whyThisBeatsPlainChat:
-      "Typing 'build me a checkout app' in a blank chat creates unwanted logins and messy screens. Having a 2-minute scoping conversation first keeps version 1 small, clear, and easy to show leadership or City IT.",
+      "Typing 'build me a checkout app' in a new chat creates unwanted logins and messy screens. Having a 2-minute scoping conversation first keeps version 1 small, clear, and easy to show leadership or City IT.",
     whyPolishMatters:
-      "Polishing your plan or prototype with the AI Council helps you see around corners—catching missing fields, confusing button labels, or data-privacy snags from a front-desk clerk's and IT reviewer's perspective. Repeat this Polish step anytime you want to level up a finished draft.",
+      "Reviewing your plan or prototype with the AI Council catches missing fields, confusing button labels, or data-privacy gaps from a front-desk clerk's and IT reviewer's perspective. Repeat this Polish step anytime you want to sharpen a finished draft.",
   },
   dashboard: {
     scenario:
@@ -82,20 +82,20 @@ export const RECIPE_WALKTHROUGHS: Record<string, RecipeWalkthroughStep[]> = {
         "At the bottom where it says '[Paste your notes...]', paste your 5 to 10 sample rows and add one sentence about who enters data vs. who reviews it.",
       ],
       whatYouShouldSee:
-        "A short spec listing 3 simple screens, your exact form fields, a 'Leave out for v1' list, and a ready-to-paste starter prompt at the bottom.",
+        "A short spec listing 3 simple screens, your exact form fields, a 'Leave out for version 1' list, and a ready-to-paste starter prompt at the bottom.",
       showSkillPrompt: true,
       quickTip:
-        "Read the 'Out of Scope for v1' section closely. Crossing off extra features now saves headaches later.",
+        "Read the 'Out of Scope for version 1' section closely. Crossing off extra features now saves headaches later.",
     },
     {
       stepNumber: 3,
       title: "Compare with a real example, then build your first prototype",
       whatThisMeans:
-        "You do not need to start in a separate developer tool like Lovable or Replit. Look at our worked example below first, then paste your starter prompt into the AI tool you already use—Gemini Canvas, Claude (Artifacts or Claude Code), ChatGPT (previews or Codex), or Microsoft Copilot Studio if IT provides it.",
+        "You do not need to start in a separate developer tool like Lovable or Replit. Look at our worked example below first, then paste your starter prompt into the browser AI chat tool you already use: Gemini Canvas, Claude Artifacts, ChatGPT, or Microsoft Copilot Studio if IT provides it.",
       howToDoIt: [
         "Open the finished sample spec below and check that your version lists clear fields and 3 or fewer screens.",
-        "If you use Claude Code, ChatGPT Codex, Copilot Cowork, or Antigravity, paste the Plan-Before-Build prompt first so the tool asks clarifying questions before creating files.",
-        "Paste your starter build prompt—with made-up (Green) sample data only—into Gemini (turn on Canvas to build right in the main panel), Claude (Artifacts or Claude Code), ChatGPT (previews or Codex), or Copilot Studio / Power Apps if your agency gives you access. Explore Replit or Lovable on your own later when you want to practice hosting a live link.",
+        "If you use Copilot Cowork, Claude Cowork, or a personal coding tool, paste the Plan-Before-Build prompt first so the tool asks clarifying questions before creating files.",
+        "Paste your starter build prompt with made-up sample data only into Gemini (turn on Canvas to build right in the main panel), Claude Artifacts, ChatGPT, or Copilot Studio / Power Apps if your agency gives you access. Explore Replit or Lovable on your own later when you want to practice hosting a live link.",
       ],
       whatYouShouldSee:
         "A clickable 3-screen prototype you can test with made-up entries, without extra login screens you didn't ask for.",
