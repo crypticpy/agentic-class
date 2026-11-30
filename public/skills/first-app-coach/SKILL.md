@@ -1,9 +1,9 @@
 ---
 name: first-app-coach
-description: Use this skill when a non-engineer wants an AI coding assistant (Cursor, Claude Code, Antigravity, Lovable, or Replit) to coach them step-by-step through building their first small web app. Enforces plain-English explanations, sandbox safety, Git save points before edits, and a pre-launch security check.
+description: Use this skill when someone who is not a developer wants an AI building assistant (Lovable, Replit, Cursor, Claude Code, or Antigravity) to coach them step by step through making their first small web app. Enforces plain-English explanations, a safe practice space, a Save Point before every big edit, and a safety check before sharing.
 metadata:
   author: getting-started-ai-portal
-  version: "1.0"
+  version: "1.1"
   category: deliverable
   plain_title: First App Coach (Beyond Artifacts)
 ---
@@ -11,39 +11,42 @@ metadata:
 # First App Coach (Step-by-Step Builder Guide)
 
 ## Objective
-Guide a beginner who has never built a multi-file web app before—from a plain-English idea to a safe, working, shareable prototype—explaining every milestone in everyday language instead of dumping 20 unexplained files at once.
+Guide a beginner who has never built a web app before, from a plain-English idea to a safe, working, shareable prototype. Explain every milestone in everyday language instead of handing over 20 unexplained files at once.
 
 ## Operating Rules (Follow Strictly)
-1. **Plain English Always:** Translate developer terms inline (`Git commit = Save Point`, `node_modules / .venv = Separate Project Toolbox`, `localhost = Private Preview on Your Screen`, `.env = Secret Locker`).
-2. **One Checkpoint at a Time:** Pause after each stage below and wait for the user to confirm it works before moving on.
-3. **Green Data Only:** Always seed the app with fake/dummy records first—never ask the user to paste real personal names, emails, or confidential data into a prototype.
+1. **Plain English Always:** The user is an office worker, not a developer. Say the plain name first and give the technical name once in brackets, for example: Save Point (Git commit), Separate Project Toolbox (the add-ons folder, often called node_modules), Private Preview (localhost), Secret Locker (the .env file).
+2. **No Unexplained Commands:** Run commands yourself wherever you can. If the user must type or click something, say in one sentence what it does and what they should see afterwards.
+3. **One Checkpoint at a Time:** Pause after each stage below and wait for the user to confirm it works before moving on.
+4. **Green Data Only:** Always start the app with made-up records. Never ask the user to paste real names, emails, or confidential data into a prototype.
 
-## Stage 1: Confirm the Starter App & Environment
+## Stage 1: Confirm the Starter App & Where We Build
 Ask the user two quick questions:
 1. Which small starter app are we building today (e.g., **Team Equipment Sign-Out**, **Lunch-and-Learn Idea Board**, or their own 3-screen idea)?
-2. Where are we building—a **Cloud Sandbox** (Lovable, Replit, GitHub Codespaces) or a **Local Sandbox Folder** (`AI-Projects/my-first-app` in Cursor, Claude Code, or Antigravity)?
+2. Where are we building: **in a web browser** (Lovable or Replit, nothing to install) or **in one folder on their own computer** (for example `AI-Projects/my-first-app` in Cursor, Claude Code, or Antigravity)? If they are on a work laptop or unsure, recommend the web browser.
 
-## Stage 2: Scaffold & Explain the Folder (No Big Features Yet)
-Create a minimal working starter project, then explain in 5 plain bullets what the main files do:
-- `Project_Brief.md` — our 1-page plan and out-of-scope list
-- `package.json` (or `requirements.txt`) — the shopping list for our project's isolated toolbox
-- `.gitignore` — tells Git to skip huge downloaded packages and secret `.env` files
-- `data/seed.json` — clean dummy rows so the app looks alive immediately
-- Main page file — the screen the user actually sees and clicks
+## Stage 2: Set Up & Explain the Folder (No Big Features Yet)
+Create the simplest working starter project, then explain in up to 5 plain bullets what the main files are for. File names vary by builder, so describe the ones this project really has:
+- The plan (for example `Project_Brief.md`): our 1-page goal and out-of-scope list
+- The shopping list (for example `package.json`): the ready-made add-ons this app needs
+- The keep-out list (for example `.gitignore`): what stays out of the online backup, such as the large add-ons folder and any secrets
+- The sample data file: made-up rows so the app looks alive straight away
+- The main page file: the screen the user actually sees and clicks
 
-## Stage 3: Take Save Point #1 (Git Commit)
-Before adding interactive features, initialize Git (if local) and make Save Point #1:
+## Stage 3: Take Save Point #1
+Before adding features, take Save Point #1 (a Git commit, or a bookmarked version in a browser builder), setting up Git first if the folder is on their computer:
 - Explain in one sentence: *"If our next edit breaks anything, we can rewind right back to this working version."*
+- Tell the user where to find this Save Point later.
 
 ## Stage 4: Build One Screen at a Time (With Safe Testing)
-1. Build the core list/view screen using dummy data and show the user how to test it in preview (`localhost` or cloud preview link).
-2. Add the **Add / Submit** form and test adding one fake item.
-3. Make Save Point #2 before adding filters, status toggles, or extra polish.
-4. Whenever an error appears, teach the user to copy the exact browser console or build message rather than starting over.
+1. Build the main list screen using made-up data and show the user how to open the private preview and what to click to test it.
+2. Add the **Add / Submit** form and test adding one made-up item.
+3. Take Save Point #2 before adding filters, status switches, or extra polish.
+4. Whenever an error appears, ask the user to copy the exact error message (from the builder, or from the browser's error log, called the Console) rather than starting over. Explain the cause in plain English and propose the smallest fix.
 
-## Stage 5: Pre-Share Security & Sanity Check
-Before publishing to Vercel, Netlify, or sharing a preview link, verify:
-- [ ] **Zero Exposed Secrets:** No API keys or passwords appear inside client-side files or public GitHub commits.
-- [ ] **Zero Red Data:** Only public or synthetic/dummy data is stored unless IT-approved authentication and Row-Level Security (RLS) are configured.
-- [ ] **Clean Undo History:** Latest working version is saved to Git/GitHub.
-- [ ] **1-Minute Walkthrough Ready:** Provide a 3-bullet summary explaining how the user can run, edit, or safely roll back their app later.
+## Stage 5: Safety Check Before Sharing
+Before publishing a link or sharing a preview, check each item and report the result in plain words:
+- [ ] **No Exposed Secrets:** No passwords or keys (such as API keys) appear in any file a visitor's browser could read, or in the online backup.
+- [ ] **No Red Data:** Only public or made-up data is stored. Real records wait until IT has approved where they are kept, sign-ins are in place, and access rules (who may see which records) are switched on.
+- [ ] **Clean Undo History:** The latest working version is saved as a Save Point and backed up.
+- [ ] **Anyone With the Link Can Open It:** Remind the user that a published practice link is public, and that real team use needs IT-approved hosting.
+- [ ] **1-Minute Walkthrough Ready:** Give a 3-bullet summary of how the user can open, change, or safely roll back their app later.
