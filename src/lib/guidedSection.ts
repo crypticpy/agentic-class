@@ -34,6 +34,11 @@ export interface SectionTranslation {
   note: string;
 }
 
+export interface SectionImage {
+  src: string;
+  alt: string;
+}
+
 export interface SectionScreen {
   id: string;
   /** Screen number shown to learners, e.g. "1.3". */
@@ -43,6 +48,8 @@ export interface SectionScreen {
   kind: "concept" | "pattern" | "capstone";
   /** Built-in diagram shown under the idea. */
   visual?: "shifts" | "phases" | "translations";
+  /** Editorial infographic(s) shown inside "The idea". */
+  images?: SectionImage[];
   minutes: number;
   leaveWith: string;
   idea: string[];
@@ -107,7 +114,11 @@ export interface SectionConfig {
   eyebrow: string;
   /** Word used in the unit tabs before a unit's number, e.g. "Shift". */
   unitWord: string | null;
-  welcome: { heading: string; points: { lead: string; text: string }[] };
+  welcome: {
+    heading: string;
+    hero?: SectionImage;
+    points: { lead: string; text: string }[];
+  };
   workedTitle: string;
   workedPromptLabel: string;
   briefIntro: string;

@@ -1,9 +1,9 @@
 # Image Prompts: Put AI to Work, Build Bigger Projects and the Field Guide
 
-Written 2026-11-30. Twenty-nine images for the three post-course sections, ready
-to paste into Gemini (Neon). None of these files exist yet, and nothing on the
-site refers to them. The site works without them: every diagram these would
-replace is drawn by the page.
+Written 2026-11-30. Twenty-nine images for the three post-course sections.
+Status: All 29 images have been generated, visually checked against the exact
+text and house palette, saved as `1376 x 768` WebP in `public/images/`,
+registered in `scripts/validate-content.mjs`, and wired into the site.
 
 ## The request list
 

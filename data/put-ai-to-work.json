@@ -156,6 +156,12 @@
               "label": "Screen 3.1: Building Blocks & The Trust Ladder",
               "href": "/learn?part=3&screen=building-blocks"
             }
+          ],
+          "images": [
+            {
+              "src": "/images/five-shifts-ladder.webp",
+              "alt": "A staircase of five steps, from The Analyst at the bottom to The Fleet at the top, with the role you play at each step."
+            }
           ]
         },
         {
@@ -294,6 +300,12 @@
             {
               "label": "Screen 3.3: Plan-Before-Build",
               "href": "/learn?part=3&screen=c-2-copilot-cowork"
+            }
+          ],
+          "images": [
+            {
+              "src": "/images/research-brief-anatomy.webp",
+              "alt": "A one-page brief with six labelled parts: the question, the decision it serves, what we already believe, in and out of scope, sources to trust, and what to return."
             }
           ]
         },
@@ -652,6 +664,12 @@
               "label": "Work Recipe: Map & Improve a Clunky Process",
               "href": "/projects?recipe=process-improvement"
             }
+          ],
+          "images": [
+            {
+              "src": "/images/chain-with-gates.webp",
+              "alt": "Four steps in a row, data check, count, draft and you decide, with a checkpoint gate between each pair."
+            }
           ]
         },
         {
@@ -724,6 +742,12 @@
             {
               "label": "Screen 3.4: Package a Reusable SKILL.md",
               "href": "/learn?part=3&screen=c-3-build-skill-md"
+            }
+          ],
+          "images": [
+            {
+              "src": "/images/chain-with-gates.webp",
+              "alt": "Four steps in a row, data check, count, draft and you decide, with a checkpoint gate between each pair."
             }
           ]
         },
@@ -861,6 +885,12 @@
             {
               "label": "Screen 3.5: Polish With the 4-Role AI Council",
               "href": "/learn?part=3&screen=c-4-claude-cowork"
+            }
+          ],
+          "images": [
+            {
+              "src": "/images/engagement-phases.webp",
+              "alt": "Five phases in a row, scope, diagnose, options, recommend and challenge, each with the role that does it."
             }
           ]
         },
@@ -1227,6 +1257,12 @@
               "label": "Screen 3.5: the 4-Role AI Council",
               "href": "/learn?part=3&screen=c-4-claude-cowork"
             }
+          ],
+          "images": [
+            {
+              "src": "/images/standing-team-memory.webp",
+              "alt": "Four roles, researcher, analyst, drafter and critic, around a shared folder holding standing instructions, reference files and a running log, with you as manager above."
+            }
           ]
         },
         {
@@ -1302,6 +1338,12 @@
               "label": "Screen 1.6: Save a Restart Note",
               "href": "/learn?part=1&screen=a-5-free-copilot"
             }
+          ],
+          "images": [
+            {
+              "src": "/images/standing-team-memory.webp",
+              "alt": "Four roles, researcher, analyst, drafter and critic, around a shared folder holding standing instructions, reference files and a running log, with you as manager above."
+            }
           ]
         },
         {
@@ -1368,6 +1410,12 @@
             {
               "label": "Screen 1.6: Verify Uploaded Spreadsheets",
               "href": "/learn?part=1&screen=a-5-free-copilot"
+            }
+          ],
+          "images": [
+            {
+              "src": "/images/ten-minute-review.webp",
+              "alt": "Three columns: read in full, sample three facts at random, and send back if a number has no source."
             }
           ]
         },
@@ -1512,6 +1560,12 @@
               "label": "Screen 1.1: Your Tool Setup & Data Safety",
               "href": "/learn?part=1&screen=setup-safety"
             }
+          ],
+          "images": [
+            {
+              "src": "/images/ready-when-you-arrive.webp",
+              "alt": "A written standing order leads to public web pages being checked on a schedule, and a short briefing waiting on a desk in the morning."
+            }
           ]
         },
         {
@@ -1645,6 +1699,12 @@
             {
               "label": "Screen 3.1: The Trust Ladder",
               "href": "/learn?part=3&screen=building-blocks"
+            }
+          ],
+          "images": [
+            {
+              "src": "/images/morning-desk.webp",
+              "alt": "Two trays on a desk, one for items that need your decision and one for information, with an arrow showing decisions come first."
             }
           ]
         },

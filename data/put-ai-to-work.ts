@@ -16,6 +16,10 @@ export const WORK_SECTION = createSection(raw as unknown as SectionRaw, {
   unitWord: "Shift",
   welcome: {
     heading: "For people who finished the course and want AI to carry real work",
+    hero: {
+      src: "/images/work-hero.webp",
+      alt: "An illustrated desk where one folder of papers flows along arrows into a row of finished reports.",
+    },
     points: [
       {
         lead: "Same tool, bigger work.",

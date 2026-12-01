@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -255,6 +256,24 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                   <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                 ))}
               </div>
+              {screen.images && screen.images.length > 0 && (
+                <div className="mt-5 space-y-4">
+                  {screen.images.map((img) => (
+                    <figure
+                      key={img.src}
+                      className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2"
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        width={1376}
+                        height={768}
+                        className="h-auto w-full rounded-xl"
+                      />
+                    </figure>
+                  ))}
+                </div>
+              )}
               {screen.visual === "shifts" && <ShiftsLadder section={section} />}
               {screen.visual === "phases" && <PhasesStrip section={section} />}
               {screen.visual === "translations" && (
@@ -594,21 +613,42 @@ function PromptBox({
 
 /** Shown once, above the first screen. */
 function Welcome({ section }: { section: GuidedSection }) {
+  const hero = section.welcome.hero;
   return (
     <div className="mb-8 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60 p-5 sm:p-6">
-      <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-        {section.welcome.heading}
-      </p>
-      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-        {section.welcome.points.map((point) => (
-          <li key={point.lead}>
-            <strong className="font-semibold text-[var(--ink-primary)]">
-              {point.lead}
-            </strong>{" "}
-            {point.text}
-          </li>
-        ))}
-      </ul>
+      <div
+        className={
+          hero ? "grid items-center gap-6 md:grid-cols-12" : undefined
+        }
+      >
+        <div className={hero ? "md:col-span-7" : undefined}>
+          <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+            {section.welcome.heading}
+          </p>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {section.welcome.points.map((point) => (
+              <li key={point.lead}>
+                <strong className="font-semibold text-[var(--ink-primary)]">
+                  {point.lead}
+                </strong>{" "}
+                {point.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {hero && (
+          <figure className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">
+            <Image
+              src={hero.src}
+              alt={hero.alt}
+              width={1376}
+              height={768}
+              priority
+              className="h-auto w-full rounded-lg"
+            />
+          </figure>
+        )}
+      </div>
     </div>
   );
 }

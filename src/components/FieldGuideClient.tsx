@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -98,18 +99,32 @@ export function FieldGuideClient() {
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
           {!entry && (
             <>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                After Build Bigger Projects · Ideas, Not Instructions
-              </p>
-              <h1 className="mt-1 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                The Field Guide
-              </h1>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)]">
-                Short explanations of the bigger ideas and the tools built
-                around them. There are no steps to follow here. Each page
-                explains one thing, shows when it is worth using, and gives
-                you a prompt that has your own AI teach you the rest.
-              </p>
+              <div className="grid items-center gap-6 md:grid-cols-12">
+                <div className="md:col-span-7">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+                    After Build Bigger Projects · Ideas, Not Instructions
+                  </p>
+                  <h1 className="mt-1 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+                    The Field Guide
+                  </h1>
+                  <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
+                    Short explanations of the bigger ideas and the tools built
+                    around them. There are no steps to follow here. Each page
+                    explains one thing, shows when it is worth using, and gives
+                    you a prompt that has your own AI teach you the rest.
+                  </p>
+                </div>
+                <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">
+                  <Image
+                    src="/images/guide-hero.webp"
+                    alt="An illustrated open field notebook with small sketches of connected shapes, beside binoculars and a pencil."
+                    width={1376}
+                    height={768}
+                    priority
+                    className="h-auto w-full rounded-xl"
+                  />
+                </figure>
+              </div>
               <div className="mt-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60 p-5">
                 <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
                   How to use this guide
@@ -213,6 +228,17 @@ export function FieldGuideClient() {
                     <p key={p}>{p}</p>
                   ))}
                 </div>
+                {entry.image && (
+                  <figure className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+                    <Image
+                      src={entry.image.src}
+                      alt={entry.image.alt}
+                      width={1376}
+                      height={768}
+                      className="h-auto w-full rounded-xl"
+                    />
+                  </figure>
+                )}
               </Block>
 
               <Block

@@ -81,7 +81,11 @@
               "label": "Screen 2.2: Study Agent",
               "href": "/learn?part=2&screen=b-2-study-agent"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-ai-as-teacher.webp",
+            "alt": "Six things a teach-me prompt asks for: start from me, small pieces, check it landed, my world, honest limits, and teach it back."
+          }
         }
       ]
     },
@@ -163,7 +167,11 @@
               "label": "Put AI to Work 2.3: Let the Tool Run the Chain",
               "href": "/put-ai-to-work?screen=tool-runs-chain"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-agent-loop.webp",
+            "alt": "A goal leads into a loop of three steps, decide, act and look, which repeats until the agent stops or asks you."
+          }
         },
         {
           "id": "context",
@@ -236,7 +244,11 @@
               "label": "Bigger Projects 1.1: House Rules",
               "href": "/build-bigger-projects?screen=house-rules"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-context-desk.webp",
+            "alt": "A desk holding five labelled piles: standing instructions, your request, files it has read, results from tools, and the conversation so far. One sheet is sliding off the edge."
+          }
         },
         {
           "id": "sub-agents",
@@ -306,7 +318,11 @@
               "label": "Put AI to Work 4.1: Design Your Team",
               "href": "/put-ai-to-work?screen=design-team"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-sub-agents.webp",
+            "alt": "A main agent at a full desk hands a brief to a helper at a clean desk, who does the work and sends back a short report."
+          }
         },
         {
           "id": "orchestration",
@@ -380,7 +396,11 @@
               "label": "Screen 3.5: AI Council",
               "href": "/learn?part=3&screen=c-4-claude-cowork"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-orchestration-patterns.webp",
+            "alt": "Four small diagrams: a chain, a split and gather, a router, and a maker and checker."
+          }
         },
         {
           "id": "fleets",
@@ -454,7 +474,11 @@
               "label": "Put AI to Work 5.4: Right-Size the Fleet",
               "href": "/put-ai-to-work?screen=right-size-fleet"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-fleet.webp",
+            "alt": "Several agents report into one desk with two trays, and a person reads everything before it leaves."
+          }
         },
         {
           "id": "simple-wins",
@@ -532,7 +556,11 @@
               "label": "Put AI to Work 5.4: Right-Size the Fleet",
               "href": "/put-ai-to-work?screen=right-size-fleet"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-simple-wins.webp",
+            "alt": "Six steps from a better prompt up to a fleet, with cost, time and ways to fail rising at each step."
+          }
         }
       ]
     },
@@ -644,7 +672,11 @@
               "label": "Bigger Projects 0.2: Pick One Tool",
               "href": "/build-bigger-projects?screen=pick-and-setup"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-agent-workbench.webp",
+            "alt": "A workbench with an open folder on it and six labelled tools on the wall: house rules file, planning mode, permission setting, undo, skills folder and helpers."
+          }
         },
         {
           "id": "control-rooms",
@@ -741,7 +773,11 @@
               "label": "Fleets",
               "href": "/field-guide?topic=fleets"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-control-room.webp",
+            "alt": "One screen showing three agents, each working on its own separate copy of a project, with their status and a review step."
+          }
         },
         {
           "id": "run-your-own",
@@ -830,7 +866,11 @@
               "label": "Bigger Projects 2.1: Bring Your Saved Checklists",
               "href": "/build-bigger-projects?screen=bring-skills"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-run-your-own.webp",
+            "alt": "An open box containing the harness, with an empty slot where you plug in a model, your data kept at home, and a spanner for upkeep."
+          }
         },
         {
           "id": "agents-in-team-chat",
@@ -943,7 +983,11 @@
               "label": "Put AI to Work 5.1: Ready When You Arrive",
               "href": "/put-ai-to-work?screen=ready-when-you-arrive"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-team-chat-agents.webp",
+            "alt": "Four shapes of shared agent: in team chat, in the cloud, on a schedule, and built by your team, with an administrator's key above them all."
+          }
         }
       ]
     },
@@ -1032,7 +1076,11 @@
               "label": "Put AI to Work: Your Operating Plan",
               "href": "/put-ai-to-work?screen=operating-plan"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-six-questions.webp",
+            "alt": "Six questions to bring to IT, records and legal: what can it reach, what can it change, where does the data go, is what it makes a record, who answers for it, and how do we switch it off."
+          }
         },
         {
           "id": "keeping-up",
@@ -1098,7 +1146,11 @@
               "label": "Use AI as Your Teacher",
               "href": "/field-guide?topic=ai-as-teacher"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-keeping-up.webp",
+            "alt": "A monthly routine of four small things: one source, one question, one experiment and one note."
+          }
         }
       ]
     }

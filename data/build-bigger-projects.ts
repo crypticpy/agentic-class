@@ -17,6 +17,10 @@ export const BRIDGE_SECTION = createSection(raw as unknown as SectionRaw, {
   unitWord: null,
   welcome: {
     heading: "For people who want AI to build something larger than a chat can hold",
+    hero: {
+      src: "/images/bridge-hero.webp",
+      alt: "An illustrated home desk with a laptop, an open folder of files beside it, and a finished report page.",
+    },
     points: [
       {
         lead: "Your own computer, made-up data.",

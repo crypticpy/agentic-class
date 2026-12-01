@@ -289,21 +289,43 @@ export function HomeHub({ data }: HomeHubProps) {
                 })}
               </div>
 
+              {/* Four-stage journey map above the post-course cards */}
+              <figure className="mt-10 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-sm">
+                <Image
+                  src="/images/four-stage-journey.webp"
+                  alt="A path through four stages: The Course, Put AI to Work, Build Bigger Projects and The Field Guide."
+                  width={1376}
+                  height={768}
+                  className="h-auto w-full rounded-xl"
+                />
+              </figure>
+
               {/* What comes after the course */}
-              <div className="editorial-card mt-8 flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
-                <div>
-                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                    <BriefcaseBusiness className="h-3.5 w-3.5" />
-                    <span>After the Course · {WORK_SCREEN_TOTAL} Screens</span>
-                  </p>
-                  <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
-                    Put AI to Work
-                  </h3>
-                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ink-secondary)]">
-                    Finished the course? Move from one task at a time to
-                    research assignments, consulting-style reviews and a small
-                    team of AI helpers, mostly in the tool you already use.
-                  </p>
+              <div className="editorial-card mt-6 flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <div className="w-full shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] sm:w-44">
+                    <Image
+                      src="/images/work-hero.webp"
+                      alt="An illustrated desk where one folder of papers flows along arrows into a row of finished reports."
+                      width={1376}
+                      height={768}
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  <div>
+                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                      <BriefcaseBusiness className="h-3.5 w-3.5" />
+                      <span>After the Course · {WORK_SCREEN_TOTAL} Screens</span>
+                    </p>
+                    <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                      Put AI to Work
+                    </h3>
+                    <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      Finished the course? Move from one task at a time to
+                      research assignments, consulting-style reviews and a small
+                      team of AI helpers, mostly in the tool you already use.
+                    </p>
+                  </div>
                 </div>
                 <Link
                   href={WORK_ROUTE}
@@ -315,19 +337,30 @@ export function HomeHub({ data }: HomeHubProps) {
               </div>
 
               <div className="editorial-card mt-4 flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
-                <div>
-                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-                    <FolderCog className="h-3.5 w-3.5" />
-                    <span>On Your Own Computer · {BRIDGE_SCREEN_TOTAL} Screens</span>
-                  </p>
-                  <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
-                    Build Bigger Projects
-                  </h3>
-                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ink-secondary)]">
-                    Ready for more than a chat window? Take the same habits
-                    into Claude Code, Codex or Antigravity, where AI works
-                    directly in a folder of files, using made-up data.
-                  </p>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <div className="w-full shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] sm:w-44">
+                    <Image
+                      src="/images/bridge-hero.webp"
+                      alt="An illustrated home desk with a laptop, an open folder of files beside it, and a finished report page."
+                      width={1376}
+                      height={768}
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  <div>
+                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                      <FolderCog className="h-3.5 w-3.5" />
+                      <span>On Your Own Computer · {BRIDGE_SCREEN_TOTAL} Screens</span>
+                    </p>
+                    <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                      Build Bigger Projects
+                    </h3>
+                    <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      Ready for more than a chat window? Take the same habits
+                      into Claude Code, Codex or Antigravity, where AI works
+                      directly in a folder of files, using made-up data.
+                    </p>
+                  </div>
                 </div>
                 <Link
                   href={BRIDGE_ROUTE}
@@ -339,19 +372,30 @@ export function HomeHub({ data }: HomeHubProps) {
               </div>
 
               <div className="editorial-card mt-4 flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
-                <div>
-                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                    <Telescope className="h-3.5 w-3.5" />
-                    <span>Ideas, Not Instructions · {GUIDE_ENTRY_TOTAL} Pages</span>
-                  </p>
-                  <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
-                    The Field Guide
-                  </h3>
-                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ink-secondary)]">
-                    Plain explanations of agents, sub-agents, orchestration,
-                    fleets and the tools built around them. Each page ends
-                    with a prompt that has your own AI teach you the rest.
-                  </p>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <div className="w-full shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] sm:w-44">
+                    <Image
+                      src="/images/guide-hero.webp"
+                      alt="An illustrated open field notebook with small sketches of connected shapes, beside binoculars and a pencil."
+                      width={1376}
+                      height={768}
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  <div>
+                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                      <Telescope className="h-3.5 w-3.5" />
+                      <span>Ideas, Not Instructions · {GUIDE_ENTRY_TOTAL} Pages</span>
+                    </p>
+                    <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                      The Field Guide
+                    </h3>
+                    <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      Plain explanations of agents, sub-agents, orchestration,
+                      fleets and the tools built around them. Each page ends
+                      with a prompt that has your own AI teach you the rest.
+                    </p>
+                  </div>
                 </div>
                 <Link
                   href={GUIDE_ROUTE}

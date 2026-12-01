@@ -128,7 +128,13 @@
           ],
           "capabilities": [],
           "fallback": "",
-          "toolTopics": []
+          "toolTopics": [],
+          "images": [
+            {
+              "src": "/images/chat-vs-agent-tool.webp",
+              "alt": "Two panels. In a chat tool you carry files in and answers out. With an agent tool, the AI works inside a folder and you approve each change."
+            }
+          ]
         },
         {
           "id": "pick-and-setup",
@@ -285,7 +291,13 @@
           ],
           "capabilities": [],
           "fallback": "",
-          "kind": "pattern"
+          "kind": "pattern",
+          "images": [
+            {
+              "src": "/images/project-loop.webp",
+              "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
+            }
+          ]
         },
         {
           "id": "plan-first",
@@ -358,7 +370,13 @@
           ],
           "capabilities": [],
           "fallback": "",
-          "kind": "pattern"
+          "kind": "pattern",
+          "images": [
+            {
+              "src": "/images/project-loop.webp",
+              "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
+            }
+          ]
         },
         {
           "id": "build-small",
@@ -429,7 +447,17 @@
           ],
           "capabilities": [],
           "fallback": "",
-          "kind": "pattern"
+          "kind": "pattern",
+          "images": [
+            {
+              "src": "/images/permission-dial.webp",
+              "alt": "A dial with three positions: asks every time, edits files without asking, and no limits, which is crossed out."
+            },
+            {
+              "src": "/images/project-loop.webp",
+              "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
+            }
+          ]
         },
         {
           "id": "undo-save",
@@ -493,7 +521,13 @@
           ],
           "capabilities": [],
           "fallback": "",
-          "kind": "pattern"
+          "kind": "pattern",
+          "images": [
+            {
+              "src": "/images/project-loop.webp",
+              "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
+            }
+          ]
         }
       ]
     },
@@ -715,7 +749,17 @@
           "capabilities": [],
           "fallback": "",
           "toolTopics": [],
-          "kind": "pattern"
+          "kind": "pattern",
+          "images": [
+            {
+              "src": "/images/three-tests.webp",
+              "alt": "Three tests for anything an agent builds: a known answer, an awkward input, and a fresh start."
+            },
+            {
+              "src": "/images/project-loop.webp",
+              "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
+            }
+          ]
         }
       ]
     },

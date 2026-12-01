@@ -24,6 +24,7 @@ export interface GuideEntry {
   plain: string;
   oneLine: string;
   minutes: number;
+  image?: { src: string; alt: string };
   explain: string[];
   /** The idea broken into named parts, shown as a simple diagram. */
   parts: { name: string; text: string }[];
