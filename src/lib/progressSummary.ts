@@ -1,4 +1,7 @@
 import { COURSE_PARTS, countCourseLessonsDone } from "@data/course-outline";
+import { WORK_SECTION } from "@data/put-ai-to-work";
+import { BRIDGE_SECTION } from "@data/build-bigger-projects";
+import { GUIDE_ENTRIES, guideProgressKey } from "@data/field-guide";
 import type { LearningPath, RecipeItem, ResourceItem, SkillAsset } from "./types";
 import type { LearningProgressState } from "./useLearningProgress";
 
@@ -16,6 +19,7 @@ export interface ProgressSummary {
   stagesDone: string[];
   skillsUsed: string[];
   recipes: { title: string; done: number; total: number }[];
+  postCourse: { title: string; done: number; total: number; unit: string }[];
 }
 
 interface SummaryInput {
@@ -94,6 +98,33 @@ export function buildProgressSummary({
     })
     .filter((row) => row.done > 0);
 
+  const workDone = WORK_SECTION.countDone(progress.completedAppSteps);
+  const bridgeDone = BRIDGE_SECTION.countDone(progress.completedAppSteps);
+  const guideDone = GUIDE_ENTRIES.filter((entry) =>
+    progress.completedAppSteps.includes(guideProgressKey(entry.id))
+  ).length;
+
+  const postCourse = [
+    {
+      title: "Put AI to Work",
+      done: workDone,
+      total: WORK_SECTION.screenTotal,
+      unit: "screens",
+    },
+    {
+      title: "Build Bigger Projects",
+      done: bridgeDone,
+      total: BRIDGE_SECTION.screenTotal,
+      unit: "screens",
+    },
+    {
+      title: "The Field Guide",
+      done: guideDone,
+      total: GUIDE_ENTRIES.length,
+      unit: "pages read",
+    },
+  ].filter((row) => row.done > 0);
+
   return {
     generatedOn: new Date().toLocaleDateString("en-US", {
       year: "numeric",
@@ -108,6 +139,7 @@ export function buildProgressSummary({
       .map((s) => (s.stage === 0 ? `Setup: ${s.title}` : `Stage ${s.stage}: ${s.title}`)),
     skillsUsed: [...skillsUsed],
     recipes: recipeRows,
+    postCourse,
   };
 }
 
@@ -127,6 +159,15 @@ export function summaryToText(summary: ProgressSummary): string {
       if (lesson.note) lines.push(`    Notes: ${lesson.note}`);
     }
     lines.push("");
+  }
+  if (summary.postCourse.length > 0) {
+    lines.push(
+      "Post-course progress:",
+      ...summary.postCourse.map(
+        (row) => `  ✓ ${row.title}: ${row.done} of ${row.total} ${row.unit}`
+      ),
+      ""
+    );
   }
   if (summary.stagesDone.length > 0) {
     lines.push("Playbook stages checked off:", ...summary.stagesDone.map((s) => `  ✓ ${s}`), "");

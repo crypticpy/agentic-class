@@ -48,7 +48,7 @@ html {
   color: var(--ink-primary);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   html {
     scroll-padding-top: 5.25rem;
   }

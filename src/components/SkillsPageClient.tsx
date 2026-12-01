@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -26,6 +27,8 @@ interface SkillsPageClientProps {
 
 export function SkillsPageClient({ data }: SkillsPageClientProps) {
   const { state, hydrated } = useLearningProgress();
+  const searchParams = useSearchParams();
+  const skillParam = searchParams.get("skill");
   const [focusedSkillSlug, setFocusedSkillSlug] = useState<string | null>(null);
   const [showPracticePack, setShowPracticePack] = useState(false);
   const [showAnswerKeys, setShowAnswerKeys] = useState(false);
@@ -41,17 +44,15 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
   const totalLessons = COURSE_LESSON_TOTAL;
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const skill = params.get("skill");
-    if (skill) {
-      setFocusedSkillSlug(skill);
+    setFocusedSkillSlug(skillParam);
+    if (skillParam) {
       setTimeout(() => {
         document
-          .getElementById(`skill-${skill}`)
+          .getElementById(`skill-${skillParam}`)
           ?.scrollIntoView({ behavior: "smooth", block: "center" });
       }, 120);
     }
-  }, []);
+  }, [skillParam]);
 
   return (
     <SiteFrame

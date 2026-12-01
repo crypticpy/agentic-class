@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { loadPortalData } from "@/lib/portalData";
 import { ProjectsStepper } from "@/components/ProjectsStepper";
@@ -10,5 +11,9 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   const data = loadPortalData();
-  return <ProjectsStepper data={data} />;
+  return (
+    <Suspense fallback={null}>
+      <ProjectsStepper data={data} />
+    </Suspense>
+  );
 }

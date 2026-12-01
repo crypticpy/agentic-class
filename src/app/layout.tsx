@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Getting Started with AI at Work | Practical Playbook & Starter Skills",
   description:
-    "An anywhere-access practical playbook helping everyday knowledge workers move from basic chat prompting to structured AI projects: mini apps, dashboards, training packs, and event flyers.",
+    "An anywhere-access practical playbook helping everyday office staff grow from basic prompting to structured workflows, dashboards, starter apps, and agent teams from Client to Director.",
 };
 
 export default function RootLayout({

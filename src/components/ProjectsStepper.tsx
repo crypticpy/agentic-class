@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, GraduationCap, Wrench } from "lucide-react";
 import type { PortalData } from "@/lib/portalData";
 import { useLearningProgress } from "@/lib/useLearningProgress";
@@ -22,6 +22,11 @@ const LEGACY_STEP_REDIRECTS: Record<string, string> = {
 
 export function ProjectsStepper({ data }: ProjectsStepperProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const activeRecipeParam = searchParams.get("recipe");
+  const activeRecipe = activeRecipeParam
+    ? data.recipes.find((r) => r.id === activeRecipeParam)
+    : undefined;
   const {
     state,
     hydrated,
@@ -32,14 +37,13 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
 
   const totalLessons = COURSE_LESSON_TOTAL;
 
-  // Seamless redirects for legacy /projects?step=start|playbook|blocks bookmarks
+  // Redirects for legacy /projects?step=start|playbook|blocks bookmarks
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const requested = params.get("step");
+    const requested = searchParams.get("step");
     if (requested && LEGACY_STEP_REDIRECTS[requested]) {
       router.replace(LEGACY_STEP_REDIRECTS[requested]);
     }
-  }, [router]);
+  }, [router, searchParams]);
 
   function handleJumpToSkill(slug: string) {
     router.push(`/skills?skill=${encodeURIComponent(slug)}`);
@@ -51,10 +55,15 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
 
   return (
     <SiteFrame
-      breadcrumbs={[
-        { label: "Home", href: "/" },
-        { label: "Work Recipes" },
-      ]}
+      breadcrumbs={
+        activeRecipe
+          ? [
+              { label: "Home", href: "/" },
+              { label: "Work Recipes", href: "/projects" },
+              { label: activeRecipe.title },
+            ]
+          : [{ label: "Home", href: "/" }, { label: "Work Recipes" }]
+      }
       progressState={state}
       hydrated={hydrated}
       totalLessons={totalLessons}

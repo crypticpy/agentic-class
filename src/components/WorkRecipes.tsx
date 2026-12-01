@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -199,10 +200,11 @@ export function WorkRecipes({
   const filteredRecipes = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return recipes.filter((r) => {
-      if (selectedCategory !== "all" && r.category !== selectedCategory) {
+      // When searching, search across all categories and levels so matching recipes are never hidden
+      if (!q && selectedCategory !== "all" && r.category !== selectedCategory) {
         return false;
       }
-      if (selectedLevel !== "all" && r.level !== selectedLevel) {
+      if (!q && selectedLevel !== "all" && r.level !== selectedLevel) {
         return false;
       }
       if (!q) return true;
@@ -249,14 +251,31 @@ export function WorkRecipes({
     await copyRaw(key, skill.copyPromptText);
   }
 
-  // Sync bookmarkable ?recipe=<id> URL parameter
+  const searchParams = useSearchParams();
+  const recipeParam = searchParams.get("recipe");
+
+  // Sync bookmarkable ?recipe=<id> URL parameter (covers top nav clicks, links, and browser Back/Forward)
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const requested = params.get("recipe");
-    if (requested && recipes.some((r) => r.id === requested)) {
-      setActiveWalkthroughId(requested);
+    if (recipeParam && recipes.some((r) => r.id === recipeParam)) {
+      setActiveWalkthroughId(recipeParam);
       setWalkthroughStepIdx(0);
+    } else {
+      setActiveWalkthroughId(null);
     }
+  }, [recipeParam, recipes]);
+
+  useEffect(() => {
+    function onPopState() {
+      const requested = new URLSearchParams(window.location.search).get("recipe");
+      if (requested && recipes.some((r) => r.id === requested)) {
+        setActiveWalkthroughId(requested);
+        setWalkthroughStepIdx(0);
+      } else {
+        setActiveWalkthroughId(null);
+      }
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   }, [recipes]);
 
   function startWalkthrough(recipeId: string) {
@@ -268,14 +287,14 @@ export function WorkRecipes({
     const url = new URL(window.location.href);
     url.searchParams.delete("step");
     url.searchParams.set("recipe", recipeId);
-    window.history.replaceState({}, "", url.toString());
+    window.history.pushState(null, "", url.toString());
   }
 
   function closeWalkthrough() {
     setActiveWalkthroughId(null);
     const url = new URL(window.location.href);
     url.searchParams.delete("recipe");
-    window.history.replaceState({}, "", url.toString());
+    window.history.pushState(null, "", url.toString());
   }
 
   // FOCUSED 4-STEP WORKSHOP WALKTHROUGH VIEW
@@ -349,9 +368,9 @@ export function WorkRecipes({
                   <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal)]">
                     {categoryLabel ? `${categoryLabel} · ` : ""}4-Step Workshop
                   </p>
-                  <h2 className="text-2xl font-semibold text-[var(--ink-primary)]">
+                  <h1 className="text-2xl font-semibold text-[var(--ink-primary)]">
                     {recipe.title}
-                  </h2>
+                  </h1>
                   <p className="mt-0.5 text-xs font-medium text-[var(--accent-teal-dark)]">
                     Data &amp; verification habit: {recipe.dataHabitBadge}
                   </p>
