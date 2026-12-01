@@ -75,7 +75,7 @@ The bridge from chat tools to agent tools that work in a folder on the learner's
 - **These tools change every few weeks.** Recheck the map against the official pages before each release and update `checkedOn`.
 - **One project throughout.** Riley Park builds a one-page complaint report from `booking-complaint-log.csv`. The answer key supplies the known answers (47 in total, 16 for availability, 9 for double booking).
 - **Progress** is stored in `completedAppSteps` under `bridge:<screenId>`. The chosen tool is stored as `agentTool`.
-- **Images.** Prompts for the 29 planned images across the three post-course sections are in `docs/IMAGE_PROMPTS.md`, with a request list at the top. None are made or wired in yet.
+- **Images.** Prompts for the 32 images across the three post-course sections are in `docs/IMAGE_PROMPTS.md`, with a request list at the top. All 32 are made and wired in.
 
 ## The Field Guide (v7, started)
 

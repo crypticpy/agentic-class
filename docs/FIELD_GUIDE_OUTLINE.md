@@ -77,6 +77,6 @@ The research passes read pages through a summarising tool. The site paraphrases 
 
 ## 6. Not yet done
 
-- **Images and videos.** The user's plan for this stage leans on infographics and video. None exist. Prompts for a hero and one image per page are in `docs/IMAGE_PROMPTS.md` (numbers 16 to 29). No videos are planned in writing yet.
+- **Images and videos.** The user's plan for this stage leans on infographics and video. Prompts for a hero and one image per page are in `docs/IMAGE_PROMPTS.md` (numbers 16 to 32). All are made and wired in. No videos are planned in writing yet.
 - **Pages still to consider:** a glossary page. (Connectors and MCP, Is It Good Enough? and Projects to Try Next were added in the second pass.)
 - **The teach-me prompts have not been run** in Copilot, ChatGPT, Claude or Gemini.
