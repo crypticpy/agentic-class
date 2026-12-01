@@ -1,0 +1,800 @@
+{
+  "checkedOn": "2026-11-30",
+  "departments": [
+    {
+      "id": "public-works",
+      "label": "Public Works"
+    },
+    {
+      "id": "finance",
+      "label": "Finance & Budget"
+    },
+    {
+      "id": "hr",
+      "label": "Human Resources"
+    }
+  ],
+  "translations": [
+    {
+      "known": "Project Folder",
+      "becomes": "A real folder on your computer",
+      "note": "The tool reads and writes the files in it directly."
+    },
+    {
+      "known": "Standing instructions",
+      "becomes": "The house rules file",
+      "note": "A text file named AGENTS.md or CLAUDE.md that the tool reads every time."
+    },
+    {
+      "known": "Plan-Before-Build",
+      "becomes": "Plan mode",
+      "note": "A setting where the tool proposes and changes nothing."
+    },
+    {
+      "known": "The Trust Ladder and gates",
+      "becomes": "Permission settings",
+      "note": "You choose how much it may do without asking."
+    },
+    {
+      "known": "Saved Checklist",
+      "becomes": "A skill folder",
+      "note": "The same SKILL.md file, kept inside the project."
+    },
+    {
+      "known": "Save Point",
+      "becomes": "Undo, plus a copy of the folder",
+      "note": "Two ways back when a change makes things worse."
+    },
+    {
+      "known": "Specialist",
+      "becomes": "Subagent",
+      "note": "A helper that does one job separately and reports back."
+    },
+    {
+      "known": "Check the work",
+      "becomes": "Open it and test it yourself",
+      "note": "You check what it does. You do not read code."
+    }
+  ],
+  "coachPreamble": "Act as my coach, not my ghostwriter. I work in an office and I am not a programmer. I am learning to {goal}.\n\nA finished result looks like this:\n{done}\n\nStart by asking me what I already know and which agent tool I am using. Then take me through it one small step at a time. Before each step, tell me in one sentence why it matters. Wait for me to do the step and tell you what I saw. Give me a hint before you give me an answer. Use plain English and explain any technical word the first time you use it. Remind me once to work in a practice folder on my own computer, with made-up or public information only.\n\n{focus}",
+  "units": [
+    {
+      "id": "unit-0",
+      "number": 0,
+      "status": "live",
+      "shortLabel": "Start here",
+      "title": "Start Here",
+      "shiftNumber": null,
+      "summary": "What an agent tool is, which one to pick, and how to set it up so nothing you care about is at risk.",
+      "screens": [
+        {
+          "id": "what-changes",
+          "label": "0.1",
+          "shortLabel": "0.1 What Changes",
+          "title": "What Changes When AI Works in Your Files",
+          "kind": "concept",
+          "visual": "translations",
+          "minutes": 15,
+          "leaveWith": "A clear picture of how an agent tool differs from a chat, and proof that you already know most of it.",
+          "idea": [
+            "Everything so far happened in a chat window. You gave the AI a file, it gave you an answer, and you carried the result somewhere else.",
+            "An agent tool works differently. You point it at a folder on your computer. It reads the files there, creates new ones, changes them and runs them, and tells you what it did. Claude Code, Codex and Antigravity are three tools of this kind. They were made for programmers, and they are now usable by anyone who can describe what they want and check the result.",
+            "That makes bigger projects possible: a report page built from a data file, a small tool with several screens, a set of documents that stay consistent with each other. It also means the AI can change and delete real files. The habits in this section exist because of that.",
+            "You already have those habits. The table below shows each idea from the course and from Put AI to Work beside the name it goes by here.",
+            "This section is for your own computer and made-up or public information. Do not install these tools on a work computer, or point them at work files, unless your IT team has said yes."
+          ],
+          "brief": {
+            "goal": "Decide whether this section is for you now, and what you would build first.",
+            "done": [
+              "One sentence on a project that is too big for a chat window but small enough for a weekend.",
+              "A personal computer you are allowed to install software on.",
+              "A decision: start now, or come back later."
+            ],
+            "checkpoints": [
+              "Is the project something you could describe to a colleague in two minutes?",
+              "Can it be built entirely with made-up or public information?",
+              "Would you know a right result if you saw one?"
+            ],
+            "hints": [
+              "Good first projects: a one-page report from a data file, a simple tracker, a set of linked training pages.",
+              "If you have not built the starter app in Part 4, do that first. It is the gentlest version of this.",
+              "There is no hurry. Everything in Put AI to Work keeps working without these tools."
+            ]
+          },
+          "coachGoal": "decide whether I am ready to use an agent tool that works in a folder on my own computer",
+          "coachFocus": "Ask me what I want to build and help me shrink it to something I could finish in a weekend.",
+          "check": {
+            "title": "Is this safe to try?",
+            "steps": [
+              "Confirm the computer is your own, or that IT has approved the tool.",
+              "Confirm the project needs no real names, accounts or work files.",
+              "If either answer is no, stop here and stay with Put AI to Work."
+            ]
+          },
+          "departments": {
+            "public-works": "A one-page report of made-up service requests by type and month, built from a practice file.",
+            "finance": "A page that compares a made-up budget with made-up actuals and flags the largest gaps.",
+            "hr": "A small set of linked onboarding pages built from a sample first-week guide."
+          },
+          "buildsOn": [
+            {
+              "label": "Screen 1.2: Chat vs. Workflow vs. Agent",
+              "href": "/learn?part=1&screen=a-1-agents-explained"
+            },
+            {
+              "label": "Put AI to Work: Your Operating Plan",
+              "href": "/put-ai-to-work?screen=operating-plan"
+            }
+          ],
+          "capabilities": [],
+          "fallback": "",
+          "toolTopics": []
+        },
+        {
+          "id": "pick-and-setup",
+          "label": "0.2",
+          "shortLabel": "0.2 Pick & Set Up",
+          "title": "Pick One Tool and Set It Up Safely",
+          "minutes": 30,
+          "toolTopics": [
+            "plan-cost",
+            "first-session",
+            "data-note"
+          ],
+          "leaveWith": "One agent tool installed on your own computer, pointed at a practice folder, in its most cautious setting.",
+          "idea": [
+            "Pick one tool and stay with it for this whole section. The three work in much the same way, and what you learn in one carries to the others.",
+            "The simplest way to choose: use the one made by the company whose chat tool you already know. Claude Code if you use Claude, Codex if you use ChatGPT, Antigravity if you use Gemini. Cost may decide it for you. The panel below shows what each needs.",
+            "Each has a desktop app. You do not need the terminal version, whatever a tutorial tells you.",
+            "Before you open the tool, make a new, empty folder for practice and put one practice file in it. The agent works inside the folder you give it. Never point it at your Documents folder, your desktop or anything you could not afford to lose.",
+            "Then choose the most cautious permission setting, where it asks before every change. Your first request should change nothing at all."
+          ],
+          "worked": {
+            "intro": "Riley Park made a folder called booking-complaints-report, put the complaint log in a data folder inside it, and sent this as the very first message. It is safe to send in any of the three tools.",
+            "prompt": "Look around this folder and tell me what is here. Do not create, change or delete anything.\n\nThen answer three questions:\n1. What files can you see, and what is each one for?\n2. Which folder are you working in, and can you reach anything outside it?\n3. What would you need my permission for before doing it?\n\nKeep the answer short and use plain English.",
+            "practiceFileIds": [
+              "booking-complaint-log"
+            ]
+          },
+          "brief": {
+            "goal": "Install one tool, open it on a practice folder, and have a first conversation that changes nothing.",
+            "done": [
+              "One tool installed, signed in with a personal account.",
+              "A new practice folder with one practice file in it.",
+              "The most cautious permission setting chosen, and a first answer describing the folder."
+            ],
+            "checkpoints": [
+              "Is the folder new and separate from your real files?",
+              "Did the tool list only what you put there?",
+              "Do you know where the permission setting is?"
+            ],
+            "hints": [
+              "If the install asks for extra tools such as Git, you can say yes. They are safe, and some features need them.",
+              "If you get stuck installing, ask your ordinary chat AI. Paste the exact message you see.",
+              "Write down the plan you signed up for and how to cancel it."
+            ]
+          },
+          "coachGoal": "install one agent tool on my own computer and open it safely on a practice folder",
+          "coachFocus": "Before I install anything, ask me whose computer this is and what is in the folder I plan to use.",
+          "check": {
+            "title": "Did it stay in the folder?",
+            "steps": [
+              "Read its answer to question 2. It should name your practice folder.",
+              "Check that nothing in the folder changed: same files, same dates.",
+              "Find the permission setting and confirm it is on the most cautious option."
+            ]
+          },
+          "departments": {
+            "public-works": "Practice folder: a made-up service-request export and nothing else.",
+            "finance": "Practice folder: the sample operating budget file from the practice library.",
+            "hr": "Practice folder: the sample first-week guide. No real staff records, ever."
+          },
+          "fallback": "Not able to install software, or not ready to pay? Stay with the starter app in Part 4, which runs in the tool you already have.",
+          "buildsOn": [
+            {
+              "label": "Screen 1.1: Your Tool Setup & Data Safety",
+              "href": "/learn?part=1&screen=setup-safety"
+            },
+            {
+              "label": "Screen 3.1: The Trust Ladder",
+              "href": "/learn?part=3&screen=building-blocks"
+            }
+          ],
+          "capabilities": [],
+          "kind": "pattern"
+        }
+      ]
+    },
+    {
+      "id": "unit-1",
+      "number": 1,
+      "status": "live",
+      "shortLabel": "Your first project",
+      "title": "Your First Project",
+      "shiftNumber": null,
+      "summary": "House rules, a plan, small steps and a way back: one small project built properly.",
+      "screens": [
+        {
+          "id": "house-rules",
+          "label": "1.1",
+          "shortLabel": "1.1 House Rules",
+          "title": "Write the Project's House Rules",
+          "minutes": 25,
+          "toolTopics": [
+            "instructions-file"
+          ],
+          "skillSlug": "project-instructions-writer",
+          "leaveWith": "A one-page file the tool reads at the start of every session, so you never explain the project twice.",
+          "idea": [
+            "In Put AI to Work you gave your team a memory: standing instructions kept in a project space. Agent tools have the same thing. It is a plain text file in the project folder, and the tool reads it before it does anything.",
+            "The file has an odd name, AGENTS.md or CLAUDE.md, and nothing technical inside. It says what the project is, who it is for, what is in the folder, the rules, and how to check the work.",
+            "The most useful lines are the specific ones. \"Never change anything in the data folder.\" \"The total must be 47.\" A rule the tool could not possibly check is not doing any work.",
+            "Keep it to one page. When you correct the tool about the same thing a second time, add one sentence. That is the same habit as Screen 4.4, in a new place."
+          ],
+          "worked": {
+            "intro": "Riley answered five questions and got this file. It names the one file that must never change and gives four numbers the finished page has to match.",
+            "prompt": "Help me write the instructions file for this project. Do not create any other file.\n\nAsk me these five questions one at a time and wait for each answer:\n1. What is this project for, and who will use the result?\n2. What is in the folder now, and which files must never be changed?\n3. What does finished look like? I should name something that can be checked.\n4. What should you always ask me before doing?\n5. What has gone wrong before in work like this?\n\nThen write the file in plain English, under 300 words, with these headings: What this project is, Who it is for, What is in this folder, Rules, How to check the work, Ask me first.\n\nShow me the file and wait for my approval before you save it.",
+            "exampleId": "project-instructions-example",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Write the house rules file for your own project.",
+            "done": [
+              "A file under 300 words, saved in the top of your project folder.",
+              "At least one rule protecting your original files.",
+              "At least one check with a known answer."
+            ],
+            "checkpoints": [
+              "Could a new colleague understand the project from this file alone?",
+              "Is every rule something that could be checked?",
+              "Does a fresh session repeat the rules back correctly?"
+            ],
+            "hints": [
+              "Work out the known answer by hand before you start. For the practice log, use the answer key.",
+              "Leave out anything the tool can see for itself, such as a list of every file.",
+              "The panel below shows which file name your tool expects."
+            ]
+          },
+          "coachGoal": "write the short instructions file that an agent tool reads at the start of every session",
+          "coachFocus": "Push back on any rule that is too vague to check.",
+          "check": {
+            "title": "Start a fresh session",
+            "steps": [
+              "Close the session and start a new one in the same folder.",
+              "Ask only: \"What are the rules for this project?\"",
+              "If a rule is missing or changed, fix the file, not the answer."
+            ]
+          },
+          "departments": {
+            "public-works": "Rule: \"Count repeat reports of the same pothole as one request.\" Check: the total for one month you counted by hand.",
+            "finance": "Rule: \"Never round figures.\" Check: the budget total must equal the adopted figure.",
+            "hr": "Rule: \"Use only the handbook in this folder.\" Check: the first-week schedule has five days."
+          },
+          "buildsOn": [
+            {
+              "label": "Put AI to Work 4.2: Give the Team a Memory",
+              "href": "/put-ai-to-work?screen=team-memory"
+            },
+            {
+              "label": "Screen 1.3: Your Project Folder",
+              "href": "/learn?part=1&screen=a-2-copilot-notebooks"
+            }
+          ],
+          "capabilities": [],
+          "fallback": "",
+          "kind": "pattern"
+        },
+        {
+          "id": "plan-first",
+          "label": "1.2",
+          "shortLabel": "1.2 Plan First",
+          "title": "Plan Before It Builds",
+          "minutes": 25,
+          "toolTopics": [
+            "plan-mode"
+          ],
+          "skillSlug": "plan-before-build",
+          "leaveWith": "An approved plan, with your changes in it, before a single file exists.",
+          "idea": [
+            "An agent tool will start building the moment you ask. It is fast, and it will happily build the wrong thing.",
+            "Every one of these tools has a planning mode. In it, the tool reads the folder, proposes what it would do, and changes nothing until you approve. This is the Plan-Before-Build habit from Part 3, built into the tool.",
+            "Read a plan the way you read a contractor's quote. Look for work you did not ask for, for anything that touches files you wanted left alone, and for steps with no way of checking them.",
+            "Ask what it is unsure about. A plan with no open questions usually means the tool guessed. Two minutes spent marking up a plan saves an hour of undoing."
+          ],
+          "worked": {
+            "intro": "The first plan for Riley's report had seven steps. Three were wrong: a login page nobody asked for, a trend line the data cannot support, and a step that would have overwritten the original log.",
+            "prompt": "Read the instructions file in this folder. Then plan the work below. Do not create or change any file yet.\n\nThe work: a one-page complaint report built from the log in the data folder.\n\nShow me the plan as a numbered list. For each step, say what you will do and how I can check it.\n\nThen tell me:\n1. Anything in the plan that I did not ask for.\n2. Any step that changes or deletes an existing file.\n3. What you are unsure about.\n\nWait for my approval before you start.",
+            "exampleId": "build-plan-example",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Get a plan for your own project, mark it up, and approve it.",
+            "done": [
+              "A plan produced in planning mode, with nothing built.",
+              "At least one step removed or changed by you.",
+              "A way to check every remaining step."
+            ],
+            "checkpoints": [
+              "Did you find something you had not asked for?",
+              "Does any step touch your original files?",
+              "Did the tool tell you what it was unsure about?"
+            ],
+            "hints": [
+              "If the plan is longer than eight steps, ask for the smallest version that would still be useful.",
+              "Cross out anything with the words login, database or account. You do not need them yet.",
+              "Save the approved plan in the folder. You will check the result against it."
+            ]
+          },
+          "coachGoal": "get an agent tool to plan a project and review the plan before anything is built",
+          "coachFocus": "Ask me to find one thing in the plan I did not ask for before I approve it.",
+          "check": {
+            "title": "Read the plan like a quote",
+            "steps": [
+              "Mark every step you did not ask for.",
+              "Mark every step that changes an existing file.",
+              "Approve only when each remaining step has a check beside it."
+            ]
+          },
+          "departments": {
+            "public-works": "Watch for a map nobody asked for. A table by area may be all the superintendent needs.",
+            "finance": "Watch for a step that \"fixes\" figures. The plan should flag gaps, not close them.",
+            "hr": "Watch for a step that invents policy text. Every page should come from the guide in the folder."
+          },
+          "buildsOn": [
+            {
+              "label": "Screen 3.3: Plan-Before-Build",
+              "href": "/learn?part=3&screen=c-2-copilot-cowork"
+            },
+            {
+              "label": "Put AI to Work 3.2: Scope and Diagnose",
+              "href": "/put-ai-to-work?screen=scope-diagnose"
+            }
+          ],
+          "capabilities": [],
+          "fallback": "",
+          "kind": "pattern"
+        },
+        {
+          "id": "build-small",
+          "label": "1.3",
+          "shortLabel": "1.3 Small Pieces",
+          "title": "Build in Small Pieces",
+          "minutes": 35,
+          "toolTopics": [
+            "permissions"
+          ],
+          "leaveWith": "A first working version, built one approved step at a time, that you have opened and used yourself.",
+          "idea": [
+            "Now let it build. Ask for the first step of the plan only. When it finishes, open what it made and look. Then ask for the next step.",
+            "One step at a time feels slow and is not. When something goes wrong after one step, you know which step caused it. When something goes wrong after ten, you have a puzzle.",
+            "While it works, the tool will ask permission to create files, change them and run commands. This is the Trust Ladder from Part 3 as a setting. Read each request before you say yes. If you do not understand one, ask what it does and why.",
+            "After a few sessions you may move up one level, so that it edits files without asking and still asks before running commands. Never choose the level that removes every limit. The names differ by tool, and the panel below lists them."
+          ],
+          "worked": {
+            "intro": "Riley sent this after approving the plan. The report took five short steps, with a look at the page after each one.",
+            "prompt": "Start the approved plan. Do step 1 only, then stop.\n\nWhen you stop, tell me:\n1. What you created or changed, as a list of files.\n2. How I can see the result myself, in plain steps.\n3. Anything that did not go as planned.\n\nDo not start step 2 until I say so. Do not create any file that is not in the plan without asking first.",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Build the first working version of your own project, one step at a time.",
+            "done": [
+              "Every step of your plan done and looked at by you.",
+              "A result you opened yourself, outside the tool.",
+              "A note of each time the tool did something you did not expect."
+            ],
+            "checkpoints": [
+              "Did you look at the result after every step, or only at the end?",
+              "Did you read the permission requests before approving them?",
+              "Are your original files unchanged?"
+            ],
+            "hints": [
+              "To open a page it built, find the file in your folder and double-click it.",
+              "If the tool says \"done\" and you see nothing, ask: \"Where is it, and how do I open it?\"",
+              "If it starts doing more than one step, stop it and say so. Then add a rule to your house rules file."
+            ]
+          },
+          "coachGoal": "have an agent tool build a small project one step at a time while I check each step",
+          "coachFocus": "When I say a step is done, ask me what I saw when I opened the result myself.",
+          "check": {
+            "title": "Open it yourself",
+            "steps": [
+              "After each step, open the result from the folder, outside the tool.",
+              "Compare what you see with what the tool said it did.",
+              "Check the original data file has the same date and size as before."
+            ]
+          },
+          "departments": {
+            "public-works": "Step by step: read the export, count by type, count by month, build the page, add the note on what was cleaned.",
+            "finance": "Step by step: read both files, match the lines, calculate each gap, build the page, flag the largest five.",
+            "hr": "Step by step: read the guide, outline the pages, build the first page, then the rest, then the links between them."
+          },
+          "buildsOn": [
+            {
+              "label": "Screen 3.1: The Trust Ladder",
+              "href": "/learn?part=3&screen=building-blocks"
+            },
+            {
+              "label": "Put AI to Work 2.3: Let the Tool Run the Chain",
+              "href": "/put-ai-to-work?screen=tool-runs-chain"
+            }
+          ],
+          "capabilities": [],
+          "fallback": "",
+          "kind": "pattern"
+        },
+        {
+          "id": "undo-save",
+          "label": "1.4",
+          "shortLabel": "1.4 Undo & Save",
+          "title": "Undo and Save Points",
+          "minutes": 20,
+          "toolTopics": [
+            "undo"
+          ],
+          "leaveWith": "Two ways back when something breaks: the tool's own undo, and a copy you made yourself.",
+          "idea": [
+            "Sooner or later a change will make things worse. The page that worked will stop working, or a file will be gone. This is normal, and it is the reason to have a way back before you need one.",
+            "Each tool has its own undo. It takes the files back to how they were before a recent request. Try it once on purpose, on something that does not matter, so you know how it behaves.",
+            "The tool's undo has limits, and they differ by tool. Some cannot undo what a command did. Some need an extra program called Git. So keep a second way back that depends on nothing: a copy of the whole folder.",
+            "When the project works, copy the folder and add a version number to the name. It takes ten seconds and it always works. Part 4 called this a Save Point."
+          ],
+          "worked": {
+            "intro": "Riley asked for a colour change that also broke the month filter. This is the message Riley sent before deciding whether to undo.",
+            "prompt": "The last change made something worse. Before you fix anything, tell me:\n\n1. Which files did your last change touch?\n2. What did each one look like before, in one line?\n3. Can you put them back exactly as they were, and how?\n4. Is there anything you did in the last request that cannot be undone?\n\nDo not make any further change until I answer.",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Practice going back, both ways, before you need to.",
+            "done": [
+              "One change made and undone on purpose with the tool's own undo.",
+              "A copy of the working folder with a version number in its name.",
+              "A line in your notes on what your tool's undo does not cover."
+            ],
+            "checkpoints": [
+              "After the undo, did you open the result to confirm it was back?",
+              "Is the copy outside the project folder, so the tool cannot change it?",
+              "Do you know what your tool cannot undo?"
+            ],
+            "hints": [
+              "A safe change to practice on: ask it to change a heading, then undo.",
+              "Name copies so they sort in order: report-v1, report-v2.",
+              "If the tool offers to set up Git, you can say yes. Then ask it to explain, in two sentences, what that gives you."
+            ]
+          },
+          "coachGoal": "learn how to undo an agent tool's changes and keep my own save points",
+          "coachFocus": "Ask me what my tool's undo does not cover, and make me find out if I do not know.",
+          "check": {
+            "title": "Prove you can get back",
+            "steps": [
+              "Make a small change, undo it, and open the result to confirm.",
+              "Open your saved copy and confirm it works by itself.",
+              "Delete nothing until the newer version has passed its checks."
+            ]
+          },
+          "departments": {
+            "public-works": "Save a copy before asking for a new chart. Charts are where layouts break.",
+            "finance": "Save a copy before any change to how gaps are calculated. Keep the last version whose totals you checked.",
+            "hr": "Save a copy before reordering pages. Links between pages break easily."
+          },
+          "buildsOn": [
+            {
+              "label": "Screen 4.8: Save Points & Undo",
+              "href": "/learn?part=4&screen=d-4-git-checkpoints"
+            }
+          ],
+          "capabilities": [],
+          "fallback": "",
+          "kind": "pattern"
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "number": 2,
+      "status": "live",
+      "shortLabel": "Bigger work",
+      "title": "Bigger Work",
+      "shiftNumber": null,
+      "summary": "Bring your saved checklists, use a helper, and check a build the way a manager would.",
+      "screens": [
+        {
+          "id": "bring-skills",
+          "label": "2.1",
+          "shortLabel": "2.1 Bring Your Skills",
+          "title": "Bring Your Saved Checklists",
+          "minutes": 20,
+          "toolTopics": [
+            "skills-folder"
+          ],
+          "skillSlug": "project-instructions-writer",
+          "leaveWith": "One starter skill from this site working inside your project folder.",
+          "idea": [
+            "Every starter skill on this site is a file called SKILL.md. In a chat tool you pasted it in or uploaded it. Agent tools read the same file, in the same format, from a folder inside your project.",
+            "That means nothing you built is wasted. Your data-cleanup checklist, your review routine and any skill you packaged in Part 3 can be dropped into the project and used by name.",
+            "The tool reads only each skill's short description until it needs one. So you can keep several in the folder without slowing anything down.",
+            "Start with one. Put it in, ask the tool which skills it can see, and use it on a real step of your project."
+          ],
+          "worked": {
+            "intro": "Riley downloaded the Agent Build Reviewer skill from the Starter Skills page and sent this.",
+            "prompt": "I have downloaded a skill file called SKILL.md. It is in my Downloads folder.\n\n1. Tell me where skills belong in this project, and ask before you create any folder.\n2. Once I agree, copy the file there. Do not change its contents.\n3. List the skills you can now see in this project, with one line on what each is for.\n\nDo not run the skill yet.",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Add one skill to your own project and use it once.",
+            "done": [
+              "One SKILL.md in the right folder for your tool.",
+              "The tool listing that skill by name.",
+              "One real step of your project done with it."
+            ],
+            "checkpoints": [
+              "Is the skill's folder named exactly as the skill is?",
+              "Did the tool find it without being told where it was?",
+              "Did the result follow the skill's steps?"
+            ],
+            "hints": [
+              "Good first choices: Agent Build Reviewer, Plan-Before-Build, or your own cleanup checklist.",
+              "The folder name and the name inside the file must match exactly.",
+              "The same folder of skills works in more than one tool. The panel below shows where each looks."
+            ]
+          },
+          "coachGoal": "add a saved checklist to an agent tool project and use it",
+          "coachFocus": "Ask me which checklist I use most often, and start with that one.",
+          "check": {
+            "title": "Did it follow the checklist?",
+            "steps": [
+              "Ask the tool which skills it can see.",
+              "Use the skill, then compare the result with the steps written in the file.",
+              "If it skipped a step, say which one and ask it to run again."
+            ]
+          },
+          "departments": {
+            "public-works": "Bring the Ticket Anomaly Analyzer for the request counts.",
+            "finance": "Bring the Spreadsheet Reconciler for matching budget and actuals.",
+            "hr": "Bring the Training SOP Packager for the onboarding pages."
+          },
+          "buildsOn": [
+            {
+              "label": "Screen 3.4: Package a Reusable SKILL.md",
+              "href": "/learn?part=3&screen=c-3-build-skill-md"
+            },
+            {
+              "label": "Put AI to Work 2.2: Build Your First Chain",
+              "href": "/put-ai-to-work?screen=first-chain"
+            }
+          ],
+          "capabilities": [],
+          "fallback": "",
+          "kind": "pattern"
+        },
+        {
+          "id": "helpers",
+          "label": "2.2",
+          "shortLabel": "2.2 Helpers",
+          "title": "Helpers and Side-by-Side Work",
+          "minutes": 25,
+          "toolTopics": [
+            "helpers"
+          ],
+          "leaveWith": "One job handed to a helper that reports back, and a clear sense of when a helper is worth it.",
+          "idea": [
+            "In Put AI to Work you ran a small team and, later, several pieces of work at once. Agent tools do both inside one project. The main agent can hand a job to a helper, usually called a subagent, which does it separately and reports back.",
+            "Helpers are useful for two things. One is looking: reading a large folder or checking many files, so that the main conversation stays clear. The other is a second opinion: a helper that did not write the work is better placed to check it.",
+            "A helper knows only what it is told. It does not see your conversation. So the brief matters as much as it did on Screen 1.1 of Put AI to Work: the job, the sources, the limits and what to send back.",
+            "More helpers is not better. Each one uses your plan's allowance, and you still have to read what comes back. Use one when you can name the job. Leave the features that run many agents at once until this feels easy."
+          ],
+          "worked": {
+            "intro": "Riley asked for one helper to check the finished page against the log, separately from the agent that built it.",
+            "prompt": "Use one helper (a subagent) for this job, and tell me when it starts and when it finishes.\n\nThe helper's job: check report.html against the complaint log in the data folder. It must not change any file.\n\nIt should report:\n1. The total number of complaints it counts in the log, counting each complaint once.\n2. The count for each category, with the two spellings of double booking merged.\n3. Any number on the page that does not match its own count.\n\nGive the helper only this brief and the two files. Then show me its report word for word before you add any comment of your own.",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Hand one job in your own project to a helper and read its report.",
+            "done": [
+              "A written brief for the helper: job, sources, limits, what to report.",
+              "The helper's report, shown to you unedited.",
+              "One fact from the report checked by you."
+            ],
+            "checkpoints": [
+              "Did the helper change anything? It should not have.",
+              "Could the helper have done the job from the brief alone?",
+              "Was a helper worth it here, or would one request have done?"
+            ],
+            "hints": [
+              "Checking is the best first job for a helper.",
+              "Ask for the report word for word. A summary of a report can hide what it found.",
+              "If your plan's allowance runs low, drop the helper before you drop the checks."
+            ]
+          },
+          "coachGoal": "hand one job to a helper agent and judge whether it was worth using",
+          "coachFocus": "Ask me to write the helper's brief myself before you suggest any wording.",
+          "check": {
+            "title": "Does the helper's report hold up?",
+            "steps": [
+              "Pick one number from the report and count it yourself.",
+              "On the practice log, the helper should count 47 complaints and 9 double bookings.",
+              "If the helper and the page disagree, find out which is right before changing anything."
+            ]
+          },
+          "departments": {
+            "public-works": "A helper recounts open requests from the export and compares them with the page.",
+            "finance": "A helper recalculates the five largest gaps and compares them with the page.",
+            "hr": "A helper checks every link between the onboarding pages and lists any that fail."
+          },
+          "fallback": "If you cannot tell whether a helper ran, ask the tool to say when one starts and finishes. If your tool or plan has none, open a second session in the same folder and give it the same brief.",
+          "buildsOn": [
+            {
+              "label": "Put AI to Work 4.1: Design Your Team",
+              "href": "/put-ai-to-work?screen=design-team"
+            },
+            {
+              "label": "Put AI to Work 5.2: Running Work Side by Side",
+              "href": "/put-ai-to-work?screen=side-by-side"
+            }
+          ],
+          "capabilities": [],
+          "kind": "pattern"
+        },
+        {
+          "id": "check-the-build",
+          "label": "2.3",
+          "shortLabel": "2.3 Check the Build",
+          "title": "Check It Like a Manager",
+          "minutes": 30,
+          "skillSlug": "agent-build-reviewer",
+          "leaveWith": "A three-test routine for deciding whether something an agent built is good enough, without reading any code.",
+          "idea": [
+            "You cannot read the code, and you do not need to. You can check what the thing does, which is what matters to the person who will use it.",
+            "Use three tests. First, a known answer: a number on the screen that you can count by hand or find in an answer key. Second, an awkward input: do what a real person would do, such as leaving a box empty or choosing a filter with no results. Third, a fresh start: close everything and open it again from the folder.",
+            "Then ask the tool to list every file it created, changed or deleted, and compare that with the plan. Things that were not asked for are as important as things that are missing.",
+            "Sort what you find. A wrong result gets fixed now. Something that has happened before becomes a rule in the house rules file. A difference in looks can usually be left."
+          ],
+          "worked": {
+            "intro": "Riley's first version showed the right total and two wrong category counts. Only the check of one category against the answer key found it.",
+            "prompt": "Review what you built in this session. Do not change any file.\n\n1. List every file you created, changed or deleted, with one line on why.\n2. Compare the result with the approved plan and with the instructions file. List anything not done, anything done that was not asked for, and any rule not followed.\n3. Give me three tests I can run myself: one with a known answer, one with an awkward input, and one fresh start. Tell me exactly what to do and what I should see.\n\nI will run the tests and tell you what I saw. Do not tell me the result of a test you have not run.",
+            "exampleId": "build-review-example",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Run the three tests on your own project and sort what you find.",
+            "done": [
+              "Three tests run by you, with what you saw written down.",
+              "A list of files changed, compared with your plan.",
+              "Each finding sorted: fix now, add a rule, or leave."
+            ],
+            "checkpoints": [
+              "Did you check a part as well as the total?",
+              "Did you do something awkward on purpose?",
+              "Did you find anything you had not asked for?"
+            ],
+            "hints": [
+              "Decide the known answer before you look at the screen.",
+              "If a fix is needed, ask for one fix at a time and test again after each.",
+              "Save a copy of the folder once all three tests pass."
+            ]
+          },
+          "coachGoal": "check something an agent tool built for me without reading the code",
+          "coachFocus": "Do not tell me whether it works. Ask me what I saw when I ran each test.",
+          "check": {
+            "title": "Three tests, run by you",
+            "steps": [
+              "A known answer: on the practice report, 47 in total, 16 for availability and 9 for double booking.",
+              "An awkward input: choose a filter that has no results and see what the page says.",
+              "A fresh start: close everything, open the file again, and confirm it still works."
+            ]
+          },
+          "departments": {
+            "public-works": "Known answer: requests for one area in one month, counted by hand from the export.",
+            "finance": "Known answer: one department's gap, calculated by hand from budget and actual.",
+            "hr": "Known answer: the number of pages and the first task on day one, taken from the guide."
+          },
+          "buildsOn": [
+            {
+              "label": "Put AI to Work 4.3: Reviewing Instead of Doing",
+              "href": "/put-ai-to-work?screen=review-not-do"
+            },
+            {
+              "label": "Screen 4.11: Fix Errors Step by Step",
+              "href": "/learn?part=4&screen=d-7-debugging-ai"
+            }
+          ],
+          "capabilities": [],
+          "fallback": "",
+          "toolTopics": [],
+          "kind": "pattern"
+        }
+      ]
+    },
+    {
+      "id": "capstone",
+      "number": 3,
+      "status": "live",
+      "shortLabel": "Finish",
+      "title": "Finish and Hand Over",
+      "shiftNumber": null,
+      "summary": "Finish one project and write the note that lets someone else pick it up.",
+      "screens": [
+        {
+          "id": "finish-hand-over",
+          "label": "Finish",
+          "shortLabel": "Finish & Hand Over",
+          "title": "Finish One Project and Hand It Over",
+          "kind": "capstone",
+          "minutes": 40,
+          "leaveWith": "One finished project in a folder, with a short note that lets someone else, or you in six months, pick it up.",
+          "idea": [
+            "Finish one thing. A small project that works, that you have checked and can explain, is worth more than a large one that is nearly done.",
+            "A finished project has four parts: the result, the house rules file, a saved copy, and a hand-over note. The note says what the project does, how to open it, what was checked and how, and what it does not do.",
+            "Write the limits down honestly. Say that it uses made-up data, that it was built with an AI tool, and that you have not checked it for use with real information. If it is ever to be used at work, that is a conversation with your IT team, and this note is what you bring.",
+            "From here you are no longer following steps. You know how to brief, plan, build in pieces, check and go back. The field guide that follows explains the bigger ideas, such as agent fleets and the tools built around them, and leaves the building to you."
+          ],
+          "worked": {
+            "intro": "Riley asked the tool to draft the hand-over note from what was in the folder, then corrected it by hand.",
+            "prompt": "Help me write a hand-over note for this project. Save it as README.md in this folder after I approve it.\n\nUse only what is in this folder and what I tell you. Write it in plain English, under 250 words, with these headings:\n1. What this is, and who it is for.\n2. How to open it.\n3. What is in the folder.\n4. What was checked, and how. Ask me for this. Do not fill it in yourself.\n5. What it does not do, and its limits.\n6. How to change it safely.\n\nUnder limits, include: built with an AI agent tool, uses made-up practice data, and not reviewed for use with real information.\n\nShow me the draft and wait.",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Finish your own project and write its hand-over note.",
+            "done": [
+              "A working result that passed your three tests.",
+              "A saved copy of the folder with a version number.",
+              "A hand-over note under 250 words, with the limits stated plainly."
+            ],
+            "checkpoints": [
+              "Could a colleague open and use it from the note alone?",
+              "Is the \"what was checked\" section in your words, from tests you ran?",
+              "Does the note say what the project does not do?"
+            ],
+            "hints": [
+              "Ask a colleague or friend to open it using only the note. Watch where they get stuck.",
+              "Resist adding one more feature. Write it under \"ideas for later\" instead.",
+              "Add the project to your operating plan from Put AI to Work."
+            ]
+          },
+          "coachGoal": "finish a small project built with an agent tool and write a clear hand-over note",
+          "coachFocus": "Ask me what I actually tested, and do not let me claim more than I checked.",
+          "check": {
+            "title": "Can someone else open it?",
+            "steps": [
+              "Give the folder and the note to one other person, or open it on a second device.",
+              "Watch without helping. Note where they hesitate.",
+              "Fix the note, not the person."
+            ]
+          },
+          "departments": {
+            "public-works": "Hand over the request report with a note on how the counts were checked against the export.",
+            "finance": "Hand over the budget comparison with a note that all figures are made up.",
+            "hr": "Hand over the onboarding pages with a note on which guide they were built from."
+          },
+          "buildsOn": [
+            {
+              "label": "Put AI to Work: Your Operating Plan",
+              "href": "/put-ai-to-work?screen=operating-plan"
+            },
+            {
+              "label": "Screen 4.12: Practice Hosting",
+              "href": "/learn?part=4&screen=d-8-deploy-vercel"
+            }
+          ],
+          "capabilities": [],
+          "fallback": "",
+          "toolTopics": []
+        }
+      ]
+    }
+  ]
+}

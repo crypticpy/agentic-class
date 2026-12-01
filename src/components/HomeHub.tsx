@@ -10,6 +10,7 @@ import {
   Check,
   Code2,
   FileSpreadsheet,
+  FolderCog,
   GraduationCap,
   Hammer,
   Layers,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 import { COURSE_LESSON_TOTAL, isCourseScreenDone, COURSE_PARTS } from "@data/course-outline";
 import { WORK_ROUTE, WORK_SCREEN_TOTAL } from "@data/put-ai-to-work";
+import { BRIDGE_ROUTE, BRIDGE_SCREEN_TOTAL } from "@data/build-bigger-projects";
 import type { PortalData } from "@/lib/portalData";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
@@ -306,6 +308,30 @@ export function HomeHub({ data }: HomeHubProps) {
                   className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 >
                   <span>Open Put AI to Work</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              <div className="editorial-card mt-4 flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                    <FolderCog className="h-3.5 w-3.5" />
+                    <span>On Your Own Computer · {BRIDGE_SCREEN_TOTAL} Screens</span>
+                  </p>
+                  <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                    Build Bigger Projects
+                  </h3>
+                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    Ready for more than a chat window? Take the same habits
+                    into Claude Code, Codex or Antigravity, where AI works
+                    directly in a folder of files, using made-up data.
+                  </p>
+                </div>
+                <Link
+                  href={BRIDGE_ROUTE}
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <span>Open Build Bigger Projects</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>

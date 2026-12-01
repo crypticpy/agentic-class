@@ -489,39 +489,53 @@ for (const res of resourcesJson.resources) {
   }
 }
 
-// 4c. Put AI to Work (data/put-ai-to-work.json)
-const workJson = JSON.parse(
-  fs.readFileSync(path.join(root, "data", "put-ai-to-work.json"), "utf8")
-);
-const workDeptIds = new Set(workJson.departments.map((d) => d.id));
-const workUnitIds = new Set(workJson.units.map((u) => u.id));
-const workScreenIds = new Set();
+// 4c. Guided sections: Put AI to Work and Build Bigger Projects
 const courseOutlineSrc = fs.readFileSync(
   path.join(root, "data", "course-outline.ts"),
   "utf8"
 );
+const agentToolMap = JSON.parse(
+  fs.readFileSync(path.join(root, "data", "agent-tool-map.json"), "utf8")
+);
+const agentToolIds = agentToolMap.tools.map((t) => t.id);
+for (const [topicId, topic] of Object.entries(agentToolMap.topics)) {
+  for (const toolId of agentToolIds) {
+    const entry = topic.tools?.[toolId];
+    if (!entry?.name || !entry?.how || !entry?.sourceUrl || typeof entry.verified !== "boolean") {
+      errors.push(`Agent tool map: ${topicId} is incomplete for ${toolId}`);
+    }
+  }
+}
+const sectionScreenIds = {};
+function validateSection(sectionName, fileName, routeKey) {
+const workJson = JSON.parse(
+  fs.readFileSync(path.join(root, "data", fileName), "utf8")
+);
+const workDeptIds = new Set(workJson.departments.map((d) => d.id));
+const workUnitIds = new Set(workJson.units.map((u) => u.id));
+const workScreenIds = new Set();
 let workScreenCount = 0;
-for (const shift of workJson.shifts) {
+for (const shift of workJson.shifts ?? []) {
   if (!workUnitIds.has(shift.unitId)) {
-    errors.push(`Put AI to Work: shift ${shift.number} points to missing unit ${shift.unitId}`);
+    errors.push(`${sectionName}: shift ${shift.number} points to missing unit ${shift.unitId}`);
   }
 }
 for (const unit of workJson.units) {
   if (!["live", "coming"].includes(unit.status)) {
-    errors.push(`Put AI to Work: ${unit.id} has a bad status`);
+    errors.push(`${sectionName}: ${unit.id} has a bad status`);
   }
   if (unit.status === "coming") {
     if (!Array.isArray(unit.comingScreens) || unit.comingScreens.length < 1) {
-      errors.push(`Put AI to Work: coming unit ${unit.id} needs comingScreens`);
+      errors.push(`${sectionName}: coming unit ${unit.id} needs comingScreens`);
     }
     continue;
   }
   if (!Array.isArray(unit.screens) || unit.screens.length < 1) {
-    errors.push(`Put AI to Work: live unit ${unit.id} has no screens`);
+    errors.push(`${sectionName}: live unit ${unit.id} has no screens`);
     continue;
   }
   for (const screen of unit.screens) {
-    const where = `Put AI to Work ${screen.label} (${screen.id})`;
+    const where = `${sectionName} ${screen.label} (${screen.id})`;
     workScreenCount += 1;
     if (workScreenIds.has(screen.id)) errors.push(`${where}: duplicate screen id`);
     workScreenIds.add(screen.id);
@@ -572,7 +586,22 @@ for (const unit of workJson.units) {
     if ((screen.capabilities ?? []).some((c) => gated.includes(c)) && !screen.fallback) {
       errors.push(`${where}: needs a "fallback" for accounts without the feature`);
     }
+    for (const topicId of screen.toolTopics ?? []) {
+      if (!agentToolMap.topics[topicId]) {
+        errors.push(`${where}: unknown agent tool topic ${topicId}`);
+      }
+    }
+    if (screen.visual === "translations" && !(workJson.translations?.length >= 3)) {
+      errors.push(`${where}: the translations visual needs at least 3 rows`);
+    }
     for (const link of screen.buildsOn ?? []) {
+      const sectionLink = link.href.match(/^\/(put-ai-to-work|build-bigger-projects)\?screen=([a-z0-9-]+)$/);
+      if (sectionLink) {
+        if (!sectionScreenIds[sectionLink[1]]?.has(sectionLink[2])) {
+          errors.push(`${where}: "builds on" link points to missing screen ${link.href}`);
+        }
+        continue;
+      }
       const courseScreen = link.href.match(/^\/learn\?part=\d&screen=([a-z0-9-]+)$/);
       const recipeLink = link.href.match(/^\/projects\?recipe=([a-z0-9-]+)$/);
       if (courseScreen) {
@@ -591,9 +620,14 @@ for (const unit of workJson.units) {
 }
 for (const token of ["{goal}", "{done}", "{focus}"]) {
   if (!workJson.coachPreamble?.includes(token)) {
-    errors.push(`Put AI to Work: coachPreamble is missing ${token}`);
+    errors.push(`${sectionName}: coachPreamble is missing ${token}`);
   }
 }
+sectionScreenIds[routeKey] = workScreenIds;
+return workScreenCount;
+}
+const workScreenCount = validateSection("Put AI to Work", "put-ai-to-work.json", "put-ai-to-work");
+const bridgeScreenCount = validateSection("Build Bigger Projects", "build-bigger-projects.json", "build-bigger-projects");
 
 // 5. Validate editorial images
 const editorialImages = [
@@ -623,5 +657,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Put AI to Work screens, and ${editorialImages.length} editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Put AI to Work screens, ${bridgeScreenCount} Build Bigger Projects screens, and ${editorialImages.length} editorial visuals.`
 );

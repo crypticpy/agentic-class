@@ -1,0 +1,772 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  Check,
+  ClipboardCheck,
+  Copy,
+  Download,
+  Eye,
+  Lightbulb,
+  MessagesSquare,
+  PencilRuler,
+  Target,
+  Wrench,
+} from "lucide-react";
+import type { GuidedSection, SectionScreen } from "@/lib/guidedSection";
+import type { PortalData } from "@/lib/portalData";
+import type { PracticeFile } from "@/lib/types";
+import { copyText } from "@/lib/clipboard";
+import { onTabListKeyDown } from "@/lib/tabKeys";
+import { useLearningProgress } from "@/lib/useLearningProgress";
+import { SiteFrame } from "./SiteFrame";
+import { PlatformHelp } from "./PlatformHelp";
+import { AgentToolHelp } from "./AgentToolHelp";
+import { ExamplePanel, PracticeFileLinks } from "./learning-extras";
+
+interface GuidedSectionPlayerProps {
+  section: GuidedSection;
+  data: PortalData;
+}
+
+/** Shared page for Put AI to Work and Build Bigger Projects. */
+export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps) {
+  const { state, hydrated, setPlatform, setAgentTool, toggleAppStep } =
+    useLearningProgress();
+  const ALL_SCREENS = section.screens;
+  const [activeScreenId, setActiveScreenId] = useState(ALL_SCREENS[0].id);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const didMountRef = useRef(false);
+
+  // Open the screen named in the link, or resume at the first unfinished screen.
+  useEffect(() => {
+    if (!hydrated) return;
+    const wanted = new URLSearchParams(window.location.search).get("screen");
+    if (wanted && ALL_SCREENS.some((s) => s.id === wanted)) {
+      setActiveScreenId(wanted);
+      return;
+    }
+    const firstUnfinished = ALL_SCREENS.find(
+      (s) => !state.completedAppSteps.includes(section.progressKey(s.id))
+    );
+    if (firstUnfinished && section.countDone(state.completedAppSteps) > 0) {
+      setActiveScreenId(firstUnfinished.id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated]);
+
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [activeScreenId]);
+
+  const skillMap = useMemo(
+    () => new Map(data.skills.map((s) => [s.slug, s])),
+    [data.skills]
+  );
+  const practiceMap = useMemo(
+    () => new Map(data.practiceFiles.map((f) => [f.id, f])),
+    [data.practiceFiles]
+  );
+  const exampleMap = useMemo(
+    () => new Map(data.examples.map((e) => [e.id, e])),
+    [data.examples]
+  );
+
+  const activeIndex = Math.max(
+    0,
+    ALL_SCREENS.findIndex((s) => s.id === activeScreenId)
+  );
+  const screen = ALL_SCREENS[activeIndex];
+  const unit = section.unitForScreen(screen.id);
+  const prevScreen = activeIndex > 0 ? ALL_SCREENS[activeIndex - 1] : null;
+  const nextScreen =
+    activeIndex < ALL_SCREENS.length - 1
+      ? ALL_SCREENS[activeIndex + 1]
+      : null;
+
+  const isDone = (s: SectionScreen) =>
+    state.completedAppSteps.includes(section.progressKey(s.id));
+  const doneCount = section.countDone(state.completedAppSteps);
+  const screenDone = isDone(screen);
+
+  function selectScreen(id: string) {
+    setActiveScreenId(id);
+    const url = new URL(window.location.href);
+    url.searchParams.set("screen", id);
+    window.history.replaceState({}, "", url.toString());
+  }
+
+  async function copy(key: string, text: string) {
+    if (await copyText(text)) {
+      setCopiedKey(key);
+      window.setTimeout(
+        () => setCopiedKey((current) => (current === key ? null : current)),
+        2000
+      );
+    }
+  }
+
+  const skill = screen.skillSlug ? skillMap.get(screen.skillSlug) : undefined;
+  const example = screen.worked?.exampleId
+    ? exampleMap.get(screen.worked.exampleId)
+    : undefined;
+  const practiceFiles = (screen.worked?.practiceFileIds ?? [])
+    .map((id) => practiceMap.get(id))
+    .filter((f): f is PracticeFile => Boolean(f));
+  const coachPrompt = section.buildCoachPrompt(screen);
+  const isFirstScreen = activeIndex === 0;
+
+  return (
+    <SiteFrame
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: section.title, href: section.route },
+        { label: unit.shortLabel },
+        { label: screen.shortLabel },
+      ]}
+      progressState={state}
+      hydrated={hydrated}
+      hideProgressBar
+    >
+      {() => (
+        <div>
+          {/* Top rail: title, progress, units, screens */}
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+            <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+                    {section.eyebrow}
+                  </p>
+                  <h1 className="mt-0.5 font-editorial text-xl font-semibold text-[var(--ink-primary)] sm:text-2xl">
+                    {section.title}
+                  </h1>
+                </div>
+                <p className="text-xs font-semibold text-[var(--ink-secondary)]">
+                  {hydrated ? doneCount : 0} of {section.screenTotal} screens
+                  marked done
+                </p>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Units"
+                onKeyDown={onTabListKeyDown}
+                className="mt-3 flex flex-wrap gap-1.5"
+              >
+                {section.liveUnits.map((u) => {
+                  const selected = u.id === unit.id;
+                  const screens = u.screens ?? [];
+                  const done = screens.filter(isDone).length;
+                  return (
+                    <button
+                      key={u.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => selectScreen(screens[0].id)}
+                      className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        selected
+                          ? "border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white"
+                          : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      {u.shiftNumber && section.unitWord
+                        ? `${section.unitWord} ${u.shiftNumber} · `
+                        : ""}
+                      {u.shortLabel}
+                      {hydrated && screens.length > 1 && (
+                        <span className="ml-1.5 opacity-80">
+                          {done}/{screens.length}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {(unit.screens ?? []).length > 1 && (
+                <nav
+                  aria-label={`Screens in ${unit.title}`}
+                  className="mt-2.5 flex flex-wrap gap-1.5"
+                >
+                  {(unit.screens ?? []).map((s) => {
+                    const selected = s.id === screen.id;
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        aria-current={selected ? "page" : undefined}
+                        onClick={() => selectScreen(s.id)}
+                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                          selected
+                            ? "border-[var(--accent-terracotta)] bg-[var(--bg-warm-tint)] text-[var(--ink-primary)]"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]"
+                        }`}
+                      >
+                        {hydrated && isDone(s) && (
+                          <Check className="h-3 w-3 text-[var(--safety-green-ink)]" />
+                        )}
+                        <span>{s.shortLabel}</span>
+                      </button>
+                    );
+                  })}
+                </nav>
+              )}
+            </div>
+          </div>
+
+          <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+            {isFirstScreen && <Welcome section={section} />}
+
+            {/* Screen header */}
+            <header>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+                {screen.kind === "capstone"
+                  ? "Final project"
+                  : `Screen ${screen.label}`}{" "}
+                · about {screen.minutes} minutes
+              </p>
+              <h2 className="mt-1 font-editorial text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
+                {screen.title}
+              </h2>
+              <p className="mt-3 flex items-start gap-2 rounded-xl bg-[var(--bg-sage-tint)] px-4 py-3 text-sm text-[var(--ink-primary)]">
+                <Target className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal)]" />
+                <span>
+                  <strong className="font-semibold">You leave with:</strong>{" "}
+                  {screen.leaveWith}
+                </span>
+              </p>
+            </header>
+
+            {/* 1. The idea */}
+            <Section icon={<Lightbulb className="h-4 w-4" />} title="The idea">
+              <div className="space-y-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+                {screen.idea.map((paragraph) => (
+                  <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+                ))}
+              </div>
+              {screen.visual === "shifts" && <ShiftsLadder section={section} />}
+              {screen.visual === "phases" && <PhasesStrip section={section} />}
+              {screen.visual === "translations" && (
+                <TranslationsTable section={section} />
+              )}
+            </Section>
+
+            {/* 2. Watch it once */}
+            {screen.worked && (
+              <Section icon={<Eye className="h-4 w-4" />} title={section.workedTitle}>
+                <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {screen.worked.intro}
+                </p>
+                <PracticeFileLinks
+                  files={practiceFiles}
+                  className="mt-3"
+                  label="Practice files for this example (made up, safe to use anywhere):"
+                />
+                <PromptBox
+                  className="mt-4"
+                  label={section.workedPromptLabel}
+                  text={screen.worked.prompt}
+                  copied={copiedKey === "worked"}
+                  onCopy={() => copy("worked", screen.worked!.prompt)}
+                />
+                {example && (
+                  <details className="group mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+                    <summary className="cursor-pointer text-sm font-semibold text-[var(--accent-teal-dark)]">
+                      See the finished example
+                    </summary>
+                    <div className="mt-3">
+                      <ExamplePanel example={example} />
+                    </div>
+                  </details>
+                )}
+              </Section>
+            )}
+
+            {/* 3. Now your job */}
+            <Section
+              icon={<PencilRuler className="h-4 w-4" />}
+              title="Now your job"
+            >
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {section.briefIntro}
+              </p>
+              <p className="mt-3 text-[15px] font-semibold text-[var(--ink-primary)]">
+                {screen.brief.goal}
+              </p>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                    Done looks like
+                  </p>
+                  <ul className="mt-1.5 space-y-1.5 text-sm text-[var(--ink-secondary)]">
+                    {screen.brief.done.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--safety-green-ink)]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                    Checkpoints along the way
+                  </p>
+                  <ul className="mt-1.5 list-disc space-y-1.5 pl-5 text-sm text-[var(--ink-secondary)]">
+                    {screen.brief.checkpoints.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <details className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+                <summary className="cursor-pointer text-sm font-semibold text-[var(--accent-teal-dark)]">
+                  Stuck? Show hints
+                </summary>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[var(--ink-secondary)]">
+                  {screen.brief.hints.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </details>
+            </Section>
+
+            {/* 4. Coach prompt */}
+            <Section
+              icon={<MessagesSquare className="h-4 w-4" />}
+              title="Let your AI coach you"
+            >
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                Paste this into your AI tool and it will walk you through the
+                job one step at a time, asking what you already know and
+                handing each step back to you.
+              </p>
+              <PromptBox
+                className="mt-3"
+                label="Coach prompt"
+                text={coachPrompt}
+                copied={copiedKey === "coach"}
+                onCopy={() => copy("coach", coachPrompt)}
+              />
+              {skill && (
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+                  <span className="inline-flex items-center gap-1.5 text-[var(--ink-secondary)]">
+                    <Wrench className="h-3.5 w-3.5" />
+                    Starter Skill for this screen:{" "}
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      {skill.plainTitle}
+                    </strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => copy("skill", skill.copyPromptText)}
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <Copy className="h-3 w-3" />
+                    <span>
+                      {copiedKey === "skill" ? "Copied" : "Copy as Prompt"}
+                    </span>
+                  </button>
+                  <a
+                    href={skill.downloadUrl}
+                    download
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <Download className="h-3 w-3" />
+                    <span>Download SKILL.md</span>
+                  </a>
+                </div>
+              )}
+            </Section>
+
+            {/* 5. Check the work */}
+            <Section
+              icon={<ClipboardCheck className="h-4 w-4" />}
+              title={`Check the work: ${screen.check.title}`}
+              tone="amber"
+            >
+              <ol className="list-decimal space-y-1.5 pl-5 text-sm text-[var(--ink-primary)]">
+                {screen.check.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            </Section>
+
+            {/* 6. On your tool */}
+            {(screen.capabilities.length > 0 ||
+              (screen.toolTopics ?? []).length > 0 ||
+              screen.fallback) && (
+              <div className="mt-8">
+                {(screen.toolTopics ?? []).length > 0 && (
+                  <AgentToolHelp
+                    tool={state.agentTool}
+                    onSelectTool={setAgentTool}
+                    topics={screen.toolTopics ?? []}
+                  />
+                )}
+                {screen.capabilities.length > 0 && (
+                  <PlatformHelp
+                    platform={state.platform}
+                    onSelectPlatform={setPlatform}
+                    capabilities={screen.capabilities}
+                  />
+                )}
+                {screen.fallback && (
+                  <p className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      If your account does not have this feature:
+                    </strong>{" "}
+                    {screen.fallback}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* 7. In your department */}
+            <details className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
+                <Building2 className="h-4 w-4 text-[var(--accent-teal)]" />
+                <span>{section.departmentsTitle}</span>
+              </summary>
+              <dl className="mt-3 space-y-3 text-sm">
+                {section.departments.filter((d) => screen.departments[d.id]).map(
+                  (d) => (
+                    <div key={d.id}>
+                      <dt className="font-semibold text-[var(--ink-primary)]">
+                        {d.label}
+                      </dt>
+                      <dd className="text-[var(--ink-secondary)]">
+                        {screen.departments[d.id]}
+                      </dd>
+                    </div>
+                  )
+                )}
+              </dl>
+            </details>
+
+            {screen.buildsOn.length > 0 && (
+              <p className="mt-4 text-xs text-[var(--ink-muted)]">
+                Builds on:{" "}
+                {screen.buildsOn.map((link, i) => (
+                  <span key={link.href}>
+                    {i > 0 && " · "}
+                    <Link
+                      href={link.href}
+                      className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                    >
+                      {link.label}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
+
+            {!nextScreen && <ComingNext section={section} />}
+
+            {/* Back / Mark done / Next */}
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6">
+              {prevScreen ? (
+                <button
+                  type="button"
+                  onClick={() => selectScreen(prevScreen.id)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>Back: {prevScreen.shortLabel}</span>
+                </button>
+              ) : (
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>Back to Home</span>
+                </Link>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => toggleAppStep(section.progressKey(screen.id))}
+                  aria-pressed={screenDone}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-colors ${
+                    screenDone
+                      ? "bg-[var(--safety-green-ink)] text-white"
+                      : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  }`}
+                >
+                  <Check className="h-3.5 w-3.5" />
+                  <span>{screenDone ? "Done" : "Mark this screen done"}</span>
+                </button>
+                {nextScreen && (
+                  <button
+                    type="button"
+                    onClick={() => selectScreen(nextScreen.id)}
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-terracotta)] px-6 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[var(--accent-terracotta-dark)]"
+                  >
+                    <span>Next: {nextScreen.shortLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </SiteFrame>
+  );
+}
+
+function Section({
+  icon,
+  title,
+  tone = "plain",
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  tone?: "plain" | "amber";
+  children: ReactNode;
+}) {
+  return (
+    <section
+      className={`mt-8 rounded-2xl border p-5 sm:p-6 ${
+        tone === "amber"
+          ? "border-[var(--border-strong)] bg-[var(--bg-amber-tint)]"
+          : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+      }`}
+    >
+      <h3 className="flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+        <span className="text-[var(--accent-teal)]">{icon}</span>
+        <span>{title}</span>
+      </h3>
+      <div className="mt-3">{children}</div>
+    </section>
+  );
+}
+
+function PromptBox({
+  label,
+  text,
+  copied,
+  onCopy,
+  className = "",
+}: {
+  label: string;
+  text: string;
+  copied: boolean;
+  onCopy: () => void;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] ${className}`}
+    >
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-3.5 py-2">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+          {label}
+        </p>
+        <button
+          type="button"
+          onClick={onCopy}
+          className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+        >
+          <Copy className="h-3 w-3" />
+          <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+        </button>
+      </div>
+      <pre className="max-h-72 overflow-auto whitespace-pre-wrap px-3.5 py-3 font-sans text-sm leading-relaxed text-[var(--ink-primary)]">
+        {text}
+      </pre>
+    </div>
+  );
+}
+
+/** Shown once, above the first screen. */
+function Welcome({ section }: { section: GuidedSection }) {
+  return (
+    <div className="mb-8 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60 p-5 sm:p-6">
+      <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+        {section.welcome.heading}
+      </p>
+      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+        {section.welcome.points.map((point) => (
+          <li key={point.lead}>
+            <strong className="font-semibold text-[var(--ink-primary)]">
+              {point.lead}
+            </strong>{" "}
+            {point.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The five shifts, drawn as a ladder read from the bottom up. */
+function ShiftsLadder({ section }: { section: GuidedSection }) {
+  const liveUnitIds = new Set(section.liveUnits.map((u) => u.id));
+  return (
+    <figure className="mt-5">
+      <ol className="space-y-2">
+        {[...section.shifts].reverse().map((shift) => {
+          const live = liveUnitIds.has(shift.unitId);
+          return (
+            <li
+              key={shift.number}
+              className="grid gap-x-4 gap-y-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 sm:grid-cols-[9.5rem_1fr_auto] sm:items-center"
+              style={{ marginLeft: `${(shift.number - 1) * 0.75}rem` }}
+            >
+              <p className="text-sm font-semibold text-[var(--ink-primary)]">
+                <span className="mr-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs text-white">
+                  {shift.number}
+                </span>
+                {shift.name}
+              </p>
+              <p className="text-sm text-[var(--ink-secondary)]">
+                From <em>{shift.from.toLowerCase()}</em> to{" "}
+                <strong className="font-semibold text-[var(--ink-primary)]">
+                  {shift.to.toLowerCase()}
+                </strong>
+              </p>
+              <p className="text-xs font-semibold text-[var(--ink-muted)]">
+                You are the {shift.role.toLowerCase()}
+                {!live && " · coming next"}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+      <figcaption className="mt-2 text-xs text-[var(--ink-muted)]">
+        Read from the bottom up. Each shift hands over more of the work and
+        asks more of your judgment.
+      </figcaption>
+    </figure>
+  );
+}
+
+/** The five phases of an engagement and the role that does each. */
+function PhasesStrip({ section }: { section: GuidedSection }) {
+  return (
+    <figure className="mt-5">
+      <ol className="grid gap-2 sm:grid-cols-5">
+        {section.phases.map((phase) => (
+          <li
+            key={phase.number}
+            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
+              Phase {phase.number}
+            </p>
+            <p className="mt-0.5 font-editorial text-base font-semibold text-[var(--ink-primary)]">
+              {phase.name}
+            </p>
+            <p className="mt-1 text-xs font-semibold text-[var(--accent-teal-dark)]">
+              {phase.role}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              {phase.does}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <figcaption className="mt-2 text-xs text-[var(--ink-muted)]">
+        You approve each phase before the next begins. The critic works alone
+        and sees only the recommendation.
+      </figcaption>
+    </figure>
+  );
+}
+
+/** "You already know this" table: a familiar idea and its new name. */
+function TranslationsTable({ section }: { section: GuidedSection }) {
+  return (
+    <figure className="mt-5">
+      <ul className="space-y-2">
+        {section.translations.map((row) => (
+          <li
+            key={row.known}
+            className="grid gap-x-4 gap-y-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 sm:grid-cols-[11rem_12rem_1fr] sm:items-center"
+          >
+            <p className="text-sm text-[var(--ink-secondary)]">{row.known}</p>
+            <p className="text-sm font-semibold text-[var(--ink-primary)]">
+              <span className="mr-1.5 text-[var(--accent-terracotta)]">→</span>
+              {row.becomes}
+            </p>
+            <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+              {row.note}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="mt-2 text-xs text-[var(--ink-muted)]">
+        On the left, what you already do. On the right, what it is called
+        here.
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Closing panel: units still to come, and where to go next. */
+function ComingNext({ section }: { section: GuidedSection }) {
+  const next = section.whatNext;
+  if (section.comingUnits.length === 0 && !next) return null;
+  return (
+    <div className="mt-8 space-y-4">
+      {section.comingUnits.length > 0 && (
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sage-tint)] p-5 sm:p-6">
+          <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+            Coming next
+          </p>
+          <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+            {section.comingIntro}
+          </p>
+          <ul className="mt-3 space-y-3 text-sm">
+            {section.comingUnits.map((u) => (
+              <li key={u.id}>
+                <p className="font-semibold text-[var(--ink-primary)]">
+                  {u.title}
+                </p>
+                <p className="text-[var(--ink-secondary)]">{u.summary}</p>
+                {u.comingScreens && (
+                  <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                    {u.comingScreens.join(" · ")}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {next && (
+        <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60 p-5 sm:p-6">
+          <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+            {next.heading}
+          </p>
+          <p className="mt-1 max-w-2xl text-sm text-[var(--ink-secondary)]">
+            {next.text}
+          </p>
+          {next.href && next.linkLabel && (
+            <Link
+              href={next.href}
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+            >
+              <span>{next.linkLabel}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

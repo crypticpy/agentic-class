@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   BookOpen,
   BriefcaseBusiness,
+  FolderCog,
   Compass,
   GraduationCap,
   Hammer,
@@ -22,6 +23,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home", Icon: Home },
   { href: "/learn", label: "The Course", Icon: GraduationCap },
   { href: "/put-ai-to-work", label: "Put AI to Work", Icon: BriefcaseBusiness },
+  { href: "/build-bigger-projects", label: "Bigger Projects", Icon: FolderCog },
   { href: "/projects", label: "Work Recipes", Icon: Hammer },
   { href: "/skills", label: "Starter Skills", Icon: Wrench },
 ];

@@ -198,6 +198,27 @@ export interface SelfCheckQuestion {
 /** The four AI assistants learners are most likely to have. */
 export type PlatformId = "copilot" | "chatgpt" | "claude" | "gemini";
 
+/** Agent tools covered by Build Bigger Projects. */
+export type AgentToolId = "claude-code" | "codex" | "antigravity";
+
+/** One tool's answer for one topic in data/agent-tool-map.json. */
+export interface AgentToolEntry {
+  name: string;
+  how: string;
+  caveat?: string;
+  sourceUrl: string;
+  verified: boolean;
+}
+
+export interface AgentToolMap {
+  checkedOn: string;
+  tools: { id: AgentToolId; label: string; maker: string }[];
+  topics: Record<
+    string,
+    { label: string; tools: Record<AgentToolId, AgentToolEntry> }
+  >;
+}
+
 /** A kind of feature a lesson relies on; each platform has its own name for it. */
 export type CapabilityId =
   | "chat-upload"

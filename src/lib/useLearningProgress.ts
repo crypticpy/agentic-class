@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { AccessTierId, PlatformId } from "./types";
+import type { AccessTierId, AgentToolId, PlatformId } from "./types";
 
 const STORAGE_KEY = "agentic-class:progress:v2";
 /** Earlier saves are read once and carried forward; the old entry is left untouched. */
@@ -11,6 +11,8 @@ export interface LearningProgressState {
   selectedTierId: AccessTierId;
   /** Which AI assistant the learner uses; drives "on your platform" help. */
   platform: PlatformId | null;
+  /** Which agent tool the learner picked in Build Bigger Projects. */
+  agentTool: AgentToolId | null;
   activePathId: string;
   completedLessonIds: string[];
   watchedResourceIds: string[];
@@ -29,6 +31,7 @@ export interface LearningProgressState {
 const DEFAULT_STATE: LearningProgressState = {
   selectedTierId: "base-chat",
   platform: null,
+  agentTool: null,
   activePathId: "path-foundations",
   completedLessonIds: [],
   watchedResourceIds: [],
@@ -55,6 +58,11 @@ export function normalizeProgress(input: unknown): LearningProgressState {
       parsed.platform &&
       ["copilot", "chatgpt", "claude", "gemini"].includes(parsed.platform)
         ? parsed.platform
+        : null,
+    agentTool:
+      parsed.agentTool &&
+      ["claude-code", "codex", "antigravity"].includes(parsed.agentTool)
+        ? parsed.agentTool
         : null,
     activePathId: parsed.activePathId ?? DEFAULT_STATE.activePathId,
     completedLessonIds: Array.isArray(parsed.completedLessonIds)
@@ -143,6 +151,13 @@ export function useLearningProgress() {
   const setPlatform = useCallback(
     (platform: PlatformId) => {
       persist((prev) => ({ ...prev, platform }));
+    },
+    [persist]
+  );
+
+  const setAgentTool = useCallback(
+    (agentTool: AgentToolId) => {
+      persist((prev) => ({ ...prev, agentTool }));
     },
     [persist]
   );
@@ -299,6 +314,7 @@ export function useLearningProgress() {
     hydrated,
     setSelectedTierId,
     setPlatform,
+    setAgentTool,
     setActivePathId,
     toggleLesson,
     toggleWatchedResource,

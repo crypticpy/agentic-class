@@ -11,7 +11,7 @@
 
 ## 3. Site Structure (v4)
 
-Five destinations: **Home** (`/`), **The Course** (`/learn`), **Put AI to Work** (`/put-ai-to-work`), **Work Recipes** (`/projects`), **Starter Skills** (`/skills`). `/build-an-app` and old `?step=`, `?path=` and `#lesson-<id>` links redirect into the course.
+Six destinations: **Home** (`/`), **The Course** (`/learn`), **Put AI to Work** (`/put-ai-to-work`), **Build Bigger Projects** (`/build-bigger-projects`, shown as "Bigger Projects" in the header), **Work Recipes** (`/projects`), **Starter Skills** (`/skills`). `/build-an-app` and old `?step=`, `?path=` and `#lesson-<id>` links redirect into the course.
 
 ### The Course (`/learn?part=<1-4>&screen=<id>`)
 - The screen order is defined once in `data/course-outline.ts` (`COURSE_PARTS`). Each screen is a lesson from `data/learning-paths.json`, a concept screen, or both.
@@ -52,7 +52,7 @@ The starter skills in `public/skills/<slug>/SKILL.md`, with Copy as Prompt and D
 
 The section that follows the course. It moves a learner from single tasks to research assignments, consulting-style engagements and agent teams, mostly inside the AI tool they already use. The full plan, the platform findings and the decisions are in `docs/ACTIVATION_OUTLINE.md` ("Activation" is the internal working name).
 
-- **Route and data.** `/put-ai-to-work?screen=<id>`. Content lives in `data/put-ai-to-work.json`; types and helpers are in `data/put-ai-to-work.ts`; the page is `src/components/PutAiToWorkClient.tsx`.
+- **Route and data.** `/put-ai-to-work?screen=<id>`. Content lives in `data/put-ai-to-work.json`; types and helpers are in `data/put-ai-to-work.ts`; the page is the shared `src/components/GuidedSectionPlayer.tsx`, set up for this section by `createSection` in `src/lib/guidedSection.ts`.
 - **What is live.** 24 screens: Start Here (0.1, 0.2), The Analyst (1.1 to 1.5), The Assembly Line (2.1 to 2.3), The Consulting Engagement (3.1 to 3.5), The Standing Team (4.1 to 4.4), The Fleet (5.1 to 5.4) and Your Operating Plan. A unit with `status: "coming"` is listed in a "Coming next" panel instead of the unit tabs.
 - **Every screen has the same parts:** the idea, one worked Cedar Hollow example with its prompt, a "Now your job" brief (goal, done looks like, checkpoints, hints behind a toggle), a coach prompt, a "Check the work" habit, platform help with a by-hand fallback, and department examples behind a toggle.
 - **The scaffolding fades on purpose.** There are no numbered steps after the worked example. Do not add them.
@@ -63,3 +63,16 @@ The section that follows the course. It moves a learner from single tasks to res
 - **Scheduled work uses public sources only,** is framed as "ready when you arrive" (never as working outside paid hours), and sits behind an "ask IT first" note before any work system is connected.
 - **Progress** is stored in `completedAppSteps` under `work:<screenId>`, so it is saved, exported and restored with the rest.
 - **Validation.** `npm run validate` checks every screen for the parts above, and that skills, examples, practice files, platform capabilities and "builds on" links all exist.
+
+## Build Bigger Projects (v6)
+
+The bridge from chat tools to agent tools that work in a folder on the learner's own computer: Claude Code, Codex and Antigravity. The plan and the checked tool facts are in `docs/BRIDGE_OUTLINE.md`.
+
+- **Route and data.** `/build-bigger-projects?screen=<id>`. Content lives in `data/build-bigger-projects.json`; section wording is in `data/build-bigger-projects.ts`. It uses the same player and the same screen parts as Put AI to Work.
+- **What is live.** 10 screens: Start Here (0.1, 0.2), Your First Project (1.1 to 1.4), Bigger Work (2.1 to 2.3) and Finish and Hand Over.
+- **Audience guard.** Personal computer, a new practice folder, made-up or public data. Every screen assumes the desktop app, never the terminal. Installing these tools on a work computer, or pointing them at work files, is an "ask IT first" decision and the section says so on its first screen.
+- **Tool differences live in one file.** `data/agent-tool-map.json` holds, for each topic and each of the three tools, the feature's name, how to reach it, a caveat, an official link and a `verified` flag. Screens name topics in `toolTopics`; `AgentToolHelp` shows the learner's chosen tool. Screen text stays tool-neutral. Entries with `verified: false` show a "Not confirmed" tag.
+- **These tools change every few weeks.** Recheck the map against the official pages before each release and update `checkedOn`.
+- **One project throughout.** Riley Park builds a one-page complaint report from `booking-complaint-log.csv`. The answer key supplies the known answers (47 in total, 16 for availability, 9 for double booking).
+- **Progress** is stored in `completedAppSteps` under `bridge:<screenId>`. The chosen tool is stored as `agentTool`.
+- **Images.** Prompts for the fifteen planned images for both sections are in `docs/IMAGE_PROMPTS.md`. None are made or wired in yet.
