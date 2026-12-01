@@ -1,0 +1,30 @@
+ONLINE FACILITY BOOKING - TWO VENDOR ONE-PAGERS
+(Fictional Practice Data. Both companies are made up. These are sales sheets, written by the vendors.)
+
+======================================================================
+VENDOR A - LARKFIELD RESERVE
+======================================================================
+A1. "The number one choice of modern parks departments."
+A2. Annual subscription: $7,800 a year, covering up to 20 bookable spaces.
+A3. One-time setup, data transfer and staff training: $6,000.
+A4. Contract term: 3 years minimum.
+A5. "Trusted by more than 300 agencies."
+A6. "Cuts front-desk phone calls by 60%."
+A7. Card payments: 2.9% per transaction. The city chooses whether the resident or the city pays it.
+A8. Accessibility: "WCAG 2.1 AA conformance statement available on request."
+A9. Your data: export every booking to a spreadsheet file at any time, at no charge.
+A10. Phone bookings: staff can enter a booking for a caller on the same screen.
+
+======================================================================
+VENDOR B - TALLGRASS BOOKING
+======================================================================
+B1. "Booking software with no setup headaches."
+B2. Annual subscription: $5,400 a year, unlimited spaces.
+B3. One-time setup: $2,500. Data transfer from your old system is quoted separately.
+B4. Contract term: month to month. Cancel with 30 days' notice.
+B5. Booking fee: $1.50 for each completed booking, billed to the city monthly.
+B6. "Integrates with any finance system."
+B7. Card payments: 3.1% per transaction, paid by the resident.
+B8. "Residents love it: 4.8 stars."
+B9. Your data: export available through our support team.
+B10. Accessibility: not mentioned.

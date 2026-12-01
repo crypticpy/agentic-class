@@ -11,7 +11,7 @@
 
 ## 3. Site Structure (v4)
 
-Four destinations: **Home** (`/`), **The Course** (`/learn`), **Work Recipes** (`/projects`), **Starter Skills** (`/skills`). `/build-an-app` and old `?step=`, `?path=` and `#lesson-<id>` links redirect into the course.
+Five destinations: **Home** (`/`), **The Course** (`/learn`), **Put AI to Work** (`/put-ai-to-work`), **Work Recipes** (`/projects`), **Starter Skills** (`/skills`). `/build-an-app` and old `?step=`, `?path=` and `#lesson-<id>` links redirect into the course.
 
 ### The Course (`/learn?part=<1-4>&screen=<id>`)
 - The screen order is defined once in `data/course-outline.ts` (`COURSE_PARTS`). Each screen is a lesson from `data/learning-paths.json`, a concept screen, or both.
@@ -48,3 +48,17 @@ The starter skills in `public/skills/<slug>/SKILL.md`, with Copy as Prompt and D
 - **Validation.** `npm run validate` fails if a lesson lacks a guide, a step points to a missing skill, practice file or example, or the platform map has an empty cell.
 - **Audience guard.** Part 4 teaches making a small useful tool safely, not software development: no command line, plain words first, made-up data, and "ask IT" before anything real.
 
+## Put AI to Work (v5, first release)
+
+The section that follows the course. It moves a learner from single tasks to research assignments, consulting-style engagements and agent teams, mostly inside the AI tool they already use. The full plan, the platform findings and the decisions are in `docs/ACTIVATION_OUTLINE.md` ("Activation" is the internal working name).
+
+- **Route and data.** `/put-ai-to-work?screen=<id>`. Content lives in `data/put-ai-to-work.json`; types and helpers are in `data/put-ai-to-work.ts`; the page is `src/components/PutAiToWorkClient.tsx`.
+- **What is live.** 13 screens: Start Here (0.1, 0.2), The Analyst (1.1 to 1.5), The Consulting Engagement (3.1 to 3.5) and Your Operating Plan. Units 2, 4 and 5 have `status: "coming"` and appear in a "Coming next" panel.
+- **Every screen has the same parts:** the idea, one worked Cedar Hollow example with its prompt, a "Now your job" brief (goal, done looks like, checkpoints, hints behind a toggle), a coach prompt, a "Check the work" habit, platform help with a by-hand fallback, and department examples behind a toggle.
+- **The scaffolding fades on purpose.** There are no numbered steps after the worked example. Do not add them.
+- **Coach prompts are built, not written.** `buildCoachPrompt` fills `coachPreamble` with the screen's `coachGoal`, its "done" list and `coachFocus`.
+- **Fallback is required.** Any screen that relies on research mode, agent mode, custom helpers, scheduling or parallel tasks must have a `fallback`, because many work accounts lack these.
+- **One storyline.** Cedar Hollow is deciding whether to replace its 2012 booking system. The practice files are built by `scripts/practice-src/build-booking-system-pack.mjs`, which also writes the answer key. Numbers in the worked examples come from those files; re-check them if the files change.
+- **Real cities appear on one screen only.** Screen 1.3's example is a dated snapshot of three real city web pages. Everything else is made up. Re-run the snapshot when the quotes go stale.
+- **Progress** is stored in `completedAppSteps` under `work:<screenId>`, so it is saved, exported and restored with the rest.
+- **Validation.** `npm run validate` checks every screen for the parts above, and that skills, examples, practice files, platform capabilities and "builds on" links all exist.

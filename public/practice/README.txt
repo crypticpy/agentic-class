@@ -14,3 +14,11 @@ What's inside:
 - equipment-checkout-log.csv - a log of borrowed equipment, for sorting, filtering, and spotting late returns.
 - monthly-program-metrics.csv - monthly attendance and revenue by program, for building a small dashboard.
 - monthly-program-metrics-answer-key.txt - the correct totals, so you can check the AI's math yourself.
+
+For Put AI to Work (should Cedar Hollow replace its booking system?):
+- booking-system-current-notes.txt - how booking works today: volumes, staff time and the rules a replacement must meet.
+- booking-complaint-log.csv - 48 rows of resident complaints, with a duplicate row and a spelling trap to catch.
+- booking-complaint-log-answer-key.txt - the correct counts, so you can check the AI's numbers yourself.
+- booking-system-budget-line.txt - what is paid now, what is set aside, and the purchasing limits.
+- booking-vendor-one-pagers.txt - sales sheets from two made-up vendors, with numbered claims to sort.
+- booking-pilot-evaluation-summary.txt - a made-up neighboring city's 12-month review, for practicing how to read evidence.

@@ -1,0 +1,49 @@
+Complaint_ID,Date,Channel,Space_Type,Category,Minutes_To_Resolve,Notes
+CMP-101,2026-01-06,Phone,Room,Could not see availability,6,Asked which Saturdays the Maple Room is free in March
+CMP-102,2026-01-09,Front desk,Room,Payment problem,14,"Card reader down, asked to come back with a check"
+CMP-103,2026-01-15,Phone,Shelter,Could not see availability,8,Wanted to compare three shelters for one date
+CMP-104,2026-01-21,Email,Room,Refund delay,25,"Cancelled booking, refund check not yet mailed"
+CMP-105,2026-01-28,Phone,Field,Phone wait,11,On hold during lunch hour
+CMP-106,2026-02-03,Phone,Room,Could not see availability,7,Called twice to check two different dates
+CMP-107,2026-02-05,Front desk,Room,Double booking,40,Two groups arrived for the Cedar Room at 6 pm
+CMP-108,2026-02-11,Phone,Shelter,Could not see availability,5,Asked what is open on Memorial Day weekend
+CMP-109,2026-02-17,Email,Field,Payment problem,18,"Wanted to pay online, not possible"
+CMP-110,2026-02-20,Phone,Room,Phone wait,9,Hung up after 8 minutes and called back
+CMP-111,2026-02-26,Email,Shelter,Other,12,Asked for a map of shelter locations
+CMP-112,2026-03-03,Phone,Shelter,Could not see availability,9,"Planning a reunion, needed June dates"
+CMP-113,2026-03-06,Front desk,Field,double-booking,55,Two leagues booked Field 2 for the same slot
+CMP-114,2026-03-10,Phone,Room,Could not see availability,6,Asked for evening openings
+CMP-115,2026-03-13,Email,Shelter,Refund delay,30,"Rain cancellation, refund took three weeks"
+CMP-116,2026-03-19,Phone,Shelter,Phone wait,12,"On hold, then cut off"
+CMP-117,2026-03-24,Front desk,Room,Payment problem,16,Receipt showed the wrong room
+CMP-118,2026-03-27,Phone,Field,Could not see availability,7,Coach needed weekday slots
+CMP-119,2026-04-01,Phone,Shelter,Could not see availability,8,Asked about the Fourth of July
+CMP-120,2026-04-03,Front desk,Shelter,Double booking,45,Two birthday parties at Shelter 4
+CMP-121,2026-04-08,Email,Room,Payment problem,15,Asked for an invoice for a nonprofit
+CMP-122,2026-04-10,Phone,Shelter,Could not see availability,6,Wanted a shelter near the playground
+CMP-123,2026-04-15,Phone,Field,Phone wait,10,Called three times before getting through
+CMP-124,2026-04-17,Email,Shelter,Refund delay,28,Refund sent to an old address
+CMP-125,2026-04-22,Front desk,Room,Double booking,38,Staff training and a rental overlapped
+CMP-126,2026-04-24,Phone,Shelter,Could not see availability,7,Asked for any Saturday in May
+CMP-127,2026-04-29,Phone,Room,Payment problem,17,Deposit recorded twice
+CMP-128,2026-05-01,Phone,Shelter,Could not see availability,9,Compared two shelters by phone
+CMP-129,2026-05-05,Front desk,Shelter,Double booking,50,Graduation parties overlapped at Shelter 2
+CMP-130,2026-05-08,Phone,Shelter,Phone wait,13,Long hold on a Monday morning
+CMP-131,2026-05-08,Phone,Shelter,Phone wait,13,Long hold on a Monday morning
+CMP-132,2026-05-12,Email,Field,Could not see availability,6,Asked for a list of open field times
+CMP-133,2026-05-14,Front desk,Shelter,double-booking,60,"Family reunion and company picnic, same shelter"
+CMP-134,2026-05-19,Phone,Room,Payment problem,14,Could not pay by phone
+CMP-135,2026-05-21,Phone,Shelter,Could not see availability,8,Asked about June weekends
+CMP-136,2026-05-27,Email,Shelter,Refund delay,32,Refund still pending after a month
+CMP-137,2026-05-29,Phone,Shelter,Could not see availability,7,Wanted to see what is left for Labor Day
+CMP-138,2026-06-02,Phone,Shelter,Could not see availability,8,Called to check four dates
+CMP-139,2026-06-04,Front desk,Shelter,Double booking,42,Two parties at Shelter 1
+CMP-140,2026-06-09,Phone,Field,Phone wait,12,On hold over lunch
+CMP-141,2026-06-11,Email,Room,Payment problem,15,Charged the non-resident rate by mistake
+CMP-142,2026-06-12,Front desk,Shelter,Double booking,48,Shelter 6 given to two families
+CMP-143,2026-06-16,Phone,Shelter,Could not see availability,6,Asked which shelters have power
+CMP-144,2026-06-18,Email,Shelter,Refund delay,27,Asked twice about a storm refund
+CMP-145,2026-06-19,Front desk,Field,Double booking,44,Tournament and practice overlapped
+CMP-146,2026-06-23,Phone,Shelter,Payment problem,16,Wanted to split a payment between two cards
+CMP-147,2026-06-25,Phone,Room,Other,10,Asked whether the kitchen is included
+CMP-148,2026-06-30,Phone,Shelter,Phone wait,11,On hold on the last day of the month

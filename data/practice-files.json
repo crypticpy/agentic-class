@@ -209,6 +209,48 @@
       "label": "Office Request Routing Policy",
       "kind": "Text",
       "description": "Policy #OPS-12 covering Equipment, IT, Travel, and Facilities forms and approval rules."
+    },
+    {
+      "id": "booking-system-current-notes",
+      "file": "/practice/booking-system-current-notes.txt",
+      "label": "Booking System: How It Works Today",
+      "kind": "Text",
+      "description": "Notes on Cedar Hollow's 2012 booking system: volumes, staff time and the rules a replacement must meet."
+    },
+    {
+      "id": "booking-complaint-log",
+      "file": "/practice/booking-complaint-log.csv",
+      "label": "Booking Complaint Log",
+      "kind": "CSV",
+      "description": "48 rows of resident complaints about booking, January to June, with a duplicate and a spelling trap."
+    },
+    {
+      "id": "booking-complaint-log-answer-key",
+      "file": "/practice/booking-complaint-log-answer-key.txt",
+      "label": "Booking Complaint Log: Answer Key",
+      "kind": "Text",
+      "description": "The correct counts by category and month, so you can check the AI's numbers yourself."
+    },
+    {
+      "id": "booking-system-budget-line",
+      "file": "/practice/booking-system-budget-line.txt",
+      "label": "Booking System Budget Notes",
+      "kind": "Text",
+      "description": "What Cedar Hollow pays now, what is set aside for next year, and the purchasing limits."
+    },
+    {
+      "id": "booking-vendor-one-pagers",
+      "file": "/practice/booking-vendor-one-pagers.txt",
+      "label": "Two Vendor One-Pagers",
+      "kind": "Text",
+      "description": "Sales sheets from two made-up booking software companies, with numbered claims to sort."
+    },
+    {
+      "id": "booking-pilot-evaluation-summary",
+      "file": "/practice/booking-pilot-evaluation-summary.txt",
+      "label": "Linden Ridge 12-Month Review",
+      "kind": "Text",
+      "description": "A made-up neighboring city's review of its online booking launch, mixing findings, opinion and marketing."
     }
   ]
 }

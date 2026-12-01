@@ -6,6 +6,7 @@ import {
   ArrowDownRight,
   ArrowRight,
   BookOpenCheck,
+  BriefcaseBusiness,
   Check,
   Code2,
   FileSpreadsheet,
@@ -15,6 +16,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { COURSE_LESSON_TOTAL, isCourseScreenDone, COURSE_PARTS } from "@data/course-outline";
+import { WORK_ROUTE, WORK_SCREEN_TOTAL } from "@data/put-ai-to-work";
 import type { PortalData } from "@/lib/portalData";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
@@ -283,8 +285,33 @@ export function HomeHub({ data }: HomeHubProps) {
                 })}
               </div>
 
+              {/* What comes after the course */}
+              <div className="editorial-card mt-8 flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                    <BriefcaseBusiness className="h-3.5 w-3.5" />
+                    <span>After the Course · {WORK_SCREEN_TOTAL} Screens</span>
+                  </p>
+                  <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                    Put AI to Work
+                  </h3>
+                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    Finished the course? Move from one task at a time to
+                    research assignments, consulting-style reviews and a small
+                    team of AI helpers, mostly in the tool you already use.
+                  </p>
+                </div>
+                <Link
+                  href={WORK_ROUTE}
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <span>Open Put AI to Work</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
               {/* Clean 2-Card Desk Tools Strip */}
-              <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
                 <div className="editorial-card flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
                   <div>
                     <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">

@@ -1,0 +1,18 @@
+CEDAR HOLLOW PARKS & RECREATION - BOOKING SYSTEM BUDGET NOTES
+(Fictional Practice Data. From the Senior Budget Analyst, August 2026.)
+
+WHAT WE PAY NOW
+- Reservation Ledger upkeep (IT contractor): $3,600 a year
+
+WHAT IS SET ASIDE FOR FISCAL YEAR 2027
+- One-time technology replacement money: $18,000
+- New recurring money for software: $9,000 a year
+
+LIMITS
+- The $9,000 a year is a ceiling. Anything above it needs a budget amendment.
+- The $18,000 can only be spent once, on setup, data transfer or training.
+- A contract worth more than $25,000 in total, over its full term, goes to City Council.
+
+NOT IN THIS BUDGET
+- Staff time. Hours saved at the front desk do not reduce the budget unless a position changes.
+- Card processing fees, which are paid from a separate Finance account today.

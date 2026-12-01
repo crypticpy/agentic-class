@@ -1,0 +1,1043 @@
+{
+  "checkedOn": "2026-11-30",
+  "departments": [
+    {
+      "id": "public-works",
+      "label": "Public Works"
+    },
+    {
+      "id": "finance",
+      "label": "Finance & Budget"
+    },
+    {
+      "id": "hr",
+      "label": "Human Resources"
+    }
+  ],
+  "shifts": [
+    {
+      "number": 1,
+      "name": "The Analyst",
+      "from": "A quick question",
+      "to": "A big, delegated assignment",
+      "role": "Client",
+      "unitId": "unit-1"
+    },
+    {
+      "number": 2,
+      "name": "The Assembly Line",
+      "from": "One task at a time",
+      "to": "A chain that turns one input into a finished package",
+      "role": "Designer",
+      "unitId": "unit-2"
+    },
+    {
+      "number": 3,
+      "name": "The Consulting Engagement",
+      "from": "One helper",
+      "to": "Several roles working a problem in phases",
+      "role": "Engagement lead",
+      "unitId": "unit-3"
+    },
+    {
+      "number": 4,
+      "name": "The Standing Team",
+      "from": "A project that ends",
+      "to": "A team that stays and remembers",
+      "role": "Manager",
+      "unitId": "unit-4"
+    },
+    {
+      "number": 5,
+      "name": "The Fleet",
+      "from": "Work that waits for you",
+      "to": "Several teams working side by side and on a schedule",
+      "role": "Director",
+      "unitId": "unit-5"
+    }
+  ],
+  "phases": [
+    {
+      "number": 1,
+      "name": "Scope",
+      "role": "Engagement Manager",
+      "does": "Agrees the decision, the limits and the rules."
+    },
+    {
+      "number": 2,
+      "name": "Diagnose",
+      "role": "Analyst",
+      "does": "Counts what is happening today, from the files."
+    },
+    {
+      "number": 3,
+      "name": "Options",
+      "role": "Strategist",
+      "does": "Builds three real choices, including \"change nothing\"."
+    },
+    {
+      "number": 4,
+      "name": "Recommend",
+      "role": "Engagement Manager",
+      "does": "Picks one and names the assumptions behind it."
+    },
+    {
+      "number": 5,
+      "name": "Challenge",
+      "role": "Critic",
+      "does": "Tries to knock the recommendation down."
+    }
+  ],
+  "coachPreamble": "Act as my coach, not my ghostwriter. I work in an office and I am learning to {goal}.\n\nA finished result looks like this:\n{done}\n\nStart by asking me what I already know and which AI tool I am using. Then take me through it one small step at a time. Before each step, tell me in one sentence why it matters. Wait for me to do the step and tell you what I got. Give me a hint before you give me an answer. Use plain English. Remind me once to use made-up or public information only.\n\n{focus}",
+  "units": [
+    {
+      "id": "unit-0",
+      "number": 0,
+      "status": "live",
+      "shortLabel": "Start here",
+      "title": "Start Here",
+      "shiftNumber": null,
+      "summary": "See the five shifts from single tasks to agent teams, find where you are today, and choose three pieces of your own work to hand off.",
+      "screens": [
+        {
+          "id": "five-shifts",
+          "label": "0.1",
+          "shortLabel": "0.1 The Five Shifts",
+          "title": "The Five Shifts: Where Are You Now?",
+          "kind": "concept",
+          "visual": "shifts",
+          "minutes": 10,
+          "leaveWith": "A clear picture of the five shifts, and an honest note of which one you are on today.",
+          "idea": [
+            "By now you can ask AI for a job aid, a dashboard or a small app, one task at a time. That is real skill. It is also where most workplace training stops.",
+            "The next step is to change what you hand over. You move from asking for one answer, to handing over a whole assignment, to running a small team of AI helpers that prepares work for you. We call these the five shifts.",
+            "Your role changes at each shift. You begin as the person doing the work with some help. You end as the person who sets direction, checks quality and makes the decisions. The checking never goes away. It becomes most of the job.",
+            "You do not need new software to start. The first three shifts work in the AI tool you already use. Where a later step needs a feature your account does not have, each screen gives you a way to do it by hand."
+          ],
+          "brief": {
+            "goal": "Place yourself on the five shifts, using one real example from the last month.",
+            "done": [
+              "You have named the shift you are on today, with one example that proves it.",
+              "You have named the shift you want to reach in the next three months.",
+              "You have saved both as a two-line note in your AI Practice folder."
+            ],
+            "checkpoints": [
+              "Is your example something you really did, not something you could do?",
+              "Did you pick the highest shift you do every week, not the highest you tried once?"
+            ],
+            "hints": [
+              "If you mostly ask one question and get one answer, you are before Shift 1. That is the normal starting point.",
+              "If you already chain saved checklists, you are on Shift 2.",
+              "Most people who finished the course start between Shift 1 and Shift 2."
+            ]
+          },
+          "coachGoal": "work out which of the five shifts (analyst, assembly line, consulting engagement, standing team, fleet) I am on today",
+          "coachFocus": "Ask me for one real example of how I used AI at work this month, then help me see which shift it shows. Do not flatter me.",
+          "check": {
+            "title": "Be honest about the starting point",
+            "steps": [
+              "Look at your last five AI chats. How many were one question and one answer?",
+              "Ask yourself: did I check the result, or did I trust it because it sounded right?"
+            ]
+          },
+          "departments": {
+            "public-works": "Shift 1 might be one research assignment on how peer cities set pothole repair targets. Shift 4 is a small team that keeps a weekly eye on service requests.",
+            "finance": "Shift 1 might be a cited comparison of how other cities present their budget to residents. Shift 3 is a full options review of a fee change.",
+            "hr": "Shift 1 might be a review of published research on hybrid-work policies. Shift 4 is a team that prepares each new-hire packet for your review."
+          },
+          "capabilities": [],
+          "fallback": "",
+          "buildsOn": [
+            {
+              "label": "Screen 1.2: Chat vs. Workflow vs. Agent",
+              "href": "/learn?part=1&screen=a-1-agents-explained"
+            },
+            {
+              "label": "Screen 3.1: Building Blocks & The Trust Ladder",
+              "href": "/learn?part=3&screen=building-blocks"
+            }
+          ]
+        },
+        {
+          "id": "workload-audit",
+          "label": "0.2",
+          "shortLabel": "0.2 Workload Audit",
+          "title": "Your Workload Audit",
+          "kind": "pattern",
+          "minutes": 30,
+          "leaveWith": "Your week sorted into four groups, and three pieces of work you will hand off during this section.",
+          "idea": [
+            "Before you hand work to AI, you need to know what your work is. Most of us cannot list what we did last week without looking at a calendar.",
+            "A workload audit is a plain list of what you do, how often, and how long it takes. You then sort each item with the \"Who Decides?\" test from Screen 1.2. Who decides the steps? Who decides whether the result is right?",
+            "Each item lands in one of four groups. Keep: it needs your judgment or your relationships. Saved Checklist: the same steps every time. Agent, with review: the steps change, and you can check the result in a few minutes. Not yet: it needs a system or data your AI tool is not allowed to touch.",
+            "The three items you choose here become your own practice material for every screen that follows."
+          ],
+          "worked": {
+            "intro": "Riley Park, Front-Desk Lead at Cedar Hollow, listed ten tasks and sorted them. Open the example to see the full table and the three Riley chose.",
+            "prompt": "Help me audit my workload. I will list 8 to 15 things I do in a normal week or month, with a rough time for each and how often it happens.\n\nWait for my list. Then put each task in a table with these columns: Task, How often, Time each time, Who decides the steps, Who decides if it is right, Sort.\n\nSort each one as Keep, Saved Checklist, Agent with review, or Not yet. Explain each choice in one line.\n\nFinish by recommending three tasks to hand off first. For each, say what I will still do myself and how I will check the result. Use only the tasks and times I give you. Do not invent any.",
+            "exampleId": "workload-audit-example",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Audit your own week and choose three pieces of work to hand off.",
+            "done": [
+              "A table of 8 to 15 real tasks, each sorted into one of the four groups.",
+              "Three chosen tasks, each with a way to check the result.",
+              "Nothing confidential on the hand-off list."
+            ],
+            "checkpoints": [
+              "Did you describe tasks without naming residents, staff or case numbers?",
+              "Does every \"Agent, with review\" task have a check you could do in ten minutes?",
+              "Would your supervisor be comfortable seeing this list?"
+            ],
+            "hints": [
+              "Open your calendar and sent mail for last week to jog your memory. Type the tasks yourself. Do not paste the calendar.",
+              "Good first choices are frequent, use public or made-up information, and are quick to check.",
+              "If everything lands in Keep, ask which part of each task is preparation and which part is judgment."
+            ]
+          },
+          "coachGoal": "audit my weekly workload and choose three pieces of work to hand to AI",
+          "coachFocus": "Push back if I put a task in 'Agent, with review' and cannot say how I would check the result.",
+          "check": {
+            "title": "Could you check it in ten minutes?",
+            "steps": [
+              "For each of your three choices, write the check in one sentence.",
+              "If you cannot write the check, move the task back to Keep for now."
+            ]
+          },
+          "departments": {
+            "public-works": "Likely hand-offs: a weekly summary of service requests by type, and research on how peer cities schedule street sweeping. Keep: decisions about which repair comes first.",
+            "finance": "Likely hand-offs: the first draft of a monthly variance note, and a comparison of published fee schedules. Not yet: anything inside the finance system.",
+            "hr": "Likely hand-offs: a first-week guide built from your own handbook, and a summary of published research on a policy question. Keep: anything about a named employee."
+          },
+          "capabilities": [],
+          "fallback": "",
+          "skillSlug": "workload-auditor",
+          "buildsOn": [
+            {
+              "label": "Screen 1.2: the \"Who Decides?\" test",
+              "href": "/learn?part=1&screen=a-1-agents-explained"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-1",
+      "number": 1,
+      "status": "live",
+      "shortLabel": "The Analyst",
+      "title": "The Analyst",
+      "shiftNumber": 1,
+      "summary": "Hand AI one large assignment and get back work a director could read: a research brief, a vendor scan, a peer-city comparison, an evidence review and a trend briefing.",
+      "screens": [
+        {
+          "id": "research-brief",
+          "label": "1.1",
+          "shortLabel": "1.1 Research Brief",
+          "title": "Writing a Research Assignment",
+          "kind": "pattern",
+          "minutes": 25,
+          "leaveWith": "A one-page brief that tells a research assistant, human or AI, what you need and what \"done\" looks like.",
+          "idea": [
+            "Most AI tools now have a research mode. You hand over one question, it reads dozens of sources for several minutes, and it returns a written report with links. We call this a Long Assignment.",
+            "A long assignment is only as good as the brief behind it. Ask a loose question and you get a long, confident report about a slightly different question. The report looks finished, which makes this easy to miss.",
+            "A good brief fits on one page. It states the question, the decision it serves, what you already believe, what is in and out of scope, which sources to trust, and what to hand back.",
+            "Writing down what you already believe is the part people skip. If you leave it out, the research tends to confirm it. If you write it down as something to test, you get a fairer answer."
+          ],
+          "worked": {
+            "intro": "Cedar Hollow Parks & Recreation is deciding whether to replace its 2012 booking system. Here is the prompt that produced its research brief.",
+            "prompt": "Help me write a one-page research assignment. Do not start researching yet.\n\nAsk me these five questions one at a time and wait for each answer:\n1. What decision will this research help someone make, and who makes it?\n2. What do I already know or believe?\n3. What is in scope and what is not?\n4. Which sources do I trust for this, and which do I not?\n5. What should the finished report look like, and how long?\n\nThen write the brief with these headings: The question, The decision it serves, What we already believe (to be tested), In scope, Out of scope, Sources to use first, Sources to treat with caution, What to return, Rules for the researcher.\n\nUnder Rules, include: a working link and a date for every fact; say \"not found\" instead of estimating; separate what a source measured from what it claims.",
+            "exampleId": "research-brief-example",
+            "practiceFileIds": [
+              "booking-system-current-notes"
+            ]
+          },
+          "brief": {
+            "goal": "Write a one-page research brief for a real question from your own work.",
+            "done": [
+              "One page with all nine headings filled in.",
+              "The question ends in a question mark and could be answered with evidence.",
+              "Your \"already believe\" list includes the answer you are hoping for."
+            ],
+            "checkpoints": [
+              "Could a colleague outside your team read it and know what to hand back?",
+              "Is anything in it confidential? If so, take it out.",
+              "Did you say which sources to treat with caution?"
+            ],
+            "hints": [
+              "Pick a question tied to a decision someone must make in the next few months.",
+              "\"What is the best way to...\" is an opinion question. Try \"How do organizations like ours...\" instead.",
+              "If the scope feels too wide, add a place, a size and a time period."
+            ]
+          },
+          "coachGoal": "write a one-page research assignment for a question from my own work",
+          "coachFocus": "Challenge my question if it is really a request for an opinion, and make sure I write down what I already believe.",
+          "check": {
+            "title": "Did it answer the question you asked?",
+            "steps": [
+              "When a report comes back, put its first paragraph next to your question.",
+              "If the report answers an easier or broader question, send it back with the brief, not a new prompt."
+            ]
+          },
+          "departments": {
+            "public-works": "How do cities our size set and report response-time targets for pothole repairs, and what happened to complaints after they published them?",
+            "finance": "How do comparable cities present the annual budget to residents online, and is there any evidence residents use it?",
+            "hr": "What does published research from the last three years say about hybrid work and retention in local government?"
+          },
+          "capabilities": [
+            "long-research"
+          ],
+          "fallback": "No research mode on your account? The brief is still the work. Use it to guide several shorter questions in a grounded notebook, one heading at a time.",
+          "skillSlug": "research-brief-writer",
+          "buildsOn": [
+            {
+              "label": "Screen 3.3: Plan-Before-Build",
+              "href": "/learn?part=3&screen=c-2-copilot-cowork"
+            }
+          ]
+        },
+        {
+          "id": "vendor-scan",
+          "label": "1.2",
+          "shortLabel": "1.2 Vendor Scan",
+          "title": "Vendor and Market Scan",
+          "kind": "pattern",
+          "minutes": 35,
+          "leaveWith": "A fair first picture of a market: a short list, a claims check, the true yearly cost, and questions to ask in a demo.",
+          "idea": [
+            "Before a formal purchase starts, someone has to find out what exists. That early look used to take days of reading vendor websites. AI can do the reading in minutes.",
+            "The risk is that most of what it reads was written by vendors. A sales page is a claim, not a fact. Your job is to sort every statement into one of three groups: a fact you can check, a claim that needs proof, or sales language.",
+            "Then do the arithmetic yourself. A low subscription price can hide a fee for every booking, every user or every transaction. Multiply those fees by your own volumes before comparing anything.",
+            "This scan comes before your purchasing process. It does not replace it. Ask your purchasing office how an early scan may be used, and never let it stand in for a formal comparison."
+          ],
+          "worked": {
+            "intro": "Two made-up vendors sent Cedar Hollow a sales sheet each. This prompt sorts their claims and works out what each would really cost at 2,340 bookings a year.",
+            "prompt": "I have attached two vendor sales sheets and my notes on how our booking system works today. Both sheets were written by the vendors.\n\nFirst, restate our need in three lines: what the product must do, who uses it, and which rules it must meet. Wait for me to confirm.\n\nThen:\n1. Put each numbered claim in a table: Claim, Who says it, Type, What would prove it. Type must be Checkable fact, Needs proof, or Sales language.\n2. Work out the true yearly cost of each vendor at our volume. Include every recurring fee and show the arithmetic.\n3. Work out the total over three years, including one-time costs.\n4. Write 8 demo questions that would expose a weak answer.\n5. List what the sheets do not tell us.\n\nDo not recommend a vendor. Do not estimate a price that is not written down.",
+            "exampleId": "vendor-scan-example",
+            "practiceFileIds": [
+              "booking-vendor-one-pagers",
+              "booking-system-current-notes",
+              "booking-system-budget-line"
+            ]
+          },
+          "brief": {
+            "goal": "Run a first scan of a market your team may buy from, or practice on the two vendor sheets.",
+            "done": [
+              "A claims table with every statement sorted into one of the three types.",
+              "A true yearly cost for each option, using your own volumes, with the arithmetic shown.",
+              "Eight demo questions, including one about getting your data out if you leave."
+            ],
+            "checkpoints": [
+              "Is every price from a written source, with none estimated?",
+              "Did you check each of your own rules against each option?",
+              "Have you asked purchasing how this scan may be used?"
+            ],
+            "hints": [
+              "Start with the practice files. Try your own market once the method feels familiar.",
+              "Per-use fees are the usual surprise. Search each sheet for the words \"per\" and \"each\".",
+              "A blank is not a yes. If a sheet does not mention accessibility, that is a question for the vendor."
+            ]
+          },
+          "coachGoal": "run a fair first scan of a market, separating vendor claims from facts",
+          "coachFocus": "Make me redo the yearly cost arithmetic myself before you confirm it.",
+          "check": {
+            "title": "Vendor claims against independent sources",
+            "steps": [
+              "Pick two \"Checkable fact\" rows and find where you would confirm each one.",
+              "Redo the yearly cost on a calculator. In the worked example, the cheaper subscription costs more each year.",
+              "Count the \"Needs proof\" rows. Each one is a question, not a reason to buy."
+            ]
+          },
+          "departments": {
+            "public-works": "Scan the market for work-order or asset-management software. Watch for fees per asset or per user.",
+            "finance": "Scan options for online payment or budget-transparency tools. Watch for transaction percentages.",
+            "hr": "Scan applicant-tracking or learning systems. Watch for fees per job posting or per learner."
+          },
+          "capabilities": [
+            "long-research",
+            "chat-upload"
+          ],
+          "fallback": "With no research mode, upload the sales sheets you already have and run the claims check and the cost arithmetic. That is the half that matters most.",
+          "skillSlug": "vendor-market-scanner",
+          "buildsOn": [
+            {
+              "label": "Work Recipe: Compare Vendor Quotes Side by Side",
+              "href": "/projects?recipe=vendor-quote-comparison"
+            }
+          ]
+        },
+        {
+          "id": "peer-cities",
+          "label": "1.3",
+          "shortLabel": "1.3 Other Cities",
+          "title": "How Do Other Cities Do It?",
+          "kind": "pattern",
+          "minutes": 35,
+          "leaveWith": "A comparison of how three to five peer organizations handle the same problem, with a link, a quote and a date for every fact.",
+          "idea": [
+            "\"How do other cities handle this?\" is one of the most useful questions in public service, and one of the slowest to answer. It is also a question AI research modes handle well, because the answers sit on public web pages.",
+            "It is also where AI makes things up most convincingly. A city name, a dollar figure and a year can look exactly right and be wrong. The fix is a simple rule: every fact needs a link to the exact page, a short direct quote, and the date on that page.",
+            "Ask for official sources first: the city's own website, council and staff reports, budgets and audits. News stories are good for finding leads and poor for facts.",
+            "Expect blanks. Cost and \"what went wrong\" are rarely published. A table with honest blanks is worth more than a full one you cannot trust. The blanks tell you who to phone."
+          ],
+          "worked": {
+            "intro": "This is a real snapshot, run on November 30, 2026, of how three real cities let residents book park facilities. Open the example, then open the links and check the quotes yourself. Pages change, so you may find one that no longer matches. That is the point of the exercise.",
+            "prompt": "Research how US cities let residents reserve park shelters, community rooms and sports fields online.\n\nFind 3 cities. Use only each city's own official website or official reservation page. For each city, report:\n1. What can be reserved online.\n2. The name of the booking system, only if the page states or shows it.\n3. One rule a reader could check, such as a refund cut-off or how far ahead you must book, with a short direct quote from the page.\n4. Any date shown on the page.\n\nGive the exact link for every fact. If a fact is not on an official page, write \"not found\". Do not use memory, news stories or vendor websites. Do not report costs or problems unless an official report states them.\n\nEnd with what is common, what differs, and a list of what you could not confirm.",
+            "exampleId": "peer-city-benchmark-example",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Compare how three to five peer organizations handle one program or problem from your own work.",
+            "done": [
+              "A table with one row per organization and three to five things compared.",
+              "A link, a quote and a date, or \"no date shown\", for every cell.",
+              "A \"could not confirm\" list, and the date you ran the research."
+            ],
+            "checkpoints": [
+              "Did you agree what makes a fair comparison before searching?",
+              "Did you open at least three links yourself?",
+              "Is anything in the table from a news story or a vendor page? Mark it."
+            ],
+            "hints": [
+              "Choose things that can be quoted or counted, such as a deadline, a fee or a rule.",
+              "If the AI gives a fact with no link, ask for the link. If it cannot give one, delete the fact.",
+              "Before this goes in a memo, phone or email one of the cities to confirm."
+            ]
+          },
+          "coachGoal": "research how peer organizations handle a problem and check every citation",
+          "coachFocus": "Do not let me accept any fact without a link, a quote and a date. Make me open three links myself.",
+          "check": {
+            "title": "Open three citations",
+            "steps": [
+              "Open three links from your table.",
+              "On each page, confirm the city, find the quoted words, and look for a date.",
+              "If a quote is not on the page, remove that row and ask the AI where it came from."
+            ]
+          },
+          "departments": {
+            "public-works": "Compare how three peer cities publish pothole or streetlight repair targets, and what each says about meeting them.",
+            "finance": "Compare how three peer cities set and publish a fee, such as a permit or rental fee, and when each last changed it.",
+            "hr": "Compare the published hybrid-work or leave policies of three peer cities, quoting each policy directly."
+          },
+          "capabilities": [
+            "long-research"
+          ],
+          "fallback": "With no research mode, find the three official pages yourself, add them to a grounded notebook as sources, and ask for the comparison with citations. It is slower, and every fact comes from a page you chose.",
+          "skillSlug": "peer-city-benchmarker",
+          "buildsOn": [
+            {
+              "label": "Screen 1.4: Lock AI to Official Policies",
+              "href": "/learn?part=1&screen=a-3-notebooks-setup"
+            },
+            {
+              "label": "Screen 3.2: Audit Sources",
+              "href": "/learn?part=3&screen=c-1-skills-vs-mcp"
+            }
+          ]
+        },
+        {
+          "id": "read-evidence",
+          "label": "1.4",
+          "shortLabel": "1.4 Read the Evidence",
+          "title": "Reading the Evidence",
+          "kind": "pattern",
+          "minutes": 30,
+          "leaveWith": "A plain summary of a report, with each statement sorted and each finding rated for how far you can trust it.",
+          "idea": [
+            "Papers, audits and \"best practice\" guides arrive faster than anyone can read them. AI can summarize one in seconds. A summary alone is risky, because it gives a careful measurement and a hopeful quote the same weight.",
+            "Ask for a sorting first. Every statement in a report is one of four things: something that was measured, somebody's opinion, sales language, or a recommendation.",
+            "Then ask how strong each measurement is. Was it counted from records, before and after? Was it a survey of people who chose to answer? How many people? Compared with what?",
+            "The most useful section is the last one: what the report does not tell you. Missing costs, missing staff hours and missing comparison groups are common, and they are usually what a decision turns on."
+          ],
+          "worked": {
+            "intro": "Linden Ridge is a made-up neighboring city that moved to online booking. Its 12-month review mixes solid findings with opinion and a line from the vendor. This prompt sorts them.",
+            "prompt": "I have attached a 12-month review from another city. Use only this document. Do not add outside facts.\n\nFirst, tell me in five lines: who wrote it, who it is about, what period it covers, how the information was gathered, and what looks missing. Wait for me to say continue.\n\nThen:\n1. Summarize it in five plain sentences.\n2. Put every statement in a table: Statement, Section, Type, Strength, Why. Type is Measured finding, Opinion, Sales language or Recommendation. Strength is Strong, Moderate or Weak, for measured findings only.\n3. Recalculate one percentage from the raw numbers and show the arithmetic.\n4. List what the document does not tell us.\n\nNever turn an opinion into a finding. Give the section number for every statement.",
+            "exampleId": "evidence-reading-example",
+            "practiceFileIds": [
+              "booking-pilot-evaluation-summary"
+            ]
+          },
+          "brief": {
+            "goal": "Read one real report, audit or best-practice guide from your own field this way.",
+            "done": [
+              "A five-sentence summary a colleague could repeat.",
+              "A sorting table with a section or page number for every row.",
+              "A list of what the document does not tell you."
+            ],
+            "checkpoints": [
+              "Do you know who wrote and paid for the document?",
+              "Did you confirm two numbers in the document yourself?",
+              "Does the recommendation follow from the findings, or from the opinions?"
+            ],
+            "hints": [
+              "Use a public document. If it is internal, check that you are allowed to upload it.",
+              "Surveys are the usual weak spot. Ask who was invited to answer and who was not.",
+              "A long document works better in a grounded notebook, where each answer shows its source."
+            ]
+          },
+          "coachGoal": "read a report or evaluation critically and judge how strong its evidence is",
+          "coachFocus": "Ask me to sort three statements myself before you show me your own sorting.",
+          "check": {
+            "title": "Finding, opinion or marketing?",
+            "steps": [
+              "Find two \"Measured finding\" rows in the document and confirm the numbers.",
+              "Recalculate one percentage yourself. In the worked example, 410 calls falling to 190 is a 54% drop.",
+              "Ask who wrote it. A report the vendor helped write needs a second source."
+            ]
+          },
+          "departments": {
+            "public-works": "Read a published evaluation of a road-treatment or fleet program. Look for whether results were measured against streets that were left alone.",
+            "finance": "Read an audit report from another city. Separate the auditor's findings from management's response.",
+            "hr": "Read a published study on a hiring or retention practice. Check the sample size and who took part."
+          },
+          "capabilities": [
+            "chat-upload",
+            "grounded-workspace"
+          ],
+          "fallback": "",
+          "skillSlug": "evidence-reader",
+          "buildsOn": [
+            {
+              "label": "Screen 1.4: Lock AI to Official Policies",
+              "href": "/learn?part=1&screen=a-3-notebooks-setup"
+            }
+          ]
+        },
+        {
+          "id": "trend-briefing",
+          "label": "1.5",
+          "shortLabel": "1.5 Trend Briefing",
+          "title": "Trend Briefing",
+          "kind": "pattern",
+          "minutes": 30,
+          "leaveWith": "A one-page briefing on what is changing and what it means for your department, with a date on every claim.",
+          "idea": [
+            "A trend briefing answers two questions for a busy reader: what is changing, and what does it mean for us? It is the kind of work consultants are paid for, and you can now produce a first draft yourself.",
+            "Three rules keep it honest. Date every claim, and drop anything with no date. Count the sources: one article is a mention, and it takes at least two independent sources to call something a trend. Keep what comes from your own files apart from what comes from outside.",
+            "Your own data deserves the same care. A rising line over six months may only be the season. Before you call it a trend, ask what a full year would show.",
+            "End every item with a \"so what\": one practical sentence. If you cannot write one, the item does not belong in the briefing."
+          ],
+          "worked": {
+            "intro": "This briefing uses Cedar Hollow's own complaint log for the inside view. The outside half is left as a template on purpose, because your own run should fill it with real, dated sources.",
+            "prompt": "Write a one-page trend briefing on resident facility booking for our Parks & Recreation Director. I have attached our complaint log and our notes on the current system.\n\nFirst, check the complaint log for duplicate rows and for categories spelled more than one way. Tell me what you found and wait for me to say continue.\n\nPart A, from our files only: three items. For each: What is changing, Evidence (with the count), How sure (Trend, Early signal or Single mention), and So what for us.\n\nPart B, from outside sources: up to three items in the same format. Every item needs a source name, a date and a link. Only call something a Trend if two independent sources agree. Use sources from the last 12 months. Leave out anything with no date.\n\nEnd with: What to watch, What we left out, and today's date.",
+            "exampleId": "trend-briefing-example",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key",
+              "booking-system-current-notes"
+            ]
+          },
+          "brief": {
+            "goal": "Write a one-page trend briefing for your own department head.",
+            "done": [
+              "Three to five items, each with evidence, a date and a \"so what\".",
+              "Your own data and outside sources kept in separate parts.",
+              "A \"what we left out\" list and a run date."
+            ],
+            "checkpoints": [
+              "Does every outside claim have a date and a link?",
+              "Does any \"Trend\" rest on one source or one company's press release?",
+              "Could your team act on each \"so what\"?"
+            ],
+            "hints": [
+              "If you have no data of your own to share, write Part B only and say so at the top.",
+              "Ask for sources from the last 12 months, or older articles will be presented as news.",
+              "Read it aloud. If it takes more than three minutes, cut an item."
+            ]
+          },
+          "coachGoal": "write a one-page trend briefing where every claim has a date and a source",
+          "coachFocus": "Stop me if I call something a trend on the strength of one source or one season of data.",
+          "check": {
+            "title": "Date every claim",
+            "steps": [
+              "Open two outside sources and confirm the date and the claim.",
+              "Check one number from your own files against the file. The practice log has 47 unique complaints, not 48.",
+              "Remove any item with no date."
+            ]
+          },
+          "departments": {
+            "public-works": "What is changing in how cities handle service requests, and what would it mean for our crews?",
+            "finance": "What is changing in how local governments collect payments or report spending, and what would it mean for our counter staff?",
+            "hr": "What is changing in public-sector hiring and retention, and what would it mean for our next recruitment?"
+          },
+          "capabilities": [
+            "long-research",
+            "chat-upload"
+          ],
+          "fallback": "With no research mode, write Part A from your own files, and build Part B from two or three dated sources you find and upload yourself.",
+          "skillSlug": "trend-briefing-builder",
+          "buildsOn": [
+            {
+              "label": "Work Recipe: Spot Anomalies & Trends in Service Tickets",
+              "href": "/projects?recipe=service-ticket-trends"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "number": 2,
+      "status": "coming",
+      "shortLabel": "The Assembly Line",
+      "title": "The Assembly Line",
+      "shiftNumber": 2,
+      "summary": "Link saved checklists so that one input produces a finished package, first by hand and then as a single agent task.",
+      "comingScreens": [
+        "From a task to a chain",
+        "Build your first chain",
+        "Let the tool run the chain"
+      ]
+    },
+    {
+      "id": "unit-3",
+      "number": 3,
+      "status": "live",
+      "shortLabel": "The Consulting Engagement",
+      "title": "The Consulting Engagement",
+      "shiftNumber": 3,
+      "summary": "Run AI the way a consulting firm runs an engagement: separate roles, separate phases, and you as the lead who decides. Then hand the whole engagement to one lead agent.",
+      "screens": [
+        {
+          "id": "engagement-phases",
+          "label": "3.1",
+          "shortLabel": "3.1 How It Works",
+          "title": "How a Consulting Engagement Works",
+          "kind": "concept",
+          "visual": "phases",
+          "minutes": 10,
+          "leaveWith": "The five phases of an engagement, the role that does each one, and why keeping them apart gives better advice.",
+          "idea": [
+            "When an organization hires a consulting firm, it is not buying one clever answer. It is buying a method: several people with different jobs, working through a problem in a fixed order, with someone in charge who decides what happens next.",
+            "You can run AI the same way. One role scopes the problem. One studies how things work today. One builds options. One makes a recommendation. And one, the critic, tries to knock that recommendation down.",
+            "Keeping the roles apart matters. If you ask one chat to analyze, recommend and criticize in a single reply, it tends to agree with itself. A separate critic that has not seen the reasoning finds more.",
+            "This is what Orchestration means: one lead directing several helpers. We call the lead the Project Manager. On the next three screens the Project Manager is you. On Screen 3.5 you hand that job to an agent, and see what it gets right and wrong."
+          ],
+          "brief": {
+            "goal": "Choose the problem you will run through an engagement on the next four screens.",
+            "done": [
+              "One operational problem, written in two sentences.",
+              "The decision it leads to, and who makes it.",
+              "A note of which files or facts you can safely share, or a choice to use the Cedar Hollow practice files."
+            ],
+            "checkpoints": [
+              "Is it a real decision, with more than one reasonable answer?",
+              "Can you describe it without confidential details?"
+            ],
+            "hints": [
+              "Good choices: a slow process, an aging tool, a service residents complain about.",
+              "If nothing safe comes to mind, use the Cedar Hollow booking system. All the files are provided."
+            ]
+          },
+          "coachGoal": "choose a real operational problem to run through a five-phase consulting engagement",
+          "coachFocus": "Help me check that the problem leads to a real decision with more than one reasonable answer.",
+          "check": {
+            "title": "Is it a decision or a task?",
+            "steps": [
+              "Finish this sentence: \"Someone must decide whether to...\"",
+              "If you cannot finish it, the problem is a task. Choose another, or take it back to Unit 1."
+            ]
+          },
+          "departments": {
+            "public-works": "Should we change how street-light repair requests are taken in and scheduled?",
+            "finance": "Should we move a paper approval process, such as purchase requests, to an online form?",
+            "hr": "Should we redesign new-hire onboarding, which currently takes three weeks to complete?"
+          },
+          "capabilities": [],
+          "fallback": "",
+          "buildsOn": [
+            {
+              "label": "Screen 3.5: Polish With the 4-Role AI Council",
+              "href": "/learn?part=3&screen=c-4-claude-cowork"
+            }
+          ]
+        },
+        {
+          "id": "scope-diagnose",
+          "label": "3.2",
+          "shortLabel": "3.2 Scope & Diagnose",
+          "title": "Scope and Diagnose",
+          "kind": "pattern",
+          "minutes": 35,
+          "leaveWith": "A problem statement, and a diagnosis of how things work today built on counted facts.",
+          "idea": [
+            "Every engagement starts with scope: which decision, who makes it, by when, what is off the table, and which rules any answer must meet. Ten minutes here saves you a polished answer to the wrong question.",
+            "Then comes the diagnosis: how do things work today, and where does it hurt? A diagnosis is built from observed facts, such as counts, times and dates, and each number says where it came from.",
+            "Before the AI counts anything, have it check the data. Real logs have duplicate rows, categories spelled two ways, and gaps. An analysis that skips this step will be precise and wrong.",
+            "Ask what the data cannot show as well. Complaints only count the people who complained. Six months cannot show a yearly pattern. Saying so openly is what makes the rest believable."
+          ],
+          "worked": {
+            "intro": "This is Phases 1 and 2 of the Cedar Hollow engagement. Download the three files, run the prompt, and compare your counts with the answer key.",
+            "prompt": "Act as a consulting team working for me. I am the engagement lead and I make every decision. I have attached our notes on the current booking system, a complaint log and our budget notes.\n\nPhase 1, as Engagement Manager: write a problem statement. Include the decision, who makes it, what is out of scope, and the rules any answer must meet. List any questions you need answered. Then stop and wait for me.\n\nPhase 2, as Analyst, only after I say continue: first check the complaint log for duplicate rows, categories spelled more than one way, and missing months. Tell me what you found. Then describe how booking works today and give the three biggest problems, each with a number and the file it came from.\n\nLabel every number as From the files, Assumption or Estimate, and show any arithmetic. Finish with what the files cannot show.",
+            "exampleId": "consulting-engagement-example",
+            "practiceFileIds": [
+              "booking-system-current-notes",
+              "booking-complaint-log",
+              "booking-system-budget-line",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Write the scope and the diagnosis for the problem you chose on Screen 3.1.",
+            "done": [
+              "A problem statement with the decision, the decider and the rules.",
+              "Three problems, each with a number and its source.",
+              "A list of what your information cannot show."
+            ],
+            "checkpoints": [
+              "Did the AI check the data before counting?",
+              "Is every number labeled as from the files, an assumption or an estimate?",
+              "Did you recount one number yourself?"
+            ],
+            "hints": [
+              "Keep the answer key away from the AI. It is for you.",
+              "If you have no data, describe the process step by step and mark every time as your own estimate.",
+              "A project space keeps the files and the scope together for the next two screens."
+            ]
+          },
+          "coachGoal": "scope an operational problem and diagnose how things work today using counted facts",
+          "coachFocus": "Each time I state a number, ask me where it came from and whether it is a fact, an assumption or an estimate.",
+          "check": {
+            "title": "Observed facts or assumptions?",
+            "steps": [
+              "Recount one category in the source file. The practice log has 16 \"Could not see availability\" complaints out of 47.",
+              "Check that the duplicate row was caught: 47 unique complaints, not 48.",
+              "Underline every number with no source. Each one is an assumption until proven."
+            ]
+          },
+          "departments": {
+            "public-works": "Diagnose street-light repairs from a request log: time from report to repair, repeat reports for the same light, and which step waits longest.",
+            "finance": "Diagnose purchase requests from their dates: where requests sit, and how many are sent back.",
+            "hr": "Diagnose onboarding from a checklist with dates: which steps are late, and who each step is waiting on."
+          },
+          "capabilities": [
+            "chat-upload",
+            "project-space"
+          ],
+          "fallback": "",
+          "skillSlug": "consulting-engagement-lead",
+          "buildsOn": [
+            {
+              "label": "Work Recipe: Map & Improve a Clunky Process",
+              "href": "/projects?recipe=process-improvement"
+            },
+            {
+              "label": "Screen 2.3: Catch 5 CSV Traps",
+              "href": "/learn?part=2&screen=b-3-excel-dashboard"
+            }
+          ]
+        },
+        {
+          "id": "options-recommend",
+          "label": "3.3",
+          "shortLabel": "3.3 Options",
+          "title": "Options and Recommendation",
+          "kind": "pattern",
+          "minutes": 35,
+          "leaveWith": "Three real options with costs and risks, and a recommendation stated in its first sentence.",
+          "idea": [
+            "A recommendation is only as good as the options it was chosen from. Ask for three real ones. A favorite with two weak alternatives beside it is one option, not three.",
+            "One of the three must be \"change nothing\", and it must be costed honestly. Doing nothing is never free. It has a running cost, staff time, and the risk of something old failing.",
+            "Cost each option the same way: cash in year one, cash over three years, and staff time kept separate. Hours saved are not dollars saved unless a budget line changes. Mixing the two is the most common mistake in a business case.",
+            "Then state the recommendation in one sentence, followed by the assumptions it depends on. A reader who disagrees with an assumption can then see what would change."
+          ],
+          "worked": {
+            "intro": "This is Phases 3 and 4 of the Cedar Hollow engagement. Notice that \"change nothing\" costs $15,600 a year once staff time is counted.",
+            "prompt": "Continue the engagement using the scope and diagnosis we agreed. I have also attached two vendor sales sheets.\n\nPhase 3, as Strategist: give three real options. One must be \"change nothing\". For each option show: cash cost in year 1, cash cost over 3 years, staff time a year (kept separate from cash), what it fixes, what it does not fix, and which of our rules it meets. Show all arithmetic. Then stop and wait for me.\n\nPhase 4, as Engagement Manager, only after I say continue: recommend one option or a sequence. Put the recommendation in the first sentence. Give the three strongest reasons, then the three assumptions it depends on.\n\nDo not describe staff hours saved as money saved. Label every number as From the files, Assumption or Estimate.",
+            "exampleId": "consulting-engagement-example",
+            "practiceFileIds": [
+              "booking-vendor-one-pagers",
+              "booking-pilot-evaluation-summary",
+              "booking-system-budget-line"
+            ]
+          },
+          "brief": {
+            "goal": "Build three options and a recommendation for your own problem.",
+            "done": [
+              "Three options in one table, costed the same way.",
+              "\"Change nothing\" includes staff time and risk.",
+              "A one-sentence recommendation and the assumptions behind it."
+            ],
+            "checkpoints": [
+              "Are the two alternatives ones a reasonable person might choose?",
+              "Are staff time and cash kept in separate rows?",
+              "Did you redo the three-year cost on a calculator?"
+            ],
+            "hints": [
+              "A low-cost interim step is often the missing third option.",
+              "If you have no prices, use ranges and label them as estimates.",
+              "Check each option against the rules from your scope. One that breaks a rule is not an option."
+            ]
+          },
+          "coachGoal": "build three honestly costed options and a recommendation for an operational problem",
+          "coachFocus": "Test whether my 'change nothing' option is costed fairly, and whether my alternatives are real choices.",
+          "check": {
+            "title": "Is \"do nothing\" costed honestly?",
+            "steps": [
+              "Check that \"change nothing\" includes staff time. In the practice files: 375 hours at $32 is $12,000, plus $3,600 cash.",
+              "Redo one three-year total: $6,000 plus 3 times $7,800 is $29,400.",
+              "Find every place hours were turned into dollars, and make sure it is labeled as time."
+            ]
+          },
+          "departments": {
+            "public-works": "Options for street-light requests: keep the phone line, add an online form, or adopt a full service-request system.",
+            "finance": "Options for purchase requests: keep email, add a required-fields form, or buy an approval tool.",
+            "hr": "Options for onboarding: keep the checklist, assign each step an owner and a date, or adopt an onboarding system."
+          },
+          "capabilities": [
+            "chat-upload",
+            "project-space"
+          ],
+          "fallback": "",
+          "skillSlug": "business-case-builder",
+          "buildsOn": [
+            {
+              "label": "Work Recipe: Executive Business Case",
+              "href": "/projects?recipe=executive-business-case"
+            }
+          ]
+        },
+        {
+          "id": "red-team",
+          "label": "3.4",
+          "shortLabel": "3.4 The Red Team",
+          "title": "The Red Team",
+          "kind": "pattern",
+          "minutes": 25,
+          "leaveWith": "A critic role that attacks your recommendation, and a revised recommendation that is stronger for it.",
+          "idea": [
+            "A red team is a group whose only job is to find what is wrong with a plan before anyone else does. Consulting firms use one before a recommendation reaches the client. You can set one up in two minutes.",
+            "The critic needs three things to be useful. A clear role, such as a skeptical finance director. Only the recommendation, without the reasoning that led to it. And permission to be blunt.",
+            "Start the critic in a new chat. A critic in the same conversation has already read the argument and tends to go along with it. This is the simplest form of a sub-agent: a specialist with its own instructions and a narrow job.",
+            "Then judge the critic. If it changed nothing, it was too soft, and you should ask again. If it changed something, write down what. That list is your evidence that the recommendation was tested."
+          ],
+          "worked": {
+            "intro": "This is Phase 5 of the Cedar Hollow engagement. The critic raised six objections, and four of them changed the recommendation.",
+            "prompt": "You are a skeptical finance director. You did not write the recommendation below and you owe its authors nothing.\n\nRead the recommendation and the source files. Then:\n1. Give the six strongest objections, strongest first. For each one, name the number or assumption it attacks.\n2. Say which objections should change the recommendation, and how.\n3. Name anything the recommendation presents as a saving that is not a saving.\n4. Say what evidence would change your mind.\n\nDo not open with praise. Do not soften an objection. If the recommendation is sound, say so only after you have tried to break it.\n\nRecommendation:\n[Paste only the recommendation and its assumptions here, not the reasoning]",
+            "exampleId": "consulting-engagement-example",
+            "practiceFileIds": [
+              "booking-pilot-evaluation-summary",
+              "booking-system-budget-line"
+            ]
+          },
+          "brief": {
+            "goal": "Set up a critic for your own recommendation and revise it.",
+            "done": [
+              "A critic with a named role, started in a fresh chat or saved as a custom helper.",
+              "At least five objections, each tied to a number or an assumption.",
+              "A revised recommendation, with a short list of what changed."
+            ],
+            "checkpoints": [
+              "Did the critic see only the recommendation, not your reasoning?",
+              "Did anything change? If not, ask it to try harder.",
+              "Did you decide which objections to accept? That is your call, not the critic's."
+            ],
+            "hints": [
+              "Pick the critic your real audience resembles: a finance director, an auditor, a council member, a front-line supervisor.",
+              "Run two critics with different roles and compare what each one caught.",
+              "Save the critic as a skill or a custom helper so you can reuse it."
+            ]
+          },
+          "coachGoal": "set up a critic role that properly tests my recommendation",
+          "coachFocus": "If my critic comes back agreeable, help me rewrite its instructions so that it is tougher.",
+          "check": {
+            "title": "What did the critic change?",
+            "steps": [
+              "List what changed between the first recommendation and the revised one.",
+              "If the list is empty, the critic was too soft. Run it again with a tougher role.",
+              "Check one objection against the source file to confirm the critic read it correctly."
+            ]
+          },
+          "departments": {
+            "public-works": "Critic: a crew supervisor who has to live with the new process. Ask what happens on a storm day.",
+            "finance": "Critic: an external auditor. Ask what could not be evidenced.",
+            "hr": "Critic: an employee representative. Ask who is disadvantaged by the change."
+          },
+          "capabilities": [
+            "custom-agents"
+          ],
+          "fallback": "No custom helpers on your account? Open a new chat, paste the critic prompt and the recommendation, and you have the same thing.",
+          "skillSlug": "strategy-critic",
+          "buildsOn": [
+            {
+              "label": "Screen 3.5: the 4-Role AI Council",
+              "href": "/learn?part=3&screen=c-4-claude-cowork"
+            }
+          ]
+        },
+        {
+          "id": "hand-over",
+          "label": "3.5",
+          "shortLabel": "3.5 Hand It Over",
+          "title": "Hand the Engagement to a Project Manager",
+          "kind": "pattern",
+          "minutes": 40,
+          "leaveWith": "The same engagement run by one lead agent, and a clear view of what it did well and what it skipped.",
+          "idea": [
+            "On the last three screens you were the Project Manager. You carried work from one role to the next, decided when each phase was finished, and kept the critic apart. That is orchestration, done by hand.",
+            "An agent can now do that job. You give one lead agent the whole engagement. It makes a plan, hands each part to a helper, collects the results, and writes the memo. Your tool may call the helpers sub-agents.",
+            "You have done it once by hand, so you know what good looks like. That is what lets you manage an agent: you can spot what it skipped.",
+            "Ask for two things every time: the plan before it starts, and an account of what it did when it finishes. Then compare the result with your by-hand version. Expect it to be faster, sometimes sharper, and confidently wrong in a few places."
+          ],
+          "worked": {
+            "intro": "This illustration shows the engagement handed to a lead agent: the message, the plan it proposed, what came back, and four things it got wrong. If your account has no agent mode, read it in place of your own run.",
+            "prompt": "Run this engagement from start to finish: scope, diagnose, options, recommend, red team. The files are attached.\n\nWork like this:\n1. Show me your plan first and wait for my go-ahead.\n2. Use separate helpers for the diagnosis, the options and the red team. The red-team helper sees only the recommendation, not the reasoning.\n3. Before counting anything, remove exact duplicate rows and merge categories spelled more than one way. Tell me what you found.\n4. Stop and ask me before you assume any number that is not in the files.\n5. Keep staff time separate from cash. Never describe hours saved as money saved.\n\nFinish with a two-page memo and an account of your work: which helper did what, which files each one read, and anything you were unsure about. Do not send or share anything.",
+            "exampleId": "engagement-agent-run-example",
+            "practiceFileIds": [
+              "booking-system-current-notes",
+              "booking-complaint-log",
+              "booking-system-budget-line",
+              "booking-vendor-one-pagers",
+              "booking-pilot-evaluation-summary"
+            ]
+          },
+          "brief": {
+            "goal": "Hand your engagement to a lead agent and compare the result with your by-hand version.",
+            "done": [
+              "A plan you approved before the agent started.",
+              "A memo, and the agent's own account of what it did.",
+              "A list of what the agent skipped or got wrong, and one correction sent back."
+            ],
+            "checkpoints": [
+              "Did you read the plan before saying go?",
+              "Did you compare at least three numbers with your by-hand version?",
+              "When you found a mistake, did you fix the instructions and not only the memo?"
+            ],
+            "hints": [
+              "Choose manual approval if your tool offers it, so the agent asks before each action.",
+              "If the agent skips the plan, stop it and ask again. The plan is your first quality check.",
+              "No agent mode? Read the illustration and list what you would have caught."
+            ]
+          },
+          "coachGoal": "hand a multi-phase engagement to a lead agent and review its work properly",
+          "coachFocus": "After the agent finishes, quiz me on what I would check first, before you tell me what you would check.",
+          "check": {
+            "title": "What did it skip?",
+            "steps": [
+              "Put the agent's memo beside your by-hand version and compare three numbers.",
+              "Read the account of work. Did every helper read the files it needed?",
+              "Send one correction that fixes the cause, such as \"remove duplicate rows before counting\"."
+            ]
+          },
+          "departments": {
+            "public-works": "Hand over the street-light engagement. Check whether the agent counted repeat reports for one light as separate problems.",
+            "finance": "Hand over the purchase-request engagement. Check whether it treated faster approval as a budget saving.",
+            "hr": "Hand over the onboarding engagement. Check whether it assumed every new hire starts on a Monday."
+          },
+          "capabilities": [
+            "agent-mode",
+            "custom-agents"
+          ],
+          "fallback": "Agent mode needs a paid plan on Copilot and Claude, and a personal account on Gemini. Without it, you have already done the real work by hand on Screens 3.2 to 3.4. Read the illustration and write down what you would have caught.",
+          "skillSlug": "consulting-engagement-lead",
+          "buildsOn": [
+            {
+              "label": "Screen 3.1: The Trust Ladder",
+              "href": "/learn?part=3&screen=building-blocks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "number": 4,
+      "status": "coming",
+      "shortLabel": "The Standing Team",
+      "title": "The Standing Team",
+      "shiftNumber": 4,
+      "summary": "Move from a project that ends to a team that stays: named roles, a shared memory, and a quick routine for reviewing its work.",
+      "comingScreens": [
+        "Design your team",
+        "Give the team a memory",
+        "Reviewing instead of doing",
+        "When the team gets it wrong"
+      ]
+    },
+    {
+      "id": "unit-5",
+      "number": 5,
+      "status": "coming",
+      "shortLabel": "The Fleet",
+      "title": "The Fleet",
+      "shiftNumber": 5,
+      "summary": "Several teams working side by side and on a schedule, so that work is ready when you arrive.",
+      "comingScreens": [
+        "Work that is ready when you arrive",
+        "Running work side by side",
+        "Your morning desk",
+        "Right-size the fleet"
+      ]
+    },
+    {
+      "id": "capstone",
+      "number": 6,
+      "status": "live",
+      "shortLabel": "Your Plan",
+      "title": "Your Operating Plan",
+      "shiftNumber": null,
+      "summary": "Put what you have built on one page: the work you are handing off, the roles you use, how you review, and your safety gates.",
+      "screens": [
+        {
+          "id": "operating-plan",
+          "label": "Plan",
+          "shortLabel": "Your Operating Plan",
+          "title": "Your Operating Plan (First Version)",
+          "kind": "capstone",
+          "minutes": 30,
+          "leaveWith": "One page you can keep at your desk and show your supervisor: what AI does for you, what you still do, and how you check it.",
+          "idea": [
+            "You started this section with three pieces of work to hand off. Since then you have written a research brief, checked citations, read evidence critically, and run a full engagement with a critic.",
+            "An operating plan puts that on one page. It lists the work you hand off, the roles you use, how you review their work, and the lines you will not cross.",
+            "Writing it down turns a set of experiments into a way of working, and gives you something to show your supervisor or IT team. It also makes clear that you are still the one accountable.",
+            "This is a first version. The later units add a standing team and scheduled work. When you are ready for bigger projects in tools such as Claude Code, Codex or Antigravity, this page is what you will bring with you."
+          ],
+          "worked": {
+            "intro": "Here is the first version of Riley Park's plan. It is short on purpose.",
+            "prompt": "Help me write a one-page operating plan for how I use AI at work. Ask me for each section in turn and wait for my answer:\n\n1. The three pieces of work I am handing off. For each: how it runs, what I still do myself, and how I check it.\n2. The roles I use, such as researcher, analyst and critic. For each: what it does, and what it may not do.\n3. My review routine, in three lines.\n4. My safety gates: what data I use, what must be read by me before it goes anywhere, and what I have not connected.\n5. What I want to add next.\n\nUse my words. Keep it to one page. Do not add tasks, tools or claims I did not give you.",
+            "exampleId": "operating-plan-example",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Write the first version of your own operating plan.",
+            "done": [
+              "One page with all five sections.",
+              "A check written down for each piece of handed-off work.",
+              "Safety gates you would be comfortable showing your IT team."
+            ],
+            "checkpoints": [
+              "Is every item something you actually do now, not something you plan to do?",
+              "Does each role have a \"may not do\"?",
+              "Have you shown it to one colleague or your supervisor?"
+            ],
+            "hints": [
+              "Go back to your workload audit from Screen 0.2 and update the three choices.",
+              "A two-line review routine you follow is better than a ten-line one you will not.",
+              "Date the page. You will revise it."
+            ]
+          },
+          "coachGoal": "write a one-page operating plan for how I use AI at work",
+          "coachFocus": "Do not let me list anything I am not yet doing. Ask for an example of each item.",
+          "check": {
+            "title": "Would you show it to IT?",
+            "steps": [
+              "Read the safety gates as if you were your IT security lead.",
+              "Confirm nothing is connected to a work system without approval.",
+              "Check that every handed-off task has a named check and a named owner: you."
+            ]
+          },
+          "departments": {
+            "public-works": "Roles might include a researcher for peer-city practice and an analyst for the request log. The crew scheduling decisions stay with you.",
+            "finance": "Roles might include an analyst for variance notes and a critic for business cases. Nothing touches the finance system.",
+            "hr": "Roles might include a researcher for policy questions and a drafter for guides. Anything about a named employee stays with you."
+          },
+          "capabilities": [],
+          "fallback": "",
+          "skillSlug": "put-ai-to-work-coach",
+          "buildsOn": []
+        }
+      ]
+    }
+  ]
+}

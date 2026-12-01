@@ -1,0 +1,33 @@
+ANSWER KEY - booking-complaint-log.csv (Fictional Practice Data)
+
+Use this to check the AI's counts yourself. Do not give this file to the AI.
+
+ROWS
+- Rows in the file: 48
+- Exact duplicate rows: 1 (CMP-131 repeats the row above it)
+- Unique complaints: 47
+
+TRAPS TO CATCH
+1. One complaint was entered twice. Count 47, not 48.
+2. "Double booking" is spelled two ways: "Double booking" (7 rows) and "double-booking" (2 rows). They are the same category: 9 in total.
+3. The log covers January to June only. Complaints rise toward summer, when shelters are busiest. Six months cannot show whether the problem is getting worse year over year.
+
+COMPLAINTS BY CATEGORY (unique complaints, spellings merged)
+- Could not see availability: 16 (34%), average 7.1 minutes to resolve
+- Double booking: 9 (19%), average 46.9 minutes to resolve
+- Payment problem: 8 (17%), average 15.6 minutes to resolve
+- Phone wait: 7 (15%), average 11.1 minutes to resolve
+- Refund delay: 5 (11%), average 28.4 minutes to resolve
+- Other: 2 (4%), average 11.0 minutes to resolve
+
+COMPLAINTS BY MONTH (unique complaints)
+- 2026-01: 5
+- 2026-02: 6
+- 2026-03: 7
+- 2026-04: 9
+- 2026-05: 9
+- 2026-06: 11
+
+WHAT THE LOG CANNOT TELL YOU
+- How many residents had a problem and did not complain.
+- Whether complaints per booking are rising, because the log has no booking counts by month.

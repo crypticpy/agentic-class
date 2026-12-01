@@ -489,6 +489,112 @@ for (const res of resourcesJson.resources) {
   }
 }
 
+// 4c. Put AI to Work (data/put-ai-to-work.json)
+const workJson = JSON.parse(
+  fs.readFileSync(path.join(root, "data", "put-ai-to-work.json"), "utf8")
+);
+const workDeptIds = new Set(workJson.departments.map((d) => d.id));
+const workUnitIds = new Set(workJson.units.map((u) => u.id));
+const workScreenIds = new Set();
+const courseOutlineSrc = fs.readFileSync(
+  path.join(root, "data", "course-outline.ts"),
+  "utf8"
+);
+let workScreenCount = 0;
+for (const shift of workJson.shifts) {
+  if (!workUnitIds.has(shift.unitId)) {
+    errors.push(`Put AI to Work: shift ${shift.number} points to missing unit ${shift.unitId}`);
+  }
+}
+for (const unit of workJson.units) {
+  if (!["live", "coming"].includes(unit.status)) {
+    errors.push(`Put AI to Work: ${unit.id} has a bad status`);
+  }
+  if (unit.status === "coming") {
+    if (!Array.isArray(unit.comingScreens) || unit.comingScreens.length < 1) {
+      errors.push(`Put AI to Work: coming unit ${unit.id} needs comingScreens`);
+    }
+    continue;
+  }
+  if (!Array.isArray(unit.screens) || unit.screens.length < 1) {
+    errors.push(`Put AI to Work: live unit ${unit.id} has no screens`);
+    continue;
+  }
+  for (const screen of unit.screens) {
+    const where = `Put AI to Work ${screen.label} (${screen.id})`;
+    workScreenCount += 1;
+    if (workScreenIds.has(screen.id)) errors.push(`${where}: duplicate screen id`);
+    workScreenIds.add(screen.id);
+    for (const field of ["title", "shortLabel", "leaveWith", "coachGoal", "coachFocus"]) {
+      if (!screen[field]) errors.push(`${where}: missing ${field}`);
+    }
+    if (!Array.isArray(screen.idea) || screen.idea.length < 2) {
+      errors.push(`${where}: "idea" needs at least 2 paragraphs`);
+    }
+    if (!screen.brief?.goal || !(screen.brief.done?.length >= 2)) {
+      errors.push(`${where}: brief needs a goal and at least 2 "done" items`);
+    }
+    if (!(screen.brief?.checkpoints?.length >= 2) || !(screen.brief?.hints?.length >= 2)) {
+      errors.push(`${where}: brief needs at least 2 checkpoints and 2 hints`);
+    }
+    if (!screen.check?.title || !(screen.check.steps?.length >= 2)) {
+      errors.push(`${where}: every screen needs a "check the work" habit with 2+ steps`);
+    }
+    for (const deptId of workDeptIds) {
+      if (!screen.departments?.[deptId]) {
+        errors.push(`${where}: missing department example for ${deptId}`);
+      }
+    }
+    if (screen.kind !== "concept" && !screen.worked) {
+      errors.push(`${where}: pattern and capstone screens need a worked example`);
+    }
+    if (screen.worked) {
+      if (!screen.worked.prompt || !screen.worked.intro) {
+        errors.push(`${where}: worked example needs an intro and a prompt`);
+      }
+      if (screen.worked.exampleId && !exampleExists(screen.worked.exampleId)) {
+        errors.push(`${where}: missing example ${screen.worked.exampleId}`);
+      }
+      for (const id of screen.worked.practiceFileIds ?? []) {
+        if (!practiceIds.has(id)) errors.push(`${where}: unknown practice file ${id}`);
+      }
+    }
+    if (screen.skillSlug && !expectedSkills.includes(screen.skillSlug)) {
+      errors.push(`${where}: unknown skill ${screen.skillSlug}`);
+    }
+    for (const capId of screen.capabilities ?? []) {
+      if (!platformMap.capabilities[capId]) {
+        errors.push(`${where}: unknown platform capability ${capId}`);
+      }
+    }
+    // A screen that leans on research, agents or scheduling must say what to do without them.
+    const gated = ["long-research", "agent-mode", "custom-agents", "scheduled-tasks", "parallel-tasks"];
+    if ((screen.capabilities ?? []).some((c) => gated.includes(c)) && !screen.fallback) {
+      errors.push(`${where}: needs a "fallback" for accounts without the feature`);
+    }
+    for (const link of screen.buildsOn ?? []) {
+      const courseScreen = link.href.match(/^\/learn\?part=\d&screen=([a-z0-9-]+)$/);
+      const recipeLink = link.href.match(/^\/projects\?recipe=([a-z0-9-]+)$/);
+      if (courseScreen) {
+        if (!courseOutlineSrc.includes(`id: "${courseScreen[1]}"`)) {
+          errors.push(`${where}: "builds on" link points to missing course screen ${courseScreen[1]}`);
+        }
+      } else if (recipeLink) {
+        if (!recipeIds.has(recipeLink[1])) {
+          errors.push(`${where}: "builds on" link points to missing recipe ${recipeLink[1]}`);
+        }
+      } else {
+        errors.push(`${where}: unrecognised "builds on" link ${link.href}`);
+      }
+    }
+  }
+}
+for (const token of ["{goal}", "{done}", "{focus}"]) {
+  if (!workJson.coachPreamble?.includes(token)) {
+    errors.push(`Put AI to Work: coachPreamble is missing ${token}`);
+  }
+}
+
 // 5. Validate editorial images
 const editorialImages = [
   "hero-playbook.webp",
@@ -517,5 +623,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), and ${editorialImages.length} editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Put AI to Work screens, and ${editorialImages.length} editorial visuals.`
 );

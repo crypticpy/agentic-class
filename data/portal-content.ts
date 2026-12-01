@@ -48,6 +48,27 @@ export const TOOL_RENAMES: ToolRename[] = [
     note: "On personal Google accounts, Gems are becoming Skills. A Skill can be made by uploading a SKILL.md file.",
     sourceUrl: "https://support.google.com/gemini/answer/15146780?hl=en",
   },
+  {
+    oldName: "Scheduled prompts",
+    newName: "Scheduled tasks",
+    since: "late 2026",
+    note: "Microsoft renamed Copilot's Scheduled prompts to Scheduled tasks. Older scheduled prompts stop on December 31, 2026 and need to be made again.",
+    sourceUrl: "https://learn.microsoft.com/en-us/copilot/manage/scheduled-prompts",
+  },
+  {
+    oldName: "Gemini Spark",
+    newName: "Tasks in Gemini",
+    since: "November 2026",
+    note: "Google's agent has had three names: Gemini Agent, then Gemini Spark, and now Tasks in Gemini. It works on personal Google accounts only.",
+    sourceUrl: "https://support.google.com/gemini/answer/17094507",
+  },
+  {
+    oldName: "Copilot Deep Research",
+    newName: "Researcher",
+    since: "August 2026",
+    note: "Microsoft replaced Deep Research in personal Copilot with Researcher, which needs a paid plan.",
+    sourceUrl: "https://learn.microsoft.com/en-us/copilot/manage/faq-researcher",
+  },
 ];
 
 export interface AccessTier {
@@ -403,6 +424,26 @@ export const BUZZWORDS: BuzzwordEntry[] = [
     term: "Orchestrator",
     plainEnglish: "Project Manager",
     example: "A lead agent that splits a larger assignment into clear subtasks and checks the results."
+  },
+  {
+    term: "Sub-agent",
+    plainEnglish: "Specialist Helper",
+    example: "A helper with one narrow job and its own instructions, such as a critic that only sees your recommendation. A lead agent can start several and collect their work."
+  },
+  {
+    term: "Deep Research",
+    plainEnglish: "Long Assignment",
+    example: "A research mode that reads many sources for several minutes and returns a written report with links. It needs a clear one-page brief and a citation check."
+  },
+  {
+    term: "Scheduled Task",
+    plainEnglish: "Standing Order",
+    example: "Work you ask for once that then runs on a timetable, such as a briefing prepared every Monday morning."
+  },
+  {
+    term: "Agent Fleet",
+    plainEnglish: "Several Teams at Once",
+    example: "More than one agent or agent team working side by side on separate assignments, with finished work landing in one place for you to review."
   },
   {
     term: "Grounded Workspace",

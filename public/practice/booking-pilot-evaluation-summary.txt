@@ -1,0 +1,30 @@
+CITY OF LINDEN RIDGE - ONLINE FACILITY BOOKING: 12-MONTH REVIEW (SUMMARY)
+(Fictional Practice Data. Linden Ridge is a made-up city of about 61,000 residents.)
+
+1. BACKGROUND
+Linden Ridge Parks Department moved from phone-only booking to an online booking system on July 1, 2025. This summary covers the first 12 months. It was written by the Parks Department with input from the software vendor.
+
+2. WHAT WAS MEASURED
+2.1 Share of bookings made online: 58% by month 12 (from 0% before launch). Source: system records.
+2.2 Phone calls asking about availability: 410 a month before launch, 190 a month in months 10 to 12. Source: front-desk call tally.
+2.3 Double bookings: 14 in the year before launch, 2 in the year after. Source: incident log.
+2.4 Residents aged 65 and over: 80% of their bookings were still made by phone in month 12. Source: system records.
+2.5 Complaints about the card fee: 23 in 12 months. Source: complaint log.
+
+3. RESIDENT SURVEY
+3.1 An online survey was linked from the booking confirmation email. 212 people replied.
+3.2 71% said they were satisfied or very satisfied.
+3.3 The survey was only sent to people who completed a booking online.
+
+4. STAFF VIEW
+4.1 "Staff love the new system and would never go back." (Parks Director)
+4.2 Front-desk hours were not tracked before or after launch.
+
+5. VENDOR NOTE
+5.1 "This industry-leading platform delivers transformational results for communities of every size."
+
+6. COST
+6.1 Total cost in the first year: not stated in this summary.
+
+7. RECOMMENDATION IN THE REPORT
+7.1 "Every city our size should move to online booking without delay."

@@ -209,7 +209,11 @@ export type CapabilityId =
   | "spreadsheet-ai"
   | "image-flyer"
   | "small-app"
-  | "single-file-html";
+  | "single-file-html"
+  | "long-research"
+  | "custom-agents"
+  | "scheduled-tasks"
+  | "parallel-tasks";
 
 export interface PlatformFeature {
   /** What the feature is called on that platform today. */

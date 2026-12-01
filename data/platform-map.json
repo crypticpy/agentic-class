@@ -221,7 +221,7 @@
         "whereToFind": "Message box → Cowork (instead of Chat) → choose Manual approval → describe task",
         "freeTier": "no",
         "planNote": "Pro, Max, Ultra, Team or Enterprise; Enterprise needs owner to enable",
-        "caveat": "Pick 'Manual' so Claude asks before each action. Local files and browser use need the desktop app.",
+        "caveat": "Pick 'Manual' so Claude asks before each action. If you see no Chat or Cowork choice, your account has the merged Claude: just describe the task.",
         "sourceUrl": "https://support.claude.com/en/articles/13345190-get-started-with-cowork",
         "verified": true
       },
@@ -388,6 +388,162 @@
         "planNote": "Free for all Gemini users",
         "caveat": "You can copy or export the single HTML file anytime to open locally in Chrome or Edge.",
         "sourceUrl": "https://support.google.com/gemini/answer/16047321?hl=en",
+        "verified": true
+      }
+    },
+    "long-research": {
+      "plain": "Hand over one big research question and get back a written report with links to its sources.",
+      "copilot": {
+        "name": "Researcher",
+        "whereToFind": "Microsoft Copilot → + in the chat box → Insights → Research a topic; or Agents → Researcher",
+        "freeTier": "no",
+        "planNote": "Needs the Microsoft 365 Copilot license; 25 research requests a month",
+        "caveat": "A report can take 5 to 45 minutes. IT can block Researcher or switch off web search, which leaves it with no web sources.",
+        "sourceUrl": "https://learn.microsoft.com/en-us/copilot/manage/faq-researcher",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "Deep research",
+        "whereToFind": "Message box → + → Deep research; or Deep research in the sidebar",
+        "freeTier": "limited",
+        "planNote": "All plans; Free and Go get a small allowance, shown as a counter in the app",
+        "caveat": "Deleting the chat deletes the report, so save a copy. Work admins can limit who gets it.",
+        "sourceUrl": "https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt",
+        "verified": true
+      },
+      "claude": {
+        "name": "Research",
+        "whereToFind": "Turn on web search → + below the message box → Research",
+        "freeTier": "no",
+        "planNote": "Pro, Max, Ultra, Team and Enterprise; it uses up your normal limit faster",
+        "caveat": "Needs web search, which a work organization can switch off.",
+        "sourceUrl": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Deep Research",
+        "whereToFind": "gemini.google.com → Add files (below the text box) → Deep Research → check the plan → Start research",
+        "freeTier": "limited",
+        "planNote": "All plans; paid plans get higher daily limits",
+        "caveat": "Takes 5 to 10 minutes or more. You can leave the chat and come back when it is ready.",
+        "sourceUrl": "https://support.google.com/gemini/answer/15719111",
+        "verified": true
+      }
+    },
+    "custom-agents": {
+      "plain": "Set up a named helper with its own role and instructions, such as a critic or a researcher.",
+      "copilot": {
+        "name": "Agent Builder",
+        "whereToFind": "Microsoft Copilot (microsoft365.com/chat) or Teams → Agents → Create agent",
+        "freeTier": "limited",
+        "planNote": "Without the license: instructions and web search only. Work files as knowledge need the license",
+        "caveat": "Not available on the phone app. Helpers you make cannot hand work to each other without Copilot Studio.",
+        "sourceUrl": "https://learn.microsoft.com/en-us/plugins/prerequisites",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "Plugins and Skills",
+        "whereToFind": "Sidebar → Plugins → Plugin Creator; call one with @ in a chat",
+        "freeTier": "limited",
+        "planNote": "Plugin list on all plans; making your own skills is confirmed for Business, Enterprise and Edu",
+        "caveat": "Custom GPTs retire on December 11, 2026. On a personal plan, paste the role into a Project's instructions.",
+        "sourceUrl": "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt",
+        "verified": true
+      },
+      "claude": {
+        "name": "Skills",
+        "whereToFind": "Customize → Skills (turn on 'Create and edit files' first)",
+        "freeTier": "yes",
+        "planNote": "Skills on all plans; plugins and helper agents need a paid plan",
+        "caveat": "Claude decides when to start its own helper agents. A work organization can switch off user-made skills.",
+        "sourceUrl": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Skills",
+        "whereToFind": "Sidebar → Customize → Skills → Create; call one with / or @ in a chat",
+        "freeTier": "yes",
+        "planNote": "All personal plans and Google Workspace editions",
+        "caveat": "Gems are being replaced by Skills. Moved Gems arrive switched off, so turn them back on.",
+        "sourceUrl": "https://support.google.com/gemini/answer/17094296",
+        "verified": true
+      }
+    },
+    "scheduled-tasks": {
+      "plain": "Ask for a piece of work to be done on a schedule, such as a briefing every Monday morning.",
+      "copilot": {
+        "name": "Scheduled tasks",
+        "whereToFind": "Hover over a prompt you sent → Schedule this; manage under the Task icon → Scheduled",
+        "freeTier": "no",
+        "planNote": "Needs the Microsoft 365 Copilot license; up to 10 active schedules",
+        "caveat": "Formerly called Scheduled prompts. Old ones stop on December 31, 2026 and need making again.",
+        "sourceUrl": "https://learn.microsoft.com/en-us/copilot/manage/scheduled-prompts",
+        "verified": true
+      },
+      "chatgpt": {
+        "name": "Scheduled tasks",
+        "whereToFind": "Sidebar → Scheduled → New task, or ask for it in a chat",
+        "freeTier": "limited",
+        "planNote": "Free and Go: 3 active, once a day at most. Plus: 5. Business: 10",
+        "caveat": "A task pauses if you stop opening it. A task made inside a project cannot read that project's files.",
+        "sourceUrl": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
+        "verified": true
+      },
+      "claude": {
+        "name": "Scheduled tasks",
+        "whereToFind": "Scheduled (left sidebar) → New task; or ask in a chat and choose Schedule",
+        "freeTier": "no",
+        "planNote": "All paid plans; hourly, daily, weekly or weekdays",
+        "caveat": "Runs online with your computer off, unless the task needs a folder on your computer.",
+        "sourceUrl": "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Schedules",
+        "whereToFind": "Type the request with when and how often; manage under Scheduled in the sidebar",
+        "freeTier": "limited",
+        "planNote": "Up to 10 active; free access to chat schedules is not confirmed",
+        "caveat": "Schedules for Tasks work on personal Google accounts only. Activity history must be on.",
+        "sourceUrl": "https://support.google.com/gemini/answer/16316416",
+        "verified": true
+      }
+    },
+    "parallel-tasks": {
+      "plain": "Run several pieces of work at the same time and collect the results in one place.",
+      "copilot": {
+        "name": "Cowork: My tasks",
+        "whereToFind": "Microsoft Copilot → Cowork → My tasks; filter by Needs your input, In progress or Complete",
+        "freeTier": "no",
+        "planNote": "Same as Copilot Cowork: license plus usage-based billing",
+        "caveat": "Microsoft's help pages do not say plainly that separate tasks run at the same time.",
+        "sourceUrl": "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork",
+        "verified": false
+      },
+      "chatgpt": {
+        "name": "ChatGPT Work (several chats); dots",
+        "whereToFind": "Start more than one Work chat; finished work appears in Recents",
+        "freeTier": "no",
+        "planNote": "Paid plans; a dot (always-on helper) is on Pro, some Plus, Business and Enterprise",
+        "caveat": "OpenAI does not describe one inbox for finished work, or how many tasks run at once.",
+        "sourceUrl": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+        "verified": false
+      },
+      "claude": {
+        "name": "Several tasks at once",
+        "whereToFind": "Start more than one task; chats and tasks sit together in Recents",
+        "freeTier": "no",
+        "planNote": "Same plans as Cowork; no stated limit on how many",
+        "caveat": "Running several at once uses up your limit faster. Tasks that need files on your computer stop if the desktop app closes.",
+        "sourceUrl": "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude",
+        "verified": true
+      },
+      "gemini": {
+        "name": "Tasks in Gemini",
+        "whereToFind": "Sidebar → All; each task shows Ready, Needs attention or In progress",
+        "freeTier": "limited",
+        "planNote": "Up to 15 tasks at once",
+        "caveat": "Personal Google accounts only. On a work account, only Deep Research reports run in the background.",
+        "sourceUrl": "https://support.google.com/gemini/answer/17094196",
         "verified": true
       }
     }

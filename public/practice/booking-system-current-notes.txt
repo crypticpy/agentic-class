@@ -1,0 +1,36 @@
+CEDAR HOLLOW PARKS & RECREATION - FACILITY BOOKING: HOW IT WORKS TODAY
+(Fictional Practice Data. Notes gathered by the front-desk lead, July 2026.)
+
+THE SYSTEM
+- Name: Reservation Ledger, a desktop database installed in 2012.
+- Runs on two front-desk computers. Staff cannot open it from home or from another building.
+- The company that made it stopped supporting it in June 2024. An IT contractor keeps it running.
+
+HOW RESIDENTS BOOK
+- By phone or in person only. There is no web page showing which spaces are free.
+- Payment by card or check at the front desk. No online payment.
+- Staff type each booking into the Reservation Ledger by hand.
+
+WHAT CAN BE BOOKED
+- 14 spaces: 6 picnic shelters, 5 community rooms, 3 sports fields.
+
+VOLUME (fiscal year 2026, July 2025 to June 2026)
+- Bookings taken: 2,340
+- Rental revenue: $187,200 (an average of $80 per booking)
+- Front-desk staff time: about 9 minutes per booking by phone or in person
+- Monthly export to the finance system: done by hand, about 2 hours a month
+
+STAFF COST
+- Front-desk loaded hourly rate (pay plus benefits) used for planning: $32 an hour
+
+RULES ANY REPLACEMENT MUST MEET
+- Records: booking records must be kept for 3 years.
+- Payments: card payments must go through a provider approved by the Finance Department.
+- Accessibility: any public web page must meet the city's accessibility standard (WCAG 2.1 AA).
+- Purchasing: any contract worth more than $25,000 in total needs City Council approval.
+- Phone and in-person booking must stay available for residents who do not use the internet.
+
+OPEN QUESTIONS NOBODY HAS ANSWERED YET
+- How many residents give up because they cannot see what is free?
+- Could the finance export be automated?
+- Who would own the new system: Parks & Recreation or IT?
