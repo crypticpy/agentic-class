@@ -12,7 +12,7 @@ skill: workflow-chainer
 | Step | What goes in | What is done | What comes out | Gate: how to check it |
 | --- | --- | --- | --- | --- |
 | 1. Data check | The exported log | Remove exact duplicate rows. Merge categories spelled more than one way. List anything missing. | A clean table and a short "what I changed" note | Row count before and after. Does the note list every change? |
-| 2. Count | The clean table | Count by category and by month. Work out each share. | Two small tables | Recount one category by hand in the file |
+| 2. Count | The clean table | Count by category and by month. Calculate each share. | Two small tables | Recount one category by hand in the file |
 | 3. Draft | The two tables | Write a one-page note: three things the director should know, with numbers | A draft note | Does every number in the note appear in a table? |
 | 4. Decide | The draft note | **You decide** what to recommend and what to leave out | The final note | Read it start to finish before sending |
 
@@ -27,7 +27,7 @@ skill: workflow-chainer
 | | Run 1 | Run 2 |
 | --- | --- | --- |
 | Rows in | 48 | 48 |
-| Duplicates removed | 1 (CMP-131) | 1 (CMP-131) |
+| Duplicates removed | 1 (CMP-130 entered twice) | 1 (CMP-130 entered twice) |
 | Unique complaints | 47 | 47 |
 | Could not see availability | 16 (34%) | 16 (34%) |
 | Double booking | 9 (19%) | 9 (19%) |

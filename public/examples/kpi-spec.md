@@ -46,7 +46,7 @@ If your totals come out as 2,115 registrations, 9,154 visits or $124,080, one of
 - [ ] Row count: `=COUNTA(Clean!B2:B31)` returns 30, and you can explain every row removed from the original 31
 - [ ] Each grand total matches a plain `SUM` you type yourself on the original tab, after the same fixes
 - [ ] One program checked on a calculator, for example Summer Day Camp: 291 registrations, 4,074 visits, $52,380
-- [ ] November is labelled "incomplete: Senior Fitness missing" until the real figures arrive
+- [ ] November is labeled "incomplete: Senior Fitness missing" until the real figures arrive
 
 ## Step 5: Summary template (fill in only after the checks pass)
 > Programs recorded `[Verified Number]` visits from July to December 2026. The biggest driver was `[Verified Program]`, which brought in `[Verified Number]`. Watch `[Watch Item]`. We recommend `[Recommended Action]`.

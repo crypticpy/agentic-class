@@ -52,7 +52,7 @@ As soon as the first list screen shows cleanly, take Save Point #1 before adding
 ## Stage 5: Safety Check Before Sharing
 Before publishing a link or sharing a preview, check each item and report the result in plain words:
 - [ ] **No Exposed Secrets:** No passwords or keys (such as API keys) appear in any file a visitor's browser could read, or in the online backup.
-- [ ] **No Red Data:** Only public or made-up data is stored. Real records wait until IT has approved where they are kept, sign-ins are in place, and access rules (who may see which records) are switched on.
+- [ ] **No Red Data:** Only public or made-up data is stored. Real records wait until IT has approved where they are kept, sign-ins are in place, and access rules (who may see which records) are turned on.
 - [ ] **Clean Undo History:** The latest working version is saved as a Save Point and backed up.
 - [ ] **Anyone With the Link Can Open It:** Remind the user that a published practice link is public, and that real team use needs IT-approved hosting.
 - [ ] **1-Minute Walkthrough Ready:** Give a 3-bullet summary of how the user can open, change, or safely roll back their app later.

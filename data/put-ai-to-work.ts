@@ -12,7 +12,7 @@ export const WORK_SECTION = createSection(raw as unknown as SectionRaw, {
   route: WORK_ROUTE,
   progressPrefix: "work",
   title: "Put AI to Work",
-  eyebrow: "After the Course · Cedar Hollow Parks & Recreation",
+  eyebrow: "After the Course · From Single Tasks to Agent Teams",
   unitWord: "Shift",
   welcome: {
     heading: "For people who finished the course and want AI to carry real work",
@@ -27,24 +27,24 @@ export const WORK_SECTION = createSection(raw as unknown as SectionRaw, {
       },
       {
         lead: "Fewer instructions, on purpose.",
-        text: "Each screen shows one worked example, then hands you a goal for your own job. A coach prompt is there when you want help.",
+        text: "Each screen shows one worked example, then hands you a goal for your own job. A coach prompt is there whenever you want step-by-step help.",
       },
       {
         lead: "The same safety rules.",
-        text: "Use made-up or public information. Ask your IT team before connecting any work system. Read everything before it leaves your desk.",
+        text: "Stick to Green data only (made-up or public information). Ask your IT team before connecting any work system, and review everything before it leaves your desk.",
       },
     ],
   },
-  workedTitle: "Watch it once",
-  workedPromptLabel: "The prompt",
+  workedTitle: "See a worked example",
+  workedPromptLabel: "Example prompt (run with the Cedar Hollow practice files)",
   briefIntro:
-    "There are no numbered steps here. You have a goal and a picture of what finished looks like. How you get there is up to you and your AI tool.",
+    "Instead of rigid numbered steps, you get a clear goal and a picture of what finished looks like. Want step-by-step guidance? Copy the Coach prompt right below and your AI will walk you through one piece at a time.",
   departmentsTitle: "In your department",
   comingIntro:
     "More units are being written. They continue from where this one stops.",
   whatNext: {
     heading: "Ready for bigger projects?",
-    text: "Build Bigger Projects takes the same habits into tools such as Claude Code, Codex and Antigravity, on your own computer, with made-up data.",
+    text: "Build Bigger Projects takes the same habits into tools such as Claude Code, Codex, and Antigravity, on your own computer, with made-up data.",
     href: "/build-bigger-projects",
     linkLabel: "Open Build Bigger Projects",
   },

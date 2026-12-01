@@ -24,7 +24,7 @@ skill: vendor-market-scanner
 | B5 $1.50 for each completed booking | Tallgrass | Checkable fact | The contract. This fee changes the yearly cost |
 | B6 "Integrates with any finance system" | Tallgrass | Needs proof | A demo using our finance system by name |
 | B8 "Residents love it: 4.8 stars" | Tallgrass | Needs proof | Where the rating comes from and how many people rated |
-| B10 Accessibility not mentioned | Tallgrass | Missing | Ask directly. A blank is not a yes |
+| B10 Accessibility not mentioned | Tallgrass | Needs proof | Ask directly. A blank is not a yes |
 
 ## 3. True yearly cost at Cedar Hollow's volume (2,340 bookings a year)
 | | Larkfield Reserve | Tallgrass Booking |

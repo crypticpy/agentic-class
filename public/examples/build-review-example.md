@@ -35,7 +35,7 @@ skill: agent-build-reviewer
 | No message when a filter has no results | Missing piece | Fix now |
 | No note on what was cleaned | Missing piece | Fix now |
 | `notes.txt` created without asking | Broke a rule | Add a rule. Second time this has happened |
-| "Download as PDF" button | Not asked for | Remove |
+| "Download as PDF" button | Not asked for | Fix now (remove) |
 | Bars are a darker teal than expected | Looks only | Leave |
 
 ## 5. The message Riley sent
@@ -45,7 +45,7 @@ skill: agent-build-reviewer
 3. Add the note on what was cleaned.
 4. Remove the PDF button and delete notes.txt.
 
-Then add this line to AGENTS.md under Rules: 'Create no file except report.html unless I say yes first.'"
+Then add this line to AGENTS.md under Rules: 'Never add unrequested buttons or extra files without asking first.'"
 
 ## 6. After the fixes
 Riley ran the three tests again. All passed: 47 in total, 16 for availability, 9 for double booking, 2 for other. Riley then saved a copy of the folder named `complaint-report-v1`.

@@ -4,7 +4,7 @@ Use this to check the AI's counts yourself. Do not give this file to the AI.
 
 ROWS
 - Rows in the file: 48
-- Exact duplicate rows: 1 (CMP-131 repeats the row above it)
+- Exact duplicate rows: 1 (CMP-130 is entered twice)
 - Unique complaints: 47
 
 TRAPS TO CATCH

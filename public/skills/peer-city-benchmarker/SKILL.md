@@ -38,4 +38,4 @@ Tell the user to do these by hand:
 - [ ] Open three links. Confirm the city, the quote and the date on each page.
 - [ ] Check that each city fits the comparison rules from Step 1.
 - [ ] Mark any row that came from a news story and not an official page.
-- [ ] Before using this in a memo, phone or email one of the cities to confirm.
+- [ ] Before using this in a memo, call or email one of the organizations to confirm.

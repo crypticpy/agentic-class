@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-11-30",
-  "teachPreamble": "Be my teacher for one subject: {topic}.\n\nI work in an office and I am not a programmer. Before you explain anything, ask me what I already know about this and which AI tool I use, and wait for my answer.\n\nThen teach me in small pieces, one idea at a time:\n- Use plain English and one everyday comparison for each idea.\n- Use examples from an office or a city department.\n- After each piece, ask me one question to check I understood, and wait.\n- If I get it wrong, explain it a different way.\n\nBe honest about limits. Tell me when something is your opinion, when it may be out of date, and how I could check it. If the subject changes quickly, search for current information and give me your sources.\n\nDo not give me steps to follow in a tool unless I ask. I want to understand the idea first.\n\nI especially want to understand:\n{questions}\n\nFinish by asking me to explain the subject back in my own words, and correct anything I got wrong.",
+  "teachPreamble": "Be my teacher for one subject: {topic}.\n\nI work in an office and I am not a programmer. Before you explain anything, ask me what I already know about this and which AI tool I use, and wait for my answer. Remind me once not to share private or confidential work details.\n\nThen teach me in small pieces, one idea at a time:\n- Use plain English and one everyday comparison for each idea.\n- Use everyday office and workplace examples.\n- After each piece, ask me one question to check my understanding, and wait.\n- If I get it wrong, explain it a different way.\n\nBe honest about limits. Tell me when something is your opinion, when it may be out of date, and how I could check it. If the subject changes quickly, search for current information and give me your sources (or tell me plainly if web search is turned off on my account instead of guessing).\n\nDo not give me steps to follow in a tool unless I ask. I want to understand the idea first.\n\nI especially want to understand:\n{questions}\n\nFinish by asking me to explain the subject back in my own words, and correct anything I got wrong.\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
   "chapters": [
     {
       "id": "learning",
@@ -78,7 +78,7 @@
               "href": "/put-ai-to-work?screen=workload-audit"
             },
             {
-              "label": "Course 2.2: Study Agent",
+              "label": "Course 2.2: Scenario Quiz",
               "href": "/learn?part=2&screen=b-2-study-agent"
             }
           ],
@@ -181,7 +181,7 @@
           "oneLine": "An agent can only work with what is in front of it at this moment. Most of the skill in using agents is deciding what goes on the desk.",
           "explain": [
             "An AI model has no memory of its own between sessions. Everything it knows about your project is whatever has been placed in front of it in this conversation: your instructions, the files it has read, and the exchange so far. That space is called the context window.",
-            "Think of it as a desk. It is large, and it is not endless. As a long job goes on, the desk fills with old drafts, tool results and side conversations. Past a certain point the agent starts to lose track of early instructions, in the way a person does at a cluttered desk.",
+            "Think of it as a desk. It is large, and it is not endless. As a long job goes on, the desk fills with old drafts, tool results and side conversations. Past a certain point the agent starts to lose track of early instructions, just like a person does at a cluttered desk.",
             "Almost every technique in this guide is a way of managing the desk. A house rules file puts the essentials on it at the start. A skill adds a checklist only when it is needed. A sub-agent does messy work at a separate desk and hands back one clean page. A running log keeps what matters when the desk is cleared.",
             "So when an agent goes wrong on a long job, the first question is often about the desk and not about the model. What was it looking at when it made that choice, and what had fallen off the edge?"
           ],
@@ -216,13 +216,13 @@
             ]
           },
           "reachFor": [
-            "Write it down: anything the agent must always know belongs in a file, not in the chat.",
-            "Start fresh when a session has wandered. A new session with good notes beats a long tired one.",
-            "Hand messy searching to a helper so the main desk stays clear."
+            "The agent needs to remember key rules every time, so you write them in a file instead of repeating them in chat.",
+            "A long session starts wandering, and opening a fresh session with clean notes will get sharper results.",
+            "Messy document searching would crowd your main chat, so you hand that lookup to a helper."
           ],
           "leaveIt": [
-            "Do not paste in everything \"just in case\". Extra material makes it harder for the agent to find what matters.",
-            "Do not rely on the agent remembering yesterday. Unless a memory feature is switched on, it does not."
+            "You are tempted to paste in every file \"just in case,\" which buries what actually matters.",
+            "You expect the agent to remember yesterday's chat without a memory feature turned on or a file attached."
           ],
           "teachTopic": "what a 'context window' is in AI tools and why it matters for long tasks",
           "teachQuestions": [
@@ -247,7 +247,7 @@
           ],
           "image": {
             "src": "/images/guide-context-desk.webp",
-            "alt": "A desk holding five labelled piles: standing instructions, your request, files it has read, results from tools, and the conversation so far. One sheet is sliding off the edge."
+            "alt": "A desk holding five labeled piles: standing instructions, your request, files it has read, results from tools, and the conversation so far. One sheet is sliding off the edge."
           }
         },
         {
@@ -257,10 +257,10 @@
           "minutes": 6,
           "oneLine": "A connector is an approved link between an AI tool and another app, such as your calendar or a shared drive. MCP is the shared standard most connectors are now built on.",
           "explain": [
-            "An agent can only work with what it can reach. In the course you gave it files by uploading them. A connector gives it a live link instead, so it can look up today's calendar, search a shared drive or read a ticket queue without you exporting anything first.",
-            "MCP stands for Model Context Protocol. It is a shared standard for building these links, in the way USB-C is a shared standard for plugs. Before it, each AI tool needed its own connector for each app. Now an app maker can build one MCP connector and the main AI tools can all use it.",
-            "Each connector comes with a list of actions it allows. Some only read, such as searching for a document. Others write, such as sending a message or changing a record. Read the list before you switch a connector on, and turn off the write actions you do not need.",
-            "A connector also changes who is responsible for what the agent sees. Once it can read an inbox or a records system, everything in there is within its reach, including text written by other people. For that reason, a connector to a work system is a decision for your IT team. The course exercises used exported files so that you could practice without one."
+            "An agent can only work with what it can reach. In the course you gave it files by uploading them. A connector gives it a live link instead, so it can look up today's calendar, search a shared drive, or read a ticket queue without you exporting anything first.",
+            "MCP stands for Model Context Protocol (think of it as a Universal Plug for AI apps). It is a shared standard for building these links, the same way USB-C is a shared standard for plugs. Before it, each AI tool needed its own connector for each app. Now an app maker can build one MCP connector, and the main AI tools can all use it.",
+            "Each connector comes with a list of actions it allows. Some only read, such as searching for a document. Others write, such as sending a message or changing a record. Read the list before you turn a connector on, and turn off the write actions you do not need.",
+            "A connector also changes who is responsible for what the agent sees. Once it can read an inbox or a records system, everything in there is within its reach, including text written by outside people. For example, an outside email can contain wording that tricks the AI into doing something you did not ask for. For that reason, connecting a work system is a decision for your IT team. The course exercises used exported Green-data files so you could practice safely without one."
           ],
           "partsTitle": "What a connector is made of",
           "parts": [
@@ -284,7 +284,7 @@
           "example": {
             "title": "An export first, a connector later",
             "text": [
-              "Riley wanted the Monday briefing to show how many rooms were booked the week before. The booking system had a connector, and switching it on looked like one click.",
+              "Riley wanted the Monday briefing to show how many rooms were booked the week before. The booking system had a connector, and turning it on looked like one click.",
               "Riley checked the action list first. The connector could read bookings, and it could also cancel them. Riley asked IT, who said a read-only version was under review. Until then, Riley exported last week's bookings as a file each Friday and saved it to the briefing folder. The briefing had the same number in it, and the agent had no way to change a booking."
             ]
           },
@@ -296,14 +296,14 @@
           "leaveIt": [
             "A file exported once a week would answer the question.",
             "The connector comes from a source you do not recognize. Anyone can publish one.",
-            "The app holds resident, personnel or payment records and nobody has reviewed the link."
+            "The app holds customer, employee, or payment records and nobody has reviewed the link."
           ],
           "teachTopic": "connectors and the Model Context Protocol (MCP): how AI tools reach other apps",
           "teachQuestions": [
             "What is the difference between uploading a file and using a connector?",
             "What problem was MCP created to solve?",
             "What is the difference between a read action and a write action, and why does it matter?",
-            "What should I check before switching a connector on?"
+            "What should I check before turning a connector on?"
           ],
           "askYourself": [
             "Which information do you export by hand every week? Would a live link change the result, or only save the export?",
@@ -322,7 +322,11 @@
               "label": "Field Guide: Before Real Work",
               "href": "/field-guide?topic=before-real-work"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-connectors.webp",
+            "alt": "Four steps of a connector: the app, the sign-in, the actions (read vs. write), and the approval setting asking before every write action."
+          }
         },
         {
           "id": "sub-agents",
@@ -336,7 +340,7 @@
             "It also has a cost that surprises people. The helper knows only what the brief tells it. It has not seen your conversation, your corrections or your preferences. A vague brief produces confident work on the wrong question, and the summary that comes back can hide that.",
             "A helper's report is also a summary of a summary by the time you read it. For anything that matters, ask to see the helper's report word for word."
           ],
-          "partsTitle": "A hand-off, step by step",
+          "partsTitle": "A handoff, step by step",
           "parts": [
             {
               "name": "The brief",
@@ -408,7 +412,7 @@
             "Once more than one agent is involved, something has to coordinate them. That something is called an orchestrator. It may be an agent whose only job is to split up work and gather results, a fixed set of rules, or you.",
             "There are only a few arrangements, and you have already used most of them. A chain passes work down a line. A split sends separate pieces out at once and gathers them. A router reads a request and sends it to the right specialist. A maker and checker has one agent produce and another review, repeating until the checker is satisfied.",
             "Fancier diagrams are combinations of those four. When someone shows you an impressive picture of an agent system, look for which of the four each part is, and where a person sits in it.",
-            "The orchestrator is where things most often go wrong, in the same way a project fails at the hand-offs between people and not inside any one person's work. Typical failures: two agents get the same job, a piece falls between two briefs, or a checker approves something it was never shown."
+            "The orchestrator is where things most often go wrong, in the same way a project fails at the handoffs between people and not inside any one person's work. Typical failures: two agents get the same job, a piece falls between two briefs, or a checker approves something it was never shown."
           ],
           "partsTitle": "Four arrangements",
           "parts": [
@@ -439,7 +443,7 @@
           "reachFor": [
             "The work has natural phases or separate pieces.",
             "Different parts need different limits, such as one that may read and one that may write.",
-            "You can say who checks each hand-off."
+            "You can say who checks each handoff."
           ],
           "leaveIt": [
             "One agent with a good brief can do it. Start there.",
@@ -484,8 +488,8 @@
           "oneLine": "A fleet is several agents or teams running at the same time, often on a schedule, with a person supervising all of them.",
           "explain": [
             "A team works on one thing together. A fleet is many pieces of work in progress at once: three research assignments, a weekly briefing that runs itself, an agent tidying a folder. What makes it a fleet is that you are no longer watching any one of them.",
-            "The technology for this is ordinary now. Most tools can run tasks in the background or on a timer. The hard part is supervision. You have the same number of hours to review work however many agents you add.",
-            "So a fleet needs what any operations desk needs. It needs one place where everything reports in, a clear split between items that need a decision and items that are for information, a rule that nothing leaves without a human read, and a regular clear-out of anything that saved nothing.",
+            "The technology for this is ordinary now. Many tools can now run tasks in the background or on a timer (usually on paid plans or personal accounts). The hard part is supervision. You have the same number of hours to review work however many agents you add.",
+            "So a fleet needs what any operations desk needs. It needs one place where everything reports in, a clear split between items that need a decision and items that are for information, a rule that nothing leaves without a human review, and a regular cleanup of anything that saved nothing.",
             "Fleets also multiply cost and risk without announcing it. Ten agents use ten times the allowance and touch ten times as much. A mistake in a shared instruction is repeated by every agent that reads it."
           ],
           "partsTitle": "What a fleet needs",
@@ -499,22 +503,22 @@
               "text": "A single place where everything reports in."
             },
             {
-              "name": "Two trays",
+              "name": "Two buckets",
               "text": "Needs my decision, and for information."
             },
             {
-              "name": "A human read",
+              "name": "A human review",
               "text": "Before anything is sent, published or signed."
             },
             {
-              "name": "A monthly clear-out",
+              "name": "A monthly cleanup",
               "text": "Remove what saved nothing last month."
             }
           ],
           "example": {
             "title": "The right size turned out to be small",
             "text": [
-              "After a month Riley had four things running: a complaint chain, a small team for the every-two-weeks update, a Monday briefing and a news watch. Reviewing them took about 45 minutes a week.",
+              "After a month Riley had four things running: a complaint chain, a small team for the biweekly update, a Monday briefing and a news watch. Reviewing them took about 18 minutes a week on average (and up to 42 minutes in the week the monthly chain runs).",
               "The news watch had produced nothing useful in four weeks and was removed. Riley kept the three that could be checked each week and did not add more."
             ]
           },
@@ -551,18 +555,18 @@
           ],
           "image": {
             "src": "/images/guide-fleet.webp",
-            "alt": "Several agents report into one desk with two trays, and a person reads everything before it leaves."
+            "alt": "Several agents report into one desk with two trays, and a person reviews everything before it goes out."
           }
         },
         {
           "id": "simple-wins",
-          "title": "Cost, Speed and When Simple Wins",
+          "title": "Cost, Speed, and When Simple Wins",
           "plain": "Right-sizing = Using the smallest thing that works",
           "minutes": 5,
           "oneLine": "Every step up, from chat to workflow to agent to team to fleet, costs more, takes longer and can fail in more ways. Take the step only when the simpler thing has failed.",
           "explain": [
             "Treat this guide as a toolbox, where you pick the smallest tool that does the job. Most office work is done best with the smaller tools.",
-            "Three things grow as you add agents. Cost: each agent, each helper and each step uses allowance, and a team can use many times what a single chat does. Time: a job that waits on five agents waits on the slowest. Ways to fail: every hand-off is a place for a misunderstanding.",
+            "Three things grow as you add agents. Cost: each agent, each helper and each step uses allowance, and a team can use many times what a single chat does. Time: a job that waits on five agents waits on the slowest. Ways to fail: every handoff is a place for a misunderstanding.",
             "One thing does not grow: your ability to check. An elaborate setup that produces more than you can review leaves you sending out work nobody has checked.",
             "The companies that build these models say the same thing in their own guidance: start with the simplest arrangement, measure whether it is good enough, and add complexity only when you can show it helps. The same advice works for a department."
           ],
@@ -601,14 +605,14 @@
             ]
           },
           "reachFor": [
-            "Before adding anything, ask what failed with the simpler version.",
-            "Measure first: time saved, errors caught, minutes spent reviewing.",
-            "Add one thing at a time, so you can tell what helped."
+            "You can name exactly what went wrong with the simpler version before adding another layer.",
+            "You can measure whether the extra step actually saves time or catches errors.",
+            "You are adding only one piece at a time so you can tell what helped."
           ],
           "leaveIt": [
-            "\"Other people are doing it\" is not a reason.",
-            "Do not build for a problem you do not have yet.",
-            "If you cannot explain the setup to a colleague in two minutes, it is too big."
+            "The main reason is that \"other people are doing it.\"",
+            "You are building complexity for a problem you do not actually have yet.",
+            "You cannot explain the setup to a colleague in two minutes."
           ],
           "teachTopic": "how to decide whether a task needs a simple prompt, a workflow, a single agent or several agents",
           "teachQuestions": [
@@ -749,7 +753,7 @@
           ],
           "image": {
             "src": "/images/guide-agent-workbench.webp",
-            "alt": "A workbench with an open folder on it and six labelled tools on the wall: house rules file, planning mode, permission setting, undo, skills folder and helpers."
+            "alt": "A workbench with an open folder on it and six labeled tools on the wall: house rules file, planning mode, permission setting, undo, skills folder and helpers."
           }
         },
         {
@@ -760,9 +764,9 @@
           "oneLine": "An app that contains no AI of its own. It lets one person run several agents side by side, each on a separate copy of the project, and review them in one window.",
           "explain": [
             "Once people became comfortable with one agent in a workbench, they wanted to run several at once: one fixing a problem, one writing a new page, one checking the first two. Two agents changing the same files at the same moment will overwrite each other.",
-            "The answer programmers use is to give each agent its own copy of the project to work in, called a worktree, and to merge the copies afterward. Doing that by hand is fiddly. A new kind of app does it for you and shows every agent's progress on one screen.",
+            "The answer programmers use is to give each agent its own copy of the project to work in, called a worktree, and to merge the copies afterward. Doing that by hand is tedious. A new kind of app does it for you and shows every agent's progress on one screen.",
             "These apps work like control rooms and have no model inside. They start the agents you already pay for, keep them apart, show you what each changed, and let you accept or reject it. Some also start agents on a timer or from a message in a team chat tool.",
-            "This is the Fleet from Put AI to Work, built as a product for programmers. Today these tools assume you know Git, the system programmers use to track versions, and are at ease in a terminal. For now, learn how they work and hold off on installing one."
+            "This is the Fleet from Put AI to Work, built as a product for programmers. Today these tools assume you know Git, the system programmers use to track versions, and are at ease in a terminal (a text-command window). For now, learn how they work and hold off on installing one."
           ],
           "partsTitle": "What a control room does",
           "parts": [
@@ -802,15 +806,15 @@
           "leaveIt": [
             "You have not finished a project with one agent yet.",
             "You cannot review what one agent produces, let alone four.",
-            "The terms worktree and branch are new to you. Learn those first."
+            "The terms worktree and branch (Git's way of keeping separate working copies) are new to you."
           ],
-          "toolsNote": "Two examples of the kind. Both are open source and both run agents you supply.",
+          "toolsNote": "Two examples in this category.",
           "tools": [
             {
               "name": "Orca",
               "maker": "Stably AI",
               "what": "Runs Claude Code, Codex and other agents in parallel, each in its own worktree, with terminals, a built-in browser and a review view. Works on Mac, Windows and Linux. Free and open source.",
-              "needs": "Git, an agent you already subscribe to, and comfort with a terminal. It sends anonymous usage statistics unless you switch that off.",
+              "needs": "Git, an agent you already subscribe to, and comfort with a terminal. It sends anonymous usage statistics unless you turn that off.",
               "url": "https://orca.dev",
               "verified": true
             },
@@ -873,7 +877,7 @@
             },
             {
               "name": "The model",
-              "text": "Not included. You connect one: a subscription, a paid key or a model on your own computer."
+              "text": "Not included. You connect one: a subscription, a pay-as-you-go API key from a model provider or a model on your own computer."
             },
             {
               "name": "Your data",
@@ -901,13 +905,13 @@
             "It is a work computer. An unmanaged program with your access is exactly what IT policies exist to prevent.",
             "You have no way to judge whether a piece of open-source software is trustworthy."
           ],
-          "toolsNote": "Two examples of the kind. Neither includes a model and neither states a price for the software.",
+          "toolsNote": "Two examples in this category.",
           "tools": [
             {
               "name": "OMP (oh-my-pi)",
               "maker": "Can Bölük and Stencil Labs",
               "what": "A coding agent that runs in a terminal and works with dozens of model providers. Has sub-agents, memory between sessions, and reads SKILL.md and AGENTS.md.",
-              "needs": "A terminal, and a model account or key of your own.",
+              "needs": "A terminal, and a model account or pay-as-you-go API key of your own.",
               "url": "https://omp.sh",
               "verified": true
             },
@@ -915,7 +919,7 @@
               "name": "Hermes Agent",
               "maker": "Nous Research",
               "what": "A general assistant that keeps a memory, writes its own skills, runs tasks on a schedule, and can be reached from messaging apps such as Telegram and Slack.",
-              "needs": "A terminal or its desktop installer, a model account or key, and a computer left switched on if you want it always available.",
+              "needs": "A terminal or its desktop installer, a model account or pay-as-you-go API key, and a computer left turned on if you want it always available.",
               "url": "https://hermes-agent.nousresearch.com",
               "verified": true
             }
@@ -943,7 +947,7 @@
           ],
           "image": {
             "src": "/images/guide-run-your-own.webp",
-            "alt": "An open box containing the harness, with an empty slot where you plug in a model, your data kept at home, and a spanner for upkeep."
+            "alt": "An open box containing the harness, with an empty slot where you plug in a model, your data kept at home, and a wrench for upkeep."
           }
         },
         {
@@ -954,9 +958,9 @@
           "oneLine": "An agent you call by name in a team chat channel, or that works in the provider's cloud while your computer is off, and reports back when it is done.",
           "explain": [
             "Until recently you went to the AI: you opened its app and typed. The newer arrangement brings it to where the team already talks. Someone types its name in a channel, asks for something, and it replies in the thread like a colleague. People call these bots. The companies themselves mostly say agent or app.",
-            "There are two kinds and they are often combined. One lives in a team chat tool and answers when called. The other runs in the provider's cloud: you hand it a task, close your laptop, and it carries on.",
+            "There are two kinds and they are often combined. One lives in a team chat tool and answers when called. The other runs in the provider's cloud: you hand it a task, close your laptop, and it keeps running.",
             "What makes these different from everything else in this guide is that they are shared. A bot in a channel acts for the organization, not for one person. What it can read and do is set by an administrator. Its replies are seen by everyone in the channel and may be records.",
-            "That is why nearly all of them are sold only on business plans and must be switched on by an administrator. It is also why this is the one page where your part is mostly to understand and to ask. Whether your team gets one is a decision for IT and management, and the questions on the Judgment page are the ones they will need answered."
+            "That is why nearly all of them are sold only on business plans and must be turned on by an administrator. It is also why this is the one page where your part is mostly to understand and to ask. Whether your team gets one is a decision for IT and management, and the questions on the \"Before Any of This Touches Real Work\" page are the ones they will need answered."
           ],
           "partsTitle": "Four shapes you will see",
           "parts": [
@@ -980,7 +984,7 @@
           "example": {
             "title": "A question in the channel",
             "text": [
-              "Imagine the Parks & Recreation channel with a bot switched on. A supervisor types its name and asks how many shelter bookings came in last week. It answers in the thread, from whatever sources the administrator connected.",
+              "Imagine the Parks & Recreation channel with a bot turned on. A supervisor types its name and asks how many shelter bookings came in last week. It answers in the thread, from whatever sources the administrator connected.",
               "Notice three things. It could answer only because someone decided what it may read. Everyone in the channel saw the answer, right or wrong. Nobody checked it before it appeared. The same habits apply, but now the whole team has to follow them."
             ]
           },
@@ -990,11 +994,11 @@
             "A task is long, and nothing is gained by watching it run."
           ],
           "leaveIt": [
-            "Do not add a bot to a work chat tool yourself. That is an administrator's decision.",
-            "Do not ask a shared bot about anything you would not post in that channel.",
-            "Do not treat an answer in a thread as checked because it looks official."
+            "Your IT team has not reviewed or approved adding a bot to team chat.",
+            "The question involves sensitive details you would not post openly in that channel.",
+            "You need a verified final answer rather than a first draft you still have to double-check."
           ],
-          "toolsNote": "What each large provider calls its version. Almost all need a business plan and an administrator to switch them on.",
+          "toolsNote": "What the main providers currently offer like this.",
           "tools": [
             {
               "name": "Claude Tag",
@@ -1015,7 +1019,7 @@
             {
               "name": "Channel Agent in Teams",
               "maker": "Microsoft",
-              "what": "Answers questions and writes status reports from one channel's messages, files and meetings. In public preview.",
+              "what": "Answers questions and writes status reports from one channel's messages, files and meetings. Currently in early release (public preview).",
               "needs": "A Microsoft 365 Copilot license. Administrators can block it.",
               "url": "https://learn.microsoft.com/en-us/microsoftteams/set-up-channel-agent-teams",
               "verified": true
@@ -1023,8 +1027,8 @@
             {
               "name": "Gemini in Google Chat",
               "maker": "Google",
-              "what": "A personal helper in a side panel that searches your own Gmail, Drive, Calendar and Chat. It is not a shared teammate in the channel.",
-              "needs": "An eligible Google Workspace subscription, with the feature switched on by an administrator.",
+              "what": "A personal helper in a side panel that searches your own Gmail, Drive, Calendar, and Chat. It is not a shared teammate in the channel.",
+              "needs": "An eligible Google Workspace subscription, with the feature turned on by an administrator.",
               "url": "https://support.google.com/chat/answer/17036303",
               "verified": true
             },
@@ -1032,7 +1036,7 @@
               "name": "Cloud agents",
               "maker": "Anthropic, OpenAI, Microsoft, Google",
               "what": "Background agents that run on the provider's computers: Claude Code cloud sessions, Codex Cloud, Copilot Cowork, and Tasks in the Gemini app.",
-              "needs": "A paid plan in most cases. Tasks in Gemini is for personal accounts only.",
+              "needs": "A paid plan in most cases; Tasks in Gemini is for personal accounts only. (Link below points to Claude Code cloud docs as one example.)",
               "url": "https://code.claude.com/docs/en/web-quickstart",
               "verified": true
             }
@@ -1075,7 +1079,7 @@
           "title": "Is It Good Enough?",
           "plain": "Evaluation = A Test You Write First",
           "minutes": 6,
-          "oneLine": "Before you rely on an agent for a task, test it on work where you already know the right answer, and decide beforehand what score counts as a pass.",
+          "oneLine": "Before you rely on an agent for a task, test it on work where you already know the right answer, and decide ahead of time what score counts as passing.",
           "explain": [
             "An agent that did a task well once has not shown that it does the task well. The same instructions can give a slightly different result each time, and a good first run may have been an easy case. To find out whether you can rely on it, test it the way you would test a new hire: on work you have already done yourself.",
             "Start with a small set of test cases, usually five to ten. Each one is an input with a known answer, such as a past month's log where you have counted the totals by hand. Include at least two awkward ones, such as a file with a duplicate row or a blank column, because those are where agents go wrong.",
@@ -1089,7 +1093,7 @@
               "text": "Five to ten inputs where you already know the right answer."
             },
             {
-              "name": "Pass marks",
+              "name": "Pass rules",
               "text": "What you will check in each result, written down before the first run."
             },
             {
@@ -1106,10 +1110,10 @@
             }
           ],
           "example": {
-            "title": "Five weeks of complaint logs",
+            "title": "Five past complaint logs",
             "text": [
-              "Before trusting the weekly complaint count, Riley gathered five past weeks of the made-up booking log and counted each by hand. One of them was the week with 47 unique complaints and a duplicate row. Riley ran the agent on each week twice.",
-              "Nine runs out of ten matched the hand counts. The tenth reported 48 for the week with the duplicate. Riley added one line to the instructions, \"remove exact duplicate rows before counting, and say how many you removed\", and ran all five weeks again. All ten runs matched. Riley saved the five files and the hand counts in a folder named test-set, ready for the next time the tool changed."
+              "Before trusting the monthly complaint summary, Riley gathered five past exports of the made-up booking log and counted each by hand, including the January-to-June export with 47 unique complaints and one duplicate row. Riley ran the agent on each file twice.",
+              "Nine runs out of ten matched the hand counts. The tenth reported 48 on the export with the duplicate. Riley added one line to the instructions, \"remove exact duplicate rows before counting, and say how many you removed,\" and ran all five files again. All ten runs matched. Riley saved the five files and the hand counts in a folder named test-set, ready for the next time the tool changed."
             ]
           },
           "reachFor": [
@@ -1135,7 +1139,7 @@
           ],
           "related": [
             {
-              "label": "Put AI to Work 4.3: Review, Not Redo",
+              "label": "Put AI to Work 4.3: Reviewing Instead of Doing",
               "href": "/put-ai-to-work?screen=review-not-do"
             },
             {
@@ -1146,17 +1150,21 @@
               "label": "Bigger Projects 2.3: Check the Build",
               "href": "/build-bigger-projects?screen=check-the-build"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-good-enough.webp",
+            "alt": "Five steps to evaluate an agent: test cases, pass rules written first, repeat runs, a results table, and a decision to use, fix, or do it by hand."
+          }
         },
         {
           "id": "before-real-work",
           "title": "Before Any of This Touches Real Work",
           "plain": "Governance = Who is allowed to do what, and who answers for it",
           "minutes": 7,
-          "oneLine": "The questions to ask, and the people to ask, before an agent goes near real records, residents or decisions.",
+          "oneLine": "Six questions to answer in writing before an agent touches real company records, customer data, or decisions that affect people.",
           "explain": [
-            "Everything in these sections was done with made-up or public information. That was a deliberate limit. The moment an agent touches real information, a different set of rules applies, and they are not yours to waive.",
-            "In local government those rules are specific. Records an agent creates or changes may be public records, with retention schedules. Information about residents and staff is protected by law. Buying a tool goes through procurement. A decision that affects a person needs a named human who made it and can explain it.",
+            "Everything in these sections used Green data (made-up or public information). That was a deliberate limit. The moment an agent touches real workplace data, a different set of rules applies, and they are not yours to waive.",
+            "At most workplaces those rules are specific. Records an agent creates or changes may fall under retention policies (or public-records laws if you work in government). Customer and employee information is protected by privacy rules. Buying a tool goes through procurement, and any decision that affects a person needs a named human who made it and can explain it.",
             "You can still go ahead. Bring the right people in early, and bring something concrete with you. An IT or records officer can do a great deal with \"here is my one-page plan, here is what it would touch\" and very little with \"can we use AI?\"",
             "The most useful thing you can do for your organization is be the person who understands both sides: what these tools can do, and why the rules exist. These sections were written to help you become that person."
           ],
@@ -1183,30 +1191,30 @@
               "text": "A named person for each output and each decision."
             },
             {
-              "name": "How do we switch it off?",
+              "name": "How do we turn it off?",
               "text": "And how would we know something had gone wrong?"
             }
           ],
           "example": {
-            "title": "A request that got a yes",
+            "title": "A request that got approved",
             "text": [
               "Riley wanted the Monday briefing to include the previous week's complaint count from the real log. That meant an agent reading a work file on a schedule.",
-              "Riley took the written standing order, the operating plan and the six questions to the IT lead. The answer was not a flat yes: the agent could read an export saved to an approved folder each Friday, with names removed, and could not connect to the booking system itself. It took one meeting, because the request was specific."
+              "Riley took the written standing order, the operating plan and the six questions to the IT lead. The answer was not a simple yes: the agent could read an export saved to an approved folder each Friday, with names removed, and could not connect to the booking system itself. It took one meeting, because the request was specific."
             ]
           },
           "reachFor": [
-            "Any time real names, accounts, cases or records are involved.",
-            "Before connecting an agent to email, shared drives or any work system.",
-            "Before anything an agent produces is sent to the public or used in a decision about a person."
+            "Real names, customer accounts, employee files, or internal records are involved.",
+            "You want to connect an agent to email, shared drives, or any work system.",
+            "Anything an agent produces will go to customers, the public, or a decision about a person."
           ],
           "leaveIt": [
-            "Never treat \"it worked on the practice files\" as approval.",
-            "Never use a personal account or a personal computer for work information.",
-            "Never let an agent be the only author of a decision that affects someone."
+            "You are assuming \"it worked on the practice files\" counts as workplace approval.",
+            "You are thinking about putting work information into a personal account or on a personal computer.",
+            "An agent would be the sole author of a decision that affects someone."
           ],
-          "teachTopic": "what an employee in local government should ask before using AI agents with real work information",
+          "teachTopic": "what an employee in a workplace or regulated office should ask before using AI agents with real work information",
           "teachQuestions": [
-            "What kinds of rules usually apply to AI use in a public body: records, privacy, procurement, accountability?",
+            "What kinds of rules usually apply to AI use at work: privacy, record retention, procurement, and accountability?",
             "What should I find out about a tool's data handling before proposing it?",
             "How do I write a short, specific request to my IT team?",
             "Which of these rules vary by country or state, so that I must check locally instead of trusting your answer?"
@@ -1231,7 +1239,7 @@
           ],
           "image": {
             "src": "/images/guide-six-questions.webp",
-            "alt": "Six questions to bring to IT, records and legal: what can it reach, what can it change, where does the data go, is what it makes a record, who answers for it, and how do we switch it off."
+            "alt": "Six questions to bring to IT, records and legal: what can it reach, what can it change, where does the data go, is what it makes a record, who answers for it, and how do we turn it off."
           }
         },
         {
@@ -1241,28 +1249,28 @@
           "minutes": 6,
           "oneLine": "Six practice projects, smallest first, that use only public or made-up information. Each one exercises an idea from this guide.",
           "explain": [
-            "Reading about agents only goes so far. You learn the most from a project you finish, and the easiest projects to finish are small. Each project below fits in one to three sittings and uses information that is already public or that you make up.",
-            "A good practice project passes three tests. You can describe the finished result in one sentence. You can check it yourself, because you know or can count the right answer. It needs no names, accounts or records from work.",
-            "Pick by the idea you want to practice. The first two projects work in the chat tool you already have. The middle two need an agent or research mode. The last two need an agent tool on your own computer, set up as in Build Bigger Projects.",
+            "Reading about agents only goes so far. You learn the most from a project you finish, and the easiest projects to finish are small. Each project below fits in one to three sittings and uses Green data only (information that is already public or that you make up).",
+            "A good practice project passes three tests. You can describe the finished result in one sentence. You can check it yourself, because you already know the right answer or can verify it by hand. It needs no real names, accounts, or records from work.",
+            "Pick by the idea you want to practice. The first two projects work in the chat tool you already have. Projects 3 and 4 use research mode or a multi-step chain. Project 5 uses an agent tool on your own computer (as in Build Bigger Projects), and Project 6 practices a scheduled briefing plus a small test set.",
             "When you finish one, write three lines about it: what you built, how you checked it, and what you would change. Those notes are useful to bring to your supervisor or IT team if you later want to try something similar with real work."
           ],
           "partsTitle": "Six projects, smallest first",
           "parts": [
             {
               "name": "Minutes to action list",
-              "text": "Take the published minutes of a public meeting and produce a table of actions, owners and dates. Check five rows against the minutes. Practices: a saved checklist."
+              "text": "Take the published minutes of a board, committee, or public meeting and produce a table of actions, owners, and dates. Check five rows against the minutes. Practices: a saved checklist."
             },
             {
               "name": "Policy question sheet",
               "text": "Upload a public policy, such as a facility rental policy, and build a one-page list of common questions with the section each answer comes from. Practices: locking AI to a source."
             },
             {
-              "name": "Three-city comparison",
-              "text": "Compare how three cities publish one service, such as park shelter booking, with a link for every cell. Practices: a research brief and reading blanks."
+              "name": "Three-organization comparison",
+              "text": "Compare how three peer organizations publish one public-facing service or policy (such as pricing, returns, or facility booking), with a link for every cell. Practices: a research brief and reading blanks."
             },
             {
               "name": "Intake chain",
-              "text": "Make up 30 service requests in a spreadsheet, then build a chain that cleans them, counts them by type and drafts a weekly summary. Practices: chains and gates."
+              "text": "Make up 30 service requests in a spreadsheet, then build a chain that cleans them, counts them by type, and drafts a weekly summary. Practices: chains and gates."
             },
             {
               "name": "One-page report",
@@ -1270,7 +1278,7 @@
             },
             {
               "name": "Tested weekly briefing",
-              "text": "Schedule a briefing that reads three public pages, then test it on five past weeks before you rely on it. Practices: scheduled work and the test from \"Is It Good Enough?\""
+              "text": "Set up a weekly briefing that reads three public pages, and test your instructions against five saved copies of past notices or five past weeks of a made-up log before you rely on it. Practices: scheduled briefings and the test from \"Is It Good Enough?\""
             }
           ],
           "example": {
@@ -1286,19 +1294,19 @@
             "You can set aside one to three sittings in the next two weeks."
           ],
           "leaveIt": [
-            "The idea needs real resident, personnel or payment information. Change it to made-up data, or wait for approval.",
+            "The idea needs real customer, employee, or payment information. Switch to made-up data, or wait for IT approval.",
             "You cannot say what the finished result is in one sentence. Make it smaller first.",
             "It would run on a work computer that IT has not approved for agent tools."
           ],
           "teachTopic": "choosing and planning a small practice project with AI tools",
           "teachQuestions": [
-            "Which of these six projects fits my job best, and why?",
-            "How would I break that project into three or four small steps?",
-            "What made-up data would I need, and can you help me create it?",
-            "How will I check that the finished result is right?"
+            "Which of these six small practice projects fits my job best, and why: (1) minutes to action list, (2) policy question sheet, (3) three-organization comparison, (4) intake chain, (5) one-page report, or (6) tested weekly briefing?",
+            "Once we pick one, how would you break that project into three or four plain-English steps? (It is fine to give me steps for this part.)",
+            "What made-up data would I need so it stays 100% safe to practice with?",
+            "How will I check by hand that the finished result is right?"
           ],
           "askYourself": [
-            "Which public document from your own department could a practice project start from?",
+            "Which public document or blank template from your own work could a practice project start from?",
             "Who would you show a finished project to, and what would they ask about it?"
           ],
           "related": [
@@ -1314,7 +1322,11 @@
               "label": "Field Guide: Is It Good Enough?",
               "href": "/field-guide?topic=good-enough"
             }
-          ]
+          ],
+          "image": {
+            "src": "/images/guide-project-ideas.webp",
+            "alt": "Six practice projects ordered smallest first, from a meeting minutes action list and policy Q&A sheet to a one-page report and tested weekly briefing."
+          }
         },
         {
           "id": "keeping-up",
@@ -1324,7 +1336,7 @@
           "oneLine": "The tools change every few weeks. The ideas in this guide change slowly. A light routine is enough to stay current.",
           "explain": [
             "Names, menus and prices in this field change constantly. Several product names on this site changed while it was being written. Chasing every announcement is exhausting and unnecessary.",
-            "The ideas underneath move far more slowly. A brief, a plan, a gate, a check, a small team, a human read: these have been the same through several generations of tools. If you understand them, a new product is mostly a new arrangement of familiar parts.",
+            "The ideas underneath move far more slowly. A brief, a plan, a gate, a check, a small team, a human review: these have been the same through several generations of tools. If you understand them, a new product is mostly a new arrangement of familiar parts.",
             "So when something new appears, ask the questions this guide has given you. Is it a chat, a workflow, an agent or a fleet? What can it reach and change? Who checks its work? What does it cost, and what is the simplest thing that would do the same job?",
             "And use the first page of this guide. Your own AI tool, asked to search and to cite its sources, is the fastest way to find out what a new thing is. Then check one source yourself."
           ],
@@ -1355,14 +1367,14 @@
             ]
           },
           "reachFor": [
-            "A fixed, small slot in your month.",
-            "Your tool's own release notes over commentary about them.",
-            "Colleagues: a ten-minute \"what did you try\" at a team meeting."
+            "You set aside one short, fixed twenty-minute slot each month.",
+            "You check your tool's own \"what's new\" release notes instead of noisy social-media hype.",
+            "You trade quick ten-minute \"what did you try?\" demos with colleagues at a team meeting."
           ],
           "leaveIt": [
-            "You do not need to try every new tool.",
-            "You do not need to understand how the models work inside.",
-            "Ignore anyone who says you are already behind."
+            "You feel pressured to try every shiny new tool that launches.",
+            "You get pulled into deep technical tutorials on how AI models work inside.",
+            "Someone tries to tell you that you are already behind."
           ],
           "teachTopic": "how a non-technical professional can keep up with changes in AI tools without it taking over their time",
           "teachQuestions": [

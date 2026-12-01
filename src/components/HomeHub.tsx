@@ -293,7 +293,7 @@ export function HomeHub({ data }: HomeHubProps) {
               <figure className="mt-10 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-sm">
                 <Image
                   src="/images/four-stage-journey.webp"
-                  alt="A path through four stages: The Course, Put AI to Work, Build Bigger Projects and The Field Guide."
+                  alt="A path through four stages: The Course, Put AI to Work, Build Bigger Projects, and The Field Guide."
                   width={1376}
                   height={768}
                   className="h-auto w-full rounded-xl"
@@ -322,8 +322,9 @@ export function HomeHub({ data }: HomeHubProps) {
                     </h3>
                     <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--ink-secondary)]">
                       Finished the course? Move from one task at a time to
-                      research assignments, consulting-style reviews and a small
-                      team of AI helpers, mostly in the tool you already use.
+                      research assignments, consulting-style reviews, and a
+                      small team of AI helpers, mostly in the tool you already
+                      use.
                     </p>
                   </div>
                 </div>
@@ -357,7 +358,7 @@ export function HomeHub({ data }: HomeHubProps) {
                     </h3>
                     <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--ink-secondary)]">
                       Ready for more than a chat window? Take the same habits
-                      into Claude Code, Codex or Antigravity, where AI works
+                      into Claude Code, Codex, or Antigravity, where AI works
                       directly in a folder of files, using made-up data.
                     </p>
                   </div>
@@ -392,7 +393,7 @@ export function HomeHub({ data }: HomeHubProps) {
                     </h3>
                     <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--ink-secondary)]">
                       Plain explanations of agents, sub-agents, orchestration,
-                      fleets and the tools built around them. Each page ends
+                      fleets, and the tools built around them. Each page ends
                       with a prompt that has your own AI teach you the rest.
                     </p>
                   </div>

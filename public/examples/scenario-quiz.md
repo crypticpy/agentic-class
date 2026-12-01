@@ -47,7 +47,7 @@ A community group returns 4 folding tables 3 days after the due date. All are in
 
 | Q | Answer | Why | Section |
 |---|---|---|---|
-| 1 | C | Cancelling fewer than 14 days before means the rental fee is not refunded, but the deposit is. | 5.3 |
+| 1 | C | Canceling fewer than 14 days before means the rental fee is not refunded, but the deposit is. | 5.3 |
 | 2 | A | The resident gym rate is $85 an hour, so 3 hours is $255; nonprofits get 50% off, making $127.50. The gym deposit is $400 and the discount never applies to the deposit. | 1.3, 4.1, 4.2, 4.4 |
 | 3 | B | The Lakeside Pavilion and Community Gym need at least 30 days' notice; 14 days applies only to the Maple Room and Sports Fields. | 3.2 |
 | 4 | C | When the Department closes the Pavilion or fields for weather, the Renter chooses a full refund with no fee or a free date within 90 days, however close to the event. | 5.4 |

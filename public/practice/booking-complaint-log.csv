@@ -2,7 +2,7 @@ Complaint_ID,Date,Channel,Space_Type,Category,Minutes_To_Resolve,Notes
 CMP-101,2026-01-06,Phone,Room,Could not see availability,6,Asked which Saturdays the Maple Room is free in March
 CMP-102,2026-01-09,Front desk,Room,Payment problem,14,"Card reader down, asked to come back with a check"
 CMP-103,2026-01-15,Phone,Shelter,Could not see availability,8,Wanted to compare three shelters for one date
-CMP-104,2026-01-21,Email,Room,Refund delay,25,"Cancelled booking, refund check not yet mailed"
+CMP-104,2026-01-21,Email,Room,Refund delay,25,"Canceled booking, refund check not yet mailed"
 CMP-105,2026-01-28,Phone,Field,Phone wait,11,On hold during lunch hour
 CMP-106,2026-02-03,Phone,Room,Could not see availability,7,Called twice to check two different dates
 CMP-107,2026-02-05,Front desk,Room,Double booking,40,Two groups arrived for the Cedar Room at 6 pm
@@ -28,8 +28,8 @@ CMP-126,2026-04-24,Phone,Shelter,Could not see availability,7,Asked for any Satu
 CMP-127,2026-04-29,Phone,Room,Payment problem,17,Deposit recorded twice
 CMP-128,2026-05-01,Phone,Shelter,Could not see availability,9,Compared two shelters by phone
 CMP-129,2026-05-05,Front desk,Shelter,Double booking,50,Graduation parties overlapped at Shelter 2
-CMP-130,2026-05-08,Phone,Shelter,Phone wait,13,Long hold on a Monday morning
-CMP-131,2026-05-08,Phone,Shelter,Phone wait,13,Long hold on a Monday morning
+CMP-130,2026-05-11,Phone,Shelter,Phone wait,13,Long hold on a Monday morning
+CMP-130,2026-05-11,Phone,Shelter,Phone wait,13,Long hold on a Monday morning
 CMP-132,2026-05-12,Email,Field,Could not see availability,6,Asked for a list of open field times
 CMP-133,2026-05-14,Front desk,Shelter,double-booking,60,"Family reunion and company picnic, same shelter"
 CMP-134,2026-05-19,Phone,Room,Payment problem,14,Could not pay by phone

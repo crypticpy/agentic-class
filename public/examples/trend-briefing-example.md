@@ -9,7 +9,7 @@ skill: trend-briefing-builder
 **For:** the Parks & Recreation Director. **Reading time:** three minutes.
 
 ## Part A. What our own files show
-*Data check first: the complaint log has 48 rows, one exact duplicate (CMP-131), and "Double booking" spelled two ways. All counts below use 47 unique complaints with the spellings merged.*
+*Data check first: the complaint log has 48 rows, one exact duplicate (CMP-130 entered twice), and "Double booking" spelled two ways. All counts below use 47 unique complaints with the spellings merged.*
 
 | What is changing | Evidence | How sure | So what for us |
 | --- | --- | --- | --- |
@@ -33,4 +33,4 @@ skill: trend-briefing-builder
 - Any claim with no date.
 - Any claim that appeared only on a vendor's own website.
 
-**Run date:** shown on your own briefing. Ours used files dated July and August 2026.
+**Run date:** shown on your own briefing. Ours used files covering January to July 2026.

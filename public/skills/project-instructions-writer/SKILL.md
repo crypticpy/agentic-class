@@ -27,6 +27,8 @@ Ask these one at a time and wait for each answer:
 4. What should the agent always ask before doing?
 5. What has gone wrong before, here or in a similar project?
 
+**STOP after Step 1** until all five answers are in.
+
 ## Step 2: Write the File
 Use these headings, in this order:
 
@@ -53,7 +55,7 @@ Tell the user which name to save it under:
 - **AGENTS.md** for Codex and Antigravity. Claude Code also reads it when no CLAUDE.md is present.
 - **CLAUDE.md** for Claude Code.
 
-The file goes in the top level of the project folder.
+The file goes at the top level of the project folder. Show the draft to the user and **STOP for approval** before saving the file.
 
 ## Step 4: Explain How to Keep It Current
 Tell the user: when you correct the agent for the second time about the same thing, add one sentence to **Rules**. Remove a rule when it no longer applies.

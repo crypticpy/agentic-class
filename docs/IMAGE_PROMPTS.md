@@ -1,7 +1,7 @@
 # Image Prompts: Put AI to Work, Build Bigger Projects and the Field Guide
 
-Written 2026-11-30. Twenty-nine images for the three post-course sections.
-Status: All 29 images have been generated, visually checked against the exact
+Written 2026-11-30. Thirty-two images for the three post-course sections.
+Status: All 32 images have been generated, visually checked against the exact
 text and house palette, saved as `1376 x 768` WebP in `public/images/`,
 registered in `scripts/validate-content.mjs`, and wired into the site.
 
@@ -40,6 +40,9 @@ Tick each one off as it is made, checked and saved to `public/images/`.
 | 27 | `guide-team-chat-agents.webp` | Field Guide | Bots |
 | 28 | `guide-six-questions.webp` | Field Guide | Before Any of This Touches Real Work |
 | 29 | `guide-keeping-up.webp` | Field Guide | Keeping Up Without Burning Out |
+| 30 | `guide-connectors.webp` | Field Guide | Connectors and MCP |
+| 31 | `guide-good-enough.webp` | Field Guide | Is It Good Enough? |
+| 32 | `guide-project-ideas.webp` | Field Guide | Projects to Try Next |
 
 ## How to use this file
 
@@ -736,6 +739,71 @@ Box 2: ONE QUESTION / What changed that affects my work?
 Box 3: ONE EXPERIMENT / Try one thing on a practice file
 Box 4: ONE NOTE / Add it to your operating plan
 Bottom bar: Ignore anyone who says you are already behind.
+```
+
+### 30. Connectors and MCP
+- **File:** `guide-connectors.webp`
+- **Where it goes:** Field Guide page "Connectors and MCP".
+- **Alt text:** Four steps of a connector: the app, the sign-in, the actions (read vs. write), and the approval setting asking before every write action.
+
+```
+Four equal-sized rounded boxes left to right joined by thick simple arrows
+(outlines teal, ochre, sage, terracotta), each with a flat icon above the text:
+a calendar and folder, a keycard badge, a checklist with eye and pencil, and a
+toggle beside a raised hand.
+
+Text on the image, exactly:
+Headline: CONNECTORS AND MCP
+Subtitle: An approved keycard between your AI tool and another app
+Box 1: 1. THE APP / Calendar, drive, or ticket queue
+Box 2: 2. THE SIGN-IN / Your account's access and no more
+Box 3: 3. THE ACTIONS / Some read, some write
+Box 4: 4. APPROVAL SETTING / Ask before every write action
+Bottom bar: Rule: Turn off write actions you do not need. Ask IT before connecting a work system.
+```
+
+### 31. Is it good enough?
+- **File:** `guide-good-enough.webp`
+- **Where it goes:** Field Guide page "Is It Good Enough?".
+- **Alt text:** Five steps to evaluate an agent: test cases, pass rules written first, repeat runs, a results table, and a decision to use, fix, or do it by hand.
+
+```
+Five equal-sized rounded boxes left to right joined by thick simple arrows
+(outlines teal, ochre, sage, teal, terracotta), each with a flat icon above the
+text: stacked sheets, a checklist with check, circular repeat arrows, a grid
+table, and a two-way signpost.
+
+Text on the image, exactly:
+Headline: IS IT GOOD ENOUGH?
+Subtitle: Test on known answers and set pass rules before you rely on it
+Box 1: 1. TEST CASES / Five to ten known answers
+Box 2: 2. PASS RULES / Written before the first run
+Box 3: 3. REPEAT RUNS / Run each case 2 or 3 times
+Box 4: 4. RESULTS TABLE / Pass, fail, and what went wrong
+Box 5: 5. DECISION / Use, fix, or do it by hand
+Bottom bar: Rule: One good run proves it can work. A small test set proves you can trust it.
+```
+
+### 32. Six practice projects
+- **File:** `guide-project-ideas.webp`
+- **Where it goes:** Field Guide page "Projects to Try Next".
+- **Alt text:** Six practice projects ordered smallest first, from a meeting minutes action list and policy Q&A sheet to a one-page report and tested weekly briefing.
+
+```
+Six equal-sized rounded boxes in two rows of three (teal outlines 1-2, ochre
+3-4, terracotta 5-6), each with a flat icon: checklist, locked document, table
+with magnifying glass, chain link, bar-chart webpage, and calendar with clock.
+
+Text on the image, exactly:
+Headline: SIX PRACTICE PROJECTS, SMALLEST FIRST
+Subtitle: Public or made-up data only. Finish one in one to three sittings.
+Box 1: 1. MINUTES TO ACTION LIST / Saved checklist
+Box 2: 2. POLICY QUESTION SHEET / Source-locked Q&A
+Box 3: 3. THREE-ORG COMPARISON / Research brief & blanks
+Box 4: 4. INTAKE CHAIN / Chains and gates
+Box 5: 5. ONE-PAGE REPORT / Plan, build, check
+Box 6: 6. TESTED WEEKLY BRIEFING / Schedule & test set
+Bottom bar: Test: Describe it in one sentence, check it by hand, and use zero real work records.
 ```
 
 ---

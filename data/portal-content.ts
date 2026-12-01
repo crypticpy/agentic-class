@@ -437,8 +437,8 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   },
   {
     term: "Scheduled Task",
-    plainEnglish: "Standing Order",
-    example: "Work you ask for once that then runs on a timetable, such as a briefing prepared every Monday morning."
+    plainEnglish: "Scheduled Briefing",
+    example: "Work you ask for once that then runs on a schedule, such as a briefing prepared every Monday morning."
   },
   {
     term: "Agent Fleet",
@@ -472,7 +472,7 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   },
   {
     term: "Permission Mode",
-    plainEnglish: "How Much It May Do Without Asking",
+    plainEnglish: "Approval Level",
     example: "A setting in agent tools that runs from asking before every change to having no limits at all. Start on the most cautious level and never choose the one with no limits."
   },
   {
@@ -487,13 +487,13 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   },
   {
     term: "Agent Harness",
-    plainEnglish: "The Body You Put a Model Into",
+    plainEnglish: "The Toolkit Around a Model",
     example: "The program around an AI model that gives it a loop, tools, and memory. Some are free and open source: you install one yourself and connect a model of your choice."
   },
   {
     term: "Bot",
     plainEnglish: "An Agent You Message Like a Colleague",
-    example: "An agent added to a team chat tool such as Slack or Teams. You call it by name in a channel and it replies in the thread. An administrator decides what it can read and do."
+    example: "An agent added to a team chat tool such as Slack or Teams. You tag it by name in a channel, and it replies in the thread. An administrator decides what it can read and do."
   },
   {
     term: "Grounded Workspace",

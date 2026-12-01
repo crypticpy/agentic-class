@@ -20,7 +20,7 @@ skill: agent-work-reviewer
 | From | What it is asking | Riley's call |
 | --- | --- | --- |
 | B | "Gate 1: 48 rows in, 1 duplicate removed, 47 out. Continue?" | Yes, after recounting one category |
-| A | "Two cities' pages give no refund rule. Leave blank or search council minutes?" | Leave blank. Riley will phone them |
+| A | "Two cities' pages give no refund rule. Leave blank or search council minutes?" | Leave blank. Riley will call them |
 
 **For information**
 | From | What arrived | Riley's check |
@@ -46,5 +46,5 @@ skill: agent-work-reviewer
 
 ## 5. What it costs
 - **Usage:** running three assignments at once used up Riley's plan allowance faster. On two days the tool asked Riley to wait.
-- **Attention:** about 45 minutes a week of reading and checking, by Riley's estimate.
+- **Attention:** about 18 minutes a week on average (25 min/month ≈ 6 min/wk + 2 min/wk + 10 min every two weeks = 5 min/wk + 5 min/wk), dropping to about 13 minutes a week after removing the vendor news watch, with up to 42 minutes in a peak week when the monthly chain lands.
 - **Risk:** every assignment used made-up or public information. Nothing was connected to a work system.

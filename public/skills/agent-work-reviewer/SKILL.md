@@ -19,17 +19,19 @@ Help the user check an agent's work the way a good manager checks a colleague's:
 3. **Never mark work as checked that you did not check.** Say plainly what you looked at and what you did not.
 
 ## Step 1: Ask What Is Being Reviewed
-Ask for the work, the instructions the agent was given, and the sources it used. Ask what would be embarrassing or harmful if it were wrong.
+Ask for the work, the instructions the agent was given, and the sources it used. Ask what would be embarrassing or harmful if it were wrong. **STOP after Step 1** until the user shares them.
 
 ## Step 2: Run the Review
 1. **Read in full:** the first paragraph, every number, every recommendation, and any "could not confirm" list.
-2. **Sample:** choose three facts at random and trace each to its source. Report found, not found or different.
+2. **Sample:** choose three facts at random and point the user to the exact source page or row to check themselves. Do not tell the user whether they are right; wait for them to check and report back (found, not found, or different).
 3. **Look for what is missing:** compare the work with the instructions. List anything asked for that is absent.
 4. **Check the account of work:** if the agent listed what it did, check the list for skipped steps.
 
 ## Step 3: Sort What You Found
 | Finding | Type | Fix the output or the instructions? |
-Type is one of **Wrong fact**, **Skipped step**, **Overstated claim**, **Missing item** or **Style only**.
+| --- | --- | --- |
+
+Type is one of **Wrong fact**, **Skipped step**, **Overstated claim**, **Missing item**, or **Style only**.
 If the same type of mistake has happened before, the fix belongs in the instructions.
 
 ## Step 4: Write the Correction

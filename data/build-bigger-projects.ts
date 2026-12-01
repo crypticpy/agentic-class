@@ -23,28 +23,30 @@ export const BRIDGE_SECTION = createSection(raw as unknown as SectionRaw, {
     },
     points: [
       {
-        lead: "Your own computer, made-up data.",
-        text: "These tools create, change and delete real files. Practice at home, in a new folder, with the practice files from this site.",
+        lead: "Your own computer, Green data only.",
+        text: "These tools create, change, and delete real files. Practice at home, in a new folder, using only made-up or public practice files from this site.",
       },
       {
-        lead: "Not on a work computer without a yes from IT.",
+        lead: "Don't install on a work computer without IT approval.",
         text: "Installing software and pointing AI at work files are both decisions for your IT team.",
       },
       {
         lead: "You already know most of this.",
-        text: "Briefs, plans, gates, saved checklists and checking the work all carry over. Only the names change.",
+        text: "Briefs, plans, gates, saved checklists, and quality checks all carry over. Only the names change.",
       },
     ],
   },
-  workedTitle: "Watch it once",
-  workedPromptLabel: "The prompt",
+  workedTitle: "See a worked example",
+  workedPromptLabel: "Example prompt (for the practice folder)",
   briefIntro:
-    "There are no numbered steps here. You have a goal and a picture of what finished looks like. When a menu or button is hard to find, ask the tool itself where it is.",
+    "Instead of rigid numbered steps, you get a clear goal and a picture of what finished looks like. When a menu or button is hard to find, ask the tool itself where it is, or use the Coach prompt below in a separate chat window.",
+  coachIntro:
+    "Paste this into your ordinary chat AI (Copilot, ChatGPT, Claude, or Gemini) to coach you from the side while you work in your agent tool. Do not paste it into the agent tool editing your folder.",
   departmentsTitle: "Project ideas by department",
   comingIntro: "More units are being written.",
   whatNext: {
     heading: "What comes after this",
-    text: "The Field Guide explains the bigger ideas, such as sub-agents, orchestration and fleets, and the tools built around them. There are no steps to follow. Each page ends with a prompt that has your AI teach you the rest.",
+    text: "The Field Guide explains the bigger ideas, such as sub-agents, orchestration, and fleets, and the tools built around them. There are no steps to follow. Each page ends with a prompt that has your AI teach you the rest.",
     href: "/field-guide",
     linkLabel: "Open the Field Guide",
   },

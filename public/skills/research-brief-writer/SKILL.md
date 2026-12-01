@@ -26,6 +26,8 @@ Ask these one at a time and wait for each answer:
 4. Which sources do you trust for this, and which do you not?
 5. What should the finished report look like, and how long?
 
+**STOP after Step 1** until the user answers all five questions.
+
 ## Step 2: Write the Brief
 Use exactly these headings:
 - **The question** (one sentence, ending in a question mark)

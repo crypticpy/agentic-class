@@ -12,6 +12,7 @@ interface AgentToolHelpProps {
   /** Topics this screen relies on (keys of data/agent-tool-map.json). */
   topics: string[];
   className?: string;
+  hideChooserHint?: boolean;
 }
 
 /**
@@ -24,6 +25,7 @@ export function AgentToolHelp({
   onSelectTool,
   topics,
   className = "",
+  hideChooserHint = false,
 }: AgentToolHelpProps) {
   const rows = topics
     .map((id) => ({ id, topic: TOOL_MAP.topics[id] }))
@@ -69,9 +71,9 @@ export function AgentToolHelp({
 
       {!tool && (
         <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-          Pick one and we&apos;ll show what each feature is called there.
-          We&apos;ll remember your choice. Not sure yet? Screen 0.2 helps you
-          choose.
+          Pick your tool and we&apos;ll show what each feature is called in it.
+          We&apos;ll remember your choice.
+          {!hideChooserHint && " Not sure yet? Screen 0.2 helps you choose."}
         </p>
       )}
 

@@ -1,7 +1,7 @@
 ---
 title: Worked Example: An Operating Plan
 intro: A one-page plan for Riley Park, Front-Desk Lead at Cedar Hollow, written at the end of Put AI to Work.
-skill: workload-auditor
+skill: put-ai-to-work-coach
 ---
 
 # My Operating Plan: Riley Park, Front-Desk Lead

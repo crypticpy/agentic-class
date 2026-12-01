@@ -37,7 +37,7 @@ skill: plan-before-build
 | 1 | Read the log. Leave the file untouched | The file's date and size have not changed |
 | 2 | Count each complaint once and merge the two spellings | Total shows 47 |
 | 3 | Count by category and by month | 16 for availability, 9 for double booking, months add to 47 |
-| 4 | Build `report.html`: total, a bar for each category, a bar for each month | Opens by double-clicking |
+| 4 | Build `report.html`: total, a bar for each category, and a bar for each month, with month and category filters | Opens by double-clicking |
 | 5 | Add a short note on the page: what was cleaned, and that six months is not a trend | Riley reads it |
 
 ## 5. What this shows

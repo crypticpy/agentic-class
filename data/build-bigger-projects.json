@@ -3,7 +3,7 @@
   "departments": [
     {
       "id": "public-works",
-      "label": "Public Works"
+      "label": "Operations & Facilities"
     },
     {
       "id": "finance",
@@ -47,7 +47,7 @@
     },
     {
       "known": "Specialist",
-      "becomes": "Subagent",
+      "becomes": "Sub-agent",
       "note": "A helper that does one job separately and reports back."
     },
     {
@@ -56,7 +56,7 @@
       "note": "You check what it does. You do not read code."
     }
   ],
-  "coachPreamble": "Act as my coach, not my ghostwriter. I work in an office and I am not a programmer. I am learning to {goal}.\n\nA finished result looks like this:\n{done}\n\nStart by asking me what I already know and which agent tool I am using. Then take me through it one small step at a time. Before each step, tell me in one sentence why it matters. Wait for me to do the step and tell you what I saw. Give me a hint before you give me an answer. Use plain English and explain any technical word the first time you use it. Remind me once to work in a practice folder on my own computer, with made-up or public information only.\n\n{focus}",
+  "coachPreamble": "Act as my coach for one habit when working with an agent tool in a folder on my own computer: {goal}.\n\nStart by asking me what I already know and which agent tool I am using (or thinking of trying: Claude Code, Codex, or Antigravity). Coach me in conversation only. Do not create, edit, or run any files. Wait for my answer before explaining anything. Remind me once to practice only in a new folder with made-up or public data (Green data).\n\nThen walk me through the job one small step at a time:\n- Keep each message short and in plain English.\n- Hand each step back to me to try in my agent tool before we move on.\n- Focus on: {focus}\n\nWhen I finish, I should have:\n{done}\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
   "units": [
     {
       "id": "unit-0",
@@ -151,7 +151,7 @@
           "idea": [
             "Pick one tool and stay with it for this whole section. The three work in much the same way, and what you learn in one carries to the others.",
             "The simplest way to choose: use the one made by the company whose chat tool you already know. Claude Code if you use Claude, Codex if you use ChatGPT, Antigravity if you use Gemini. Cost may decide it for you. The panel below shows what each needs.",
-            "Each has a desktop app. You do not need the terminal version, whatever a tutorial tells you.",
+            "Each has a desktop app. You do not need the terminal (the text-command window programmers use) version, whatever a tutorial tells you.",
             "Before you open the tool, make a new, empty folder for practice and put one practice file in it. The agent works inside the folder you give it. Never point it at your Documents folder, your desktop or anything you could not afford to lose.",
             "Then choose the most cautious permission setting, where it asks before every change. Your first request should change nothing at all."
           ],
@@ -166,7 +166,7 @@
             "goal": "Install one tool, open it on a practice folder, and have a first conversation that changes nothing.",
             "done": [
               "One tool installed, signed in with a personal account.",
-              "A new practice folder with one practice file in it.",
+              "A new practice folder with a data subfolder holding one practice file",
               "The most cautious permission setting chosen, and a first answer describing the folder."
             ],
             "checkpoints": [
@@ -249,7 +249,7 @@
           "brief": {
             "goal": "Write the house rules file for your own project.",
             "done": [
-              "A file under 300 words, saved in the top of your project folder.",
+              "A file under 300 words, saved at the top level of your project folder.",
               "At least one rule protecting your original files.",
               "At least one check with a known answer."
             ],
@@ -498,7 +498,7 @@
               "If the tool offers to set up Git, you can say yes. Then ask it to explain, in two sentences, what that gives you."
             ]
           },
-          "coachGoal": "learn how to undo an agent tool's changes and keep my own save points",
+          "coachGoal": "undo an agent tool's changes and keep my own save points",
           "coachFocus": "Ask me what my tool's undo does not cover, and make me find out if I do not know.",
           "check": {
             "title": "Prove you can get back",
@@ -549,7 +549,7 @@
           "toolTopics": [
             "skills-folder"
           ],
-          "skillSlug": "project-instructions-writer",
+          "skillSlug": "agent-build-reviewer",
           "leaveWith": "One starter skill from this site working inside your project folder.",
           "idea": [
             "Every starter skill on this site is a file called SKILL.md. In a chat tool you pasted it in or uploaded it. Agent tools read the same file, in the same format, from a folder inside your project.",
@@ -558,8 +558,8 @@
             "Start with one. Put it in, ask the tool which skills it can see, and use it on a real step of your project."
           ],
           "worked": {
-            "intro": "Riley downloaded the Agent Build Reviewer skill from the Starter Skills page and sent this.",
-            "prompt": "I have downloaded a skill file called SKILL.md. It is in my Downloads folder.\n\n1. Tell me where skills belong in this project, and ask before you create any folder.\n2. Once I agree, copy the file there. Do not change its contents.\n3. List the skills you can now see in this project, with one line on what each is for.\n\nDo not run the skill yet.",
+            "intro": "Riley downloaded the Agent Build Reviewer skill from the Starter Skills page, dragged SKILL.md into the practice folder first (keeping the agent out of the personal Downloads folder), and asked the agent to put it in the right skills subfolder.",
+            "prompt": "I dragged a downloaded skill file called SKILL.md into this practice folder. Create the right skills folder for this tool, name the skill agent-build-reviewer, and move SKILL.md there. Show me the exact folder path you plan to create and wait for my yes first.",
             "practiceFileIds": []
           },
           "brief": {
@@ -570,7 +570,7 @@
               "One real step of your project done with it."
             ],
             "checkpoints": [
-              "Is the skill's folder named exactly as the skill is?",
+              "Did you move the downloaded file into your practice folder yourself so the agent never needs to touch your Downloads folder?",
               "Did the tool find it without being told where it was?",
               "Did the result follow the skill's steps?"
             ],
@@ -620,14 +620,14 @@
           ],
           "leaveWith": "One job handed to a helper that reports back, and a clear sense of when a helper is worth it.",
           "idea": [
-            "In Put AI to Work you ran a small team and, later, several pieces of work at once. Agent tools do both inside one project. The main agent can hand a job to a helper, usually called a subagent, which does it separately and reports back.",
-            "Helpers are useful for two things. One is looking: reading a large folder or checking many files, so that the main conversation stays clear. The other is a second opinion: a helper that did not write the work is better placed to check it.",
+            "In Put AI to Work you ran a small team and, later, several pieces of work at once. Agent tools do both inside one project. The main agent can hand a job to a helper, usually called a sub-agent, which does it separately and reports back.",
+            "Helpers are useful for two things. One is looking: reading a large folder or checking many files, so that the main conversation stays clear. The other is a second opinion: a helper that did not write the work is in a better position to check it.",
             "A helper knows only what it is told. It does not see your conversation. So the brief matters as much as it did on Screen 1.1 of Put AI to Work: the job, the sources, the limits and what to send back.",
             "Adding helpers does not improve the result by itself. Each one uses your plan's allowance, and you still have to read what comes back. Use one when you can name the job. Leave the features that run many agents at once until this feels easy."
           ],
           "worked": {
             "intro": "Riley asked for one helper to check the finished page against the log, separately from the agent that built it.",
-            "prompt": "Use one helper (a subagent) for this job, and tell me when it starts and when it finishes.\n\nThe helper's job: check report.html against the complaint log in the data folder. It must not change any file.\n\nIt should report:\n1. The total number of complaints it counts in the log, counting each complaint once.\n2. The count for each category, with the two spellings of double booking merged.\n3. Any number on the page that does not match its own count.\n\nGive the helper only this brief and the two files. Then show me its report word for word before you add any comment of your own.",
+            "prompt": "Use one helper (a sub-agent) for this job, and tell me when it starts and when it finishes.\n\nThe helper's job: check report.html against the complaint log in the data folder. It must not change any file.\n\nIt should report:\n1. The total number of complaints it counts in the log, counting each complaint once.\n2. The count for each category, with the two spellings of double booking merged.\n3. Any number on the page that does not match its own count.\n\nGive the helper only this brief and the two files. Then show me its report word for word before you add any comment of your own.",
             "practiceFileIds": [
               "booking-complaint-log",
               "booking-complaint-log-answer-key"

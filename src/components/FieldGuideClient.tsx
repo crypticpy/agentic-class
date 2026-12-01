@@ -103,7 +103,7 @@ export function FieldGuideClient() {
       hydrated={hydrated}
       hideProgressBar
     >
-      {() => (
+      {({ openTranslator }) => (
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
           {!entry && (
             <>
@@ -118,9 +118,16 @@ export function FieldGuideClient() {
                   <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
                     Short explanations of the bigger ideas and the tools built
                     around them. There are no steps to follow here. Each page
-                    explains one thing, shows when it is worth using, and gives
-                    you a prompt that has your own AI teach you the rest.
+                    explains one thing, shows when it&apos;s worth using, and
+                    gives you a prompt that has your own AI teach you the rest.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => openTranslator()}
+                    className="mt-3 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
+                  >
+                    Want a quick plain-English lookup? Open Buzzwords →
+                  </button>
                 </div>
                 <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">
                   <Image
@@ -155,8 +162,9 @@ export function FieldGuideClient() {
                     <strong className="font-semibold text-[var(--ink-primary)]">
                       Knowing is enough.
                     </strong>{" "}
-                    You do not have to use any of this. Understanding it helps
-                    you ask better questions when someone proposes it at work.
+                    You don&apos;t have to use any of these tools. Understanding
+                    them helps you ask better questions when someone proposes
+                    one at work.
                   </li>
                 </ul>
               </div>
@@ -286,12 +294,12 @@ export function FieldGuideClient() {
 
               <Block
                 icon={<Scale className="h-4 w-4" />}
-                title="Worth it, or not?"
+                title="When it's worth it (and when to skip it)"
               >
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-[var(--safety-green-ink)]">
-                      Reach for it when
+                      Use it when
                     </p>
                     <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {entry.reachFor.map((t) => (
@@ -301,7 +309,7 @@ export function FieldGuideClient() {
                   </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-                      Leave it when
+                      Skip it when
                     </p>
                     <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {entry.leaveIt.map((t) => (
@@ -315,7 +323,7 @@ export function FieldGuideClient() {
               {entry.tools && entry.tools.length > 0 && (
                 <Block
                   icon={<Wrench className="h-4 w-4" />}
-                  title="Tools you will hear named"
+                  title="Tools you may hear about"
                 >
                   {entry.toolsNote && (
                     <p className="mb-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
@@ -342,7 +350,7 @@ export function FieldGuideClient() {
                         <p className="text-[var(--ink-secondary)]">{tool.what}</p>
                         <p className="text-[var(--ink-secondary)]">
                           <strong className="font-semibold text-[var(--ink-primary)]">
-                            You would need:
+                            What you need:
                           </strong>{" "}
                           {tool.needs}{" "}
                           <a
@@ -359,7 +367,7 @@ export function FieldGuideClient() {
                   </ul>
                   <p className="mt-3 text-xs text-[var(--ink-muted)]">
                     Naming a tool here is not a recommendation, and none of
-                    these is approved for work use unless your IT team says so.
+                    these are approved for work use unless your IT team says so.
                     Checked {checkedLabel}. These tools change quickly.
                   </p>
                 </Block>
@@ -372,8 +380,8 @@ export function FieldGuideClient() {
               >
                 <p className="mb-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   Paste this into the AI tool you already use. It will ask
-                  what you know, teach in small pieces, and check that it
-                  landed.
+                  what you know, teach in small pieces, and check your
+                  understanding along the way.
                 </p>
                 <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]">
                   <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-2">
@@ -418,19 +426,34 @@ export function FieldGuideClient() {
               {entry.related.length > 0 && (
                 <div className="mt-6 text-sm">
                   <p className="font-semibold text-[var(--ink-primary)]">
-                    Where you met this before
+                    Related lessons and pages
                   </p>
                   <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                    {entry.related.map((link) => (
-                      <li key={link.href}>
-                        <Link
-                          href={link.href}
-                          className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    ))}
+                    {entry.related.map((link) => {
+                      const guideMatch = link.href.match(
+                        /^\/field-guide\?topic=([a-z0-9-]+)$/
+                      );
+                      return (
+                        <li key={link.href}>
+                          {guideMatch ? (
+                            <button
+                              type="button"
+                              onClick={() => open(guideMatch[1])}
+                              className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                            >
+                              {link.label}
+                            </button>
+                          ) : (
+                            <Link
+                              href={link.href}
+                              className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                            >
+                              {link.label}
+                            </Link>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               )}
@@ -442,8 +465,8 @@ export function FieldGuideClient() {
                   onClick={() => prev && open(prev.id)}
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] disabled:opacity-40"
                 >
-                  <ArrowLeft className="h-4 w-4" />
-                  <span>Back</span>
+                  <ArrowLeft className="h-4 w-4 shrink-0" />
+                  <span>{prev ? `Back: ${prev.title}` : "Back"}</span>
                 </button>
                 <button
                   type="button"
@@ -464,8 +487,8 @@ export function FieldGuideClient() {
                   onClick={() => next && open(next.id)}
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] disabled:opacity-40"
                 >
-                  <span>Next</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <span>{next ? `Next: ${next.title}` : "Next"}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </button>
               </div>
             </article>

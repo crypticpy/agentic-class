@@ -26,7 +26,10 @@ Before searching, restate the need in three lines: what must the product do, who
 1. **Landscape:** the 3 to 5 types of solution, in plain words, with one line on who each suits.
 2. **Short list:** up to 5 products. For each: what it is, published price or "price not published", and one independent source.
 3. **Claims check:** a table with these columns:
+
    | Claim | Who says it | Type | What would prove it |
+   | --- | --- | --- | --- |
+
    Type must be one of **Checkable fact**, **Needs proof**, or **Sales language**.
 4. **True yearly cost:** add every recurring fee, including per-use fees, using the user's own volumes. Show the arithmetic.
 5. **Demo questions:** 8 questions that would expose a weak answer, including one about getting your data out if you leave.

@@ -137,9 +137,15 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
   const example = screen.worked?.exampleId
     ? exampleMap.get(screen.worked.exampleId)
     : undefined;
-  const practiceFiles = (screen.worked?.practiceFileIds ?? [])
+  const allPracticeFiles = (screen.worked?.practiceFileIds ?? [])
     .map((id) => practiceMap.get(id))
     .filter((f): f is PracticeFile => Boolean(f));
+  const practiceFiles = allPracticeFiles.filter(
+    (f) => !f.id.endsWith("-answer-key")
+  );
+  const answerKeyFiles = allPracticeFiles.filter((f) =>
+    f.id.endsWith("-answer-key")
+  );
   const coachPrompt = section.buildCoachPrompt(screen);
   const isFirstScreen = activeIndex === 0;
 
@@ -155,7 +161,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
       hydrated={hydrated}
       hideProgressBar
     >
-      {() => (
+      {({ openTranslator }) => (
         <div>
           {/* Top rail: title, progress, units, screens */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
@@ -245,7 +251,9 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
           </div>
 
           <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
-            {isFirstScreen && <Welcome section={section} />}
+            {isFirstScreen && (
+              <Welcome section={section} onOpenTranslator={openTranslator} />
+            )}
 
             {/* Screen header */}
             <header>
@@ -258,6 +266,11 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
               <h2 className="mt-1 font-editorial text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
                 {screen.title}
               </h2>
+              {unit.summary && (unit.screens?.[0]?.id === screen.id) && (
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                  {unit.summary}
+                </p>
+              )}
               <p className="mt-3 flex items-start gap-2 rounded-xl bg-[var(--bg-sage-tint)] px-4 py-3 text-sm text-[var(--ink-primary)]">
                 <Target className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal)]" />
                 <span>
@@ -299,17 +312,27 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
               )}
             </Section>
 
-            {/* 2. Watch it once */}
+            {/* 2. Worked example */}
             {screen.worked && (
               <Section icon={<Eye className="h-4 w-4" />} title={section.workedTitle}>
                 <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {screen.worked.intro}
                 </p>
-                <PracticeFileLinks
-                  files={practiceFiles}
-                  className="mt-3"
-                  label="Practice files for this example (made up, safe to use anywhere):"
-                />
+                {practiceFiles.length > 0 && (
+                  <PracticeFileLinks
+                    files={practiceFiles}
+                    className="mt-3"
+                    label="Practice files for this example (Green data: made up, safe to use anywhere):"
+                  />
+                )}
+                {answerKeyFiles.length > 0 && (
+                  <div className="mt-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-amber-tint)]/45 px-3.5 py-2.5">
+                    <PracticeFileLinks
+                      files={answerKeyFiles}
+                      label="For you only (do not upload to AI or put inside your agent folder):"
+                    />
+                  </div>
+                )}
                 <PromptBox
                   className="mt-4"
                   label={section.workedPromptLabel}
@@ -330,10 +353,10 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
               </Section>
             )}
 
-            {/* 3. Now your job */}
+            {/* 3. Try it on your own work */}
             <Section
               icon={<PencilRuler className="h-4 w-4" />}
-              title="Now your job"
+              title="Now try it on your own work"
             >
               <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {section.briefIntro}
@@ -368,7 +391,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
               </div>
               <details className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
                 <summary className="cursor-pointer text-sm font-semibold text-[var(--accent-teal-dark)]">
-                  Stuck? Show hints
+                  Need a hint?
                 </summary>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[var(--ink-secondary)]">
                   {screen.brief.hints.map((item) => (
@@ -384,9 +407,8 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
               title="Let your AI coach you"
             >
               <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                Paste this into your AI tool and it will walk you through the
-                job one step at a time, asking what you already know and
-                handing each step back to you.
+                {section.coachIntro ??
+                  "Paste this into your AI tool and it will walk you through the job one step at a time, asking what you already know and handing each step back to you."}
               </p>
               <PromptBox
                 className="mt-3"
@@ -396,32 +418,43 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                 onCopy={() => copy("coach", coachPrompt)}
               />
               {skill && (
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                  <span className="inline-flex items-center gap-1.5 text-[var(--ink-secondary)]">
-                    <Wrench className="h-3.5 w-3.5" />
-                    Starter Skill for this screen:{" "}
-                    <strong className="font-semibold text-[var(--ink-primary)]">
-                      {skill.plainTitle}
-                    </strong>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => copy("skill", skill.copyPromptText)}
-                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                  >
-                    <Copy className="h-3 w-3" />
-                    <span>
-                      {copiedKey === "skill" ? "Copied" : "Copy as Prompt"}
+                <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm">
+                  <p className="text-xs text-[var(--ink-muted)]">
+                    Want to reuse this pattern next month without step-by-step
+                    coaching? Use this Saved Checklist:
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[var(--ink-secondary)]">
+                      <Wrench className="h-3.5 w-3.5" />
+                      <strong className="font-semibold text-[var(--ink-primary)]">
+                        {skill.plainTitle}
+                      </strong>
                     </span>
-                  </button>
-                  <a
-                    href={skill.downloadUrl}
-                    download
-                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                  >
-                    <Download className="h-3 w-3" />
-                    <span>Download SKILL.md</span>
-                  </a>
+                    <button
+                      type="button"
+                      onClick={() => copy("skill", skill.copyPromptText)}
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                    >
+                      <Copy className="h-3 w-3" />
+                      <span>
+                        {copiedKey === "skill" ? "Copied" : "Copy as Prompt"}
+                      </span>
+                    </button>
+                    <a
+                      href={skill.downloadUrl}
+                      download
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                    >
+                      <Download className="h-3 w-3" />
+                      <span>Download SKILL.md</span>
+                    </a>
+                    <Link
+                      href="/skills"
+                      className="text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                    >
+                      Browse all skills
+                    </Link>
+                  </div>
                 </div>
               )}
             </Section>
@@ -449,6 +482,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                     tool={state.agentTool}
                     onSelectTool={setAgentTool}
                     topics={screen.toolTopics ?? []}
+                    hideChooserHint={screen.id === "pick-and-setup"}
                   />
                 )}
                 {screen.capabilities.length > 0 && (
@@ -461,7 +495,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                 {screen.fallback && (
                   <p className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
                     <strong className="font-semibold text-[var(--ink-primary)]">
-                      If your account does not have this feature:
+                      Don&apos;t have this feature on your account?
                     </strong>{" "}
                     {screen.fallback}
                   </p>
@@ -630,7 +664,13 @@ function PromptBox({
 }
 
 /** Shown once, above the first screen. */
-function Welcome({ section }: { section: GuidedSection }) {
+function Welcome({
+  section,
+  onOpenTranslator,
+}: {
+  section: GuidedSection;
+  onOpenTranslator: (term?: string) => void;
+}) {
   const hero = section.welcome.hero;
   return (
     <div className="mb-8 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60 p-5 sm:p-6">
@@ -653,6 +693,13 @@ function Welcome({ section }: { section: GuidedSection }) {
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            onClick={() => onOpenTranslator()}
+            className="mt-3 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
+          >
+            Unfamiliar term? Open the Buzzwords glossary →
+          </button>
         </div>
         {hero && (
           <figure className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">

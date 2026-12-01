@@ -122,6 +122,7 @@ export interface SectionConfig {
   workedTitle: string;
   workedPromptLabel: string;
   briefIntro: string;
+  coachIntro?: string;
   departmentsTitle: string;
   /** Text shown above the list of units that are not published yet. */
   comingIntro: string;

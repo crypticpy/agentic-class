@@ -23,7 +23,7 @@
       "tools": {
         "claude-code": {
           "name": "Needs a paid Claude plan",
-          "how": "Included with Pro, Max, Team and Enterprise. It is not part of the free plan. Pro is the lowest-cost route.",
+          "how": "Included with Pro, Max, Team, and Enterprise. It is not part of the free plan. Pro is the lowest-cost route.",
           "sourceUrl": "https://claude.com/pricing",
           "verified": true
         },
@@ -39,7 +39,7 @@
           "how": "The free tier has a quota that refreshes each week. Google AI Pro and Ultra raise the limits.",
           "sourceUrl": "https://antigravity.google/pricing",
           "verified": true,
-          "caveat": "Work (Google Workspace) accounts get only a small starter quota. Use a personal account."
+          "caveat": "Work (Google Workspace) accounts do not include consumer plans and require IT setup. Use a personal account for practice."
         }
       }
     },
@@ -58,7 +58,7 @@
           "how": "Open the ChatGPT desktop app, open or add your practice folder as a project, choose Codex from the dropdown above the message box, and start a new chat.",
           "sourceUrl": "https://developers.openai.com/codex",
           "verified": false,
-          "caveat": "The official pages do not give exact button names for opening a folder, so yours may differ. Installing Git is optional, and some features, such as the review pane, need it."
+          "caveat": "The official pages do not give exact button names for opening a folder, so yours may differ. Installing Git (a free save-point tool) is optional, though some features such as the review pane need it."
         },
         "antigravity": {
           "name": "The Antigravity App, with the Knowledge Work layout",
@@ -100,20 +100,20 @@
       "tools": {
         "claude-code": {
           "name": "CLAUDE.md",
-          "how": "A text file in the top of your project folder. Type /init to have it draft one, or ask: \"Create a CLAUDE.md for this project.\"",
+          "how": "A text file at the top level of your project folder. Type /init to have it draft one, or ask: \"Create a CLAUDE.md for this project.\"",
           "sourceUrl": "https://code.claude.com/docs/en/memory",
           "verified": true,
           "caveat": "It also reads AGENTS.md when there is no CLAUDE.md."
         },
         "codex": {
           "name": "AGENTS.md",
-          "how": "A text file in the top of your project folder. Type /init to have it draft one.",
+          "how": "A text file at the top level of your project folder. Type /init to have it draft one.",
           "sourceUrl": "https://developers.openai.com/codex",
           "verified": true
         },
         "antigravity": {
           "name": "AGENTS.md (it also reads GEMINI.md)",
-          "how": "A text file in the top of your project folder. There is no button for it: ask the agent to create the file, or make it yourself.",
+          "how": "A text file at the top level of your project folder. There is no button for it: ask the agent to create the file, or make it yourself.",
           "sourceUrl": "https://antigravity.google/docs/rules/",
           "verified": true,
           "caveat": "See what is loaded under Customizations, Installed, Skills & Rules."
@@ -131,7 +131,7 @@
         },
         "codex": {
           "name": "Plan mode",
-          "how": "Type /plan to switch it on for a multi-step task.",
+          "how": "Type /plan to turn it on for a multi-step task.",
           "sourceUrl": "https://developers.openai.com/codex",
           "verified": false,
           "caveat": "The official pages do not spell out what plan mode blocks. Say \"do not change any files yet\" in your message as well."
@@ -183,7 +183,7 @@
         },
         "codex": {
           "name": "Revert, in the review pane",
-          "how": "The review pane shows each change and lets you revert one file or all of them. It needs Git and a project that is a Git repository. The app offers to create one.",
+          "how": "The review pane shows each change and lets you revert one file or all of them. It needs Git (a free save-point tool) and a project folder with Git tracking turned on. The app offers to create one.",
           "sourceUrl": "https://developers.openai.com/codex",
           "verified": true,
           "caveat": "There is no separate rewind feature. The pane also lists your own unsaved changes, so read before you revert."
@@ -193,7 +193,7 @@
           "how": "Choose Undo on an earlier message and check the Revert file changes box.",
           "sourceUrl": "https://antigravity.google/docs/review-changes/",
           "verified": false,
-          "caveat": "We could not confirm this on an official App page. In the review pane, Discard unstaged changes is instant and also deletes new files."
+          "caveat": "We could not confirm this on an official App page. In the review pane, \"Discard unstaged changes\" immediately wipes unsaved edits and also deletes new files."
         }
       }
     },
@@ -225,14 +225,14 @@
       "tools": {
         "claude-code": {
           "name": "Subagents",
-          "how": "Ask for one in plain words, such as \"use a subagent to check this\". For two sessions at once, the Code tab has a Worktree option, which needs Git.",
+          "how": "Ask for one in plain words, such as \"use a sub-agent to check this.\" For two sessions at once, the Code tab has a Worktree option (a separate copy of the folder), which needs Git.",
           "sourceUrl": "https://code.claude.com/docs/en/sub-agents",
           "verified": true,
           "caveat": "Agent teams exist and are experimental. You do not need them here."
         },
         "codex": {
           "name": "Subagents",
-          "how": "Ask in plain words, such as \"spawn two agents\". A project can hold several chats at once. Worktree mode needs Git.",
+          "how": "Ask in plain words, such as \"run two helper agents.\" A project can hold several chats at once. Worktree mode (a separate copy of the folder) needs Git.",
           "sourceUrl": "https://developers.openai.com/codex",
           "verified": true,
           "caveat": "Cloud chats run on OpenAI's computers instead of yours. Stay on This computer for now."

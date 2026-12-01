@@ -13,7 +13,7 @@ skill: consulting-engagement-lead
 - **Rules any answer must meet** *(from the files)*: $9,000 a year ceiling; $18,000 one-time; records kept 3 years; WCAG 2.1 AA; approved card provider; phone booking stays.
 
 ## Phase 2. Diagnose (Analyst)
-**Data check first:** 48 rows, 1 exact duplicate (CMP-131), "Double booking" spelled two ways. Counts use 47 unique complaints.
+**Data check first:** 48 rows, 1 exact duplicate (CMP-130 entered twice), "Double booking" spelled two ways. Counts use 47 unique complaints.
 
 | Problem | Number | Source |
 | --- | --- | --- |
@@ -28,14 +28,14 @@ skill: consulting-engagement-lead
 ## Phase 3. Options (Strategist)
 | | A. Change nothing | B. Buy online booking | C. Publish a read-only availability calendar |
 | --- | --- | --- | --- |
-| Cash cost, year 1 | $3,600 | $11,410 to $13,800 | $3,600 |
-| Cash cost, 3 years | $10,800 | $29,230 to $29,400 | $10,800 |
+| Cash cost, year 1 | $3,600 | $11,410 (+ unquoted data transfer for Tallgrass) to $13,800 | $3,600 |
+| Cash cost, 3 years | $10,800 | $29,230 (+ unquoted data transfer for Tallgrass) to $29,400 | $10,800 |
 | Staff time a year | 375 hours, worth $12,000 at $32 an hour | About 171 hours *(assumption: 58% of bookings move online)* | 375 hours, plus about 63 hours to update the calendar *(estimate: 15 minutes a working day)* |
 | Fixes | Nothing | Availability, double bookings, online payment | Availability only |
 | Does not fix | Everything, and the software stays unsupported | Phone demand from residents who do not book online | Double bookings, payments, unsupported software |
 | Meets the rules? | Yes, but carries the risk of failure | Needs Council approval; accessibility must be proven | Yes, if the calendar page is accessible |
 
-**"Change nothing" costed honestly:** $3,600 cash plus $12,000 of staff time is $15,600 a year, and one failed computer could stop bookings.
+**"Change nothing" costed honestly:** $3,600 a year in cash plus 375 hours of staff time (worth about $12,000 in staff capacity, kept separate from the cash budget), and one failed computer could stop bookings.
 
 ## Phase 4. Recommend (Engagement Manager)
 **Do C within 30 days, and start the formal purchase for B now.**

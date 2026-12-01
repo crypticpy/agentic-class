@@ -32,7 +32,7 @@ Give three real options. One must be "change nothing", costed honestly, includin
 Recommend one option, or a sequence. Put the recommendation in the first sentence. Follow with the three strongest reasons and the three assumptions it depends on.
 
 ## Phase 5: Red Team (role: Critic)
-Change sides. Attack the recommendation as a skeptical finance director would. Give the five strongest objections, and say which ones should change the recommendation. Then write the revised recommendation.
+Change sides. Attack the recommendation as a skeptical finance director would. Give the five or six strongest objections, and say which ones should change the recommendation. Then write the revised recommendation.
 
 ## Manual Verification Checklist
 Tell the user to do these by hand:

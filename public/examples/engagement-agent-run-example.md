@@ -9,12 +9,12 @@ skill: consulting-engagement-lead
 *Use this if your account has no agent mode, or to compare with your own run.*
 
 ## 1. What the learner typed
-One message, with the four booking files attached and the Consulting Engagement Lead skill loaded:
+One message, with the five booking files attached and the Consulting Engagement Lead skill loaded:
 
-> Run this engagement end to end. Use separate helpers for the diagnosis, the options and the red team. Show me your plan first and wait for my go-ahead. Stop and ask before you assume any number that is not in the files.
+> Run this engagement end to end. Use separate helpers for the diagnosis, the options, and the red team. Show me your plan first and wait for my go-ahead. Stop and ask before you assume any number that is not in the files.
 
 ## 2. The plan the lead agent showed first
-1. Read all four files and check the complaint log for problems.
+1. Read all five files and check the complaint log for problems.
 2. Helper 1 (Analyst): count complaints by category and month.
 3. Helper 2 (Strategist): cost three options over three years.
 4. Helper 3 (Critic): attack the recommendation. This helper does not see the Strategist's reasoning, only the recommendation.
@@ -24,14 +24,14 @@ The learner replied "Go ahead."
 
 ## 3. What came back, 11 minutes later
 - A two-page memo with a recommendation in the first sentence.
-- A cost table matching the by-hand version: $29,400 and $29,230 over three years.
+- A cost table matching the by-hand version: $29,400 for Larkfield and $29,230 (+ unquoted data transfer) for Tallgrass over three years.
 - A red-team section with five objections.
 - An "account of work": which helper did what, which files each one read, and two questions it had stopped to ask.
 
 ## 4. What it did well
 - It ran the Analyst and the Strategist at the same time.
 - Keeping the Critic away from the Strategist's reasoning produced sharper objections than the by-hand run.
-- It stopped to ask about the adoption rate instead of assuming one.
+- It stopped to ask whether to use Linden Ridge's 58% adoption rate instead of assuming it.
 
 ## 5. What it skipped (found by comparing with the by-hand version)
 | Skipped or wrong | How the learner caught it |

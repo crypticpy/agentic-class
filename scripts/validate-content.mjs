@@ -724,6 +724,9 @@ const editorialImages = [
   "guide-team-chat-agents.webp",
   "guide-six-questions.webp",
   "guide-keeping-up.webp",
+  "guide-connectors.webp",
+  "guide-good-enough.webp",
+  "guide-project-ideas.webp",
 ];
 for (const img of editorialImages) {
   const imgPath = path.join(root, "public", "images", img);

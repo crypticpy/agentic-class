@@ -21,10 +21,12 @@ Design a small team of AI helpers that can do the same kind of work week after w
 5. **No work systems without approval.** Do not suggest connecting email, shared drives or business systems unless the user says their IT team has approved it.
 
 ## Step 1: Understand the Ongoing Work
-Ask: what work comes back every week or month, what goes in, what must come out, and who reads it. Ask what has gone wrong before.
+Ask: what work comes back every week or month, what goes in, what must come out, and who reads it. Ask what has gone wrong before. **STOP after Step 1** until the user answers.
 
 ## Step 2: Write the Roster
 | Role | Owns | May not do | Hands over to | What a good handoff contains |
+| --- | --- | --- | --- | --- |
+
 Typical roles: Researcher, Analyst, Drafter, Critic. Use plain names. Give each role two or three sentences of instructions the user can paste into their tool.
 
 ## Step 3: Give the Team a Memory

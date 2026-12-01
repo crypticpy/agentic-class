@@ -38,7 +38,7 @@ Riley owns the decision about what goes to the director, and sends it personally
 **Running log (updated at the end of every session)**
 | Date | Entry |
 | --- | --- |
-| Week 1 | Decision: use 47 unique complaints. CMP-131 is a duplicate. |
+| Week 1 | Decision: use 47 unique complaints. CMP-130 is entered twice. |
 | Week 1 | Correction: never present hours saved as a budget saving. Added to the Analyst's instructions. |
 | Week 2 | Open question: does a month-to-month contract count toward the $25,000 Council limit? Asked Purchasing. |
 | Week 3 | Decision: adoption shown as a range, not 58%. Source is one city, in a report its vendor helped write. |

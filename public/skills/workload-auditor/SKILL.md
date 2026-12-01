@@ -19,12 +19,15 @@ Help an office worker look at a normal week and choose three pieces of work that
 3. **Estimates are labeled.** Mark every time figure as the user's own estimate.
 
 ## Step 1: Gather the Week First
-Ask for 8 to 15 things the user does in a normal week or month. For each one, ask for a rough time and how often it happens. If the list is shorter than 8, ask "What did you do last Tuesday afternoon?" to draw out more. Do not sort anything until the list is complete.
+Ask for 8 to 15 things the user does in a normal week or month (or, in **Fleet Review mode**, ask for their list of active recurring briefs and standing agents along with time saved and review time). For each one, ask for a rough time and how often it happens. If the list is shorter than 8, ask "What did you do last Tuesday afternoon?" to draw out more. **STOP after Step 1** and do not sort anything until the list is complete.
 
 ## Step 2: Sort With the Who Decides Test
 Put each task in one row of a table with these columns:
+
 | Task | How often | Time each time | Who decides the steps? | Who decides if it is right? | Sort |
-Use exactly these four sort values:
+| --- | --- | --- | --- | --- | --- |
+
+Use exactly these four sort values (or **Keep / Change / Remove** when reviewing active standing agents in Fleet Review mode):
 - **Keep:** needs your judgment, your relationships or your sign-off from start to finish.
 - **Saved Checklist:** the same steps every time. You decide the steps once and reuse them.
 - **Agent, with review:** the steps change each time, and the result can be checked by you in a few minutes.

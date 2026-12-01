@@ -728,9 +728,17 @@ export function CoursePlayer({
                   : "; go back to any screen whenever you like."}{" "}
                 Print or copy your progress summary (including your personal
                 notes) to keep for your desk or share with your supervisor, or
-                grab a ready-made Work Recipe or Starter Skill below.
+                continue into Put AI to Work to move from single tasks to
+                research briefs, chains, and small agent teams.
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
+                <Link
+                  href="/put-ai-to-work"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                >
+                  <span>Continue to Put AI to Work</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
                 <button
                   type="button"
                   onClick={onPrintSummary}

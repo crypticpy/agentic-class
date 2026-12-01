@@ -25,8 +25,11 @@ Report in five lines: who wrote it, who it is about, what period it covers, how 
 ## Step 2: Produce the Reading
 1. **Plain summary:** five sentences a colleague could repeat.
 2. **Sorting table:**
+
    | Statement | Where | Type | Strength | Why |
-   - Type: **Measured finding**, **Opinion**, **Sales language** or **Recommendation**.
+   | --- | --- | --- | --- | --- |
+
+   - Type: **Measured finding**, **Opinion**, **Sales language**, or **Recommendation**.
    - Strength, for measured findings only: **Strong** (counted from records, before and after), **Moderate** (counted, but with gaps) or **Weak** (self-selected, tiny sample or no comparison).
 3. **What it does not tell you:** the questions a decision-maker would ask that the document cannot answer.
 4. **Does it apply to us?** Ask the user for three facts about their own situation, then say where the comparison holds and where it may not.

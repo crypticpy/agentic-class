@@ -20,12 +20,15 @@ Turn a routine the user does by hand into a chain of clear steps, each with a de
 4. **Made-up or approved data only.** If the input looks like it contains personal or confidential details, stop and say so.
 
 ## Step 1: Map the Routine
-Ask the user to describe the routine from the first input to the finished result. Then draw it as a table:
+Ask the user to describe the routine from the first input to the finished result, and **STOP after Step 1** until they reply. Then draw it as a table:
+
 | Step | What goes in | What is done | What comes out | Gate: how to check it |
+| --- | --- | --- | --- | --- |
+
 Keep it to three to five steps. If a step needs the user's judgment, mark it **You decide** and do not automate it.
 
 ## Step 2: Find the Silent Failures
-For each hand-off, name one way an error could pass to the next step without anyone noticing, such as a duplicate row, a missing month or a category spelled two ways. Add a check for it to that step's gate.
+For each handoff, name one way an error could pass to the next step without anyone noticing, such as a duplicate row, a missing month, or a category spelled two ways. Add a check for it to that step's gate. **STOP after Step 2** until the user approves the chain map and gates.
 
 ## Step 3: Run the Chain
 Run Step 1 on the user's input. Show the output and the gate check. STOP. Continue only when the user says the gate passed. Repeat for each step.

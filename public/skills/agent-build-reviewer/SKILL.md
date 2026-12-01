@@ -34,7 +34,7 @@ Give three tests the user can do themselves by opening the result:
 2. **An awkward input.** Something a real person would do: leave a field empty, pick a filter with no results, open it on a phone.
 3. **A fresh start.** Close everything, open the result again from the folder, and confirm it still works.
 
-Ask the user to report what they saw for each. Do not report results on their behalf.
+Ask the user to report what they saw for each. Do not report results on their behalf. **STOP after Step 3** and wait for the user's test results before sorting findings or writing the next message in Steps 4 and 5.
 
 ## Step 4: Sort What Was Found
 | Finding | Type | What to do |
