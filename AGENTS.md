@@ -21,6 +21,6 @@ This repository powers **"Getting Started with AI at Work"**, an anywhere-access
 - Rules live in `.agents/rules/portal-ux-rules.md`
 - Functional and content specification lives in `docs/SITE_SPEC.md`
 - The plan for the post-course section, **Put AI to Work**, lives in `docs/ACTIVATION_OUTLINE.md`
-- The plan for the stage after it, **Build Bigger Projects**, lives in `docs/BRIDGE_OUTLINE.md`; image prompts for both sections live in `docs/IMAGE_PROMPTS.md`
+- The plan for the stage after it, **Build Bigger Projects**, lives in `docs/BRIDGE_OUTLINE.md`; image prompts for all three post-course sections live in `docs/IMAGE_PROMPTS.md`
 - The plan for the last stage, **The Field Guide**, lives in `docs/FIELD_GUIDE_OUTLINE.md`
 - Custom visual assets (warm editorial infographics) live in `public/images/`

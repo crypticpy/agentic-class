@@ -1,6 +1,6 @@
 # The Field Guide
 
-Status: first version started on 2026-11-30, 13 pages. No images or videos yet.
+Status: first version started on 2026-11-30, 13 pages. No images or videos yet; image prompts are written.
 
 ## 1. What it is
 
@@ -74,7 +74,7 @@ The research passes read pages through a summarising tool. The site paraphrases 
 
 ## 6. Not yet done
 
-- **Images and videos.** The user's plan for this stage leans on infographics and video. None exist. `docs/IMAGE_PROMPTS.md` covers the two earlier sections only; a Field Guide set still has to be written.
+- **Images and videos.** The user's plan for this stage leans on infographics and video. None exist. Prompts for a hero and one image per page are in `docs/IMAGE_PROMPTS.md` (numbers 16 to 29). No videos are planned in writing yet.
 - **Pages still to consider:** connectors and MCP, evaluating whether an agent is good enough, a glossary page, and a page of example projects.
 - **The teach-me prompts have not been run** in Copilot, ChatGPT, Claude or Gemini.
 - **Buzzword Translator.** New terms on these pages (context window, harness, worktree) are not in the drawer yet.

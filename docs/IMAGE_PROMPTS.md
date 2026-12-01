@@ -1,9 +1,45 @@
-# Image Prompts: Put AI to Work and Build Bigger Projects
+# Image Prompts: Put AI to Work, Build Bigger Projects and the Field Guide
 
-Written 2026-11-30. Fifteen images for the two post-course sections, ready to
-paste into Gemini (Neon). None of these files exist yet, and nothing on the site
-refers to them. The site works without them: the Five Shifts ladder, the phase
-strip and the "same idea, new name" table are drawn by the page.
+Written 2026-11-30. Twenty-nine images for the three post-course sections, ready
+to paste into Gemini (Neon). None of these files exist yet, and nothing on the
+site refers to them. The site works without them: every diagram these would
+replace is drawn by the page.
+
+## The request list
+
+Tick each one off as it is made, checked and saved to `public/images/`.
+
+| # | File | Section | Screen or page |
+| --- | --- | --- | --- |
+| 1 | `work-hero.webp` | Put AI to Work | Home card, Screen 0.1 welcome |
+| 2 | `five-shifts-ladder.webp` | Put AI to Work | 0.1 The Five Shifts |
+| 3 | `research-brief-anatomy.webp` | Put AI to Work | 1.1 The Research Brief |
+| 4 | `chain-with-gates.webp` | Put AI to Work | 2.1 and 2.2 |
+| 5 | `engagement-phases.webp` | Put AI to Work | 3.1 The Engagement and Its Phases |
+| 6 | `standing-team-memory.webp` | Put AI to Work | 4.1 and 4.2 |
+| 7 | `ten-minute-review.webp` | Put AI to Work | 4.3 Reviewing Instead of Doing |
+| 8 | `ready-when-you-arrive.webp` | Put AI to Work | 5.1 Ready When You Arrive |
+| 9 | `morning-desk.webp` | Put AI to Work | 5.3 Your Morning Desk |
+| 10 | `bridge-hero.webp` | Build Bigger Projects | Home card, Screen 0.1 welcome |
+| 11 | `chat-vs-agent-tool.webp` | Build Bigger Projects | 0.1 What Changes |
+| 12 | `permission-dial.webp` | Build Bigger Projects | 1.3 Build in Small Pieces |
+| 13 | `project-loop.webp` | Build Bigger Projects | 1.1 to 1.4, and 2.3 |
+| 14 | `three-tests.webp` | Build Bigger Projects | 2.3 Check It Like a Manager |
+| 15 | `four-stage-journey.webp` | Home page | Above the section cards |
+| 16 | `guide-hero.webp` | Field Guide | Home card, index |
+| 17 | `guide-ai-as-teacher.webp` | Field Guide | Use AI as Your Teacher |
+| 18 | `guide-agent-loop.webp` | Field Guide | What Makes Something an Agent |
+| 19 | `guide-context-desk.webp` | Field Guide | Context |
+| 20 | `guide-sub-agents.webp` | Field Guide | Sub-Agents |
+| 21 | `guide-orchestration-patterns.webp` | Field Guide | Orchestration |
+| 22 | `guide-fleet.webp` | Field Guide | Fleets |
+| 23 | `guide-simple-wins.webp` | Field Guide | Cost, Speed and When Simple Wins |
+| 24 | `guide-agent-workbench.webp` | Field Guide | Agent Workbenches |
+| 25 | `guide-control-room.webp` | Field Guide | Control Rooms for Many Agents |
+| 26 | `guide-run-your-own.webp` | Field Guide | Agents You Run Yourself |
+| 27 | `guide-team-chat-agents.webp` | Field Guide | Bots |
+| 28 | `guide-six-questions.webp` | Field Guide | Before Any of This Touches Real Work |
+| 29 | `guide-keeping-up.webp` | Field Guide | Keeping Up Without Burning Out |
 
 ## How to use this file
 
@@ -50,7 +86,7 @@ logos, brand names, screenshots of software, or any text other than the exact
 text listed below. Spell every word exactly as given.
 ```
 
-For the two hero images (1 and 10), use this instead of the paragraph on type
+For the three hero images (1, 10 and 16), use this instead of the paragraph on type
 and layout: "An illustration with no text at all. No words, letters or numbers
 anywhere in the image."
 
@@ -351,13 +387,12 @@ Bottom bar: Rule: Check a part as well as the total. A right total can hide wron
 ### 15. The whole journey
 - **File:** `four-stage-journey.webp`
 - **Where it goes:** the home page, above the Put AI to Work and Build Bigger Projects cards.
-- **Alt text:** A path through four stages: The Course, Put AI to Work, Build Bigger Projects, and a field guide that is coming later.
+- **Alt text:** A path through four stages: The Course, Put AI to Work, Build Bigger Projects and The Field Guide.
 
 ```
 A gently winding path running left to right with four round stops along it, like
 a simple trail map. Each stop has a rounded label box above or below it. The
-first three stops are solid teal, ochre and terracotta. The fourth is drawn with
-a dashed sage outline to show it is not built yet. Small flat icons at the
+four stops are solid teal, ochre, terracotta and sage. Small flat icons at the
 stops: a graduation cap, a briefcase, a folder with a gear, and an open book.
 
 Text on the image, exactly:
@@ -366,8 +401,341 @@ Subtitle: Four stages, each one handing you more of the wheel
 Stop 1: THE COURSE / Learn the tools, step by step
 Stop 2: PUT AI TO WORK / Hand real work to AI, in the tool you have
 Stop 3: BUILD BIGGER PROJECTS / AI works in your files, on your own computer
-Stop 4: THE FIELD GUIDE / Coming later
+Stop 4: THE FIELD GUIDE / Ideas explained. Your AI teaches the rest.
 Bottom bar: Start anywhere you are comfortable. Each stage stands by itself.
+```
+
+---
+
+## The Field Guide
+
+One image per page, plus a hero. On each page the image goes in "The idea",
+above the grid of parts that the page draws. The words on each image match that
+page's parts, so if a page's parts change, its image has to be remade.
+
+### 16. Section hero
+- **File:** `guide-hero.webp`
+- **Where it goes:** the Field Guide card on the home page, and the top of the Field Guide index.
+- **Alt text:** An illustrated open field notebook with small sketches of connected shapes, beside binoculars and a pencil.
+- **Text on the image:** none.
+
+```
+A calm illustration seen from above at a slight angle, in the same flat
+hand-drawn style as the reference hero image. An open field notebook lies on a
+warm cream surface. On its pages are small simple sketches made of circles,
+rounded boxes and arrows, like a naturalist's drawings of how things connect:
+one loop, one chain of four boxes, one box with three smaller boxes beneath it.
+Beside the notebook: a pair of binoculars, a pencil, a folded paper map and a
+small plant. No text, letters or numbers anywhere, including on the notebook
+pages.
+```
+
+### 17. Use AI as your teacher
+- **File:** `guide-ai-as-teacher.webp`
+- **Where it goes:** Field Guide page "Use AI as Your Teacher".
+- **Alt text:** Six things a teach-me prompt asks for: start from me, small pieces, check it landed, my world, honest limits, and teach it back.
+
+```
+Six rounded boxes in two rows of three, each with a small flat icon: a person
+outline with a question mark, a row of three small blocks, a tick in a circle,
+an office building, a warning triangle, and two speech bubbles facing each
+other. Outlines alternate teal, ochre and terracotta. A thin dotted path runs
+through the six boxes in order.
+
+Text on the image, exactly:
+Headline: ASK TO BE TAUGHT, NOT TOLD
+Subtitle: Six things to ask for, on any subject
+Box 1: START FROM ME / Ask what I already know
+Box 2: SMALL PIECES / One idea at a time
+Box 3: CHECK IT LANDED / Ask me a question
+Box 4: MY WORLD / Use an office like mine
+Box 5: HONEST LIMITS / Say when you are unsure
+Box 6: TEACH IT BACK / I explain it to you
+Bottom bar: Caution: An AI can be out of date and sure of itself. Ask for sources and check one.
+```
+
+### 18. The agent loop
+- **File:** `guide-agent-loop.webp`
+- **Where it goes:** Field Guide page "What Makes Something an Agent".
+- **Alt text:** A goal leads into a loop of three steps, decide, act and look, which repeats until the agent stops or asks you.
+
+```
+On the left, one rounded box with a flag icon. An arrow leads from it into a
+large circular loop made of three rounded boxes joined clockwise by thick curved
+arrows. Icons on the three boxes: a signpost, a spanner, an eye. From the
+bottom of the loop, one arrow leaves to the right and ends at a rounded box with
+a hand icon. Loop boxes in teal, ochre and sage; the first and last boxes in
+terracotta.
+
+Text on the image, exactly:
+Headline: WHAT MAKES IT AN AGENT
+Subtitle: A chat answers once. An agent keeps going round.
+Left box: GOAL / What finished looks like
+Loop box 1: DECIDE / Pick the next step
+Loop box 2: ACT / Use a tool
+Loop box 3: LOOK / Read what came back
+Right box: STOP OR ASK YOU
+Bottom bar: Remember: Each step depends on the last. A small early mistake travels the whole way.
+```
+
+### 19. Context is desk space
+- **File:** `guide-context-desk.webp`
+- **Where it goes:** Field Guide page "Context: What the Agent Knows Right Now".
+- **Alt text:** A desk holding five labelled piles: standing instructions, your request, files it has read, results from tools, and the conversation so far. One sheet is sliding off the edge.
+
+```
+A wide desk seen from above, drawn as one large rounded rectangle with an ochre
+outline. On it sit five neat labelled piles of paper of different heights. At
+the far right edge, one loose sheet is sliding off the desk, drawn with two
+small motion lines. No people.
+
+Text on the image, exactly:
+Headline: CONTEXT IS DESK SPACE
+Subtitle: An agent can only work with what is on the desk right now
+Pile 1: STANDING INSTRUCTIONS
+Pile 2: YOUR REQUEST
+Pile 3: FILES IT HAS READ
+Pile 4: RESULTS FROM TOOLS
+Pile 5: THE CONVERSATION SO FAR
+Label beside the sliding sheet: Falls off when the desk is full
+Bottom bar: Habit: If it must always be known, write it in a file. Start fresh when a session wanders.
+```
+
+### 20. Sub-agents
+- **File:** `guide-sub-agents.webp`
+- **Where it goes:** Field Guide page "Sub-Agents".
+- **Alt text:** A main agent at a full desk hands a brief to a helper at a clean desk, who does the work and sends back a short report.
+
+```
+Two desks side by side seen from above. The left desk, teal outline, is
+crowded with papers. The right desk, ochre outline, is empty except for one
+sheet. A thick arrow runs from left to right across the top carrying a small
+page icon. A second thick arrow runs from right to left across the bottom
+carrying a smaller page icon with a tick. No people: each desk has only a
+simple empty chair.
+
+Text on the image, exactly:
+Headline: HANDING A JOB TO A HELPER
+Subtitle: The helper starts at a clean desk and knows only the brief
+Left desk label: MAIN AGENT
+Right desk label: HELPER
+Top arrow label: 1. THE BRIEF
+Right desk note: 2. A CLEAN DESK
+Under right desk: 3. THE WORK
+Bottom arrow label: 4. THE REPORT
+Bottom bar: Rule: A vague brief gets confident work on the wrong question. Ask to see the report word for word.
+```
+
+### 21. Four ways to arrange agents
+- **File:** `guide-orchestration-patterns.webp`
+- **Where it goes:** Field Guide page "Orchestration".
+- **Alt text:** Four small diagrams: a chain, a split and gather, a router, and a maker and checker.
+
+```
+Four equal panels in a two-by-two grid, each a rounded box with a title and a
+tiny diagram made of small circles and arrows. Panel 1 (teal): three circles in
+a row joined by arrows. Panel 2 (ochre): one circle fanning out to three
+circles, which converge on one circle. Panel 3 (sage): one diamond with arrows
+to three separate circles. Panel 4 (terracotta): two circles with one arrow
+going each way between them, forming a loop.
+
+Text on the image, exactly:
+Headline: FOUR WAYS TO ARRANGE AGENTS
+Subtitle: Every impressive diagram is built from these
+Panel 1: CHAIN / One after another
+Panel 2: SPLIT AND GATHER / Separate pieces, then combined
+Panel 3: ROUTER / Send it to the right specialist
+Panel 4: MAKER AND CHECKER / One produces, one reviews
+Bottom bar: Ask: Which of the four is each part, and where does a person sit?
+```
+
+### 22. What a fleet needs
+- **File:** `guide-fleet.webp`
+- **Where it goes:** Field Guide page "Fleets".
+- **Alt text:** Several agents report into one desk with two trays, and a person reads everything before it leaves.
+
+```
+Across the top, five small rounded boxes in a row, each with a small gear icon,
+each sending a thin arrow downward. The arrows converge on one wide desk in the
+middle, which holds two trays side by side: a terracotta tray and a teal tray.
+Below the desk, one arrow leads down through a small gate icon with an eye on
+it, then out to an envelope icon. At the far right, a small waste-paper basket
+with a calendar icon above it.
+
+Text on the image, exactly:
+Headline: WHAT A FLEET NEEDS
+Subtitle: Many jobs at once. One person supervising.
+Label above the top row: SEPARATE BRIEFS
+Desk label: ONE DESK
+Trays: NEEDS MY DECISION / FOR INFORMATION
+Gate label: A HUMAN READ
+Basket label: A MONTHLY CLEAR-OUT
+Bottom bar: Truth: Your attention does not grow when you add agents.
+```
+
+### 23. Start simple
+- **File:** `guide-simple-wins.webp`
+- **Where it goes:** Field Guide page "Cost, Speed and When Simple Wins".
+- **Alt text:** Six steps from a better prompt up to a fleet, with cost, time and ways to fail rising at each step.
+
+```
+Six rounded boxes rising left to right like shallow steps. The first box is the
+largest and brightest, in teal; each later box is slightly smaller and the
+colours move through sage and ochre to terracotta. Beneath the steps, one long
+thin wedge shape widens from left to right. A large arrow labelled at its tail
+points at the first box.
+
+Text on the image, exactly:
+Headline: START SIMPLE
+Subtitle: Take the next step only when the simpler thing has failed
+Step 1: A BETTER PROMPT
+Step 2: A SAVED CHECKLIST
+Step 3: A CHAIN
+Step 4: ONE AGENT
+Step 5: A SMALL TEAM
+Step 6: A FLEET
+Arrow label: START HERE
+Wedge label: Cost, time and ways to fail
+Bottom bar: Ask first: What went wrong with the simpler version?
+```
+
+### 24. The agent workbench
+- **File:** `guide-agent-workbench.webp`
+- **Where it goes:** Field Guide page "Agent Workbenches".
+- **Alt text:** A workbench with an open folder on it and six labelled tools on the wall: house rules file, planning mode, permission setting, undo, skills folder and helpers.
+
+```
+A simple workshop scene, front view. A sturdy workbench with one open folder of
+files on it. On the wall behind, a pegboard with six rounded label tags hanging
+in two rows of three, each with a small flat icon: a pinned page, a checklist, a
+dial, a curved back-arrow, a folder with a star, and two small figures with no
+faces. A doorway at the right edge with a small hand icon beside it.
+
+Text on the image, exactly:
+Headline: THE AGENT WORKBENCH
+Subtitle: You bring a folder. The agent has tools. You stand at the door.
+Tag 1: HOUSE RULES FILE
+Tag 2: PLANNING MODE
+Tag 3: PERMISSION SETTING
+Tag 4: UNDO
+Tag 5: SKILLS FOLDER
+Tag 6: HELPERS
+Bottom bar: Good news: Learn these six in one tool and you can find them in any other.
+```
+
+### 25. The control room
+- **File:** `guide-control-room.webp`
+- **Where it goes:** Field Guide page "Control Rooms for Many Agents".
+- **Alt text:** One screen showing three agents, each working on its own separate copy of a project, with their status and a review step.
+
+```
+One large rounded panel drawn like a wall display, teal outline. Inside it,
+three horizontal rows. Each row has, from left to right: a small gear icon, a
+small folder icon, a short status pill, and a small eye icon. The three status
+pills are ochre, terracotta and sage. Below the panel, three separate folder
+icons sit apart from each other, each joined by a thin line to one row. At the
+right of the panel, a small clock icon and a small speech-bubble icon.
+
+Text on the image, exactly:
+Headline: A CONTROL ROOM FOR AGENTS
+Subtitle: No AI of its own. It runs the agents you already have.
+Status pills, top to bottom: WORKING / WAITING FOR YOU / DONE
+Label under the three folders: SEPARATE COPIES
+Label beside the eye icons: REVIEW
+Label beside the clock and speech bubble: TRIGGERS
+Bottom bar: Be honest: These expect you to know Git. Understand them before you install one.
+```
+
+### 26. An agent you run yourself
+- **File:** `guide-run-your-own.webp`
+- **Where it goes:** Field Guide page "Agents You Run Yourself".
+- **Alt text:** An open box containing the harness, with an empty slot where you plug in a model, your data kept at home, and a spanner for upkeep.
+
+```
+An open cardboard box in the centre, drawn flat, with a rounded machine shape
+inside it. The machine has one clearly empty socket on its side. To the right
+of the box, a separate rounded cube with a plug, drawn with a dashed outline
+and an arrow pointing toward the empty socket. To the left, a small house icon
+with a folder inside it. Below the box, a spanner icon. Colours: box in ochre,
+machine in teal, dashed cube in terracotta, house in sage.
+
+Text on the image, exactly:
+Headline: AN AGENT YOU RUN YOURSELF
+Subtitle: Free and open. Everything about it is yours to look after.
+Machine label: THE HARNESS / In the box
+Dashed cube label: THE MODEL / Not included
+House label: YOUR DATA / Stays on your machine
+Spanner label: UPKEEP / Your job
+Bottom bar: Remember: A program running as you can do whatever you can do on that computer.
+```
+
+### 27. Agents in your team's tools
+- **File:** `guide-team-chat-agents.webp`
+- **Where it goes:** Field Guide page "Bots: Agents That Live in Your Team's Tools".
+- **Alt text:** Four shapes of shared agent: in team chat, in the cloud, on a schedule, and built by your team, with an administrator's key above them all.
+
+```
+Four rounded boxes in a row, each with a flat icon above the text: a chat
+thread with one highlighted message, a cloud with a small gear, a calendar with
+a clock, and a toolbox. Outlines teal, sage, ochre, terracotta. Above the row,
+centred, one large key icon inside a rounded badge, with four thin lines running
+down from the badge to the four boxes.
+
+Text on the image, exactly:
+Headline: AGENTS IN YOUR TEAM'S TOOLS
+Subtitle: You message it like a colleague. It acts for the organisation.
+Badge: AN ADMINISTRATOR DECIDES WHAT IT CAN READ AND DO
+Box 1: IN TEAM CHAT / Call it by name in a channel
+Box 2: IN THE CLOUD / Runs while your laptop is closed
+Box 3: ON A SCHEDULE / A standing order
+Box 4: BUILT BY YOUR TEAM / One job, its own instructions
+Bottom bar: Rule: Never ask a shared agent anything you would not post in that channel.
+```
+
+### 28. Six questions before real work
+- **File:** `guide-six-questions.webp`
+- **Where it goes:** Field Guide page "Before Any of This Touches Real Work".
+- **Alt text:** Six questions to bring to IT, records and legal: what can it reach, what can it change, where does the data go, is what it makes a record, who answers for it, and how do we switch it off.
+
+```
+Six rounded boxes in two rows of three, each with a large number and a flat
+icon: a hand reaching toward a folder, a pencil, a globe with an arrow, a filing
+box, a person outline with a badge and no face, and a power switch. Outlines
+alternate teal, ochre and terracotta. Behind the grid, very faint, the outline
+of a civic building with columns.
+
+Text on the image, exactly:
+Headline: SIX QUESTIONS BEFORE REAL WORK
+Subtitle: Bring these, in writing, to IT, records and legal
+Box 1: WHAT CAN IT REACH?
+Box 2: WHAT CAN IT CHANGE?
+Box 3: WHERE DOES THE DATA GO?
+Box 4: IS WHAT IT MAKES A RECORD?
+Box 5: WHO ANSWERS FOR IT?
+Box 6: HOW DO WE SWITCH IT OFF?
+Bottom bar: Never: "It worked on the practice files" is not approval.
+```
+
+### 29. Twenty minutes a month
+- **File:** `guide-keeping-up.webp`
+- **Where it goes:** Field Guide page "Keeping Up Without Burning Out".
+- **Alt text:** A monthly routine of four small things: one source, one question, one experiment and one note.
+
+```
+A single calendar page in the centre with one day circled. Around it, four
+rounded boxes at the corners, each joined to the calendar by a short curved
+arrow, each with a flat icon: a newspaper, a question mark in a speech bubble, a
+small flask, and a notepad with a pencil. Outlines teal, ochre, sage,
+terracotta. A mug sits beside the calendar.
+
+Text on the image, exactly:
+Headline: TWENTY MINUTES A MONTH
+Subtitle: The tools change fast. The ideas change slowly.
+Box 1: ONE SOURCE / Your tool's "what's new" page
+Box 2: ONE QUESTION / What changed that affects my work?
+Box 3: ONE EXPERIMENT / Try one thing on a practice file
+Box 4: ONE NOTE / Add it to your operating plan
+Bottom bar: Ignore anyone who says you are already behind.
 ```
 
 ---
