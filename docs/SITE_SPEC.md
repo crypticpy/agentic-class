@@ -11,7 +11,7 @@
 
 ## 3. Site Structure (v4)
 
-Six destinations: **Home** (`/`), **The Course** (`/learn`), **Put AI to Work** (`/put-ai-to-work`), **Build Bigger Projects** (`/build-bigger-projects`, shown as "Bigger Projects" in the header), **Work Recipes** (`/projects`), **Starter Skills** (`/skills`). `/build-an-app` and old `?step=`, `?path=` and `#lesson-<id>` links redirect into the course.
+Seven destinations: **Home** (`/`), **The Course** (`/learn`), **Put AI to Work** (`/put-ai-to-work`), **Build Bigger Projects** (`/build-bigger-projects`, shown as "Bigger Projects" in the header), **The Field Guide** (`/field-guide`), **Work Recipes** (`/projects`), **Starter Skills** (`/skills`). `/build-an-app` and old `?step=`, `?path=` and `#lesson-<id>` links redirect into the course.
 
 ### The Course (`/learn?part=<1-4>&screen=<id>`)
 - The screen order is defined once in `data/course-outline.ts` (`COURSE_PARTS`). Each screen is a lesson from `data/learning-paths.json`, a concept screen, or both.
@@ -76,3 +76,16 @@ The bridge from chat tools to agent tools that work in a folder on the learner's
 - **One project throughout.** Riley Park builds a one-page complaint report from `booking-complaint-log.csv`. The answer key supplies the known answers (47 in total, 16 for availability, 9 for double booking).
 - **Progress** is stored in `completedAppSteps` under `bridge:<screenId>`. The chosen tool is stored as `agentTool`.
 - **Images.** Prompts for the fifteen planned images for both sections are in `docs/IMAGE_PROMPTS.md`. None are made or wired in yet.
+
+## The Field Guide (v7, started)
+
+The theory-first stage after Build Bigger Projects. The plan and the checked tool facts are in `docs/FIELD_GUIDE_OUTLINE.md`.
+
+- **Route and data.** `/field-guide` is the index; `/field-guide?topic=<id>` opens a page. Content lives in `data/field-guide.json`; helpers are in `data/field-guide.ts`; the page is `src/components/FieldGuideClient.tsx`.
+- **What is live.** 13 pages in four chapters: Learning with AI, The Ideas, The Tools and Judgment.
+- **It explains and does not instruct.** No numbered steps, no briefs, no practice files. Every page ends with a "teach me" prompt built by `buildTeachPrompt`.
+- **Tool pages are about a kind of tool.** Products appear only under "Tools you will hear named", each with an official link and a `verified` flag, under a line saying that naming is not recommending.
+- **Progress** is stored in `completedAppSteps` under `guide:<entryId>`.
+- **Validation.** `npm run validate` checks every page for its parts, that tool links are https, and that links back into the other sections exist.
+- **Header.** With seven destinations the full header shows labels without icons, from 1280 px wide. Narrower screens get the scrolling strip, which keeps its icons.
+

@@ -1,0 +1,471 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Copy,
+  GraduationCap,
+  HelpCircle,
+  Lightbulb,
+  ListTree,
+  Scale,
+  Telescope,
+  Wrench,
+} from "lucide-react";
+import {
+  GUIDE_CHAPTERS,
+  GUIDE_CHECKED_ON,
+  GUIDE_ENTRIES,
+  GUIDE_ENTRY_TOTAL,
+  GUIDE_ROUTE,
+  buildTeachPrompt,
+  chapterForEntry,
+  guideProgressKey,
+} from "@data/field-guide";
+import { copyText } from "@/lib/clipboard";
+import { useLearningProgress } from "@/lib/useLearningProgress";
+import { SiteFrame } from "./SiteFrame";
+
+/** The Field Guide: an index of ideas and tools, and one page per entry. */
+export function FieldGuideClient() {
+  const { state, hydrated, toggleAppStep } = useLearningProgress();
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const didMountRef = useRef(false);
+
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("topic");
+    if (wanted && GUIDE_ENTRIES.some((e) => e.id === wanted)) {
+      setActiveId(wanted);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [activeId]);
+
+  function open(id: string | null) {
+    setActiveId(id);
+    setCopied(false);
+    const url = new URL(window.location.href);
+    if (id) url.searchParams.set("topic", id);
+    else url.searchParams.delete("topic");
+    window.history.replaceState({}, "", url.toString());
+  }
+
+  const isRead = (id: string) =>
+    state.completedAppSteps.includes(guideProgressKey(id));
+  const readCount = GUIDE_ENTRIES.filter((e) => isRead(e.id)).length;
+
+  const index = activeId
+    ? GUIDE_ENTRIES.findIndex((e) => e.id === activeId)
+    : -1;
+  const entry = index >= 0 ? GUIDE_ENTRIES[index] : null;
+  const chapter = entry ? chapterForEntry(entry.id) : null;
+  const prev = index > 0 ? GUIDE_ENTRIES[index - 1] : null;
+  const next =
+    index >= 0 && index < GUIDE_ENTRIES.length - 1
+      ? GUIDE_ENTRIES[index + 1]
+      : null;
+  const checkedLabel = new Date(
+    `${GUIDE_CHECKED_ON}T12:00:00`
+  ).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+  return (
+    <SiteFrame
+      breadcrumbs={
+        entry && chapter
+          ? [
+              { label: "Home", href: "/" },
+              { label: "Field Guide", href: GUIDE_ROUTE },
+              { label: chapter.title },
+              { label: entry.title },
+            ]
+          : [{ label: "Home", href: "/" }, { label: "Field Guide" }]
+      }
+      progressState={state}
+      hydrated={hydrated}
+      hideProgressBar
+    >
+      {() => (
+        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+          {!entry && (
+            <>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+                After Build Bigger Projects · Ideas, Not Instructions
+              </p>
+              <h1 className="mt-1 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+                The Field Guide
+              </h1>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)]">
+                Short explanations of the bigger ideas and the tools built
+                around them. There are no steps to follow here. Each page
+                explains one thing, shows when it is worth using, and gives
+                you a prompt that has your own AI teach you the rest.
+              </p>
+              <div className="mt-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60 p-5">
+                <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+                  How to use this guide
+                </p>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  <li>
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      Read in any order.
+                    </strong>{" "}
+                    Each page stands by itself. Most take five minutes.
+                  </li>
+                  <li>
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      Then let your AI teach you.
+                    </strong>{" "}
+                    Every page ends with a &ldquo;teach me&rdquo; prompt. Paste
+                    it into the AI tool you already use.
+                  </li>
+                  <li>
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      Knowing is enough.
+                    </strong>{" "}
+                    You do not have to use any of this. Understanding it helps
+                    you ask better questions when someone proposes it at work.
+                  </li>
+                </ul>
+              </div>
+              <p className="mt-4 text-sm text-[var(--ink-muted)]">
+                {hydrated ? readCount : 0} of {GUIDE_ENTRY_TOTAL} pages marked
+                read · Tool facts checked {checkedLabel}
+              </p>
+
+              {GUIDE_CHAPTERS.map((c) => (
+                <section key={c.id} className="mt-8">
+                  <h2 className="font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                    {c.title}
+                  </h2>
+                  <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+                    {c.summary}
+                  </p>
+                  <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                    {c.entries.map((e) => (
+                      <li key={e.id}>
+                        <button
+                          type="button"
+                          onClick={() => open(e.id)}
+                          className="editorial-card flex h-full w-full flex-col p-4 text-left transition-colors hover:border-[var(--accent-teal)]"
+                        >
+                          <span className="flex items-start justify-between gap-2">
+                            <span className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
+                              {e.title}
+                            </span>
+                            {hydrated && isRead(e.id) && (
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal)]" />
+                            )}
+                          </span>
+                          <span className="mt-0.5 text-xs font-semibold text-[var(--accent-terracotta-dark)]">
+                            {e.plain}
+                          </span>
+                          <span className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                            {e.oneLine}
+                          </span>
+                          <span className="mt-2 text-xs text-[var(--ink-muted)]">
+                            About {e.minutes} minutes
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </>
+          )}
+
+          {entry && chapter && (
+            <article>
+              <button
+                type="button"
+                onClick={() => open(null)}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-teal-dark)] hover:underline"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span>All pages</span>
+              </button>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+                {chapter.title} · About {entry.minutes} minutes
+              </p>
+              <h1 className="mt-1 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+                {entry.title}
+              </h1>
+              <p className="mt-2 inline-block rounded-full bg-[var(--bg-warm-tint)] px-3 py-1 text-sm font-semibold text-[var(--ink-primary)]">
+                {entry.plain}
+              </p>
+              <p className="mt-3 text-lg leading-relaxed text-[var(--ink-secondary)]">
+                {entry.oneLine}
+              </p>
+
+              <Block icon={<Lightbulb className="h-4 w-4" />} title="The idea">
+                <div className="space-y-3 text-base leading-relaxed text-[var(--ink-secondary)]">
+                  {entry.explain.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              </Block>
+
+              <Block
+                icon={<ListTree className="h-4 w-4" />}
+                title={entry.partsTitle}
+              >
+                <ol className="grid gap-2 sm:grid-cols-2">
+                  {entry.parts.map((part, i) => (
+                    <li
+                      key={part.name}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3"
+                    >
+                      <p className="text-sm font-semibold text-[var(--ink-primary)]">
+                        <span className="mr-1.5 text-[var(--accent-terracotta)]">
+                          {i + 1}
+                        </span>
+                        {part.name}
+                      </p>
+                      <p className="mt-0.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                        {part.text}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </Block>
+
+              <Block
+                icon={<Telescope className="h-4 w-4" />}
+                title={entry.example.title}
+              >
+                <div className="space-y-3 text-base leading-relaxed text-[var(--ink-secondary)]">
+                  {entry.example.text.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              </Block>
+
+              <Block
+                icon={<Scale className="h-4 w-4" />}
+                title="Worth it, or not?"
+              >
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--safety-green-ink)]">
+                      Reach for it when
+                    </p>
+                    <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {entry.reachFor.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                      Leave it when
+                    </p>
+                    <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {entry.leaveIt.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Block>
+
+              {entry.tools && entry.tools.length > 0 && (
+                <Block
+                  icon={<Wrench className="h-4 w-4" />}
+                  title="Tools you will hear named"
+                >
+                  {entry.toolsNote && (
+                    <p className="mb-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {entry.toolsNote}
+                    </p>
+                  )}
+                  <ul className="space-y-2.5">
+                    {entry.tools.map((tool) => (
+                      <li
+                        key={tool.name}
+                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-sm leading-relaxed"
+                      >
+                        <p className="text-[var(--ink-primary)]">
+                          <strong className="font-semibold">{tool.name}</strong>{" "}
+                          <span className="text-[var(--ink-muted)]">
+                            · {tool.maker}
+                          </span>
+                          {!tool.verified && (
+                            <span className="ml-2 rounded-full bg-[var(--bg-amber-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
+                              Not confirmed
+                            </span>
+                          )}
+                        </p>
+                        <p className="text-[var(--ink-secondary)]">{tool.what}</p>
+                        <p className="text-[var(--ink-secondary)]">
+                          <strong className="font-semibold text-[var(--ink-primary)]">
+                            You would need:
+                          </strong>{" "}
+                          {tool.needs}{" "}
+                          <a
+                            href={tool.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="whitespace-nowrap font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                          >
+                            Official site ↗
+                          </a>
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-xs text-[var(--ink-muted)]">
+                    Naming a tool here is not a recommendation, and none of
+                    these is approved for work use unless your IT team says so.
+                    Checked {checkedLabel}. These tools change quickly.
+                  </p>
+                </Block>
+              )}
+
+              <Block
+                icon={<GraduationCap className="h-4 w-4" />}
+                title="Have your AI teach you"
+                tone="amber"
+              >
+                <p className="mb-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  Paste this into the AI tool you already use. It will ask
+                  what you know, teach in small pieces, and check that it
+                  landed.
+                </p>
+                <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]">
+                  <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-2">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-secondary)]">
+                      Teach-me prompt
+                    </p>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (await copyText(buildTeachPrompt(entry))) {
+                          setCopied(true);
+                          window.setTimeout(() => setCopied(false), 2000);
+                        }
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                    >
+                      {copied ? (
+                        <Check className="h-3.5 w-3.5" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                      <span>{copied ? "Copied" : "Copy"}</span>
+                    </button>
+                  </div>
+                  <pre className="max-h-72 overflow-y-auto whitespace-pre-wrap px-4 py-3 font-sans text-sm leading-relaxed text-[var(--ink-primary)]">
+                    {buildTeachPrompt(entry)}
+                  </pre>
+                </div>
+              </Block>
+
+              <Block
+                icon={<HelpCircle className="h-4 w-4" />}
+                title="Questions to ask yourself"
+              >
+                <ul className="list-disc space-y-1.5 pl-5 text-base leading-relaxed text-[var(--ink-secondary)]">
+                  {entry.askYourself.map((q) => (
+                    <li key={q}>{q}</li>
+                  ))}
+                </ul>
+              </Block>
+
+              {entry.related.length > 0 && (
+                <div className="mt-6 text-sm">
+                  <p className="font-semibold text-[var(--ink-primary)]">
+                    Where you met this before
+                  </p>
+                  <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                    {entry.related.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
+                <button
+                  type="button"
+                  disabled={!prev}
+                  onClick={() => prev && open(prev.id)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] disabled:opacity-40"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>Back</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleAppStep(guideProgressKey(entry.id))}
+                  aria-pressed={isRead(entry.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold ${
+                    isRead(entry.id)
+                      ? "border border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--ink-primary)]"
+                      : "bg-[var(--accent-teal)] text-white hover:bg-[var(--accent-teal-dark)]"
+                  }`}
+                >
+                  <Check className="h-4 w-4" />
+                  <span>{isRead(entry.id) ? "Marked read" : "Mark as read"}</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={!next}
+                  onClick={() => next && open(next.id)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] disabled:opacity-40"
+                >
+                  <span>Next</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </article>
+          )}
+        </div>
+      )}
+    </SiteFrame>
+  );
+}
+
+function Block({
+  icon,
+  title,
+  tone = "plain",
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  tone?: "plain" | "amber";
+  children: ReactNode;
+}) {
+  return (
+    <section
+      className={`mt-6 rounded-2xl border p-5 sm:p-6 ${
+        tone === "amber"
+          ? "border-[var(--border-strong)] bg-[var(--bg-amber-tint)]"
+          : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+      }`}
+    >
+      <h2 className="flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+        <span className="text-[var(--accent-teal)]">{icon}</span>
+        <span>{title}</span>
+      </h2>
+      <div className="mt-3">{children}</div>
+    </section>
+  );
+}

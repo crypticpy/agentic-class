@@ -629,6 +629,60 @@ return workScreenCount;
 const workScreenCount = validateSection("Put AI to Work", "put-ai-to-work.json", "put-ai-to-work");
 const bridgeScreenCount = validateSection("Build Bigger Projects", "build-bigger-projects.json", "build-bigger-projects");
 
+// 4d. The Field Guide (data/field-guide.json)
+const guideJson = JSON.parse(
+  fs.readFileSync(path.join(root, "data", "field-guide.json"), "utf8")
+);
+const guideIds = new Set();
+for (const chapter of guideJson.chapters) {
+  for (const entry of chapter.entries) guideIds.add(entry.id);
+}
+let guideEntryCount = 0;
+for (const chapter of guideJson.chapters) {
+  if (!chapter.title || !chapter.summary || !(chapter.entries?.length >= 1)) {
+    errors.push(`Field Guide: chapter ${chapter.id} needs a title, a summary and at least one page`);
+    continue;
+  }
+  for (const entry of chapter.entries) {
+    const where = `Field Guide (${entry.id})`;
+    guideEntryCount += 1;
+    for (const field of ["title", "plain", "oneLine", "teachTopic", "partsTitle"]) {
+      if (!entry[field]) errors.push(`${where}: missing ${field}`);
+    }
+    if (!(entry.explain?.length >= 3)) errors.push(`${where}: "explain" needs at least 3 paragraphs`);
+    if (!(entry.parts?.length >= 3)) errors.push(`${where}: needs at least 3 parts`);
+    if (!entry.example?.title || !(entry.example.text?.length >= 1)) errors.push(`${where}: needs an example`);
+    if (!(entry.reachFor?.length >= 2) || !(entry.leaveIt?.length >= 2)) {
+      errors.push(`${where}: needs at least 2 "reach for it" and 2 "leave it" lines`);
+    }
+    if (!(entry.teachQuestions?.length >= 3)) errors.push(`${where}: needs at least 3 teach-me questions`);
+    if (!(entry.askYourself?.length >= 2)) errors.push(`${where}: needs at least 2 questions to ask yourself`);
+    for (const tool of entry.tools ?? []) {
+      if (!tool.name || !tool.maker || !tool.what || !tool.needs || typeof tool.verified !== "boolean") {
+        errors.push(`${where}: tool ${tool.name ?? "(unnamed)"} is incomplete`);
+      }
+      if (!/^https:\/\//.test(tool.url ?? "")) errors.push(`${where}: tool ${tool.name} needs an https link`);
+    }
+    for (const link of entry.related ?? []) {
+      const sectionLink = link.href.match(/^\/(put-ai-to-work|build-bigger-projects)\?screen=([a-z0-9-]+)$/);
+      const courseLink = link.href.match(/^\/learn\?part=\d&screen=([a-z0-9-]+)$/);
+      const guideLink = link.href.match(/^\/field-guide\?topic=([a-z0-9-]+)$/);
+      if (sectionLink) {
+        if (!sectionScreenIds[sectionLink[1]]?.has(sectionLink[2])) errors.push(`${where}: link to missing screen ${link.href}`);
+      } else if (courseLink) {
+        if (!courseOutlineSrc.includes(`id: "${courseLink[1]}"`)) errors.push(`${where}: link to missing course screen ${courseLink[1]}`);
+      } else if (guideLink) {
+        if (!guideIds.has(guideLink[1])) errors.push(`${where}: link to missing guide page ${guideLink[1]}`);
+      } else {
+        errors.push(`${where}: unrecognised link ${link.href}`);
+      }
+    }
+  }
+}
+for (const token of ["{topic}", "{questions}"]) {
+  if (!guideJson.teachPreamble?.includes(token)) errors.push(`Field Guide: teachPreamble is missing ${token}`);
+}
+
 // 5. Validate editorial images
 const editorialImages = [
   "hero-playbook.webp",
@@ -657,5 +711,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Put AI to Work screens, ${bridgeScreenCount} Build Bigger Projects screens, and ${editorialImages.length} editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Put AI to Work screens, ${bridgeScreenCount} Build Bigger Projects screens, ${guideEntryCount} Field Guide pages, and ${editorialImages.length} editorial visuals.`
 );

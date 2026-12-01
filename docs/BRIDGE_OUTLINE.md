@@ -9,7 +9,7 @@ The third of four stages:
 1. **The Course.** Step-by-step, in a chat tool, on a work laptop.
 2. **Put AI to Work.** Research, chains, teams and scheduled work, mostly in the same chat tool.
 3. **Build Bigger Projects.** AI works directly in a folder of files, using Claude Code, Codex or Antigravity, on the learner's own computer.
-4. **The Field Guide (not started).** Theory first: fleets, orchestration and third-party tools, taught with diagrams, videos and "teach me" prompts.
+4. **The Field Guide (started; see `docs/FIELD_GUIDE_OUTLINE.md`).** Theory first: fleets, orchestration and third-party tools, taught with diagrams, videos and "teach me" prompts.
 
 The Bridge is the last stage that tells the learner what to do. It teaches one small project, done properly, and then lets go.
 
@@ -78,4 +78,4 @@ The Codex documentation now redirects from developers.openai.com to learn.chatgp
 - Nobody has run the ten screens in any of the three tools. The prompts are written from the documentation, not from a recorded session.
 - The worked examples are illustrations, labelled as such.
 - No images or videos. Prompts are in `docs/IMAGE_PROMPTS.md`.
-- The Field Guide is not started. The last screen says it is planned.
+- The Field Guide has been started. The last screen links to it.

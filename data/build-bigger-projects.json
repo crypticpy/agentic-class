@@ -740,7 +740,7 @@
             "Finish one thing. A small project that works, that you have checked and can explain, is worth more than a large one that is nearly done.",
             "A finished project has four parts: the result, the house rules file, a saved copy, and a hand-over note. The note says what the project does, how to open it, what was checked and how, and what it does not do.",
             "Write the limits down honestly. Say that it uses made-up data, that it was built with an AI tool, and that you have not checked it for use with real information. If it is ever to be used at work, that is a conversation with your IT team, and this note is what you bring.",
-            "From here you are no longer following steps. You know how to brief, plan, build in pieces, check and go back. The field guide that follows explains the bigger ideas, such as agent fleets and the tools built around them, and leaves the building to you."
+            "From here you are no longer following steps. You know how to brief, plan, build in pieces, check and go back. The Field Guide that follows explains the bigger ideas, such as agent fleets and the tools built around them, and leaves the building to you."
           ],
           "worked": {
             "intro": "Riley asked the tool to draft the hand-over note from what was in the folder, then corrected it by hand.",

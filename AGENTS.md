@@ -6,7 +6,7 @@ This repository powers **"Getting Started with AI at Work"**, an anywhere-access
 ## Stack & Deployment
 - **Framework:** Next.js (App Router) + React + TypeScript
 - **Styling:** Tailwind CSS v4 with CSS custom property tokens in `src/app/globals.css`
-- **Data:** Structured JSON/TS under `data/` (`data/resources.json`, `data/recipes.json`, `data/portal-content.ts`, `data/put-ai-to-work.json`, `data/build-bigger-projects.json`, `data/agent-tool-map.json`)
+- **Data:** Structured JSON/TS under `data/` (`data/resources.json`, `data/recipes.json`, `data/portal-content.ts`, `data/put-ai-to-work.json`, `data/build-bigger-projects.json`, `data/agent-tool-map.json`, `data/field-guide.json`)
 - **Downloadable Skills:** Open-standard `agentskills.io` `SKILL.md` files under `public/skills/<slug>/SKILL.md`
 - **Hosting:** Zero-auth static-friendly deployment on Vercel
 
@@ -22,4 +22,5 @@ This repository powers **"Getting Started with AI at Work"**, an anywhere-access
 - Functional and content specification lives in `docs/SITE_SPEC.md`
 - The plan for the post-course section, **Put AI to Work**, lives in `docs/ACTIVATION_OUTLINE.md`
 - The plan for the stage after it, **Build Bigger Projects**, lives in `docs/BRIDGE_OUTLINE.md`; image prompts for both sections live in `docs/IMAGE_PROMPTS.md`
+- The plan for the last stage, **The Field Guide**, lives in `docs/FIELD_GUIDE_OUTLINE.md`
 - Custom visual assets (warm editorial infographics) live in `public/images/`

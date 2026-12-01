@@ -10,6 +10,7 @@ import {
   GraduationCap,
   Hammer,
   Home,
+  Telescope,
   Wrench,
 } from "lucide-react";
 
@@ -24,6 +25,7 @@ const NAV_LINKS = [
   { href: "/learn", label: "The Course", Icon: GraduationCap },
   { href: "/put-ai-to-work", label: "Put AI to Work", Icon: BriefcaseBusiness },
   { href: "/build-bigger-projects", label: "Bigger Projects", Icon: FolderCog },
+  { href: "/field-guide", label: "Field Guide", Icon: Telescope },
   { href: "/projects", label: "Work Recipes", Icon: Hammer },
   { href: "/skills", label: "Starter Skills", Icon: Wrench },
 ];
@@ -49,23 +51,22 @@ export function HeaderNav({
             <span className="block whitespace-nowrap font-editorial text-base font-semibold">
               AI at Work Playbook
             </span>
-            <span className="hidden whitespace-nowrap text-xs text-[var(--ink-muted)] sm:block lg:hidden xl:block">
+            <span className="hidden whitespace-nowrap text-xs text-[var(--ink-muted)] sm:block">
               Practical Staff Guide
             </span>
           </div>
         </Link>
 
-        {/* Desktop Primary Nav — 4 Clean Destinations */}
+        {/* Desktop primary nav. Seven destinations fit the header only without icons. */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 text-sm font-medium lg:flex"
+          className="hidden items-center gap-0.5 text-sm font-medium xl:flex"
         >
           {NAV_LINKS.map((link) => {
             const active =
               link.href === "/"
                 ? pathname === "/"
                 : pathname.startsWith(link.href);
-            const Icon = link.Icon;
             const showProgressPill =
               link.href === "/learn" &&
               completedLessonsCount > 0 &&
@@ -76,17 +77,12 @@ export function HeaderNav({
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 transition-colors ${
+                className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-2 py-2 transition-colors ${
                   active
                     ? "bg-[var(--accent-terracotta)] font-semibold text-white shadow-xs"
                     : "text-[var(--ink-secondary)] hover:bg-[var(--bg-warm-tint)] hover:text-[var(--ink-primary)]"
                 }`}
               >
-                <Icon
-                  className={`h-3.5 w-3.5 shrink-0 ${
-                    active ? "text-white" : "text-[var(--ink-muted)]"
-                  }`}
-                />
                 <span>{link.label}</span>
                 {showProgressPill && (
                   <span
@@ -117,7 +113,7 @@ export function HeaderNav({
       {/* Compact mobile route strip with strong active contrast */}
       <nav
         aria-label="Mobile navigation"
-        className="flex gap-1.5 overflow-x-auto border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/75 px-4 py-2 text-xs font-medium lg:hidden"
+        className="flex gap-1.5 overflow-x-auto border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/75 px-4 py-2 text-xs font-medium xl:hidden"
       >
         {NAV_LINKS.map((link) => {
           const active =

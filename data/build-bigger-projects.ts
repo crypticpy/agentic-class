@@ -40,7 +40,9 @@ export const BRIDGE_SECTION = createSection(raw as unknown as SectionRaw, {
   comingIntro: "More units are being written.",
   whatNext: {
     heading: "What comes after this",
-    text: "A field guide is planned next. It explains the bigger ideas, such as agent fleets, orchestration and the tools built around them, with diagrams and prompts that have your AI teach you. From there, the building is yours.",
+    text: "The Field Guide explains the bigger ideas, such as sub-agents, orchestration and fleets, and the tools built around them. There are no steps to follow. Each page ends with a prompt that has your AI teach you the rest.",
+    href: "/field-guide",
+    linkLabel: "Open the Field Guide",
   },
 });
 

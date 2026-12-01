@@ -1,0 +1,1106 @@
+{
+  "checkedOn": "2026-11-30",
+  "teachPreamble": "Be my teacher for one subject: {topic}.\n\nI work in an office and I am not a programmer. Before you explain anything, ask me what I already know about this and which AI tool I use, and wait for my answer.\n\nThen teach me in small pieces, one idea at a time:\n- Use plain English and one everyday comparison for each idea.\n- Use examples from an office or a city department.\n- After each piece, ask me one question to check I understood, and wait.\n- If I get it wrong, explain it a different way.\n\nBe honest about limits. Tell me when something is your opinion, when it may be out of date, and how I could check it. If the subject changes quickly, search for current information and give me your sources.\n\nDo not give me steps to follow in a tool unless I ask. I want to understand the idea first.\n\nI especially want to understand:\n{questions}\n\nFinish by asking me to explain the subject back in my own words, and correct anything I got wrong.",
+  "chapters": [
+    {
+      "id": "learning",
+      "title": "Learning with AI",
+      "summary": "Start here. One skill that makes every other page more useful.",
+      "entries": [
+        {
+          "id": "ai-as-teacher",
+          "title": "Use AI as Your Teacher",
+          "plain": "Teach-me prompt = A patient tutor",
+          "minutes": 5,
+          "oneLine": "The most useful skill in this guide: getting your AI to teach you a subject, at your pace, starting from what you already know.",
+          "explain": [
+            "Asking an AI to \"explain orchestration\" gets you an encyclopedia entry. It is correct, it is pitched at nobody in particular, and you forget it by lunchtime.",
+            "Asking it to teach you is different. A good teacher finds out what you know, gives you one piece at a time, checks it landed, and ties it to your own work. An AI will do all of that if you ask for it, and almost none of it if you do not.",
+            "Every page in this guide ends with a prompt built this way. The pattern is worth learning for itself, because it works on any subject: a new regulation, a budgeting method, a piece of software your department is about to adopt.",
+            "One caution. An AI teaches from what it learned in training, which may be a year or more out of date, and it can be wrong with complete confidence. For anything that changes quickly, ask it to search, ask for its sources, and check one."
+          ],
+          "partsTitle": "What a good teach-me prompt asks for",
+          "parts": [
+            {
+              "name": "Start from me",
+              "text": "\"Ask what I already know and what I do for work.\""
+            },
+            {
+              "name": "Small pieces",
+              "text": "\"Teach one idea at a time and wait for me.\""
+            },
+            {
+              "name": "Check it landed",
+              "text": "\"After each piece, ask me one question.\""
+            },
+            {
+              "name": "My world",
+              "text": "\"Use an example from an office like mine.\""
+            },
+            {
+              "name": "Honest limits",
+              "text": "\"Tell me when you are unsure or may be out of date.\""
+            },
+            {
+              "name": "Teach it back",
+              "text": "\"Finish by having me explain it in my own words.\""
+            }
+          ],
+          "example": {
+            "title": "What it looks like",
+            "text": [
+              "Riley Park wanted to understand what the vendor meant by \"API\". The first attempt, \"explain APIs\", produced six paragraphs about endpoints and requests.",
+              "The second attempt used the pattern. The AI asked what Riley did (front-desk lead) and what Riley already knew (\"it lets two systems talk\"). It then compared an API to the service window between the front desk and the finance office: you pass a form through, in an agreed format, and get an answer back. It asked Riley what would happen if the form were filled in wrongly. Twenty minutes later Riley could explain it to the director."
+            ]
+          },
+          "reachFor": [
+            "You need to understand something well enough to make a decision or ask good questions.",
+            "A term keeps coming up in meetings and you have been nodding along.",
+            "You are about to read a long document and want the background first."
+          ],
+          "leaveIt": [
+            "You need a fact that has to be right today, such as a price, a deadline or a legal requirement. Go to the source.",
+            "You only need the job done. Then ask for the job."
+          ],
+          "teachTopic": "how to use an AI assistant as a teacher or tutor for any subject",
+          "teachQuestions": [
+            "What makes the difference between asking for an explanation and asking to be taught?",
+            "How do I tell when the AI is teaching me something out of date or wrong?",
+            "How can I use this to prepare for a meeting on a subject that is new to me?"
+          ],
+          "askYourself": [
+            "What is one term you have heard at work this month and could not explain?",
+            "Who would you teach it to afterwards? Explaining it is how you find out whether you learned it."
+          ],
+          "related": [
+            {
+              "label": "Put AI to Work 0.2: coach prompts",
+              "href": "/put-ai-to-work?screen=workload-audit"
+            },
+            {
+              "label": "Screen 2.2: Study Agent",
+              "href": "/learn?part=2&screen=b-2-study-agent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ideas",
+      "title": "The Ideas",
+      "summary": "What agents are, how they are arranged, and what it costs to add more of them.",
+      "entries": [
+        {
+          "id": "what-makes-an-agent",
+          "title": "What Makes Something an Agent",
+          "plain": "Agent = A helper that keeps going until the job is done",
+          "minutes": 6,
+          "oneLine": "An agent is an AI model placed in a loop: it decides on a step, uses a tool, looks at what happened, and decides again.",
+          "explain": [
+            "A chat answers once and stops. An agent is given a goal and keeps working: it chooses a step, takes it, looks at the result and chooses the next one. That loop is the whole difference.",
+            "The model inside is the same one you chat with. What turns it into an agent is what is built around it: tools it can use, such as searching, reading files or running a calculation; somewhere to keep notes; and a rule for when to stop.",
+            "This is why agents can do long jobs, and also why they can go wrong in new ways. Each step depends on the one before. A small misreading at step two is carried, confidently, through step twenty.",
+            "People call the craft of setting this up agentic design. It comes down to four decisions: what the goal is, which tools the agent may use, what it must check along the way, and when it must stop and ask a person."
+          ],
+          "partsTitle": "The loop",
+          "parts": [
+            {
+              "name": "Goal",
+              "text": "What finished looks like, stated so it can be checked."
+            },
+            {
+              "name": "Decide",
+              "text": "The model picks the next step."
+            },
+            {
+              "name": "Act",
+              "text": "It uses a tool: search, read, write, calculate."
+            },
+            {
+              "name": "Look",
+              "text": "It reads what came back and judges it."
+            },
+            {
+              "name": "Repeat or stop",
+              "text": "It goes round again, finishes, or asks you."
+            }
+          ],
+          "example": {
+            "title": "The same job, three ways",
+            "text": [
+              "Cedar Hollow wants to know how many booking complaints were about double bookings. In a chat, you paste the log and ask. One question, one answer.",
+              "As a workflow, you set fixed steps: remove duplicates, merge spellings, count. The steps never change, which is why it is reliable.",
+              "As an agent, you say \"find out what is driving complaints and tell me what you would look at next\". It reads the log, notices the two spellings by itself, counts, sees that double bookings take longest to resolve, and goes to check which rooms they involve. Nobody told it to do that last part. That is the strength, and it is also why you read its account of the work."
+            ]
+          },
+          "reachFor": [
+            "The steps cannot be known in advance, because each depends on what the last one found.",
+            "The job needs several tools or sources.",
+            "You can describe what done looks like and you can check it."
+          ],
+          "leaveIt": [
+            "The steps are the same every time. Use a workflow. It is cheaper and more predictable.",
+            "One question will do.",
+            "Nobody could tell a good result from a bad one."
+          ],
+          "teachTopic": "what an AI agent is, and how it differs from a chatbot and from a fixed workflow",
+          "teachQuestions": [
+            "What is the 'agent loop', in everyday terms?",
+            "What are 'tools' for an agent, and who decides which ones it gets?",
+            "Why do agents make different kinds of mistakes from chatbots?",
+            "How would I decide whether a task at my work needs an agent or a simple workflow?"
+          ],
+          "askYourself": [
+            "Think of one task you do where the next step depends on what you find. Could you write down what done looks like?",
+            "Which of your tasks have the same steps every time? Those are workflows, not agents."
+          ],
+          "related": [
+            {
+              "label": "Screen 1.2: Chat vs. Workflow vs. Agent",
+              "href": "/learn?part=1&screen=a-1-agents-explained"
+            },
+            {
+              "label": "Put AI to Work 2.3: Let the Tool Run the Chain",
+              "href": "/put-ai-to-work?screen=tool-runs-chain"
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "title": "Context: What the Agent Knows Right Now",
+          "plain": "Context window = Desk space",
+          "minutes": 5,
+          "oneLine": "An agent can only work with what is in front of it at this moment. Most of the skill in using agents is deciding what goes on the desk.",
+          "explain": [
+            "An AI model has no memory of its own between sessions. Everything it knows about your project is whatever has been placed in front of it in this conversation: your instructions, the files it has read, and the exchange so far. That space is called the context window.",
+            "Think of it as a desk. It is large, and it is not endless. As a long job goes on, the desk fills with old drafts, tool results and side conversations. Past a certain point the agent starts to lose track of early instructions, in the way a person does at a cluttered desk.",
+            "Almost every technique in this guide is a way of managing the desk. A house rules file puts the essentials on it at the start. A skill adds a checklist only when it is needed. A sub-agent does messy work at a separate desk and hands back one clean page. A running log keeps what matters when the desk is cleared.",
+            "So when an agent goes wrong on a long job, the first question is often about the desk and not about the model. What was it looking at when it made that choice, and what had fallen off the edge?"
+          ],
+          "partsTitle": "What is on the desk",
+          "parts": [
+            {
+              "name": "Standing instructions",
+              "text": "The house rules, loaded every time."
+            },
+            {
+              "name": "Your request",
+              "text": "What you asked for just now."
+            },
+            {
+              "name": "Files it has read",
+              "text": "Only the ones it actually opened."
+            },
+            {
+              "name": "Results from tools",
+              "text": "Search results, counts, error messages."
+            },
+            {
+              "name": "The conversation so far",
+              "text": "Including every wrong turn."
+            }
+          ],
+          "example": {
+            "title": "A long session goes stale",
+            "text": [
+              "Riley spent an afternoon in one session on the complaint report. By the fourth hour the agent began counting the duplicate complaint again, a mistake it had been corrected on in the first ten minutes.",
+              "Nothing was broken. The correction was a long way back on a very full desk. Riley started a fresh session. Because the correction was written in the house rules file, the new session had it from the first minute."
+            ]
+          },
+          "reachFor": [
+            "Write it down: anything the agent must always know belongs in a file, not in the chat.",
+            "Start fresh when a session has wandered. A new session with good notes beats a long tired one.",
+            "Hand messy searching to a helper so the main desk stays clear."
+          ],
+          "leaveIt": [
+            "Do not paste in everything \"just in case\". More on the desk is not more understanding.",
+            "Do not rely on the agent remembering yesterday. Unless a memory feature is switched on, it does not."
+          ],
+          "teachTopic": "what a 'context window' is in AI tools and why it matters for long tasks",
+          "teachQuestions": [
+            "What exactly is in an AI's context, and what is not?",
+            "Why do long conversations with an AI sometimes get worse instead of better?",
+            "What is the difference between context, memory features and files in a project?",
+            "What practical habits keep an agent on track over a long job?"
+          ],
+          "askYourself": [
+            "When did an AI last \"forget\" something you had told it? What was on the desk by then?",
+            "What three facts about your work would you want loaded at the start of every session?"
+          ],
+          "related": [
+            {
+              "label": "Put AI to Work 4.2: Give the Team a Memory",
+              "href": "/put-ai-to-work?screen=team-memory"
+            },
+            {
+              "label": "Bigger Projects 1.1: House Rules",
+              "href": "/build-bigger-projects?screen=house-rules"
+            }
+          ]
+        },
+        {
+          "id": "sub-agents",
+          "title": "Sub-Agents",
+          "plain": "Sub-agent = Specialist Helper",
+          "minutes": 5,
+          "oneLine": "A sub-agent is a second agent that the first one hands a single job to. It works at its own desk and reports back.",
+          "explain": [
+            "When a job has a part that is bulky or separate, an agent can hand that part to a helper. The helper starts with a clean desk, gets a short brief, does the one job and returns a summary. The main agent never sees the mess, only the result.",
+            "This helps in two ways. The main agent's desk stays clear, so it keeps hold of your instructions. And the helper can be given narrower limits: it may be allowed to read and never to change anything.",
+            "It also has a cost that surprises people. The helper knows only what the brief tells it. It has not seen your conversation, your corrections or your preferences. A vague brief produces confident work on the wrong question, and the summary that comes back can hide that.",
+            "A helper's report is also a summary of a summary by the time you read it. For anything that matters, ask to see the helper's report word for word."
+          ],
+          "partsTitle": "A hand-off, step by step",
+          "parts": [
+            {
+              "name": "The brief",
+              "text": "The job, the sources, the limits, and what to send back."
+            },
+            {
+              "name": "A clean desk",
+              "text": "The helper starts knowing nothing else."
+            },
+            {
+              "name": "The work",
+              "text": "Done separately, sometimes at the same time as other helpers."
+            },
+            {
+              "name": "The report",
+              "text": "A short result returned to the main agent."
+            }
+          ],
+          "example": {
+            "title": "A second pair of eyes",
+            "text": [
+              "The agent that built Riley's complaint report said every number was right. Riley asked for a helper to count the log from scratch, with no access to the page's own figures, and to report its counts word for word.",
+              "The helper counted nine double bookings. The page said seven. An agent checking its own work tends to agree with itself. A helper that did not write the work has no such loyalty."
+            ]
+          },
+          "reachFor": [
+            "A part of the job involves reading a lot to find a little.",
+            "You want an independent check on work the main agent produced.",
+            "Two parts of a job are truly separate and can run at the same time."
+          ],
+          "leaveIt": [
+            "The helper would need the whole conversation to do the job well.",
+            "The task is small. Briefing a helper costs more than doing it.",
+            "You are near your plan's limit. Each helper uses allowance of its own."
+          ],
+          "teachTopic": "sub-agents: how one AI agent hands part of a job to another",
+          "teachQuestions": [
+            "Why would an agent use a helper instead of doing the work itself?",
+            "What does a sub-agent know when it starts, and what does it not know?",
+            "What makes a good brief for a helper?",
+            "When does using sub-agents make results worse?"
+          ],
+          "askYourself": [
+            "Which part of your own work is \"read a lot to find a little\"?",
+            "If you handed a job to a temp for one hour, what would you have to write down? That is a brief."
+          ],
+          "related": [
+            {
+              "label": "Bigger Projects 2.2: Helpers",
+              "href": "/build-bigger-projects?screen=helpers"
+            },
+            {
+              "label": "Put AI to Work 4.1: Design Your Team",
+              "href": "/put-ai-to-work?screen=design-team"
+            }
+          ]
+        },
+        {
+          "id": "orchestration",
+          "title": "Orchestration",
+          "plain": "Orchestrator = Project Manager",
+          "minutes": 6,
+          "oneLine": "Orchestration is the arrangement that decides which agent does what, in what order, and who checks the result.",
+          "explain": [
+            "Once more than one agent is involved, something has to coordinate them. That something is called an orchestrator. It may be an agent whose only job is to split up work and gather results, a fixed set of rules, or you.",
+            "There are only a few arrangements, and you have already used most of them. A chain passes work down a line. A split sends separate pieces out at once and gathers them. A router reads a request and sends it to the right specialist. A maker and checker has one agent produce and another review, going round until the checker is satisfied.",
+            "Fancier diagrams are combinations of those four. When someone shows you an impressive picture of an agent system, look for which of the four each part is, and where a person sits in it.",
+            "The orchestrator is where things most often go wrong, in the same way a project fails at the hand-offs between people and not inside any one person's work. Two agents get the same job. A piece falls between two briefs. A checker approves something it was never shown."
+          ],
+          "partsTitle": "Four arrangements",
+          "parts": [
+            {
+              "name": "Chain",
+              "text": "One after another. Each step feeds the next."
+            },
+            {
+              "name": "Split and gather",
+              "text": "Separate pieces at once, then combined."
+            },
+            {
+              "name": "Router",
+              "text": "Sort the request, send it to the right specialist."
+            },
+            {
+              "name": "Maker and checker",
+              "text": "One produces, one reviews, repeat until it passes."
+            }
+          ],
+          "example": {
+            "title": "The booking engagement, redrawn",
+            "text": [
+              "The Cedar Hollow consulting engagement used three of the four. Scope, diagnose, options and recommend ran as a chain. Inside the diagnosis, three pieces of research went out as a split and came back together. The Critic and the Engagement Manager were a maker and checker.",
+              "Riley was the orchestrator. Later, an agent did the coordinating and Riley approved each phase. The arrangement did not change. Only who was holding the clipboard."
+            ]
+          },
+          "reachFor": [
+            "The work has natural phases or separate pieces.",
+            "Different parts need different limits, such as one that may read and one that may write.",
+            "You can say who checks each hand-off."
+          ],
+          "leaveIt": [
+            "One agent with a good brief can do it. Start there, always.",
+            "You cannot draw the arrangement on one page.",
+            "Nobody will read what comes out of the middle steps."
+          ],
+          "teachTopic": "orchestration of AI agents: the common ways several agents are arranged to work together",
+          "teachQuestions": [
+            "What are the main patterns for arranging several agents, in plain terms?",
+            "What is an orchestrator, and does it have to be an AI?",
+            "Where do multi-agent setups usually fail?",
+            "How would I sketch an arrangement for a piece of my own work, and how would I know if it was too complicated?"
+          ],
+          "askYourself": [
+            "Which of the four arrangements does your department already use with people?",
+            "In a process you know well, where do things fall between two desks?"
+          ],
+          "related": [
+            {
+              "label": "Put AI to Work 3.1: The Engagement and Its Phases",
+              "href": "/put-ai-to-work?screen=engagement-phases"
+            },
+            {
+              "label": "Put AI to Work 2.1: From a Task to a Chain",
+              "href": "/put-ai-to-work?screen=task-to-chain"
+            },
+            {
+              "label": "Screen 3.5: AI Council",
+              "href": "/learn?part=3&screen=c-4-claude-cowork"
+            }
+          ]
+        },
+        {
+          "id": "fleets",
+          "title": "Fleets",
+          "plain": "Agent fleet = Several Teams at Once",
+          "minutes": 5,
+          "oneLine": "A fleet is several agents or teams running at the same time, often on a schedule, with a person supervising all of them.",
+          "explain": [
+            "A team works on one thing together. A fleet is many pieces of work in progress at once: three research assignments, a weekly briefing that runs itself, an agent tidying a folder. What makes it a fleet is that you are no longer watching any one of them.",
+            "The technology for this is ordinary now. Most tools can run tasks in the background or on a timer. The hard part is supervision. Your attention becomes the scarce thing, and it does not grow when you add agents.",
+            "So a fleet needs what any operations desk needs. One place where everything reports in. A clear split between items that need a decision and items that are for information. A rule that nothing leaves without a human read. And a regular clear-out of anything not earning its place.",
+            "Fleets also multiply cost and risk without announcing it. Ten agents use ten times the allowance and touch ten times as much. A mistake in a shared instruction is repeated by every agent that reads it."
+          ],
+          "partsTitle": "What a fleet needs",
+          "parts": [
+            {
+              "name": "Separate briefs",
+              "text": "No two agents given the same job."
+            },
+            {
+              "name": "One desk",
+              "text": "A single place where everything reports in."
+            },
+            {
+              "name": "Two trays",
+              "text": "Needs my decision, and for information."
+            },
+            {
+              "name": "A human read",
+              "text": "Before anything is sent, published or signed."
+            },
+            {
+              "name": "A monthly clear-out",
+              "text": "Remove what saved nothing last month."
+            }
+          ],
+          "example": {
+            "title": "The right size turned out to be small",
+            "text": [
+              "After a month Riley had four things running: a complaint chain, a small team for the fortnightly update, a Monday briefing and a news watch. Reviewing them took about 45 minutes a week.",
+              "The news watch had produced nothing useful in four weeks and was removed. A fleet of three that Riley could check properly was worth more than a fleet of ten that nobody was reading."
+            ]
+          },
+          "reachFor": [
+            "You already run one agent and one schedule comfortably.",
+            "The pieces of work are independent of each other.",
+            "You have a fixed time each day to clear the desk."
+          ],
+          "leaveIt": [
+            "You have not yet reviewed a single agent's work carefully.",
+            "The work touches anything sensitive or any system of record.",
+            "You would not notice if one of them stopped, or went wrong, for a week."
+          ],
+          "teachTopic": "agent fleets: running several AI agents at once and supervising them",
+          "teachQuestions": [
+            "What changes when I go from one agent to several running at once?",
+            "How do people keep track of what many agents are doing?",
+            "What are the hidden costs of running more agents?",
+            "What would a sensible limit be for one person, and how would I know I had passed it?"
+          ],
+          "askYourself": [
+            "How much time a week could you honestly give to reviewing AI work?",
+            "What is the smallest set of helpers that would take real work off your desk?"
+          ],
+          "related": [
+            {
+              "label": "Put AI to Work 5.3: Your Morning Desk",
+              "href": "/put-ai-to-work?screen=morning-desk"
+            },
+            {
+              "label": "Put AI to Work 5.4: Right-Size the Fleet",
+              "href": "/put-ai-to-work?screen=right-size-fleet"
+            }
+          ]
+        },
+        {
+          "id": "simple-wins",
+          "title": "Cost, Speed and When Simple Wins",
+          "plain": "Right-sizing = Using the smallest thing that works",
+          "minutes": 5,
+          "oneLine": "Every step up, from chat to workflow to agent to team to fleet, costs more, takes longer and can fail in more ways. Take the step only when the simpler thing has failed.",
+          "explain": [
+            "It is tempting to read this guide as a ladder to climb. It is closer to a toolbox. A larger tool is not a better one, and most office work is done best near the bottom.",
+            "Three things grow as you add agents. Cost: each agent, each helper and each step uses allowance, and a team can use many times what a single chat does. Time: a job that waits on five agents waits on the slowest. Ways to fail: every hand-off is a place for a misunderstanding.",
+            "One thing does not grow: your ability to check. An elaborate setup that produces more than you can review has moved the work from doing to trusting, and trust was never the goal.",
+            "The companies that build these models say the same thing in their own guidance: start with the simplest arrangement, measure whether it is good enough, and add complexity only when you can show it helps. That is good advice for a department as well as for an engineer."
+          ],
+          "partsTitle": "The order to try things in",
+          "parts": [
+            {
+              "name": "1. A better prompt",
+              "text": "Most problems are solved here."
+            },
+            {
+              "name": "2. A saved checklist",
+              "text": "When you do it more than twice."
+            },
+            {
+              "name": "3. A chain",
+              "text": "When fixed steps repeat."
+            },
+            {
+              "name": "4. One agent",
+              "text": "When the steps cannot be known in advance."
+            },
+            {
+              "name": "5. A small team",
+              "text": "When one agent's desk is too full, or you need an independent check."
+            },
+            {
+              "name": "6. A fleet",
+              "text": "When several independent jobs recur and you can review them all."
+            }
+          ],
+          "example": {
+            "title": "The question that removed two agents",
+            "text": [
+              "A colleague of Riley's proposed five agents to produce the monthly complaint summary: a collector, a cleaner, a counter, a writer and a reviewer.",
+              "Riley asked what had gone wrong with the simple version. Nothing had. The four-step chain gave the same numbers every month and took ten minutes. The only weakness was that nobody independent checked the draft. They added one checker and left the rest alone."
+            ]
+          },
+          "reachFor": [
+            "Before adding anything, ask what failed with the simpler version.",
+            "Measure first: time saved, errors caught, minutes spent reviewing.",
+            "Add one thing at a time, so you can tell what helped."
+          ],
+          "leaveIt": [
+            "\"Other people are doing it\" is not a reason.",
+            "Do not build for a problem you do not have yet.",
+            "If you cannot explain the setup to a colleague in two minutes, it is too big."
+          ],
+          "teachTopic": "how to decide whether a task needs a simple prompt, a workflow, a single agent or several agents",
+          "teachQuestions": [
+            "What does each step up in complexity cost in money, time and risk?",
+            "What signs show that a simple approach has truly run out?",
+            "How do I measure whether a more complex setup is actually better?",
+            "Can you give me a short checklist for making this decision at work?"
+          ],
+          "askYourself": [
+            "What is the most elaborate AI setup you have built or been shown? What would the simplest version have been?",
+            "What would you measure to prove a setup is worth keeping?"
+          ],
+          "related": [
+            {
+              "label": "Screen 3.6: When Simple Beats Complex",
+              "href": "/learn?part=3&screen=c-5-effective-agents"
+            },
+            {
+              "label": "Put AI to Work 5.4: Right-Size the Fleet",
+              "href": "/put-ai-to-work?screen=right-size-fleet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "The Tools",
+      "summary": "The kinds of product built around these ideas, and what each asks of you.",
+      "entries": [
+        {
+          "id": "agent-workbenches",
+          "title": "Agent Workbenches",
+          "plain": "Agentic development environment = A workshop where AI works in your files",
+          "minutes": 5,
+          "oneLine": "An app where an agent works directly in a folder of files: reading, creating, changing and running them while you approve.",
+          "explain": [
+            "You met these in Build Bigger Projects. The trade name is agentic development environment, which is a mouthful for a simple idea: a workshop. You bring a folder, the agent has tools on the wall, and you stand at the door deciding what it may do.",
+            "Each of the large AI companies now makes one, and each comes with that company's own models, account and billing. They began as tools for programmers. All three now have a desktop app, and one has a layout meant for people who do not write code.",
+            "They are far more alike than different. Every one has a house rules file, a planning mode, a permission setting, some way to undo, a folder for skills, and helpers. Learn those six ideas in one and you can find them in any other within an hour.",
+            "What they are good for is work with many parts that must stay consistent: a set of pages, a report built from data, a small tool. What they ask of you is care, because the agent is changing real files on a real computer."
+          ],
+          "partsTitle": "Six things every workbench has",
+          "parts": [
+            {
+              "name": "House rules file",
+              "text": "Read at the start of every session."
+            },
+            {
+              "name": "Planning mode",
+              "text": "Proposes, and changes nothing until you agree."
+            },
+            {
+              "name": "Permission setting",
+              "text": "How much it may do without asking."
+            },
+            {
+              "name": "Undo",
+              "text": "A way back, with limits worth knowing."
+            },
+            {
+              "name": "Skills folder",
+              "text": "Your saved checklists, in the open SKILL.md format."
+            },
+            {
+              "name": "Helpers",
+              "text": "Sub-agents for separate jobs."
+            }
+          ],
+          "example": {
+            "title": "One project, any workbench",
+            "text": [
+              "Riley built the complaint report in one tool. A colleague in Finance used a different one for a budget comparison.",
+              "They swapped notes and found they had done the same things under different names: a rules file, a marked-up plan, small steps, three tests. Riley's skill files worked in the colleague's tool without a change, because both read the same open format."
+            ]
+          },
+          "reachFor": [
+            "A project has several files that must agree with each other.",
+            "You want something built and can describe how you will check it.",
+            "You are on your own computer with made-up or public information."
+          ],
+          "leaveIt": [
+            "A chat window would do the job.",
+            "The files are real work records and IT has not approved the tool.",
+            "You are not able to check the result."
+          ],
+          "toolsNote": "The three covered in Build Bigger Projects. All three have desktop apps.",
+          "tools": [
+            {
+              "name": "Claude Code",
+              "maker": "Anthropic",
+              "what": "The Code tab in the Claude desktop app. Reads CLAUDE.md, has a Plan mode and checkpoints.",
+              "needs": "A paid Claude plan. It is not part of the free plan.",
+              "url": "https://code.claude.com/docs/en/desktop-quickstart",
+              "verified": true
+            },
+            {
+              "name": "Codex",
+              "maker": "OpenAI",
+              "what": "Chosen from a dropdown in the ChatGPT desktop app. Reads AGENTS.md.",
+              "needs": "Any ChatGPT plan, including Free, with limits.",
+              "url": "https://developers.openai.com/codex",
+              "verified": true
+            },
+            {
+              "name": "Antigravity",
+              "maker": "Google",
+              "what": "A desktop app with a Knowledge Work layout for non-programmers. Reads AGENTS.md.",
+              "needs": "A personal Google account. The free tier has a weekly quota.",
+              "url": "https://antigravity.google/docs/overview/",
+              "verified": true
+            }
+          ],
+          "teachTopic": "agentic development environments such as Claude Code, Codex and Antigravity, explained for someone who does not write code",
+          "teachQuestions": [
+            "What can one of these tools do that a chat window cannot?",
+            "What features do they all share, and why does each exist?",
+            "What are the real risks of letting an AI change files on my computer, and how are they managed?",
+            "Please search for what has changed in these tools recently, with sources."
+          ],
+          "askYourself": [
+            "What would you build if a patient assistant could work in a folder for an afternoon?",
+            "How would you know it was right?"
+          ],
+          "related": [
+            {
+              "label": "Build Bigger Projects",
+              "href": "/build-bigger-projects?screen=what-changes"
+            },
+            {
+              "label": "Bigger Projects 0.2: Pick One Tool",
+              "href": "/build-bigger-projects?screen=pick-and-setup"
+            }
+          ]
+        },
+        {
+          "id": "control-rooms",
+          "title": "Control Rooms for Many Agents",
+          "plain": "Multi-agent workspace = A control room",
+          "minutes": 5,
+          "oneLine": "An app that contains no AI of its own. It lets one person run several agents side by side, each on a separate copy of the project, and review them in one window.",
+          "explain": [
+            "Once people became comfortable with one agent in a workbench, they wanted to run several at once: one fixing a problem, one writing a new page, one checking the first two. Two agents changing the same files at the same moment will overwrite each other.",
+            "The answer programmers use is to give each agent its own copy of the project to work in, called a worktree, and to merge the copies afterwards. Doing that by hand is fiddly. A new kind of app does it for you and shows every agent's progress on one screen.",
+            "These apps are control rooms. They have no model inside. They start the agents you already pay for, keep them apart, show you what each changed, and let you accept or reject it. Some also start agents on a timer or from a message in a team chat tool.",
+            "This is the Fleet from Put AI to Work, built as a product for programmers. Today these tools assume you know Git, the system programmers use to track versions, and are at ease in a terminal. They are worth understanding well before they are worth installing."
+          ],
+          "partsTitle": "What a control room does",
+          "parts": [
+            {
+              "name": "Separate copies",
+              "text": "Each agent works on its own copy, so none overwrites another."
+            },
+            {
+              "name": "One screen",
+              "text": "Every agent's status in one place: working, waiting, done."
+            },
+            {
+              "name": "Review",
+              "text": "See exactly what each changed, then keep or discard it."
+            },
+            {
+              "name": "Triggers",
+              "text": "Start an agent on a schedule or from a message."
+            },
+            {
+              "name": "Your own agents",
+              "text": "It runs the agents and subscriptions you already have."
+            }
+          ],
+          "example": {
+            "title": "The morning desk, as software",
+            "text": [
+              "Riley's morning desk was a note with two headings: needs my decision, and for information. A control room is the same idea with the sorting done for you.",
+              "Each agent shows as a row. One is waiting on a question. Two have finished and show what they changed. You answer the question first, then review the finished work. The habit from Screen 5.3 is the skill. The app only saves the bookkeeping."
+            ]
+          },
+          "reachFor": [
+            "You already run one agent comfortably and keep wishing for a second.",
+            "The pieces of work are separate enough to be done in parallel.",
+            "You, or someone helping you, are at ease with Git."
+          ],
+          "leaveIt": [
+            "You have not finished a project with one agent yet.",
+            "You cannot review what one agent produces, never mind four.",
+            "The terms worktree and branch are new to you. Learn those first."
+          ],
+          "toolsNote": "Two examples of the kind. Both are open source and both run agents you supply.",
+          "tools": [
+            {
+              "name": "Orca",
+              "maker": "Stably AI",
+              "what": "Runs Claude Code, Codex and other agents in parallel, each in its own worktree, with terminals, a built-in browser and a review view. Works on Mac, Windows and Linux. Free and open source.",
+              "needs": "Git, an agent you already subscribe to, and comfort with a terminal. It sends anonymous usage statistics unless you switch that off.",
+              "url": "https://orca.dev",
+              "verified": true
+            },
+            {
+              "name": "Paradev (formerly Superset)",
+              "maker": "Paradev",
+              "what": "A workspace for running many coding agents at once, each in its own worktree, with a review pane and scheduled automations. Mac first; Linux is experimental and Windows is not available yet. Free for one person, with paid plans above that.",
+              "needs": "Git and at least one agent you already use. Not related to Apache Superset, the charting tool.",
+              "url": "https://paradev.com",
+              "verified": true
+            }
+          ],
+          "teachTopic": "apps that let one person run several AI coding agents in parallel, sometimes called multi-agent workspaces or agent IDEs",
+          "teachQuestions": [
+            "Why can two agents not simply work in the same folder at once?",
+            "What is a git worktree, in everyday terms?",
+            "What does a tool like this add that I could not do with two windows open?",
+            "What would I need to learn before one of these was useful to me?"
+          ],
+          "askYourself": [
+            "How many pieces of AI work could you honestly review in a day?",
+            "Is there someone in your IT team who already uses Git and could show you ten minutes of it?"
+          ],
+          "related": [
+            {
+              "label": "Put AI to Work 5.2: Running Work Side by Side",
+              "href": "/put-ai-to-work?screen=side-by-side"
+            },
+            {
+              "label": "Put AI to Work 5.3: Your Morning Desk",
+              "href": "/put-ai-to-work?screen=morning-desk"
+            },
+            {
+              "label": "Fleets",
+              "href": "/field-guide?topic=fleets"
+            }
+          ]
+        },
+        {
+          "id": "run-your-own",
+          "title": "Agents You Run Yourself",
+          "plain": "Agent harness = The body you put a model into",
+          "minutes": 6,
+          "oneLine": "Free, open-source agent programs that you install and connect to a model of your choice, instead of using the agent a vendor built into its app.",
+          "explain": [
+            "The agent in a vendor's app comes as a package: their model, their loop, their tools, their account, their bill. There is another way. The loop and the tools can be a separate program, written in the open, into which you plug whichever model you like. People in the field call that program a harness.",
+            "The appeal is choice and control. You can switch models without changing how you work. Your sessions, memory and skills are stored on your own machine. You can read exactly what the program does, because the code is public. Some of these run all the time and can be messaged from a phone.",
+            "The price of that control is that everything is yours to look after: installing it, keeping it updated, paying a model provider separately, and above all safety. A program running as you can do whatever you can do on that computer. No company stands behind it.",
+            "One encouraging detail: the open formats you have been using travel with you. Both examples below read the same SKILL.md skill files and AGENTS.md house rules as the vendor tools. The habits and the files outlast any one product."
+          ],
+          "partsTitle": "What is in the box, and what is not",
+          "parts": [
+            {
+              "name": "The harness",
+              "text": "The loop, the tools and the memory. Free and open source."
+            },
+            {
+              "name": "The model",
+              "text": "Not included. You connect one: a subscription, a paid key or a model on your own computer."
+            },
+            {
+              "name": "Your data",
+              "text": "Kept on your machine. Your prompts still go to the model provider you chose."
+            },
+            {
+              "name": "Upkeep",
+              "text": "Installing, updating and securing it are your job."
+            }
+          ],
+          "example": {
+            "title": "Why a curious colleague might care",
+            "text": [
+              "A colleague of Riley's in IT ran one of these at home. The assistant kept its memory between sessions, wrote itself new checklists after long jobs, and could be messaged from a phone to start a task on the home computer.",
+              "Riley's question was the one from the Judgment chapter: what can it reach, and who answers for it? At home, on personal files, the answer was simple. At work it was a different conversation, which is why it stayed at home."
+            ]
+          },
+          "reachFor": [
+            "You are curious how agents work underneath and enjoy tinkering.",
+            "You want to compare models while keeping everything else the same.",
+            "You are on a personal computer and comfortable with a terminal."
+          ],
+          "leaveIt": [
+            "You want something that works without upkeep. Use a vendor's app.",
+            "It is a work computer. An unmanaged program with your access is exactly what IT policies exist to prevent.",
+            "You have no way to judge whether a piece of open-source software is trustworthy."
+          ],
+          "toolsNote": "Two examples of the kind. Neither includes a model and neither states a price for the software.",
+          "tools": [
+            {
+              "name": "OMP (oh-my-pi)",
+              "maker": "Can Bölük and Stencil Labs",
+              "what": "A coding agent that runs in a terminal and works with dozens of model providers. Has sub-agents, memory between sessions, and reads SKILL.md and AGENTS.md.",
+              "needs": "A terminal, and a model account or key of your own.",
+              "url": "https://omp.sh",
+              "verified": true
+            },
+            {
+              "name": "Hermes Agent",
+              "maker": "Nous Research",
+              "what": "A general assistant that keeps a memory, writes its own skills, runs tasks on a schedule, and can be reached from messaging apps such as Telegram and Slack.",
+              "needs": "A terminal or its desktop installer, a model account or key, and a computer left switched on if you want it always available.",
+              "url": "https://hermes-agent.nousresearch.com",
+              "verified": true
+            }
+          ],
+          "teachTopic": "open-source AI agent programs that people install and run themselves, sometimes called agent harnesses, and how they differ from the agent built into a vendor's app",
+          "teachQuestions": [
+            "What is the difference between a model and the 'harness' around it?",
+            "What do I gain and what do I take on by running an agent myself?",
+            "What does 'open source' mean here, and does it make the software safe?",
+            "What are the security risks of an always-on agent on my own computer?"
+          ],
+          "askYourself": [
+            "Do you want to understand this, or to run it? Either is a fine answer.",
+            "What on your home computer would you not want an agent to be able to read?"
+          ],
+          "related": [
+            {
+              "label": "What Makes Something an Agent",
+              "href": "/field-guide?topic=what-makes-an-agent"
+            },
+            {
+              "label": "Bigger Projects 2.1: Bring Your Saved Checklists",
+              "href": "/build-bigger-projects?screen=bring-skills"
+            }
+          ]
+        },
+        {
+          "id": "agents-in-team-chat",
+          "title": "Bots: Agents That Live in Your Team's Tools",
+          "plain": "Bot = An agent you message like a colleague",
+          "minutes": 6,
+          "oneLine": "An agent you call by name in a team chat channel, or that works in the provider's cloud while your computer is off, and reports back when it is done.",
+          "explain": [
+            "Until recently you went to the AI: you opened its app and typed. The newer arrangement brings it to where the team already talks. Someone types its name in a channel, asks for something, and it replies in the thread like a colleague. People call these bots. The companies themselves mostly say agent or app.",
+            "There are two flavours and they are often combined. One lives in a team chat tool and answers when called. The other runs in the provider's cloud: you hand it a task, close your laptop, and it carries on.",
+            "What makes these different from everything else in this guide is that they are shared. A bot in a channel acts for the organisation, not for one person. What it can read and do is set by an administrator. Its replies are seen by everyone in the channel and may be records.",
+            "That is why nearly all of them are sold only on business plans and must be switched on by an administrator. It is also why this is the one page where your part is mostly to understand and to ask. Whether your team gets one is a decision for IT and management, and the questions on the Judgment page are the ones they will need answered."
+          ],
+          "partsTitle": "Four shapes you will see",
+          "parts": [
+            {
+              "name": "In team chat",
+              "text": "Call it by name in a channel and it answers in the thread."
+            },
+            {
+              "name": "In the cloud",
+              "text": "Hand over a task. It runs on the provider's computers and reports back."
+            },
+            {
+              "name": "On a schedule",
+              "text": "The standing order from Put AI to Work."
+            },
+            {
+              "name": "Built by your team",
+              "text": "A bot your organisation sets up for one job, with its own instructions and sources."
+            }
+          ],
+          "example": {
+            "title": "A question in the channel",
+            "text": [
+              "Imagine the Parks & Recreation channel with a bot switched on. A supervisor types its name and asks how many shelter bookings came in last week. It answers in the thread, from whatever sources the administrator connected.",
+              "Three things are worth noticing. It could answer only because someone decided what it may read. Everyone in the channel saw the answer, right or wrong. And nobody checked it before it appeared. The habits still apply. They now belong to the whole team."
+            ]
+          },
+          "reachFor": [
+            "Your organisation has already approved one. Then learn its limits and use it well.",
+            "The same questions are asked in a channel week after week.",
+            "A task is long, and nothing is gained by watching it run."
+          ],
+          "leaveIt": [
+            "Do not add a bot to a work chat tool yourself. That is an administrator's decision.",
+            "Do not ask a shared bot about anything you would not post in that channel.",
+            "Do not treat an answer in a thread as checked because it looks official."
+          ],
+          "toolsNote": "What each large provider calls its version. Almost all need a business plan and an administrator to switch them on.",
+          "tools": [
+            {
+              "name": "Claude Tag",
+              "maker": "Anthropic",
+              "what": "Tag @Claude in Slack and it does the task using the organisation's connected tools. Owners choose which channels it works in.",
+              "needs": "A Team or Enterprise plan, set up by a Claude owner and a Slack administrator.",
+              "url": "https://support.claude.com/en/articles/15594475-what-is-claude-tag",
+              "verified": true
+            },
+            {
+              "name": "@ChatGPT in Slack and Teams",
+              "maker": "OpenAI",
+              "what": "Mention it in a channel to find information or take actions through company connections.",
+              "needs": "A Business, Edu or Enterprise plan, created by a workspace administrator.",
+              "url": "https://help.openai.com/en/articles/20001538-setting-up-and-managing-chatgpt-in-slack-and-microsoft-teams",
+              "verified": true
+            },
+            {
+              "name": "Channel Agent in Teams",
+              "maker": "Microsoft",
+              "what": "Answers questions and writes status reports from one channel's messages, files and meetings. In public preview.",
+              "needs": "A Microsoft 365 Copilot licence. Administrators can block it.",
+              "url": "https://learn.microsoft.com/en-us/microsoftteams/set-up-channel-agent-teams",
+              "verified": true
+            },
+            {
+              "name": "Gemini in Google Chat",
+              "maker": "Google",
+              "what": "A personal helper in a side panel that searches your own Gmail, Drive, Calendar and Chat. It is not a shared teammate in the channel.",
+              "needs": "An eligible Google Workspace subscription, with the feature switched on by an administrator.",
+              "url": "https://support.google.com/chat/answer/17036303",
+              "verified": true
+            },
+            {
+              "name": "Cloud agents",
+              "maker": "Anthropic, OpenAI, Microsoft, Google",
+              "what": "Background agents that run on the provider's computers: Claude Code cloud sessions, Codex Cloud, Copilot Cowork, and Tasks in the Gemini app.",
+              "needs": "A paid plan in most cases. Tasks in Gemini is for personal accounts only.",
+              "url": "https://code.claude.com/docs/en/web-quickstart",
+              "verified": true
+            }
+          ],
+          "teachTopic": "AI agents that are added to team chat tools such as Slack and Microsoft Teams, or that run in the provider's cloud, and what an ordinary employee should understand about them",
+          "teachQuestions": [
+            "How is an agent in a team channel different from my own AI chat?",
+            "Who decides what such an agent can read and do, and how?",
+            "What should I be careful about when a shared agent answers in front of the whole team?",
+            "Please search for what my organisation's AI provider currently offers of this kind, with sources."
+          ],
+          "askYourself": [
+            "Which questions get asked in your team's channel again and again?",
+            "If a bot answered one of them wrongly in front of everyone, who would notice, and how soon?"
+          ],
+          "related": [
+            {
+              "label": "Before Any of This Touches Real Work",
+              "href": "/field-guide?topic=before-real-work"
+            },
+            {
+              "label": "Put AI to Work 5.1: Ready When You Arrive",
+              "href": "/put-ai-to-work?screen=ready-when-you-arrive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "judgment",
+      "title": "Judgment",
+      "summary": "What to ask before real work is involved, and how to keep learning.",
+      "entries": [
+        {
+          "id": "before-real-work",
+          "title": "Before Any of This Touches Real Work",
+          "plain": "Governance = Who is allowed to do what, and who answers for it",
+          "minutes": 7,
+          "oneLine": "The questions to ask, and the people to ask, before an agent goes anywhere near real records, real residents or a real decision.",
+          "explain": [
+            "Everything in these sections was done with made-up or public information. That was a deliberate limit. The moment an agent touches real information, a different set of rules applies, and they are not yours to waive.",
+            "In a public body those rules are specific. Records an agent creates or changes may be public records, with retention schedules. Information about residents and staff is protected by law. Buying a tool goes through procurement. A decision that affects a person needs a named human who made it and can explain it.",
+            "None of this is a reason to stop. It is a reason to bring the right people in early, with something concrete in your hand. An IT or records officer can do a great deal with \"here is my one-page plan, here is what it would touch\" and very little with \"can we use AI?\"",
+            "The most useful thing you can do for your organisation is be the person who understands both sides: what these tools can do, and why the rules exist. That is what these sections were for."
+          ],
+          "partsTitle": "Six questions to bring to IT, records and legal",
+          "parts": [
+            {
+              "name": "What can it reach?",
+              "text": "Which files, systems and mailboxes, exactly."
+            },
+            {
+              "name": "What can it change?",
+              "text": "Read only, or can it write, send and delete?"
+            },
+            {
+              "name": "Where does the data go?",
+              "text": "Whose computers, which country, kept for how long, used for training or not."
+            },
+            {
+              "name": "Is what it makes a record?",
+              "text": "And if so, where is it kept and for how long?"
+            },
+            {
+              "name": "Who answers for it?",
+              "text": "A named person for each output and each decision."
+            },
+            {
+              "name": "How do we switch it off?",
+              "text": "And how would we know something had gone wrong?"
+            }
+          ],
+          "example": {
+            "title": "A request that got a yes",
+            "text": [
+              "Riley wanted the Monday briefing to include the previous week's complaint count from the real log. That meant an agent reading a work file on a schedule.",
+              "Riley took the written standing order, the operating plan and the six questions to the IT lead. The answer was not a flat yes: the agent could read an export saved to an approved folder each Friday, with names removed, and could not connect to the booking system itself. It took one meeting, because the request was specific."
+            ]
+          },
+          "reachFor": [
+            "Any time real names, accounts, cases or records are involved.",
+            "Before connecting an agent to email, shared drives or any work system.",
+            "Before anything an agent produces is sent to the public or used in a decision about a person."
+          ],
+          "leaveIt": [
+            "Never treat \"it worked on the practice files\" as approval.",
+            "Never use a personal account or a personal computer for work information.",
+            "Never let an agent be the only author of a decision that affects someone."
+          ],
+          "teachTopic": "what an employee in local government should ask before using AI agents with real work information",
+          "teachQuestions": [
+            "What kinds of rules usually apply to AI use in a public body: records, privacy, procurement, accountability?",
+            "What should I find out about a tool's data handling before proposing it?",
+            "How do I write a short, specific request to my IT team?",
+            "Which of these rules vary by country or state, so that I must check locally instead of trusting your answer?"
+          ],
+          "askYourself": [
+            "Do you know who in your organisation decides on AI tools? If not, that is the first thing to find out.",
+            "Which of the six questions could you answer today for the tool you use most?"
+          ],
+          "related": [
+            {
+              "label": "Screen 1.1: Your Tool Setup & Data Safety",
+              "href": "/learn?part=1&screen=setup-safety"
+            },
+            {
+              "label": "Put AI to Work 5.1: Ready When You Arrive",
+              "href": "/put-ai-to-work?screen=ready-when-you-arrive"
+            },
+            {
+              "label": "Put AI to Work: Your Operating Plan",
+              "href": "/put-ai-to-work?screen=operating-plan"
+            }
+          ]
+        },
+        {
+          "id": "keeping-up",
+          "title": "Keeping Up Without Burning Out",
+          "plain": "Keeping up = A small routine, not a second job",
+          "minutes": 4,
+          "oneLine": "The tools change every few weeks. The ideas in this guide change slowly. A light routine is enough to stay current.",
+          "explain": [
+            "Names, menus and prices in this field change constantly. Several product names on this site changed while it was being written. Chasing every announcement is exhausting and unnecessary.",
+            "The ideas underneath move far more slowly. A brief, a plan, a gate, a check, a small team, a human read: these have been the same through several generations of tools. If you understand them, a new product is mostly a new arrangement of familiar parts.",
+            "So when something new appears, ask the questions this guide has given you. Is it a chat, a workflow, an agent or a fleet? What can it reach and change? Who checks its work? What does it cost, and what is the simplest thing that would do the same job?",
+            "And use the first page of this guide. Your own AI tool, asked to search and to cite its sources, is the fastest way to find out what a new thing is. Then check one source yourself."
+          ],
+          "partsTitle": "A routine that takes twenty minutes a month",
+          "parts": [
+            {
+              "name": "One source",
+              "text": "Pick one: your tool's own \"what's new\" page."
+            },
+            {
+              "name": "One question",
+              "text": "\"What changed this month that affects how I work?\""
+            },
+            {
+              "name": "One experiment",
+              "text": "Try one new thing on a practice file."
+            },
+            {
+              "name": "One note",
+              "text": "Add what you learned to your operating plan."
+            }
+          ],
+          "example": {
+            "title": "Sorting a new product in five minutes",
+            "text": [
+              "A vendor emailed Riley's director about an \"autonomous multi-agent citizen engagement platform\". The director forwarded it with a question mark.",
+              "Riley's reply was four lines. It is a router with three specialists behind it. It would need to read resident messages, which is a records and privacy question. Nothing in the brochure says who checks its replies before they are sent. A shared inbox with a saved checklist would cover most of what it claims. The director asked the vendor the third question, and the conversation ended there."
+            ]
+          },
+          "reachFor": [
+            "A fixed, small slot in your month.",
+            "Your tool's own release notes over commentary about them.",
+            "Colleagues: a ten-minute \"what did you try\" at a team meeting."
+          ],
+          "leaveIt": [
+            "You do not need to try every new tool.",
+            "You do not need to understand how the models work inside.",
+            "Ignore anyone who says you are already behind."
+          ],
+          "teachTopic": "how a non-technical professional can keep up with changes in AI tools without it taking over their time",
+          "teachQuestions": [
+            "Which parts of AI change quickly and which stay stable?",
+            "What questions help me size up a new AI product in a few minutes?",
+            "Please search for what changed in the AI tool I use over the last month, with sources, and tell me which changes matter for office work.",
+            "What would a sensible monthly learning routine look like for me?"
+          ],
+          "askYourself": [
+            "Which single source will you check each month?",
+            "Who at work could you swap notes with?"
+          ],
+          "related": [
+            {
+              "label": "Use AI as Your Teacher",
+              "href": "/field-guide?topic=ai-as-teacher"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
