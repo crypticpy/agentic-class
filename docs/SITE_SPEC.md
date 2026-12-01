@@ -53,7 +53,7 @@ The starter skills in `public/skills/<slug>/SKILL.md`, with Copy as Prompt and D
 The section that follows the course. It moves a learner from single tasks to research assignments, consulting-style engagements and agent teams, mostly inside the AI tool they already use. The full plan, the platform findings and the decisions are in `docs/ACTIVATION_OUTLINE.md` ("Activation" is the internal working name).
 
 - **Route and data.** `/put-ai-to-work?screen=<id>`. Content lives in `data/put-ai-to-work.json`; types and helpers are in `data/put-ai-to-work.ts`; the page is the shared `src/components/GuidedSectionPlayer.tsx`, set up for this section by `createSection` in `src/lib/guidedSection.ts`.
-- **What is live.** 24 screens: Start Here (0.1, 0.2), The Analyst (1.1 to 1.5), The Assembly Line (2.1 to 2.3), The Consulting Engagement (3.1 to 3.5), The Standing Team (4.1 to 4.4), The Fleet (5.1 to 5.4) and Your Operating Plan. A unit with `status: "coming"` is listed in a "Coming next" panel instead of the unit tabs.
+- **What is live.** 24 screens: Start Here (0.1, 0.2), Level 1: The Client (1.1 to 1.5), Level 2: The Designer (2.1 to 2.3), Level 3: The Orchestrator (3.1 to 3.5), Level 4: The Manager (4.1 to 4.4), Level 5: The Director (5.1 to 5.4) and Your Operating Plan. A unit with `status: "coming"` is listed in a "Coming next" panel instead of the unit tabs.
 - **Every screen has the same parts:** the idea, one worked Cedar Hollow example with its prompt, a "Now your job" brief (goal, done looks like, checkpoints, hints behind a toggle), a coach prompt, a "Check the work" habit, platform help with a by-hand fallback, and department examples behind a toggle.
 - **The scaffolding fades on purpose.** There are no numbered steps after the worked example. Do not add them.
 - **Coach prompts are built, not written.** `buildCoachPrompt` fills `coachPreamble` with the screen's `coachGoal`, its "done" list and `coachFocus`.
@@ -75,7 +75,7 @@ The bridge from chat tools to agent tools that work in a folder on the learner's
 - **These tools change every few weeks.** Recheck the map against the official pages before each release and update `checkedOn`.
 - **One project throughout.** Riley Park builds a one-page complaint report from `booking-complaint-log.csv`. The answer key supplies the known answers (47 in total, 16 for availability, 9 for double booking).
 - **Progress** is stored in `completedAppSteps` under `bridge:<screenId>`. The chosen tool is stored as `agentTool`.
-- **Images.** Prompts for the 32 images across the three post-course sections are in `docs/IMAGE_PROMPTS.md`, with a request list at the top. All 32 are made and wired in.
+- **Images.** All 32 post-course editorial infographics across the three post-course sections are documented in `docs/IMAGE_PROMPTS.md`, saved as `1376 x 768` WebP in `public/images/`, wired into the UI, and validated by `scripts/validate-content.mjs`.
 
 ## The Field Guide (v7, started)
 

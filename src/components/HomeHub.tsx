@@ -321,10 +321,10 @@ export function HomeHub({ data }: HomeHubProps) {
                       Put AI to Work
                     </h3>
                     <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--ink-secondary)]">
-                      Finished the course? Move from one task at a time to
-                      research assignments, consulting-style reviews, and a
-                      small team of AI helpers, mostly in the tool you already
-                      use.
+                      Finished the course? Take the next step and put AI to work
+                      like a real teammate, growing across five levels from
+                      Client to Director with orchestrators, agent teams, and
+                      multi-model workflows.
                     </p>
                   </div>
                 </div>
@@ -357,9 +357,10 @@ export function HomeHub({ data }: HomeHubProps) {
                       Build Bigger Projects
                     </h3>
                     <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--ink-secondary)]">
-                      Ready for more than a chat window? Take the same habits
-                      into Claude Code, Codex, or Antigravity, where AI works
-                      directly in a folder of files, using made-up data.
+                      Ready to step out of the chat window? Carry your
+                      Orchestrator and Director habits into folder-based tools
+                      like Claude Code, Codex, and Antigravity (and multi-model
+                      builders) using made-up data.
                     </p>
                   </div>
                 </div>
@@ -392,9 +393,9 @@ export function HomeHub({ data }: HomeHubProps) {
                       The Field Guide
                     </h3>
                     <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--ink-secondary)]">
-                      Plain explanations of agents, sub-agents, orchestration,
-                      fleets, and the tools built around them. Each page ends
-                      with a prompt that has your own AI teach you the rest.
+                      Plain-English translations of orchestrators, fleets,
+                      swarms, and multi-model tools, with honest guidance on
+                      what is worth using and a Teach-Me prompt on every page.
                     </p>
                   </div>
                 </div>

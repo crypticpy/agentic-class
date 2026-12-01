@@ -12,18 +12,18 @@ export const WORK_SECTION = createSection(raw as unknown as SectionRaw, {
   route: WORK_ROUTE,
   progressPrefix: "work",
   title: "Put AI to Work",
-  eyebrow: "After the Course · From Single Tasks to Agent Teams",
-  unitWord: "Shift",
+  eyebrow: "After the Course · Growing From Client to Director",
+  unitWord: "Level",
   welcome: {
-    heading: "For people who finished the course and want AI to carry real work",
+    heading: "Take the next step: put AI to work like a real teammate",
     hero: {
       src: "/images/work-hero.webp",
       alt: "An illustrated desk where one folder of papers flows along arrows into a row of finished reports.",
     },
     points: [
       {
-        lead: "Same tool, bigger work.",
-        text: "Most of this works in the AI tool you already use. Where a step needs a feature your account lacks, the screen shows a way to do it by hand.",
+        lead: "Same tool, bigger role.",
+        text: "Levels 1 to 3 work right inside the AI tool you already use. As you reach Levels 4 and 5, you can pair different models or tools for their strengths, and every screen includes a by-hand option if your account lacks a feature.",
       },
       {
         lead: "Fewer instructions, on purpose.",
@@ -44,7 +44,7 @@ export const WORK_SECTION = createSection(raw as unknown as SectionRaw, {
     "More units are being written. They continue from where this one stops.",
   whatNext: {
     heading: "Ready for bigger projects?",
-    text: "Build Bigger Projects takes the same habits into tools such as Claude Code, Codex, and Antigravity, on your own computer, with made-up data.",
+    text: "Build Bigger Projects takes these Orchestrator, Manager, and Director habits out of the chat window and into tools such as Claude Code, Codex, and Antigravity, on your own computer, with made-up data.",
     href: "/build-bigger-projects",
     linkLabel: "Open Build Bigger Projects",
   },

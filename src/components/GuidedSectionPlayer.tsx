@@ -718,7 +718,7 @@ function Welcome({
   );
 }
 
-/** The five shifts, drawn as a ladder read from the bottom up. */
+/** The five levels of working with AI, drawn as a progression ladder. */
 function ShiftsLadder({ section }: { section: GuidedSection }) {
   const liveUnitIds = new Set(section.liveUnits.map((u) => u.id));
   return (
@@ -729,7 +729,7 @@ function ShiftsLadder({ section }: { section: GuidedSection }) {
           return (
             <li
               key={shift.number}
-              className="grid gap-x-5 gap-y-1.5 border-t border-[var(--border-subtle)] px-4 py-3.5 first:border-t-0 md:grid-cols-[13.5rem_minmax(0,1fr)_10.5rem] md:items-center"
+              className="grid gap-x-5 gap-y-1.5 border-t border-[var(--border-subtle)] px-4 py-3.5 first:border-t-0 md:grid-cols-[13.5rem_minmax(0,1fr)_12rem] md:items-center"
             >
               <p className="flex items-center gap-2.5 text-sm font-semibold text-[var(--ink-primary)]">
                 <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs text-white">
@@ -743,8 +743,8 @@ function ShiftsLadder({ section }: { section: GuidedSection }) {
                   {shift.to.toLowerCase()}
                 </strong>
               </p>
-              <p className="text-xs font-semibold text-[var(--ink-muted)] max-md:pl-[2.125rem] md:text-right">
-                You are the {shift.role.toLowerCase()}
+              <p className="text-xs font-semibold text-[var(--accent-teal-dark)] max-md:pl-[2.125rem] md:text-right">
+                {shift.role}
                 {!live && " · coming next"}
               </p>
             </li>
@@ -752,7 +752,7 @@ function ShiftsLadder({ section }: { section: GuidedSection }) {
         })}
       </ol>
       <figcaption className="mt-2 text-xs text-[var(--ink-muted)]">
-        Each shift hands over more of the work and asks more of your judgment.
+        Each level grows your role from doing single tasks to directing orchestrators and agent teams, while keeping your judgment in charge.
       </figcaption>
     </figure>
   );

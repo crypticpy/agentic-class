@@ -728,8 +728,8 @@ export function CoursePlayer({
                   : "; go back to any screen whenever you like."}{" "}
                 Print or copy your progress summary (including your personal
                 notes) to keep for your desk or share with your supervisor, or
-                continue into Put AI to Work to move from single tasks to
-                research briefs, chains, and small agent teams.
+                continue into Put AI to Work to put AI to work like a teammate,
+                growing across five levels from Client to Director.
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <Link

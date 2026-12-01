@@ -696,7 +696,7 @@ const editorialImages = [
   "ai-council-roles.webp",
   "where-app-data-lives.webp",
   "work-hero.webp",
-  "five-shifts-ladder.webp",
+  "five-levels-ladder.webp",
   "research-brief-anatomy.webp",
   "chain-with-gates.webp",
   "engagement-phases.webp",

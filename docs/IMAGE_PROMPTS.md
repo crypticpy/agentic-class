@@ -12,7 +12,7 @@ Tick each one off as it is made, checked and saved to `public/images/`.
 | # | File | Section | Screen or page |
 | --- | --- | --- | --- |
 | 1 | `work-hero.webp` | Put AI to Work | Home card, Screen 0.1 welcome |
-| 2 | `five-shifts-ladder.webp` | Put AI to Work | 0.1 The Five Shifts |
+| 2 | `five-levels-ladder.webp` | Put AI to Work | 0.1 The Five Levels |
 | 3 | `research-brief-anatomy.webp` | Put AI to Work | 1.1 The Research Brief |
 | 4 | `chain-with-gates.webp` | Put AI to Work | 2.1 and 2.2 |
 | 5 | `engagement-phases.webp` | Put AI to Work | 3.1 The Engagement and Its Phases |
@@ -113,26 +113,27 @@ finished papers with a tick mark. A potted plant and a mug in one corner. Warm
 cream desk surface. No text anywhere.
 ```
 
-### 2. The Five Shifts
-- **File:** `five-shifts-ladder.webp`
-- **Where it goes:** Screen 0.1 (The Five Shifts), above the ladder the page draws.
-- **Alt text:** A staircase of five steps, from The Analyst at the bottom to The Fleet at the top, with the role you play at each step.
+### 2. Five Levels of Working with AI
+- **File:** `five-levels-ladder.webp`
+- **Where it goes:** Screen 0.1 (The Five Levels), above the ladder the page draws.
+- **Alt text:** A staircase of five ascending levels of working with AI, from Level 1 The Client at the bottom to Level 5 The Director at the top.
 
 ```
 A staircase of five wide steps rising from bottom left to top right. Each step
-is a rounded box with a number, a title in bold capitals and one smaller line.
-A small flat figure icon with no face stands on the top step. Step colors from
-bottom to top: teal, ochre, terracotta, sage, teal.
+is a rounded box with a number badge, a title in bold capitals, and one smaller
+subtitle line. A small flat human figure icon with no face stands on the top step.
+Step colors from bottom to top: deep teal, ochre gold, terracotta, soft sage teal,
+deep teal.
 
 Text on the image, exactly:
-Headline: THE FIVE SHIFTS
-Subtitle: Each step hands more of the work to AI. You stay in charge.
-Step 1: THE ANALYST / You are the client
-Step 2: THE ASSEMBLY LINE / You are the designer
-Step 3: THE CONSULTING ENGAGEMENT / You are the engagement lead
-Step 4: THE STANDING TEAM / You are the manager
-Step 5: THE FLEET / You are the director
-Bottom bar: Rule: Climb one step at a time. A human reads everything before it leaves.
+Headline: FIVE LEVELS OF WORKING WITH AI
+Subtitle: Grow your skills one level at a time. AI carries more work; you guide direction.
+Step 1: 1. THE CLIENT / Research Assignments
+Step 2: 2. THE DESIGNER / Chained Checklists
+Step 3: 3. THE ORCHESTRATOR / Specialist Phases
+Step 4: 4. THE MANAGER / Standing Agent Team
+Step 5: 5. THE DIRECTOR / Fleets & Multi-Model
+Bottom bar: Rule: Climb one level at a time. A human reviews everything before it leaves.
 ```
 
 ### 3. Anatomy of a research brief

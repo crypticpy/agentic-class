@@ -116,10 +116,12 @@ export function FieldGuideClient() {
                     The Field Guide
                   </h1>
                   <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-                    Short explanations of the bigger ideas and the tools built
-                    around them. There are no steps to follow here. Each page
-                    explains one thing, shows when it&apos;s worth using, and
-                    gives you a prompt that has your own AI teach you the rest.
+                    As you grow from Client to Director, you will hear bigger
+                    industry terms: orchestrators, fleets, swarms, and
+                    multi-model workbenches. There are no steps to follow here.
+                    Each page explains one idea in plain English, tells you
+                    honestly when it is worth using (and when to skip it), and
+                    ends with a prompt so your own AI can teach you the rest.
                   </p>
                   <button
                     type="button"

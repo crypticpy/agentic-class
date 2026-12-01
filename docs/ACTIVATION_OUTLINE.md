@@ -19,23 +19,25 @@ Where it sits:
 
 **The promise:** by the end, the learner has a small agent team of their own, a routine for reviewing its work, and at least one piece of work that is prepared for them before they sit down.
 
-## 2. The Five Shifts
+## 2. The Five Levels of Working with AI
 
-The whole stage is one ladder. Each unit moves the learner up one rung.
+The whole stage is one skill-growth ladder (late 2026 / early 2027 framing). Each unit grows the learner's role from doing tasks to directing orchestrators and agent teams.
 
-| Shift | From | To | Plain-English name | Learner's role |
+| Level | Learner's role | From | To | Industry pattern |
 | --- | --- | --- | --- | --- |
-| 1 | A quick question | A big, delegated assignment | The Analyst | Client |
-| 2 | One task at a time | A chain that turns one input into a finished package | The Assembly Line | Designer |
-| 3 | One helper | Several roles working a problem in phases | The Consulting Engagement | Engagement lead |
-| 4 | A project that ends | A team that stays and remembers | The Standing Team | Manager |
-| 5 | Work that waits for you | Several teams working in parallel and on a schedule | The Fleet | Director |
+| 1 | **The Client** | A quick question | A full, delegated research assignment | Research Assignments |
+| 2 | **The Designer** | One task at a time | Chained checklists with quality gates | Chained Workflows |
+| 3 | **The Orchestrator** | One helper | Specialist roles working in phases, then a lead orchestrator | Orchestration |
+| 4 | **The Manager** | A one-off project | A standing agent team with memory and multi-model strengths | Standing Agent Team |
+| 5 | **The Director** | Work waiting on you | Directing multiple orchestrators and teams on long-horizon work | Fleets & Multi-Model |
 
-New terms for the Buzzword Translator: *Sub-agent = Specialist*, *Scheduled task = Standing Order*, *Fleet = Several Teams at Once*, *Deep research = Long Assignment*. *Orchestrator = Project Manager* is already defined.
+New terms for the Buzzword Translator: *Sub-agent = Specialist Helper*, *Scheduled Task = Scheduled Briefing*, *Agent Fleet = Several Teams at Once (Level 5: Director)*, *Deep Research = Long Assignment*, *Multi-Model Workflow = Playing to Each Model's Strengths*, and *Swarm = Self-Coordinating Agent Group (Skip for Now)*. *Orchestrator = Project Manager (Level 3)* is updated to align.
+
+*(Note: Levels 4 and 5 weave in multi-model / multi-tool pairing across platforms like Microsoft Copilot, Antigravity, Replit, and Lovable, and explain honestly why we stop at well-bounded Fleets and skip autonomous Swarms for everyday office work right now.)*
 
 ## 3. How every screen is built
 
-The scaffolding fades inside each unit, so the learner practises steering before Stage 3.
+The scaffolding fades inside each unit, so the learner practices steering before Stage 3.
 
 1. **The idea.** One infographic and a short explanation. At most 3 videos.
 2. **Watch it once.** A fully worked Cedar Hollow example with the prompts shown (Prompt X-Ray where it helps).
@@ -44,7 +46,7 @@ The scaffolding fades inside each unit, so the learner practises steering before
 5. **Check the work.** The verification habit for this screen. Every screen has one.
 6. **In your department.** Short examples behind a toggle (see section 6).
 
-One storyline runs through the worked examples: **Cedar Hollow Parks & Recreation is deciding whether to replace its facility-booking system.** The same question grows from a research assignment (Shift 1) into a standing team that tracks it (Shift 4) and a fleet that covers it alongside other work (Shift 5).
+One storyline runs through the worked examples: **Cedar Hollow Parks & Recreation is deciding whether to replace its facility-booking system.** The same question grows from a research assignment (Level 1: The Client) into a standing team that tracks it (Level 4: The Manager) and a fleet that covers it alongside other work (Level 5: The Director).
 
 ## 4. Unit outline
 
@@ -52,12 +54,12 @@ One storyline runs through the worked examples: **Cedar Hollow Parks & Recreatio
 
 | # | Screen | Learner leaves with |
 | --- | --- | --- |
-| 0.1 | The Five Shifts: where are you now? | A self-placement on the ladder and a picture of the whole stage |
-| 0.2 | Your workload audit | A list of their week sorted with the "Who Decides?" test (Screen 1.2), and three pieces of work chosen to hand off during Activation |
+| 0.1 | Five Levels of Working with AI: where are you now? | A self-placement on the five-level ladder (Client to Director) and a picture of the whole stage |
+| 0.2 | Your workload audit | A list of their week sorted with the "Who Decides?" test (Screen 1.2), and three pieces of work chosen to hand off during Put AI to Work |
 
 The three chosen pieces of work become the learner's "Now your job" material for every later unit.
 
-### Unit 1: The Analyst (Shift 1, 5 screens)
+### Unit 1: Level 1: The Client (5 screens)
 
 Giving AI one large assignment and getting back work a director could read.
 
@@ -65,27 +67,27 @@ Giving AI one large assignment and getting back work a director could read.
 | --- | --- | --- | --- |
 | 1.1 | Writing a research assignment | A one-page brief: question, scope, sources allowed, format, what is out of bounds | Did it answer the question asked, or an easier one? |
 | 1.2 | Vendor and market scan | A landscape, a shortlist, and questions to ask in a demo | Vendor claims vs. independent sources |
-| 1.3 | How do other cities do it? | A peer comparison: who runs the program, what it cost, what went wrong | Open three citations; confirm the city, the year and the number |
+| 1.3 | How do peer organizations do it? | A peer comparison: who runs the program, what it cost, what went wrong | Open three citations; confirm the organization, the year, and the number |
 | 1.4 | Reading the evidence | A plain summary of a paper, audit or best-practice guide, with strength of evidence marked | Finding vs. opinion vs. marketing |
 | 1.5 | Trend briefing | A one-page "what is changing and what it means for us" | Date every claim; drop anything undated |
 
 Builds on: `vendor-quote-evaluator`, `source-connector-auditor`, Screens 1.4 and 3.2.
 
-### Unit 2: The Assembly Line (Shift 2, 3 screens)
+### Unit 2: Level 2: The Designer (3 screens)
 
 Linking saved checklists so one input produces a finished package.
 
 | # | Screen | Learner leaves with | Check the work |
 | --- | --- | --- | --- |
-| 2.1 | From a task to a chain | A drawn map of one routine: input, steps, hand-offs, output | Where could an error pass silently to the next step? |
+| 2.1 | From a task to a chain | A drawn map of one routine: input, steps, handoffs, output | Where could an error pass silently to the next step? |
 | 2.2 | Build your first chain | Three existing skills linked, with a stop-and-check gate between each | Run it twice on the same input; compare |
 | 2.3 | Let the tool run the chain | The same chain run as one agent task instead of three chats | Read the agent's own account of what it did |
 
 Builds on: `process-mapper`, `skill-packager`, `plan-before-build`, Screens 3.3, 3.4 and 4.13.
 
-### Unit 3: The Consulting Engagement (Shift 3, 5 screens)
+### Unit 3: Level 3: The Orchestrator (5 screens)
 
-Orchestration, first by hand and then by the tool. The learner runs AI the way a firm runs an engagement: separate roles, separate phases, and a lead who decides.
+Orchestration, first by hand and then by the tool. The learner runs AI the way a consulting firm runs an engagement: separate roles, separate phases, and a lead who decides.
 
 | # | Screen | Learner leaves with | Check the work |
 | --- | --- | --- | --- |
@@ -93,26 +95,26 @@ Orchestration, first by hand and then by the tool. The learner runs AI the way a
 | 3.2 | Scope and diagnose | A problem statement and a diagnostic of the current process | Does the diagnosis use observed facts or assumptions? |
 | 3.3 | Options and recommendation | Three real options with costs, risks and a recommendation | Is "do nothing" costed honestly? |
 | 3.4 | The red team | A critic role that attacks the recommendation, and a revised version | What did the critic change? If nothing, the critic was too soft |
-| 3.5 | Hand the engagement to a project manager | The same engagement run by one lead agent that assigns the roles itself | Compare with the by-hand version: what did it skip? |
+| 3.5 | Hand the engagement to a project manager | The same engagement run by one lead orchestrator agent that assigns the roles itself | Compare with the by-hand version: what did it skip? |
 
 Screen 3.5 is the turning point of the stage: the learner stops being the one who passes work between roles.
 
 Builds on: `strategy-critic`, `ai-council-validator`, `business-case-builder`, `charter-raci-builder`, Screen 3.5.
 
-### Unit 4: The Standing Team (Shift 4, 4 screens)
+### Unit 4: Level 4: The Manager (4 screens)
 
-From a project that ends to a team that stays.
+From a project that ends to a standing agent team with memory and multi-model strengths.
 
 | # | Screen | Learner leaves with | Check the work |
 | --- | --- | --- | --- |
-| 4.1 | Design your team | A roster: 3 or 4 roles, what each owns, what each may not do, how work is handed over | One owner per job, as in a RACI |
+| 4.1 | Design your team | A roster: 3 or 4 roles, what each owns, what each may not do, how work is handed over, and which model fits each role | One owner per job, as in a RACI |
 | 4.2 | Give the team a memory | A shared project space with instructions, reference files and a running log | Start a fresh session: does the team still know the project? |
 | 4.3 | Reviewing instead of doing | A 10-minute review routine: what to read fully, what to sample, what to send back | Sample-check method; redoing the work does not count |
 | 4.4 | When the team gets it wrong | A short list of failure signs and how to correct the instructions, not just the output | Fix the cause once; confirm it does not recur |
 
-### Unit 5: The Fleet (Shift 5, 4 screens)
+### Unit 5: Level 5: The Director (4 screens)
 
-Several teams, working in parallel and on a schedule.
+Directing multiple orchestrators and agent teams (a fleet) in parallel and on a schedule, across multiple tools and models (stopping at bounded fleets and skipping expensive autonomous swarms).
 
 | # | Screen | Learner leaves with | Check the work |
 | --- | --- | --- | --- |

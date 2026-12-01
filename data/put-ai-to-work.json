@@ -17,42 +17,42 @@
   "shifts": [
     {
       "number": 1,
-      "name": "The Analyst",
+      "name": "The Client",
       "from": "A quick question",
-      "to": "A big, delegated assignment",
-      "role": "Client",
+      "to": "A full, delegated research assignment",
+      "role": "Research Assignments",
       "unitId": "unit-1"
     },
     {
       "number": 2,
-      "name": "The Assembly Line",
+      "name": "The Designer",
       "from": "One task at a time",
-      "to": "A chain that turns one input into a finished package",
-      "role": "Designer",
+      "to": "Chained checklists with quality gates",
+      "role": "Chained Workflows",
       "unitId": "unit-2"
     },
     {
       "number": 3,
-      "name": "The Consulting Engagement",
+      "name": "The Orchestrator",
       "from": "One helper",
-      "to": "Several roles working a problem in phases",
-      "role": "Engagement lead",
+      "to": "Specialist roles working in phases, then a lead orchestrator",
+      "role": "Orchestration",
       "unitId": "unit-3"
     },
     {
       "number": 4,
-      "name": "The Standing Team",
-      "from": "A project that ends",
-      "to": "A team that stays and remembers",
-      "role": "Manager",
+      "name": "The Manager",
+      "from": "A one-off project",
+      "to": "A standing agent team with memory and multi-model strengths",
+      "role": "Standing Agent Team",
       "unitId": "unit-4"
     },
     {
       "number": 5,
-      "name": "The Fleet",
-      "from": "Work that waits for you",
-      "to": "Several teams working side by side and on a schedule",
-      "role": "Director",
+      "name": "The Director",
+      "from": "Work waiting on you",
+      "to": "Directing multiple orchestrators and teams on long-horizon work",
+      "role": "Fleets & Multi-Model",
       "unitId": "unit-5"
     }
   ],
@@ -97,41 +97,41 @@
       "shortLabel": "Start here",
       "title": "Start Here",
       "shiftNumber": null,
-      "summary": "See the five shifts from single tasks to agent teams, find where you are today, and choose three pieces of your own work to hand off.",
+      "summary": "See the five levels of working with AI from Client to Director, find where you are today, and choose three pieces of your own work to delegate.",
       "screens": [
         {
           "id": "five-shifts",
           "label": "0.1",
-          "shortLabel": "0.1 The Five Shifts",
-          "title": "The Five Shifts: Where Are You Now?",
+          "shortLabel": "0.1 The Five Levels",
+          "title": "Five Levels of Working with AI: Where Are You Now?",
           "kind": "concept",
           "visual": "shifts",
           "minutes": 10,
-          "leaveWith": "A clear picture of the five shifts, and a note of which one you are on today.",
+          "leaveWith": "A clear picture of the five levels, and a note of which level you work at today.",
           "idea": [
-            "By now you can ask AI for a job aid, a dashboard or a small app, one task at a time. That is a useful skill, and it is where most workplace training stops.",
-            "The next step is to change what you hand over. You move from asking for one answer, to handing over a whole assignment, to running a small team of AI helpers that prepares work for you. We call these the five shifts.",
-            "Your role changes at each shift. You begin as the person doing the work with some help. You end as the person who sets direction, checks quality and makes the decisions. You keep checking at every shift, and it becomes most of the job.",
-            "You do not need new software to start. The first three shifts work in the AI tool you already use. Where a later step needs a feature your account does not have, each screen gives you a way to do it by hand."
+            "Congratulations on getting this far. You can already turn files and rough notes into a clear job aid, a dashboard, or a small starter app, one task at a time. Now let us move into even more productive territory and put AI to work like a real teammate.",
+            "Picture a Monday morning where a research briefing on a policy question is already waiting on your desk with linked sources, a recurring weekly summary has been drafted and checked by a separate critic, and two short exception notes are flagged for your decision. You did not spend three hours gathering and formatting. You spent fifteen minutes reviewing, asking two sharp follow-up questions, and making the call.",
+            "As of late 2026 and early 2027, everyday AI automation and task delegation grow across five practical levels. Think of it like stepping up as a conductor: you start as the Client handing off one full assignment, grow into the Designer who chains checklists, step into the Orchestrator who coordinates specialist roles, become the Manager of a standing agent team, and finally act as the Director overseeing multiple orchestrators and teams across long-horizon work.",
+            "You do not need new software to begin. Levels 1 through 3 work right inside the AI tool you already use (and if you have already practiced the Level 1 to Level 3 Lego Blocks in Work Recipes, those habits feed straight into Level 3 here). By Levels 4 and 5, you can also pair different models and tools so each one plays to its strengths, with by-hand options whenever your account lacks a feature."
           ],
           "brief": {
-            "goal": "Place yourself on the five shifts, using one real example from the last month.",
+            "goal": "Place yourself on the five levels, using one real example from the last month.",
             "done": [
-              "Your current shift named, with one real example from your desk",
-              "Your target next shift named, with one reason why it fits",
+              "Your current level named, with one real example from your desk",
+              "Your target next level named, with one reason why it fits",
               "One piece of work you want to bring through the next unit"
             ],
             "checkpoints": [
               "Is your example something you really did, not something you could do?",
-              "Did you pick the highest shift you do every week, not the highest you tried once?"
+              "Did you pick the highest level you use every week, not the highest you tried once?"
             ],
             "hints": [
-              "If you mostly ask one question and get one answer, you are before Shift 1. Most people start there.",
-              "If you already chain saved checklists, you are on Shift 2.",
-              "Most people who finished the course start between Shift 1 and Shift 2."
+              "If you mostly ask one question and get one answer, you are right before Level 1. Most people start there.",
+              "If you already chain saved checklists together, you are working at Level 2 (The Designer).",
+              "Most people who finished the course start between Level 1 (The Client) and Level 2 (The Designer)."
             ]
           },
-          "coachGoal": "figure out which of the five shifts I am on today and choose which one to try next",
+          "coachGoal": "figure out which of the five levels I am on today and choose which one to grow into next",
           "coachFocus": "Be honest and encouraging, without flattering me. Ask for real examples from my week.",
           "check": {
             "title": "Check your starting point",
@@ -141,9 +141,9 @@
             ]
           },
           "departments": {
-            "public-works": "Shift 1 might be one research assignment on how peer cities set pothole repair targets. Shift 4 is a small team that keeps a weekly eye on service requests.",
-            "finance": "Shift 1 might be a cited comparison of how peer organizations present their budget to residents. Shift 3 is a full options review of a fee change.",
-            "hr": "Shift 1 might be a review of published research on hybrid-work policies. Shift 4 is a team that prepares each new-hire packet for your review."
+            "public-works": "Level 1 (The Client) might be one research assignment on how peer cities set pothole repair targets. Level 4 (The Manager) is a standing team that keeps a weekly eye on service requests.",
+            "finance": "Level 1 (The Client) might be a cited comparison of how peer organizations present their budget to residents. Level 3 (The Orchestrator) is a full options review of a fee change.",
+            "hr": "Level 1 (The Client) might be a review of published research on hybrid-work policies. Level 4 (The Manager) is a standing team that prepares each new-hire packet for your review."
           },
           "capabilities": [],
           "fallback": "",
@@ -159,8 +159,8 @@
           ],
           "images": [
             {
-              "src": "/images/five-shifts-ladder.webp",
-              "alt": "A staircase of five steps, from The Analyst at the bottom to The Fleet at the top, with the role you play at each step."
+              "src": "/images/five-levels-ladder.webp",
+              "alt": "A staircase of five ascending levels of working with AI, from Level 1 The Client at the bottom to Level 5 The Director at the top."
             }
           ]
         },
@@ -232,10 +232,10 @@
       "id": "unit-1",
       "number": 1,
       "status": "live",
-      "shortLabel": "The Analyst",
-      "title": "The Analyst",
+      "shortLabel": "The Client",
+      "title": "The Client",
       "shiftNumber": 1,
-      "summary": "Hand AI a whole research assignment instead of a single question: write a brief, run a vendor scan and a peer-organization comparison, read evidence critically, and build a trend briefing.",
+      "summary": "Step into the Client role: delegate a full research assignment with a clear brief, run a vendor scan and a peer-organization comparison, check the evidence critically, and build a trend briefing.",
       "screens": [
         {
           "id": "research-brief",
@@ -593,10 +593,10 @@
       "id": "unit-2",
       "number": 2,
       "status": "live",
-      "shortLabel": "The Assembly Line",
-      "title": "The Assembly Line",
+      "shortLabel": "The Designer",
+      "title": "The Designer",
       "shiftNumber": 2,
-      "summary": "Link saved checklists so that one input produces a finished package, first by hand and then as a single agent task.",
+      "summary": "Step into the Designer role: link saved checklists with human quality gates so one input produces a finished package, first by hand and then as a single agent task.",
       "screens": [
         {
           "id": "task-to-chain",
@@ -830,10 +830,10 @@
       "id": "unit-3",
       "number": 3,
       "status": "live",
-      "shortLabel": "The Consulting Engagement",
-      "title": "The Consulting Engagement",
+      "shortLabel": "The Orchestrator",
+      "title": "The Orchestrator",
       "shiftNumber": 3,
-      "summary": "Run AI the way a consulting firm runs an engagement: separate roles, separate phases, and you as the lead who decides. Then hand the whole engagement to one lead agent.",
+      "summary": "Step into the Orchestrator role: coordinate specialist roles across structured phases like a consulting engagement, then hand coordination to a lead orchestrator agent.",
       "screens": [
         {
           "id": "engagement-phases",
@@ -848,7 +848,7 @@
             "When an organization hires a consulting firm, it pays for a method: several people with different jobs, working through a problem in a fixed order, with someone in charge who decides what happens next.",
             "You can run AI the same way, with one role for each job. One scopes the problem, one studies how things work today, one builds options, one makes a recommendation, and a critic tries to knock that recommendation down.",
             "Keep the roles apart. If you ask one chat to analyze, recommend and criticize in a single reply, it tends to agree with itself. A separate critic that has not seen the reasoning finds more.",
-            "This is what Orchestration means: one lead directing several helpers. We call the lead the Project Manager, and in this engagement the Engagement Manager role does that job. On the next three screens the Project Manager is you. On Screen 3.5 you hand that job to an agent, and see what it gets right and wrong."
+            "This is what Orchestration means: one lead coordinating several specialist helpers. At Level 3, you first learn to act as the Orchestrator by hand across the next three screens. On Screen 3.5, you hand that orchestration job to a lead agent (your Project Manager) and see what it gets right and where it needs your check."
           ],
           "brief": {
             "goal": "Choose the problem you will run through an engagement on the next four screens.",
@@ -1186,10 +1186,10 @@
       "id": "unit-4",
       "number": 4,
       "status": "live",
-      "shortLabel": "The Standing Team",
-      "title": "The Standing Team",
+      "shortLabel": "The Manager",
+      "title": "The Manager",
       "shiftNumber": 4,
-      "summary": "Move from a project that ends to a team that stays: named roles, a shared memory, and a quick routine for reviewing its work.",
+      "summary": "Step into the Manager role: build a standing agent team with named roles, shared memory, multi-model strengths, and a quick routine for reviewing its work.",
       "screens": [
         {
           "id": "design-team",
@@ -1200,10 +1200,10 @@
           "minutes": 30,
           "leaveWith": "A roster of three or four AI roles: what each owns, what each may not do, and how work is handed over.",
           "idea": [
-            "The engagement in Unit 3 had a beginning and an end. Much of your work does not. The same kind of request comes back every week, and each time you set up the same roles again.",
-            "A standing team is a set of roles you set up once and keep. Each role has a job, limits and a place in the order of work. In your tool these may be called custom agents, skills or sub-agents. We call each one a Specialist.",
-            "Design it the way you would a small human team. Give every piece of output one owner. Give every role something it may not do. Decide what a good handoff between two roles contains.",
-            "Keep the team small. Three or four roles is plenty. Each extra role is one more set of instructions to maintain and one more piece of work to review. Add a role only when you can name the work it would own."
+            "The engagement in Level 3 had a beginning and an end. Much of your work does not. The same kind of request comes back every week, and each time you set up the same roles again.",
+            "A standing team is a set of roles you design once and manage over time. Each role has a job, clear limits, and a place in the order of work. In your tool these may be called custom agents, skills, or sub-agents. We call each one a Specialist.",
+            "As a Manager, you also do not have to force one AI model to do every job. Modern platforms such as Microsoft Copilot, Antigravity, Replit, and Lovable increasingly let you choose different models for different roles, or pair two tools side by side. You might use one model that excels at plain-English writing to draft a memo, another that shines at structured analysis or code to build a tracker, and a different model entirely as your Critic so it brings a fresh perspective.",
+            "Keep the team small. Three or four roles is plenty. Give every piece of output one owner, give every role something it may not do, and add a role only when you can name the work it owns."
           ],
           "worked": {
             "intro": "Riley needs a short update on the booking decision every two weeks. This prompt designs a four-role team for it: Researcher, Analyst, Drafter and Critic.",
@@ -1278,7 +1278,7 @@
             "An AI helper starts every new chat knowing nothing about last week. A team that forgets everything is a group of strangers you brief again each time.",
             "The fix is the Project Folder from Part 1, grown up. Most tools now have a project space that keeps instructions and files together across chats. Put three things in it.",
             "First, standing instructions: the purpose, the audience and the rules every role follows. Second, reference files: the documents the team should treat as true. Third, a running log: a dated list of decisions, corrections and open questions.",
-            "The running log is the part that makes a team improve. When you correct a mistake, write the correction in the log and it stays corrected. Ask the team to update the log at the end of every session, and read what it adds."
+            "The running log is the part that makes a team improve, and it works even when you switch models or tools. Because the log is plain text in your shared folder, any model or helper you bring in next week can read it right away. When you correct a mistake, write the correction in the log so it stays corrected, and review whatever the team adds at the end of a session."
           ],
           "worked": {
             "intro": "Riley's project space holds five reference files, a short set of rules and a running log. After three weeks, a fresh chat could say where things stood without being told.",
@@ -1489,10 +1489,10 @@
       "id": "unit-5",
       "number": 5,
       "status": "live",
-      "shortLabel": "The Fleet",
-      "title": "The Fleet",
+      "shortLabel": "The Director",
+      "title": "The Director",
       "shiftNumber": 5,
-      "summary": "Several pieces of work running side by side and on a schedule, so that work is ready when you arrive.",
+      "summary": "Step into the Director role: oversee multiple orchestrators and agent teams (a fleet) running side by side and on a schedule across long-horizon work and multiple tools.",
       "screens": [
         {
           "id": "ready-when-you-arrive",
@@ -1578,10 +1578,10 @@
           "minutes": 30,
           "leaveWith": "Two or three assignments running at the same time, each with its own brief and its own boundary.",
           "idea": [
-            "A research assignment can take twenty minutes. An agent working through a chain can take longer. You do not have to watch. You can start a second piece of work, and a third, and come back when they are done.",
-            "Several agents or teams working at once is what people mean by a Fleet. In practice, a fleet is two or three briefs you start before a meeting.",
-            "Each assignment needs its own brief, exactly as on Screen 1.1. The new rule is about boundaries: no two assignments get the same job. If two of them touch the same subject, write down where one stops and the other starts.",
-            "Decide in advance what an assignment should do when it is unsure. Some should stop and ask. Others should leave a blank, list the question and carry on. If an assignment stops to ask while you are in a meeting, it waits until you are back."
+            "A deep research assignment can take twenty minutes. An orchestrator leading a multi-step build can take even longer. As a Director, you do not sit and watch one agent type. You start a second workstream, and sometimes a third, and review the finished packets when they are ready.",
+            "Directing several orchestrators or agent teams running side by side is what people in the industry mean by an Agent Fleet. In everyday office practice, a fleet is two or three separate assignments running in parallel before a meeting, often across more than one model or tool so each workstream plays to its best strengths (for example, one tool drafting a policy brief while a builder like Replit, Lovable, or Antigravity assembles a prototype).",
+            "Each assignment still needs its own brief, exactly as in Level 1. The new rule is about boundaries: no two workstreams get the same job. If two touch the same subject, write down where one stops and the other starts.",
+            "Decide in advance what each workstream should do when it is unsure. Some should stop and ask. Others should leave a blank, list the question, and keep going. If an assignment stops to ask while you are in a meeting, it waits until you are back."
           ],
           "worked": {
             "intro": "Riley started three assignments before a morning of meetings: more peer-city research, the complaint chain, and a demo question sheet. Section 1 of the example shows the three briefs and the boundary between them.",
@@ -1718,10 +1718,10 @@
           "minutes": 25,
           "leaveWith": "A rule for when to add an agent, when to remove one, and a count of what yours cost you.",
           "idea": [
-            "It is easy to keep adding. You add a briefing, a watcher or another role because each one seems free. Each one has a cost.",
-            "Every standing piece of work costs three things. It uses your plan's allowance, and on some tools it is billed by use. It takes your attention, because you have to read what it produces. And it carries risk, because it is one more thing running that could be wrong.",
-            "Once a month, list everything that runs for you. For each one, ask what it saved or caught last month. If you cannot name something, remove it. You can always start it again.",
-            "Aim for the smallest set of helpers that takes work off your desk and that you still have time to check. For many people that is one chain, one small team and one briefing."
+            "It is easy to keep adding. You add another briefing, watcher, or specialist because each one feels free. Every one of them has a real cost.",
+            "Every standing workstream costs three things. It uses your plan allowance, and on many tools it is billed by use. It takes your attention, because you still have to read what it produces. And it carries risk, because it is one more thing running that could drift.",
+            "This is also why we stop at well-managed Fleets and do not teach autonomous Swarms here. You will hear people talk about agent swarms (large groups of agents messaging each other and self-organizing with minimal human check-ins). As of late 2026 and early 2027, full swarm behavior is expensive, hard to audit, and impractical for everyday office work. Directing two or three clearly bounded orchestrators gives you the real payoff at a fraction of the cost.",
+            "Once a month, list everything that runs for you. For each one, ask what it saved or caught last month. If you cannot name something, turn it off. Aim for the smallest fleet that takes real work off your desk while still leaving you time to review everything well."
           ],
           "worked": {
             "intro": "After a month, Riley listed four standing pieces of work. Three had earned their place. One had produced nothing useful in four weeks and was removed. Sections 4 and 5 of the example show the review and what it all cost.",
@@ -1781,7 +1781,7 @@
       "shortLabel": "Your Plan",
       "title": "Your Operating Plan",
       "shiftNumber": null,
-      "summary": "Put what you have built on one page: the work you hand off, your team, your standing orders, how you review, and your safety gates.",
+      "summary": "Put your Client-to-Director setup on one page: the work you delegate, your team and model choices, your scheduled briefings, how you review, and your safety gates.",
       "screens": [
         {
           "id": "operating-plan",
@@ -1792,10 +1792,10 @@
           "minutes": 35,
           "leaveWith": "One page you can keep at your desk and show your supervisor: what AI does for you, what you still do, and how you check it.",
           "idea": [
-            "You started this section with three pieces of work to hand off. Since then you have written research briefs, checked citations, built a chain, run a full engagement with a critic, set up a team with a memory, and put work on a schedule.",
+            "You started this section with three pieces of work to hand off. Since then you have grown across all five levels: acting as the Client on research briefs, the Designer of chained checklists, the Orchestrator of specialist phases, the Manager of a standing team, and the Director overseeing scheduled and parallel work.",
             "An operating plan puts that on one page. It lists the work you hand off, your team, your standing orders, how you review, your safety gates, your limits, and what you want to learn next.",
             "Writing it down turns a set of experiments into a way of working, and gives you something to show your supervisor or IT team. It also makes clear that you are still the one accountable.",
-            "This page is also your starting point for what comes next. When you are ready for bigger projects in tools such as Claude Code, Codex or Antigravity, on your own computer, the same plan applies: clear briefs, small teams, gates, and a human review before anything leaves."
+            "This page is also your launchpad for what comes next. When you are ready to take these Orchestrator, Manager, and Director habits into folder-based workbenches or multi-model builders such as Claude Code, Codex, Antigravity, Replit, or Lovable, the same operating plan applies: clear briefs, small teams, clear gates, and a human review before anything leaves."
           ],
           "worked": {
             "intro": "Here is Riley Park's plan at the end of the section. It fits on one page.",

@@ -409,9 +409,9 @@
           "minutes": 6,
           "oneLine": "Orchestration is the arrangement that decides which agent does what, in what order, and who checks the result.",
           "explain": [
-            "Once more than one agent is involved, something has to coordinate them. That something is called an orchestrator. It may be an agent whose only job is to split up work and gather results, a fixed set of rules, or you.",
+            "Once more than one agent is involved, something has to coordinate them. That role is called an orchestrator, which is the skill you practiced at Level 3 of Put AI to Work. It may be a lead agent whose job is to split up work and gather results, a fixed set of rules, or you.",
             "There are only a few arrangements, and you have already used most of them. A chain passes work down a line. A split sends separate pieces out at once and gathers them. A router reads a request and sends it to the right specialist. A maker and checker has one agent produce and another review, repeating until the checker is satisfied.",
-            "Fancier diagrams are combinations of those four. When someone shows you an impressive picture of an agent system, look for which of the four each part is, and where a person sits in it.",
+            "Fancier diagrams are combinations of those four patterns. As you step up to Level 4 (Manager) and Level 5 (Director), you simply stack clean orchestrators side by side rather than jumping into unpredictable agent swarms. When someone shows you an impressive picture of an agent system, look for which of the four patterns each part uses, and where a person sits in it.",
             "The orchestrator is where things most often go wrong, in the same way a project fails at the handoffs between people and not inside any one person's work. Typical failures: two agents get the same job, a piece falls between two briefs, or a checker approves something it was never shown."
           ],
           "partsTitle": "Four arrangements",
@@ -485,34 +485,34 @@
           "title": "Fleets",
           "plain": "Agent fleet = Several Teams at Once",
           "minutes": 5,
-          "oneLine": "A fleet is several agents or teams running at the same time, often on a schedule, with a person supervising all of them.",
+          "oneLine": "A fleet is several orchestrators or agent teams running side by side and on a schedule, with a human Director supervising all of them.",
           "explain": [
-            "A team works on one thing together. A fleet is many pieces of work in progress at once: three research assignments, a weekly briefing that runs itself, an agent tidying a folder. What makes it a fleet is that you are no longer watching any one of them.",
-            "The technology for this is ordinary now. Many tools can now run tasks in the background or on a timer (usually on paid plans or personal accounts). The hard part is supervision. You have the same number of hours to review work however many agents you add.",
-            "So a fleet needs what any operations desk needs. It needs one place where everything reports in, a clear split between items that need a decision and items that are for information, a rule that nothing leaves without a human review, and a regular cleanup of anything that saved nothing.",
-            "Fleets also multiply cost and risk without announcing it. Ten agents use ten times the allowance and touch ten times as much. A mistake in a shared instruction is repeated by every agent that reads it."
+            "A standing team (Level 4: The Manager) works on one recurring job together. A fleet (Level 5: The Director) means directing several orchestrators and teams across long-horizon work at once: three research assignments, a weekly briefing that runs itself, and an agent updating a project folder. What makes it a fleet is that you are no longer watching any one of them.",
+            "Increasingly, a practical fleet is also multi-model and multi-tool. Instead of forcing one provider's model to do everything, platforms such as Microsoft Copilot, Antigravity, Replit, and Lovable let you play to different models' strengths (using one model for writing nuance, another for code or data, and a separate model to critique).",
+            "You will also hear people talk about agent swarms: large groups of agents messaging one another and self-organizing without tight human checkpoints. As of late 2026 and early 2027, full swarm behavior is too expensive, noisy, and unpredictable for everyday office work. Knowing the word helps you separate practical fleets from hype.",
+            "Because the hard part is supervision, a fleet needs what any operations desk needs: one place where everything reports in, a clear split between items that need a decision and items for information, a rule that nothing leaves without human review, and a monthly cleanup of anything that saved nothing."
           ],
           "partsTitle": "What a fleet needs",
           "parts": [
             {
               "name": "Separate briefs",
-              "text": "No two agents given the same job."
+              "text": "No two orchestrators or agents given the same job."
             },
             {
-              "name": "One desk",
-              "text": "A single place where everything reports in."
+              "name": "Right model for the role",
+              "text": "Pair models or tools by strength rather than one-size-fits-all."
             },
             {
-              "name": "Two buckets",
-              "text": "Needs my decision, and for information."
+              "name": "One desk, two buckets",
+              "text": "Everything reports in one place: needs my decision vs. for information."
             },
             {
-              "name": "A human review",
-              "text": "Before anything is sent, published or signed."
+              "name": "Human review",
+              "text": "Before anything is sent, published, or signed."
             },
             {
-              "name": "A monthly cleanup",
-              "text": "Remove what saved nothing last month."
+              "name": "Skip full swarms",
+              "text": "Keep bounded fleets you can audit; avoid open-ended agent swarms."
             }
           ],
           "example": {
@@ -537,7 +537,8 @@
             "What changes when I go from one agent to several running at once?",
             "How do people keep track of what many agents are doing?",
             "What are the hidden costs of running more agents?",
-            "What would a sensible limit be for one person, and how would I know I had passed it?"
+            "What would a sensible limit be for one person, and how would I know I had passed it?",
+            "What is the practical difference between directing a small agent fleet and running an autonomous swarm, and why are swarms usually too costly for normal office work right now?"
           ],
           "askYourself": [
             "How much time a week could you give to reviewing AI work?",
@@ -563,12 +564,12 @@
           "title": "Cost, Speed, and When Simple Wins",
           "plain": "Right-sizing = Using the smallest thing that works",
           "minutes": 5,
-          "oneLine": "Every step up, from chat to workflow to agent to team to fleet, costs more, takes longer and can fail in more ways. Take the step only when the simpler thing has failed.",
+          "oneLine": "Every step up, from chat to workflow to orchestrator to team to fleet (and beyond to swarms), costs more, takes longer, and can fail in more ways. Take the step only when the simpler thing has failed.",
           "explain": [
             "Treat this guide as a toolbox, where you pick the smallest tool that does the job. Most office work is done best with the smaller tools.",
             "Three things grow as you add agents. Cost: each agent, each helper and each step uses allowance, and a team can use many times what a single chat does. Time: a job that waits on five agents waits on the slowest. Ways to fail: every handoff is a place for a misunderstanding.",
             "One thing does not grow: your ability to check. An elaborate setup that produces more than you can review leaves you sending out work nobody has checked.",
-            "The companies that build these models say the same thing in their own guidance: start with the simplest arrangement, measure whether it is good enough, and add complexity only when you can show it helps. The same advice works for a department."
+            "One smart low-cost upgrade before adding heavy machinery is pairing two different models: let one model write the draft and ask a second model to critique it. The companies that build these models give the same core advice: start with the simplest arrangement, measure whether it is good enough, skip expensive autonomous swarms for routine office work, and add layers only when you can show they help."
           ],
           "partsTitle": "The order to try things in",
           "parts": [
@@ -595,6 +596,10 @@
             {
               "name": "A fleet",
               "text": "When several independent jobs recur and you can review them all."
+            },
+            {
+              "name": "A swarm (skip for now)",
+              "text": "Self-coordinating groups of agents; currently too costly and unpredictable for everyday office work."
             }
           ],
           "example": {
@@ -655,7 +660,7 @@
           "oneLine": "An app where an agent works directly in a folder of files: reading, creating, changing and running them while you approve.",
           "explain": [
             "You met these in Build Bigger Projects. The trade name is agentic development environment. Think of it as a workshop: you bring a folder, the agent has the tools, and you approve what it may do.",
-            "Each of the large AI companies now makes one, and each comes with that company's own models, account and billing. They began as tools for programmers. All three now have a desktop app, and one has a layout meant for people who do not write code.",
+            "Each major AI company makes a folder workbench (Claude Code, Codex, and Antigravity), and the broader market is rapidly moving away from single-provider lock-in. Tools like Antigravity, Replit, Lovable, and Microsoft Copilot increasingly give you access to multiple AI models in one place so you can play to each model's strengths. All of the main desktop workbenches now have visual apps, not just programmer command lines.",
             "They are far more alike than different. Every one has a house rules file, a planning mode, a permission setting, some way to undo, a folder for skills, and helpers. Learn those six ideas in one and you can find them in any other within an hour.",
             "What they are good for is work with many parts that must stay consistent: a set of pages, a report built from data, a small tool. What they ask of you is care, because the agent is changing real files on a real computer."
           ],
@@ -765,8 +770,8 @@
           "explain": [
             "Once people became comfortable with one agent in a workbench, they wanted to run several at once: one fixing a problem, one writing a new page, one checking the first two. Two agents changing the same files at the same moment will overwrite each other.",
             "The answer programmers use is to give each agent its own copy of the project to work in, called a worktree, and to merge the copies afterward. Doing that by hand is tedious. A new kind of app does it for you and shows every agent's progress on one screen.",
-            "These apps work like control rooms and have no model inside. They start the agents you already pay for, keep them apart, show you what each changed, and let you accept or reject it. Some also start agents on a timer or from a message in a team chat tool.",
-            "This is the Fleet from Put AI to Work, built as a product for programmers. Today these tools assume you know Git, the system programmers use to track versions, and are at ease in a terminal (a text-command window). For now, learn how they work and hold off on installing one."
+            "These apps work like control rooms and have no single model locked inside. They let you run the agents and models you already pay for side by side, playing to each one's strengths, while keeping their copies apart and showing you every change to accept or reject. Some also start agents on a timer or from a message in a team chat tool.",
+            "This is Level 5 (The Director and the Fleet) from Put AI to Work, built as a product for power builders and programmers. Today these tools assume you know Git, the system programmers use to track versions, and are at ease in a terminal (a text-command window). For now, learn how they work and hold off on installing one."
           ],
           "partsTitle": "What a control room does",
           "parts": [

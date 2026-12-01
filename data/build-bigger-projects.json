@@ -77,10 +77,10 @@
           "minutes": 15,
           "leaveWith": "A clear picture of how an agent tool differs from a chat, and proof that you already know most of it.",
           "idea": [
-            "Everything so far happened in a chat window. You gave the AI a file, it gave you an answer, and you carried the result somewhere else.",
-            "An agent tool works differently. You point it at a folder on your computer. It reads the files there, creates new ones, changes them and runs them, and tells you what it did. Claude Code, Codex and Antigravity are three tools of this kind. They were made for programmers, and they are now usable by anyone who can describe what they want and check the result.",
-            "That makes bigger projects possible: a report page built from a data file, a small tool with several screens, a set of documents that stay consistent with each other. It also means the AI can change and delete real files. The habits in this section exist because of that.",
-            "You already have those habits. The table below shows each idea from the course and from Put AI to Work beside the name it goes by here.",
+            "If you worked through Put AI to Work, you already know how to act as an Orchestrator, Manager, and Director inside a chat tool. Everything so far still happened inside a chat window: you gave AI a file, it returned an answer, and you carried the result somewhere else.",
+            "An agent tool changes the room you work in. Picture pointing an agent at a project folder on your own computer: it reads your practice CSV, builds a multi-page interactive report, runs a self-check, and updates three linked files at once while asking your permission before each step. Claude Code, Codex, and Antigravity work this way. They were made for programmers, and they are now usable by anyone who can describe what they want and check the result.",
+            "That makes bigger projects possible: a report page built from a data file, a small tool with several screens, or a set of documents that stay consistent with each other. It also means the AI can change and delete real files. The habits in this section exist because of that.",
+            "You already have those habits from the course and from Levels 3 to 5 of Put AI to Work. The table below shows each idea you know beside the name it goes by here.",
             "This section is for your own computer and made-up or public information. Do not install these tools on a work computer, or point them at work files, unless your IT team has said yes."
           ],
           "brief": {
@@ -150,7 +150,7 @@
           "leaveWith": "One agent tool installed on your own computer, pointed at a practice folder, in its most cautious setting.",
           "idea": [
             "Pick one tool and stay with it for this whole section. The three work in much the same way, and what you learn in one carries to the others.",
-            "The simplest way to choose: use the one made by the company whose chat tool you already know. Claude Code if you use Claude, Codex if you use ChatGPT, Antigravity if you use Gemini. Cost may decide it for you. The panel below shows what each needs.",
+            "The simplest way to choose: start with the one made by the company whose chat tool you already know (Claude Code if you use Claude, Codex if you use ChatGPT, Antigravity if you use Gemini). Alongside desktop folder tools, browser builders and workplace suites such as Replit, Lovable, and Microsoft Copilot are also becoming multi-model, letting you choose different AI models for different strengths instead of staying locked to one provider. Cost may decide your first pick. The panel below shows what each desktop tool needs.",
             "Each has a desktop app. You do not need the terminal (the text-command window programmers use) version, whatever a tutorial tells you.",
             "Before you open the tool, make a new, empty folder for practice and put one practice file in it. The agent works inside the folder you give it. Never point it at your Documents folder, your desktop or anything you could not afford to lose.",
             "Then choose the most cautious permission setting, where it asks before every change. Your first request should change nothing at all."
@@ -620,10 +620,10 @@
           ],
           "leaveWith": "One job handed to a helper that reports back, and a clear sense of when a helper is worth it.",
           "idea": [
-            "In Put AI to Work you ran a small team and, later, several pieces of work at once. Agent tools do both inside one project. The main agent can hand a job to a helper, usually called a sub-agent, which does it separately and reports back.",
+            "In Levels 4 and 5 of Put AI to Work, you managed a standing team and directed parallel workstreams. Agent tools do both inside one project. The main orchestrator agent can hand a job to a helper, usually called a sub-agent, which does it separately and reports back.",
             "Helpers are useful for two things. One is looking: reading a large folder or checking many files, so that the main conversation stays clear. The other is a second opinion: a helper that did not write the work is in a better position to check it.",
             "A helper knows only what it is told. It does not see your conversation. So the brief matters as much as it did on Screen 1.1 of Put AI to Work: the job, the sources, the limits and what to send back.",
-            "Adding helpers does not improve the result by itself. Each one uses your plan's allowance, and you still have to read what comes back. Use one when you can name the job. Leave the features that run many agents at once until this feels easy."
+            "As you get comfortable, some multi-model workbenches and builders (including Antigravity, Replit, Lovable, and Copilot) even let you assign different models to different helpers, playing to each model's strengths (for example, one model to draft or code and a different model to review). Still, adding helpers does not improve the result by itself. Each one uses your plan allowance, and you still have to read what comes back. Use one when you can name its job, and skip heavy multi-agent swarms until simple two-helper routines feel easy."
           ],
           "worked": {
             "intro": "Riley asked for one helper to check the finished page against the log, separately from the agent that built it.",

@@ -16,7 +16,7 @@ export const BRIDGE_SECTION = createSection(raw as unknown as SectionRaw, {
   eyebrow: "After Put AI to Work · On Your Own Computer",
   unitWord: null,
   welcome: {
-    heading: "For people who want AI to build something larger than a chat can hold",
+    heading: "Step out of the chat window: build real projects inside your own folder",
     hero: {
       src: "/images/bridge-hero.webp",
       alt: "An illustrated home desk with a laptop, an open folder of files beside it, and a finished report page.",
@@ -32,7 +32,7 @@ export const BRIDGE_SECTION = createSection(raw as unknown as SectionRaw, {
       },
       {
         lead: "You already know most of this.",
-        text: "Briefs, plans, gates, saved checklists, and quality checks all carry over. Only the names change.",
+        text: "Your Orchestrator, Manager, and Director habits (briefs, plans, gates, saved checklists, and quality checks) all carry over. Only the names change.",
       },
     ],
   },
@@ -46,7 +46,7 @@ export const BRIDGE_SECTION = createSection(raw as unknown as SectionRaw, {
   comingIntro: "More units are being written.",
   whatNext: {
     heading: "What comes after this",
-    text: "The Field Guide explains the bigger ideas, such as sub-agents, orchestration, and fleets, and the tools built around them. There are no steps to follow. Each page ends with a prompt that has your AI teach you the rest.",
+    text: "The Field Guide translates the big industry concepts you will hear next, including orchestrators, directors, fleets, swarms, and multi-model workbenches. Each page ends with a prompt that lets your own AI teach you the rest.",
     href: "/field-guide",
     linkLabel: "Open the Field Guide",
   },

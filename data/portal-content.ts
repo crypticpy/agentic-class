@@ -422,8 +422,8 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   },
   {
     term: "Orchestrator",
-    plainEnglish: "Project Manager",
-    example: "A lead agent that splits a larger assignment into clear subtasks and checks the results."
+    plainEnglish: "Project Manager (Level 3)",
+    example: "A lead agent that splits a larger assignment into clear subtasks for specialist helpers and checks the handoffs."
   },
   {
     term: "Sub-agent",
@@ -442,8 +442,18 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   },
   {
     term: "Agent Fleet",
-    plainEnglish: "Several Teams at Once",
-    example: "More than one agent or agent team working side by side on separate assignments, with finished work landing in one place for you to review."
+    plainEnglish: "Several Teams at Once (Level 5: Director)",
+    example: "Directing multiple orchestrators or agent teams running side by side on separate long-horizon assignments, with finished work landing in one place for your review."
+  },
+  {
+    term: "Multi-Model Workflow",
+    plainEnglish: "Playing to Each Model's Strengths",
+    example: "Using different AI models for different jobs (such as writing, coding, analysis, or critique) inside multi-model platforms like Microsoft Copilot, Antigravity, Replit, or Lovable."
+  },
+  {
+    term: "Swarm",
+    plainEnglish: "Self-Coordinating Agent Group (Skip for Now)",
+    example: "A large group of AI agents messaging each other and self-organizing with minimal human checkpoints. Good to recognize the term, but currently too expensive and unpredictable for everyday office work."
   },
   {
     term: "Agent Loop",
