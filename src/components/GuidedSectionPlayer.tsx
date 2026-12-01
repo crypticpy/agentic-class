@@ -42,6 +42,8 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
   const [activeScreenId, setActiveScreenId] = useState(ALL_SCREENS[0].id);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const didMountRef = useRef(false);
+  /** The screen shown when the address has no ?screen= in it. */
+  const landingIdRef = useRef(ALL_SCREENS[0].id);
 
   // Open the screen named in the link, or resume at the first unfinished screen.
   useEffect(() => {
@@ -55,10 +57,25 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
       (s) => !state.completedAppSteps.includes(section.progressKey(s.id))
     );
     if (firstUnfinished && section.countDone(state.completedAppSteps) > 0) {
+      landingIdRef.current = firstUnfinished.id;
       setActiveScreenId(firstUnfinished.id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated]);
+
+  // The browser's Back and Forward buttons move between screens.
+  useEffect(() => {
+    function onPopState() {
+      const wanted = new URLSearchParams(window.location.search).get("screen");
+      setActiveScreenId(
+        wanted && ALL_SCREENS.some((s) => s.id === wanted)
+          ? wanted
+          : landingIdRef.current
+      );
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [ALL_SCREENS]);
 
   useEffect(() => {
     if (!didMountRef.current) {
@@ -99,10 +116,11 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
   const screenDone = isDone(screen);
 
   function selectScreen(id: string) {
+    if (id === activeScreenId) return;
     setActiveScreenId(id);
     const url = new URL(window.location.href);
     url.searchParams.set("screen", id);
-    window.history.replaceState({}, "", url.toString());
+    window.history.pushState(null, "", url.toString());
   }
 
   async function copy(key: string, text: string) {
@@ -658,28 +676,27 @@ function ShiftsLadder({ section }: { section: GuidedSection }) {
   const liveUnitIds = new Set(section.liveUnits.map((u) => u.id));
   return (
     <figure className="mt-5">
-      <ol className="space-y-2">
-        {[...section.shifts].reverse().map((shift) => {
+      <ol className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+        {section.shifts.map((shift) => {
           const live = liveUnitIds.has(shift.unitId);
           return (
             <li
               key={shift.number}
-              className="grid gap-x-4 gap-y-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 sm:grid-cols-[9.5rem_1fr_auto] sm:items-center"
-              style={{ marginLeft: `${(shift.number - 1) * 0.75}rem` }}
+              className="grid gap-x-5 gap-y-1.5 border-t border-[var(--border-subtle)] px-4 py-3.5 first:border-t-0 md:grid-cols-[13.5rem_minmax(0,1fr)_10.5rem] md:items-center"
             >
-              <p className="text-sm font-semibold text-[var(--ink-primary)]">
-                <span className="mr-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs text-white">
+              <p className="flex items-center gap-2.5 text-sm font-semibold text-[var(--ink-primary)]">
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs text-white">
                   {shift.number}
                 </span>
-                {shift.name}
+                <span>{shift.name}</span>
               </p>
-              <p className="text-sm text-[var(--ink-secondary)]">
-                From <em>{shift.from.toLowerCase()}</em> to{" "}
+              <p className="text-sm leading-snug text-[var(--ink-secondary)] max-md:pl-[2.125rem]">
+                From <em className="pr-0.5">{shift.from.toLowerCase()}</em> to{" "}
                 <strong className="font-semibold text-[var(--ink-primary)]">
                   {shift.to.toLowerCase()}
                 </strong>
               </p>
-              <p className="text-xs font-semibold text-[var(--ink-muted)]">
+              <p className="text-xs font-semibold text-[var(--ink-muted)] max-md:pl-[2.125rem] md:text-right">
                 You are the {shift.role.toLowerCase()}
                 {!live && " · coming next"}
               </p>
@@ -688,8 +705,7 @@ function ShiftsLadder({ section }: { section: GuidedSection }) {
         })}
       </ol>
       <figcaption className="mt-2 text-xs text-[var(--ink-muted)]">
-        Read from the bottom up. Each shift hands over more of the work and
-        asks more of your judgment.
+        Each shift hands over more of the work and asks more of your judgment.
       </figcaption>
     </figure>
   );

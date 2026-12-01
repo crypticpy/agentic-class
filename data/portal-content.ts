@@ -478,7 +478,7 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   {
     term: "Worktree",
     plainEnglish: "A Separate Copy to Work In",
-    example: "A second copy of a project folder, managed by Git, so that two agents can work at the same time without overwriting each other. The copies are combined afterwards."
+    example: "A second copy of a project folder, managed by Git, so that two agents can work at the same time without overwriting each other. The copies are combined afterward."
   },
   {
     term: "Multi-Agent Workspace",

@@ -107,11 +107,11 @@
           "kind": "concept",
           "visual": "shifts",
           "minutes": 10,
-          "leaveWith": "A clear picture of the five shifts, and an honest note of which one you are on today.",
+          "leaveWith": "A clear picture of the five shifts, and a note of which one you are on today.",
           "idea": [
-            "By now you can ask AI for a job aid, a dashboard or a small app, one task at a time. That is real skill. It is also where most workplace training stops.",
+            "By now you can ask AI for a job aid, a dashboard or a small app, one task at a time. That is a useful skill, and it is where most workplace training stops.",
             "The next step is to change what you hand over. You move from asking for one answer, to handing over a whole assignment, to running a small team of AI helpers that prepares work for you. We call these the five shifts.",
-            "Your role changes at each shift. You begin as the person doing the work with some help. You end as the person who sets direction, checks quality and makes the decisions. The checking never goes away. It becomes most of the job.",
+            "Your role changes at each shift. You begin as the person doing the work with some help. You end as the person who sets direction, checks quality and makes the decisions. You keep checking at every shift, and it becomes most of the job.",
             "You do not need new software to start. The first three shifts work in the AI tool you already use. Where a later step needs a feature your account does not have, each screen gives you a way to do it by hand."
           ],
           "brief": {
@@ -126,7 +126,7 @@
               "Did you pick the highest shift you do every week, not the highest you tried once?"
             ],
             "hints": [
-              "If you mostly ask one question and get one answer, you are before Shift 1. That is the normal starting point.",
+              "If you mostly ask one question and get one answer, you are before Shift 1. Most people start there.",
               "If you already chain saved checklists, you are on Shift 2.",
               "Most people who finished the course start between Shift 1 and Shift 2."
             ]
@@ -134,7 +134,7 @@
           "coachGoal": "work out which of the five shifts (analyst, assembly line, consulting engagement, standing team, fleet) I am on today",
           "coachFocus": "Ask me for one real example of how I used AI at work this month, then help me see which shift it shows. Do not flatter me.",
           "check": {
-            "title": "Be honest about the starting point",
+            "title": "Check your starting point",
             "steps": [
               "Look at your last five AI chats. How many were one question and one answer?",
               "Ask yourself: did I check the result, or did I trust it because it sounded right?"
@@ -149,11 +149,11 @@
           "fallback": "",
           "buildsOn": [
             {
-              "label": "Screen 1.2: Chat vs. Workflow vs. Agent",
+              "label": "Course 1.2: Chat vs. Workflow vs. Agent",
               "href": "/learn?part=1&screen=a-1-agents-explained"
             },
             {
-              "label": "Screen 3.1: Building Blocks & The Trust Ladder",
+              "label": "Course 3.1: Building Blocks & The Trust Ladder",
               "href": "/learn?part=3&screen=building-blocks"
             }
           ],
@@ -174,7 +174,7 @@
           "leaveWith": "Your week sorted into four groups, and three pieces of work you will hand off during this section.",
           "idea": [
             "Before you hand work to AI, you need to know what your work is. Most of us cannot list what we did last week without looking at a calendar.",
-            "A workload audit is a plain list of what you do, how often, and how long it takes. You then sort each item with the \"Who Decides?\" test from Screen 1.2. Who decides the steps? Who decides whether the result is right?",
+            "A workload audit is a plain list of what you do, how often, and how long it takes. You then sort each item with the \"Who Decides?\" test from Course Screen 1.2. Who decides the steps? Who decides whether the result is right?",
             "Each item lands in one of four groups. Keep: it needs your judgment or your relationships. Saved Checklist: the same steps every time. Agent, with review: the steps change, and you can check the result in a few minutes. Not yet: it needs a system or data your AI tool is not allowed to touch.",
             "The three items you choose here become your own practice material for every screen that follows."
           ],
@@ -221,7 +221,7 @@
           "skillSlug": "workload-auditor",
           "buildsOn": [
             {
-              "label": "Screen 1.2: the \"Who Decides?\" test",
+              "label": "Course 1.2: the \"Who Decides?\" test",
               "href": "/learn?part=1&screen=a-1-agents-explained"
             }
           ]
@@ -247,7 +247,7 @@
           "leaveWith": "A one-page brief that tells a research assistant, human or AI, what you need and what \"done\" looks like.",
           "idea": [
             "Most AI tools now have a research mode. You hand over one question, it reads dozens of sources for several minutes, and it returns a written report with links. We call this a Long Assignment.",
-            "A long assignment is only as good as the brief behind it. Ask a loose question and you get a long, confident report about a slightly different question. The report looks finished, which makes this easy to miss.",
+            "The report you get back depends on the brief you hand over. Ask a loose question and you get a long, confident report about a slightly different question. The report looks finished, which makes this easy to miss.",
             "A good brief fits on one page. It states the question, the decision it serves, what you already believe, what is in and out of scope, which sources to trust, and what to hand back.",
             "Writing down what you already believe is the part people skip. If you leave it out, the research tends to confirm it. If you write it down as something to test, you get a fairer answer."
           ],
@@ -262,7 +262,7 @@
           "brief": {
             "goal": "Write a one-page research brief for a real question from your own work.",
             "done": [
-              "One page with all nine headings filled in.",
+              "One page with every heading from the prompt filled in.",
               "The question ends in a question mark and could be answered with evidence.",
               "Your \"already believe\" list includes the answer you are hoping for."
             ],
@@ -298,7 +298,7 @@
           "skillSlug": "research-brief-writer",
           "buildsOn": [
             {
-              "label": "Screen 3.3: Plan-Before-Build",
+              "label": "Course 3.3: Plan-Before-Build",
               "href": "/learn?part=3&screen=c-2-copilot-cowork"
             }
           ],
@@ -321,7 +321,7 @@
             "Before a formal purchase starts, someone has to find out what exists. That early look used to take days of reading vendor websites. AI can do the reading in minutes.",
             "The risk is that most of what it reads was written by vendors. A sales page is a claim, not a fact. Your job is to sort every statement into one of three groups: a fact you can check, a claim that needs proof, or sales language.",
             "Then do the arithmetic yourself. A low subscription price can hide a fee for every booking, every user or every transaction. Multiply those fees by your own volumes before comparing anything.",
-            "This scan comes before your purchasing process. It does not replace it. Ask your purchasing office how an early scan may be used, and never let it stand in for a formal comparison."
+            "This scan comes before your purchasing process and does not replace it. Ask your purchasing office how an early scan may be used, and never let it stand in for a formal comparison."
           ],
           "worked": {
             "intro": "Two made-up vendors sent Cedar Hollow a sales sheet each. This prompt sorts their claims and works out what each would really cost at 2,340 bookings a year.",
@@ -348,7 +348,7 @@
             "hints": [
               "Start with the practice files. Try your own market once the method feels familiar.",
               "Per-use fees are the usual surprise. Search each sheet for the words \"per\" and \"each\".",
-              "A blank is not a yes. If a sheet does not mention accessibility, that is a question for the vendor."
+              "Treat a blank as \"not confirmed\", never as a yes. If a sheet does not mention accessibility, that is a question for the vendor."
             ]
           },
           "coachGoal": "run a fair first scan of a market, separating vendor claims from facts",
@@ -370,7 +370,7 @@
             "long-research",
             "chat-upload"
           ],
-          "fallback": "With no research mode, upload the sales sheets you already have and run the claims check and the cost arithmetic. That is the half that matters most.",
+          "fallback": "With no research mode, upload the sales sheets you already have and run the claims check and the cost arithmetic. Those two checks are the most useful part of the scan.",
           "skillSlug": "vendor-market-scanner",
           "buildsOn": [
             {
@@ -391,10 +391,10 @@
             "\"How do other cities handle this?\" is one of the most useful questions in public service, and one of the slowest to answer. It is also a question AI research modes handle well, because the answers sit on public web pages.",
             "It is also where AI makes things up most convincingly. A city name, a dollar figure and a year can look exactly right and be wrong. The fix is a simple rule: every fact needs a link to the exact page, a short direct quote, and the date on that page.",
             "Ask for official sources first: the city's own website, council and staff reports, budgets and audits. News stories are good for finding leads and poor for facts.",
-            "Expect blanks. Cost and \"what went wrong\" are rarely published. A table with honest blanks is worth more than a full one you cannot trust. The blanks tell you who to phone."
+            "Expect blanks. Cost and \"what went wrong\" are rarely published. Leave a cell blank when nothing was published, and use the blanks as your list of cities to phone."
           ],
           "worked": {
-            "intro": "This is a real snapshot, run on November 30, 2026, of how three real cities let residents book park facilities. Open the example, then open the links and check the quotes yourself. Pages change, so you may find one that no longer matches. That is the point of the exercise.",
+            "intro": "This is a real snapshot, run on November 30, 2026, of how three real cities let residents book park facilities. Open the example, then open the links and check the quotes yourself. Pages change, so you may find one that no longer matches. Spotting that is what the exercise is for.",
             "prompt": "Research how US cities let residents reserve park shelters, community rooms and sports fields online.\n\nFind 3 cities. Use only each city's own official website or official reservation page. For each city, report:\n1. What can be reserved online.\n2. The name of the booking system, only if the page states or shows it.\n3. One rule a reader could check, such as a refund cut-off or how far ahead you must book, with a short direct quote from the page.\n4. Any date shown on the page.\n\nGive the exact link for every fact. If a fact is not on an official page, write \"not found\". Do not use memory, news stories or vendor websites. Do not report costs or problems unless an official report states them.\n\nEnd with what is common, what differs, and a list of what you could not confirm.",
             "exampleId": "peer-city-benchmark-example",
             "practiceFileIds": []
@@ -439,11 +439,11 @@
           "skillSlug": "peer-city-benchmarker",
           "buildsOn": [
             {
-              "label": "Screen 1.4: Lock AI to Official Policies",
+              "label": "Course 1.4: Lock AI to Official Policies",
               "href": "/learn?part=1&screen=a-3-notebooks-setup"
             },
             {
-              "label": "Screen 3.2: Audit Sources",
+              "label": "Course 3.2: Audit Sources",
               "href": "/learn?part=3&screen=c-1-skills-vs-mcp"
             }
           ]
@@ -511,7 +511,7 @@
           "skillSlug": "evidence-reader",
           "buildsOn": [
             {
-              "label": "Screen 1.4: Lock AI to Official Policies",
+              "label": "Course 1.4: Lock AI to Official Policies",
               "href": "/learn?part=1&screen=a-3-notebooks-setup"
             }
           ]
@@ -526,7 +526,7 @@
           "leaveWith": "A one-page briefing on what is changing and what it means for your department, with a date on every claim.",
           "idea": [
             "A trend briefing answers two questions for a busy reader: what is changing, and what does it mean for us? It is the kind of work consultants are paid for, and you can now produce a first draft yourself.",
-            "Three rules keep it honest. Date every claim, and drop anything with no date. Count the sources: one article is a mention, and it takes at least two independent sources to call something a trend. Keep what comes from your own files apart from what comes from outside.",
+            "Three rules keep it accurate. Date every claim, and drop anything with no date. Count the sources: one article is a mention, and it takes at least two independent sources to call something a trend. Keep what comes from your own files apart from what comes from outside.",
             "Your own data deserves the same care. A rising line over six months may only be the season. Before you call it a trend, ask what a full year would show.",
             "End every item with a \"so what\": one practical sentence. If you cannot write one, the item does not belong in the briefing."
           ],
@@ -606,7 +606,7 @@
           "minutes": 25,
           "leaveWith": "A map of one routine you repeat: what goes in, each step, each hand-off, and what comes out.",
           "idea": [
-            "Most real work is a string of tasks. You export something, tidy it, count it, write it up and send it. So far you have asked AI to help with one link at a time.",
+            "Most work is a string of tasks. You export something, tidy it, count it, write it up and send it. So far you have asked AI to help with one link at a time.",
             "A chain joins the links. One input goes in at the start and a finished package comes out at the end. In Part 1 this was called a Workflow: a fixed set of steps that you design once.",
             "Before you build a chain, draw it. For every step, write what goes in, what is done, and what comes out. The output of one step has to be exactly what the next step needs.",
             "Then look at each hand-off and ask how an error could slip through without anyone noticing. A duplicate row at step one becomes a wrong total at step two and a wrong sentence at step three. Each hand-off needs a check, which we call a gate."
@@ -657,7 +657,7 @@
           "skillSlug": "process-mapper",
           "buildsOn": [
             {
-              "label": "Screen 1.2: Chat vs. Workflow vs. Agent",
+              "label": "Course 1.2: Chat vs. Workflow vs. Agent",
               "href": "/learn?part=1&screen=a-1-agents-explained"
             },
             {
@@ -682,7 +682,7 @@
           "leaveWith": "A working chain you ran twice by hand, and a one-page chain card for next time.",
           "idea": [
             "You have a map. Now run it, one step at a time, stopping at every gate. Running it by hand first is how you find out whether the map is right.",
-            "Each step can be a saved checklist you already have. The data check might be the cleanup checklist you saved on Screen 2.4. The write-up might use a skill from the Starter Skills page. A chain is mostly things you have already built, joined in order.",
+            "Each step can be a saved checklist you already have. The data check might be the cleanup checklist you saved on Course Screen 2.4. The write-up might use a skill from the Starter Skills page. A chain is mostly things you have already built, joined in order.",
             "At each gate, do the check before you go on. Never pass an unchecked result forward. Five minutes at a gate is cheaper than finding the mistake in the finished note.",
             "Then run the whole chain a second time on the same input. The wording will differ and the numbers should not. If the numbers change between runs, the chain is not yet safe to reuse."
           ],
@@ -710,7 +710,7 @@
             "hints": [
               "Use made-up or scrubbed data for the first two runs.",
               "If the runs disagree, the usual cause is a vague instruction. Tighten that step and run again.",
-              "Save each step's instructions as a saved checklist so the chain card can simply name them."
+              "Save each step's instructions as a saved checklist so the chain card can name them."
             ]
           },
           "coachGoal": "run a multi-step chain by hand with a check after every step",
@@ -736,11 +736,11 @@
           "skillSlug": "workflow-chainer",
           "buildsOn": [
             {
-              "label": "Screen 2.4: Save Your Monthly Data-Cleanup Checklist",
+              "label": "Course 2.4: Save Your Monthly Data-Cleanup Checklist",
               "href": "/learn?part=2&screen=b-4-excel-skills"
             },
             {
-              "label": "Screen 3.4: Package a Reusable SKILL.md",
+              "label": "Course 3.4: Package a Reusable SKILL.md",
               "href": "/learn?part=3&screen=c-3-build-skill-md"
             }
           ],
@@ -814,11 +814,11 @@
           "skillSlug": "workflow-chainer",
           "buildsOn": [
             {
-              "label": "Screen 3.1: The Trust Ladder",
+              "label": "Course 3.1: The Trust Ladder",
               "href": "/learn?part=3&screen=building-blocks"
             },
             {
-              "label": "Screen 4.13: Automate Instead",
+              "label": "Course 4.13: Automate Instead",
               "href": "/learn?part=4&screen=d-9-automate-instead"
             }
           ]
@@ -844,10 +844,10 @@
           "minutes": 10,
           "leaveWith": "The five phases of an engagement, the role that does each one, and why keeping them apart gives better advice.",
           "idea": [
-            "When an organization hires a consulting firm, it is not buying one clever answer. It is buying a method: several people with different jobs, working through a problem in a fixed order, with someone in charge who decides what happens next.",
-            "You can run AI the same way. One role scopes the problem. One studies how things work today. One builds options. One makes a recommendation. And one, the critic, tries to knock that recommendation down.",
-            "Keeping the roles apart matters. If you ask one chat to analyze, recommend and criticize in a single reply, it tends to agree with itself. A separate critic that has not seen the reasoning finds more.",
-            "This is what Orchestration means: one lead directing several helpers. We call the lead the Project Manager. On the next three screens the Project Manager is you. On Screen 3.5 you hand that job to an agent, and see what it gets right and wrong."
+            "When an organization hires a consulting firm, it pays for a method: several people with different jobs, working through a problem in a fixed order, with someone in charge who decides what happens next.",
+            "You can run AI the same way, with one role for each job. One scopes the problem, one studies how things work today, one builds options, one makes a recommendation, and a critic tries to knock that recommendation down.",
+            "Keep the roles apart. If you ask one chat to analyze, recommend and criticize in a single reply, it tends to agree with itself. A separate critic that has not seen the reasoning finds more.",
+            "This is what Orchestration means: one lead directing several helpers. We call the lead the Project Manager, and in this engagement the Engagement Manager role does that job. On the next three screens the Project Manager is you. On Screen 3.5 you hand that job to an agent, and see what it gets right and wrong."
           ],
           "brief": {
             "goal": "Choose the problem you will run through an engagement on the next four screens.",
@@ -883,7 +883,7 @@
           "fallback": "",
           "buildsOn": [
             {
-              "label": "Screen 3.5: Polish With the 4-Role AI Council",
+              "label": "Course 3.5: Polish With the 4-Role AI Council",
               "href": "/learn?part=3&screen=c-4-claude-cowork"
             }
           ],
@@ -964,7 +964,7 @@
               "href": "/projects?recipe=process-improvement"
             },
             {
-              "label": "Screen 2.3: Catch 5 CSV Traps",
+              "label": "Course 2.3: Catch 5 CSV Traps",
               "href": "/learn?part=2&screen=b-3-excel-dashboard"
             }
           ]
@@ -978,8 +978,8 @@
           "minutes": 35,
           "leaveWith": "Three real options with costs and risks, and a recommendation stated in its first sentence.",
           "idea": [
-            "A recommendation is only as good as the options it was chosen from. Ask for three real ones. A favorite with two weak alternatives beside it is one option, not three.",
-            "One of the three must be \"change nothing\", and it must be costed honestly. Doing nothing is never free. It has a running cost, staff time, and the risk of something old failing.",
+            "A recommendation depends on the options it was chosen from, so ask for three that someone could reasonably pick. If two are weak alternatives beside a favorite, you have compared only one option.",
+            "One of the three must be \"change nothing\", and its cost must be worked out the same way as the others. Doing nothing also has a cost, so put a number on it. It has a running cost, staff time, and the risk of something old failing.",
             "Cost each option the same way: cash in year one, cash over three years, and staff time kept separate. Hours saved are not dollars saved unless a budget line changes. Mixing the two is the most common mistake in a business case.",
             "Then state the recommendation in one sentence, followed by the assumptions it depends on. A reader who disagrees with an assumption can then see what would change."
           ],
@@ -996,7 +996,7 @@
           "brief": {
             "goal": "Build three options and a recommendation for your own problem.",
             "done": [
-              "Three options in one table, costed the same way.",
+              "Three options in one table, with costs worked out the same way.",
               "\"Change nothing\" includes staff time and risk.",
               "A one-sentence recommendation and the assumptions behind it."
             ],
@@ -1011,10 +1011,10 @@
               "Check each option against the rules from your scope. One that breaks a rule is not an option."
             ]
           },
-          "coachGoal": "build three honestly costed options and a recommendation for an operational problem",
-          "coachFocus": "Test whether my 'change nothing' option is costed fairly, and whether my alternatives are real choices.",
+          "coachGoal": "build three options with fair costs and a recommendation for an operational problem",
+          "coachFocus": "Test whether my 'change nothing' option has a fair cost, and whether someone could reasonably pick each alternative.",
           "check": {
-            "title": "Is \"do nothing\" costed honestly?",
+            "title": "Does \"do nothing\" have a fair cost?",
             "steps": [
               "Check that \"change nothing\" includes staff time. In the practice files: 375 hours at $32 is $12,000, plus $3,600 cash.",
               "Redo one three-year total: $6,000 plus 3 times $7,800 is $29,400.",
@@ -1049,8 +1049,8 @@
           "leaveWith": "A critic role that attacks your recommendation, and a revised recommendation that is stronger for it.",
           "idea": [
             "A red team is a group whose only job is to find what is wrong with a plan before anyone else does. Consulting firms use one before a recommendation reaches the client. You can set one up in two minutes.",
-            "The critic needs three things to be useful. A clear role, such as a skeptical finance director. Only the recommendation, without the reasoning that led to it. And permission to be blunt.",
-            "Start the critic in a new chat. A critic in the same conversation has already read the argument and tends to go along with it. This is the simplest form of a sub-agent: a specialist with its own instructions and a narrow job.",
+            "The critic needs three things to be useful. Give it a clear role, such as a skeptical finance director. Show it only the recommendation, without the reasoning that led to it. Tell it to be blunt.",
+            "Start the critic in a new chat. A critic in the same conversation has already read the argument and tends to go along with it. A critic set up this way is the simplest form of a sub-agent: a specialist with its own instructions and a narrow job.",
             "Then judge the critic. If it changed nothing, it was too soft, and you should ask again. If it changed something, write down what. That list is your evidence that the recommendation was tested."
           ],
           "worked": {
@@ -1092,7 +1092,7 @@
           },
           "departments": {
             "public-works": "Critic: a crew supervisor who has to live with the new process. Ask what happens on a storm day.",
-            "finance": "Critic: an external auditor. Ask what could not be evidenced.",
+            "finance": "Critic: an external auditor. Ask what could not be backed by evidence.",
             "hr": "Critic: an employee representative. Ask who is disadvantaged by the change."
           },
           "capabilities": [
@@ -1102,7 +1102,7 @@
           "skillSlug": "strategy-critic",
           "buildsOn": [
             {
-              "label": "Screen 3.5: the 4-Role AI Council",
+              "label": "Course 3.5: the 4-Role AI Council",
               "href": "/learn?part=3&screen=c-4-claude-cowork"
             }
           ]
@@ -1116,9 +1116,9 @@
           "minutes": 40,
           "leaveWith": "The same engagement run by one lead agent, and a clear view of what it did well and what it skipped.",
           "idea": [
-            "On the last three screens you were the Project Manager. You carried work from one role to the next, decided when each phase was finished, and kept the critic apart. That is orchestration, done by hand.",
+            "On the last three screens you were the Project Manager. You carried work from one role to the next, decided when each phase was finished, and kept the critic apart. You were orchestrating by hand.",
             "An agent can now do that job. You give one lead agent the whole engagement. It makes a plan, hands each part to a helper, collects the results, and writes the memo. Your tool may call the helpers sub-agents.",
-            "You have done it once by hand, so you know what good looks like. That is what lets you manage an agent: you can spot what it skipped.",
+            "You have done it once by hand, so you know what good looks like and can spot what an agent skipped.",
             "Ask for two things every time: the plan before it starts, and an account of what it did when it finishes. Then compare the result with your by-hand version. Expect it to be faster, sometimes sharper, and confidently wrong in a few places."
           ],
           "worked": {
@@ -1170,11 +1170,11 @@
             "agent-mode",
             "custom-agents"
           ],
-          "fallback": "Agent mode needs a paid plan on Copilot and Claude, and a personal account on Gemini. Without it, you have already done the real work by hand on Screens 3.2 to 3.4. Read the illustration and write down what you would have caught.",
+          "fallback": "Agent mode needs a paid plan on Copilot and Claude, and a personal account on Gemini. Without it, you have already done the work by hand on Screens 3.2 to 3.4. Read the illustration and write down what you would have caught.",
           "skillSlug": "consulting-engagement-lead",
           "buildsOn": [
             {
-              "label": "Screen 3.1: The Trust Ladder",
+              "label": "Course 3.1: The Trust Ladder",
               "href": "/learn?part=3&screen=building-blocks"
             }
           ]
@@ -1201,12 +1201,12 @@
           "idea": [
             "The engagement in Unit 3 had a beginning and an end. Much of your work does not. The same kind of request comes back every week, and each time you set up the same roles again.",
             "A standing team is a set of roles you set up once and keep. Each role has a job, limits and a place in the order of work. In your tool these may be called custom agents, skills or sub-agents. We call each one a Specialist.",
-            "Design it the way you would a small human team. Give every piece of output one owner. Give every role something it may not do. Decide what a good hand-over between two roles contains.",
-            "Keep it small. Three or four roles is plenty. Each extra role is one more set of instructions to maintain and one more piece of work to review. Add a role only when you can name the work it would own."
+            "Design it the way you would a small human team. Give every piece of output one owner. Give every role something it may not do. Decide what a good handoff between two roles contains.",
+            "Keep the team small. Three or four roles is plenty. Each extra role is one more set of instructions to maintain and one more piece of work to review. Add a role only when you can name the work it would own."
           ],
           "worked": {
             "intro": "Riley needs a short update on the booking decision every two weeks. This prompt designs a four-role team for it: Researcher, Analyst, Drafter and Critic.",
-            "prompt": "Help me design a small standing team of AI helpers for work that comes back regularly.\n\nFirst ask me: what work comes back every week or month, what goes in, what must come out, who reads it, and what has gone wrong before.\n\nThen write a roster as a table: Role, Owns, May not do, Hands over to, What a good hand-over contains. Use three or four roles with plain names. No two roles may own the same output. Every role needs at least one \"may not do\".\n\nFor each role, write two or three sentences of instructions I can paste into my AI tool.\n\nI am accountable for everything the team produces. Nothing is sent to anyone until I have read it. Do not suggest connecting email, shared drives or work systems.",
+            "prompt": "Help me design a small standing team of AI helpers for work that comes back regularly.\n\nFirst ask me: what work comes back every week or month, what goes in, what must come out, who reads it, and what has gone wrong before.\n\nThen write a roster as a table: Role, Owns, May not do, Hands over to, What a good handoff contains. Use three or four roles with plain names. No two roles may own the same output. Every role needs at least one \"may not do\".\n\nFor each role, write two or three sentences of instructions I can paste into my AI tool.\n\nI am accountable for everything the team produces. Nothing is sent to anyone until I have read it. Do not suggest connecting email, shared drives or work systems.",
             "exampleId": "agent-team-example",
             "practiceFileIds": []
           },
@@ -1254,7 +1254,7 @@
               "href": "/projects?recipe=project-charter-raci"
             },
             {
-              "label": "Screen 3.5: the 4-Role AI Council",
+              "label": "Course 3.5: the 4-Role AI Council",
               "href": "/learn?part=3&screen=c-4-claude-cowork"
             }
           ],
@@ -1306,7 +1306,7 @@
             "hints": [
               "Keep instructions short. Long instructions get followed less reliably.",
               "Remove a reference file when it goes out of date. An old file treated as true is worse than none.",
-              "If your tool has no project space, keep the three items in one document and paste it at the start of each chat. That is the Restart Note from Screen 1.6."
+              "If your tool has no project space, keep the three items in one document and paste it at the start of each chat. It works like the Restart Note from Course Screen 1.6."
             ]
           },
           "coachGoal": "set up a shared project space so my team of AI helpers keeps its memory between sessions",
@@ -1331,11 +1331,11 @@
           "skillSlug": "agent-team-designer",
           "buildsOn": [
             {
-              "label": "Screen 1.3: Your Project Folder",
+              "label": "Course 1.3: Your Project Folder",
               "href": "/learn?part=1&screen=a-2-copilot-notebooks"
             },
             {
-              "label": "Screen 1.6: Save a Restart Note",
+              "label": "Course 1.6: Save a Restart Note",
               "href": "/learn?part=1&screen=a-5-free-copilot"
             }
           ],
@@ -1355,10 +1355,10 @@
           "minutes": 25,
           "leaveWith": "A ten-minute review routine: what you read in full, what you sample, and what you send back.",
           "idea": [
-            "Once a team is doing the work, your job changes. You stop being the person who produces the update and become the person who decides whether it is good enough. That is a different skill, and it is the one this unit is about.",
-            "There are two ways to get it wrong. One is to trust the work because it reads well. The other is to redo all of it yourself, which saves no time at all.",
+            "Once a team is doing the work, your job changes. You stop being the person who produces the update and become the person who decides whether it is good enough. Reviewing is a different skill from producing, and this unit teaches it.",
+            "There are two ways to get it wrong. One is to trust the work because it reads well. The other is to redo all of it yourself, which saves no time.",
             "The middle path is the one a good manager uses. Read a few things in full: the opening, every number, every recommendation, and the list of what could not be confirmed. Then sample: pick three facts at random and trace each one back to its source.",
-            "Random matters. If you only check the parts that look doubtful, you will miss the confident mistakes. Three facts chosen by chance tell you more than ten chosen by suspicion."
+            "Pick the facts at random. If you only check the parts that look doubtful, you will miss the confident mistakes. Three facts picked at random tell you more than ten that looked doubtful."
           ],
           "worked": {
             "intro": "Riley reviewed a two-week update in ten minutes. Two sampled facts were right. The third had turned a vendor's sales claim into a finding.",
@@ -1408,7 +1408,7 @@
           "skillSlug": "agent-work-reviewer",
           "buildsOn": [
             {
-              "label": "Screen 1.6: Verify Uploaded Spreadsheets",
+              "label": "Course 1.6: Verify Uploaded Spreadsheets",
               "href": "/learn?part=1&screen=a-5-free-copilot"
             }
           ],
@@ -1429,13 +1429,13 @@
           "leaveWith": "A short list of warning signs, and the habit of fixing the instructions as well as the output.",
           "idea": [
             "Your team will get things wrong. A standing team, unlike a one-off chat, can be corrected so the mistake does not come back.",
-            "When you find a mistake, ask whether you have seen it before. If it is new, fix the output. If it is the second time, the problem is in the instructions, the reference files or the hand-over between two roles.",
+            "When you find a mistake, ask whether you have seen it before. If it is new, fix the output. If it is the second time, the problem is in the instructions, the reference files or the handoff between two roles.",
             "Fix the cause in one sentence, added to the instructions of the role that made the mistake. Then write the correction in the running log with the date. Next time, check that it held and that nothing else changed.",
-            "Keep a short list of warning signs by your screen. A number with no source. A round number where your files have an exact one. Time described as money. Sales language that has drifted into a finding. A critic who agrees with everything."
+            "Keep a short list of warning signs by your screen. Watch for a number with no source, a round number where your files have an exact one, time described as money, sales language that has drifted into a finding, and a critic who agrees with everything."
           ],
           "worked": {
             "intro": "Riley found four problems in one update. Three had happened before, so three sentences went into the team's instructions. Two weeks later, all three fixes had held.",
-            "prompt": "My AI team made the mistakes below. Help me fix the cause, not only the output.\n\nFor each mistake:\n1. Say whether it looks like a one-off or a pattern, and what in the instructions, the reference files or a hand-over could have caused it.\n2. Write the fix to the output.\n3. If it is a pattern, write one sentence to add to the standing instructions of the role responsible. Keep it specific and short.\n4. Write a dated entry for the running log.\n\nThen write one message I can send to the team containing all the corrections.\n\nDo not rewrite the whole set of instructions. Change as little as possible.\n\nThe mistakes:\n[List them here]",
+            "prompt": "My AI team made the mistakes below. Help me fix the cause, not only the output.\n\nFor each mistake:\n1. Say whether it looks like a one-off or a pattern, and what in the instructions, the reference files or a handoff could have caused it.\n2. Write the fix to the output.\n3. If it is a pattern, write one sentence to add to the standing instructions of the role responsible. Keep it specific and short.\n4. Write a dated entry for the running log.\n\nThen write one message I can send to the team containing all the corrections.\n\nDo not rewrite the whole set of instructions. Change as little as possible.\n\nThe mistakes:\n[List them here]",
             "exampleId": "agent-review-example",
             "practiceFileIds": []
           },
@@ -1477,7 +1477,7 @@
           "skillSlug": "agent-work-reviewer",
           "buildsOn": [
             {
-              "label": "Screen 3.6: When Simple Beats Complex",
+              "label": "Course 3.6: When Simple Beats Complex",
               "href": "/learn?part=3&screen=c-5-effective-agents"
             }
           ]
@@ -1502,10 +1502,10 @@
           "minutes": 30,
           "leaveWith": "One standing order: a scheduled briefing built from public sources, waiting for you at the start of the day.",
           "idea": [
-            "Everything so far has started when you typed something. A scheduled task starts on its own. You ask once, and the work is prepared on a timetable. We call this a Standing Order.",
-            "The aim is that preparation is done before you sit down. It is not that you work more hours. Do not check or direct your agents outside your working hours, and do not let a schedule become a reason to.",
+            "Everything so far has started when you typed something. A scheduled task starts on its own. You ask once, and the work is prepared on a schedule. We call this a Standing Order.",
+            "The aim is to have the preparation done before you sit down, without adding to your working hours. Do not check or direct your agents outside your working hours, and do not let a schedule become a reason to.",
             "Start with public information only: published reports, other cities' web pages, grant notices, news. A scheduled task that reads only public sources needs no connection to your email, your files or any work system.",
-            "Connecting a scheduled task to a work system is a different matter. It raises real questions about records, about who can see the output, and about access when nobody is watching. Ask your IT team first, and bring them your standing order in writing. On many work accounts scheduling is not available at all, so this may be something you practice on a personal account with public information."
+            "Connecting a scheduled task to a work system is a different matter. It raises questions about records, about who can see the output, and about access when nobody is watching. Ask your IT team first, and bring them your standing order in writing. On many work accounts scheduling is not available at all, so this may be something you practice on a personal account with public information."
           ],
           "worked": {
             "intro": "Riley's Monday briefing checks three real, public city pages for changes and looks for anything new from the last seven days. The sample output is a template: we will not invent what those pages say next week.",
@@ -1553,11 +1553,11 @@
           "skillSlug": "trend-briefing-builder",
           "buildsOn": [
             {
-              "label": "Screen 4.13: Automate Instead",
+              "label": "Course 4.13: Automate Instead",
               "href": "/learn?part=4&screen=d-9-automate-instead"
             },
             {
-              "label": "Screen 1.1: Your Tool Setup & Data Safety",
+              "label": "Course 1.1: Your Tool Setup & Data Safety",
               "href": "/learn?part=1&screen=setup-safety"
             }
           ],
@@ -1578,9 +1578,9 @@
           "leaveWith": "Two or three assignments running at the same time, each with its own brief and its own boundary.",
           "idea": [
             "A research assignment can take twenty minutes. An agent working through a chain can take longer. You do not have to watch. You can start a second piece of work, and a third, and come back when they are done.",
-            "Several agents or teams working at once is what people mean by a Fleet. It sounds grand. In practice it is two or three briefs started before a meeting.",
+            "Several agents or teams working at once is what people mean by a Fleet. In practice, a fleet is two or three briefs you start before a meeting.",
             "Each assignment needs its own brief, exactly as on Screen 1.1. The new rule is about boundaries: no two assignments get the same job. If two of them touch the same subject, write down where one stops and the other starts.",
-            "Decide in advance what an assignment should do when it is unsure. Some should stop and ask. Others should leave a blank, list the question and carry on. An assignment that stops to ask while you are in a meeting has simply stopped."
+            "Decide in advance what an assignment should do when it is unsure. Some should stop and ask. Others should leave a blank, list the question and carry on. If an assignment stops to ask while you are in a meeting, it waits until you are back."
           ],
           "worked": {
             "intro": "Riley started three assignments before a morning of meetings: more peer-city research, the complaint chain, and a demo question sheet. Section 1 of the example shows the three briefs and the boundary between them.",
@@ -1632,7 +1632,7 @@
           "skillSlug": "research-brief-writer",
           "buildsOn": [
             {
-              "label": "Screen 3.6: Right-Size Your Setup",
+              "label": "Course 3.6: Right-Size Your Setup",
               "href": "/learn?part=3&screen=c-5-effective-agents"
             }
           ]
@@ -1672,7 +1672,7 @@
             "hints": [
               "Your tool may already list tasks by status, such as \"Needs your input\" and \"Complete\". Use that list as your desk.",
               "If it does not, keep a short note: what you started, when, and what it should return.",
-              "Clear the desk at a set time, such as the start of the day and after lunch. Not all day."
+              "Clear the desk at a set time, such as the start of the day and after lunch. Do not keep checking it all day."
             ]
           },
           "coachGoal": "sort and review several pieces of finished AI work in the right order",
@@ -1693,11 +1693,11 @@
           "capabilities": [
             "parallel-tasks"
           ],
-          "fallback": "If your tool has no task list, keep a five-line note of what you started and what each should return. Tick each off as you read it.",
+          "fallback": "If your tool has no task list, keep a five-line note of what you started and what each should return. Check each off as you read it.",
           "skillSlug": "agent-work-reviewer",
           "buildsOn": [
             {
-              "label": "Screen 3.1: The Trust Ladder",
+              "label": "Course 3.1: The Trust Ladder",
               "href": "/learn?part=3&screen=building-blocks"
             }
           ],
@@ -1715,12 +1715,12 @@
           "title": "Right-Size the Fleet",
           "kind": "pattern",
           "minutes": 25,
-          "leaveWith": "A rule for when to add an agent, when to remove one, and an honest count of what yours cost you.",
+          "leaveWith": "A rule for when to add an agent, when to remove one, and a count of what yours cost you.",
           "idea": [
-            "It is easy to keep adding. A briefing here, a watcher there, another role on the team. Each one seems free. None of them is.",
+            "It is easy to keep adding. You add a briefing, a watcher or another role because each one seems free. Each one has a cost.",
             "Every standing piece of work costs three things. It uses your plan's allowance, and on some tools it is billed by use. It takes your attention, because you have to read what it produces. And it carries risk, because it is one more thing running that could be wrong.",
             "Once a month, list everything that runs for you. For each one, ask what it saved or caught last month. If you cannot name something, remove it. You can always start it again.",
-            "The goal was never the largest possible fleet. It is the smallest set of helpers that takes real work off your desk and that you can still check properly. For many people that is one chain, one small team and one briefing."
+            "Aim for the smallest set of helpers that takes work off your desk and that you still have time to check. For many people that is one chain, one small team and one briefing."
           ],
           "worked": {
             "intro": "After a month, Riley listed four standing pieces of work. Three had earned their place. One had produced nothing useful in four weeks and was removed. Sections 4 and 5 of the example show the review and what it all cost.",
@@ -1737,7 +1737,7 @@
             ],
             "checkpoints": [
               "Did you give a real example for each \"keep\"?",
-              "Did you count your review time honestly?",
+              "Did you count all of your review time?",
               "Did you remove at least one thing, or can you say why not?"
             ],
             "hints": [
@@ -1766,7 +1766,7 @@
           "skillSlug": "workload-auditor",
           "buildsOn": [
             {
-              "label": "Screen 3.6: Right-Size Your Setup",
+              "label": "Course 3.6: Right-Size Your Setup",
               "href": "/learn?part=3&screen=c-5-effective-agents"
             }
           ]
@@ -1792,7 +1792,7 @@
           "leaveWith": "One page you can keep at your desk and show your supervisor: what AI does for you, what you still do, and how you check it.",
           "idea": [
             "You started this section with three pieces of work to hand off. Since then you have written research briefs, checked citations, built a chain, run a full engagement with a critic, set up a team with a memory, and put work on a schedule.",
-            "An operating plan puts that on one page. It lists the work you hand off, your team, your standing orders, how you review, and the lines you will not cross.",
+            "An operating plan puts that on one page. It lists the work you hand off, your team, your standing orders, how you review, your safety gates, your limits, and what you want to learn next.",
             "Writing it down turns a set of experiments into a way of working, and gives you something to show your supervisor or IT team. It also makes clear that you are still the one accountable.",
             "This page is also your starting point for what comes next. When you are ready for bigger projects in tools such as Claude Code, Codex or Antigravity, on your own computer, the same plan applies: clear briefs, small teams, gates, and a human read before anything leaves."
           ],
@@ -1816,7 +1816,7 @@
             ],
             "hints": [
               "Go back to your workload audit from Screen 0.2 and see what changed.",
-              "Leave a section short or empty if you have not got there yet. An honest plan is more useful than a full one.",
+              "Leave a section short or empty if you are not there yet. A short plan that is accurate is more useful than a full one.",
               "Date the page. You will revise it."
             ]
           },

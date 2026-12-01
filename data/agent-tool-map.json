@@ -190,7 +190,7 @@
         },
         "antigravity": {
           "name": "Undo on an earlier turn",
-          "how": "Choose Undo on an earlier message and tick Revert file changes.",
+          "how": "Choose Undo on an earlier message and check the Revert file changes box.",
           "sourceUrl": "https://antigravity.google/docs/review-changes/",
           "verified": false,
           "caveat": "We could not confirm this on an official App page. In the review pane, Discard unstaged changes is instant and also deletes new files."

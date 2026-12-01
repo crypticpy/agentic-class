@@ -37,11 +37,18 @@ export function FieldGuideClient() {
   const [copied, setCopied] = useState(false);
   const didMountRef = useRef(false);
 
+  // Open the page named in the link, and follow the browser's Back and Forward buttons.
   useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("topic");
-    if (wanted && GUIDE_ENTRIES.some((e) => e.id === wanted)) {
-      setActiveId(wanted);
+    function readAddress() {
+      const wanted = new URLSearchParams(window.location.search).get("topic");
+      setActiveId(
+        wanted && GUIDE_ENTRIES.some((e) => e.id === wanted) ? wanted : null
+      );
+      setCopied(false);
     }
+    readAddress();
+    window.addEventListener("popstate", readAddress);
+    return () => window.removeEventListener("popstate", readAddress);
   }, []);
 
   useEffect(() => {
@@ -53,12 +60,13 @@ export function FieldGuideClient() {
   }, [activeId]);
 
   function open(id: string | null) {
+    if (id === activeId) return;
     setActiveId(id);
     setCopied(false);
     const url = new URL(window.location.href);
     if (id) url.searchParams.set("topic", id);
     else url.searchParams.delete("topic");
-    window.history.replaceState({}, "", url.toString());
+    window.history.pushState(null, "", url.toString());
   }
 
   const isRead = (id: string) =>

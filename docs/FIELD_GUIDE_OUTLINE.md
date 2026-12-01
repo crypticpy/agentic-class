@@ -1,6 +1,6 @@
 # The Field Guide
 
-Status: first version started on 2026-11-30, 13 pages. No images or videos yet; image prompts are written.
+Status: first version started on 2026-11-30, 16 pages. No images or videos yet; image prompts are written.
 
 ## 1. What it is
 
@@ -29,6 +29,7 @@ There are no numbered steps, no "Now your job" and no practice files. Do not add
 | Learning with AI | Use AI as Your Teacher | Teach-me prompt = A patient tutor |
 | The Ideas | What Makes Something an Agent | Agent = A helper that keeps going until the job is done |
 | The Ideas | Context: What the Agent Knows Right Now | Context window = Desk space |
+| The Ideas | Connectors and MCP | Connector = App Keycard |
 | The Ideas | Sub-Agents | Sub-agent = Specialist Helper |
 | The Ideas | Orchestration | Orchestrator = Project Manager |
 | The Ideas | Fleets | Agent fleet = Several Teams at Once |
@@ -37,8 +38,10 @@ There are no numbered steps, no "Now your job" and no practice files. Do not add
 | The Tools | Control Rooms for Many Agents | Multi-agent workspace = A control room |
 | The Tools | Agents You Run Yourself | Agent harness = The body you put a model into |
 | The Tools | Bots: Agents That Live in Your Team's Tools | Bot = An agent you message like a colleague |
+| Judgment | Is It Good Enough? | Evaluation = A test you write first |
 | Judgment | Before Any of This Touches Real Work | Governance = Who is allowed to do what |
-| Judgment | Keeping Up Without Burning Out | A small routine, not a second job |
+| Judgment | Projects to Try Next | Practice project = Small, checkable, safe to share |
+| Judgment | Keeping Up Without Burning Out | A small monthly routine |
 
 ## 4. Rules for tool pages
 
@@ -75,5 +78,5 @@ The research passes read pages through a summarising tool. The site paraphrases 
 ## 6. Not yet done
 
 - **Images and videos.** The user's plan for this stage leans on infographics and video. None exist. Prompts for a hero and one image per page are in `docs/IMAGE_PROMPTS.md` (numbers 16 to 29). No videos are planned in writing yet.
-- **Pages still to consider:** connectors and MCP, evaluating whether an agent is good enough, a glossary page, and a page of example projects.
+- **Pages still to consider:** a glossary page. (Connectors and MCP, Is It Good Enough? and Projects to Try Next were added in the second pass.)
 - **The teach-me prompts have not been run** in Copilot, ChatGPT, Claude or Gemini.

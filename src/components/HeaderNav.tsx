@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -36,6 +37,16 @@ export function HeaderNav({
   totalLessonsCount = 0,
 }: HeaderNavProps) {
   const pathname = usePathname();
+  const mobileNavRef = useRef<HTMLElement>(null);
+
+  // On a phone the route strip scrolls sideways, so bring the current page into view.
+  useEffect(() => {
+    const nav = mobileNavRef.current;
+    const current = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !current) return;
+    nav.scrollLeft =
+      current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
@@ -112,8 +123,9 @@ export function HeaderNav({
 
       {/* Compact mobile route strip with strong active contrast */}
       <nav
+        ref={mobileNavRef}
         aria-label="Mobile navigation"
-        className="flex gap-1.5 overflow-x-auto border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/75 px-4 py-2 text-xs font-medium xl:hidden"
+        className="relative flex gap-1.5 overflow-x-auto border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/75 px-4 py-2 text-xs font-medium xl:hidden"
       >
         {NAV_LINKS.map((link) => {
           const active =

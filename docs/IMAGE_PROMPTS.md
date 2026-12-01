@@ -65,13 +65,13 @@ handbook. Solid warm cream background (#F5F0E4) with a very faint paper grain.
 Flat shapes only: no gradients, no 3D, no glossy effects, no drop shadows beyond
 a faint soft one, no photographs.
 
-Colours, and only these: deep teal (#2F6466), terracotta (#B5502F), ochre gold
+Colors, and only these: deep teal (#2F6466), terracotta (#B5502F), ochre gold
 (#C99A3B), soft sage teal (#4A9087), charcoal (#262626) for text, and off-white
 (#FBF8F1) for the inside of boxes.
 
-Shapes: rounded rectangles with a thick coloured outline (about 5 px) and an
+Shapes: rounded rectangles with a thick colored outline (about 5 px) and an
 off-white fill. Thick, simple arrows with rounded corners. Simple flat icons in
-the same colours.
+the same colors.
 
 Type: a bold condensed sans-serif in capitals for the headline and for box
 titles, in charcoal. A clean regular sans-serif for the smaller lines. Text must
@@ -118,7 +118,7 @@ cream desk surface. No text anywhere.
 ```
 A staircase of five wide steps rising from bottom left to top right. Each step
 is a rounded box with a number, a title in bold capitals and one smaller line.
-A small flat figure icon with no face stands on the top step. Step colours from
+A small flat figure icon with no face stands on the top step. Step colors from
 bottom to top: teal, ochre, terracotta, sage, teal.
 
 Text on the image, exactly:
@@ -208,7 +208,7 @@ Bottom bar: Rule: The Critic's job is to knock it down. You decide what survives
 In the centre, a large rounded box drawn as an open folder holding three stacked
 labelled strips. Around it, four smaller rounded boxes at the corners, each
 joined to the folder by a short arrow. Above the folder, a teal circle. Corner
-box colours: teal, ochre, sage, terracotta.
+box colors: teal, ochre, sage, terracotta.
 
 Text on the image, exactly:
 Headline: A TEAM THAT STAYS AND REMEMBERS
@@ -581,7 +581,7 @@ Bottom bar: Truth: Your attention does not grow when you add agents.
 ```
 Six rounded boxes rising left to right like shallow steps. The first box is the
 largest and brightest, in teal; each later box is slightly smaller and the
-colours move through sage and ochre to terracotta. Beneath the steps, one long
+colors move through sage and ochre to terracotta. Beneath the steps, one long
 thin wedge shape widens from left to right. A large arrow labelled at its tail
 points at the first box.
 
@@ -656,7 +656,7 @@ An open cardboard box in the centre, drawn flat, with a rounded machine shape
 inside it. The machine has one clearly empty socket on its side. To the right
 of the box, a separate rounded cube with a plug, drawn with a dashed outline
 and an arrow pointing toward the empty socket. To the left, a small house icon
-with a folder inside it. Below the box, a spanner icon. Colours: box in ochre,
+with a folder inside it. Below the box, a spanner icon. Colors: box in ochre,
 machine in teal, dashed cube in terracotta, house in sage.
 
 Text on the image, exactly:
@@ -683,7 +683,7 @@ down from the badge to the four boxes.
 
 Text on the image, exactly:
 Headline: AGENTS IN YOUR TEAM'S TOOLS
-Subtitle: You message it like a colleague. It acts for the organisation.
+Subtitle: You message it like a colleague. It acts for the organization.
 Badge: AN ADMINISTRATOR DECIDES WHAT IT CAN READ AND DO
 Box 1: IN TEAM CHAT / Call it by name in a channel
 Box 2: IN THE CLOUD / Runs while your laptop is closed
@@ -744,6 +744,6 @@ Bottom bar: Ignore anyone who says you are already behind.
 
 - Every word matches the list. No extra words, labels or numbers.
 - No brand names, logos or faces.
-- Colours are from the house palette only.
+- Colors are from the house palette only.
 - Text is readable when the image is shown 640 pixels wide, which is roughly its size on a phone.
 - The picture agrees with the screen it sits on. If a screen's wording changes later, the image has to be remade.

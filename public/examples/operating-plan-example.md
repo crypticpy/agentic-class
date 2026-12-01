@@ -20,7 +20,7 @@ skill: workload-auditor
 | --- | --- | --- |
 | Researcher | Facts from outside | State a fact without a link, a quote and a date |
 | Analyst | Numbers from my files | Count before checking for duplicates. Describe hours as money |
-| Drafter | The one-page update | Add anything that is not in a hand-over |
+| Drafter | The one-page update | Add anything that is not in a handoff |
 | Critic | A ranked list of objections | See the reasoning first, or repeat a settled objection |
 
 The team shares one project space: standing instructions, five reference files and a running log.

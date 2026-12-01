@@ -82,7 +82,7 @@ The bridge from chat tools to agent tools that work in a folder on the learner's
 The theory-first stage after Build Bigger Projects. The plan and the checked tool facts are in `docs/FIELD_GUIDE_OUTLINE.md`.
 
 - **Route and data.** `/field-guide` is the index; `/field-guide?topic=<id>` opens a page. Content lives in `data/field-guide.json`; helpers are in `data/field-guide.ts`; the page is `src/components/FieldGuideClient.tsx`.
-- **What is live.** 13 pages in four chapters: Learning with AI, The Ideas, The Tools and Judgment.
+- **What is live.** 16 pages in four chapters: Learning with AI, The Ideas, The Tools and Judgment.
 - **It explains and does not instruct.** No numbered steps, no briefs, no practice files. Every page ends with a "teach me" prompt built by `buildTeachPrompt`.
 - **Tool pages are about a kind of tool.** Products appear only under "Tools you will hear named", each with an official link and a `verified` flag, under a line saying that naming is not recommending.
 - **Progress** is stored in `completedAppSteps` under `guide:<entryId>`.

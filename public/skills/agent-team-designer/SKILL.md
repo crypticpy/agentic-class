@@ -24,7 +24,7 @@ Design a small team of AI helpers that can do the same kind of work week after w
 Ask: what work comes back every week or month, what goes in, what must come out, and who reads it. Ask what has gone wrong before.
 
 ## Step 2: Write the Roster
-| Role | Owns | May not do | Hands over to | What a good hand-over contains |
+| Role | Owns | May not do | Hands over to | What a good handoff contains |
 Typical roles: Researcher, Analyst, Drafter, Critic. Use plain names. Give each role two or three sentences of instructions the user can paste into their tool.
 
 ## Step 3: Give the Team a Memory
