@@ -119,7 +119,7 @@
             "done": [
               "Your current level named, with one real example from your desk",
               "Your target next level named, with one reason why it fits",
-              "One piece of work you want to bring through the next unit"
+              "One piece of work you want to bring into Level 1"
             ],
             "checkpoints": [
               "Is your example something you really did, not something you could do?",
@@ -389,8 +389,7 @@
           "leaveWith": "A comparison of how three to five peer organizations handle the same problem, with a link, a quote and a date for every fact.",
           "idea": [
             "\"How do similar organizations handle this?\" is one of the most useful questions at work. It is also one of the easiest places for AI to answer from memory, mix two organizations together, or cite a five-year-old article as if it were current policy.",
-            "The fix is a simple comparison table where every cell carries proof. An organization name, a dollar figure, and a year are not enough on their own. You want a working link to the exact page, a short direct quote from it, and the date on that page.",
-            "An empty cell marked \"not found\" is far better than a guessed answer. When two of your five peer organizations do not publish a fee or rule online, that blank becomes your list of organizations to call.",
+            "Public sources rarely publish real costs or what went wrong. A peer scan gives you a shortlist of comparable organizations to call or email and the exact questions to ask. It does not replace a direct conversation.",
             "Expect blanks. Cost and \"what went wrong\" are rarely published. Leave a cell blank when nothing was published, and use the blanks as your list of cities to phone."
           ],
           "worked": {
@@ -414,7 +413,7 @@
             "hints": [
               "Choose things that can be quoted or counted, such as a deadline, a fee or a rule.",
               "If the AI gives a fact with no link, ask for the link. If it cannot give one, delete the fact.",
-              "Before this goes in a memo, phone or email one of the cities to confirm."
+              "If you have time, call or email one of the organizations to confirm."
             ]
           },
           "coachGoal": "compare how three to five peer organizations handle a service or rule, with verifiable links",
@@ -572,7 +571,7 @@
           "departments": {
             "public-works": "What is changing in how cities handle service requests, and what would it mean for our crews?",
             "finance": "What is changing in how local governments collect payments or report spending, and what would it mean for our counter staff?",
-            "hr": "What is changing in hiring in your industry and retention, and what would it mean for our next recruitment?"
+            "hr": "What is changing in hiring and retention in your industry, and what would it mean for our next recruitment?"
           },
           "capabilities": [
             "long-research",
@@ -872,7 +871,7 @@
             "title": "Is it a decision or a task?",
             "steps": [
               "Finish this sentence: \"Someone must decide whether to...\"",
-              "If you cannot finish it, the problem is a task. Choose another, or take it back to Unit 1."
+              "If you cannot finish it, the problem is a task. Choose another, or take it back to Level 1."
             ]
           },
           "departments": {
@@ -1224,7 +1223,7 @@
               "Is there a critic, and is it kept apart from the drafter?"
             ],
             "hints": [
-              "Start from the roles you used in Unit 3. Most teams need a researcher or analyst, a drafter and a critic.",
+              "Start from the roles you used in Level 3. Most teams need a researcher or analyst, a drafter and a critic.",
               "Write \"may not do\" from mistakes you have already seen.",
               "If your tool has no custom helpers, save each role's instructions as a saved checklist."
             ]
@@ -1356,7 +1355,7 @@
           "minutes": 25,
           "leaveWith": "A ten-minute review routine: what you read in full, what you sample, and what you send back.",
           "idea": [
-            "Once a team is doing the work, your job changes. You stop being the person who produces the update and become the person who decides whether it is good enough. Reviewing is a different skill from producing, and this unit teaches it.",
+            "Once a team is doing the work, your job changes. You stop being the person who produces the update and become the person who decides whether it is good enough. Reviewing is a different skill from producing, and this screen teaches it.",
             "There are two ways to get it wrong. One is to trust the work because it reads well. The other is to redo all of it yourself, which saves no time.",
             "The middle path is the one a good manager uses. Read a few things in full: the opening, every number, every recommendation, and the list of what could not be confirmed. Then sample: pick three facts at random and trace each one back to its source.",
             "Pick the facts at random. If you only check the parts that look doubtful, you will miss the confident mistakes. Three facts picked at random tell you more than ten that looked doubtful."
@@ -1501,7 +1500,7 @@
           "title": "Work That Is Ready When You Arrive",
           "kind": "pattern",
           "minutes": 30,
-          "leaveWith": "One standing order: a scheduled briefing built from public sources, waiting for you at the start of the day.",
+          "leaveWith": "One scheduled briefing (standing order) built from public sources, waiting for you at the start of the day.",
           "idea": [
             "Everything so far has started when you typed something. A scheduled task starts on its own. You ask once, and the work is prepared on a schedule. We call this a Standing Order.",
             "The aim is to have the preparation done before you sit down, without adding to your working hours. Do not check or direct your agents outside your working hours, and do not let a schedule become a reason to.",
@@ -1753,7 +1752,7 @@
             "title": "Did each one save real time last month?",
             "steps": [
               "Beside each standing piece of work, write one thing it saved or caught last month.",
-              "Add up your weekly review time. In the worked example it is about 45 minutes.",
+              "Add up your weekly review time. In the worked example it is about 18 minutes a week on average (dropping to 13 minutes after removing the unused watch, and up to 42 minutes in a peak week).",
               "Remove anything with a blank beside it."
             ]
           },
@@ -1793,7 +1792,7 @@
           "leaveWith": "One page you can keep at your desk and show your supervisor: what AI does for you, what you still do, and how you check it.",
           "idea": [
             "You started this section with three pieces of work to hand off. Since then you have grown across all five levels: acting as the Client on research briefs, the Designer of chained checklists, the Orchestrator of specialist phases, the Manager of a standing team, and the Director overseeing scheduled and parallel work.",
-            "An operating plan puts that on one page. It lists the work you hand off, your team, your standing orders, how you review, your safety gates, your limits, and what you want to learn next.",
+            "An operating plan puts that on one page. It lists the work you hand off, your team, your scheduled briefings (standing orders), how you review, your safety gates, your limits, and what you want to learn next.",
             "Writing it down turns a set of experiments into a way of working, and gives you something to show your supervisor or IT team. It also makes clear that you are still the one accountable.",
             "This page is also your launchpad for what comes next. When you are ready to take these Orchestrator, Manager, and Director habits into folder-based workbenches or multi-model builders such as Claude Code, Codex, Antigravity, Replit, or Lovable, the same operating plan applies: clear briefs, small teams, clear gates, and a human review before anything leaves."
           ],

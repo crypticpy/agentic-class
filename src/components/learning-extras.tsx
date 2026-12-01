@@ -120,7 +120,7 @@ export function ExamplePanel({ example }: { example: WorkedExample }) {
           <span>Download</span>
         </a>
       </div>
-      <div className="mt-2.5 max-h-96 overflow-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+      <div className="mt-2.5 max-h-96 overflow-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 print:max-h-none print:overflow-visible">
         <SimpleMarkdown markdown={example.bodyMarkdown} />
       </div>
     </div>

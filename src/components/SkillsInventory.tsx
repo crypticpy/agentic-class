@@ -73,7 +73,7 @@ export function SkillsInventory({
   selectedTierId,
   focusedSkillSlug,
 }: SkillsInventoryProps) {
-  const [filter, setFilter] = useState<FilterKey>("deliverable");
+  const [filter, setFilter] = useState<FilterKey>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [previewSlug, setPreviewSlug] = useState<string | null>(null);
@@ -115,7 +115,8 @@ export function SkillsInventory({
   const visibleSkills = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return skills.filter((s) => {
-      if (filter !== "all" && s.category !== filter) return false;
+      // When searching, search across all skills so nothing is silently hidden by an active tab
+      if (!q && filter !== "all" && s.category !== filter) return false;
       if (!q) return true;
       const pairedRecipe = recipeBySkillSlug.get(s.slug);
       const pairedCategory = pairedRecipe
@@ -193,11 +194,11 @@ export function SkillsInventory({
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
               Toolkit · Starter Skills
             </p>
-            <h2 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+            <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
               {skills.length} Copy-Paste Prompts &amp; Downloadable{" "}
               <span className="font-mono text-2xl sm:text-3xl">SKILL.md</span>{" "}
               Bundles
-            </h2>
+            </h1>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
               {prefersDownload ? (
                 <>
@@ -604,7 +605,10 @@ export function SkillsInventory({
                       )}
                     </div>
                     <span className="text-xs font-medium text-[var(--ink-muted)]">
-                      Saved Checklist · {skill.lineCount} lines
+                      <code className="font-mono text-[11px] text-[var(--ink-secondary)]">
+                        {skill.slug}
+                      </code>{" "}
+                      · {skill.lineCount} lines
                     </span>
                   </div>
 

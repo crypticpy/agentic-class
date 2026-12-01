@@ -28,7 +28,7 @@ The team shares one project space: standing instructions, five reference files a
 ## 3. My standing orders
 | When | What | Sources |
 | --- | --- | --- |
-| Monday, 7:00 am | Booking watch briefing | Three public city pages and public news from the last 7 days |
+| Monday, 7:00 AM | Booking watch briefing | Three public city pages and public news from the last 7 days |
 
 ## 4. My review routine
 - Read in full: the first paragraph, every number, the "could not confirm" list.

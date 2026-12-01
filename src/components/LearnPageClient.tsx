@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import { COURSE_LESSON_TOTAL,
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  COURSE_LESSON_TOTAL,
   COURSE_PARTS,
+  isCourseScreenDone,
   resolveCourseScreen,
   type CourseScreenDef,
 } from "@data/course-outline";
@@ -21,9 +23,13 @@ interface LearnPageClientProps {
 
 export function LearnPageClient({ data }: LearnPageClientProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const searchKey = searchParams.toString();
   const [activeScreenId, setActiveScreenId] = useState<string>(
     COURSE_PARTS[0].screens[0].id
   );
+  const [courseResetKey, setCourseResetKey] = useState(0);
+  const didInitRef = useRef(false);
 
   const {
     state,
@@ -60,9 +66,10 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
   const totalLessons = COURSE_LESSON_TOTAL;
 
   // Resolve URL query params (?part=, ?screen=, legacy ?path=, ?lesson=, #lesson-...)
+  // Also re-runs whenever Next.js searchParams change (e.g., clicking "The Course" in nav or breadcrumb)
   useEffect(() => {
     if (!hydrated) return;
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(searchKey);
     const hash = decodeURIComponent(window.location.hash.slice(1));
     const hasExplicitTarget = Boolean(
       params.get("part") ||
@@ -72,7 +79,10 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
         hash.startsWith("lesson-")
     );
 
+    setCourseResetKey((n) => n + 1);
+
     if (hasExplicitTarget) {
+      didInitRef.current = true;
       const resolved = resolveCourseScreen({
         part: params.get("part"),
         screen: params.get("screen"),
@@ -90,14 +100,21 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
     const savedPart = COURSE_PARTS.find(
       (p) => p.legacyPathId === state.activePathId
     );
-    if (savedPart && state.completedLessonIds.length > 0) {
-      const firstUnfinished = savedPart.screens.find((s) =>
-        s.lessonId ? !state.completedLessonIds.includes(s.lessonId) : false
+    if (
+      savedPart &&
+      (state.completedLessonIds.length > 0 || state.completedAppSteps.length > 0)
+    ) {
+      const firstUnfinished = savedPart.screens.find(
+        (s) =>
+          !isCourseScreenDone(s, state.completedLessonIds, state.completedAppSteps)
       );
       setActiveScreenId((firstUnfinished ?? savedPart.screens[0]).id);
+    } else if (didInitRef.current) {
+      setActiveScreenId(COURSE_PARTS[0].screens[0].id);
     }
+    didInitRef.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hydrated]);
+  }, [hydrated, searchKey]);
 
   function handleSelectScreen(screen: CourseScreenDef) {
     setActiveScreenId(screen.id);
@@ -190,6 +207,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
           practiceFiles={data.practiceFiles}
           examples={data.examples}
           activeScreenId={activeScreen.id}
+          courseResetKey={courseResetKey}
           selectedTierId={state.selectedTierId}
           platform={state.platform}
           completedLessonIds={state.completedLessonIds}

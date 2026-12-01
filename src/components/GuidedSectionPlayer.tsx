@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -38,30 +39,41 @@ interface GuidedSectionPlayerProps {
 export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps) {
   const { state, hydrated, setPlatform, setAgentTool, toggleAppStep } =
     useLearningProgress();
+  const searchParams = useSearchParams();
+  const screenParam = searchParams.get("screen");
   const ALL_SCREENS = section.screens;
   const [activeScreenId, setActiveScreenId] = useState(ALL_SCREENS[0].id);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const didMountRef = useRef(false);
   /** The screen shown when the address has no ?screen= in it. */
   const landingIdRef = useRef(ALL_SCREENS[0].id);
+  const didResumeRef = useRef(false);
 
-  // Open the screen named in the link, or resume at the first unfinished screen.
+  // Open the screen named in the link, or resume at the first unfinished screen on first load.
+  // Also syncs whenever Next.js searchParams change (e.g., clicking section breadcrumb or top nav).
   useEffect(() => {
     if (!hydrated) return;
-    const wanted = new URLSearchParams(window.location.search).get("screen");
-    if (wanted && ALL_SCREENS.some((s) => s.id === wanted)) {
-      setActiveScreenId(wanted);
+    if (screenParam && ALL_SCREENS.some((s) => s.id === screenParam)) {
+      didResumeRef.current = true;
+      setActiveScreenId(screenParam);
+      setCopiedKey(null);
       return;
     }
-    const firstUnfinished = ALL_SCREENS.find(
-      (s) => !state.completedAppSteps.includes(section.progressKey(s.id))
-    );
-    if (firstUnfinished && section.countDone(state.completedAppSteps) > 0) {
-      landingIdRef.current = firstUnfinished.id;
-      setActiveScreenId(firstUnfinished.id);
+    if (!didResumeRef.current) {
+      didResumeRef.current = true;
+      const firstUnfinished = ALL_SCREENS.find(
+        (s) => !state.completedAppSteps.includes(section.progressKey(s.id))
+      );
+      if (firstUnfinished && section.countDone(state.completedAppSteps) > 0) {
+        landingIdRef.current = firstUnfinished.id;
+        setActiveScreenId(firstUnfinished.id);
+        return;
+      }
     }
+    setActiveScreenId(ALL_SCREENS[0].id);
+    setCopiedKey(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hydrated]);
+  }, [hydrated, screenParam]);
 
   // The browser's Back and Forward buttons move between screens.
   useEffect(() => {
@@ -118,6 +130,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
   function selectScreen(id: string) {
     if (id === activeScreenId) return;
     setActiveScreenId(id);
+    setCopiedKey(null);
     const url = new URL(window.location.href);
     url.searchParams.set("screen", id);
     window.history.pushState(null, "", url.toString());
@@ -183,7 +196,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
 
               <div
                 role="tablist"
-                aria-label="Units"
+                aria-label={section.unitWord ? `${section.unitWord}s` : "Units"}
                 onKeyDown={onTabListKeyDown}
                 className="mt-3 flex flex-wrap gap-1.5"
               >
@@ -199,7 +212,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                       aria-selected={selected}
                       tabIndex={selected ? 0 : -1}
                       onClick={() => selectScreen(screens[0].id)}
-                      className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                         selected
                           ? "border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white"
                           : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
@@ -213,6 +226,13 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                         <span className="ml-1.5 opacity-80">
                           {done}/{screens.length}
                         </span>
+                      )}
+                      {hydrated && screens.length === 1 && done === 1 && (
+                        <Check
+                          className={`ml-1.5 h-3 w-3 ${
+                            selected ? "text-white" : "text-[var(--safety-green-ink)]"
+                          }`}
+                        />
                       )}
                     </button>
                   );
@@ -341,7 +361,10 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                   onCopy={() => copy("worked", screen.worked!.prompt)}
                 />
                 {example && (
-                  <details className="group mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+                  <details
+                    key={`example-${screen.id}`}
+                    className="group mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5"
+                  >
                     <summary className="cursor-pointer text-sm font-semibold text-[var(--accent-teal-dark)]">
                       See the finished example
                     </summary>
@@ -389,7 +412,10 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                   </ul>
                 </div>
               </div>
-              <details className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+              <details
+                key={`hints-${screen.id}`}
+                className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5"
+              >
                 <summary className="cursor-pointer text-sm font-semibold text-[var(--accent-teal-dark)]">
                   Need a hint?
                 </summary>
@@ -435,8 +461,12 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                       onClick={() => copy("skill", skill.copyPromptText)}
                       className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                     >
-                      <Copy className="h-3 w-3" />
-                      <span>
+                      {copiedKey === "skill" ? (
+                        <Check className="h-3 w-3 text-[var(--safety-green-ink)]" />
+                      ) : (
+                        <Copy className="h-3 w-3" />
+                      )}
+                      <span aria-live="polite">
                         {copiedKey === "skill" ? "Copied" : "Copy as Prompt"}
                       </span>
                     </button>
@@ -504,7 +534,10 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
             )}
 
             {/* 7. In your department */}
-            <details className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+            <details
+              key={`dept-${screen.id}`}
+              className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+            >
               <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
                 <Building2 className="h-4 w-4 text-[var(--accent-teal)]" />
                 <span>{section.departmentsTitle}</span>
@@ -652,11 +685,15 @@ function PromptBox({
           onClick={onCopy}
           className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
         >
-          <Copy className="h-3 w-3" />
+          {copied ? (
+            <Check className="h-3 w-3" />
+          ) : (
+            <Copy className="h-3 w-3" />
+          )}
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
-      <pre className="max-h-72 overflow-auto whitespace-pre-wrap px-3.5 py-3 font-sans text-sm leading-relaxed text-[var(--ink-primary)]">
+      <pre className="max-h-72 overflow-auto whitespace-pre-wrap px-3.5 py-3 font-sans text-sm leading-relaxed text-[var(--ink-primary)] print:max-h-none print:overflow-visible">
         {text}
       </pre>
     </div>

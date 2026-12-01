@@ -166,7 +166,7 @@
             "goal": "Install one tool, open it on a practice folder, and have a first conversation that changes nothing.",
             "done": [
               "One tool installed, signed in with a personal account.",
-              "A new practice folder with a data subfolder holding one practice file",
+              "A new practice folder with a data subfolder holding one practice file.",
               "The most cautious permission setting chosen, and a first answer describing the folder."
             ],
             "checkpoints": [

@@ -312,12 +312,14 @@ export function PlaybookSection({
                     <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                       Watch this stage in action
                     </span>
-                    <a
-                      href="/learn"
-                      className="text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
-                    >
-                      All paths →
-                    </a>
+                    {!embeddedInCourse && (
+                      <a
+                        href="/learn"
+                        className="text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
+                      >
+                        Open The Course →
+                      </a>
+                    )}
                   </div>
                   <ul className="mt-2.5 space-y-2.5">
                     {stageResources.map((res) => {

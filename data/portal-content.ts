@@ -437,7 +437,7 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   },
   {
     term: "Scheduled Task",
-    plainEnglish: "Scheduled Briefing",
+    plainEnglish: "Scheduled Briefing (Standing Order)",
     example: "Work you ask for once that then runs on a schedule, such as a briefing prepared every Monday morning."
   },
   {

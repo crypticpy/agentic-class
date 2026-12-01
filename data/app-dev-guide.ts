@@ -107,11 +107,11 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     label: "Inside the AI Chat Tool You Already Use",
     plainTag: "Easiest First Prototype · Zero Installs Needed",
     tools:
-      "Gemini Canvas (builds right in the main panel), Claude Artifacts, ChatGPT Canvas, or Microsoft Copilot Studio if IT provides it",
+      "Gemini Canvas (builds right in the main panel), Claude Artifacts, ChatGPT writing blocks, or Microsoft Copilot Studio if IT provides it",
     bestWhen:
       "You are building your first small prototype and want to focus on the idea, screens, and user flow without learning a developer platform first.",
     pros: [
-      "Zero new builder accounts or software installs. Gemini Canvas builds a clickable app right inside its main panel, and Claude Artifacts and ChatGPT Canvas do the same.",
+      "Zero new builder accounts or software installs. Gemini Canvas builds a clickable app right inside its main panel, Claude Artifacts previews it beside the chat, and ChatGPT writing blocks do the same.",
       "Fastest way to turn a plain-English plan into something clickable you can test and show your supervisor.",
       "Great starting point before deciding whether you even want to explore multi-file coding tools later.",
     ],
@@ -129,7 +129,7 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     plainTag: "Personal Learning & Practice Hosting · Nothing to Install",
     tools: "Replit or Lovable (in your web browser, on a personal account)",
     bestWhen:
-      "You have built a first prototype in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas and now want to learn how hosting, live web links, and multi-file apps work, or you want to build something bigger when a work laptop blocks local coding tools.",
+      "You have built a first prototype in Gemini Canvas, Claude Artifacts, or ChatGPT and now want to learn how hosting, live web links, and multi-file apps work, or you want to build something bigger when a work laptop blocks local coding tools.",
     pros: [
       "Gives you a complete online workspace with files, preview, checkpoints, and a practice publish link with nothing to install.",
       "Runs in an isolated browser sandbox, making it a practical place to practice multi-file apps without touching your laptop settings.",
@@ -226,7 +226,7 @@ export const SAFETY_GEAR_ITEMS: SafetyGearItem[] = [
     whyItMatters:
       "AI building tools sometimes fix one button while accidentally breaking another. Git gives you a reliable undo, and GitHub keeps an online backup of your files.",
     starterHabit:
-      "Before asking AI for any big new feature, save a named snapshot first: bookmark the version in Lovable History, note a Checkpoint in Replit, save a copy of your working code in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, or say 'Save a Git commit of our working version first' in a local coding tool.",
+      "Before asking AI for any big new feature, save a named snapshot first: bookmark the version in Lovable History, note a Checkpoint in Replit, save a copy of your working code in Gemini Canvas, Claude Artifacts, or ChatGPT, or say 'Save a Git commit of our working version first' in a local coding tool.",
   },
   {
     id: "virtual-env",
@@ -347,7 +347,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whyThisStepMatters:
           "Building the simplest list screen first lets you test the layout and understand what each file does before adding forms or filters.",
         whatHappens:
-          "Start in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas (or in Replit or Lovable if you are exploring on your own), let AI build the list screen, and open the live preview.",
+          "Start in Gemini Canvas, Claude Artifacts, or ChatGPT (or in Replit or Lovable if you are exploring on your own), let AI build the list screen, and open the live preview.",
         promptExample:
           "Build the simplest working list view with 3 made-up equipment items, then explain each main part (or each file, if there are several) in 1 plain-English sentence.",
         safetyNote: "Never let an AI assistant work across your whole Desktop or Documents folder. Give it one project folder.",
@@ -360,7 +360,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whatHappens:
           "Once the list shows cleanly on screen, save a named snapshot ('Working v1: equipment list') so you can roll back anytime.",
         promptExample:
-          "Save this working version as a named snapshot called 'Working v1: equipment list'. If you are a chat tool (Gemini Canvas, Claude Artifacts, or ChatGPT Canvas), show me the full code so I can save a dated copy. If you are Lovable or Replit, tell me how to bookmark or checkpoint it. Confirm no passwords or keys are included.",
+          "Save this working version as a named snapshot called 'Working v1: equipment list'. If you are in a chat tool (Gemini Canvas, Claude Artifacts, or ChatGPT), show me the full code so I can save a dated copy. If you are Lovable or Replit, tell me how to bookmark or checkpoint it. Confirm no passwords or keys are included.",
         safetyNote: "Ask the AI to confirm in plain words that no passwords or keys are in the saved files.",
       },
       {
@@ -396,7 +396,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       "2. Use ONLY made-up sample equipment and borrower names (Green data).",
       "3. Follow our rhythm: Set the scene -> Brainstorm -> Plan -> Build -> Polish, pausing for my approval at each milestone.",
       "",
-      "Step 1 (Start Here): Ask me 2 quick clarifying questions if needed, brainstorm 2 simple layout options for our 3 screens (Equipment List, Sign-Out Form, Mark Returned), list 3 things to leave out of version 1, and ask which tool I am starting in (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or an optional browser builder like Replit or Lovable).",
+      "Step 1 (Start Here): Ask me 2 quick clarifying questions if needed, brainstorm 2 simple layout options for our 3 screens (Equipment List, Sign-Out Form, Mark Returned), list 3 things to leave out of version 1, and ask which tool I am starting in (Gemini Canvas, Claude Artifacts, ChatGPT, or an optional browser builder like Replit or Lovable).",
     ].join("\n"),
   },
   {
@@ -491,7 +491,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whyThisStepMatters:
           "Getting the card grid and category filters right first gives you a clean visual layout before adding interactive voting or forms.",
         whatHappens:
-          "Generate the card grid and category filter buttons inside Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or your practice workspace and open the live preview.",
+          "Generate the card grid and category filter buttons inside Gemini Canvas, Claude Artifacts, ChatGPT, or your practice workspace and open the live preview.",
         promptExample:
           "Create the starter Idea Board using 6 sample ideas and category filter buttons. Explain what each main part (or file) does in plain English before we add upvoting.",
         safetyNote: "Confirm the board looks clean on both desktop and phone widths.",
@@ -540,7 +540,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       "2. Keep version 1 simple, warm, and Green-data only (sample workshop topics, no real personal emails or logins yet).",
       "3. Follow our rhythm: Set the scene -> Brainstorm -> Plan -> Build -> Polish, pausing for my approval at each milestone.",
       "",
-      "Step 1 (Start Here): Brainstorm 2 simple layouts for our board, draft a 1-page Project_Brief.md (browse topics, filter by category, 1-click upvote, and pitch a new idea), list what we are leaving out of version 1, and ask which tool I want to start in (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or an optional browser builder like Replit or Lovable).",
+      "Step 1 (Start Here): Brainstorm 2 simple layouts for our board, draft a 1-page Project_Brief.md (browse topics, filter by category, 1-click upvote, and pitch a new idea), list what we are leaving out of version 1, and ask which tool I want to start in (Gemini Canvas, Claude Artifacts, ChatGPT, or an optional browser builder like Replit or Lovable).",
     ].join("\n"),
   },
 ];

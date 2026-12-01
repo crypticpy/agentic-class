@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { loadPortalData } from "@/lib/portalData";
 import { LearnPageClient } from "@/components/LearnPageClient";
@@ -10,5 +11,9 @@ export const metadata: Metadata = {
 
 export default function LearnPage() {
   const data = loadPortalData();
-  return <LearnPageClient data={data} />;
+  return (
+    <Suspense fallback={null}>
+      <LearnPageClient data={data} />
+    </Suspense>
+  );
 }

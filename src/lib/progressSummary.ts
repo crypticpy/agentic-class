@@ -71,9 +71,18 @@ export function buildProgressSummary({
 
   const recipeRows = recipes
     .map((recipe) => {
+      const walkthrough = progress.recipeStepChecks[`${recipe.id}:walkthrough`] ?? [];
       const base = progress.recipeStepChecks[`${recipe.id}:base`] ?? [];
       const cowork = progress.recipeStepChecks[`${recipe.id}:cowork`] ?? [];
-      // Report whichever version of the recipe the learner got further with
+      const walkthroughTotal = recipe.walkthroughSteps?.length ?? 0;
+      if (walkthrough.length > 0 && walkthroughTotal > 0) {
+        return {
+          title: recipe.title,
+          done: walkthrough.length,
+          total: walkthroughTotal,
+        };
+      }
+      // Fallback for legacy saved progress from before the unified walkthrough
       const useCowork = cowork.length > base.length;
       return {
         title: recipe.title,
@@ -104,7 +113,7 @@ export function buildProgressSummary({
 
 export function summaryToText(summary: ProgressSummary): string {
   const lines = [
-    "AI at Work Playbook: Self-Paced Progress",
+    "Getting Started with AI at Work: Self-Paced Progress",
     `As of ${summary.generatedOn}`,
     `Guided lessons completed: ${summary.totalDone} of ${summary.totalLessons}`,
     "",

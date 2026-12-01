@@ -58,6 +58,7 @@ interface CoursePlayerProps {
   practiceFiles: PracticeFile[];
   examples: WorkedExample[];
   activeScreenId: string;
+  courseResetKey?: number;
   selectedTierId: AccessTierId;
   platform: PlatformId | null;
   completedLessonIds: string[];
@@ -99,6 +100,7 @@ export function CoursePlayer({
   practiceFiles,
   examples,
   activeScreenId,
+  courseResetKey,
   selectedTierId,
   platform,
   completedLessonIds,
@@ -131,6 +133,13 @@ export function CoursePlayer({
     "replit"
   );
   const didMountRef = useRef(false);
+
+  // Clicking "The Course" in the breadcrumb or header exits the resource directory back to the course
+  useEffect(() => {
+    if (courseResetKey) {
+      setViewMode("course");
+    }
+  }, [courseResetKey]);
 
   // Post-render scroll-to-top fix: always snap to top cleanly after screen/view switches
   useEffect(() => {
@@ -213,9 +222,38 @@ export function CoursePlayer({
       : 0;
 
   const activeScreenDone = isScreenDone(activeScreen);
+  const activeHostingLessonId =
+    activeScreen.kind === "app-hosting-choice"
+      ? hostingChoice === "replit"
+        ? activeScreen.lessonId
+        : activeScreen.secondaryLessonId
+      : undefined;
+  const activeButtonDone =
+    activeScreen.kind === "app-hosting-choice"
+      ? Boolean(
+          activeHostingLessonId &&
+            completedLessonIds.includes(activeHostingLessonId)
+        )
+      : activeScreenDone;
   const isFirstScreenInPart = activePart.screens[0]?.id === activeScreen.id;
   const isLastScreenInPart =
     activePart.screens[activePart.screens.length - 1]?.id === activeScreen.id;
+
+  // If the learner already completed Option B (Lovable) on Screen 4.7, open on Option B by default
+  useEffect(() => {
+    if (activeScreen.kind !== "app-hosting-choice") return;
+    const replitDone = Boolean(
+      activeScreen.lessonId && completedLessonIds.includes(activeScreen.lessonId)
+    );
+    const lovableDone = Boolean(
+      activeScreen.secondaryLessonId &&
+        completedLessonIds.includes(activeScreen.secondaryLessonId)
+    );
+    if (lovableDone && !replitDone) {
+      setHostingChoice("lovable");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeScreen.id]);
 
   const capstoneRecipe = activePath.capstone
     ? recipes.find((r) => r.id === activePath.capstone?.recipeId)
@@ -230,15 +268,12 @@ export function CoursePlayer({
   /** Explicit "mark this screen done" toggle. Moving to the next screen never marks anything by itself. */
   function toggleCurrentScreenDone() {
     if (activeScreen.kind === "app-hosting-choice") {
-      const doneId = [activeScreen.lessonId, activeScreen.secondaryLessonId].find(
-        (id) => id && completedLessonIds.includes(id)
-      );
-      const targetId =
-        doneId ??
-        (hostingChoice === "replit"
-          ? activeScreen.lessonId
-          : activeScreen.secondaryLessonId);
-      if (targetId) onToggleLesson(targetId, lessonMap.get(targetId)?.resourceId);
+      if (activeHostingLessonId) {
+        onToggleLesson(
+          activeHostingLessonId,
+          lessonMap.get(activeHostingLessonId)?.resourceId
+        );
+      }
       return;
     }
     if (activeScreen.lessonId) {
@@ -796,16 +831,16 @@ export function CoursePlayer({
               <button
                 type="button"
                 onClick={toggleCurrentScreenDone}
-                aria-pressed={activeScreenDone}
+                aria-pressed={activeButtonDone}
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-colors ${
-                  activeScreenDone
+                  activeButtonDone
                     ? "bg-[var(--safety-green-ink)] text-white"
                     : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 }`}
               >
                 <Check className="h-3.5 w-3.5" />
                 <span>
-                  {activeScreenDone
+                  {activeButtonDone
                     ? "Done"
                     : activeScreen.kind === "app-hosting-choice"
                       ? "I did this optional practice"

@@ -195,7 +195,7 @@ export function WhereYouBuildScreen() {
           or Lovable. Start by building your first small prototype right inside{" "}
           <strong>Gemini</strong> (Canvas builds in its main panel),{" "}
           <strong>Claude</strong> (Artifacts), or <strong>ChatGPT</strong>{" "}
-          (Canvas). Explore hosted browser builders later when you want to
+          (writing blocks or a downloadable HTML file). Explore hosted browser builders later when you want to
           practice hosting a live link on your own, and save local coding tools
           like Claude Code or Codex for a personal computer.
         </p>

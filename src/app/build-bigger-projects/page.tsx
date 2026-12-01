@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { loadPortalData } from "@/lib/portalData";
 import { BuildBiggerProjectsClient } from "@/components/BuildBiggerProjectsClient";
@@ -5,10 +6,14 @@ import { BuildBiggerProjectsClient } from "@/components/BuildBiggerProjectsClien
 export const metadata: Metadata = {
   title: "Build Bigger Projects | Getting Started with AI at Work",
   description:
-    "The step after Put AI to Work: use Claude Code, Codex or Antigravity on your own computer to build a small project properly, with a plan, small steps, a way back and checks you run yourself.",
+    "The step after Put AI to Work: carry your Orchestrator, Manager, and Director habits into Claude Code, Codex, Antigravity, and multi-model builders with made-up data.",
 };
 
 export default function BuildBiggerProjectsPage() {
   const data = loadPortalData();
-  return <BuildBiggerProjectsClient data={data} />;
+  return (
+    <Suspense fallback={null}>
+      <BuildBiggerProjectsClient data={data} />
+    </Suspense>
+  );
 }

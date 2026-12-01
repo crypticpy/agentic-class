@@ -252,7 +252,7 @@
         "freeTier": "limited",
         "planNote": "All plans; Free and Go have limited use",
         "caveat": "The add-in is OpenAI's own; several look-alike third-party 'ChatGPT for Excel' add-ins exist.",
-        "sourceUrl": "https://help-lb.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets",
+        "sourceUrl": "https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets",
         "verified": true
       },
       "claude": {
@@ -282,7 +282,7 @@
         "freeTier": "limited",
         "planNote": "Work accounts included; personal needs Microsoft 365 subscription",
         "caveat": "The Teams Designer bot was retired in 2026. Organization brand kits need the Premium license.",
-        "sourceUrl": "https://support.microsoft.com/en-au/microsoft-365-copilot/get-started-with-create-in-the-microsoft-365-copilot-app",
+        "sourceUrl": "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-create-in-the-microsoft-365-copilot-app",
         "verified": true
       },
       "chatgpt": {
@@ -321,7 +321,7 @@
         "freeTier": "no",
         "planNote": "Microsoft 365 Copilot license; Frontier early-access program",
         "caveat": "Most staff will not see it unless IT enrolled them. Power Apps and Copilot Studio are the IT-managed alternatives.",
-        "sourceUrl": "https://support.microsoft.com/en-au/microsoft-365-copilot/build-apps-with-microsoft-365-copilot-frontier",
+        "sourceUrl": "https://support.microsoft.com/en-us/microsoft-365-copilot/build-apps-with-microsoft-365-copilot-frontier",
         "verified": true
       },
       "chatgpt": {
@@ -476,7 +476,7 @@
         "whereToFind": "Hover over a prompt you sent → Schedule this; manage under the Task icon → Scheduled",
         "freeTier": "no",
         "planNote": "Needs the Microsoft 365 Copilot license; up to 10 active schedules",
-        "caveat": "Formerly called Scheduled prompts. Old ones stop on December 31, 2026 and need making again.",
+        "caveat": "Formerly called Scheduled prompts. Old ones stop on December 31, 2026 and need to be recreated.",
         "sourceUrl": "https://learn.microsoft.com/en-us/copilot/manage/scheduled-prompts",
         "verified": true
       },

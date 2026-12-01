@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,22 +34,32 @@ import { SiteFrame } from "./SiteFrame";
 /** The Field Guide: an index of ideas and tools, and one page per entry. */
 export function FieldGuideClient() {
   const { state, hydrated, toggleAppStep } = useLearningProgress();
+  const searchParams = useSearchParams();
+  const topicParam = searchParams.get("topic");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const didMountRef = useRef(false);
 
-  // Open the page named in the link, and follow the browser's Back and Forward buttons.
+  // Sync with Next.js URL params (covers breadcrumbs, top nav links, and Back/Forward)
   useEffect(() => {
-    function readAddress() {
+    setActiveId(
+      topicParam && GUIDE_ENTRIES.some((e) => e.id === topicParam)
+        ? topicParam
+        : null
+    );
+    setCopied(false);
+  }, [topicParam]);
+
+  useEffect(() => {
+    function onPopState() {
       const wanted = new URLSearchParams(window.location.search).get("topic");
       setActiveId(
         wanted && GUIDE_ENTRIES.some((e) => e.id === wanted) ? wanted : null
       );
       setCopied(false);
     }
-    readAddress();
-    window.addEventListener("popstate", readAddress);
-    return () => window.removeEventListener("popstate", readAddress);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   useEffect(() => {
@@ -405,10 +416,10 @@ export function FieldGuideClient() {
                       ) : (
                         <Copy className="h-3.5 w-3.5" />
                       )}
-                      <span>{copied ? "Copied" : "Copy"}</span>
+                      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
-                  <pre className="max-h-72 overflow-y-auto whitespace-pre-wrap px-4 py-3 font-sans text-sm leading-relaxed text-[var(--ink-primary)]">
+                  <pre className="max-h-72 overflow-y-auto whitespace-pre-wrap px-4 py-3 font-sans text-sm leading-relaxed text-[var(--ink-primary)] print:max-h-none print:overflow-visible">
                     {buildTeachPrompt(entry)}
                   </pre>
                 </div>
@@ -463,12 +474,11 @@ export function FieldGuideClient() {
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
                 <button
                   type="button"
-                  disabled={!prev}
-                  onClick={() => prev && open(prev.id)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] disabled:opacity-40"
+                  onClick={() => open(prev ? prev.id : null)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 >
                   <ArrowLeft className="h-4 w-4 shrink-0" />
-                  <span>{prev ? `Back: ${prev.title}` : "Back"}</span>
+                  <span>{prev ? `Back: ${prev.title}` : "All Field Guide pages"}</span>
                 </button>
                 <button
                   type="button"
@@ -485,11 +495,10 @@ export function FieldGuideClient() {
                 </button>
                 <button
                   type="button"
-                  disabled={!next}
-                  onClick={() => next && open(next.id)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] disabled:opacity-40"
+                  onClick={() => open(next ? next.id : null)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 >
-                  <span>{next ? `Next: ${next.title}` : "Next"}</span>
+                  <span>{next ? `Next: ${next.title}` : "All Field Guide pages"}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </button>
               </div>

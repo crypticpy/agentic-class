@@ -7,7 +7,7 @@ skill: trend-briefing-builder
 # Standing Order: Monday Booking Briefing
 
 ## 1. The standing order
-> Every Monday at 7:00 am, prepare a briefing called "Booking watch".
+> Every Monday at 7:00 AM, prepare a briefing called "Booking watch".
 >
 > Check these three public pages and tell me whether anything about reservations, refunds or fees has changed since last week:
 > - https://bouldercolorado.gov/services/park-shelter-reservations

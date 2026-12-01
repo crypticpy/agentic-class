@@ -112,13 +112,24 @@ export function SiteFrame({
               <span className="inline-flex items-center gap-2 font-medium text-[var(--accent-teal-dark)]">
                 <GraduationCap className="h-4 w-4 shrink-0" />
                 <span>
-                  Your progress: <strong>{completedLessons}</strong>/{totalLessons}{" "}
-                  course lessons
-                  {stagesDone > 0 && (
+                  {completedLessons > 0 ? (
                     <>
-                      {" · "}
-                      <strong>{stagesDone}</strong>/6 playbook stages
+                      Your progress: <strong>{completedLessons}</strong>/
+                      {totalLessons} course lessons
+                      {stagesDone > 0 && (
+                        <>
+                          {" · "}
+                          <strong>{stagesDone}</strong>/6 playbook stages
+                        </>
+                      )}
                     </>
+                  ) : stagesDone > 0 ? (
+                    <>
+                      Your progress: <strong>{stagesDone}</strong>/6 playbook
+                      stages saved
+                    </>
+                  ) : (
+                    <>Welcome back · Your saved progress is loaded</>
                   )}
                 </span>
               </span>
@@ -153,6 +164,24 @@ export function SiteFrame({
                 className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
                 The Course
+              </Link>
+              <Link
+                href="/put-ai-to-work"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Put AI to Work
+              </Link>
+              <Link
+                href="/build-bigger-projects"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Bigger Projects
+              </Link>
+              <Link
+                href="/field-guide"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Field Guide
               </Link>
               <Link
                 href="/projects"

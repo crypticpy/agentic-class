@@ -64,7 +64,7 @@ export function ProgressWidget({
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label="Progress in this learning path"
+        aria-label="Course progress"
         className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-warm-tint)]"
       >
         <div

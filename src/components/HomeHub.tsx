@@ -211,7 +211,7 @@ export function HomeHub({ data }: HomeHubProps) {
                 </div>
 
                 <Link
-                  href="/learn?part=1"
+                  href="/learn"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                 >
                   <span>Open The Course</span>

@@ -74,7 +74,7 @@
           ],
           "related": [
             {
-              "label": "Put AI to Work 0.2: coach prompts",
+              "label": "Put AI to Work 0.2: Your Workload Audit (coach prompts)",
               "href": "/put-ai-to-work?screen=workload-audit"
             },
             {
@@ -241,7 +241,7 @@
               "href": "/put-ai-to-work?screen=team-memory"
             },
             {
-              "label": "Bigger Projects 1.1: House Rules",
+              "label": "Build Bigger Projects 1.1: House Rules",
               "href": "/build-bigger-projects?screen=house-rules"
             }
           ],
@@ -315,11 +315,11 @@
               "href": "/learn?part=3&screen=c-1-skills-vs-mcp"
             },
             {
-              "label": "Bigger Projects 0.2: Pick & Set Up",
+              "label": "Build Bigger Projects 0.2: Pick & Set Up",
               "href": "/build-bigger-projects?screen=pick-and-setup"
             },
             {
-              "label": "Field Guide: Before Real Work",
+              "label": "Field Guide: Before Any of This Touches Real Work",
               "href": "/field-guide?topic=before-real-work"
             }
           ],
@@ -389,7 +389,7 @@
           ],
           "related": [
             {
-              "label": "Bigger Projects 2.2: Helpers",
+              "label": "Build Bigger Projects 2.2: Helpers",
               "href": "/build-bigger-projects?screen=helpers"
             },
             {
@@ -463,7 +463,7 @@
           ],
           "related": [
             {
-              "label": "Put AI to Work 3.1: The Engagement and Its Phases",
+              "label": "Put AI to Work 3.1: How a Consulting Engagement Works",
               "href": "/put-ai-to-work?screen=engagement-phases"
             },
             {
@@ -752,7 +752,7 @@
               "href": "/build-bigger-projects?screen=what-changes"
             },
             {
-              "label": "Bigger Projects 0.2: Pick & Set Up",
+              "label": "Build Bigger Projects 0.2: Pick & Set Up",
               "href": "/build-bigger-projects?screen=pick-and-setup"
             }
           ],
@@ -946,7 +946,7 @@
               "href": "/field-guide?topic=what-makes-an-agent"
             },
             {
-              "label": "Bigger Projects 2.1: Bring Your Saved Checklists",
+              "label": "Build Bigger Projects 2.1: Bring Your Saved Checklists",
               "href": "/build-bigger-projects?screen=bring-skills"
             }
           ],
@@ -1152,7 +1152,7 @@
               "href": "/put-ai-to-work?screen=team-wrong"
             },
             {
-              "label": "Bigger Projects 2.3: Check the Build",
+              "label": "Build Bigger Projects 2.3: Check the Build",
               "href": "/build-bigger-projects?screen=check-the-build"
             }
           ],

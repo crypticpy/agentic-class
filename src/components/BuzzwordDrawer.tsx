@@ -32,6 +32,14 @@ export function BuzzwordDrawer({
     );
   }, [query]);
 
+  const filteredRenames = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return TOOL_RENAMES;
+    return TOOL_RENAMES.filter((item) =>
+      `${item.oldName} ${item.newName} ${item.note} ${item.since}`.toLowerCase().includes(q)
+    );
+  }, [query]);
+
   // While open: stop the page behind from scrolling, and hand focus back on close
   useEffect(() => {
     if (!open) return;
@@ -58,9 +66,9 @@ export function BuzzwordDrawer({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
       if (event.key !== "Tab" || !panelRef.current) return;
-      // Keep Tab inside the drawer
+      // Keep Tab inside the modal
       const focusable = panelRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
       );
       if (focusable.length === 0) return;
       const first = focusable[0];
@@ -140,7 +148,7 @@ export function BuzzwordDrawer({
         </div>
 
         <div className="flex-1 space-y-3.5 overflow-y-auto px-6 py-5">
-          {filteredBuzzwords.length === 0 ? (
+          {filteredBuzzwords.length === 0 && filteredRenames.length === 0 ? (
             <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-center text-xs text-[var(--ink-muted)]">
               No matching terms found for &ldquo;{query}&rdquo;.
             </p>
@@ -176,8 +184,8 @@ export function BuzzwordDrawer({
             })
           )}
 
-          {!query && (
-            <div className="pt-3">
+          {filteredRenames.length > 0 && (
+            <div className={filteredBuzzwords.length > 0 ? "pt-3" : ""}>
               <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
                 <RefreshCw className="h-4 w-4 text-[var(--accent-ochre)]" />
                 Renamed tools
@@ -187,7 +195,7 @@ export function BuzzwordDrawer({
                 same tool.
               </p>
               <div className="mt-2.5 space-y-2.5">
-                {TOOL_RENAMES.map((rename) => (
+                {filteredRenames.map((rename) => (
                   <div
                     key={rename.oldName}
                     className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"

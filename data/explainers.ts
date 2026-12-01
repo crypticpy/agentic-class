@@ -94,7 +94,7 @@ export const NOTEBOOK_VS_PROJECT = {
 export const CHAT_VS_CODING_PROJECT = {
   title: "A chat project vs. a coding project: what's the difference?",
   intro:
-    "You already know chat Projects from the AI Projects section. Tools like Claude Code, Codex, Cursor and Antigravity also talk about \"projects\", but they mean something a little different. (Lovable works the same way behind the scenes.)",
+    "You already know chat Projects from Part 1 and Work Recipes. Tools like Claude Code, Codex, Cursor and Antigravity also talk about \"projects\", but they mean something a little different. (Lovable works the same way behind the scenes.)",
   leftLabel: "Chat project",
   leftTag: "The AI answers, you carry the result",
   rightLabel: "Coding project",
@@ -178,8 +178,8 @@ export const CHAT_VS_CODING_PROJECT = {
   meaningTitle: "What this means for you",
   meaning: [
     "You do not need to become a programmer. Writing code is becoming something the assistant handles in the background while helping with your project.",
-    "The habits you practiced in AI Projects carry right over: a clear Project Folder, a plan you approve before anything is built, Saved Checklists, review checkpoints, and safe Green data.",
-    "The safety habits on the next screen matter even more here, because the assistant is editing real files instead of only replying in chat.",
+    "The habits you practiced earlier in the course and in Work Recipes carry right over: a clear Project Folder, a plan you approve before anything is built, Saved Checklists, review checkpoints, and safe Green data.",
+    "The safety habits in the upcoming screens (starting with Save Points and folders on Screen 4.4) matter even more here, because the assistant is editing real files instead of only replying in chat.",
   ],
   caveat:
     "A fair caution: this is still settling. Separate developer tools remain, not everyone welcomed the merged apps, and names and menus will keep changing. The habits above will outlast them.",

@@ -227,10 +227,10 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
                 <span>Back to Work Recipes</span>
               </Link>
               <Link
-                href="/learn?part=4"
+                href="/learn"
                 className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-teal)] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
               >
-                <span>Continue in Part 4: Build an App</span>
+                <span>Continue The Course</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

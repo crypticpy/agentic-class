@@ -999,7 +999,7 @@
                 "steps": [
                   {
                     "title": "Download and open the practice sheet",
-                    "detail": "Before asking AI for totals, look over the raw table for the five common spreadsheet traps shown below: (1) mixed date formats, (2) duplicate rows, (3) blank cells, (4) numbers stored as text (which Excel's =SUM() may skip), and (5) missing months. Download monthly-program-metrics.csv below and open it in Excel or Notepad to glance at the columns and rows before uploading. Download the Metrics Answer Key too, but keep it closed: it is for checking afterwards, in step 4.",
+                    "detail": "Before asking AI for totals, look over the raw table for the five common spreadsheet traps shown below: (1) mixed date formats, (2) duplicate rows, (3) blank cells, (4) numbers stored as text (which Excel's =SUM() may skip), and (5) missing months. Download monthly-program-metrics.csv below and open it in Excel or Notepad to glance at the columns and rows before uploading. Download the Metrics Answer Key too, but keep it closed: it is for checking afterward, in step 4.",
                     "expect": "A sheet with 31 rows of programs, July to December 2026, and columns like Registrations and Revenue ($).",
                     "show": "practiceFiles",
                     "why": "Glancing at the raw spreadsheet first trains your eye to spot messy formatting before AI ever touches a number.",
@@ -2112,7 +2112,7 @@
                   },
                   {
                     "title": "Save the plan for Screen 4.6",
-                    "detail": "Compare your plan with the worked example below. Then copy the whole plan into a Word document or note called 'Equipment app spec v1' and save it next to your 'App notes' file from Screen 4.4. Screen 4.6 pastes its starter build prompt straight into Gemini Canvas, Claude Artifacts, or ChatGPT Canvas (or Copilot Studio if IT provides it). The example also uses a 7-day loan rule from a practice policy you don't have; your plan won't include it, and that is fine.",
+                    "detail": "Compare your plan with the worked example below. Then copy the whole plan into a Word document or note called 'Equipment app spec v1' and save it next to your 'App notes' file from Screen 4.4. Screen 4.6 pastes its starter build prompt straight into Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks) (or Copilot Studio if IT provides it). The example also uses a 7-day loan rule from a practice policy you don't have; your plan won't include it, and that is fine.",
                     "expect": "A saved document whose last section is a starter build prompt ready to paste.",
                     "show": "example",
                     "why": "Saving the plan with its starter build prompt at the bottom hands you a clean, ready-to-paste blueprint for Screen 4.6."
@@ -2139,7 +2139,7 @@
               "lessonTitle": "Have the Scoping Conversation Before Building Any App",
               "scenarioHook": "At Cedar Hollow, the shared equipment checkout spreadsheet keeps getting overwritten every week. Before opening any app tool, we start with a short scoping conversation: sharing six made-up rows, naming who signs gear out vs. who reviews late items, and locking down a simple 3-screen plan with a clear 'not in version 1' list.",
               "whyBetterThanPlainChat": "Typing 'make me an equipment app' straight into a builder generates unwanted login walls and half-baked dashboards. Writing a 1-page plan first keeps your prototype small, clear, and finishable.",
-              "nextBridge": "Your 3-screen plan is locked in. On Screen 4.6, you will turn it into a clickable prototype right inside Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, with no outside builder account needed."
+              "nextBridge": "Your 3-screen plan is locked in. On Screen 4.6, you will turn it into a clickable prototype right inside Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks), with no outside builder account needed."
             },
             {
               "id": "d-2-primary-tool-build",
@@ -2148,7 +2148,7 @@
               "watchMinutes": 11,
               "practiceMinutes": 20,
               "safetyLevel": "green",
-              "tryExercise": "Paste your Screen 4.5 starter prompt into Gemini Canvas, Claude Artifacts, or ChatGPT Canvas using made-up data only, and test adding, filtering, and editing one item.",
+              "tryExercise": "Paste your Screen 4.5 starter prompt into Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks) using made-up data only, and test adding, filtering, and editing one item.",
               "takeawayCheck": "You built a clickable prototype right inside a primary AI tool you already know, without needing a separate app builder on day one.",
               "linkedSkillSlug": "mini-app-spec",
               "bridgingLine": "You don't need to start in Replit or Lovable. Watch how a structured plain-English prompt builds a full interactive app right inside Gemini's main Canvas panel, and use the same steps in Claude or ChatGPT.",
@@ -2186,7 +2186,7 @@
                 "goal": "By the end you will have a clickable 3-screen equipment sign-out prototype running right inside Gemini, Claude, or ChatGPT, tested with made-up data.",
                 "youNeed": [
                   "Your saved 1-page plan from Screen 4.5",
-                  "One primary AI tool you already use: Gemini Canvas, Claude Artifacts, ChatGPT Canvas, or Copilot Studio if IT provides it",
+                  "One primary AI tool you already use: Gemini Canvas, Claude Artifacts, ChatGPT, or Copilot Studio if IT provides it",
                   "Made-up (Green) sample data only",
                   "About 20 minutes"
                 ],
@@ -2239,12 +2239,12 @@
                 "platformNotes": {
                   "gemini": "Turn on Canvas from the Tools menu under the prompt box. Gemini builds and previews your app right in the main panel.",
                   "claude": "Claude Artifacts previews interactive apps right beside your chat. Entries may reset when you refresh; that is fine for a demo.",
-                  "chatgpt": "ChatGPT Canvas can build and preview interactive prototypes right beside your chat.",
+                  "chatgpt": "ChatGPT builds your prototype in a writing block or as a single downloadable HTML file you can double-click to preview in your browser.",
                   "copilot": "With a Microsoft 365 Copilot license, Copilot Studio or Power Apps can turn your same Screen 4.5 spec into an internal app inside your organization's Microsoft 365 boundary."
                 }
               },
               "lessonTitle": "Build Your First Prototype Inside Gemini, Claude, or ChatGPT",
-              "scenarioHook": "You do not need to start in Replit or Lovable to see Cedar Hollow's sign-out app come to life. Here you paste your Screen 4.5 starter prompt straight into the primary AI tool you already know (Gemini Canvas builds right in its main panel, and Claude Artifacts and ChatGPT Canvas do the same) so you can click, test, and refine your idea at your own pace.",
+              "scenarioHook": "You do not need to start in Replit or Lovable to see Cedar Hollow's sign-out app come to life. Here you paste your Screen 4.5 starter prompt straight into the primary AI tool you already know (Gemini Canvas builds right in its main panel, and Claude Artifacts and ChatGPT writing blocks do the same) so you can click, test, and refine your idea at your own pace.",
               "whyBetterThanPlainChat": "Handing your primary AI tool a scoped 3-screen spec (instead of a vague 1-sentence wish) produces a clean, testable prototype in minutes without fighting unfamiliar developer menus.",
               "nextBridge": "You have a working clickable prototype! On Screen 4.7 (optional), you can try hosting a practice link in Replit or Lovable, or skip ahead to Screen 4.8 for Save Points."
             },
@@ -2645,14 +2645,14 @@
               "guide": {
                 "goal": "By the end you will have saved a named Save Point ('working v1') and used it to undo a big AI change safely.",
                 "youNeed": [
-                  "Your working prototype from Screen 4.6 (Gemini Canvas, Claude Artifacts, or ChatGPT Canvas), or from Screen 4.7 (Replit or Lovable) if you tried it",
+                  "Your working prototype from Screen 4.6 (Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks)), or from Screen 4.7 (Replit or Lovable) if you tried it",
                   "Optional: a personal practice-only GitHub account (github.com) if practicing Git commits online",
                   "About 15 minutes"
                 ],
                 "steps": [
                   {
                     "title": "Take Save Point #1 while everything works",
-                    "detail": "Confirm your basic sign-out, filter, and return clicks still work. Then save a clean snapshot in whichever tool you used: in Lovable, open History and click the bookmark icon on your latest version; in Replit, note your latest Checkpoint in the Agent timeline; on GitHub or in a local Git folder, commit your files with the message 'working v1'; in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, switch the preview panel to its Code view (or ask 'Show me the full code for this app'), copy all of it, and paste it into a dated text file in your AI Practice folder (for example, signout_working_v1.txt).",
+                    "detail": "Confirm your basic sign-out, filter, and return clicks still work. Then save a clean snapshot in whichever tool you used: in Lovable, open History and click the bookmark icon on your latest version; in Replit, note your latest Checkpoint in the Agent timeline; on GitHub or in a local Git folder, commit your files with the message 'working v1'; in Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks), switch the preview panel to its Code view (or ask 'Show me the full code for this app'), copy all of it, and paste it into a dated text file in your AI Practice folder (for example, signout_working_v1.txt).",
                     "expect": "A clearly saved, working version you can return to in seconds.",
                     "why": "Taking a named Save Point while everything still works guarantees you can rewind cleanly if a later AI edit breaks a screen."
                   },
@@ -2665,7 +2665,7 @@
                   },
                   {
                     "title": "Roll back to your Save Point",
-                    "detail": "Restore the clean version you saved in Step 1: in Lovable, open History > Bookmarks and click Revert; in Replit, click Rollback on your earlier Checkpoint; in a Git folder, ask your coding tool to revert to your 'working v1' commit; in Gemini Canvas, Claude, or ChatGPT Canvas, paste your saved signout_working_v1.txt back in and ask it to restore exactly that version. Then run one quick click test.",
+                    "detail": "Restore the clean version you saved in Step 1: in Lovable, open History > Bookmarks and click Revert; in Replit, click Rollback on your earlier Checkpoint; in a Git folder, ask your coding tool to revert to your 'working v1' commit; in Gemini Canvas, Claude, or ChatGPT, paste your saved signout_working_v1.txt back in and ask it to restore exactly that version. Then run one quick click test.",
                     "expect": "Your clean 3-screen app is back, and your test click still passes.",
                     "why": "Rolling back to your Save Point proves your safety net actually works, turning a potential lost afternoon into a 10-second fix."
                   },
@@ -2684,7 +2684,7 @@
                   },
                   {
                     "problem": "My work laptop blocks GitHub, Lovable, and Replit.",
-                    "fix": "Practice the exact same habit inside Gemini Canvas, Claude Artifacts, or ChatGPT Canvas by saving your working code into a dated text file before asking for big changes, or watch the 12-minute Git video and try GitHub from a personal computer at home."
+                    "fix": "Practice the exact same habit inside Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks) by saving your working code into a dated text file before asking for big changes, or watch the 12-minute Git video and try GitHub from a personal computer at home."
                   }
                 ],
                 "capabilities": [],
@@ -2866,7 +2866,7 @@
               "guide": {
                 "goal": "By the end you will have checked your prototype for exposed secrets, real personal data, and open data access, with a clear written result for each.",
                 "youNeed": [
-                  "Your prototype from Screen 4.6 (Gemini Canvas, Claude Artifacts, or ChatGPT Canvas) or Screen 4.7 (Replit or Lovable), plus your storage decision from Screen 4.9",
+                  "Your prototype from Screen 4.6 (Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks)) or Screen 4.7 (Replit or Lovable), plus your storage decision from Screen 4.9",
                   "Any free AI chat for the final Skeptic review",
                   "About 15 minutes"
                 ],
@@ -2916,7 +2916,7 @@
                   },
                   {
                     "problem": "My work laptop blocks hosted builders (Screen 4.7).",
-                    "fix": "Run Steps 2 to 5 on your Screen 4.6 prototype in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, or watch the 12-minute checklist video and write down the three security questions you would ask your IT team before launching any real tool."
+                    "fix": "Run Steps 2 to 5 on your Screen 4.6 prototype in Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks), or watch the 12-minute checklist video and write down the three security questions you would ask your IT team before launching any real tool."
                   }
                 ],
                 "capabilities": [
@@ -2994,7 +2994,7 @@
                 "steps": [
                   {
                     "title": "Add a harmless practice error",
-                    "detail": "You need a safe error to practice on. In your prototype chat (Gemini Canvas, Claude Artifacts, ChatGPT Canvas, Replit, or Lovable), send the prompt below.",
+                    "detail": "You need a safe error to practice on. In your prototype chat (Gemini Canvas, Claude Artifacts, ChatGPT, Replit, or Lovable), send the prompt below.",
                     "prompt": "For practice only, add a small button labeled 'Test error'. When clicked, it should throw a harmless error saying 'Practice error: test button clicked'. Change nothing else.",
                     "expect": "A 'Test error' button appears on your prototype screen.",
                     "why": "Creating a harmless, controlled practice error lets you learn the calm troubleshooting routine before a real bug hits."
@@ -3020,7 +3020,7 @@
                   },
                   {
                     "title": "Undo cleanly using your Screen 4.8 Save Point",
-                    "detail": "Restore the clean version you saved on Screen 4.8 (pasting your saved signout_working_v1.txt back into Gemini Canvas, Claude, or ChatGPT Canvas; Lovable History > Bookmarks > Revert; or Replit Rollback). Reload with the Console open and click around.",
+                    "detail": "Restore the clean version you saved on Screen 4.8 (pasting your saved signout_working_v1.txt back into Gemini Canvas, Claude, or ChatGPT; Lovable History > Bookmarks > Revert; or Replit Rollback). Reload with the Console open and click around.",
                     "expect": "The Test error button is gone and no new red lines appear.",
                     "why": "Undoing cleanly with your Screen 4.8 Save Point reinforces that you are always one click away from a working version."
                   }
@@ -3037,7 +3037,7 @@
                   },
                   {
                     "problem": "I skipped hosted builders on Screen 4.7.",
-                    "fix": "This exact workflow works on your Screen 4.6 prototype in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas, or watch the 13-minute video and keep Step 4's prompt in your notes."
+                    "fix": "This exact workflow works on your Screen 4.6 prototype in Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks), or watch the 13-minute video and keep Step 4's prompt in your notes."
                   }
                 ],
                 "capabilities": [],
@@ -3107,7 +3107,7 @@
                 "goal": "By the end you will have practiced showing or publishing your checked, made-up-data prototype, tested what someone else would see, and taken any temporary link down.",
                 "youNeed": [
                   "Your checked prototype from Screen 4.6 (or 4.7), backed up with a Save Point on Screen 4.8 and verified on Screen 4.10",
-                  "Choose one practice route: (A) built only in Gemini Canvas, Claude Artifacts, or ChatGPT Canvas: show it on your own screen, or use the chat tool's own share link only if IT allows it; (B) Replit Publish (from Screen 4.7) for a .replit.app link; (C) Lovable Publish (from Screen 4.7); or (D) free personal Vercel Hobby (vercel.com), only if you connected Lovable to a personal GitHub account on Screen 4.7",
+                  "Choose one practice route: (A) built only in Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks): show it on your own screen, or use the chat tool's own share link only if IT allows it; (B) Replit Publish (from Screen 4.7) for a .replit.app link; (C) Lovable Publish (from Screen 4.7); or (D) free personal Vercel Hobby (vercel.com), only if you connected Lovable to a personal GitHub account on Screen 4.7",
                   "Important: Personal Hobby/free tiers are strictly for solo personal learning with made-up sample data; official workplace apps require IT-approved hosting",
                   "About 15 minutes"
                 ],
