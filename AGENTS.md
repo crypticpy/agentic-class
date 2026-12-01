@@ -11,7 +11,7 @@ This repository powers **"Getting Started with AI at Work"**, an anywhere-access
 - **Hosting:** Zero-auth static-friendly deployment on Vercel
 
 ## Persistent Build & Voice Rules
-1. **Plain English first.** Write for busy non-technical staff. Translate technical jargon inline (e.g., *Context Packet = Project Folder*, *Skill = Saved Checklist*, *Connector = App Keycard*, *Orchestrator = Project Manager*) and keep definitions in the Buzzword Translator drawer.
+1. **Plain English first.** Write for busy non-technical staff. Translate technical jargon inline (e.g., *Context Packet = Project Folder*, *Skill = Saved Checklist*, *Connector = App Keycard*, *Orchestrator = Project Manager*) and keep definitions in the Buzzword Translator modal.
 2. **Warm, calm, educational voice.** Avoid hype, marketing fluff, or intimidating engineering jargon.
 3. **Progressive disclosure by default.** Keep the main view scannable. Never show more than **3 featured videos per track** in the default view; tuck overflow resources, MCP/multi-agent internals, `SKILL.md` anatomy, and public-sector compliance guidance behind collapsible toggles.
 4. **Single source of truth for skills.** Every starter skill lives in `public/skills/<slug>/SKILL.md` following the `agentskills.io` specification (`name` matching folder, lowercase hyphenated, ≤ 64 chars; imperative `description` 1–1,024 chars; Markdown body < 500 lines). The UI reads these files at build time for 1-click **Copy as Prompt** and links directly to `/skills/<slug>/SKILL.md` for 1-click **Download**.

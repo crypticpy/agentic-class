@@ -6,7 +6,7 @@
 ## 2. Core UX & Simplicity Rules
 - **One course, in order.** The home page offers **"Start the Course (Part 1)"** and **"I need a quick Work Recipe"**. Learners move through the course one screen at a time.
 - **Progressive Disclosure:** Default view shows plain-English summaries and **at most 3 featured videos per track**; deep dives (MCP internals, multi-agent fleets, public-sector specifics, full `SKILL.md` anatomy) sit inside collapsible panels.
-- **Plain-English First:** Translate buzzwords inline (*Context Packet = Project Folder*, *Skill = Saved Checklist*, *Connector = App Keycard*, *MCP = Universal Plug*, *Orchestrator = Project Manager*) with an expandable **Buzzword Translator** drawer.
+- **Plain-English First:** Translate buzzwords inline (*Context Packet = Project Folder*, *Skill = Saved Checklist*, *Connector = App Keycard*, *MCP = Universal Plug*, *Orchestrator = Project Manager*) with an expandable **Buzzword Translator** modal.
 - **Laptop-first, zero-auth:** Fast static Next.js site on Vercel; progress is saved in the browser only. Every starter skill supports **Copy as Prompt** and **Download `SKILL.md`**.
 
 ## 3. Site Structure (v4)

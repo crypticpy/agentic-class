@@ -77,4 +77,3 @@ The research passes read pages through a summarising tool. The site paraphrases 
 - **Images and videos.** The user's plan for this stage leans on infographics and video. None exist. Prompts for a hero and one image per page are in `docs/IMAGE_PROMPTS.md` (numbers 16 to 29). No videos are planned in writing yet.
 - **Pages still to consider:** connectors and MCP, evaluating whether an agent is good enough, a glossary page, and a page of example projects.
 - **The teach-me prompts have not been run** in Copilot, ChatGPT, Claude or Gemini.
-- **Buzzword Translator.** New terms on these pages (context window, harness, worktree) are not in the drawer yet.

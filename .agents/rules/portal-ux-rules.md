@@ -12,7 +12,7 @@ description: UX, simplicity, progressive disclosure, and plain-English guardrail
      - *Connector* → App Keycard
      - *MCP* → Universal Plug
      - *Orchestrator* → Project Manager
-   - Keep the **Buzzword Translator** drawer accessible from the top navigation bar and from inline term triggers.
+   - Keep the **Buzzword Translator** modal accessible from the top navigation bar and from inline term triggers.
 
 2. **Dead-Simple Dual-Intent Entry**
    - Keep the hero uncluttered with two primary actions:

@@ -446,6 +446,56 @@ export const BUZZWORDS: BuzzwordEntry[] = [
     example: "More than one agent or agent team working side by side on separate assignments, with finished work landing in one place for you to review."
   },
   {
+    term: "Agent Loop",
+    plainEnglish: "Keep Going Until Done",
+    example: "What makes an agent different from a chat: it picks a step, uses a tool, looks at the result, and picks the next step, until the job is finished or it needs to ask you."
+  },
+  {
+    term: "Context Window",
+    plainEnglish: "Desk Space",
+    example: "Everything the AI can see right now: your instructions, the files it has read, and the conversation so far. When the desk fills up on a long job, early instructions can fall off the edge."
+  },
+  {
+    term: "Agentic Development Environment",
+    plainEnglish: "Agent Workbench",
+    example: "An app such as Claude Code, Codex, or Antigravity where the AI works directly in a folder of files on your computer while you approve what it does."
+  },
+  {
+    term: "AGENTS.md / CLAUDE.md",
+    plainEnglish: "House Rules File",
+    example: "A short plain-text file in a project folder that an agent tool reads at the start of every session: what the project is, the rules, and how to check the work."
+  },
+  {
+    term: "Plan Mode",
+    plainEnglish: "Propose First, Change Nothing",
+    example: "A setting in agent tools where the AI reads the folder and shows you its plan, and no file is created or changed until you approve."
+  },
+  {
+    term: "Permission Mode",
+    plainEnglish: "How Much It May Do Without Asking",
+    example: "A setting in agent tools that runs from asking before every change to having no limits at all. Start on the most cautious level and never choose the one with no limits."
+  },
+  {
+    term: "Worktree",
+    plainEnglish: "A Separate Copy to Work In",
+    example: "A second copy of a project folder, managed by Git, so that two agents can work at the same time without overwriting each other. The copies are combined afterwards."
+  },
+  {
+    term: "Multi-Agent Workspace",
+    plainEnglish: "Control Room",
+    example: "An app with no AI of its own that runs several agents side by side, each on a separate copy of the project, and shows you what each one changed."
+  },
+  {
+    term: "Agent Harness",
+    plainEnglish: "The Body You Put a Model Into",
+    example: "The program around an AI model that gives it a loop, tools, and memory. Some are free and open source: you install one yourself and connect a model of your choice."
+  },
+  {
+    term: "Bot",
+    plainEnglish: "An Agent You Message Like a Colleague",
+    example: "An agent added to a team chat tool such as Slack or Teams. You call it by name in a channel and it replies in the thread. An administrator decides what it can read and do."
+  },
+  {
     term: "Grounded Workspace",
     plainEnglish: "Source-Locked Notebook",
     example: "Tools like Gemini Notebook (formerly NotebookLM) that answer from the documents you provide and show where each answer came from. A Project is different: it remembers your files and instructions, but can also draw on general knowledge."
