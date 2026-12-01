@@ -1,35 +1,49 @@
 ---
-title: Worked Example: An Operating Plan, First Version
-intro: A one-page plan for Riley Park, Front-Desk Lead at Cedar Hollow, written after the first release of Put AI to Work. The team and schedule sections grow in the later units.
+title: Worked Example: An Operating Plan
+intro: A one-page plan for Riley Park, Front-Desk Lead at Cedar Hollow, written at the end of Put AI to Work.
 skill: workload-auditor
 ---
 
-# My Operating Plan (First Version): Riley Park, Front-Desk Lead
+# My Operating Plan: Riley Park, Front-Desk Lead
 
-## 1. The three pieces of work I am handing off
-| Work | How it runs now | What I still do | How I check it |
+*Dated, because it will change.*
+
+## 1. The work I have handed off
+| Work | How it runs | What I still do | How I check it |
 | --- | --- | --- | --- |
-| Monthly complaint summary | Saved checklist, run by me on the first Monday | Decide what to tell the director | Recount two categories against the log |
-| Peer-city research for the booking decision | Long research assignment, from my one-page brief | Choose the cities and the questions | Open three links and confirm the quote and the date |
-| Monday team update | Draft from my notes | Read, edit and send it myself | Read every line before sending |
+| Monthly complaint summary | A four-step chain, stopping at every gate | Decide what to recommend | Recount one category at Gate 2 |
+| Peer-city research | A long research assignment from my one-page brief | Choose the cities and the questions | Open three links and confirm the quote and the date |
+| Two-week update on the booking decision | My standing team drafts it | Read, edit and send it myself | Ten-minute review, three facts sampled |
 
-## 2. The roles I use
-| Role | What it does | What it may not do |
+## 2. My team
+| Role | Owns | May not do |
 | --- | --- | --- |
-| Researcher | Finds and quotes official sources | State a fact without a link and a date |
-| Analyst | Counts and compares from my files | Count before checking for duplicates |
-| Critic | Attacks my draft recommendation | See my reasoning first, or soften its objections |
+| Researcher | Facts from outside | State a fact without a link, a quote and a date |
+| Analyst | Numbers from my files | Count before checking for duplicates. Describe hours as money |
+| Drafter | The one-page update | Add anything that is not in a hand-over |
+| Critic | A ranked list of objections | See the reasoning first, or repeat a settled objection |
 
-## 3. My review routine
-- Read the first paragraph and the "could not confirm" list before anything else.
-- Recount one number by hand every time.
-- If I find the same mistake twice, I fix the instructions, not just the output.
+The team shares one project space: standing instructions, five reference files and a running log.
 
-## 4. My safety gates
+## 3. My standing orders
+| When | What | Sources |
+| --- | --- | --- |
+| Monday, 7:00 am | Booking watch briefing | Three public city pages and public news from the last 7 days |
+
+## 4. My review routine
+- Read in full: the first paragraph, every number, the "could not confirm" list.
+- Sample three facts at random and trace each to its source.
+- If I see the same mistake twice, I fix the instructions and note it in the running log.
+
+## 5. My safety gates
 - Made-up or public information only, unless IT has approved the source.
 - Nothing is sent to anyone until I have read it.
-- I have not connected the Reservation Ledger or the finance system. That needs IT.
+- The Reservation Ledger, the finance system and my email are not connected. That needs IT.
+- I do not check or direct any of this outside my working hours. It is ready when I arrive.
 
-## 5. What I will add next
-- A standing team with a shared project space (Unit 4).
-- One scheduled Monday briefing from public sources (Unit 5).
+## 6. My limits
+- No more than three assignments running at once.
+- Each standing piece of work has to earn its place every month, or it goes.
+
+## 7. What I want to learn next
+- Building a larger project in a tool such as Claude Code, Codex or Antigravity, on my own computer, with made-up data.

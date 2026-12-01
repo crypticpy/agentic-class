@@ -579,15 +579,226 @@
     {
       "id": "unit-2",
       "number": 2,
-      "status": "coming",
+      "status": "live",
       "shortLabel": "The Assembly Line",
       "title": "The Assembly Line",
       "shiftNumber": 2,
       "summary": "Link saved checklists so that one input produces a finished package, first by hand and then as a single agent task.",
-      "comingScreens": [
-        "From a task to a chain",
-        "Build your first chain",
-        "Let the tool run the chain"
+      "screens": [
+        {
+          "id": "task-to-chain",
+          "label": "2.1",
+          "shortLabel": "2.1 Task to Chain",
+          "title": "From a Task to a Chain",
+          "kind": "pattern",
+          "minutes": 25,
+          "leaveWith": "A map of one routine you repeat: what goes in, each step, each hand-off, and what comes out.",
+          "idea": [
+            "Most real work is a string of tasks. You export something, tidy it, count it, write it up and send it. So far you have asked AI to help with one link at a time.",
+            "A chain joins the links. One input goes in at the start and a finished package comes out at the end. In Part 1 this was called a Workflow: a fixed set of steps that you design once.",
+            "Before you build a chain, draw it. For every step, write what goes in, what is done, and what comes out. The output of one step has to be exactly what the next step needs.",
+            "Then look at each hand-off and ask how an error could slip through without anyone noticing. A duplicate row at step one becomes a wrong total at step two and a wrong sentence at step three. Each hand-off needs a check, which we call a gate."
+          ],
+          "worked": {
+            "intro": "Riley Park writes a complaint summary for the director every month. This prompt turns that routine into a four-step map, with a gate after each step.",
+            "prompt": "Help me map a routine I do every month so I can turn it into a chain. Do not process any data yet.\n\nAsk me to describe the routine from the first input to the finished result. Then draw it as a table with these columns: Step, What goes in, What is done, What comes out, Gate (how to check it).\n\nKeep it to three to five steps. If a step needs my judgment, label it \"You decide\" and do not try to automate it.\n\nThen, for each hand-off between steps, name one way an error could pass to the next step without anyone noticing, and add a check for it to that step's gate.\n\nFinish by asking me whether the map matches how I really do the work.",
+            "exampleId": "workflow-chain-example",
+            "practiceFileIds": [
+              "booking-complaint-log"
+            ]
+          },
+          "brief": {
+            "goal": "Map one routine from your own work as a chain of three to five steps.",
+            "done": [
+              "A table with a row for each step: what goes in, what is done, what comes out.",
+              "A gate after every step, with one named way an error could slip through.",
+              "At least one step marked \"You decide\"."
+            ],
+            "checkpoints": [
+              "Does each step's output match the next step's input?",
+              "Could a colleague follow the map without asking you anything?",
+              "Did you keep the judgment step for yourself?"
+            ],
+            "hints": [
+              "Pick one of the three pieces of work from your workload audit on Screen 0.2.",
+              "If the map has more than five steps, you have probably mapped two routines.",
+              "Common silent errors: duplicates, a missing month, a category spelled two ways, a date in the wrong format."
+            ]
+          },
+          "coachGoal": "map a routine I repeat as a chain of steps with a check after each one",
+          "coachFocus": "For each hand-off, make me name what could go wrong before you suggest anything.",
+          "check": {
+            "title": "Where could an error pass silently?",
+            "steps": [
+              "Point to each hand-off and say aloud what would happen if the step before it was wrong.",
+              "If the answer is \"nobody would notice\", that hand-off needs a gate.",
+              "Check that the last step before anything is sent is yours."
+            ]
+          },
+          "departments": {
+            "public-works": "Weekly service-request summary: export the requests, group by type and area, flag anything open more than 14 days, draft the note for the superintendent.",
+            "finance": "Monthly variance note: export actuals, compare with budget, flag lines over a threshold, draft the explanation for each.",
+            "hr": "New-hire packet: take the offer details, pull the right handbook sections, build the first-week schedule, draft the welcome email."
+          },
+          "capabilities": [],
+          "fallback": "",
+          "skillSlug": "process-mapper",
+          "buildsOn": [
+            {
+              "label": "Screen 1.2: Chat vs. Workflow vs. Agent",
+              "href": "/learn?part=1&screen=a-1-agents-explained"
+            },
+            {
+              "label": "Work Recipe: Map & Improve a Clunky Process",
+              "href": "/projects?recipe=process-improvement"
+            }
+          ]
+        },
+        {
+          "id": "first-chain",
+          "label": "2.2",
+          "shortLabel": "2.2 First Chain",
+          "title": "Build Your First Chain",
+          "kind": "pattern",
+          "minutes": 35,
+          "leaveWith": "A working chain you ran twice by hand, and a one-page chain card for next time.",
+          "idea": [
+            "You have a map. Now run it, one step at a time, stopping at every gate. Running it by hand first is how you find out whether the map is right.",
+            "Each step can be a saved checklist you already have. The data check might be the cleanup checklist you saved on Screen 2.4. The write-up might use a skill from the Starter Skills page. A chain is mostly things you have already built, joined in order.",
+            "At each gate, do the check before you go on. Never pass an unchecked result forward. Five minutes at a gate is cheaper than finding the mistake in the finished note.",
+            "Then run the whole chain a second time on the same input. The wording will differ and the numbers should not. If the numbers change between runs, the chain is not yet safe to reuse."
+          ],
+          "worked": {
+            "intro": "Here the complaint summary chain is run twice on the same practice log. Both runs give 47 unique complaints and the same counts. Compare yours with the answer key.",
+            "prompt": "Run the chain below on the attached file, one step at a time.\n\nRules:\n- Do one step, show me the output and the gate check, then stop and wait for me to say continue.\n- If a gate check fails, fix that step before going on.\n- Do not start any step marked \"You decide\".\n\nThe chain:\n1. Data check: remove exact duplicate rows, merge categories spelled more than one way, and list what you changed. Gate: row count before and after.\n2. Count: count by category and by month, with each share. Gate: I will recount one category by hand.\n3. Draft: write a one-page note with three things the director should know. Gate: every number in the note must appear in a table from step 2.\n4. You decide: I will write the recommendation.\n\nDo not call anything a trend from fewer than 12 months of data.",
+            "exampleId": "workflow-chain-example",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Run your own chain by hand, twice, and write its chain card.",
+            "done": [
+              "Two full runs on the same input, with matching numbers.",
+              "A gate check done and noted at every step.",
+              "A one-page chain card: the map, the gates, and the words that start the chain."
+            ],
+            "checkpoints": [
+              "Did you really stop at each gate, or wave it through?",
+              "Did the two runs give the same numbers?",
+              "Is the chain card saved where you will find it next month?"
+            ],
+            "hints": [
+              "Use made-up or scrubbed data for the first two runs.",
+              "If the runs disagree, the usual cause is a vague instruction. Tighten that step and run again.",
+              "Save each step's instructions as a saved checklist so the chain card can simply name them."
+            ]
+          },
+          "coachGoal": "run a multi-step chain by hand with a check after every step",
+          "coachFocus": "If I want to skip a gate, ask me what the check is and make me do it.",
+          "check": {
+            "title": "Run it twice and compare",
+            "steps": [
+              "Run the chain twice on the same file.",
+              "Compare the numbers, not the wording. On the practice log both runs should give 47 unique complaints and 16 about availability.",
+              "If any number differs, find the step where the runs split and tighten its instructions."
+            ]
+          },
+          "departments": {
+            "public-works": "Run the service-request chain on last week's export twice. The count of requests open more than 14 days must match.",
+            "finance": "Run the variance chain on one closed month twice. The flagged lines must be the same lines.",
+            "hr": "Run the new-hire packet chain for one made-up hire twice. The handbook sections chosen must match."
+          },
+          "capabilities": [
+            "saved-checklist",
+            "chat-upload"
+          ],
+          "fallback": "",
+          "skillSlug": "workflow-chainer",
+          "buildsOn": [
+            {
+              "label": "Screen 2.4: Save Your Monthly Data-Cleanup Checklist",
+              "href": "/learn?part=2&screen=b-4-excel-skills"
+            },
+            {
+              "label": "Screen 3.4: Package a Reusable SKILL.md",
+              "href": "/learn?part=3&screen=c-3-build-skill-md"
+            }
+          ]
+        },
+        {
+          "id": "tool-runs-chain",
+          "label": "2.3",
+          "shortLabel": "2.3 Tool Runs It",
+          "title": "Let the Tool Run the Chain",
+          "kind": "pattern",
+          "minutes": 30,
+          "leaveWith": "The same chain run as one agent task that stops at your gates, and its own account of what it did.",
+          "idea": [
+            "So far you have carried each result from one step to the next. An agent can do the carrying. You hand it the chain card and the input once, and it works through the steps on its own.",
+            "The gates stay. Tell the agent to stop at each one and show you the check. You are no longer doing the steps, and you are still approving every hand-off.",
+            "Ask for an account of the work at the end: what it did at each step, what it changed, and anything it was unsure about. Read it before you read the result. It is the quickest way to see whether a step was skipped.",
+            "Keep the last step for yourself. The agent prepares the package. You decide what it means and what to recommend. That split between preparing and deciding carries through the rest of this section."
+          ],
+          "worked": {
+            "intro": "Section 4 of the example shows the complaint chain run by an agent in one go. It stopped three times, corrected one of its own sentences, and left the recommendation to Riley.",
+            "prompt": "Run the chain on the attached chain card, using the attached file.\n\nWork through the steps in order by yourself, with these rules:\n1. Stop at every gate. Show me the gate check and wait for my go-ahead.\n2. If a gate check fails, fix the step and show me again.\n3. Do not start any step marked \"You decide\".\n4. Do not send, share or save anything outside this chat.\n\nWhen you reach the end, give me an account of your work: what you did at each step, what you changed in the data, and anything you were unsure about.",
+            "exampleId": "workflow-chain-example",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Hand your own chain to an agent and compare the result with your by-hand runs.",
+            "done": [
+              "One agent run that stopped at every gate.",
+              "An account of work you have read.",
+              "A note of anything that differed from your by-hand runs, and why."
+            ],
+            "checkpoints": [
+              "Did the agent stop at each gate, or run straight through?",
+              "Do its numbers match your two by-hand runs?",
+              "Did it leave the \"You decide\" step alone?"
+            ],
+            "hints": [
+              "Choose manual approval if your tool offers it.",
+              "If the agent runs past a gate, stop it and say so. Then add \"wait for my go-ahead\" to the chain card.",
+              "No agent mode? Paste the chain card into a normal chat and say \"continue\" at each gate. You are the conveyor belt, and the chain still works."
+            ]
+          },
+          "coachGoal": "hand a chain to an agent while keeping a check at every step",
+          "coachFocus": "After the run, ask me what the account of work tells me before you comment on the result.",
+          "check": {
+            "title": "Read the agent's own account",
+            "steps": [
+              "Read the account of work before the result.",
+              "Check that every step and every gate is listed.",
+              "Compare one number with your by-hand run. If it differs, ask the agent which step produced it."
+            ]
+          },
+          "departments": {
+            "public-works": "Hand over the service-request chain. Check the agent did not treat repeat reports of one pothole as separate requests.",
+            "finance": "Hand over the variance chain. Check it did not explain a variance it had no information about.",
+            "hr": "Hand over the new-hire packet chain. Check it used the current handbook and not an older file."
+          },
+          "capabilities": [
+            "agent-mode"
+          ],
+          "fallback": "Agent mode needs a paid plan on Copilot and Claude, and a personal account on Gemini. Without it, paste your chain card into a normal chat and type \"continue\" at each gate. It is slower, and you keep every check.",
+          "skillSlug": "workflow-chainer",
+          "buildsOn": [
+            {
+              "label": "Screen 3.1: The Trust Ladder",
+              "href": "/learn?part=3&screen=building-blocks"
+            },
+            {
+              "label": "Screen 4.13: Automate Instead",
+              "href": "/learn?part=4&screen=d-9-automate-instead"
+            }
+          ]
+        }
       ]
     },
     {
@@ -943,31 +1154,563 @@
     {
       "id": "unit-4",
       "number": 4,
-      "status": "coming",
+      "status": "live",
       "shortLabel": "The Standing Team",
       "title": "The Standing Team",
       "shiftNumber": 4,
       "summary": "Move from a project that ends to a team that stays: named roles, a shared memory, and a quick routine for reviewing its work.",
-      "comingScreens": [
-        "Design your team",
-        "Give the team a memory",
-        "Reviewing instead of doing",
-        "When the team gets it wrong"
+      "screens": [
+        {
+          "id": "design-team",
+          "label": "4.1",
+          "shortLabel": "4.1 Design Your Team",
+          "title": "Design Your Team",
+          "kind": "pattern",
+          "minutes": 30,
+          "leaveWith": "A roster of three or four AI roles: what each owns, what each may not do, and how work is handed over.",
+          "idea": [
+            "The engagement in Unit 3 had a beginning and an end. Much of your work does not. The same kind of request comes back every week, and each time you set up the same roles again.",
+            "A standing team is a set of roles you set up once and keep. Each role has a job, limits and a place in the order of work. In your tool these may be called custom agents, skills or sub-agents. We call each one a Specialist.",
+            "Design it the way you would a small human team. Give every piece of output one owner. Give every role something it may not do. Decide what a good hand-over between two roles contains.",
+            "Keep it small. Three or four roles is plenty. Each extra role is one more set of instructions to maintain and one more piece of work to review. Add a role only when you can name the work it would own."
+          ],
+          "worked": {
+            "intro": "Riley needs a short update on the booking decision every two weeks. This prompt designs a four-role team for it: Researcher, Analyst, Drafter and Critic.",
+            "prompt": "Help me design a small standing team of AI helpers for work that comes back regularly.\n\nFirst ask me: what work comes back every week or month, what goes in, what must come out, who reads it, and what has gone wrong before.\n\nThen write a roster as a table: Role, Owns, May not do, Hands over to, What a good hand-over contains. Use three or four roles with plain names. No two roles may own the same output. Every role needs at least one \"may not do\".\n\nFor each role, write two or three sentences of instructions I can paste into my AI tool.\n\nI am accountable for everything the team produces. Nothing is sent to anyone until I have read it. Do not suggest connecting email, shared drives or work systems.",
+            "exampleId": "agent-team-example",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Design a standing team for one piece of recurring work from your own job.",
+            "done": [
+              "A roster of three or four roles, each with an owner's job and a \"may not do\".",
+              "Paste-ready instructions for each role.",
+              "A sentence stating what you, the manager, still own."
+            ],
+            "checkpoints": [
+              "Does every output have exactly one owner?",
+              "Could you remove a role without losing anything? If so, remove it.",
+              "Is there a critic, and is it kept apart from the drafter?"
+            ],
+            "hints": [
+              "Start from the roles you used in Unit 3. Most teams need a researcher or analyst, a drafter and a critic.",
+              "Write \"may not do\" from mistakes you have already seen.",
+              "If your tool has no custom helpers, save each role's instructions as a saved checklist."
+            ]
+          },
+          "coachGoal": "design a small standing team of AI roles for work that comes back regularly",
+          "coachFocus": "Challenge any role I cannot name a concrete output for.",
+          "check": {
+            "title": "One owner per job",
+            "steps": [
+              "List every output the team produces.",
+              "Write one role name beside each. If you write two, redraw the line between them.",
+              "Check that the final read before anything leaves is yours."
+            ]
+          },
+          "departments": {
+            "public-works": "A team for the weekly service-request review: an Analyst for the counts, a Drafter for the superintendent's note, a Critic who asks what the crews would say.",
+            "finance": "A team for monthly reporting: an Analyst for variances, a Drafter for explanations, a Critic who reads as an auditor.",
+            "hr": "A team for policy questions: a Researcher for published practice, a Drafter for the plain-English answer, a Critic who reads as an employee."
+          },
+          "capabilities": [
+            "custom-agents"
+          ],
+          "fallback": "No custom helpers on your account? Save each role's instructions as a saved checklist, and open a separate chat for each role. The design is the same.",
+          "skillSlug": "agent-team-designer",
+          "buildsOn": [
+            {
+              "label": "Work Recipe: Project Charter & RACI",
+              "href": "/projects?recipe=project-charter-raci"
+            },
+            {
+              "label": "Screen 3.5: the 4-Role AI Council",
+              "href": "/learn?part=3&screen=c-4-claude-cowork"
+            }
+          ]
+        },
+        {
+          "id": "team-memory",
+          "label": "4.2",
+          "shortLabel": "4.2 Team Memory",
+          "title": "Give the Team a Memory",
+          "kind": "pattern",
+          "minutes": 30,
+          "leaveWith": "A shared project space holding standing instructions, reference files and a running log, tested with a fresh session.",
+          "idea": [
+            "An AI helper starts every new chat knowing nothing about last week. A team that forgets everything is a group of strangers you brief again each time.",
+            "The fix is the Project Folder from Part 1, grown up. Most tools now have a project space that keeps instructions and files together across chats. Put three things in it.",
+            "First, standing instructions: the purpose, the audience and the rules every role follows. Second, reference files: the documents the team should treat as true. Third, a running log: a dated list of decisions, corrections and open questions.",
+            "The running log is the part that makes a team improve. When you correct a mistake, write the correction in the log and it stays corrected. Ask the team to update the log at the end of every session, and read what it adds."
+          ],
+          "worked": {
+            "intro": "Riley's project space holds five reference files, a short set of rules and a running log. After three weeks, a fresh chat could say where things stood without being told.",
+            "prompt": "Help me set up a shared project space for my team of AI helpers.\n\nWrite three things I can paste into the project:\n1. Standing instructions: the purpose, who reads the output, and the rules every role follows. Ask me for these first.\n2. A list of reference files the team should treat as true, with one line on what each is for.\n3. A running log with three headings: Decisions, Corrections, Open questions. Start it with today's entries.\n\nAdd this rule to the standing instructions: \"At the end of every session, add dated entries to the running log for any decision made, any correction given, and any question still open. Read the running log before starting work.\"\n\nKeep the standing instructions under 200 words.",
+            "exampleId": "agent-team-example",
+            "practiceFileIds": [
+              "booking-system-current-notes",
+              "booking-complaint-log",
+              "booking-system-budget-line",
+              "booking-vendor-one-pagers",
+              "booking-pilot-evaluation-summary"
+            ]
+          },
+          "brief": {
+            "goal": "Set up the project space for your own team and test whether it remembers.",
+            "done": [
+              "A project space with standing instructions under 200 words.",
+              "Reference files added, each with a known purpose.",
+              "A running log with at least three dated entries, and a passed fresh-session test."
+            ],
+            "checkpoints": [
+              "Are the reference files safe to store in this tool?",
+              "Does the log record corrections, not only decisions?",
+              "Did a brand-new chat know where things stood?"
+            ],
+            "hints": [
+              "Keep instructions short. Long instructions get followed less reliably.",
+              "Remove a reference file when it goes out of date. An old file treated as true is worse than none.",
+              "If your tool has no project space, keep the three items in one document and paste it at the start of each chat. That is the Restart Note from Screen 1.6."
+            ]
+          },
+          "coachGoal": "set up a shared project space so my team of AI helpers keeps its memory between sessions",
+          "coachFocus": "Help me cut my standing instructions down. Ask what would be lost if each sentence were removed.",
+          "check": {
+            "title": "Start a fresh session",
+            "steps": [
+              "Open a brand-new chat inside the project.",
+              "Type only: \"Where are we, and what is still open?\"",
+              "If the answer misses a decision or repeats a corrected mistake, the log or the instructions need fixing."
+            ]
+          },
+          "departments": {
+            "public-works": "Reference files: the service standards and the current crew areas. Log: which request types were merged, and why.",
+            "finance": "Reference files: the adopted budget and the chart of accounts. Log: every variance explanation that was corrected.",
+            "hr": "Reference files: the current handbook and policy memos, with dates. Log: which questions were sent on to a person."
+          },
+          "capabilities": [
+            "project-space"
+          ],
+          "fallback": "",
+          "skillSlug": "agent-team-designer",
+          "buildsOn": [
+            {
+              "label": "Screen 1.3: Your Project Folder",
+              "href": "/learn?part=1&screen=a-2-copilot-notebooks"
+            },
+            {
+              "label": "Screen 1.6: Save a Restart Note",
+              "href": "/learn?part=1&screen=a-5-free-copilot"
+            }
+          ]
+        },
+        {
+          "id": "review-not-do",
+          "label": "4.3",
+          "shortLabel": "4.3 Review, Not Redo",
+          "title": "Reviewing Instead of Doing",
+          "kind": "pattern",
+          "minutes": 25,
+          "leaveWith": "A ten-minute review routine: what you read in full, what you sample, and what you send back.",
+          "idea": [
+            "Once a team is doing the work, your job changes. You stop being the person who produces the update and become the person who decides whether it is good enough. That is a different skill, and it is the one this unit is about.",
+            "There are two ways to get it wrong. One is to trust the work because it reads well. The other is to redo all of it yourself, which saves no time at all.",
+            "The middle path is the one a good manager uses. Read a few things in full: the opening, every number, every recommendation, and the list of what could not be confirmed. Then sample: pick three facts at random and trace each one back to its source.",
+            "Random matters. If you only check the parts that look doubtful, you will miss the confident mistakes. Three facts chosen by chance tell you more than ten chosen by suspicion."
+          ],
+          "worked": {
+            "intro": "Riley reviewed a two-week update in ten minutes. Two sampled facts were right. The third had turned a vendor's sales claim into a finding.",
+            "prompt": "Help me review a piece of work produced by my AI team. You are a second reviewer. I decide whether it is good enough.\n\nI will give you the work, the instructions the team was given, and the sources.\n\n1. Tell me what to read in full: the first paragraph, every number, every recommendation, and any \"could not confirm\" list.\n2. Choose three facts from the work at random. For each, tell me which source to open and what to look for. Do not tell me whether it is right. I will check and report back.\n3. Compare the work with the instructions and list anything that was asked for and is missing.\n4. After I report my checks, sort every problem as Wrong fact, Skipped step, Overstated claim, Missing item or Style only.\n\nSay plainly what you checked yourself and what you did not.",
+            "exampleId": "agent-review-example",
+            "practiceFileIds": [
+              "booking-pilot-evaluation-summary",
+              "booking-vendor-one-pagers",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Write your own ten-minute review routine and use it on one real piece of AI-produced work.",
+            "done": [
+              "A routine on half a page: read in full, sample, send back if.",
+              "One piece of work reviewed with it, with three facts traced to their sources.",
+              "A note of how long it really took."
+            ],
+            "checkpoints": [
+              "Did you choose the three facts at random?",
+              "Did you open the sources yourself?",
+              "Did you stop yourself from rewriting it?"
+            ],
+            "hints": [
+              "Number the facts in the work and ask a colleague for three numbers, or roll a die.",
+              "Set a timer. If the review takes thirty minutes, the work or the routine needs changing.",
+              "\"Send back if\" should be specific, such as \"any number with no source\"."
+            ]
+          },
+          "coachGoal": "review work produced by AI in ten minutes without redoing it",
+          "coachFocus": "Do not check facts for me. Tell me where to look and let me report what I find.",
+          "check": {
+            "title": "Sample, do not redo",
+            "steps": [
+              "Pick three facts at random and trace each to its source.",
+              "In the worked example, \"cut phone calls by 60%\" is traced to the Linden Ridge review, which shows 410 falling to 190: that is 54%.",
+              "If one of three is wrong, sample three more before you trust the rest."
+            ]
+          },
+          "departments": {
+            "public-works": "Sample three request counts from the weekly note and find each in the export.",
+            "finance": "Sample three variance figures and recalculate each from actual and budget.",
+            "hr": "Sample three policy statements from a drafted answer and find each in the handbook."
+          },
+          "capabilities": [],
+          "fallback": "",
+          "skillSlug": "agent-work-reviewer",
+          "buildsOn": [
+            {
+              "label": "Screen 1.6: Verify Uploaded Spreadsheets",
+              "href": "/learn?part=1&screen=a-5-free-copilot"
+            }
+          ]
+        },
+        {
+          "id": "team-wrong",
+          "label": "4.4",
+          "shortLabel": "4.4 When It Goes Wrong",
+          "title": "When the Team Gets It Wrong",
+          "kind": "pattern",
+          "minutes": 25,
+          "leaveWith": "A short list of warning signs, and the habit of fixing the instructions as well as the output.",
+          "idea": [
+            "Your team will get things wrong. A standing team, unlike a one-off chat, can be corrected so the mistake does not come back.",
+            "When you find a mistake, ask whether you have seen it before. If it is new, fix the output. If it is the second time, the problem is in the instructions, the reference files or the hand-over between two roles.",
+            "Fix the cause in one sentence, added to the instructions of the role that made the mistake. Then write the correction in the running log with the date. Next time, check that it held and that nothing else changed.",
+            "Keep a short list of warning signs by your screen. A number with no source. A round number where your files have an exact one. Time described as money. Sales language that has drifted into a finding. A critic who agrees with everything."
+          ],
+          "worked": {
+            "intro": "Riley found four problems in one update. Three had happened before, so three sentences went into the team's instructions. Two weeks later, all three fixes had held.",
+            "prompt": "My AI team made the mistakes below. Help me fix the cause, not only the output.\n\nFor each mistake:\n1. Say whether it looks like a one-off or a pattern, and what in the instructions, the reference files or a hand-over could have caused it.\n2. Write the fix to the output.\n3. If it is a pattern, write one sentence to add to the standing instructions of the role responsible. Keep it specific and short.\n4. Write a dated entry for the running log.\n\nThen write one message I can send to the team containing all the corrections.\n\nDo not rewrite the whole set of instructions. Change as little as possible.\n\nThe mistakes:\n[List them here]",
+            "exampleId": "agent-review-example",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Correct one repeated mistake in your own team at its cause, and confirm the fix holds.",
+            "done": [
+              "Your own list of four or five warning signs.",
+              "One mistake traced to its cause, with a one-sentence fix added to a role's instructions.",
+              "A dated log entry, and a later check that the mistake did not return."
+            ],
+            "checkpoints": [
+              "Is the fix one sentence, or did you rewrite everything?",
+              "Did you change only the role that made the mistake?",
+              "Did you check again after the next run?"
+            ],
+            "hints": [
+              "Vague instructions cause most repeat mistakes. Replace \"be careful with numbers\" with the exact rule.",
+              "If a fix does not hold, look at the reference files. The team may be reading something out of date.",
+              "Do not add a rule for a mistake that happened once. Instructions that grow without limit stop being followed."
+            ]
+          },
+          "coachGoal": "trace a repeated mistake by my AI team to its cause and fix the instructions",
+          "coachFocus": "Ask me whether I have seen each mistake before, and stop me rewriting more than one sentence.",
+          "check": {
+            "title": "Fix the cause once",
+            "steps": [
+              "After the next run, look for the same mistake.",
+              "Confirm nothing else changed for the worse.",
+              "Record in the running log that the fix held, with the date."
+            ]
+          },
+          "departments": {
+            "public-works": "Repeat mistake: the note keeps counting closed requests as open. Cause: the instructions never said which status values count as open.",
+            "finance": "Repeat mistake: variances explained with reasons nobody gave. Cause: no rule to write \"reason not known\".",
+            "hr": "Repeat mistake: answers quote last year's leave policy. Cause: two versions of the handbook in the reference files."
+          },
+          "capabilities": [],
+          "fallback": "",
+          "skillSlug": "agent-work-reviewer",
+          "buildsOn": [
+            {
+              "label": "Screen 3.6: When Simple Beats Complex",
+              "href": "/learn?part=3&screen=c-5-effective-agents"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "unit-5",
       "number": 5,
-      "status": "coming",
+      "status": "live",
       "shortLabel": "The Fleet",
       "title": "The Fleet",
       "shiftNumber": 5,
-      "summary": "Several teams working side by side and on a schedule, so that work is ready when you arrive.",
-      "comingScreens": [
-        "Work that is ready when you arrive",
-        "Running work side by side",
-        "Your morning desk",
-        "Right-size the fleet"
+      "summary": "Several pieces of work running side by side and on a schedule, so that work is ready when you arrive.",
+      "screens": [
+        {
+          "id": "ready-when-you-arrive",
+          "label": "5.1",
+          "shortLabel": "5.1 Ready When You Arrive",
+          "title": "Work That Is Ready When You Arrive",
+          "kind": "pattern",
+          "minutes": 30,
+          "leaveWith": "One standing order: a scheduled briefing built from public sources, waiting for you at the start of the day.",
+          "idea": [
+            "Everything so far has started when you typed something. A scheduled task starts on its own. You ask once, and the work is prepared on a timetable. We call this a Standing Order.",
+            "The aim is that preparation is done before you sit down. It is not that you work more hours. Do not check or direct your agents outside your working hours, and do not let a schedule become a reason to.",
+            "Start with public information only: published reports, other cities' web pages, grant notices, news. A scheduled task that reads only public sources needs no connection to your email, your files or any work system.",
+            "Connecting a scheduled task to a work system is a different matter. It raises real questions about records, about who can see the output, and about access when nobody is watching. Ask your IT team first, and bring them your standing order in writing. On many work accounts scheduling is not available at all, so this may be something you practice on a personal account with public information."
+          ],
+          "worked": {
+            "intro": "Riley's Monday briefing checks three real, public city pages for changes and looks for anything new from the last seven days. The sample output is a template: we will not invent what those pages say next week.",
+            "prompt": "Set up a recurring task. Every Monday at 7:00 am, prepare a briefing called \"Booking watch\".\n\nCheck these three public pages and tell me whether anything about reservations, refunds or fees has changed since last week:\n- https://bouldercolorado.gov/services/park-shelter-reservations\n- https://www.cityofmadison.com/parks/reserve/shelters/policies.cfm\n- https://www.cityofkyle.gov/rentals\n\nFor each page, say \"No change found\" or quote the new wording in under 25 words, and give the link.\n\nThen look for anything published in the last 7 days by a city government about online facility booking. Give at most three items, each with a source, a date and a link. If you find nothing, say \"Nothing new this week\".\n\nKeep it under 200 words. Do not send it to anyone. Do not use my files or my email.",
+            "exampleId": "standing-order-example",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Write one standing order for your own work, using public sources only.",
+            "done": [
+              "A standing order in writing: when, what, which sources, how long, and what it must not do.",
+              "\"Nothing new\" allowed as an answer.",
+              "Two runs received and checked, whether scheduled or pasted in by hand."
+            ],
+            "checkpoints": [
+              "Does it use public information only?",
+              "Does every item have to carry a date and a link?",
+              "Have you decided when you will stop it?"
+            ],
+            "hints": [
+              "Good subjects: peer cities' pages on your service, grant notices in your field, published guidance from a state or federal agency.",
+              "Name the pages. \"Search the web for news\" produces filler.",
+              "If your account cannot schedule, save the order as a file and paste it in on Monday morning. It takes a minute."
+            ]
+          },
+          "coachGoal": "write a scheduled briefing that uses public sources only and is ready when I start work",
+          "coachFocus": "Ask me what I would do differently on a Monday because of this briefing. If I cannot say, help me change it.",
+          "check": {
+            "title": "Is every item dated and linked?",
+            "steps": [
+              "Check that each line has a date and a link.",
+              "Open one link and confirm the page says what the briefing says.",
+              "If the briefing reports a change, read the page yourself before you tell anyone."
+            ]
+          },
+          "departments": {
+            "public-works": "A weekly check of the state transportation department's funding notices and two peer cities' service-standard pages.",
+            "finance": "A weekly check of published guidance from your state auditor and the government accounting standards body.",
+            "hr": "A weekly check of your state labor department's published updates and two peer cities' job-posting pages."
+          },
+          "capabilities": [
+            "scheduled-tasks"
+          ],
+          "fallback": "Scheduling needs a paid plan on Copilot and Claude. ChatGPT allows a few on the free plan. On Gemini it is limited and partly for personal accounts only. Without it, save the standing order as a file and paste it into a chat by hand each Monday.",
+          "skillSlug": "trend-briefing-builder",
+          "buildsOn": [
+            {
+              "label": "Screen 4.13: Automate Instead",
+              "href": "/learn?part=4&screen=d-9-automate-instead"
+            },
+            {
+              "label": "Screen 1.1: Your Tool Setup & Data Safety",
+              "href": "/learn?part=1&screen=setup-safety"
+            }
+          ]
+        },
+        {
+          "id": "side-by-side",
+          "label": "5.2",
+          "shortLabel": "5.2 Side by Side",
+          "title": "Running Work Side by Side",
+          "kind": "pattern",
+          "minutes": 30,
+          "leaveWith": "Two or three assignments running at the same time, each with its own brief and its own boundary.",
+          "idea": [
+            "A research assignment can take twenty minutes. An agent working through a chain can take longer. You do not have to watch. You can start a second piece of work, and a third, and come back when they are done.",
+            "Several agents or teams working at once is what people mean by a Fleet. It sounds grand. In practice it is two or three briefs started before a meeting.",
+            "Each assignment needs its own brief, exactly as on Screen 1.1. The new rule is about boundaries: no two assignments get the same job. If two of them touch the same subject, write down where one stops and the other starts.",
+            "Decide in advance what an assignment should do when it is unsure. Some should stop and ask. Others should leave a blank, list the question and carry on. An assignment that stops to ask while you are in a meeting has simply stopped."
+          ],
+          "worked": {
+            "intro": "Riley started three assignments before a morning of meetings: more peer-city research, the complaint chain, and a demo question sheet. Section 1 of the example shows the three briefs and the boundary between them.",
+            "prompt": "I am about to start three pieces of work at the same time. Help me write a short brief for each so they do not overlap.\n\nAsk me to describe the three pieces of work. Then for each one write:\n- The job, in one sentence.\n- The sources it may use.\n- What it must not do.\n- What \"done\" looks like.\n- What to do when unsure: stop and ask, or leave a blank and list the question.\n\nThen check the three briefs against each other. If any two could produce the same output or touch the same subject, tell me, and write one sentence for each stating the boundary.\n\nFinish with the order I should start them in, longest first.",
+            "exampleId": "fleet-desk-example",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-vendor-one-pagers"
+            ]
+          },
+          "brief": {
+            "goal": "Run two or three pieces of your own work at the same time, each from its own brief.",
+            "done": [
+              "Two or three briefs, each with a job, sources, limits and a \"when unsure\" rule.",
+              "A written boundary wherever two briefs touch the same subject.",
+              "All of them finished and read by you."
+            ],
+            "checkpoints": [
+              "Is any job given to two assignments?",
+              "Did you start the longest one first?",
+              "Did anything finish with nobody waiting for it?"
+            ],
+            "hints": [
+              "Start with two. Add a third when two feels easy.",
+              "Running several at once uses up your plan's allowance faster.",
+              "No parallel tasks on your account? Open separate chats, paste one brief into each, and move between them."
+            ]
+          },
+          "coachGoal": "run two or three pieces of AI work at the same time without them overlapping",
+          "coachFocus": "Check my briefs against each other and point out any overlap before I start.",
+          "check": {
+            "title": "No two agents given the same job",
+            "steps": [
+              "Read your briefs side by side.",
+              "For any shared subject, check the boundary sentence is in both briefs.",
+              "Afterwards, look for the same fact reported twice with different values. That is an overlap you missed."
+            ]
+          },
+          "departments": {
+            "public-works": "Side by side: peer-city research on repair targets, the weekly request chain, and a draft of next week's crew briefing notes.",
+            "finance": "Side by side: research on fee practices, the variance chain, and a first draft of a budget presentation outline.",
+            "hr": "Side by side: research on a policy question, a new-hire packet, and a draft of interview questions for one role."
+          },
+          "capabilities": [
+            "parallel-tasks",
+            "long-research"
+          ],
+          "fallback": "Running several agent tasks at once needs a paid plan on most tools, and a personal account on Gemini. Without it, open two or three ordinary chats, paste one brief into each, and switch between them. The briefs and the boundaries matter more than the feature.",
+          "skillSlug": "research-brief-writer",
+          "buildsOn": [
+            {
+              "label": "Screen 3.6: Right-Size Your Setup",
+              "href": "/learn?part=3&screen=c-5-effective-agents"
+            }
+          ]
+        },
+        {
+          "id": "morning-desk",
+          "label": "5.3",
+          "shortLabel": "5.3 Your Morning Desk",
+          "title": "Your Morning Desk",
+          "kind": "pattern",
+          "minutes": 25,
+          "leaveWith": "One place where finished work lands, sorted into what needs your decision and what is for information.",
+          "idea": [
+            "When several pieces of work finish while you are away, you come back to a pile. What matters then is knowing what to look at first.",
+            "A morning desk is one place where everything lands, sorted into two groups. Needs my decision: an agent stopped at a gate, asked a question, or wants approval. For information: finished work that only needs reading and checking.",
+            "Deal with decisions first. An agent waiting for your answer is doing nothing. Then review the finished work with the routine from Screen 4.3.",
+            "One rule holds the whole section together: nothing leaves the desk without a human read. However many agents you run, and however good they become, you are the one who sends, publishes and signs."
+          ],
+          "worked": {
+            "intro": "Two hours after starting three assignments, Riley came back to two questions and two finished pieces. Section 2 of the example shows the desk, and what Riley did with each item.",
+            "prompt": "Several pieces of AI work have finished or are waiting for me. Help me sort them.\n\nI will paste or describe each item. Put each one in a table under one of two headings:\n\nNeeds my decision: From, What it is asking, What I need to check before answering.\nFor information: From, What arrived, What to read in full, Three facts to sample.\n\nPut \"Needs my decision\" first, with the item that is blocking the most work at the top.\n\nDo not answer the questions for me and do not approve anything. Do not send, forward or share any item.",
+            "exampleId": "fleet-desk-example",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Set up your own morning desk and clear it once.",
+            "done": [
+              "One place you look first, whether it is your tool's task list or a simple note.",
+              "Every waiting item sorted into the two groups.",
+              "Decisions answered first, and every finished item read before it went anywhere."
+            ],
+            "checkpoints": [
+              "Did you answer the waiting questions before reading finished work?",
+              "Did anything get sent without your read?",
+              "Did you find work you had forgotten you started?"
+            ],
+            "hints": [
+              "Your tool may already list tasks by status, such as \"Needs your input\" and \"Complete\". Use that list as your desk.",
+              "If it does not, keep a short note: what you started, when, and what it should return.",
+              "Clear the desk at a set time, such as the start of the day and after lunch. Not all day."
+            ]
+          },
+          "coachGoal": "sort and review several pieces of finished AI work in the right order",
+          "coachFocus": "Do not answer the agents' questions for me. Ask me what I would need to know to answer each one.",
+          "check": {
+            "title": "Nothing leaves without a human read",
+            "steps": [
+              "For each item you sent on today, confirm you read it start to finish.",
+              "Check the \"For information\" group with three sampled facts.",
+              "Count the items you had forgotten. If there are any, you are running too many."
+            ]
+          },
+          "departments": {
+            "public-works": "Decision first: an agent asks whether to include requests from a storm day in the weekly average.",
+            "finance": "Decision first: an agent asks whether a one-time grant belongs in the recurring baseline.",
+            "hr": "Decision first: an agent asks which of two handbook versions is current."
+          },
+          "capabilities": [
+            "parallel-tasks"
+          ],
+          "fallback": "If your tool has no task list, keep a five-line note of what you started and what each should return. Tick each off as you read it.",
+          "skillSlug": "agent-work-reviewer",
+          "buildsOn": [
+            {
+              "label": "Screen 3.1: The Trust Ladder",
+              "href": "/learn?part=3&screen=building-blocks"
+            }
+          ]
+        },
+        {
+          "id": "right-size-fleet",
+          "label": "5.4",
+          "shortLabel": "5.4 Right-Size",
+          "title": "Right-Size the Fleet",
+          "kind": "pattern",
+          "minutes": 25,
+          "leaveWith": "A rule for when to add an agent, when to remove one, and an honest count of what yours cost you.",
+          "idea": [
+            "It is easy to keep adding. A briefing here, a watcher there, another role on the team. Each one seems free. None of them is.",
+            "Every standing piece of work costs three things. It uses your plan's allowance, and on some tools it is billed by use. It takes your attention, because you have to read what it produces. And it carries risk, because it is one more thing running that could be wrong.",
+            "Once a month, list everything that runs for you. For each one, ask what it saved or caught last month. If you cannot name something, remove it. You can always start it again.",
+            "The goal was never the largest possible fleet. It is the smallest set of helpers that takes real work off your desk and that you can still check properly. For many people that is one chain, one small team and one briefing."
+          ],
+          "worked": {
+            "intro": "After a month, Riley listed four standing pieces of work. Three had earned their place. One had produced nothing useful in four weeks and was removed. Sections 4 and 5 of the example show the review and what it all cost.",
+            "prompt": "Help me review everything my AI tools do for me on a regular basis.\n\nAsk me to list each standing piece of work: chains, teams, scheduled briefings and anything else that runs regularly.\n\nFor each one, ask me:\n1. What did it save or catch last month? I must give a real example.\n2. How long did I spend reviewing it?\n3. What information does it touch?\n\nPut the answers in a table and give a verdict for each: Keep, Change or Remove. Recommend Remove for anything where I could not give a real example.\n\nThen tell me the total time I spend reviewing each week, by my own estimates, and ask me whether that feels right.\n\nUse only what I tell you. Do not estimate savings for me.",
+            "exampleId": "fleet-desk-example",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Review everything that runs for you and decide what stays.",
+            "done": [
+              "A list of every standing piece of work, with what each saved or caught last month.",
+              "A verdict for each: keep, change or remove.",
+              "Your own rule, in one sentence, for adding a new one."
+            ],
+            "checkpoints": [
+              "Did you give a real example for each \"keep\"?",
+              "Did you count your review time honestly?",
+              "Did you remove at least one thing, or can you say why not?"
+            ],
+            "hints": [
+              "If you have been at this for less than a month, review what you have and set a date to do it again.",
+              "\"It might be useful one day\" is a reason to remove it.",
+              "Put the monthly review in your calendar. Fifteen minutes is enough."
+            ]
+          },
+          "coachGoal": "review everything AI does for me regularly and remove what is not earning its place",
+          "coachFocus": "Do not accept 'it is probably useful'. Ask me for one real example from last month for each item.",
+          "check": {
+            "title": "Did each one save real time last month?",
+            "steps": [
+              "Beside each standing piece of work, write one thing it saved or caught last month.",
+              "Add up your weekly review time. In the worked example it is about 45 minutes.",
+              "Remove anything with a blank beside it."
+            ]
+          },
+          "departments": {
+            "public-works": "Keep the weekly request chain if the superintendent uses the note. Remove a news watch nobody reads.",
+            "finance": "Keep the variance chain. Question a daily briefing if the month only closes once.",
+            "hr": "Keep the new-hire packet team in hiring season. Pause it when nobody is starting."
+          },
+          "capabilities": [],
+          "fallback": "",
+          "skillSlug": "workload-auditor",
+          "buildsOn": [
+            {
+              "label": "Screen 3.6: Right-Size Your Setup",
+              "href": "/learn?part=3&screen=c-5-effective-agents"
+            }
+          ]
+        }
       ]
     },
     {
@@ -977,32 +1720,32 @@
       "shortLabel": "Your Plan",
       "title": "Your Operating Plan",
       "shiftNumber": null,
-      "summary": "Put what you have built on one page: the work you are handing off, the roles you use, how you review, and your safety gates.",
+      "summary": "Put what you have built on one page: the work you hand off, your team, your standing orders, how you review, and your safety gates.",
       "screens": [
         {
           "id": "operating-plan",
           "label": "Plan",
           "shortLabel": "Your Operating Plan",
-          "title": "Your Operating Plan (First Version)",
+          "title": "Your Operating Plan",
           "kind": "capstone",
-          "minutes": 30,
+          "minutes": 35,
           "leaveWith": "One page you can keep at your desk and show your supervisor: what AI does for you, what you still do, and how you check it.",
           "idea": [
-            "You started this section with three pieces of work to hand off. Since then you have written a research brief, checked citations, read evidence critically, and run a full engagement with a critic.",
-            "An operating plan puts that on one page. It lists the work you hand off, the roles you use, how you review their work, and the lines you will not cross.",
+            "You started this section with three pieces of work to hand off. Since then you have written research briefs, checked citations, built a chain, run a full engagement with a critic, set up a team with a memory, and put work on a schedule.",
+            "An operating plan puts that on one page. It lists the work you hand off, your team, your standing orders, how you review, and the lines you will not cross.",
             "Writing it down turns a set of experiments into a way of working, and gives you something to show your supervisor or IT team. It also makes clear that you are still the one accountable.",
-            "This is a first version. The later units add a standing team and scheduled work. When you are ready for bigger projects in tools such as Claude Code, Codex or Antigravity, this page is what you will bring with you."
+            "This page is also your starting point for what comes next. When you are ready for bigger projects in tools such as Claude Code, Codex or Antigravity, on your own computer, the same plan applies: clear briefs, small teams, gates, and a human read before anything leaves."
           ],
           "worked": {
-            "intro": "Here is the first version of Riley Park's plan. It is short on purpose.",
-            "prompt": "Help me write a one-page operating plan for how I use AI at work. Ask me for each section in turn and wait for my answer:\n\n1. The three pieces of work I am handing off. For each: how it runs, what I still do myself, and how I check it.\n2. The roles I use, such as researcher, analyst and critic. For each: what it does, and what it may not do.\n3. My review routine, in three lines.\n4. My safety gates: what data I use, what must be read by me before it goes anywhere, and what I have not connected.\n5. What I want to add next.\n\nUse my words. Keep it to one page. Do not add tasks, tools or claims I did not give you.",
+            "intro": "Here is Riley Park's plan at the end of the section. It fits on one page.",
+            "prompt": "Help me write a one-page operating plan for how I use AI at work. Ask me for each section in turn and wait for my answer:\n\n1. The work I have handed off. For each: how it runs, what I still do myself, and how I check it.\n2. My team: each role, what it owns, and what it may not do.\n3. My standing orders: when each runs, what it produces, and which sources it uses.\n4. My review routine, in three lines.\n5. My safety gates: what data I use, what must be read by me before it goes anywhere, and what I have not connected.\n6. My limits: how many things I run at once, and my rule for removing one.\n7. What I want to learn next.\n\nUse my words. Keep it to one page. Do not add tasks, tools or claims I did not give you.",
             "exampleId": "operating-plan-example",
             "practiceFileIds": []
           },
           "brief": {
-            "goal": "Write the first version of your own operating plan.",
+            "goal": "Write your own operating plan.",
             "done": [
-              "One page with all five sections.",
+              "One page with all seven sections.",
               "A check written down for each piece of handed-off work.",
               "Safety gates you would be comfortable showing your IT team."
             ],
@@ -1012,8 +1755,8 @@
               "Have you shown it to one colleague or your supervisor?"
             ],
             "hints": [
-              "Go back to your workload audit from Screen 0.2 and update the three choices.",
-              "A two-line review routine you follow is better than a ten-line one you will not.",
+              "Go back to your workload audit from Screen 0.2 and see what changed.",
+              "Leave a section short or empty if you have not got there yet. An honest plan is more useful than a full one.",
               "Date the page. You will revise it."
             ]
           },
@@ -1028,9 +1771,9 @@
             ]
           },
           "departments": {
-            "public-works": "Roles might include a researcher for peer-city practice and an analyst for the request log. The crew scheduling decisions stay with you.",
-            "finance": "Roles might include an analyst for variance notes and a critic for business cases. Nothing touches the finance system.",
-            "hr": "Roles might include a researcher for policy questions and a drafter for guides. Anything about a named employee stays with you."
+            "public-works": "A request chain, a three-role team for the weekly note, and a funding-notice briefing. Decisions about which repair comes first stay with you.",
+            "finance": "A variance chain, an analyst and a critic for business cases, and a guidance watch. Nothing touches the finance system.",
+            "hr": "A new-hire packet chain, a small policy-question team, and a labor-update briefing. Anything about a named employee stays with you."
           },
           "capabilities": [],
           "fallback": "",

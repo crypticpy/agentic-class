@@ -1,6 +1,6 @@
 # Activation: Outline (Draft 1)
 
-Status: first release built on 2026-11-30 (Units 0, 1 and 3 and the capstone; see section 11). Units 2, 4 and 5 are not built.
+Status: all 24 screens built on 2026-11-30 (see sections 11 and 12).
 
 ## 1. What Activation is
 
@@ -250,6 +250,18 @@ Correction: the Notebooks, NotebookLM, ChatGPT agent, custom GPTs and Gems renam
 
 ### Not yet done
 
-- Units 2, 4 and 5.
 - Loading one starter skill in each of the four tools to confirm it works as the lessons say.
 - A review of the new content by someone from the audience.
+
+## 12. Second release: Units 2, 4 and 5 (built 2026-11-30)
+
+- **Screens (11 new):** 2.1 to 2.3, 4.1 to 4.4 and 5.1 to 5.4. The capstone now covers the whole section and has seven parts.
+- **Starter skills (3 new):** `workflow-chainer`, `agent-team-designer`, `agent-work-reviewer`. Other screens reuse `process-mapper`, `trend-briefing-builder`, `research-brief-writer` and `workload-auditor`.
+- **Worked examples (5 new, 1 rewritten):** the complaint summary as a chain, the standing team, a ten-minute review, the Monday standing order, three assignments side by side with the morning desk, and the full operating plan.
+- **No new practice files.** Every unit reuses the booking-system pack.
+
+### Points to know
+
+- **The agent-run parts of the examples are illustrations,** labeled as such: the chain run by an agent, the team's update and its mistakes, and the fleet morning. They were written for the course and are not recordings.
+- **Screen 5.1's sample briefing is a template.** The three watched pages are real, so what they will say next week is left blank.
+- **Unit 5 is mostly personal-account practice.** Scheduling and parallel tasks are missing from many work accounts, and each screen says so with a by-hand fallback.
