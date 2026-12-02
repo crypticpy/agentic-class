@@ -1,0 +1,12 @@
+{
+  "_comment": "Example organization profile. For conflict-free GitHub Pages forks, set ORG_NAME, ORG_APPROVED_TOOLS, ORG_IT_LABEL, ORG_IT_URL, ORG_POLICY_URL, and ORG_NOTE as GitHub Repository Variables instead of editing tracked files. See docs/AGENCY_FORK_GUIDE.md.",
+  "organizationName": "City of Riverview",
+  "approvedTools": [
+    "Microsoft 365 Copilot",
+    "ChatGPT Enterprise"
+  ],
+  "itContactLabel": "IT Help Desk",
+  "itContactUrl": "https://portal.riverview.example/it-help",
+  "policyUrl": "https://portal.riverview.example/ai-policy",
+  "note": "Use approved work accounts for internal drafts. Check with IT before uploading restricted records."
+}

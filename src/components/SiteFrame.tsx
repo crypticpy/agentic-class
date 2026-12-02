@@ -2,7 +2,14 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, GraduationCap } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  ChevronRight,
+  ExternalLink,
+  GraduationCap,
+} from "lucide-react";
+import { ORG_PROFILE } from "@/lib/orgProfile";
 import type { LearningProgressState } from "@/lib/useLearningProgress";
 import {
   APP_BUILDER_ROUTE,
@@ -203,6 +210,85 @@ export function SiteFrame({
           completedLessonsCount={hydrated ? completedLessons : 0}
           totalLessonsCount={totalLessons}
         />
+
+        {/* Optional Organization Banner (renders nothing when ORG_PROFILE.enabled is false) */}
+        {ORG_PROFILE.enabled && (
+          <div
+            role="region"
+            aria-label={`Organization details for ${ORG_PROFILE.organizationName}`}
+            className="border-b border-[var(--border-subtle)] bg-[var(--bg-sage-tint)] print:hidden"
+          >
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2 text-xs text-[var(--ink-secondary)] sm:px-6">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)]/20 bg-[var(--bg-surface)] px-2.5 py-0.5 font-semibold text-[var(--accent-teal-dark)]">
+                  <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Configured for {ORG_PROFILE.organizationName}</span>
+                </span>
+                {ORG_PROFILE.approvedTools.length > 0 && (
+                  <span>
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      Approved tools:
+                    </strong>{" "}
+                    {ORG_PROFILE.approvedTools.join(", ")}
+                  </span>
+                )}
+              </div>
+
+              {(ORG_PROFILE.itContactUrl || ORG_PROFILE.policyUrl) && (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  {ORG_PROFILE.itContactUrl && (
+                    <a
+                      href={ORG_PROFILE.itContactUrl}
+                      target={
+                        ORG_PROFILE.itContactUrl.startsWith("https://")
+                          ? "_blank"
+                          : undefined
+                      }
+                      rel={
+                        ORG_PROFILE.itContactUrl.startsWith("https://")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
+                    >
+                      <span>{ORG_PROFILE.itContactLabel || "IT Contact"}</span>
+                      {ORG_PROFILE.itContactUrl.startsWith("https://") && (
+                        <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      )}
+                    </a>
+                  )}
+                  {ORG_PROFILE.policyUrl && (
+                    <a
+                      href={ORG_PROFILE.policyUrl}
+                      target={
+                        ORG_PROFILE.policyUrl.startsWith("https://")
+                          ? "_blank"
+                          : undefined
+                      }
+                      rel={
+                        ORG_PROFILE.policyUrl.startsWith("https://")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
+                    >
+                      <span>Internal AI Policy</span>
+                      {ORG_PROFILE.policyUrl.startsWith("https://") && (
+                        <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      )}
+                    </a>
+                  )}
+                </div>
+              )}
+
+              {ORG_PROFILE.note && (
+                <p className="w-full text-[11px] leading-snug text-[var(--ink-muted)]">
+                  {ORG_PROFILE.note}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Breadcrumb Context Strip */}
         {breadcrumbs && breadcrumbs.length > 0 && (

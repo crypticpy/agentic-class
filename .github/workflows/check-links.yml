@@ -1,0 +1,101 @@
+name: Automated Link & Freshness Check
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check links across all data/*.json files
+        id: link-check
+        continue-on-error: true
+        run: node scripts/check-links.mjs --md-out link-report.md --json-out link-report.json
+
+      - name: Create, update, or close Automated Link & Freshness Check issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("node:fs");
+            const ISSUE_TITLE = "Automated Link & Freshness Check";
+            const { owner, repo } = context.repo;
+
+            let deadCount = 0;
+            if (fs.existsSync("link-report.json")) {
+              const report = JSON.parse(fs.readFileSync("link-report.json", "utf8"));
+              deadCount = report?.counts?.dead ?? (Array.isArray(report?.dead) ? report.dead.length : 0);
+            } else if ("${{ steps.link-check.outcome }}" !== "success") {
+              deadCount = 1;
+            }
+
+            let reportBody = fs.existsSync("link-report.md")
+              ? fs.readFileSync("link-report.md", "utf8")
+              : "Link check failed before generating link-report.md. Check workflow run logs.";
+
+            if (reportBody.length > 60000) {
+              reportBody = reportBody.slice(0, 60000) + "\n\n_(Report truncated to fit GitHub issue body limit.)_\n";
+            }
+
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const fullBody = `${reportBody}\nWorkflow run: ${runUrl}\n`;
+
+            const openIssues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: "open",
+              per_page: 100,
+            });
+            const existing = openIssues.find(
+              (issue) => !issue.pull_request && issue.title === ISSUE_TITLE
+            );
+
+            if (deadCount > 0) {
+              if (existing) {
+                await github.rest.issues.update({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  body: fullBody,
+                });
+                core.info(`Updated existing issue #${existing.number} with ${deadCount} dead link(s).`);
+              } else {
+                const created = await github.rest.issues.create({
+                  owner,
+                  repo,
+                  title: ISSUE_TITLE,
+                  body: fullBody,
+                });
+                core.info(`Created issue #${created.data.number} with ${deadCount} dead link(s).`);
+              }
+            } else if (existing) {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: existing.number,
+                body: `All previously reported dead links are now resolved. Closing automatically.\n\nWorkflow run: ${runUrl}`,
+              });
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: existing.number,
+                state: "closed",
+                state_reason: "completed",
+              });
+              core.info(`Closed resolved issue #${existing.number}.`);
+            } else {
+              core.info("No dead links found and no open tracking issue exists.");
+            }

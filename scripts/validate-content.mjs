@@ -974,6 +974,73 @@ for (const img of editorialImages) {
   }
 }
 
+// 6. Sync check: src/app/layout.tsx metadata skill count matches public/skills/
+const layoutPath = path.join(root, "src", "app", "layout.tsx");
+if (fs.existsSync(layoutPath)) {
+  const layoutSrc = fs.readFileSync(layoutPath, "utf8");
+  const skillCountMatch = layoutSrc.match(/\b(\d+)\s+reusable checklists\b/i);
+  if (!skillCountMatch) {
+    errors.push(
+      `src/app/layout.tsx metadata description must mention "${expectedSkills.length} reusable checklists"`
+    );
+  } else if (Number(skillCountMatch[1]) !== expectedSkills.length) {
+    errors.push(
+      `src/app/layout.tsx metadata mentions "${skillCountMatch[1]} reusable checklists", out of sync with public/skills/ (${expectedSkills.length})`
+    );
+  }
+}
+
+// 7. Non-blocking freshness warning for data/*.json checkedOn dates older than 180 days
+const STALE_DAYS_THRESHOLD = 180;
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const nowDate = new Date();
+const todayUtcMs = Date.UTC(
+  nowDate.getUTCFullYear(),
+  nowDate.getUTCMonth(),
+  nowDate.getUTCDate()
+);
+const dataDir = path.join(root, "data");
+const dataJsonFiles = fs
+  .readdirSync(dataDir)
+  .filter((f) => f.endsWith(".json"))
+  .sort();
+
+const staleDateWarnings = [];
+for (const fileName of dataJsonFiles) {
+  const parsed = JSON.parse(fs.readFileSync(path.join(dataDir, fileName), "utf8"));
+  function scanCheckedOn(node, trail) {
+    if (Array.isArray(node)) {
+      node.forEach((item, idx) => scanCheckedOn(item, `${trail}[${idx}]`));
+    } else if (node && typeof node === "object") {
+      for (const [key, val] of Object.entries(node)) {
+        const nextTrail = trail ? `${trail}.${key}` : key;
+        if (key === "checkedOn" && typeof val === "string") {
+          const m = val.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          if (m) {
+            const checkedMs = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+            const ageDays = Math.floor((todayUtcMs - checkedMs) / MS_PER_DAY);
+            if (ageDays > STALE_DAYS_THRESHOLD) {
+              staleDateWarnings.push(
+                `data/${fileName} (${nextTrail}="${val}") is ${ageDays} days old (> ${STALE_DAYS_THRESHOLD} days)`
+              );
+            }
+          }
+        } else if (val && typeof val === "object") {
+          scanCheckedOn(val, nextTrail);
+        }
+      }
+    }
+  }
+  scanCheckedOn(parsed, "");
+}
+
+if (staleDateWarnings.length > 0) {
+  console.warn(
+    "Freshness warning (non-blocking):\n" +
+      staleDateWarnings.map((w) => ` - ${w}`).join("\n")
+  );
+}
+
 if (errors.length > 0) {
   console.error(
     "Content validation FAILED:\n" + errors.map((e) => ` - ${e}`).join("\n")

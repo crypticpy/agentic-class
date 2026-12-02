@@ -41,6 +41,12 @@ jobs:
         env:
           STATIC_EXPORT: "1"
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_ORG_NAME: ${{ vars.ORG_NAME }}
+          NEXT_PUBLIC_ORG_APPROVED_TOOLS: ${{ vars.ORG_APPROVED_TOOLS }}
+          NEXT_PUBLIC_ORG_IT_LABEL: ${{ vars.ORG_IT_LABEL }}
+          NEXT_PUBLIC_ORG_IT_URL: ${{ vars.ORG_IT_URL }}
+          NEXT_PUBLIC_ORG_POLICY_URL: ${{ vars.ORG_POLICY_URL }}
+          NEXT_PUBLIC_ORG_NOTE: ${{ vars.ORG_NOTE }}
         run: npm run build:pages
 
       - name: Upload Pages artifact
