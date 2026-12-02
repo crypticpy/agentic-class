@@ -20,7 +20,7 @@
 
 ## 2. Why Our Team Uses AI (Human-First Commitment)
 
-> In **[Team Name]**, we use approved AI tools to reduce repetitive busy work, such as **[Task 1: e.g., formatting meeting notes]**, **[Task 2: e.g., drafting routine public notice updates]**, and **[Task 3: e.g., organizing background reference summaries]**, so our staff have more time for high-judgment human work: **[Priority 1: e.g., resident/client problem solving]**, **[Priority 2: e.g., complex case review]**, and **[Priority 3: e.g., cross-team collaboration]**.
+> In **[Team Name]**, we use approved AI tools to take repetitive paperwork off our plates, like **[Task 1: e.g., formatting meeting notes]** and **[Task 2: e.g., drafting routine notice updates]**. That frees up time for work that needs human judgment: **[Priority 1: e.g., resident problem solving]** and **[Priority 2: e.g., complex case review]**.
 >
 > **AI assists with drafts. Humans own every decision, fact check, and final deliverable.** We are not using AI to eliminate roles in this unit, and any future role or job-classification questions follow transparent HR and union/labor processes.
 

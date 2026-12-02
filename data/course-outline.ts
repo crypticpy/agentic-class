@@ -52,7 +52,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
     title: "Part 1: Start Safely & Everyday Foundations",
     legacyPathId: "path-foundations",
     summary:
-      "Check your setup and data safety, learn Chat vs. Workflow vs. Agent, walk through the 6-Stage Playbook, organize a Project Folder, and ground AI in official policies.",
+      "Set up your tools safely, organize your first Project Folder, and keep AI locked to official documents instead of guessing.",
     screens: [
       {
         id: "setup-safety",
@@ -170,7 +170,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
     title: "Part 3: Building Blocks, Reusable Checklists & Polishing",
     legacyPathId: "path-cowork-skills",
     summary:
-      "Learn Reusable Checklists, Connectors, and the Trust Ladder first. Then steer a multi-step workflow, save a portable checklist, and polish with the 4-Role AI Council.",
+      "Turn one-off prompts into repeatable checklists, decide when live app access is worth the risk, and pressure-test drafts with a 4-role review panel.",
     screens: [
       {
         id: "building-blocks",
@@ -192,7 +192,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
         id: "c-2-copilot-cowork",
         partId: "part-3",
         shortLabel: "3.3 Plan-Before-Build",
-        title: "Set the Scene, Brainstorm & Plan-Before-Build",
+        title: "Plan a Multi-Step Project Before Building",
         kind: "lesson",
         lessonId: "c-2-copilot-cowork",
       },
@@ -235,7 +235,7 @@ export const APP_BUILDER_PART: CoursePartDef = {
   title: "Build a Starter App",
   legacyPathId: "path-next-level-app",
   summary:
-    "Prototype interactive tools inside Gemini, Claude, or ChatGPT, learn version control and workplace IT guardrails, test optional hosted builders, and know when simple automation wins.",
+    "Turn a spreadsheet or form into a clickable browser prototype, learn how Git save points and IT rules work, and spot when a simple automation beats a custom app.",
   screens: [
     {
       id: "artifact-vs-app",
@@ -281,7 +281,7 @@ export const APP_BUILDER_PART: CoursePartDef = {
       id: "d-1-copilot-apps",
       partId: "part-4",
       shortLabel: "6. 1-Page App Plan",
-      title: "Have the Scoping Conversation (1-Page App Plan)",
+      title: "Scope Your App on One Page",
       kind: "lesson",
       lessonId: "d-1-copilot-apps",
     },
@@ -338,7 +338,7 @@ export const APP_BUILDER_PART: CoursePartDef = {
       id: "d-8-deploy-vercel",
       partId: "part-4",
       shortLabel: "13. Practice Hosting",
-      title: "Publish a Personal Practice Link & Workplace IT Hosting",
+      title: "Publish a Practice Link (and Know What IT Needs)",
       kind: "lesson",
       lessonId: "d-8-deploy-vercel",
     },

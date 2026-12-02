@@ -317,11 +317,10 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                     Learning Hub
                   </h1>
                   <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-                    Filter by your workplace role to open a 6-step starter
-                    playlist, compare current AI certifications, explore
-                    municipal and team-leadership playbooks, or search all{" "}
-                    {data.resources.length} verified walkthrough videos and
-                    guides.
+                    Vetted courses, certifications, books, and public-sector
+                    playbooks, with no sponsored bootcamps. Pick your role below
+                    for a 6-step starting list, or search all{" "}
+                    {data.resources.length} walkthroughs.
                   </p>
                   <p className="mt-2.5 text-xs text-[var(--ink-muted)]">
                     {LEARNING_HUB_PROGRAM_TOTAL} structured programs ·{" "}
@@ -978,7 +977,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                   <div className="border-b border-[var(--border-subtle)] pb-3">
                     <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
                       <BookOpen className="h-3.5 w-3.5" />
-                      <span>Durable Reading</span>
+                      <span>Books to Keep</span>
                     </p>
                     <h2 className="mt-0.5 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
                       Three books worth your time
@@ -1026,10 +1025,10 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                   <div className="border-b border-[var(--border-subtle)] pb-3">
                     <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
                       <Users className="h-3.5 w-3.5" />
-                      <span>High-Signal Media</span>
+                      <span>Worth Following</span>
                     </p>
                     <h2 className="mt-0.5 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
-                      Practitioner shows &amp; engineering notes
+                      Shows, blogs, and deep dives
                     </h2>
                   </div>
 
@@ -1169,11 +1168,10 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]/65 px-5 py-3.5 text-xs sm:text-sm">
                 <span className="text-[var(--ink-primary)]">
                   <strong className="font-semibold text-[var(--accent-teal-dark)]">
-                    Looking for municipal policies, procurement templates, or
+                    Need city or county AI policies, procurement templates, or
                     CIO benchmarks?
                   </strong>{" "}
-                  Explore our dedicated Municipal &amp; Public-Sector Enablement
-                  pillar.
+                  Jump to our Public-Sector Playbooks.
                 </span>
                 <button
                   type="button"

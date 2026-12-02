@@ -150,7 +150,7 @@ export const ACCESS_TIERS: AccessTier[] = [
       "Starter Skills highlight Copy as Prompt first, with 1-click SKILL.md downloads ready whenever your tool supports uploads.",
       "Work-provided Microsoft 365 Copilot covers internal Yellow work documents inside your organization's security boundary."
     ],
-    recommendedStart: "Having a paid plan gives you nicer workspaces, not a shortcut past the foundations. Review Data Safety below, then click Next.",
+    recommendedStart: "A paid plan gives you handy workspaces, and it works best on top of the Part 1 habits. Check Data Safety below, then click Next.",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "base",
@@ -168,7 +168,7 @@ export const ACCESS_TIERS: AccessTier[] = [
       "Work Recipes default to the Cowork / Agent view alongside the Quick Base Chat option.",
       "Always pair higher-power modes with Manual / Checkpoint approval and our Part 1–3 folder habits."
     ],
-    recommendedStart: "Start at Part 1 just like everyone else so your Project Folder, grounding, and review habits are solid before delegating multi-step work.",
+    recommendedStart: "Start with Part 1 so your Project Folder, source-grounding, and review habits are in place before you hand AI multi-step work.",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "cowork",
@@ -258,7 +258,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     stage: 2,
     title: "Sources & Connector Audit",
     plainTag: "Decide live access vs. clean snapshot",
-    summary: "List the exact files and numbers you need, then choose whether to export a clean snapshot into your folder or turn on a live Connector (App Keycard: a live link into another app, covered in Part 3).",
+    summary: "List the files and numbers you need. For most projects, export a clean copy into your folder instead of turning on a live App Keycard (Connector).",
     whatYouDo: [
       "Default to a clean, exported snapshot (CSV, PDF, Word doc) for one-off projects. It is safer and easier to verify.",
       "Use a live Connector only when data changes daily and your org has approved it.",
@@ -311,7 +311,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     stage: 6,
     title: "Execute, Critique & Capture",
     plainTag: "Build, verify, and save what worked",
-    summary: "Generate the deliverable (in Chat, or in Cowork or an Agent, which Part 3 covers), run one final critique and fact-check pass, and package repeatable steps into a reusable SKILL.md checklist (Screen 3.4 shows how).",
+    summary: "Create your draft, run a final fact-check and critique pass, and save repeatable steps as a SKILL.md checklist for next time.",
     whatYouDo: [
       "Execute the approved plan one milestone at a time.",
       "Verify all numbers, dates, links, and policy claims against your original sources (run Strategy or Design Critic as a final pass).",
@@ -443,7 +443,7 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   {
     term: "Agent Fleet",
     plainEnglish: "Several Teams at Once (Level 5: Director)",
-    example: "Directing multiple orchestrators or agent teams running side by side on separate long-horizon assignments, with finished work landing in one place for your review."
+    example: "Running several agent teams at once on separate multi-step projects, with finished drafts landing in one inbox for your review."
   },
   {
     term: "Multi-Model Workflow",

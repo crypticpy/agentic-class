@@ -401,8 +401,8 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                   Looking for team rollout, costs, or IT governance?
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  This tab focuses on plain-English AI concepts and mental
-                  models. For adoption culture, risk matrices, budgets, and IT
+                  This tab focuses on plain-English AI concepts and how AI tools
+                  work. For adoption culture, risk matrices, budgets, and IT
                   templates, switch back to the{" "}
                   <button
                     type="button"

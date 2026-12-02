@@ -535,11 +535,10 @@ export function LeadGovernPlaybook({
             Lead &amp; Govern AI Across Your Team
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-            A self-contained leadership playbook for managers, directors, and IT
-            partners. Build a human-first learning culture (freeing staff from
-            tedious busy work, never replacing people), pick low-risk,
-            high-value wins, forecast license and token costs, and write
-            approval-ready IT and governance packets backed by live research.
+            A practical playbook for managers, directors, and IT partners. Use
+            it to build staff trust without hype, pick safe first projects,
+            estimate seat and usage costs, and bring IT a request they can
+            actually approve.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2.5">
             <button
@@ -583,7 +582,7 @@ export function LeadGovernPlaybook({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="inline-flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
             <ShieldCheck className="h-5 w-5 text-[var(--accent-teal)]" />
-            <span>Every module stays inside leadership &amp; governance</span>
+            <span>Built for managers, directors, and IT partners</span>
           </p>
           <span className="text-xs font-medium text-[var(--ink-muted)]">
             {hydrated ? doneCount : 0} of {LEAD_GOVERN_MODULE_TOTAL} modules
@@ -591,10 +590,10 @@ export function LeadGovernPlaybook({
           </span>
         </div>
         <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-          No coding steps and no drifting into unrelated technical tutorials.
-          Every module includes a real workplace scenario, tough Q&amp;As for
-          executives, HR, and staff, a downloadable template paired with an AI
-          drafting checklist, and 6 verified external citations.
+          Every module skips technical setup and goes straight to decisions you
+          actually own: a workplace scenario, straight answers to tough staff
+          and budget questions, an editable template with a matching AI drafting
+          prompt, and cited sources you can share with leadership.
         </p>
         <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
           <button

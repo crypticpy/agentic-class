@@ -6,9 +6,9 @@
 - **Records / Legal Contact:** `[Name, Title]`
 - **Effective Date:** `[YYYY-MM-DD]` | **Next Quarterly Review:** `[YYYY-MM-DD]`
 
-> **Enablement First:** This plan gives busy staff a safe, approved workspace and clear data rules so helpful experiments stay visible instead of moving to personal phones or free consumer accounts.
+> **Start with a safe workspace:** This plan gives busy staff a safe, approved workspace and clear data rules so helpful experiments stay visible instead of moving to personal phones or free consumer accounts.
 >
-> **Legal & Compliance Note:** Statutory disclosure rules, public-records retention schedules, and critical-infrastructure regulations vary by jurisdiction. Always confirm jurisdiction-specific open-records, disclosure, and statutory obligations with your agency's legal counsel and IT security team before publishing this plan.
+> **Legal & Compliance Note:** Public-records retention schedules, disclosure rules, and critical-infrastructure rules vary by jurisdiction. Review this plan with your legal counsel and IT security team before publishing.
 
 ---
 
@@ -55,11 +55,11 @@ Pair safe harbor with immediate access to your approved Lane 1 workspace before 
 #### Week 1: Prepare & Publish the Safe Path
 - [ ] Confirm your approved Lane 1 workspace is live, SSO-enabled, and covered by contractual no-training terms.
 - [ ] Finalize the 1-page Green/Yellow/Red/OT-SCADA chart with IT Security, Records, and Legal Counsel.
-- [ ] Brief division managers so they model supportive, non-punitive curiosity rather than fear.
+- [ ] Brief division managers ahead of time so they welcome honest questions and do not scold staff who disclose tools during the window.
 - [ ] Launch a short, 2-question intake form (anonymous option available for trend spotting, named option for migration help).
 
 #### Week 2: Announce the 30-Day Amnesty & Listen
-- [ ] Send a calm, plain-English announcement from the Director and CIO explaining the 30-day migration window.
+- [ ] Send a short, plain-English announcement from the Director and CIO explaining the 30-day window and where to sign into the approved workspace.
 - [ ] Ask staff the two core non-punitive questions:
   1. *"Which AI tools or software features have helped you save time over the past quarter?"*
   2. *"What workflow bottleneck or missing feature pushed you to try them?"*
@@ -73,7 +73,7 @@ Pair safe harbor with immediate access to your approved Lane 1 workspace before 
 
 #### Week 4 (Day 30 Transition): Close Window Cleanly & Sustain
 - [ ] Publish a plain-English summary back to staff: *"Here is what we heard, here is what we enabled safely, and here is what is on the roadmap."*
-- [ ] Reinforce acceptable-use expectations for personal accounts after Day 30 and apply browser DLP (Data Guardrail) upload blocks where feasible.
+- [ ] Reinforce acceptable-use expectations for personal accounts after Day 30 and apply browser data-loss guardrails (DLP) upload blocks where feasible.
 - [ ] Publish the quarterly "Approved Tools List" and schedule the next 90-day check-in.
 
 ---

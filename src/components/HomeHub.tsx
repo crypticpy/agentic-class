@@ -147,7 +147,7 @@ export function HomeHub({ data }: HomeHubProps) {
               <div className="grid items-center gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-6">
                   <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-warm-tint)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-                    At Work or Home · Zero-Login Practical AI Portal
+                    Free Playbook · Work or Home · No Account Needed
                   </p>
 
                   <h1 className="mt-4 text-4xl font-semibold leading-[1.12] text-[var(--ink-primary)] sm:text-5xl">
@@ -155,10 +155,9 @@ export function HomeHub({ data }: HomeHubProps) {
                   </h1>
 
                   <p className="mt-4 text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
-                    Pick the path that matches what you need today: learn safe
-                    everyday basics, run a guided workshop on a real office
-                    task, build repeatable workflows and prototypes, or lead and
-                    govern AI across your team.
+                    Practical guides for using AI on real office work, without
+                    coding or jargon. Start with the basics or jump straight to
+                    a task on your desk.
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -251,10 +250,9 @@ export function HomeHub({ data }: HomeHubProps) {
                         Learn AI Basics Safely
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                        New to AI at work or building a solid foundation? Walk
-                        step by step through Green/Yellow/Red data safety,
-                        everyday documents, KPI dashboards, flyers, and reusable
-                        checklists.
+                        Start here if AI at work still feels new. You&apos;ll
+                        practice Green/Yellow/Red data safety and build everyday
+                        docs, dashboards, flyers, and checklists step by step.
                       </p>
 
                       {/* Inline 3-Part Course Jump Strip */}
@@ -320,10 +318,9 @@ export function HomeHub({ data }: HomeHubProps) {
                         Practical AI Applications
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                        Have a concrete job on your desk today? Follow a 4-step
-                        Work Recipe (meeting logs, budgets, dashboards, surveys,
-                        vendor quotes, training guides, or flyers) or copy a
-                        ready-to-use Reusable Checklist.
+                        Need to finish a real task today? Follow a 4-step Work
+                        Recipe with sample files, or grab a Reusable Checklist
+                        you can paste straight into chat.
                       </p>
 
                       <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] text-[var(--ink-muted)]">
@@ -379,10 +376,9 @@ export function HomeHub({ data }: HomeHubProps) {
                         Build Workflows &amp; Projects
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                        Ready to move beyond single prompts? Grow across five
-                        outcome-based workflow levels, prototype a browser
-                        starter app, or build multi-file projects with
-                        folder-based AI tools.
+                        Move past one-off chat prompts. Build repeatable team
+                        workflows, try prototyping a small browser app, or work
+                        across whole folders of files.
                       </p>
 
                       <div className="mt-4 flex flex-wrap gap-2 text-xs">
@@ -451,10 +447,9 @@ export function HomeHub({ data }: HomeHubProps) {
                         Lead &amp; Govern AI
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                        Managing a team, sponsoring pilots, or working with IT?
-                        Build a human-first learning culture, prioritize
-                        low-risk high-value wins, forecast license and token
-                        costs, and download approval-ready governance templates.
+                        For managers, sponsors, and IT leads. Help your team
+                        adopt AI without fear, pick safe early pilots, estimate
+                        license costs, and download governance templates.
                       </p>
 
                       <div className="mt-4 flex flex-wrap gap-2 text-xs">
@@ -505,8 +500,8 @@ export function HomeHub({ data }: HomeHubProps) {
                       </span>
                     </p>
                     <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
-                      Looking for role-based playlists, certifications, books,
-                      or external courses?
+                      Vetted courses, certifications, books, and reading lists
+                      by role
                     </h3>
                     <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
                       {LEARNING_HUB.roles.map((r) => (
@@ -544,11 +539,11 @@ export function HomeHub({ data }: HomeHubProps) {
                   Better results come from a conversation, not a single prompt
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  Across every lesson and workshop, you walk AI through the same
-                  everyday rhythm you use with a colleague. Practice files
-                  follow one fictional department (
-                  <strong>Cedar Hollow Parks &amp; Recreation</strong>) so
-                  everything connects cleanly with safe, made-up (Green) data.
+                  Treat AI like a new teammate: share context, talk through
+                  options, agree on a plan, then review the draft. Every
+                  practice file comes from one fictional department (
+                  <strong>Cedar Hollow Parks &amp; Recreation</strong>), so you
+                  can try everything safely with made-up data.
                 </p>
               </div>
 

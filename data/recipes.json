@@ -138,7 +138,7 @@
             },
             {
               "action": "Paste your starter build prompt with made-up sample data only into Gemini (turn on Canvas to build right in the main panel), Claude Artifacts, ChatGPT, or Copilot Studio / Power Apps if your workplace gives you access. Explore Replit or Lovable on your own later when you want to practice hosting a live link.",
-              "why": "Starting in a browser tool you already know lets you test the 3 screens right away with zero setup friction."
+              "why": "Starting in a browser tool you already know lets you test the 3 screens right away without installing anything."
             }
           ],
           "whatYouShouldSee": "A clickable 3-screen prototype you can test with made-up entries, without extra login screens you didn't ask for.",
@@ -223,7 +223,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 3 teaches you to scope, spec, prototype, and safety-check a small internal app like a pro.",
+        "intro": "See how five short rules turn a vague 'build me an app' request into a safe 3-screen prototype.",
         "starterPrompt": "Act as a practical internal-tools advisor helping me turn this messy shared tracking spreadsheet into a clean 1-page App Spec and clickable 3-screen prototype using made-up sample data only. First, inspect my sample columns and ask me 3 quick scoping questions about who enters items, who updates status, and where the final tool will live (such as Microsoft Lists, Power Apps, or a chat preview). Next, propose a plain-English executable plan locking our Version 1 boundary (3 core actions In Scope, everything else Out of Scope), clean data-table fields with validation rules, and max 3 screens (List View, Add/Edit Form, and Action View), and STOP for my approval. Once I say Approved, deliver the 1-page spec, a paste-ready build prompt (or single-file HTML prototype with sample rows only, zero logins, and clear local-only storage notice), and a 5-item Security and Privacy checklist. Before showing me the final output, self-check that zero extra screens or logins crept in, every required field has a clear validation rule, and zero real personal details (names, emails, IDs) or passwords appear anywhere.",
         "highlights": [
           {
@@ -336,7 +336,7 @@
         {
           "stepNumber": 1,
           "title": "Check your export before asking AI for numbers",
-          "whatThisMeans": "Most dashboard errors happen because a raw CSV has mixed date formats, duplicate rows, blank cells, numbers stored as text, or missing months. Spend two minutes checking your export (or grab our Cedar Hollow practice CSV with those exact 5 planted issues).",
+          "whatThisMeans": "Most dashboard errors happen because a raw CSV has mixed date formats, duplicate rows, blank cells, numbers stored as text, or missing months. Check your export first (or grab our Cedar Hollow practice CSV with those exact 5 planted issues).",
           "howToDoIt": [
             {
               "action": "Download the Monthly Program Metrics practice CSV below (plus the Answer Key to check yourself later), or open your own non-sensitive export.",
@@ -482,7 +482,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 adds data methodology and live Excel tool rules on top of Level 1 habits.",
+        "intro": "See how this prompt catches spreadsheet traps first and asks for Excel formulas you can check by hand.",
         "starterPrompt": "Act as a practical analytics advisor helping me build a 1-screen leadership scorecard in Excel from this exported metrics table. Before calculating anything, audit the columns for messy data traps (subtotal rows mixed into raw records, text-formatted numbers, blank rows, or inconsistent dates) and ask me 2 quick questions about which decisions leadership needs to make in Monday's meeting. Limit the scorecard to 3 to 5 focused KPIs instead of a wall of charts, and write exact copy-paste Excel formulas (such as SUMIFS, COUNTIFS, or AVERAGEIFS) plus a 3-row visual layout plan. Show me your data-cleanup audit and proposed KPIs first and STOP for my approval. Once I verify the formulas against a manual grand total, draft a 4-sentence executive takeaway using only my confirmed numbers.",
         "highlights": [
           {
@@ -740,7 +740,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 locks AI strictly to your official policy so zero invented steps sneak into staff training.",
+        "intro": "See how these instructions lock AI to your policy PDF so no invented steps reach new hires.",
         "starterPrompt": "Act as an instructional design advisor helping me turn this official workplace policy into practical training materials for frontline staff. Rely strictly on the attached policy document without adding outside internet rules; cite the exact policy section number for every procedural step, and flag any ambiguous or missing rule as [Needs Subject-Matter Owner Clarification] instead of guessing. Before building the full pack, ask me 2 quick questions about who is taking this training and which tricky real-world situations trip them up most. Show me your section map and any clarification flags first and STOP for my approval. Once I approve, generate a scannable 1-page quick-reference job aid (max 7 to 9 active steps), a 6-to-8-slide outline with one clear idea per slide, and 5 realistic workplace scenario quiz questions with a section-cited answer key.",
         "highlights": [
           {
@@ -855,7 +855,7 @@
         {
           "stepNumber": 1,
           "title": "Write down the 5 fast facts first",
-          "whatThisMeans": "Design tools make messy posters when the wording isn't decided yet. Spend two minutes writing down the exact Who, What, When, Where, and RSVP action (or download our Cedar Hollow Lunch & Learn notes below).",
+          "whatThisMeans": "Design tools make messy posters when the wording isn't decided yet. Jot down five quick facts first: Who, What, When, Where, and RSVP action (or download our Cedar Hollow Lunch & Learn notes below).",
           "howToDoIt": [
             {
               "action": "Jot down: Event name, who it's for, exact date + day of week + time, room or link, and the single action you want people to take.",
@@ -870,7 +870,7 @@
               "why": "AI frequently pairs dates and weekdays incorrectly. Checking a real calendar once saves an embarrassing reprint."
             }
           ],
-          "whatYouShouldSee": "One short block of verified facts with zero guesswork about times, locations, or registration links.",
+          "whatYouShouldSee": "One short block of verified facts with no guesswork about times, locations, or registration links.",
           "showPracticeFiles": true
         },
         {
@@ -941,7 +941,7 @@
               "why": "High contrast and alt-text make your flyer accessible to all staff and readable on office printers."
             }
           ],
-          "whatYouShouldSee": "A sharp, accessible flyer that prints cleanly and leaves zero confusion about how to attend.",
+          "whatYouShouldSee": "A sharp, accessible flyer that prints clearly so everyone knows when and where to show up.",
           "showSafetyAndFixes": true
         }
       ],
@@ -991,7 +991,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same technique before opening Canva, Microsoft Designer, or PowerPoint.",
+        "intro": "See how settling the facts and headline in chat keeps your flyer clean before you open Canva or Designer.",
         "starterPrompt": "Act as a visual communication advisor helping me turn rough event notes into a clean 8.5x11 flyer brief for busy office staff. Before writing any copy, inspect my notes for missing or conflicting event facts (exact date vs. weekday, start and end time, location, and RSVP link) and ask me up to 3 quick questions about what will actually make coworkers want to attend. Give me 3 distinct short headline options under 8 words each, a 3-tier layout plan (Top Hook, Middle Fast Facts, Bottom Single Call to Action), and a short alt-text summary for email sharing. Show me the verified fast facts first and STOP for my approval. Once I confirm the facts and pick a headline, write a clean paste-ready prompt I can drop into Canva or Microsoft Designer.",
         "highlights": [
           {
@@ -1107,7 +1107,7 @@
         {
           "stepNumber": 1,
           "title": "Audit the raw survey before making any charts",
-          "whatThisMeans": "Raw survey exports almost always hide duplicates, blank ratings, inconsistent labels, or tiny subgroups (fewer than 5 responses, written n < 5) that could accidentally identify someone. Spend two minutes inspecting the export before opening AI.",
+          "whatThisMeans": "Raw survey exports almost always hide duplicates, blank ratings, inconsistent labels, or tiny subgroups (fewer than 5 responses, written n < 5) that could accidentally identify someone. Inspect the raw file before opening AI.",
           "howToDoIt": [
             {
               "action": "Download the Staff Commute & Schedule Survey CSV below, or open a scrubbed copy of your own survey (we will show the Answer Key on Step 3 so you can test yourself first).",
@@ -1259,7 +1259,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 3 turns raw survey data into both an executive deck outline and a privacy-safe interactive webpage.",
+        "intro": "See how one prompt audits survey privacy rules first, then builds both a 5-slide outline and a clickable webpage.",
         "starterPrompt": "Act as a careful survey research and visual storytelling advisor helping me turn raw survey responses into both a 5-slide leadership outline and a shareable single-file HTML results page. First, audit the file for duplicate IDs, blanks, extreme numeric outliers, and tiny subgroups under 5 people (rolling up any lone small group with a related larger group so nobody can subtract totals to back-calculate individuals), and ask me 2 quick questions about what leadership decisions this survey informs. Next, propose a plain-English executable plan covering the clean metrics (showing both median and mean plus exact sample size n), the 5-slide story arc, and the interactive webpage filters, and STOP for my approval. Once I say Approved, build the 5-slide outline and the single-file HTML explainer page with clickable theme tabs and a Data Notes and Privacy footer. Before showing me the final output, self-check that zero subgroups under 5 appear anywhere, every chart carries its exact n label, and open-ended theme counts state their exact unique denominator clearly without forcing multi-label themes to sum to 100%.",
         "highlights": [
           {
@@ -1509,7 +1509,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Notice how Level 2 keeps Level 1's advisor + STOP gate, and stacks two new Lego blocks on top: asking AI to bring budget methodology and exact Excel tool formulas. Click each highlight to inspect.",
+        "intro": "See how this prompt separates real numbers from guesses and asks for live Excel formulas you can verify yourself.",
         "starterPrompt": "Act as a practical finance advisor helping me prepare next year's operating budget proposal for leadership, keeping recurring growth under 4% if possible. Before building any scenarios, audit my prior-year CSV for budgeting blind spots (numbers stored as text, one-time expenses that shouldn't carry forward, and open TBD quotes) and ask me 2 to 3 clarifying questions. Strictly separate verified recurring actuals from editable assumptions, and never treat TBD as $0. Show your baseline audit table first and STOP for my confirmation. Once approved, build Lean, Current Service, and Growth scenarios, include copy-paste Excel formulas (SUMIFS, COUNTIF, and cell-based variance %) I can check by hand, and draft a concise Finance memo.",
         "highlights": [
           {
@@ -1553,7 +1553,7 @@
             "label": "Explicit tool instructions (Excel)",
             "exactText": "include copy-paste Excel formulas (SUMIFS, COUNTIF, and cell-based variance %) I can check by hand",
             "tone": "teal",
-            "whyItIsHere": "Chat AI is a modeling partner, not a calculator. Requiring real Excel formulas turns static text into a live, inspectable spreadsheet.",
+            "whyItIsHere": "Let AI write the Excel formulas so your spreadsheet does the math, not the chat box. Requiring real formulas turns static text into a live, inspectable workbook.",
             "ifYouSkipIt": "AI types hard-coded dollar totals that break the moment one vendor quote changes on Friday.",
             "reuseAnywhere": "Tell AI WHICH office tool you will finish in (Excel, PowerPoint, Microsoft Lists) and ask for native formulas or setup steps for that tool."
           }
@@ -1613,7 +1613,7 @@
         {
           "stepNumber": 1,
           "title": "Separate verified numbers from rough estimates",
-          "whatThisMeans": "Executives lose trust fast when rough staff-time estimates get presented as hard budget savings. Spend two minutes sorting what is backed by an invoice or quote from what is an estimate.",
+          "whatThisMeans": "Executives lose trust fast when rough staff-time estimates get presented as hard budget savings. Sort verified invoices and quotes from rough estimates before prompting.",
           "howToDoIt": [
             {
               "action": "Download our fictional Printer Replacement Notes & Quotes text file below, or gather your own rough notes and vendor quotes.",
@@ -1678,7 +1678,7 @@
         {
           "stepNumber": 4,
           "title": "Stress-test your pitch with the AI Council before the meeting",
-          "whatThisMeans": "Before walking into leadership review, spend two minutes letting the AI Council (especially the Skeptic & Evidence Checker) poke holes in your recommendation.",
+          "whatThisMeans": "Before walking into leadership review, let the AI Council (especially the Skeptic & Evidence Checker) poke holes in your recommendation.",
           "howToDoIt": [
             {
               "action": "Use the AI Council Validator button below (or copy the quick stress-test prompt) on your 2-page memo to surface the 3 toughest questions Finance will ask.",
@@ -1755,7 +1755,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 structures an honest, finance-ready business case that survives tough leadership questions.",
+        "intro": "See how this prompt separates hard invoices from rough estimates so your pitch holds up in Finance review.",
         "starterPrompt": "Act as a pragmatic finance and operations advisor helping me build an honest business case to pitch an equipment investment in a 10-minute leadership meeting. Before drafting anything, inspect my notes and quotes to separate hard invoice facts from rough staff-time estimates, flag every missing vendor fee or contract term as [Not Stated: Ask Vendor], and ask me up to 3 quick questions about budget limits or decision criteria. Compare exactly 3 options side by side over a clear 3-year window (including a realistic Do Nothing baseline), keeping hard cash costs separate from estimated staff-time savings. Show me your evidence-and-gap audit first and STOP for my approval. Once I confirm the numbers and assumptions, draft a tight 2-page executive memo, an apples-to-apples 3-year cost table with inspectable Excel total-cost formulas (Upfront + 3 x Annual), and a 6-slide pitch outline.",
         "highlights": [
           {
@@ -1997,7 +1997,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Level 3 stacks everything together: you act as the Orchestrator, have AI interview you, lock an executable multi-deliverable plan, and instruct AI to run its own self-check loop before handing back a polished tracker and Friday rollup.",
+        "intro": "See how pinning one reference date and adding a self-check loop turns messy status notes into a clean tracker and Friday rollup.",
         "starterPrompt": "Act as an experienced operations advisor helping me turn a messy project log into a clean team tracker and a 5-minute Friday leadership rollup (Reference Date: [Today's Date, e.g., Friday, 2026-12-04]). First, inspect the log for project-tracking blind spots (messy status text, missing single owners, stale updates over 14 days, or past-due milestones still marked On Track) and ask me 3 quick questions about what decisions leadership needs each week. Next, propose a plain-English executable plan covering both our tracker setup and weekly rollup, and STOP for my approval. Once I say Approved, build the 8-column tracker layout with exact Excel Data Validation and conditional-formatting formulas (or Microsoft Lists column types) plus the exception-first Friday rollup. Before showing me the final output, self-check that status counts equal total projects, Blocked and At Risk decisions sit at the top, and date formulas are formatted as Numbers.",
         "highlights": [
           {
@@ -2243,7 +2243,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 3 chains real timestamp analysis, before-and-after workflow maps, and a self-check loop.",
+        "intro": "See how this prompt separates wait time from rework first, then pairs a before-and-after workflow map with a self-check.",
         "starterPrompt": "Act as an operations process advisor helping me diagnose why our internal request workflow feels slow using real request timestamps instead of guesswork. First, inspect the log to calculate average and median calendar days per stage, compare clean requests against reworked requests, and ask me 2 quick questions about real handoff bottlenecks or approval rules. Next, propose a plain-English executable plan covering our bottleneck audit, Current vs. Future State maps (plain text plus a Mermaid text-to-flowchart diagram), a 5-item intake checklist, and a 2-week pilot plan, and STOP for my approval. Once I say Approved, build all deliverables together and tie every projected time saving honestly to the observed wait or rework data as Estimated Impact. Before showing me the final output, self-check that stage calendar-day averages reconcile to total average turnaround, every fix targets a measured root cause, and no new software is suggested before simple intake fixes.",
         "highlights": [
           {
@@ -2489,7 +2489,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same technique whenever you want AI to build a clean, shareable single-file webpage.",
+        "intro": "See how asking about signup storage and fact-checking event details first produces a single-file invite you can share right away.",
         "starterPrompt": "Act as a warm workplace event organizer and web layout advisor helping me turn rough social-committee notes into a welcoming interactive potluck invite page for our office. Before writing any HTML, inspect the notes for calendar weekday conflicts, missing times, or unconfirmed food details, and ask me up to 2 quick questions about how coworkers should submit their real sign-ups. Never guess allergens or dietary tags that are not explicitly confirmed in my notes; mark unconfirmed dishes as [Confirm with dish host], and include an honest note explaining that browser checkboxes are local-only while real sign-ups go to our shared form or sheet. Show me your fast-facts audit first and STOP for my approval. Once I approve, build one clean single-file HTML page with live dish counts, dietary filter buttons, high-contrast colors, and a short Teams announcement.",
         "highlights": [
           {
@@ -2592,7 +2592,7 @@
         {
           "stepNumber": 1,
           "title": "Inspect both exports for messy IDs and repeat rows",
-          "whatThisMeans": "Most spreadsheet lookup failures happen because IDs look identical to human eyes but fail an exact match (missing leading zeros or hidden trailing spaces; lowercase drift also breaks database tools). Spend two minutes scanning both files before matching.",
+          "whatThisMeans": "Most spreadsheet lookup failures happen because IDs look identical to human eyes but fail an exact match (missing leading zeros or hidden trailing spaces; lowercase drift also breaks database tools). Scan both files before matching.",
           "howToDoIt": [
             {
               "action": "Download both practice CSVs below: Active HR Staff Roster (18 rows) and Safety Training Completion Log (17 rows). We keep the Answer Key on Step 3 so you can test yourself first.",
@@ -2741,7 +2741,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 brings real data-reconciliation methodology and order-safe Excel formulas into your prompt.",
+        "intro": "See how checking ID formatting, row balances, and exact Excel lookup formulas stops silent matching errors between two sheets.",
         "starterPrompt": "Act as a careful data operations advisor helping me reconcile two separate office spreadsheets (an official master roster and an activity log) to find who is genuinely missing or mismatched. Before running any lookup, inspect both sheets for key-formatting drift (extra spaces, missing leading zeros, or mixed letter case), duplicate records, and non-roster extras, and ask me how I want duplicates resolved (such as keeping the latest completion date). Enforce the accounting rule that Total Roster Rows must equal Matched plus Missing, with non-roster rows logged separately so zero records vanish silently. Show me your key-cleanup and duplicate audit first and STOP for my approval. Once I confirm the rules, output the balanced summary, two clean exception tables, and exact copy-paste Excel formulas (TRIM/UPPER/TEXT helper columns, order-safe MAXIFS or chronologically sorted XLOOKUP for latest dates, and COUNTIF) I can run in my own workbook.",
         "highlights": [
           {
@@ -2988,7 +2988,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 helps AI bring real time-series analysis habits so you never panic over a noisy chart.",
+        "intro": "See how checking for missing months and seasonal spikes first keeps your team from chasing noise in a monthly chart.",
         "starterPrompt": "Act as an operations data advisor helping me spot real workload trends vs. one-time spikes in this 12-month service-ticket export for leadership. Before summarizing any totals, audit the table for export traps (duplicate month rows, missing months that should stay blank instead of zero, or mixed category labels) and ask me 2 quick questions about known seasonal events or calendar shifts. Separate short 1-month spikes from sustained multi-month climbs by comparing early-year vs. late-year averages (Q1 vs. Q4), and show both median and average resolution times so one slow month does not distort the picture. Show me your export-hygiene audit first and STOP for my approval. Once I confirm how to handle the gaps and duplicates, build a clean category trend table, a short root-cause investigation list, copy-paste Excel check formulas (COUNTIF, SUMIF, AVERAGE, and conditional MEDIAN), and a concise leadership brief.",
         "highlights": [
           {
@@ -3235,7 +3235,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 teaches AI to run a fair, verifiable qualitative review instead of guessing themes.",
+        "intro": "See how approving a short theme codebook first keeps comment summaries fair, countable, and easy to spot-check.",
         "starterPrompt": "Act as a fair research advisor helping me analyze open-ended feedback comments so leadership hears what most people actually said, not just the loudest voices. Before summarizing anything, inspect the file for duplicate submissions or accidental personal identifiers, and propose a short 4-to-6-theme codebook in plain English while asking me if any theme should be split or merged. Show me the hygiene check and draft codebook first and STOP for my approval. Once I approve the codebook, code every valid comment into those themes using exact counts divided by our clean unique total, keep sample quotes word-for-word with their row IDs, and put dramatic one-off remarks in proportion. Deliver the ranked theme table, top wins and friction points, and a 10-row spot-check audit table so I can verify your coding by hand.",
         "highlights": [
           {
@@ -3482,7 +3482,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 2 gives you procurement-grade normalization, plain-English citations, and transparent Excel scoring.",
+        "intro": "See how normalizing 3-year costs, confirming weights first, and citing vendor quotes builds a scorecard anyone can audit.",
         "starterPrompt": "Act as a thorough procurement advisor helping me compare competing vendor proposals side by side for our selection team. Before ranking anyone, normalize all pricing onto the exact same 3-year total cost basis (accounting for user counts, monthly vs. annual billing, and mandatory setup fees), flag every omitted fee or contract term as [Not Stated: Ask Vendor], and ask me to confirm our weighted scoring criteria (summing to 100%) before scoring. Cite the exact proposal section for every price, feature, and response-time guarantee (SLA), and make any recommendation conditional until missing vendor terms are confirmed in writing. Show me your normalized 3-year math, gap list, and proposed weights first and STOP for my approval. Once I approve, generate the section-cited comparison table, a weighted 1-to-5 scorecard out of 5.00 with a copy-paste Excel SUMPRODUCT check formula, and a ready-to-send vendor clarification email.",
         "highlights": [
           {
@@ -3720,7 +3720,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same technique on any new kickoff or team initiative.",
+        "intro": "See how these five rules force one named owner per task and keep scope boundaries clear before kickoff.",
         "starterPrompt": "Act as a practical project advisor helping me turn messy kickoff brainstorm notes into a crisp 1-page Project Charter and RACI handoff for my team. Before drafting anything, inspect the notes for ownership gaps, vague deadlines, or unbudgeted side ideas, and ask me up to 3 quick questions about what truly belongs in version 1. Replace any 'Everyone' or 'Team' owners with [Assign Single Owner], verify every target date against a real calendar, and move side ideas into a Parking Lot section. Show me your kickoff audit first and STOP for my approval. Once I confirm the owners, dates, and scope boundary, draft the 1-page charter, a single-owner RACI table, and a 5-line alignment email.",
         "highlights": [
           {
@@ -3960,7 +3960,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same technique on any future meeting or project.",
+        "intro": "See how separating confirmed decisions from open questions turns rough meeting notes into an action log people actually follow.",
         "starterPrompt": "Act as a sharp operations advisor helping me turn rough meeting notes into a clean recap for my team. Before drafting anything, inspect the meeting date, attendee list, and absent list, and ask me up to 3 quick questions about anything ambiguous. Separate confirmed decisions from casual brainstorming, flag any ownerless tasks as [Needs Owner], and mark any task assigned to an absent teammate as [Confirm with Absent Owner]. Propose your audit list first and STOP for my approval. Once I confirm the owners and exact calendar dates, draft the 1-page recap and a 5-line Teams post.",
         "highlights": [
           {
@@ -4203,7 +4203,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how to reuse the exact same technique on any internal update, memo, or announcement.",
+        "intro": "See how cross-checking facts and screening out private notes first keeps a monthly team update warm, brief, and safe to send.",
         "starterPrompt": "Act as a warm, sharp internal communications editor helping me turn rough coworker updates into a scannable 2-minute monthly newsletter for our whole office. Before drafting anything, cross-check every coworker name and job title against the attached official roster, verify every calendar date and weekday, and ask me up to 2 quick questions if anything looks incomplete. Strip out any internal-only budget, HR, or confidential remarks that do not belong in an all-staff email, and rewrite hype buzzwords into plain everyday language. Show me your fact-check and safety audit first and STOP for my approval. Once I approve the clean facts, draft an under-300-word newsletter with clear headings plus a 3-line Teams teaser.",
         "highlights": [
           {
@@ -4454,7 +4454,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 3 combines strict SOP grounding, accessible multi-tab HTML design, and maintenance ownership.",
+        "intro": "See how locking AI to approved SOPs and checking dead links first produces an accessible 4-tab onboarding page with a clear owner.",
         "starterPrompt": "Act as an employee experience and accessible web advisor helping me turn this official onboarding SOP into a welcoming 4-tab single-file HTML New-Hire Hub. First, audit the attached SOP strictly from the source text to organize verified facts with exact section citations, flag every outdated link or unstated fee/rule as [Confirm Before Publishing], and ask me 2 quick questions about how our team plans to host and update the page. Next, propose a plain-English executable plan mapping the 4 tabs (Day 1, Week 1 Checklist, Everyday Tools, Who to Ask), the interactive checklist note (saving locally in the browser only), and the visible Owner and Next Review Date footer, and STOP for my approval. Once I say Approved, build the clean, high-contrast single-file HTML mini-site plus a 3-bullet safe sharing and 6-month maintenance plan. Before showing me the final output, self-check that zero unstated fees, benefits, or live URLs were invented, all 4 tabs switch cleanly, and the SOP number, Owner, and Next Review Date sit visibly in the footer.",
         "highlights": [
           {
@@ -4703,7 +4703,7 @@
         ]
       },
       "annotatedPrompt": {
-        "intro": "Click any highlighted phrase or numbered dot below to see WHY it is written that way and how Level 3 proves every policy boundary in a Truth Table before writing interactive logic.",
+        "intro": "See how proving every policy cutoff in a Truth Table first prevents a 'Which Form?' helper from routing staff to the wrong form.",
         "starterPrompt": "Act as a careful operations logic and web usability advisor helping me turn this multi-rule office routing policy into a 3-click single-file HTML 'Which Form?' decision helper. First, build a complete Truth Table mapping every valid combination of category, threshold tier, and special add-on rule strictly from the source policy, explicitly flag every boundary cutoff or timing ambiguity as [Confirm Boundary with Policy Owner], and ask me how each flagged boundary should route. Next, propose a plain-English executable plan covering the 3-question clickable flow, the plain-English result card (exact Form ID, required attachments, approvers, turnaround, and policy citation), and a 5-scenario boundary test script, and STOP for my approval. Once I say Approved, build the clean resettable single-file HTML decision helper (with a Start Over button and collapsible full policy table) plus the 5-scenario test script. Before showing me the final output, self-check that every rule branch in the page logic matches the approved Truth Table exactly, stacked add-on rules fire across every applicable tier, and routine vs. urgent routing rules stay cleanly separated.",
         "highlights": [
           {

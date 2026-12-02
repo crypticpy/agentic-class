@@ -2,7 +2,7 @@
 
 > **Purpose:** Use this 1-page intake form when requesting a **Lane 2 Embedded Vendor AI Toggle** or a **Lane 3 Enterprise Connector (App Keycard), Copilot Studio agent, MCP server (Universal Plug), or API integration**. Answering IT Security's core questions up front turns vague wishes into fast, safe pilots.
 >
-> **Legal & Compliance Note:** Always confirm jurisdiction-specific open-records, disclosure, and statutory obligations with your agency's legal counsel and IT security team before connecting enterprise data or launching external workflows.
+> **Legal & Compliance Note:** Confirm local open-records, disclosure, and statutory rules with legal counsel and IT security before connecting internal data or launching external workflows.
 
 ---
 
@@ -51,7 +51,7 @@
 
 ## 4. Least-Privilege Technical Boundaries (Answers IT Q3, Q4 & Q5)
 
-- **Requested Platform, Connector (App Keycard), or MCP Server (Universal Plug):** `[Exact tool/vendor name and version]`
+- **Requested Platform, Connector, or MCP Server:** `[Exact tool/vendor name and version]`
 - **Permission Mode:**
   - `[ ] Phase 1 Read-Only (Recommended)`
   - `[ ] Draft-Only (AI stages drafts; human saves/sends)`
@@ -63,7 +63,7 @@
 - **Vendor Data & Contract Terms:**
   - `[ ] Existing enterprise contract with contractual zero-training guarantee`
   - `[ ] Needs Procurement / Legal addendum check before enabling`
-- **Power Platform / DLP (Data Guardrail) Compatibility:** `[Confirm whether all requested connectors stay inside IT's approved Business connector group with no external webhooks.]`
+- **Power Platform / Data-Loss Guardrail (DLP) Compatibility:** `[Confirm whether all requested connectors stay inside IT's approved Business connector group with no external webhooks.]`
 
 ---
 

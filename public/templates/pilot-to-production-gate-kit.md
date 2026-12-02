@@ -2,7 +2,7 @@
 
 > **Purpose:** Use this 3-part operational packet whenever a personal AI experiment is proposed to become a **shared team, department, or resident-facing tool**. Personal Lane 1 drafts skip this gate; shared workflows and agentic platforms use it to match oversight rigor to autonomy.
 >
-> **Legal & Compliance Note:** Statutory disclosure rules, public-records duties, and accessibility obligations vary by jurisdiction and agency size. Always confirm jurisdiction-specific open-records, disclosure, and statutory obligations with your agency's legal counsel and IT security team before go-live.
+> **Legal & Compliance Note:** Public-records duties, disclosure rules, and accessibility obligations vary by jurisdiction and agency size. Review these items with legal counsel and IT security before go-live.
 
 ---
 
@@ -40,7 +40,7 @@ Every shared tool must pass all six checks before moving from pilot to productio
 | # | Gate Item | NIST AI RMF Function | Required Evidence & Pass Criteria | Status (`Pass` / `Fix` / `N/A`) | Reviewer Initials |
 |---|---|---|---|---|---|
 | **1** | **Named Business Owner & Backup** | **GOVERN** (Accountability & Decision Rights) | Single accountable manager/director (not a committee or contractor) + backup logged in the agency AI/Agent Registry; commits to quarterly policy checks and annual renewal. | `[ ]` | `[ ]` |
-| **2** | **Named IT Support Owner & Environment Controls** | **GOVERN / MANAGE** (Operational Stewardship) | Named IT owner; production separated from dev/test; Power Platform / DLP (Data Guardrail) policies enforced; hard monthly license/message/API budget cap configured (`$___/mo`). | `[ ]` | `[ ]` |
+| **2** | **Named IT Support Owner & Environment Controls** | **GOVERN / MANAGE** (Operational Stewardship) | Named IT owner; production separated from dev/test; Power Platform / DLP policies enforced; hard monthly license/message/API budget cap configured (`$___/mo`). | `[ ]` | `[ ]` |
 | **3** | **Known-Answer Accuracy Test (Evaluation)** | **MEASURE** (Testing & Error Analysis) | Tested on at least **20 to 30 real workplace questions** plus **5 "should refuse or escalate" edge cases**, scored Pass/Fail against verified answers. Record: Test size `___`, Pass rate `___%` (target e.g. `>= 90%` factual; `100%` refusal/safety; `0` critical policy errors), Date `YYYY-MM-DD`, Model/Version `________`. | `[ ]` | `[ ]` |
 | **4** | **Least-Privilege Access & Data Tier Verification** | **MAP / MANAGE** (Risk Scoping & Controls) | IT Security verified Green/Yellow source scope, zero Red-tier or OT/SCADA data exposure, per-user SSO/Entra ID/OAuth 2.1 delegated auth (no shared admin keys), mandatory human click-to-approve on any write/send step, and active tenant audit logging. | `[ ]` | `[ ]` |
 | **5** | **ADA / Accessibility & Disclosure Review** | **MAP / GOVERN** (Legal, Equity & End-User Trust) | Manual **WCAG 2.1 Level AA** check passed (keyboard navigation, screen-reader labels, color contrast, output templates; automated AI overlays alone do not qualify); clear **"Talk to a person"** human fallback visible; counsel-reviewed AI interaction disclosure displayed where required. *(Note: DOJ ADA Title II deadlines were extended April 20, 2026 to April 26, 2027 [pop. 50,000+] and April 26, 2028 [<50,000 and special districts].)* | `[ ]` | `[ ]` |
@@ -89,6 +89,6 @@ Every shared tool must pass all six checks before moving from pilot to productio
 - [ ] Still actively used by staff/residents (active monthly usage verified: `___` users/mo)
 - [ ] Business Owner and IT Owner are still in current roles (updated if changed)
 - [ ] Known-Answer Accuracy Test re-run after latest model and policy updates (Pass rate: `___%`)
-- [ ] Permissions, DLP (Data Guardrail) rules, ADA accessibility, and budget ceiling re-verified
+- [ ] Permissions, DLP rules, ADA accessibility, and budget ceiling re-verified
 - **Annual Decision:** `[ ] Renew for 12 Months` | `[ ] Pause for Remediation` | `[ ] Decommission & Archive Cleanly`
 - **Owner Sign-Off & Date:** `[Business Owner / IT Owner / YYYY-MM-DD]`

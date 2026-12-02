@@ -2,23 +2,23 @@
 
 > **Purpose:** Use this lightweight Day-2 workbook to keep shared AI assistants, custom GPTs, Copilot Studio agents, embedded vendor AI toggles, and connected workflows accurate, reused, and safe after launch. Personal Lane 1 chat prompts do not need to be registered; register any AI tool shared by 2 or more staff members or touching resident/customer workflows.
 >
-> **Privacy, IT & Legal Reminder:** Never paste confidential employee, resident, financial, health, legal, or utility OT/SCADA records into this registry or into test prompts. Always confirm jurisdiction-specific open-records, retention, accessibility, and statutory disclosure obligations with your agency's legal counsel and IT security team.
+> **Privacy & Legal Note:** Never paste confidential employee, resident, financial, health, legal, or utility OT/SCADA records into this registry or into test prompts. Confirm local open-records, retention, accessibility, and disclosure rules with legal counsel and IT security.
 
 ---
 
 ## Part 1: Two-Level Ownership Charter (Team Owner vs. Central IT Steward)
 
 - **Organization / Department:** `[Organization / Department Name]`
-- **Central IT Catalog URL (Proven Wins Library):** `[Insert Intranet / SharePoint List URL]`
+- **Central IT Catalog URL (shared wins library):** `[Insert Intranet / SharePoint List URL]`
 - **Charter Effective Date:** `[YYYY-MM-DD]` | **Annual Review Date:** `[YYYY-MM-DD]`
 - **Protected Workload Rule:** Managers budget **1 to 2 protected hours per month per active shared tool** in the Primary Owner's regular work plan so ongoing maintenance is recognized work, not unpaid extra chores.
 
 | Responsibility Area | Level 1: Team / Department Owner (Local Accuracy) | Level 2: Central IT / CIO / CISO Steward (Shared Rails & Catalog) |
 |---|---|---|
-| **Accuracy & Policy Freshness** | Owns prompt checklists, linked source documents, and the 15-minute Quarterly Known-Answer Smoke Test. | Publishes lightweight testing standards and alerts owners when platform models update or retire. |
-| **Inventory & Reuse** | Registers every shared Lane 2 or Lane 3 tool and names a Primary Owner + Backup Owner (never a shared inbox). | Operates the searchable Enterprise AI Catalog as a **Proven Wins Library** so teams borrow vetted helpers before building duplicates. |
-| **Security, Identity & Data** | Checks local folders for outdated PDFs or stray Red-tier files and verifies current team access lists. | Enforces tenant DLP (Data Guardrail) connector policies, per-user Entra/SSO sign-in, and sub-15-minute emergency kill switches. |
-| **Lifecycle & Cleanup** | Flags low-usage tools or broken workflows and completes quarterly Green/Yellow/Red/Retire sign-offs. | Runs the **30-Day Orphaned Tool Rule** on HR offboarding and coordinates the annual **Spring Cleaning** sweep. |
+| **Accuracy & Policy Freshness** | Owns prompt checklists, linked source documents, and the 15-minute quarterly known-answer smoke test. | Publishes lightweight testing standards and alerts owners when platform models update or retire. |
+| **Inventory & Reuse** | Registers every shared Lane 2 or Lane 3 tool and names a Primary Owner + Backup Owner (never a shared inbox). | Operates the searchable enterprise AI catalog as a shared wins library so teams borrow vetted helpers before building duplicates. |
+| **Security, Identity & Data** | Checks local folders for outdated PDFs or stray Red-tier files and verifies current team access lists. | Enforces tenant data-loss guardrails (DLP) connector policies, per-user Entra/SSO sign-in, and sub-15-minute emergency kill switches. |
+| **Lifecycle & Cleanup** | Flags low-usage tools or broken workflows and completes quarterly Green/Yellow/Red/Retire sign-offs. | Runs the **30-day orphaned tool rule** on HR offboarding and coordinates the annual spring cleaning sweep. |
 
 ---
 
@@ -41,7 +41,7 @@ Follow this four-step rule whenever a Primary Owner leaves the organization, tra
 1. **Day 0 (HR Offboarding / Role-Change Trigger):** HR or the department manager notifies Central IT (`[IT Catalog Email / Ticket Queue]`) to check the Enterprise AI Catalog for every tool tied to `[Departing Owner Name]`.
 2. **Day 1 to Day 14 (Automatic Backup Handoff):** Stewardship shifts immediately to the named **Backup Owner** (`[Backup Owner Name]`). Central IT sends a short reassignment card to the Department Manager asking them to confirm the new Primary Owner and name a new Backup Owner.
 3. **Day 15 to Day 29 (Reminder & Escalation):** If no active manager claims the tool by Day 15, Central IT updates the tool's status to `Paused (30-Day Orphan Hold)` warning notice and sends a final 14-day escalation to the Division Director.
-4. **Day 30 (Automatic Pause & Clean Archive):** If still unclaimed after **30 calendar days**, the Kill-Switch Owner unpublishes the tool, revokes unused App Keycard connectors, preserves audit logs per agency retention policy, and marks the registry row `Archived`.
+4. **Day 30 (Automatic Pause & Clean Archive):** If still unclaimed after **30 calendar days**, the Kill-Switch Owner unpublishes the tool, revokes unused app connectors, preserves audit logs per agency retention policy, and marks the registry row `Archived`.
 
 ---
 
@@ -94,4 +94,4 @@ Run this short check **every 90 days** and **within 5 business days** of any ven
 Once a year on `[YYYY-MM-DD]`, Central IT delivers a 1-page summary of every department tool with **zero or near-zero usage in the past 90 days** or **overdue quarterly smoke tests**. Department Director (`[Director Name]`) selects one action per listed tool:
 - `[ ] RENEW:` Active usage verified, passing quarterly scorecard logged, and Primary + Backup Owners confirmed for the next 12 months.
 - `[ ] MERGE:` Consolidate duplicate departmental helpers into one citywide/enterprise verified starter (e.g., `[Target Verified Registry ID]`) to cut duplicate credit spend and conflicting answers.
-- `[ ] RETIRE:` Unpublish idle tool, revoke App Keycard connectors, reclaim licenses/message credits, preserve required records, and archive configuration cleanly.
+- `[ ] RETIRE:` Unpublish idle tool, revoke app connectors, reclaim licenses/message credits, preserve required records, and archive configuration cleanly.

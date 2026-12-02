@@ -34,7 +34,7 @@
     {
       "roleId": "staff",
       "title": "Starter Playlist: Everyday Non-Technical Staff",
-      "subtitle": "Six calm, zero-code steps moving from safe prompting to reusable checklists.",
+      "subtitle": "Start with safe daily habits and finish with reusable checklists. No coding.",
       "steps": [
         {
           "step": 1,
@@ -86,7 +86,7 @@
           "title": "Prompt Engineering for ChatGPT (or Elements of AI)",
           "provider": "Vanderbilt University / University of Helsinki",
           "costTier": "freemium",
-          "why": "Build durable, tool-neutral prompting patterns with Dr. Jules White (or take Elements of AI for free).",
+          "why": "Build tool-neutral prompting habits with Dr. Jules White (or take Elements of AI for free).",
           "href": "https://www.coursera.org/learn/prompt-engineering",
           "internal": false
         }
@@ -95,7 +95,7 @@
     {
       "roleId": "manager",
       "title": "Starter Playlist: Team Leads & Change Managers",
-      "subtitle": "Six practical steps to model AI openly, scope real problems, and redesign team bottlenecks.",
+      "subtitle": "Model AI openly, fix real team bottlenecks, and skip vanity usage quotas.",
       "steps": [
         {
           "step": 1,
@@ -156,7 +156,7 @@
     {
       "roleId": "executive",
       "title": "Starter Playlist: Directors, Sponsors & Public-Sector Leaders",
-      "subtitle": "Six governance and strategy steps to sponsor real value while preventing Shadow AI.",
+      "subtitle": "Set clear usage lanes, vet vendor tools, and stop Shadow AI before it spreads.",
       "steps": [
         {
           "step": 1,
@@ -217,7 +217,7 @@
     {
       "roleId": "builder",
       "title": "Starter Playlist: IT Architects & Technical Builders",
-      "subtitle": "Six structured steps covering Python foundations, open-source agents, MCP, security, and evals.",
+      "subtitle": "Go from Python basics to open-source agents, MCP connectors, security checks, and evals.",
       "steps": [
         {
           "step": 1,
@@ -291,7 +291,7 @@
         {
           "stageNumber": 1,
           "stageLabel": "Stage 1: Set Safe Habits",
-          "goal": "Lock down data safety rules and a calm verification mindset first so every later workflow stays accurate and policy-compliant.",
+          "goal": "Get data safety and fact-checking habits down first so every workflow you build later is safe to share.",
           "courses": [
             {
               "title": "Core Course Part 1: Setup & Data Safety",
@@ -365,8 +365,8 @@
         },
         {
           "stageNumber": 4,
-          "stageLabel": "Stage 4: Cement Durable Patterns",
-          "goal": "Build tool-neutral prompting skills that hold up even as individual workplace AI products evolve.",
+          "stageLabel": "Stage 4: Make Good Habits Stick",
+          "goal": "Learn prompting habits that work across any AI tool, even when menus and features change.",
           "courses": [
             {
               "title": "Prompt Engineering for ChatGPT (and Specialization)",
@@ -386,7 +386,7 @@
       "roleTitle": "AI Process & Value Analyst",
       "emergingTag": "Business Analysis & Ops · Hybrid",
       "whoItsFor": "Business analysts, operations leads, and continuous-improvement staff who map workflows, measure bottlenecks, and prove whether an AI pilot saves real time or money.",
-      "outcomeSummary": "You will fix broken handoffs with Lean methods, build clean before-and-after baselines with statistics and data tools, and defend AI business cases with empirical evidence.",
+      "outcomeSummary": "You will fix broken handoffs with Lean methods, build clear before-and-after baselines with statistics and data tools, and back up AI business cases with real numbers.",
       "estimatedTime": "8 to 12 weeks (4 to 5 hrs/week)",
       "zeroBudgetOption": "Complete the full chain for $0 by pairing ASQ's free Lean Six Sigma guide, auditing TUMx Lean Production on edX, previewing Stanford Statistics and Duke AI Project Management, and running this portal's Opportunity Matrix and budget modules.",
       "employerFundedUpgrade": "If funded, earn Kennesaw State's Six Sigma Yellow Belt Specialization, Stanford's Introduction to Statistics certificate, or the Google Data Analytics Professional Certificate on Coursera (~$49/mo).",
@@ -395,7 +395,7 @@
         {
           "stageNumber": 1,
           "stageLabel": "Stage 1: Map the Process",
-          "goal": "Spot broken handoffs and waiting time first, because automating a messy workflow only produces errors faster.",
+          "goal": "Fix slow handoffs and wait times before adding AI to them.",
           "courses": [
             {
               "title": "What Is Lean Six Sigma? (Official Quality Resources)",
@@ -420,7 +420,7 @@
         {
           "stageNumber": 2,
           "stageLabel": "Stage 2: Measure with Data",
-          "goal": "Build empirical statistics and clean spreadsheet skills before pitching AI ROI so you can separate real time savings from random noise.",
+          "goal": "Build practical statistics and spreadsheet skills before pitching AI ROI so you can separate real time savings from random noise.",
           "courses": [
             {
               "title": "Introduction to Statistics",
@@ -490,7 +490,7 @@
       "roleTitle": "AI Product & Workflow Owner",
       "emergingTag": "Product & Delivery · Hybrid",
       "whoItsFor": "Project managers, product owners, and internal tool leads who turn messy stakeholder requests into scoped, human-reviewed AI workflows and starter apps.",
-      "outcomeSummary": "You will write testable user requirements, design bounded human-in-the-loop workflows, prototype safe internal tools, and guide pilots cleanly through IT review.",
+      "outcomeSummary": "You will write testable user requirements, design human-in-the-loop workflows, prototype safe internal tools, and walk pilots through IT review.",
       "estimatedTime": "8 to 10 weeks (4 to 5 hrs/week)",
       "zeroBudgetOption": "Complete Stages 1 through 3 for $0 using Scrum.org's free assessments, OpenAI Academy's Agents and Workflows course, Coursera Module 1 previews for UVA Darden and Duke, and this portal's app and folder-tool walkthroughs.",
       "employerFundedUpgrade": "If funded, add PMI-CPMAI (~$699 member / ~$899 non-member) for a formal AI delivery credential or complete the full Duke AI Product Management Specialization on Coursera (~$49/mo).",
@@ -652,15 +652,15 @@
         },
         {
           "stageNumber": 3,
-          "stageLabel": "Stage 3: Scale Safe Adoption",
-          "goal": "Connect local team wins to an organized rollout plan so enablement spreads across departments cleanly.",
+          "stageLabel": "Stage 3: Roll Out Beyond One Team",
+          "goal": "Turn one team's early win into a rollout plan other departments can copy.",
           "courses": [
             {
               "title": "OpenAI Academy: Lead AI Adoption",
               "provider": "OpenAI",
               "costTier": "free",
               "effort": "~1 to 2 hrs",
-              "whyHere": "Delivers concise, zero-cost change-management guidance for turning early pilot wins into durable department operating routines.",
+              "whyHere": "Short, free guide on turning a small pilot into everyday team habits.",
               "href": "https://academy.openai.com/home/courses/ai-leadership-fcwe8",
               "internal": false
             }
@@ -940,7 +940,7 @@
           ],
           "effort": "~4 hrs",
           "prereq": "None",
-          "bestFor": "Calm, vendor-neutral 4D Framework (Delegation, Description, Discernment, Diligence) for deciding when to use AI and how to verify outputs.",
+          "bestFor": "Practical, vendor-neutral 4D Framework (Delegation, Description, Discernment, Diligence) for deciding when to use AI and how to verify outputs.",
           "startLabel": "Start Course",
           "startUrl": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
           "url": "https://academy.claude.com/collections/ai-fluency",
@@ -1022,7 +1022,7 @@
           ],
           "effort": "~30 hrs (self-paced)",
           "prereq": "None",
-          "bestFor": "Calm, jargon-free university grounding in what AI can and cannot do, staying durable even as individual tools change.",
+          "bestFor": "Plain-English university grounding in what AI can and cannot do, built to stay useful even as individual tools change.",
           "startLabel": "Start Free Course",
           "startUrl": "https://www.elementsofai.com/",
           "url": "https://www.elementsofai.com/",
@@ -1103,7 +1103,7 @@
           ],
           "effort": "~6 hrs",
           "prereq": "None",
-          "bestFor": "Non-technical managers, analysts, and executives who want durable judgment on what AI can and cannot do and how to separate real workflow value from vendor hype.",
+          "bestFor": "Non-technical managers, analysts, and executives who want practical judgment on what AI can and cannot do and how to separate real workflow value from vendor hype.",
           "startLabel": "View Course",
           "startUrl": "https://www.deeplearning.ai/courses/ai-for-everyone/",
           "url": "https://www.deeplearning.ai/courses/ai-for-everyone/",
@@ -1309,7 +1309,7 @@
         "manager",
         "builder"
       ],
-      "summary": "Direct university executive courses, authoritative governance frameworks, public-sector training, security references, and credentials for managing AI risk, procurement, and responsible adoption.",
+      "summary": "University programs, public standards, and security guides for setting AI rules, vetting vendors, and managing risk.",
       "practiceNote": "Apply these frameworks directly with our Governance Lanes briefing, 6-Question IT Intake check, and One-Page Operating Plan.",
       "practiceLinks": [
         {
@@ -1481,7 +1481,7 @@
           ],
           "effort": "~2 to 10 hrs (self-paced & live)",
           "prereq": "None",
-          "bestFor": "City, county, and state staff and leaders navigating procurement, public trust, and practical public-service AI adoption.",
+          "bestFor": "City, county, and state teams writing AI procurement rules and building public-service pilots people can trust.",
           "startLabel": "Start Responsible AI Course",
           "startUrl": "https://innovate-us.org/course/responsible-ai-for-public-organizations",
           "url": "https://innovate-us.org/",
@@ -1597,7 +1597,7 @@
         "executive",
         "builder"
       ],
-      "summary": "Automating a broken process only creates mess faster. Build foundational skills in Lean process mapping, product requirements, empirical statistics, and practical Python so you can design justifiable AI business cases and prove results scientifically.",
+      "summary": "Before adding AI to a workflow, make sure the workflow actually works. These courses cover Lean process mapping, writing clear requirements, basic statistics, and practical Python so you can measure real time and cost savings.",
       "practiceNote": "Pair these foundations with our Risk x Value Matrix, Seat & Token Estimator, and Work Recipes so every improvement starts from a clean baseline.",
       "practiceLinks": [
         {
@@ -1625,7 +1625,7 @@
           ],
           "effort": "~10 to 15 hrs (Course 1) / 3 to 6 mos (full)",
           "prereq": "None",
-          "bestFor": "Learning the DMAIC framework (Define, Measure, Analyze, Improve, Control) so teams fix broken handoffs first and measure before-and-after AI results cleanly.",
+          "bestFor": "Learning the DMAIC framework (Define, Measure, Analyze, Improve, Control) so teams fix broken handoffs first and measure before-and-after AI results accurately.",
           "startLabel": "Preview Course 1",
           "startUrl": "https://www.coursera.org/learn/six-sigma-principles",
           "url": "https://www.coursera.org/specializations/six-sigma-yellow-belt",
@@ -2532,16 +2532,16 @@
   "fieldNotes": [
     {
       "title": "Start with boring, frequent bottlenecks",
-      "note": "The highest-value AI wins in most organizations are not flashy moonshots. They are recurring weekly packets, policy lookups, data cleanups, and status rollups where you already know what good looks like."
+      "note": "Skip moonshots. The biggest payoffs come from weekly packets, policy lookups, spreadsheet cleanups, and status updates where you already know what good work looks like."
     },
     {
       "title": "Manager habits matter twice as much as individual prompt tricks",
-      "note": "Teams move fastest when supervisors openly share real time-savers and real AI mistakes, set plain-English Green/Yellow/Red rules, and measure hours saved rather than prompt counts."
+      "note": "When managers show how they actually use AI, including where it gets things wrong, adoption climbs faster than any top-down mandate."
     },
     {
       "title": "Enable safe sandboxes to beat shadow AI",
       "note": "Staff will test AI whether policy is ready or not. Giving teams an approved workspace, a 5-point vendor check, and a short IT intake checklist keeps experimentation visible and safe."
     }
   ],
-  "studyPlanCoachPrompt": "Act as my AI learning and enablement advisor. Keep all advice in plain English with zero hype.\n\nContext from my AI at Work Learning Hub (use these vetted direct-university and first-party tracks when advising me; we exclude white-labeled third-party OPM bootcamps):\n1. AI & GenAI Foundations: Anthropic Claude Academy (AI Fluency and Claude 101, free with badges), Google Skills Introduction to Generative AI Learning Path (free with badge), OpenAI Academy AI Foundations (free with badge), University of Helsinki Elements of AI (free), Microsoft AB-730 (AI Business Professional, free path, ~$99 exam), Vanderbilt Prompt Engineering (direct university faculty), Grow with Google AI Essentials, and DeepLearning.AI AI for Everyone.\n2. Workflows, Teams & Agent Builders: Claude Academy Building Effective Human-Agent Teams (free 45-min course), OpenAI Academy Agents and Workflows (free), Vanderbilt Agentic AI Primer for Leaders, Hugging Face AI Agents Course (free with certificates), 5-Day AI Agents Intensive Course with Google on Kaggle (free), DeepLearning.AI Agentic AI & Short Courses, and Microsoft AI Agents for Beginners (18 free lessons).\n3. Strategy, Leadership & Governance: Carnegie Mellon Heinz LEAAID and Tepper Leading with Agentic AI (direct CMU faculty, paid executive programs), Harvard Business School Online AI Essentials for Business (direct HBS faculty, paid), Wharton AI For Business Specialization (Coursera), AWS Skill Builder Generative AI for Decision Makers (free), OpenAI Academy Lead AI Adoption (free), Microsoft AB-731 (AI Transformation Leader, free path, ~$99 exam), InnovateUS Responsible AI for Public Organizations (free), NIST AI RMF 1.0 (free), OWASP Agentic Top 10 (2026, free), IAPP AIGP, ISACA AAIA/AAISM/AAIR, and ISO/IEC 42001.\n4. Process Improvement, Business Analysis & Data Foundations: USG/Kennesaw State Six Sigma Yellow Belt, TUMx Lean Production (free audit on edX), ASQ Lean Six Sigma guide (free), Duke AI Product Management Specialization (including Managing Machine Learning Projects), UVA Darden Digital Product Management & Agile Meets Design Thinking, University of Alberta Software Product Management, Scrum.org Scrum Guide & Open Assessments (free), Stanford Introduction to Statistics (no calculus), Google Data Analytics Certificate, University of Michigan Python for Everybody (free at py4e.com), and Harvard CS50P (free at cs50.harvard.edu/python with free CS50 certificate).\n5. IT Delivery, Cloud & Advanced AI Engineering: Stanford & DeepLearning.AI Machine Learning Specialization, Stanford Online AI Professional Program, Harvard CS50 AI (free at cs50.harvard.edu/ai with free CS50 certificate), Duke LLMOps Specialization, CMU 11-768 AI Agents open courseware (free), Hugging Face MCP & LLM Courses (free), AWS AIF-C01 & Skill Builder Agentic Plans, Microsoft Applied Skills free labs & AI-103, and PMI-CPMAI.\n\nCore rule from this hub: pair any course or certification with 2 or 3 small, verified workflows or prototypes built with safe Green (made-up or public) data, and ground business cases in process baselines and empirical data. Remind me that exam codes, fees, and Coursera preview policies change over time and to verify details on the provider's official site.\n\nStart by asking me five short questions and WAIT for my reply before recommending anything:\n1. What is my current role (everyday staff, team lead/manager, director/public-sector sponsor, or IT/technical builder) and AI comfort level?\n2. What is my main goal over the next 90 days (daily productivity, process/data foundations, leading a team rollout, governance/procurement, or technical building)?\n3. How many hours per week can I realistically spend, and do I want strictly free / zero-budget resources or employer-funded university/industry credentials?\n4. Which workplace ecosystem does my organization use (Microsoft 365/GCC, Google Workspace, AWS, Claude/OpenAI, or mixed)?\n5. Do I hold any existing credentials (PMP, CISA, CISM, CISSP, Lean Six Sigma), and do I need a short funding justification for my director?\n\nRemind me once not to share private or confidential work details. After I reply, build:\n- A tailored 6-step learning sequence (mixing free playbooks/courses and optional credentials with realistic hours and cost)\n- One practical book, research report, or show from the hub to follow\n- Two small, safe Green-data workplace exercises to build alongside studying\n- A calm week-by-week 90-day schedule\n- (If requested) A ready-to-send 4-sentence funding justification tied to a real operational bottleneck.\n\nStart now by asking only your opening questions, then stop and wait for my reply."
+  "studyPlanCoachPrompt": "Act as my AI learning advisor. Keep all advice in plain English with no hype.\n\nContext from my AI at Work Learning Hub (use these vetted direct-university and first-party tracks when advising me; we exclude white-labeled third-party OPM bootcamps):\n1. AI & GenAI Foundations: Anthropic Claude Academy (AI Fluency and Claude 101, free with badges), Google Skills Introduction to Generative AI Learning Path (free with badge), OpenAI Academy AI Foundations (free with badge), University of Helsinki Elements of AI (free), Microsoft AB-730 (AI Business Professional, free path, ~$99 exam), Vanderbilt Prompt Engineering (direct university faculty), Grow with Google AI Essentials, and DeepLearning.AI AI for Everyone.\n2. Workflows, Teams & Agent Builders: Claude Academy Building Effective Human-Agent Teams (free 45-min course), OpenAI Academy Agents and Workflows (free), Vanderbilt Agentic AI Primer for Leaders, Hugging Face AI Agents Course (free with certificates), 5-Day AI Agents Intensive Course with Google on Kaggle (free), DeepLearning.AI Agentic AI & Short Courses, and Microsoft AI Agents for Beginners (18 free lessons).\n3. Strategy, Leadership & Governance: Carnegie Mellon Heinz LEAAID and Tepper Leading with Agentic AI (direct CMU faculty, paid executive programs), Harvard Business School Online AI Essentials for Business (direct HBS faculty, paid), Wharton AI For Business Specialization (Coursera), AWS Skill Builder Generative AI for Decision Makers (free), OpenAI Academy Lead AI Adoption (free), Microsoft AB-731 (AI Transformation Leader, free path, ~$99 exam), InnovateUS Responsible AI for Public Organizations (free), NIST AI RMF 1.0 (free), OWASP Agentic Top 10 (2026, free), IAPP AIGP, ISACA AAIA/AAISM/AAIR, and ISO/IEC 42001.\n4. Process Improvement, Business Analysis & Data Foundations: USG/Kennesaw State Six Sigma Yellow Belt, TUMx Lean Production (free audit on edX), ASQ Lean Six Sigma guide (free), Duke AI Product Management Specialization (including Managing Machine Learning Projects), UVA Darden Digital Product Management & Agile Meets Design Thinking, University of Alberta Software Product Management, Scrum.org Scrum Guide & Open Assessments (free), Stanford Introduction to Statistics (no calculus), Google Data Analytics Certificate, University of Michigan Python for Everybody (free at py4e.com), and Harvard CS50P (free at cs50.harvard.edu/python with free CS50 certificate).\n5. IT Delivery, Cloud & Advanced AI Engineering: Stanford & DeepLearning.AI Machine Learning Specialization, Stanford Online AI Professional Program, Harvard CS50 AI (free at cs50.harvard.edu/ai with free CS50 certificate), Duke LLMOps Specialization, CMU 11-768 AI Agents open courseware (free), Hugging Face MCP & LLM Courses (free), AWS AIF-C01 & Skill Builder Agentic Plans, Microsoft Applied Skills free labs & AI-103, and PMI-CPMAI.\n\nCore rule from this hub: pair any course or certification with 2 or 3 small, verified workflows or prototypes built with safe Green (made-up or public) data, and back up business cases with real before-and-after numbers. Remind me that exam codes, fees, and Coursera preview policies change over time and to verify details on the provider's official site.\n\nStart by asking me five short questions and WAIT for my reply before recommending anything:\n1. What is my current role (everyday staff, team lead/manager, director/public-sector sponsor, or IT/technical builder) and AI comfort level?\n2. What is my main goal over the next 90 days (daily productivity, process/data foundations, leading a team rollout, governance/procurement, or technical building)?\n3. How many hours per week can I realistically spend, and do I want strictly free / zero-budget resources or employer-funded university/industry credentials?\n4. What tools does my workplace already use (Microsoft 365/GCC, Google Workspace, AWS, Claude/ChatGPT, or a mix)?\n5. Do I hold any existing credentials (PMP, CISA, CISM, CISSP, Lean Six Sigma), and do I need a short funding justification for my director?\n\nRemind me once not to share private or confidential work details. After I reply, build:\n- A tailored 6-step learning sequence (mixing free playbooks/courses and optional credentials with realistic hours and cost)\n- One practical book, research report, or show from the hub to follow\n- Two small, safe Green-data workplace exercises to build alongside studying\n- A realistic week-by-week 90-day schedule\n- (If requested) A ready-to-send 4-sentence funding justification tied to a real operational bottleneck.\n\nStart now by asking only your opening questions, then stop and wait for my reply."
 }

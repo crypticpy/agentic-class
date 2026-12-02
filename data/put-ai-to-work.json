@@ -109,10 +109,10 @@
           "minutes": 10,
           "leaveWith": "A clear picture of the five levels, and a note of which level you work at today.",
           "idea": [
-            "Congratulations on getting this far. You can already turn files and rough notes into a clear job aid, a dashboard, or a small starter app, one task at a time. Now let us move into even more productive territory and put AI to work like a real teammate.",
+            "If you finished the starter course, you can already turn messy notes into a job aid, a dashboard, or a small starter app, one task at a time. Next comes handing off bigger stretches of work while keeping your own judgment in charge.",
             "Picture a Monday morning where a research briefing on a policy question is already waiting on your desk with linked sources, a recurring weekly summary has been drafted and checked by a separate critic, and two short exception notes are flagged for your decision. You did not spend three hours gathering and formatting. You spent fifteen minutes reviewing, asking two sharp follow-up questions, and making the call.",
-            "As of late 2026 and early 2027, everyday AI automation and task delegation grow across five practical levels. Think of it like stepping up as a conductor: you start as the Client handing off one full assignment, grow into the Designer who chains checklists, step into the Orchestrator who coordinates specialist roles, become the Manager of a standing agent team, and finally act as the Director overseeing multiple orchestrators and teams across long-horizon work.",
-            "You do not need new software to begin. Levels 1 through 3 work right inside the AI tool you already use (and if you have already practiced the Level 1 to Level 3 Lego Blocks in Work Recipes, those habits feed straight into Level 3 here). By Levels 4 and 5, you can also pair different models and tools so each one plays to its strengths, with by-hand options whenever your account lacks a feature."
+            "Everyday AI delegation grows across five practical levels. You start as the Client handing off one full assignment, grow into the Designer who chains checklists, step into the Orchestrator coordinating specialist roles, become the Manager of a standing team, and finally act as the Director overseeing several workflows at once.",
+            "You do not need new software to begin. Levels 1 through 3 work right inside the AI tool you already use (and if you have already practiced the Level 1 to Level 3 Lego Blocks in Work Recipes, those habits feed straight into Level 3 here). By Levels 4 and 5, you can also pair different models and tools so each one handles the job it does best, with by-hand options whenever your account lacks a feature."
           ],
           "brief": {
             "goal": "Place yourself on the five levels, using one real example from the last month.",
@@ -163,7 +163,7 @@
               "alt": "A staircase of five ascending levels of working with AI, from Level 1 Scoped Research at the bottom to Level 5 Multi-Model Portfolios at the top."
             }
           ],
-          "coachContext": "I am placing myself on a five-level skill ladder for everyday office work with AI (as of late 2026 / early 2027). Before Level 1 is basic one-question, one-answer chat. At every level, a human still reviews everything before it leaves, and people should climb one level at a time based on what they do every week (not something they tried once). Levels 1 to 3 work inside a regular chat AI tool; Levels 4 and 5 can also pair different models or tools for their strengths."
+          "coachContext": "I am placing myself on a five-level skill ladder for everyday office work with AI. Before Level 1 is basic one-question, one-answer chat. At every level, a human still reviews everything before it leaves, and people should climb one level at a time based on what they do every week (not something they tried once). Levels 1 to 3 work inside a regular chat AI tool; Levels 4 and 5 can also pair different models or tools for different jobs."
         },
         {
           "id": "workload-audit",
@@ -1227,7 +1227,7 @@
           "idea": [
             "The engagement in Level 3 had a beginning and an end. Much of your work does not. The same kind of request comes back every week, and each time you set up the same roles again.",
             "A standing team is a set of roles you design once and manage over time. Each role has a job, clear limits, and a place in the order of work. In your tool these may be called custom agents, skills, or sub-agents. We call each one a Specialist.",
-            "As a Manager, you also do not have to force one AI model to do every job. Modern platforms such as Microsoft Copilot, Antigravity, Replit, and Lovable increasingly let you choose different models for different roles, or pair two tools side by side. You might use one model that excels at plain-English writing to draft a memo, another that shines at structured analysis or code to build a tracker, and a different model entirely as your Critic so it brings a fresh perspective.",
+            "You also do not have to use the same AI model for every role. Tools like Microsoft Copilot, Antigravity, Replit, and Lovable let you pick different models for different jobs, or you can simply use two tools side by side. Draft a memo in the model whose writing you like best, build a tracker in one that handles tables well, and run your Critic check in a different model so it does not just agree with its own draft.",
             "Keep the team small. Three or four roles is plenty. Give every piece of output one owner, give every role something it may not do, and add a role only when you can name the work it owns."
           ],
           "worked": {
@@ -1614,7 +1614,7 @@
           "leaveWith": "Two or three assignments running at the same time, each with its own brief and its own boundary.",
           "idea": [
             "A deep research assignment can take twenty minutes. An orchestrator leading a multi-step build can take even longer. As a Director, you do not sit and watch one agent type. You start a second workstream, and sometimes a third, and review the finished packets when they are ready.",
-            "Directing several orchestrators or agent teams running side by side is what people in the industry mean by an Agent Fleet. In everyday office practice, a fleet is two or three separate assignments running in parallel before a meeting, often across more than one model or tool so each workstream plays to its best strengths (for example, one tool drafting a policy brief while a builder like Replit, Lovable, or Antigravity assembles a prototype).",
+            "Directing several orchestrators or agent teams running side by side is what people in the industry mean by an Agent Fleet. In everyday office practice, a fleet is two or three separate assignments running in parallel before a meeting, often across more than one model or tool so each workstream uses the tool that fits it best (for example, one tool drafting a policy brief while a builder like Replit, Lovable, or Antigravity assembles a prototype).",
             "Each assignment still needs its own brief, exactly as in Level 1. The new rule is about boundaries: no two workstreams get the same job. If two touch the same subject, write down where one stops and the other starts.",
             "Decide in advance what each workstream should do when it is unsure. Some should stop and ask. Others should leave a blank, list the question, and keep going. If an assignment stops to ask while you are in a meeting, it waits until you are back."
           ],
@@ -1757,7 +1757,7 @@
           "idea": [
             "It is easy to keep adding. You add another briefing, watcher, or specialist because each one feels free. Every one of them has a real cost.",
             "Every standing workstream costs three things. It uses your plan allowance, and on many tools it is billed by use. It takes your attention, because you still have to read what it produces. And it carries risk, because it is one more thing running that could drift.",
-            "This is also why we stop at well-managed Fleets and do not teach autonomous Swarms here. You will hear people talk about agent swarms (large groups of agents messaging each other and self-organizing with minimal human check-ins). As of late 2026 and early 2027, full swarm behavior is expensive, hard to audit, and impractical for everyday office work. Directing two or three clearly bounded orchestrators gives you the real payoff at a fraction of the cost.",
+            "This is also why we stop at well-managed Fleets and do not teach autonomous Swarms here. You will hear people talk about agent swarms (large groups of agents messaging each other and self-organizing with minimal human check-ins). Right now, full swarm behavior is expensive, hard to audit, and impractical for everyday office work. Directing two or three clearly bounded orchestrators gives you the real payoff at a fraction of the cost.",
             "Once a month, list everything that runs for you. For each one, ask what it saved or caught last month. If you cannot name something, turn it off. Aim for the smallest fleet that takes real work off your desk while still leaving you time to review everything well."
           ],
           "worked": {

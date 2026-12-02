@@ -23,7 +23,7 @@ Ask every participant to pick **one recurring, tedious task using only Green (pu
 
 | Time | Block | Owner | What Happens |
 | --- | --- | --- | --- |
-| **0:00 - 0:15** *(15 min)* | **Why, Safety & Guardrails** | Manager + IT Partner | Manager states the human-first purpose (shrinking busy work, protecting human judgment, and the Team Reinvestment Rule: no silent quota hikes). IT Partner walks through Approved Tools and the 1-Page Green/Yellow/Red Data Sheet. |
+| **0:00 - 0:15** *(15 min)* | **Why, Safety & Guardrails** | Manager + IT Partner | Manager states the human-first purpose (shrinking busy work, protecting human judgment, and the team reinvestment rule: no silent quota hikes). IT Partner walks through Approved Tools and the 1-Page Green/Yellow/Red Data Sheet. |
 | **0:15 - 0:30** *(15 min)* | **Manager Live Demo (One Win + One Miss)** | Manager | Manager shares their actual screen (no slides) to show one real Green-data workflow that helped and one place AI hallucinated or missed context and how they caught it. |
 | **0:30 - 1:10** *(40 min)* | **Hands-On Paired Practice** | Pairs (2-3 staff) | Pairs test the approved tool on their real sanitized tasks. Each pair notes: (a) what saved time, (b) what required human rewriting, and (c) the 2-minute verification check needed every time. |
 | **1:10 - 1:25** *(15 min)* | **Rapid Screen Share-Outs** | 3-4 Volunteer Pairs | Each pair shares their screen for 3 minutes: messy starting task, verified final result, and one caution for teammates. |
@@ -53,11 +53,11 @@ Ask every participant to pick **one recurring, tedious task using only Green (pu
 
 **To:** `[IT Business Relationship Manager / IT Account Manager Name]`  
 **CC:** `[Department Director / Procurement Contact, if applicable]`  
-**Subject:** `Partnering on Safe AI Enablement & Existing Vendor Workshops for [Department Name]`
+**Subject:** `Partnering on Safe AI Training & Existing Vendor Workshops for [Department Name]`
 
 > Hi `[IT Partner Name]`,
 >
-> Our team (`[Department Name]`, roughly `[#]` staff) wants to build safe, practical habits with our organization's approved AI tools, focused strictly on low-risk workflows using public or non-sensitive (Green) data. Before we schedule any team training or look at outside options, I want to align with you early so everything stays inside IT guardrails.
+> My team (`[Department Name]`, about `[#]` people) wants to practice with our approved AI tools on low-risk, public-data tasks. Before we schedule a team workshop or ask about outside training, I want to check in with you so we stay inside IT's rules from the start.
 >
 > Could we spend 15 minutes next week covering two quick questions?
 >
@@ -74,7 +74,7 @@ Ask every participant to pick **one recurring, tedious task using only Green (pu
 > - `[Option 2: Day, Date, Time]`
 > - `[Option 3: Day, Date, Time]`
 >
-> Thanks for helping us build safe momentum the right way.
+> Thanks for the help. Looking forward to getting this started cleanly.
 >
 > Best,  
 > `[Your Name]`  
