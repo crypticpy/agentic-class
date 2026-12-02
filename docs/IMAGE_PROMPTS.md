@@ -862,6 +862,16 @@ Bottom bar: Rule: Measure hours saved and quality gained, never raw prompt count
 - **Where it goes:** Folder-Based AI Tools Screen 3.2 ("The Solo Agile Sprint Loop") and AI Concepts Field Guide ("Product Thinking & Rapid Agile Loops with AI").
 - **Alt text:** The Solo Agile AI Loop showing five clockwise steps for one owner directing an AI agent crew: 1. Spec One Slice, 2. Build Small, 3. Test and Validate, 4. Release and Log, and 5. Measure Next.
 
+### 40. Audit embedded vendor AI
+- **File:** `lead-embedded-ai-sweep.webp`
+- **Where it goes:** Lead & Govern Module 6 ("Buying AI & Auditing Hidden AI Inside Existing Software").
+- **Alt text:** Four steps to audit embedded vendor AI: list existing apps, check AI toggles, run 5-point check, and add 5 clauses.
+
+### 41. Three governance lanes
+- **File:** `lead-governance-lanes.webp`
+- **Where it goes:** Lead & Govern Module 7 ("Practical Governance Lanes & Shadow AI Amnesty").
+- **Alt text:** Three Governance Lanes matching approval speed to risk: Lane 1 Everyday Safe, Lane 2 Embedded Vendor, and Lane 3 Connected and Shared.
+
 ---
 
 ## Checks before an image is accepted

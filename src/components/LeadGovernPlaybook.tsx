@@ -18,6 +18,7 @@ import {
   ListTree,
   MessageSquareQuote,
   Package,
+  Printer,
   Scale,
   ShieldCheck,
   Sparkles,
@@ -69,8 +70,36 @@ export function LeadGovernPlaybook({
 }: LeadGovernPlaybookProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [pillarFilter, setPillarFilter] = useState<string>("all");
+  const [printingAll, setPrintingAll] = useState(false);
 
   const skillMap = new Map(skills.map((s) => [s.slug, s]));
+
+  function handlePrintModule() {
+    setPrintingAll(true);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        let cleaned = false;
+        let fallbackTimer: number | undefined;
+        const cleanup = () => {
+          if (cleaned) return;
+          cleaned = true;
+          window.removeEventListener("afterprint", cleanup);
+          if (fallbackTimer !== undefined) {
+            window.clearTimeout(fallbackTimer);
+          }
+          setPrintingAll(false);
+        };
+        window.addEventListener("afterprint", cleanup, { once: true });
+        try {
+          window.print();
+        } finally {
+          if (!cleaned) {
+            fallbackTimer = window.setTimeout(cleanup, 2000);
+          }
+        }
+      });
+    });
+  }
 
   function flashCopy(key: string) {
     setCopiedKey(key);
@@ -129,14 +158,24 @@ export function LeadGovernPlaybook({
           <button
             type="button"
             onClick={() => onSelectModule(null)}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-teal-dark)] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-teal-dark)] hover:underline print:hidden"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>All Lead &amp; Govern modules</span>
           </button>
-          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]">
-            Module {activeModule.order} of {LEAD_GOVERN_MODULE_TOTAL}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePrintModule}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)] print:hidden"
+            >
+              <Printer className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+              <span>Print / Save PDF</span>
+            </button>
+            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]">
+              Module {activeModule.order} of {LEAD_GOVERN_MODULE_TOTAL}
+            </span>
+          </div>
         </div>
 
         <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
@@ -149,9 +188,44 @@ export function LeadGovernPlaybook({
         <p className="mt-2 inline-block rounded-full bg-[var(--bg-warm-tint)] px-3.5 py-1 text-sm font-semibold text-[var(--ink-primary)]">
           {activeModule.plain}
         </p>
-        <p className="mt-3 text-lg leading-relaxed text-[var(--ink-secondary)]">
-          {activeModule.oneLine}
-        </p>
+
+        {/* Key Takeaway Pull-Quote */}
+        <div className="mt-4 rounded-r-xl border border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-teal)] bg-[var(--bg-warm-tint)]/70 px-4 py-3.5 sm:px-5">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-teal-dark)]">
+            Key takeaway
+          </p>
+          <p className="mt-1 text-base font-medium leading-relaxed text-[var(--ink-primary)] sm:text-lg">
+            {activeModule.oneLine}
+          </p>
+        </div>
+
+        {/* In-Page Jump Pills */}
+        <nav
+          aria-label="Jump to section"
+          className="mt-4 flex flex-wrap items-center gap-1.5 print:hidden"
+        >
+          <span className="mr-1 text-xs font-medium text-[var(--ink-muted)]">
+            Jump to:
+          </span>
+          {[
+            { href: "#lg-framework", label: "Framework" },
+            { href: "#lg-scenario", label: "Scenario" },
+            { href: "#lg-qas", label: "Tough Q&As" },
+            ...(activeTemplate
+              ? [{ href: "#lg-template", label: "Template" }]
+              : []),
+            { href: "#lg-sources", label: "Sources" },
+            { href: "#lg-coach", label: "AI Coach" },
+          ].map((jump) => (
+            <a
+              key={jump.href}
+              href={jump.href}
+              className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+            >
+              {jump.label}
+            </a>
+          ))}
+        </nav>
 
         {/* Core Explanation + Visual */}
         <Block icon={<Lightbulb className="h-4 w-4" />} title="The core idea">
@@ -175,6 +249,7 @@ export function LeadGovernPlaybook({
 
         {/* 4-Part Framework */}
         <Block
+          id="lg-framework"
           icon={<ListTree className="h-4 w-4" />}
           title={activeModule.frameworkTitle}
         >
@@ -200,6 +275,7 @@ export function LeadGovernPlaybook({
 
         {/* Real-World Scenario */}
         <Block
+          id="lg-scenario"
           icon={<Telescope className="h-4 w-4" />}
           title={activeModule.scenario.title}
         >
@@ -241,6 +317,7 @@ export function LeadGovernPlaybook({
 
         {/* Tough Questions Leadership, IT & Staff Will Ask */}
         <Block
+          id="lg-qas"
           icon={<MessageSquareQuote className="h-4 w-4" />}
           title="Tough questions leadership, IT, and staff will ask"
         >
@@ -252,7 +329,7 @@ export function LeadGovernPlaybook({
             {activeModule.leadershipQAs.map((qa, idx) => (
               <details
                 key={qa.question}
-                open={idx === 0}
+                open={printingAll ? true : idx === 0}
                 className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
               >
                 <summary className="cursor-pointer text-sm font-semibold text-[var(--ink-primary)]">
@@ -269,6 +346,7 @@ export function LeadGovernPlaybook({
         {/* Paired Ready-to-Use Template + AI Drafting Checklist */}
         {activeTemplate && (
           <Block
+            id="lg-template"
             icon={<FileText className="h-4 w-4" />}
             title="Ready-to-use template & AI drafting checklist"
             tone="sage"
@@ -354,11 +432,14 @@ export function LeadGovernPlaybook({
             </div>
 
             {pairedTemplateContent && (
-              <details className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+              <details
+                open={printingAll || undefined}
+                className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5"
+              >
                 <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
                   Preview full template text
                 </summary>
-                <pre className="mt-3 max-h-96 overflow-y-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-canvas)] p-3.5 font-sans text-xs leading-relaxed text-[var(--ink-primary)]">
+                <pre className="mt-3 max-h-96 overflow-y-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-canvas)] p-3.5 font-sans text-xs leading-relaxed text-[var(--ink-primary)] print:max-h-none print:overflow-visible">
                   {pairedTemplateContent}
                 </pre>
               </details>
@@ -368,6 +449,7 @@ export function LeadGovernPlaybook({
 
         {/* Evidence, Benchmarks & External Citations */}
         <Block
+          id="lg-sources"
           icon={<BookOpenCheck className="h-4 w-4" />}
           title="Evidence, benchmarks & further reading"
         >
@@ -412,6 +494,7 @@ export function LeadGovernPlaybook({
 
         {/* Coach Prompt */}
         <Block
+          id="lg-coach"
           icon={<GraduationCap className="h-4 w-4" />}
           title="Work through this with your AI coach"
           tone="amber"
@@ -927,7 +1010,7 @@ function TemplateCard({
             <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
               Preview template
             </summary>
-            <pre className="mt-2.5 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-canvas)] p-3 font-sans text-xs leading-relaxed text-[var(--ink-primary)]">
+            <pre className="mt-2.5 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-canvas)] p-3 font-sans text-xs leading-relaxed text-[var(--ink-primary)] print:max-h-none print:overflow-visible">
               {rawMd}
             </pre>
           </details>
@@ -938,11 +1021,13 @@ function TemplateCard({
 }
 
 function Block({
+  id,
   icon,
   title,
   tone = "plain",
   children,
 }: {
+  id?: string;
   icon: ReactNode;
   title: string;
   tone?: "plain" | "amber" | "sage";
@@ -955,7 +1040,10 @@ function Block({
         ? "border-[var(--border-strong)] bg-[var(--bg-sage-tint)]/75"
         : "border-[var(--border-subtle)] bg-[var(--bg-surface)]";
   return (
-    <section className={`mt-6 rounded-2xl border p-5 sm:p-6 ${toneClass}`}>
+    <section
+      id={id}
+      className={`mt-6 scroll-mt-24 rounded-2xl border p-5 sm:p-6 ${toneClass}`}
+    >
       <h2 className="flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
         <span className="text-[var(--accent-teal)]">{icon}</span>
         <span>{title}</span>

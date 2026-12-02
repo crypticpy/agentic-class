@@ -93,6 +93,14 @@ h3,
     background: #fff;
     font-size: 12pt;
   }
+  pre {
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+  }
+  details > summary {
+    break-after: avoid;
+  }
 }
 
 /* Single page-load entrance animation */

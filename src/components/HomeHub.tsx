@@ -7,24 +7,17 @@ import {
   ArrowRight,
   Award,
   BriefcaseBusiness,
-  Check,
-  Code2,
-  FolderCog,
   GraduationCap,
   Hammer,
   Library,
   ShieldCheck,
-  Users,
-  Wrench,
 } from "lucide-react";
 import {
   APP_BUILDER_ROUTE,
   APP_BUILDER_SCREEN_TOTAL,
   COURSE_LESSON_TOTAL,
-  COURSE_PARTS,
   countAppBuilderDone,
   countCourseLessonsDone,
-  isCourseScreenDone,
 } from "@data/course-outline";
 import {
   WORK_ROUTE,
@@ -49,7 +42,6 @@ import {
   leadProgressKey,
 } from "@data/lead-and-govern";
 import {
-  LEARNING_HUB,
   LEARNING_HUB_PLAYBOOK_TOTAL,
   LEARNING_HUB_PROGRAM_TOTAL,
   LEARNING_HUB_ROUTE,
@@ -169,13 +161,13 @@ export function HomeHub({ data }: HomeHubProps) {
                       <span>{primaryResume.label}</span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
-                    <a
-                      href="#choose-your-path"
+                    <Link
+                      href="/projects?recipe=meeting-action-log"
                       className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                     >
-                      <span>Or choose a path below</span>
-                      <span aria-hidden="true">↓</span>
-                    </a>
+                      <span>Only have 15 minutes? Try a Starter Task</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
 
                   <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--ink-muted)]">
@@ -255,49 +247,21 @@ export function HomeHub({ data }: HomeHubProps) {
                         practice Green/Yellow/Red data safety and build everyday
                         docs, dashboards, flyers, and checklists step by step.
                       </p>
-
-                      {/* Inline 3-Part Course Jump Strip */}
-                      <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                        {COURSE_PARTS.map((part) => {
-                          const partDone = hydrated
-                            ? part.screens.filter((s) =>
-                                isCourseScreenDone(
-                                  s,
-                                  state.completedLessonIds,
-                                  state.completedAppSteps
-                                )
-                              ).length
-                            : 0;
-                          const complete =
-                            hydrated && partDone === part.screens.length;
-                          return (
-                            <Link
-                              key={part.id}
-                              href={`/learn?part=${part.number}`}
-                              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
-                            >
-                              {complete && (
-                                <Check className="h-3 w-3 text-[var(--safety-green-ink)]" />
-                              )}
-                              <span>
-                                {part.shortLabel}
-                                {partDone > 0
-                                  ? ` (${partDone}/${part.screens.length})`
-                                  : ""}
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <Link
                         href="/learn"
                         className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-terracotta)] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-terracotta-dark)]"
                       >
                         <span>{courseButtonLabel}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <Link
+                        href="/learn"
+                        className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
+                      >
+                        Jump to Part 2 or 3 →
                       </Link>
                     </div>
                   </article>
@@ -323,27 +287,9 @@ export function HomeHub({ data }: HomeHubProps) {
                         Recipe with sample files, or grab a Reusable Checklist
                         you can paste straight into chat.
                       </p>
-
-                      <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] text-[var(--ink-muted)]">
-                        {[
-                          "Meeting Action Logs",
-                          "KPI Dashboards",
-                          "Budget Trade-Offs",
-                          "Vendor Quotes",
-                          "Policy Job Aids",
-                          "Event Flyers",
-                        ].map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-0.5"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <Link
                         href="/projects"
                         className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-teal)] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-teal-dark)]"
@@ -353,10 +299,9 @@ export function HomeHub({ data }: HomeHubProps) {
                       </Link>
                       <Link
                         href="/skills"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                        className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
                       >
-                        <Wrench className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                        <span>{data.skills.length} Reusable Checklists</span>
+                        {data.skills.length} Reusable Checklists →
                       </Link>
                     </div>
                   </article>
@@ -381,52 +326,21 @@ export function HomeHub({ data }: HomeHubProps) {
                         workflows, try prototyping a small browser app, or work
                         across whole folders of files.
                       </p>
-
-                      <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                        <Link
-                          href={WORK_ROUTE}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                        >
-                          <BriefcaseBusiness className="h-3 w-3 text-[var(--accent-teal)]" />
-                          <span>
-                            Advanced Workflows
-                            {doneWork > 0 ? ` (${doneWork}/${WORK_SCREEN_TOTAL})` : ""}
-                          </span>
-                        </Link>
-                        <Link
-                          href={APP_BUILDER_ROUTE}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                        >
-                          <Code2 className="h-3 w-3 text-[var(--accent-teal-dark)]" />
-                          <span>
-                            Build a Starter App
-                            {doneApp > 0
-                              ? ` (${doneApp}/${APP_BUILDER_SCREEN_TOTAL})`
-                              : ""}
-                          </span>
-                        </Link>
-                        <Link
-                          href={BRIDGE_ROUTE}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                        >
-                          <FolderCog className="h-3 w-3 text-[var(--accent-terracotta)]" />
-                          <span>
-                            Folder-Based AI Tools
-                            {doneBridge > 0
-                              ? ` (${doneBridge}/${BRIDGE_SCREEN_TOTAL})`
-                              : ""}
-                          </span>
-                        </Link>
-                      </div>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <Link
                         href={builderResume.href}
                         className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                       >
                         <span>{builderResume.label}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <Link
+                        href={APP_BUILDER_ROUTE}
+                        className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
+                      >
+                        Starter Apps &amp; Folder Tools →
                       </Link>
                     </div>
                   </article>
@@ -452,38 +366,22 @@ export function HomeHub({ data }: HomeHubProps) {
                         adopt AI without fear, pick safe early pilots, estimate
                         license costs, and download governance templates.
                       </p>
-
-                      <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                        <Link
-                          href="/field-guide?module=risk-value-quadrant"
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                        >
-                          <ShieldCheck className="h-3 w-3 text-[var(--accent-teal)]" />
-                          <span>Risk × Value Matrix</span>
-                        </Link>
-                        <Link
-                          href="/field-guide?module=learning-culture-and-partners"
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                        >
-                          <Users className="h-3 w-3 text-[var(--accent-terracotta)]" />
-                          <span>Workshops &amp; Vendor Training</span>
-                        </Link>
-                        <Link
-                          href="/field-guide?view=templates"
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                        >
-                          <span>{LEAD_GOVERN_TEMPLATE_TOTAL} Leader Templates →</span>
-                        </Link>
-                      </div>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <Link
                         href={GUIDE_ROUTE}
                         className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                       >
                         <span>Open Lead &amp; Govern Playbook</span>
                         <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <Link
+                        href="/field-guide?view=templates"
+                        className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
+                      >
+                        {LEAD_GOVERN_TEMPLATE_TOTAL} Leader Templates &amp;
+                        Workshop Kit →
                       </Link>
                     </div>
                   </article>
@@ -504,24 +402,13 @@ export function HomeHub({ data }: HomeHubProps) {
                       Vetted courses, certifications, books, and reading lists
                       by role
                     </h3>
-                    <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
-                      {LEARNING_HUB.roles.map((r) => (
-                        <Link
-                          key={r.id}
-                          href={`/resources?role=${r.id}`}
-                          className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-medium text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
-                        >
-                          {r.label} Playlist →
-                        </Link>
-                      ))}
-                    </div>
                   </div>
                   <Link
                     href={LEARNING_HUB_ROUTE}
                     className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--accent-teal)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[var(--accent-teal-dark)]"
                   >
                     <Award className="h-3.5 w-3.5" />
-                    <span>Open Learning Hub</span>
+                    <span>Explore Learning Hub</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>

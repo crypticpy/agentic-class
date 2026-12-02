@@ -205,15 +205,6 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
     return true;
   };
 
-  const activePlaylist = useMemo(
-    () =>
-      selectedRole === "all"
-        ? null
-        : LEARNING_HUB.rolePlaylists.find((p) => p.roleId === selectedRole) ??
-          null,
-    [selectedRole]
-  );
-
   const visibleTracks = useMemo(() => {
     const base =
       selectedTrack === "all"
@@ -470,125 +461,12 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
               aria-labelledby="hub-tab-certifications"
               className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10"
             >
-              {/* Role-Based 6-Step Starter Playlists (Expanded Front & Center) */}
-              <section className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:p-6">
-                {!activePlaylist ? (
-                  <>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-                          Role-Based Onboarding
-                        </p>
-                        <h2 className="mt-0.5 font-editorial text-xl font-semibold text-[var(--ink-primary)] sm:text-2xl">
-                          Pick your role for a 6-step starter playlist
-                        </h2>
-                      </div>
-                      <span className="text-xs text-[var(--ink-muted)]">
-                        Blends our hands-on guides with vetted external courses
-                      </span>
-                    </div>
-                    <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                      {LEARNING_HUB.roles.map((r) => (
-                        <button
-                          key={r.id}
-                          type="button"
-                          onClick={() => syncUrl({ role: r.id })}
-                          className="editorial-card editorial-card-interactive flex flex-col justify-between p-4 text-left"
-                        >
-                          <div>
-                            <p className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
-                              {r.label}
-                            </p>
-                            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                              {r.shortDesc}
-                            </p>
-                          </div>
-                          <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)]">
-                            <span>Open 6-step playlist</span>
-                            <ArrowRight className="h-3.5 w-3.5" />
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <div>
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                          6-Step Sequenced Onboarding
-                        </p>
-                        <h2 className="mt-0.5 font-editorial text-xl font-semibold text-[var(--ink-primary)] sm:text-2xl">
-                          {activePlaylist.title}
-                        </h2>
-                        <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-                          {activePlaylist.subtitle}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => syncUrl({ role: "all" })}
-                        className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                      >
-                        Show all 4 roles
-                      </button>
-                    </div>
-
-                    <ol className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                      {activePlaylist.steps
-                        .filter((s) => !freeOnly || s.costTier !== "paid")
-                        .map((step) => (
-                          <li
-                            key={step.step}
-                            className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
-                          >
-                            <div>
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="font-mono text-xs font-bold text-[var(--accent-teal)]">
-                                  STEP 0{step.step}
-                                </span>
-                                {costBadge(step.costTier)}
-                              </div>
-                              <p className="mt-1.5 font-editorial text-base font-semibold text-[var(--ink-primary)]">
-                                {step.title}
-                              </p>
-                              <p className="text-xs font-medium text-[var(--ink-muted)]">
-                                {step.provider}
-                              </p>
-                              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                                {step.why}
-                              </p>
-                            </div>
-                            <div className="mt-3">
-                              {step.internal ? (
-                                <Link
-                                  href={step.href}
-                                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
-                                >
-                                  <span>Open in this portal</span>
-                                  <ArrowRight className="h-3.5 w-3.5" />
-                                </Link>
-                              ) : (
-                                <a
-                                  href={step.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
-                                >
-                                  <span>Start resource</span>
-                                  <ExternalLink className="h-3 w-3" />
-                                </a>
-                              )}
-                            </div>
-                          </li>
-                        ))}
-                    </ol>
-                  </div>
-                )}
-              </section>
-
-              {/* Chained Career & Role Learning Plans (6 Emerging AI Roles) */}
+              {/* Unified Guided Role Path Finder (Quick Start 6-Step Playlists + Full 4-Stage Career Plans) */}
               <LearningPlansSection
+                selectedRole={selectedRole}
+                onSelectRole={(role) => syncUrl({ role })}
+                roles={LEARNING_HUB.roles}
+                playlists={LEARNING_HUB.rolePlaylists}
                 plans={LEARNING_HUB.learningPlans ?? []}
                 freeOnly={freeOnly}
               />
@@ -862,7 +740,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
 
                 <pre
                   tabIndex={0}
-                  className="mt-4 max-h-56 overflow-y-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-[var(--ink-secondary)] focus:outline-2 focus:outline-[var(--accent-teal)]"
+                  className="mt-4 max-h-56 overflow-y-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-[var(--ink-secondary)] focus:outline-2 focus:outline-[var(--accent-teal)] print:max-h-none print:overflow-visible"
                 >
                   {LEARNING_HUB.studyPlanCoachPrompt}
                 </pre>

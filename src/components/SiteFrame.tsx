@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, GraduationCap } from "lucide-react";
 import type { LearningProgressState } from "@/lib/useLearningProgress";
@@ -70,6 +70,33 @@ export function SiteFrame({
     setHighlightedTerm(term ?? null);
     setDrawerOpen(true);
   }
+
+  useEffect(() => {
+    const handleBeforePrint = () => {
+      document
+        .querySelectorAll<HTMLDetailsElement>("details:not([open])")
+        .forEach((el) => {
+          el.setAttribute("data-print-opened", "1");
+          el.open = true;
+        });
+    };
+
+    const handleAfterPrint = () => {
+      document
+        .querySelectorAll<HTMLDetailsElement>('details[data-print-opened="1"]')
+        .forEach((el) => {
+          el.open = false;
+          el.removeAttribute("data-print-opened");
+        });
+    };
+
+    window.addEventListener("beforeprint", handleBeforePrint);
+    window.addEventListener("afterprint", handleAfterPrint);
+    return () => {
+      window.removeEventListener("beforeprint", handleBeforePrint);
+      window.removeEventListener("afterprint", handleAfterPrint);
+    };
+  }, []);
 
   const completedLessonIds = progressState?.completedLessonIds ?? [];
   const completedStages = progressState?.completedStages ?? [];

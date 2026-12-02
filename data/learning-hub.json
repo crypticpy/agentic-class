@@ -279,6 +279,7 @@
   "learningPlans": [
     {
       "id": "everyday-practitioner",
+      "parentRole": "staff",
       "roleTitle": "Everyday AI Practitioner",
       "emergingTag": "Operations & Admin · Zero-Code",
       "whoItsFor": "Administrative staff, coordinators, analysts, and knowledge workers who want dependable daily AI habits without writing code.",
@@ -383,6 +384,7 @@
     },
     {
       "id": "process-value-analyst",
+      "parentRole": "staff",
       "roleTitle": "AI Process & Value Analyst",
       "emergingTag": "Business Analysis & Ops · Hybrid",
       "whoItsFor": "Business analysts, operations leads, and continuous-improvement staff who map workflows, measure bottlenecks, and prove whether an AI pilot saves real time or money.",
@@ -487,6 +489,7 @@
     },
     {
       "id": "ai-product-owner",
+      "parentRole": "manager",
       "roleTitle": "AI Product & Workflow Owner",
       "emergingTag": "Product & Delivery · Hybrid",
       "whoItsFor": "Project managers, product owners, and internal tool leads who turn messy stakeholder requests into scoped, human-reviewed AI workflows and starter apps.",
@@ -591,6 +594,7 @@
     },
     {
       "id": "team-ai-lead",
+      "parentRole": "manager",
       "roleTitle": "Team AI Lead & Change Champion",
       "emergingTag": "People & Enablement · Zero-Code",
       "whoItsFor": "Frontline managers, L&D enablement leads, and department AI champions who help teams adopt AI safely without fear, burnout, or vanity prompt quotas.",
@@ -695,6 +699,7 @@
     },
     {
       "id": "governance-risk-lead",
+      "parentRole": "executive",
       "roleTitle": "AI Governance, Risk & Executive Sponsor",
       "emergingTag": "Policy, Risk & Public Sector · Leadership",
       "whoItsFor": "Directors, public-sector sponsors, procurement officers, and risk leads who set practical usage lanes, audit vendors, and stop Shadow AI.",
@@ -799,6 +804,7 @@
     },
     {
       "id": "ai-solutions-builder",
+      "parentRole": "builder",
       "roleTitle": "AI Solutions & Agent Builder",
       "emergingTag": "IT & Engineering · Technical Builder",
       "whoItsFor": "IT staff, technical analysts, and internal developers who inspect AI-written code, wire secure tool connectors, and ship evaluated agent systems.",

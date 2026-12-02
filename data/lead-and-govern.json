@@ -689,8 +689,8 @@
       "oneLine": "Your biggest AI procurement blind spot is already inside your current software suite, so pair a 30-day admin toggle sweep with a 5-point vendor smell test and a 5-clause AI contract addendum.",
       "minutes": 8,
       "image": {
-        "src": "/images/guide-leading-governance.webp",
-        "alt": "Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
+        "src": "/images/lead-embedded-ai-sweep.webp",
+        "alt": "Four steps to audit embedded vendor AI: 1. List existing apps (ERP, CRM, HR and office suites), 2. Check AI toggles (default-on vs. opt-in features), 3. Run 5-point check (data training, region and SOC 2), and 4. Add 5 clauses (privacy, audit and exit rights)."
       },
       "explain": [
         "AI procurement is not just about vetting new startups after a glossy demo. The fastest-growing governance gap is already inside your building: embedded vendor AI. Existing ERP, CRM, HR, GIS, and ticketing suites now ship AI sidebars and summarizers in routine updates, often turned on by default or via a broad 'preview features' toggle. A 2022 software contract for storing database records rarely covers routing internal data to an outside AI model sub-processor.",
@@ -820,8 +820,8 @@
       "oneLine": "Blanket AI bans push busy staff onto personal phones and free accounts; clear governance lanes, plain data tiers, and a 30-day amnesty bring experimentation into the open safely.",
       "minutes": 7,
       "image": {
-        "src": "/images/guide-leading-governance.webp",
-        "alt": "Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
+        "src": "/images/lead-governance-lanes.webp",
+        "alt": "Three Governance Lanes matching approval speed to risk: Lane 1 Everyday Safe (public or synthetic data, approved chat and checklists), Lane 2 Embedded Vendor (internal non-sensitive data, existing SaaS AI toggles, quick IT and legal review), and Lane 3 Connected and Shared (live connectors and agents, shared team or public tools, full IT gate and off-switch)."
       },
       "explain": [
         "Blanket AI bans rarely stop busy staff from using AI. They push work onto personal phones and free consumer accounts where IT has zero visibility and no audit trail. IBM's Data Breach research found shadow AI showed up in 1 in 5 breached organizations and added an average of $670,000 in breach costs. Across 194 public-sector deployments reviewed by the Hoover Institution, 46% of staff already used AI while only 38% had policy or training.",

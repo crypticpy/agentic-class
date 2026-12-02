@@ -961,6 +961,8 @@ const editorialImages = [
   "lead-learning-ecosystem.webp",
   "lead-cost-decision-tree.webp",
   "lead-it-connector-gate.webp",
+  "lead-embedded-ai-sweep.webp",
+  "lead-governance-lanes.webp",
   "lead-ongoing-maintenance.webp",
   "solo-agile-product-loop.webp",
   "learning-hub-hero.webp",

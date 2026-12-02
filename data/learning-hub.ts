@@ -151,6 +151,7 @@ export interface LearningHubPlanStage {
 
 export interface LearningHubPlan {
   id: string;
+  parentRole: LearningHubRoleId;
   roleTitle: string;
   emergingTag: string;
   whoItsFor: string;
