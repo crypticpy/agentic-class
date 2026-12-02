@@ -11,13 +11,16 @@ import {
   Building2,
   Check,
   ClipboardCheck,
+  Code2,
   Copy,
   Download,
   Eye,
   FolderCog,
+  Hammer,
   Lightbulb,
   MessagesSquare,
   PencilRuler,
+  ShieldCheck,
   Target,
   Wrench,
 } from "lucide-react";
@@ -168,6 +171,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
     <SiteFrame
       breadcrumbs={[
         { label: "Home", href: "/" },
+        { label: "Build & Automate", href: "/put-ai-to-work" },
         { label: section.title, href: section.route },
         { label: unit.shortLabel },
         { label: screen.shortLabel },
@@ -192,8 +196,8 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                 </div>
                 <div className="flex flex-col items-start gap-2 sm:items-end">
                   <nav
-                    aria-label="Guided post-course stages"
-                    className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold print:hidden"
+                    aria-label="Build and Automate tracks"
+                    className="inline-flex flex-wrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold print:hidden"
                   >
                     <Link
                       href="/put-ai-to-work"
@@ -207,7 +211,14 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                       }`}
                     >
                       <BriefcaseBusiness className="h-3.5 w-3.5" />
-                      <span>Stage 2: Put AI to Work</span>
+                      <span>Advanced Workflows</span>
+                    </Link>
+                    <Link
+                      href="/build-an-app"
+                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+                    >
+                      <Code2 className="h-3.5 w-3.5" />
+                      <span>Build a Starter App</span>
                     </Link>
                     <Link
                       href="/build-bigger-projects"
@@ -223,7 +234,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                       }`}
                     >
                       <FolderCog className="h-3.5 w-3.5" />
-                      <span>Stage 3: Build Bigger Projects</span>
+                      <span>Folder-Based AI Tools</span>
                     </Link>
                   </nav>
                   <p className="text-xs font-semibold text-[var(--ink-secondary)]">
@@ -935,15 +946,42 @@ function ComingNext({ section }: { section: GuidedSection }) {
           <p className="mt-1 max-w-2xl text-sm text-[var(--ink-secondary)]">
             {next.text}
           </p>
-          {next.href && next.linkLabel && (
-            <Link
-              href={next.href}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
-            >
-              <span>{next.linkLabel}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          )}
+          <div className="mt-3 flex flex-wrap gap-2.5">
+            {next.href && next.linkLabel && (
+              <Link
+                href={next.href}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+              >
+                <span>{next.linkLabel}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+            {section.route === "/put-ai-to-work" && (
+              <>
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <Hammer className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                  <span>Open Practical Toolkit</span>
+                </Link>
+                <Link
+                  href="/field-guide"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                  <span>Lead &amp; Govern AI</span>
+                </Link>
+                <Link
+                  href="/build-bigger-projects"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <FolderCog className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+                  <span>Folder-Based AI Tools</span>
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       )}
     </div>

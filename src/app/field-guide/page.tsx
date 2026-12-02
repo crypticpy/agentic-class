@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { FieldGuideClient } from "@/components/FieldGuideClient";
 
 export const metadata: Metadata = {
-  title: "The Field Guide | Getting Started with AI at Work",
+  title: "Lead, Govern & Understand AI | Getting Started with AI at Work",
   description:
-    "Plain-English explanations of orchestrators, fleets, swarms, and multi-model tools, with honest guidance on what is worth using and a Teach-Me prompt on every page.",
+    "Practical governance lanes, vendor and data checks, manager habits for AI-ready teams, and plain-English mental models for modern AI systems.",
 };
 
 export default function FieldGuidePage() {

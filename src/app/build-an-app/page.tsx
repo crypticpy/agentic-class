@@ -1,12 +1,19 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { BuildAnAppRedirect } from "@/components/BuildAnAppRedirect";
+import { loadPortalData } from "@/lib/portalData";
+import { BuildAnAppClient } from "@/components/BuildAnAppClient";
 
 export const metadata: Metadata = {
-  title: "Part 4: Build Your First Real App | Getting Started with AI at Work",
+  title: "Build a Starter App | Getting Started with AI at Work",
   description:
-    "Build Your First Real App is now Part 4 of the unified 4-Part Course.",
+    "Prototype interactive browser tools in Gemini, Claude, or ChatGPT, learn version control and workplace IT guardrails, test optional hosted builders, and know when simple automation wins.",
 };
 
 export default function BuildAnAppPage() {
-  return <BuildAnAppRedirect />;
+  const data = loadPortalData();
+  return (
+    <Suspense fallback={null}>
+      <BuildAnAppClient data={data} />
+    </Suspense>
+  );
 }

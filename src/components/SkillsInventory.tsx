@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import type {
   AccessTierId,
+  PlatformId,
   RecipeItem,
   SkillAsset,
   WorkshopCategory,
@@ -27,6 +28,7 @@ interface SkillsInventoryProps {
   recipes?: RecipeItem[];
   categories?: WorkshopCategory[];
   selectedTierId: AccessTierId;
+  platform?: PlatformId | null;
   focusedSkillSlug: string | null;
 }
 
@@ -71,6 +73,7 @@ export function SkillsInventory({
   recipes = [],
   categories = [],
   selectedTierId,
+  platform = null,
   focusedSkillSlug,
 }: SkillsInventoryProps) {
   const [filter, setFilter] = useState<FilterKey>("all");
@@ -84,6 +87,17 @@ export function SkillsInventory({
   const [customGoal, setCustomGoal] = useState("");
   const [customAudience, setCustomAudience] = useState("");
   const [customNotes, setCustomNotes] = useState("");
+
+  useEffect(() => {
+    if (
+      platform === "copilot" ||
+      platform === "claude" ||
+      platform === "chatgpt" ||
+      platform === "gemini"
+    ) {
+      setInstallTool(platform);
+    }
+  }, [platform]);
 
   useEffect(() => {
     if (!focusedSkillSlug) return;
@@ -192,29 +206,25 @@ export function SkillsInventory({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-              Toolkit · Starter Skills
+              Practical Toolkit · Reusable Checklists
             </p>
             <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-              {skills.length} Copy-Paste Prompts &amp; Downloadable{" "}
-              <span className="font-mono text-2xl sm:text-3xl">SKILL.md</span>{" "}
-              Bundles
+              {skills.length} Reusable Checklists &amp; Copy-Paste Prompts
             </h1>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
               {prefersDownload ? (
                 <>
                   Since your setup is <strong>Pro+ / Ultra</strong> or{" "}
                   <strong>Builder Tools</strong>,{" "}
-                  <strong>Download SKILL.md</strong> is highlighted first. You
-                  can also click <strong>Copy as Prompt</strong> anytime in
-                  plain chat.
+                  <strong>Download Checklist</strong> is highlighted first, or
+                  click <strong>Copy as Prompt</strong> anytime in plain chat.
                 </>
               ) : (
                 <>
-                  Since your setup is <strong>Free</strong> or{" "}
-                  <strong>Basic Work / $20 mo</strong>,{" "}
-                  <strong>Copy as Prompt</strong> is highlighted first. Whenever
-                  your workspace supports skill uploads, every card also
-                  downloads as a portable{" "}
+                  Click <strong>Copy as Prompt</strong> to use any checklist
+                  immediately in Copilot, ChatGPT, Claude, or Gemini. If your
+                  workspace supports skill uploads, every card also downloads as
+                  a portable{" "}
                   <a
                     href="https://agentskills.io/specification"
                     target="_blank"
@@ -223,7 +233,7 @@ export function SkillsInventory({
                   >
                     agentskills.io
                   </a>{" "}
-                  file.
+                  bundle.
                 </>
               )}
             </p>
@@ -446,16 +456,18 @@ export function SkillsInventory({
                 {installTool === "claude" && (
                   <>
                     <li>
-                      1. Download the file (it saves as{" "}
-                      <code className="font-mono text-xs">SKILL.md</code>).
+                      1. Click <strong>Claude ZIP</strong> on any card below to
+                      download a ready-to-upload{" "}
+                      <code className="font-mono text-xs">&lt;slug&gt;.zip</code>{" "}
+                      bundle (already containing{" "}
+                      <code className="font-mono text-xs">&lt;slug&gt;/SKILL.md</code>
+                      ).
                     </li>
                     <li>
                       2. In Claude or Claude Cowork, open{" "}
                       <strong>Customize → Skills</strong>, click{" "}
                       <strong>+ → Create skill → Upload a skill</strong>, and
-                      upload a ZIP of a folder (named after the skill slug)
-                      that contains{" "}
-                      <code className="font-mono text-xs">SKILL.md</code>.
+                      pick that ZIP file directly.
                     </li>
                     <li>
                       3. Start chatting normally. Claude loads the checklist
@@ -658,8 +670,16 @@ export function SkillsInventory({
                     </button>
 
                     <a
-                      href={skill.downloadUrl}
-                      download="SKILL.md"
+                      href={
+                        installTool === "claude"
+                          ? `/skills/${skill.slug}/${skill.slug}.zip`
+                          : skill.downloadUrl
+                      }
+                      download={
+                        installTool === "claude"
+                          ? `${skill.slug}.zip`
+                          : `${skill.slug}-SKILL.md`
+                      }
                       className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                         prefersDownload
                           ? "bg-[var(--accent-teal)] text-white hover:bg-[var(--accent-teal-dark)]"
@@ -667,7 +687,11 @@ export function SkillsInventory({
                       }`}
                     >
                       <Download className="h-3.5 w-3.5" />
-                      <span>Download SKILL.md</span>
+                      <span>
+                        {installTool === "claude"
+                          ? "Claude ZIP"
+                          : "Download (.md)"}
+                      </span>
                     </a>
                   </div>
 

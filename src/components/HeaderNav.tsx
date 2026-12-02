@@ -6,48 +6,69 @@ import { usePathname } from "next/navigation";
 import {
   BookOpen,
   BriefcaseBusiness,
+  ClipboardCheck,
   Compass,
   GraduationCap,
   Hammer,
   Home,
   Library,
-  Telescope,
+  ShieldCheck,
 } from "lucide-react";
 
 interface HeaderNavProps {
   onOpenTranslator: (term?: string) => void;
+  onOpenProgress: () => void;
   completedLessonsCount?: number;
   totalLessonsCount?: number;
 }
 
 const NAV_LINKS = [
   { href: "/", label: "Home", Icon: Home, matchPrefixes: [] as string[] },
-  { href: "/learn", label: "The Course", Icon: GraduationCap, matchPrefixes: ["/learn", "/build-an-app"] },
   {
-    href: "/put-ai-to-work",
-    label: "Put AI to Work",
-    Icon: BriefcaseBusiness,
-    matchPrefixes: ["/put-ai-to-work", "/build-bigger-projects"],
+    href: "/learn",
+    label: "Core Course",
+    Icon: GraduationCap,
+    matchPrefixes: ["/learn"],
   },
   {
     href: "/projects",
-    label: "Work Recipes",
+    label: "Practical Toolkit",
     Icon: Hammer,
     matchPrefixes: ["/projects", "/skills"],
   },
-  { href: "/field-guide", label: "Field Guide", Icon: Telescope, matchPrefixes: ["/field-guide"] },
-  { href: "/resources", label: "Learning Hub", Icon: Library, matchPrefixes: ["/resources"] },
+  {
+    href: "/put-ai-to-work",
+    label: "Build & Automate",
+    Icon: BriefcaseBusiness,
+    matchPrefixes: [
+      "/put-ai-to-work",
+      "/build-an-app",
+      "/build-bigger-projects",
+    ],
+  },
+  {
+    href: "/field-guide",
+    label: "Lead & Govern",
+    Icon: ShieldCheck,
+    matchPrefixes: ["/field-guide"],
+  },
+  {
+    href: "/resources",
+    label: "Learning Hub",
+    Icon: Library,
+    matchPrefixes: ["/resources"],
+  },
 ];
 
 export function HeaderNav({
   onOpenTranslator,
+  onOpenProgress,
   completedLessonsCount = 0,
   totalLessonsCount = 0,
 }: HeaderNavProps) {
   const pathname = usePathname();
   const mobileNavRef = useRef<HTMLElement>(null);
 
-  // On a phone the route strip scrolls sideways, so bring the current page into view.
   useEffect(() => {
     const nav = mobileNavRef.current;
     const current = nav?.querySelector<HTMLElement>('[aria-current="page"]');
@@ -67,19 +88,19 @@ export function HeaderNav({
             <Compass className="h-4 w-4" />
           </span>
           <div className="leading-tight">
-            <span className="block whitespace-nowrap font-editorial text-base font-semibold">
-              AI at Work Playbook
+            <span className="block whitespace-nowrap font-editorial text-sm font-semibold sm:text-base">
+              Getting Started with AI at Work
             </span>
-            <span className="hidden whitespace-nowrap text-xs text-[var(--ink-muted)] sm:block">
-              Practical Staff Guide
+            <span className="hidden whitespace-nowrap text-[11px] text-[var(--ink-muted)] xl:block">
+              Practical AI Portal · Zero Login
             </span>
           </div>
         </Link>
 
-        {/* Desktop primary nav: 6 Portal pillars fit cleanly from 1024px (lg) upward */}
+        {/* Desktop primary nav: 6 coherent pillars */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-0.5 text-[13px] font-medium lg:flex"
+          className="hidden items-center gap-0.5 text-[12.5px] font-medium lg:flex xl:text-[13px]"
         >
           {NAV_LINKS.map((link) => {
             const isExactSection =
@@ -123,17 +144,30 @@ export function HeaderNav({
           })}
         </nav>
 
-        <button
-          type="button"
-          onClick={() => onOpenTranslator()}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)] xl:px-3 xl:text-sm"
-        >
-          <BookOpen className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-          <span>Buzzwords</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onOpenProgress}
+            title="View, copy, export, or restore your saved progress"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span className="hidden sm:inline lg:hidden xl:inline">
+              Progress
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenTranslator()}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+          >
+            <BookOpen className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>Buzzwords</span>
+          </button>
+        </div>
       </div>
 
-      {/* Compact mobile route strip with strong active contrast */}
+      {/* Mobile route strip */}
       <nav
         ref={mobileNavRef}
         aria-label="Mobile navigation"

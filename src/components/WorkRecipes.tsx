@@ -197,6 +197,22 @@ export function WorkRecipes({
     [categories, recipes]
   );
 
+  const [showAllWorkshops, setShowAllWorkshops] = useState(false);
+
+  const RECOMMENDED_STARTER_IDS = [
+    "meeting-action-log",
+    "training",
+    "dashboard",
+    "event-flyer",
+    "project-charter-raci",
+    "vendor-quote-comparison",
+  ];
+
+  const isFilteringCatalog =
+    selectedCategory !== "all" ||
+    selectedLevel !== "all" ||
+    Boolean(searchQuery.trim());
+
   const filteredRecipes = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return recipes.filter((r) => {
@@ -223,6 +239,18 @@ export function WorkRecipes({
       return haystack.includes(q);
     });
   }, [recipes, selectedCategory, selectedLevel, searchQuery, categoryMap]);
+
+  const displayedRecipes = useMemo(() => {
+    if (isFilteringCatalog || showAllWorkshops) return filteredRecipes;
+    const starterSet = new Set(RECOMMENDED_STARTER_IDS);
+    const ordered = RECOMMENDED_STARTER_IDS.map((id) =>
+      filteredRecipes.find((r) => r.id === id)
+    ).filter((r): r is RecipeItem => Boolean(r));
+    return ordered.length > 0
+      ? ordered
+      : filteredRecipes.filter((r) => starterSet.has(r.id));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filteredRecipes, isFilteringCatalog, showAllWorkshops]);
 
   // Post-render scroll-to-top fix for recipe walkthrough navigation
   useEffect(() => {
@@ -718,11 +746,11 @@ export function WorkRecipes({
 
                         <a
                           href={matchingSkill.downloadUrl}
-                          download="SKILL.md"
+                          download={`${matchingSkill.slug}-SKILL.md`}
                           className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                         >
                           <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                          <span>Download SKILL.md</span>
+                          <span>Download Checklist (.md)</span>
                         </a>
                       </div>
                     </div>
@@ -999,13 +1027,6 @@ export function WorkRecipes({
                   <button
                     type="button"
                     onClick={() => {
-                      if (!isStepChecked) {
-                        onToggleRecipeStep(
-                          recipe.id,
-                          "walkthrough",
-                          walkthroughStepIdx
-                        );
-                      }
                       setWalkthroughStepIdx((i) => i + 1);
                     }}
                     className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
@@ -1025,15 +1046,6 @@ export function WorkRecipes({
                     {recipe.relatedCoursePart && (
                       <Link
                         href={recipe.relatedCoursePart.href}
-                        onClick={() => {
-                          if (!isStepChecked) {
-                            onToggleRecipeStep(
-                              recipe.id,
-                              "walkthrough",
-                              walkthroughStepIdx
-                            );
-                          }
-                        }}
                         className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] hover:bg-[var(--accent-teal)] hover:text-white"
                       >
                         <span>{recipe.relatedCoursePart.label}</span>
@@ -1043,19 +1055,12 @@ export function WorkRecipes({
                     <button
                       type="button"
                       onClick={() => {
-                        if (!isStepChecked) {
-                          onToggleRecipeStep(
-                            recipe.id,
-                            "walkthrough",
-                            walkthroughStepIdx
-                          );
-                        }
                         closeWalkthrough();
                       }}
                       className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
                     >
                       <Check className="h-3.5 w-3.5" />
-                      <span>Finish &amp; return to all workshops</span>
+                      <span>Return to all workshops</span>
                     </button>
                   </div>
                 )}
@@ -1283,64 +1288,80 @@ export function WorkRecipes({
             </button>
           </div>
         ) : (
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {filteredRecipes.map((recipe) => {
-              const Icon = (recipe.icon && ICON_MAP[recipe.icon]) || LayoutGrid;
-              const categoryLabel =
-                categoryMap.get(recipe.category)?.label ?? recipe.category;
-              const matchingSkill = skillMap.get(recipe.matchingSkillSlug);
-              const isCopied = copiedKey === recipe.id;
-              const walkthroughCount = recipe.walkthroughSteps.length;
-              const walkthroughChecks =
-                recipeStepChecks[`${recipe.id}:walkthrough`] ?? [];
-              const completedCount = walkthroughChecks.length;
-              const isCompleted = completedCount >= walkthroughCount;
-
-              return (
-                <article
-                  key={recipe.id}
-                  id={`recipe-${recipe.id}`}
-                  className="editorial-card editorial-card-interactive flex scroll-mt-28 flex-col justify-between p-5"
+          <>
+            {!isFilteringCatalog && (
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs">
+                <div>
+                  <span className="font-semibold text-[var(--ink-primary)]">
+                    {showAllWorkshops
+                      ? `All ${recipes.length} Office Workshops`
+                      : "Start Here · 6 Everyday Favorites"}
+                  </span>
+                  <span className="ml-2 text-[var(--ink-muted)]">
+                    {showAllWorkshops
+                      ? "Filter by category or skill level above anytime."
+                      : "Curated starter workshops for meetings, job aids, dashboards, flyers, charters, and vendor quotes."}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowAllWorkshops((prev) => !prev)}
+                  className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-1.5 font-semibold text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
                 >
-                  <div>
-                    {/* Level + Category + Safety + Time + Progress Strip */}
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 ${
-                            LEVEL_META[recipe.level].badgeClass
-                          }`}
-                        >
-                          {LEVEL_META[recipe.level].short}
-                        </span>
-                        <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[var(--accent-terracotta-dark)]">
-                          {categoryLabel}
-                        </span>
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 ${
-                            recipe.safetyLevel === "green"
-                              ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
-                              : "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)]"
-                          }`}
-                        >
-                          {recipe.safetyLevel === "green"
-                            ? "Green data practice"
-                            : "Yellow work tool"}
-                        </span>
-                        {completedCount > 0 && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[var(--safety-green-ink)]">
-                            <Check className="h-3 w-3" />
-                            {isCompleted
-                              ? "Completed"
-                              : `${completedCount}/${walkthroughCount} done`}
+                  {showAllWorkshops
+                    ? "Show 6 starter favorites"
+                    : `Browse all ${recipes.length} workshops →`}
+                </button>
+              </div>
+            )}
+
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              {displayedRecipes.map((recipe) => {
+                const Icon = (recipe.icon && ICON_MAP[recipe.icon]) || LayoutGrid;
+                const categoryLabel =
+                  categoryMap.get(recipe.category)?.label ?? recipe.category;
+                const matchingSkill = skillMap.get(recipe.matchingSkillSlug);
+                const isCopied = copiedKey === recipe.id;
+                const walkthroughCount = recipe.walkthroughSteps.length;
+                const walkthroughChecks =
+                  recipeStepChecks[`${recipe.id}:walkthrough`] ?? [];
+                const completedCount = walkthroughChecks.length;
+                const isCompleted = completedCount >= walkthroughCount;
+
+                return (
+                  <article
+                    key={recipe.id}
+                    id={`recipe-${recipe.id}`}
+                    className="editorial-card editorial-card-interactive flex scroll-mt-28 flex-col justify-between p-5"
+                  >
+                    <div>
+                      {/* Level + Category + Time + Progress Strip */}
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 ${
+                              LEVEL_META[recipe.level].badgeClass
+                            }`}
+                          >
+                            {LEVEL_META[recipe.level].short}
                           </span>
-                        )}
+                          <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[var(--accent-terracotta-dark)]">
+                            {categoryLabel}
+                          </span>
+                          {completedCount > 0 && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[var(--safety-green-ink)]">
+                              <Check className="h-3 w-3" />
+                              {isCompleted
+                                ? "Completed"
+                                : `${completedCount}/${walkthroughCount} done`}
+                            </span>
+                          )}
+                        </div>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[var(--accent-teal-dark)]">
+                          <Clock className="h-3 w-3" />
+                          {recipe.timeEstimate}
+                        </span>
                       </div>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[var(--accent-teal-dark)]">
-                        <Clock className="h-3 w-3" />
-                        {recipe.timeEstimate}
-                      </span>
-                    </div>
 
                     <div className="flex items-start gap-3">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta)]">
@@ -1427,11 +1448,11 @@ export function WorkRecipes({
 
                           <a
                             href={matchingSkill.downloadUrl}
-                            download="SKILL.md"
+                            download={`${matchingSkill.slug}-SKILL.md`}
                             className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                           >
                             <Download className="h-3 w-3 text-[var(--accent-teal)]" />
-                            <span>SKILL.md</span>
+                            <span>Checklist (.md)</span>
                           </a>
                         </div>
                       ) : (
@@ -1452,7 +1473,21 @@ export function WorkRecipes({
                 </article>
               );
             })}
-          </div>
+            </div>
+
+            {!isFilteringCatalog && !showAllWorkshops && (
+              <div className="mt-6 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllWorkshops(true)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                >
+                  <span>Browse all {recipes.length} office workshops</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

@@ -17,42 +17,42 @@
   "shifts": [
     {
       "number": 1,
-      "name": "The Client",
+      "name": "Scoped Research",
       "from": "A quick question",
       "to": "A full, delegated research assignment",
-      "role": "Research Assignments",
+      "role": "Clear Briefs & Sources",
       "unitId": "unit-1"
     },
     {
       "number": 2,
-      "name": "The Designer",
+      "name": "Chained Workflows",
       "from": "One task at a time",
       "to": "Chained checklists with quality gates",
-      "role": "Chained Workflows",
+      "role": "Linked Checklists & Gates",
       "unitId": "unit-2"
     },
     {
       "number": 3,
-      "name": "The Orchestrator",
+      "name": "Project Orchestration",
       "from": "One helper",
       "to": "Specialist roles working in phases, then a lead orchestrator",
-      "role": "Orchestration",
+      "role": "Plan, Delegate & Verify",
       "unitId": "unit-3"
     },
     {
       "number": 4,
-      "name": "The Manager",
+      "name": "Standing Routines",
       "from": "A one-off project",
       "to": "A standing agent team with memory and multi-model strengths",
-      "role": "Standing Agent Team",
+      "role": "Repeatable Weekly Systems",
       "unitId": "unit-4"
     },
     {
       "number": 5,
-      "name": "The Director",
+      "name": "Multi-Model Portfolios",
       "from": "Work waiting on you",
       "to": "Directing multiple orchestrators and teams on long-horizon work",
-      "role": "Fleets & Multi-Model",
+      "role": "Specialist Roles & Models",
       "unitId": "unit-5"
     }
   ],
@@ -97,7 +97,7 @@
       "shortLabel": "Start here",
       "title": "Start Here",
       "shiftNumber": null,
-      "summary": "See the five levels of working with AI from Client to Director, find where you are today, and choose three pieces of your own work to delegate.",
+      "summary": "See the five levels of advanced workflows from Scoped Research to Multi-Model Portfolios, find where you are today, and choose three pieces of your own work to delegate.",
       "screens": [
         {
           "id": "five-shifts",
@@ -127,8 +127,8 @@
             ],
             "hints": [
               "If you mostly ask one question and get one answer, you are right before Level 1. Most people start there.",
-              "If you already chain saved checklists together, you are working at Level 2 (The Designer).",
-              "Most people who finished the course start between Level 1 (The Client) and Level 2 (The Designer)."
+              "If you already chain saved checklists together, you are working at Level 2 (Chained Workflows).",
+              "Most people who finished the course start between Level 1 (Scoped Research) and Level 2 (Chained Workflows)."
             ]
           },
           "coachGoal": "figure out which of the five levels I am on today and choose which one to grow into next",
@@ -141,9 +141,9 @@
             ]
           },
           "departments": {
-            "public-works": "Level 1 (The Client) might be one research assignment on how peer cities set pothole repair targets. Level 4 (The Manager) is a standing team that keeps a weekly eye on service requests.",
-            "finance": "Level 1 (The Client) might be a cited comparison of how peer organizations present their budget to residents. Level 3 (The Orchestrator) is a full options review of a fee change.",
-            "hr": "Level 1 (The Client) might be a review of published research on hybrid-work policies. Level 4 (The Manager) is a standing team that prepares each new-hire packet for your review."
+            "public-works": "Level 1 (Scoped Research) might be one research assignment on how peer cities set pothole repair targets. Level 4 (Standing Routines) is a standing team that keeps a weekly eye on service requests.",
+            "finance": "Level 1 (Scoped Research) might be a cited comparison of how peer organizations present their budget to residents. Level 3 (Project Orchestration) is a full options review of a fee change.",
+            "hr": "Level 1 (Scoped Research) might be a review of published research on hybrid-work policies. Level 4 (Standing Routines) is a standing team that prepares each new-hire packet for your review."
           },
           "capabilities": [],
           "fallback": "",
@@ -160,7 +160,7 @@
           "images": [
             {
               "src": "/images/five-levels-ladder.webp",
-              "alt": "A staircase of five ascending levels of working with AI, from Level 1 The Client at the bottom to Level 5 The Director at the top."
+              "alt": "A staircase of five ascending levels of working with AI, from Level 1 Scoped Research at the bottom to Level 5 Multi-Model Portfolios at the top."
             }
           ],
           "coachContext": "I am placing myself on a five-level skill ladder for everyday office work with AI (as of late 2026 / early 2027). Before Level 1 is basic one-question, one-answer chat. At every level, a human still reviews everything before it leaves, and people should climb one level at a time based on what they do every week (not something they tried once). Levels 1 to 3 work inside a regular chat AI tool; Levels 4 and 5 can also pair different models or tools for their strengths."
@@ -234,8 +234,8 @@
       "id": "unit-1",
       "number": 1,
       "status": "live",
-      "shortLabel": "The Client",
-      "title": "The Client",
+      "shortLabel": "Scoped Research",
+      "title": "Scoped Research",
       "shiftNumber": 1,
       "summary": "Step into the Client role: delegate a full research assignment with a clear brief, run a vendor scan and a peer-organization comparison, check the evidence critically, and build a trend briefing.",
       "screens": [
@@ -599,8 +599,8 @@
       "id": "unit-2",
       "number": 2,
       "status": "live",
-      "shortLabel": "The Designer",
-      "title": "The Designer",
+      "shortLabel": "Chained Workflows",
+      "title": "Chained Workflows",
       "shiftNumber": 2,
       "summary": "Step into the Designer role: link saved checklists with human quality gates so one input produces a finished package, first by hand and then as a single agent task.",
       "screens": [
@@ -842,8 +842,8 @@
       "id": "unit-3",
       "number": 3,
       "status": "live",
-      "shortLabel": "The Orchestrator",
-      "title": "The Orchestrator",
+      "shortLabel": "Project Orchestration",
+      "title": "Project Orchestration",
       "shiftNumber": 3,
       "summary": "Step into the Orchestrator role: coordinate specialist roles across structured phases like a consulting engagement, then hand coordination to a lead orchestrator agent.",
       "screens": [
@@ -906,7 +906,7 @@
               "alt": "Five phases in a row, scope, diagnose, options, recommend and challenge, each with the role that does it."
             }
           ],
-          "coachContext": "At Level 3 (The Orchestrator), we use a five-phase consulting method to solve a real operational decision (one where someone must decide whether to do X, with more than one reasonable answer). Each phase uses a separate specialist role so the AI does not agree with itself. In particular, the Critic (Phase 5) runs in a separate chat seeing only the recommendation, never the reasoning. If the problem is just a routine task rather than a real decision, push me to pick a better problem or handle it at Level 1."
+          "coachContext": "At Level 3 (Project Orchestration), we use a five-phase consulting method to solve a real operational decision (one where someone must decide whether to do X, with more than one reasonable answer). Each phase uses a separate specialist role so the AI does not agree with itself. In particular, the Critic (Phase 5) runs in a separate chat seeing only the recommendation, never the reasoning. If the problem is just a routine task rather than a real decision, push me to pick a better problem or handle it at Level 1."
         },
         {
           "id": "scope-diagnose",
@@ -1211,8 +1211,8 @@
       "id": "unit-4",
       "number": 4,
       "status": "live",
-      "shortLabel": "The Manager",
-      "title": "The Manager",
+      "shortLabel": "Standing Routines",
+      "title": "Standing Routines",
       "shiftNumber": 4,
       "summary": "Step into the Manager role: build a standing agent team with named roles, shared memory, multi-model strengths, and a quick routine for reviewing its work.",
       "screens": [
@@ -1291,7 +1291,7 @@
               "alt": "Four roles, researcher, analyst, drafter and critic, around a shared folder holding standing instructions, reference files and a running log, with you as manager above."
             }
           ],
-          "coachContext": "At Level 4 (The Manager), a standing agent team handles recurring weekly or monthly work instead of a one-off project. Keep the team small (3 to 4 specialist roles, such as Researcher, Analyst, Drafter, and an independent Critic). Every deliverable must have exactly one owner (like a RACI), every role must have an explicit \"May not do\" boundary, and handoffs between roles must specify what a good handoff contains. As a Manager, I can also pair different AI models or tools for different roles (for example, one model for writing, another for structured analysis, and a separate model as Critic). The human always owns the final review and sign-off."
+          "coachContext": "At Level 4 (Standing Routines), a standing agent team handles recurring weekly or monthly work instead of a one-off project. Keep the team small (3 to 4 specialist roles, such as Researcher, Analyst, Drafter, and an independent Critic). Every deliverable must have exactly one owner (like a RACI), every role must have an explicit \"May not do\" boundary, and handoffs between roles must specify what a good handoff contains. As a Manager, I can also pair different AI models or tools for different roles (for example, one model for writing, another for structured analysis, and a separate model as Critic). The human always owns the final review and sign-off."
         },
         {
           "id": "team-memory",
@@ -1522,8 +1522,8 @@
       "id": "unit-5",
       "number": 5,
       "status": "live",
-      "shortLabel": "The Director",
-      "title": "The Director",
+      "shortLabel": "Multi-Model Portfolios",
+      "title": "Multi-Model Portfolios",
       "shiftNumber": 5,
       "summary": "Step into the Director role: oversee multiple orchestrators and agent teams (a fleet) running side by side and on a schedule across long-horizon work and multiple tools.",
       "screens": [
@@ -1602,7 +1602,7 @@
               "alt": "A written standing order leads to public web pages being checked on a schedule, and a short briefing waiting on a desk in the morning."
             }
           ],
-          "coachContext": "At Level 5 (The Director), a scheduled briefing (also called a standing order) runs automatically on a schedule so preparation is waiting when work starts, never adding off-hours work. Start strictly with PUBLIC sources only (published reports, peer web pages, notices) so no work system connection is needed; connecting any work system requires IT approval and the written briefing spec. A complete written specification includes: schedule/timing, exact topic, allowed public sources, length limit, what it must NOT do, a rule that every item needs a date and link, permission to say \"Nothing new\", and a review/stop date."
+          "coachContext": "At Level 5 (Multi-Model Portfolios), a scheduled briefing (also called a standing order) runs automatically on a schedule so preparation is waiting when work starts, never adding off-hours work. Start strictly with PUBLIC sources only (published reports, peer web pages, notices) so no work system connection is needed; connecting any work system requires IT approval and the written briefing spec. A complete written specification includes: schedule/timing, exact topic, allowed public sources, length limit, what it must NOT do, a rule that every item needs a date and link, permission to say \"Nothing new\", and a review/stop date."
         },
         {
           "id": "side-by-side",
@@ -1672,7 +1672,7 @@
               "href": "/learn?part=3&screen=c-5-effective-agents"
             }
           ],
-          "coachContext": "Running 2 or 3 independent AI workstreams in parallel is the everyday office version of an Agent Fleet (Level 5: The Director), often pairing different models or tools by strength. Every workstream needs its own short brief covering: the job in one sentence, allowed sources, what it must NOT do, what \"done\" looks like, and a \"when unsure\" rule (either stop and ask, or leave a blank, list the question, and continue). Boundary rule: no two workstreams get the same job. Whenever two touch the same subject, put an explicit boundary sentence in BOTH briefs stating where one stops and the other starts. Start the longest job first."
+          "coachContext": "Running 2 or 3 independent AI workstreams in parallel is the everyday office version of an Agent Fleet (Level 5: Multi-Model Portfolios), often pairing different models or tools by strength. Every workstream needs its own short brief covering: the job in one sentence, allowed sources, what it must NOT do, what \"done\" looks like, and a \"when unsure\" rule (either stop and ask, or leave a blank, list the question, and continue). Boundary rule: no two workstreams get the same job. Whenever two touch the same subject, put an explicit boundary sentence in BOTH briefs stating where one stops and the other starts. Start the longest job first."
         },
         {
           "id": "morning-desk",

@@ -63,7 +63,7 @@ export function ArtifactVsAppScreen() {
     <div className="space-y-6">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-          Part 4 · Screen 4.1 · What Changes
+          Build a Starter App · Screen 1 · What Changes
         </p>
         <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
           Going from an AI Artifact to a real app
@@ -185,7 +185,7 @@ export function WhereYouBuildScreen() {
     <div className="space-y-6">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-          Part 4 · Screen 4.2 · Where You Build
+          Build a Starter App · Screen 2 · Where You Build
         </p>
         <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
           Start in the AI tool you already use
@@ -208,7 +208,7 @@ export function WhereYouBuildScreen() {
         </strong>{" "}
         Start with <strong>Stage 1</strong> below (the AI chat you already use).
         Stages 2 and 3 are optional add-ons, and you&apos;ll see where they fit
-        around Screen 4.7 if you ever want to publish a personal practice link.
+        around Screen 8 if you ever want to publish a personal practice link.
       </div>
 
       {/* 3 Progressive Path Cards */}
@@ -347,7 +347,7 @@ export function VersionControlGearScreen({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-            Part 4 · Screen 4.4 · Key Terms &amp; Safety Gear
+            Build a Starter App · Screen 4 · Key Terms &amp; Safety Gear
           </p>
           <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
             Version Control, GitHub, Azure DevOps &amp; Safety Gear
@@ -355,8 +355,8 @@ export function VersionControlGearScreen({
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
             As soon as you move past a single chat preview, a handful of terms
             will come up in every tutorial and IT conversation. Here is what
-            they mean in plain English, followed right below by a short look
-            around a real app folder.
+            they mean in plain English before you explore an app folder on{" "}
+            <strong>Screen 5</strong>.
           </p>
         </div>
         <button
@@ -510,13 +510,13 @@ export function StarterAppLabScreen({
     <div className="space-y-6">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-          Part 4 · Screen 4.3 · See What You&apos;re Building
+          Build a Starter App · Screen 3 · See What You&apos;re Building
         </p>
         <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
           Preview two starter apps &amp; the files behind them
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-          Before you plan and build your own prototype in Screens 4.5–4.10, try
+          Before you plan and build your own prototype in Screens 6 to 11, try
           a finished Cedar Hollow mini-app below and skim the plain-English list
           of the files that make it work.
         </p>

@@ -2,12 +2,13 @@ import Link from "next/link";
 import {
   ArrowRight,
   BriefcaseBusiness,
+  Code2,
   Compass,
   FolderCog,
   GraduationCap,
   Hammer,
   Library,
-  Telescope,
+  ShieldCheck,
   Wrench,
 } from "lucide-react";
 
@@ -42,21 +43,7 @@ export default function NotFound() {
             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
           >
             <GraduationCap className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>The Course</span>
-          </Link>
-          <Link
-            href="/put-ai-to-work"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-          >
-            <BriefcaseBusiness className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>Put AI to Work</span>
-          </Link>
-          <Link
-            href="/build-bigger-projects"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-          >
-            <FolderCog className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
-            <span>Bigger Projects</span>
+            <span>Core Course</span>
           </Link>
           <Link
             href="/projects"
@@ -70,14 +57,35 @@ export default function NotFound() {
             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
           >
             <Wrench className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>Starter Skills</span>
+            <span>Reusable Checklists</span>
+          </Link>
+          <Link
+            href="/put-ai-to-work"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <BriefcaseBusiness className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>Advanced Workflows</span>
+          </Link>
+          <Link
+            href="/build-an-app"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <Code2 className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
+            <span>Build a Starter App</span>
+          </Link>
+          <Link
+            href="/build-bigger-projects"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <FolderCog className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+            <span>Folder Tools</span>
           </Link>
           <Link
             href="/field-guide"
             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
           >
-            <Telescope className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>Field Guide</span>
+            <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>Lead &amp; Govern</span>
           </Link>
           <Link
             href="/resources"

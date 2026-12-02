@@ -1,4 +1,9 @@
-import { COURSE_PARTS, countCourseLessonsDone } from "@data/course-outline";
+import {
+  APP_BUILDER_SCREEN_TOTAL,
+  COURSE_PARTS,
+  countAppBuilderDone,
+  isCourseScreenDone,
+} from "@data/course-outline";
 import { WORK_SECTION } from "@data/put-ai-to-work";
 import { BRIDGE_SECTION } from "@data/build-bigger-projects";
 import { GUIDE_ENTRIES, guideProgressKey } from "@data/field-guide";
@@ -42,34 +47,49 @@ export function buildProgressSummary({
 }: SummaryInput): ProgressSummary {
   const resourceMap = new Map(resources.map((r) => [r.id, r]));
   const skillMap = new Map(skills.map((s) => [s.slug, s]));
-  const done = new Set(progress.completedLessonIds);
+  const doneLessonsSet = new Set(progress.completedLessonIds);
   const skillsUsed = new Set<string>();
 
-  const pathRows = paths.map((path) => {
-    const lessons = path.modules.flatMap((m) => m.lessons);
-    const part = COURSE_PARTS.find((p) => p.legacyPathId === path.id);
-    for (const lesson of lessons) {
-      if (done.has(lesson.id) && lesson.linkedSkillSlug) {
+  for (const path of paths) {
+    for (const lesson of path.modules.flatMap((m) => m.lessons)) {
+      if (doneLessonsSet.has(lesson.id) && lesson.linkedSkillSlug) {
         const skill = skillMap.get(lesson.linkedSkillSlug);
         if (skill) skillsUsed.add(skill.plainTitle);
       }
     }
+  }
+
+  const pathRows = COURSE_PARTS.map((part) => {
+    const matchingPath = paths.find((p) => p.id === part.legacyPathId);
+    const lessonMeta = new Map(
+      (matchingPath?.modules.flatMap((m) => m.lessons) ?? []).map((l) => [
+        l.id,
+        l,
+      ])
+    );
+
+    const screenRows = part.screens.map((screen) => {
+      const done = isCourseScreenDone(
+        screen,
+        progress.completedLessonIds,
+        progress.completedAppSteps
+      );
+      const lesson = screen.lessonId ? lessonMeta.get(screen.lessonId) : undefined;
+      const title = lesson
+        ? resourceMap.get(lesson.resourceId)?.title ?? screen.title
+        : screen.title;
+      const note = screen.lessonId
+        ? (progress.lessonNotes[screen.lessonId] ?? "").trim()
+        : "";
+      return { title, done, note };
+    });
+
     return {
-      id: path.id,
-      title: part?.title ?? path.title,
-      done: part
-        ? countCourseLessonsDone(
-            lessons.filter((l) => done.has(l.id)).map((l) => l.id)
-          )
-        : lessons.filter((l) => done.has(l.id)).length,
-      total: part
-        ? part.screens.filter((s) => s.lessonId).length
-        : lessons.length,
-      lessons: lessons.map((lesson) => ({
-        title: resourceMap.get(lesson.resourceId)?.title ?? lesson.id,
-        done: done.has(lesson.id),
-        note: (progress.lessonNotes[lesson.id] ?? "").trim(),
-      })),
+      id: part.id,
+      title: part.title,
+      done: screenRows.filter((r) => r.done).length,
+      total: screenRows.length,
+      lessons: screenRows,
     };
   });
 
@@ -86,7 +106,6 @@ export function buildProgressSummary({
           total: walkthroughTotal,
         };
       }
-      // Fallback for legacy saved progress from before the unified walkthrough
       const useCowork = cowork.length > base.length;
       return {
         title: recipe.title,
@@ -99,6 +118,10 @@ export function buildProgressSummary({
     .filter((row) => row.done > 0);
 
   const workDone = WORK_SECTION.countDone(progress.completedAppSteps);
+  const appBuilderDone = countAppBuilderDone(
+    progress.completedLessonIds,
+    progress.completedAppSteps
+  );
   const bridgeDone = BRIDGE_SECTION.countDone(progress.completedAppSteps);
   const guideDone = GUIDE_ENTRIES.filter((entry) =>
     progress.completedAppSteps.includes(guideProgressKey(entry.id))
@@ -106,19 +129,25 @@ export function buildProgressSummary({
 
   const postCourse = [
     {
-      title: "Put AI to Work",
+      title: "Advanced Workflows",
       done: workDone,
       total: WORK_SECTION.screenTotal,
       unit: "screens",
     },
     {
-      title: "Build Bigger Projects",
+      title: "Build a Starter App",
+      done: appBuilderDone,
+      total: APP_BUILDER_SCREEN_TOTAL,
+      unit: "screens",
+    },
+    {
+      title: "Folder-Based AI Tools",
       done: bridgeDone,
       total: BRIDGE_SECTION.screenTotal,
       unit: "screens",
     },
     {
-      title: "The Field Guide",
+      title: "Lead & Govern / Field Guide",
       done: guideDone,
       total: GUIDE_ENTRIES.length,
       unit: "pages read",
@@ -147,7 +176,7 @@ export function summaryToText(summary: ProgressSummary): string {
   const lines = [
     "Getting Started with AI at Work: Self-Paced Progress",
     `As of ${summary.generatedOn}`,
-    `Guided lessons completed: ${summary.totalDone} of ${summary.totalLessons}`,
+    `Core Course screens completed: ${summary.totalDone} of ${summary.totalLessons}`,
     "",
   ];
   for (const path of summary.paths) {
@@ -162,7 +191,7 @@ export function summaryToText(summary: ProgressSummary): string {
   }
   if (summary.postCourse.length > 0) {
     lines.push(
-      "Post-course progress:",
+      "Build & Lead tracks:",
       ...summary.postCourse.map(
         (row) => `  ✓ ${row.title}: ${row.done} of ${row.total} ${row.unit}`
       ),
@@ -180,7 +209,7 @@ export function summaryToText(summary: ProgressSummary): string {
     );
   }
   if (summary.skillsUsed.length > 0) {
-    lines.push(`Starter skills practiced: ${summary.skillsUsed.join(", ")}`);
+    lines.push(`Reusable checklists practiced: ${summary.skillsUsed.join(", ")}`);
   }
   return lines.join("\n").trim();
 }

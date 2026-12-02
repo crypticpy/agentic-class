@@ -60,7 +60,8 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
     <SiteFrame
       breadcrumbs={[
         { label: "Home", href: "/" },
-        { label: "Starter Skills" },
+        { label: "Practical Toolkit", href: "/projects" },
+        { label: "Reusable Checklists" },
       ]}
       progressState={state}
       hydrated={hydrated}
@@ -68,11 +69,11 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
     >
       {() => (
         <div>
-          {/* Sibling Switcher: Work Recipes <-> Starter Skills */}
+          {/* Sibling Switcher: Work Recipes <-> Reusable Checklists */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
               <nav
-                aria-label="Work Projects and Skills"
+                aria-label="Practical Toolkit sections"
                 className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold"
               >
                 <Link
@@ -88,13 +89,11 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
                   className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3.5 py-1.5 text-white"
                 >
                   <Wrench className="h-3.5 w-3.5" />
-                  <span>Starter Skills ({data.skills.length})</span>
+                  <span>Reusable Checklists ({data.skills.length})</span>
                 </Link>
               </nav>
               <span className="text-xs text-[var(--ink-muted)]">
-                Copy-paste{" "}
-                <code className="font-mono text-[11px]">SKILL.md</code>{" "}
-                checklists paired with Work Recipes
+                Copy-paste checklists paired with Work Recipes
               </span>
             </div>
           </div>
@@ -163,6 +162,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
             recipes={data.recipes}
             categories={data.workshopCategories}
             selectedTierId={state.selectedTierId}
+            platform={state.platform}
             focusedSkillSlug={focusedSkillSlug}
           />
 

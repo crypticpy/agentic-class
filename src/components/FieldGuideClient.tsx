@@ -104,11 +104,11 @@ export function FieldGuideClient() {
         entry && chapter
           ? [
               { label: "Home", href: "/" },
-              { label: "Field Guide", href: GUIDE_ROUTE },
+              { label: "Lead & Govern", href: GUIDE_ROUTE },
               { label: chapter.title },
               { label: entry.title },
             ]
-          : [{ label: "Home", href: "/" }, { label: "Field Guide" }]
+          : [{ label: "Home", href: "/" }, { label: "Lead & Govern" }]
       }
       progressState={state}
       hydrated={hydrated}
@@ -121,18 +121,17 @@ export function FieldGuideClient() {
               <div className="grid items-center gap-6 md:grid-cols-12">
                 <div className="md:col-span-7">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                    After Build Bigger Projects · Ideas, Not Instructions
+                    Leadership, Governance &amp; Field Guide · Plain-English Briefings
                   </p>
                   <h1 className="mt-1 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                    The Field Guide
+                    Lead, Govern &amp; Understand AI
                   </h1>
                   <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-                    As you grow from Client to Director, you will hear bigger
-                    industry terms: orchestrators, fleets, swarms, and
-                    multi-model workbenches. There are no steps to follow here.
-                    Each page explains one idea in plain English, tells you
-                    honestly when it is worth using (and when to skip it), and
-                    ends with a prompt so your own AI can teach you the rest.
+                    Start with practical governance lanes, procurement checks,
+                    and team-leadership habits, or explore plain-English
+                    explanations of modern AI concepts. Every page stands alone
+                    with zero coding steps and ends with a Teach-Me prompt you
+                    can run in your own AI workspace.
                   </p>
                   <button
                     type="button"
@@ -144,8 +143,8 @@ export function FieldGuideClient() {
                 </div>
                 <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">
                   <Image
-                    src="/images/guide-hero.webp"
-                    alt="An illustrated open field notebook with small sketches of connected shapes, beside binoculars and a pencil."
+                    src="/images/guide-leading-governance.webp"
+                    alt="Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
                     width={1376}
                     height={768}
                     priority
@@ -153,47 +152,74 @@ export function FieldGuideClient() {
                   />
                 </figure>
               </div>
-              <div className="mt-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60 p-5">
-                <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-                  How to use this guide
-                </p>
-                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  <li>
-                    <strong className="font-semibold text-[var(--ink-primary)]">
-                      Read in any order.
-                    </strong>{" "}
-                    Each page stands by itself. Most take five minutes.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-[var(--ink-primary)]">
-                      Then let your AI teach you.
-                    </strong>{" "}
-                    Every page ends with a &ldquo;teach me&rdquo; prompt. Paste
-                    it into the AI tool you already use.
-                  </li>
-                  <li>
-                    <strong className="font-semibold text-[var(--ink-primary)]">
-                      Knowing is enough.
-                    </strong>{" "}
-                    You don&apos;t have to use any of these tools. Understanding
-                    them helps you ask better questions when someone proposes
-                    one at work.
-                  </li>
-                </ul>
+
+              {/* Leadership & Rollout Quick-Start Strip */}
+              <div className="mt-6 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-sage-tint)]/75 p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+                    Sponsoring a rollout or managing a team? Start here
+                  </p>
+                  <span className="text-xs text-[var(--ink-muted)]">
+                    Direct briefings &amp; playbooks
+                  </span>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => open("leading-and-governing-ai")}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-white hover:bg-[var(--accent-teal-dark)]"
+                  >
+                    <span>Governance Lanes &amp; Vendor Checks</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => open("leading-an-ai-ready-team")}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <span>Leading an AI-Ready Team</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => open("before-real-work")}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <span>6-Question IT Intake</span>
+                  </button>
+                  <Link
+                    href="/resources?tab=playbooks&role=executive"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
+                  >
+                    <span>Municipal &amp; Team Playbooks →</span>
+                  </Link>
+                  <Link
+                    href="/resources?role=manager"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
+                  >
+                    <span>Role Starter Playlists →</span>
+                  </Link>
+                </div>
               </div>
+
+              <div className="mt-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                  How to use these briefings
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  Read in any order (most take 5 to 7 minutes). Every page ends
+                  with a self-contained Teach-Me prompt you can paste into
+                  Copilot, ChatGPT, Claude, or Gemini to explore how the topic
+                  applies to your specific unit.
+                </p>
+              </div>
+
               <p className="mt-4 text-sm text-[var(--ink-muted)]">
-                {hydrated ? readCount : 0} of {GUIDE_ENTRY_TOTAL} pages marked
-                read · Tool facts checked {checkedLabel}
+                {hydrated ? readCount : 0} of {GUIDE_ENTRY_TOTAL} briefings
+                marked read · Reviewed {checkedLabel}
               </p>
 
-              {GUIDE_CHAPTERS.map((c) => (
-                <section key={c.id} className="mt-8">
-                  <h2 className="font-editorial text-xl font-semibold text-[var(--ink-primary)]">
-                    {c.title}
-                  </h2>
-                  <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-                    {c.summary}
-                  </p>
+              {GUIDE_CHAPTERS.map((c) => {
+                const cardGrid = (
                   <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                     {c.entries.map((e) => (
                       <li key={e.id}>
@@ -223,8 +249,37 @@ export function FieldGuideClient() {
                       </li>
                     ))}
                   </ul>
-                </section>
-              ))}
+                );
+
+                if (c.id === "tools") {
+                  return (
+                    <details
+                      key={c.id}
+                      className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
+                    >
+                      <summary className="cursor-pointer font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+                        {c.title} ({c.entries.length} briefings)
+                      </summary>
+                      <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+                        {c.summary}
+                      </p>
+                      {cardGrid}
+                    </details>
+                  );
+                }
+
+                return (
+                  <section key={c.id} className="mt-8">
+                    <h2 className="font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                      {c.title}
+                    </h2>
+                    <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+                      {c.summary}
+                    </p>
+                    {cardGrid}
+                  </section>
+                );
+              })}
             </>
           )}
 
@@ -337,8 +392,9 @@ export function FieldGuideClient() {
                 <Block
                   icon={<Wrench className="h-4 w-4" />}
                   title={
-                    entry.id === "leading-and-governing-ai"
-                      ? "Frameworks & programs you may hear about"
+                    entry.id === "leading-and-governing-ai" ||
+                    entry.id === "leading-an-ai-ready-team"
+                      ? "Frameworks, research & programs"
                       : "Tools you may hear about"
                   }
                 >
@@ -383,8 +439,9 @@ export function FieldGuideClient() {
                     ))}
                   </ul>
                   <p className="mt-3 text-xs text-[var(--ink-muted)]">
-                    {entry.id === "leading-and-governing-ai"
-                      ? `Naming a framework or program here is for orientation, not an endorsement. Checked ${checkedLabel}.`
+                    {entry.id === "leading-and-governing-ai" ||
+                    entry.id === "leading-an-ai-ready-team"
+                      ? `Naming a framework, study, or program here is for orientation, not an endorsement. Confirm legal or policy requirements with your organization's counsel and IT security team. Checked ${checkedLabel}.`
                       : `Naming a tool here is not a recommendation, and none of these are approved for work use unless your IT team says so. Checked ${checkedLabel}. These tools change quickly.`}
                   </p>
                 </Block>

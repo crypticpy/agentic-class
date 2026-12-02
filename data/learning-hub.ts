@@ -6,15 +6,45 @@ export type LearningHubTrackId =
   | "strategy-governance"
   | "it-leadership";
 
+export type LearningHubRoleId = "staff" | "manager" | "executive" | "builder";
+export type LearningHubCostTier = "free" | "freemium" | "paid";
+
+export interface LearningHubRoleDef {
+  id: LearningHubRoleId;
+  label: string;
+  shortDesc: string;
+}
+
+export interface LearningHubPlaylistStep {
+  step: number;
+  title: string;
+  provider: string;
+  costTier: LearningHubCostTier;
+  why: string;
+  href: string;
+  internal: boolean;
+}
+
+export interface LearningHubPlaylist {
+  roleId: LearningHubRoleId;
+  title: string;
+  subtitle: string;
+  steps: LearningHubPlaylistStep[];
+}
+
 export interface LearningHubProgram {
   title: string;
   provider: string;
   kind: string;
   level: string;
   cost: string;
+  costTier: LearningHubCostTier;
+  roles: LearningHubRoleId[];
   effort?: string;
   prereq?: string;
   bestFor: string;
+  startLabel?: string;
+  startUrl?: string;
   url: string;
   internalHref?: string;
   verified: boolean;
@@ -29,22 +59,38 @@ export interface LearningHubTrack {
   id: LearningHubTrackId;
   label: string;
   audience: string;
+  roles: LearningHubRoleId[];
   summary: string;
   practiceNote: string;
   practiceLinks: LearningHubTrackPracticeLink[];
   items: LearningHubProgram[];
 }
 
-export interface LearningHubRolePick {
-  role: string;
-  pick: string;
-  why: string;
-  trackId: LearningHubTrackId;
+export interface LearningHubPlaybookItem {
+  name: string;
+  affiliation: string;
+  kind: string;
+  costTier: LearningHubCostTier;
+  roles: LearningHubRoleId[];
+  summary: string;
+  startLabel: string;
+  startUrl: string;
+  url: string;
+  verified: boolean;
+}
+
+export interface LearningHubPlaybookPillar {
+  id: string;
+  title: string;
+  summary: string;
+  items: LearningHubPlaybookItem[];
 }
 
 export interface LearningHubBook {
   title: string;
   author: string;
+  costTier: LearningHubCostTier;
+  roles: LearningHubRoleId[];
   bestFor: string;
   url: string;
   verified: boolean;
@@ -53,7 +99,22 @@ export interface LearningHubBook {
 export interface LearningHubVoice {
   name: string;
   kind: string;
+  costTier: LearningHubCostTier;
+  roles: LearningHubRoleId[];
   whyFollow: string;
+  startLabel?: string;
+  startUrl?: string;
+  url: string;
+  verified: boolean;
+}
+
+export interface LearningHubCodeResource {
+  name: string;
+  affiliation: string;
+  costTier: LearningHubCostTier;
+  summary: string;
+  startLabel: string;
+  startUrl: string;
   url: string;
   verified: boolean;
 }
@@ -69,10 +130,13 @@ export interface LearningHubData {
     heading: string;
     body: string;
   };
-  quickPickByRole: LearningHubRolePick[];
+  roles: LearningHubRoleDef[];
+  rolePlaylists: LearningHubPlaylist[];
   tracks: LearningHubTrack[];
+  playbookPillars: LearningHubPlaybookPillar[];
   books: LearningHubBook[];
   voicesAndCommunities: LearningHubVoice[];
+  codeLevelResources: LearningHubCodeResource[];
   fieldNotes: LearningHubFieldNote[];
   studyPlanCoachPrompt: string;
 }
@@ -83,3 +147,8 @@ export const LEARNING_HUB_PROGRAM_TOTAL = LEARNING_HUB.tracks.reduce(
   (sum, t) => sum + t.items.length,
   0
 );
+export const LEARNING_HUB_PLAYBOOK_TOTAL =
+  LEARNING_HUB.playbookPillars.reduce((sum, p) => sum + p.items.length, 0) +
+  LEARNING_HUB.books.length +
+  LEARNING_HUB.voicesAndCommunities.length +
+  LEARNING_HUB.codeLevelResources.length;

@@ -4,9 +4,9 @@ import { loadPortalData } from "@/lib/portalData";
 import { PutAiToWorkClient } from "@/components/PutAiToWorkClient";
 
 export const metadata: Metadata = {
-  title: "Put AI to Work | Getting Started with AI at Work",
+  title: "Advanced Workflows | Getting Started with AI at Work",
   description:
-    "Take the next step after the course: put AI to work like a teammate across five levels from Client to Director, with orchestrators, agent teams, and multi-model workflows.",
+    "Grow across five outcome-based workflow levels: Scoped Research, Chained Workflows, Project Orchestration, Standing Routines, and Multi-Model Portfolios.",
 };
 
 export default function PutAiToWorkPage() {

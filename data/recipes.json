@@ -150,7 +150,7 @@
         {
           "stepNumber": 4,
           "title": "Test with sample rows and run the safety check",
-          "whatThisMeans": "Prototypes often look finished before real storage or permissions are hooked up, and centralized IT teams usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm no real employee or customer data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Part 4 of The Course.",
+          "whatThisMeans": "Prototypes often look finished before real storage or permissions are hooked up, and centralized IT teams usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm no real employee or customer data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Build a Starter App of The Course.",
           "howToDoIt": [
             {
               "action": "Add one made-up item, refresh the browser tab, and check whether your entry stayed saved.",
@@ -165,7 +165,7 @@
               "why": "Knowing common prototype snags saves frustration, and bringing a working visual mock-up to IT starts a much smoother conversation."
             }
           ],
-          "whatYouShouldSee": "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT, or to take further on your own in Part 4 (Build an App).",
+          "whatYouShouldSee": "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT, or to take further on your own in Build a Starter App (Build an App).",
           "showSafetyAndFixes": true
         }
       ],
@@ -205,8 +205,8 @@
         "small-app"
       ],
       "relatedCoursePart": {
-        "label": "Go deeper in Part 4: Build an App",
-        "href": "/learn?part=4"
+        "label": "Go deeper in Build a Starter App",
+        "href": "/build-an-app"
       },
       "level": 3,
       "legoBlocks": {
@@ -552,7 +552,11 @@
           "correctIndex": 1,
           "explanation": "AI can sound confident while missing duplicate rows or text-as-numbers. One 60-second hand check in Excel/Sheets catches silent math errors."
         }
-      ]
+      ],
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 2.3 (KPI Dashboard)",
+        "href": "/learn?part=2&screen=b-3-excel-dashboard"
+      }
     },
     {
       "id": "training",
@@ -806,7 +810,11 @@
           "correctIndex": 1,
           "explanation": "Grounded training cards must trace every rule to an approved policy section. Unwritten rules belong in a [TBD] list for the policy owner."
         }
-      ]
+      ],
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 2.1 (Job Aid)",
+        "href": "/learn?part=2&screen=b-1-notebooklm"
+      }
     },
     {
       "id": "event-flyer",
@@ -1053,7 +1061,11 @@
           "correctIndex": 1,
           "explanation": "AI frequently pairs the wrong day of the week with a date or garbles small text inside images. Checking the calendar and QR code takes 30 seconds."
         }
-      ]
+      ],
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 2.5 (5-Second Flyer)",
+        "href": "/learn?part=2&screen=b-5-canva-poster"
+      }
     },
     {
       "id": "survey-explainer",
@@ -1305,6 +1317,10 @@
         ],
         "authorYourOwnSkill": "If your organization runs pulse surveys twice a year, package your standard privacy threshold (n < 5), department groupings, and brand HTML palette into a custom survey-reporting SKILL.md.",
         "connectToolsNext": "In an approved workspace with Microsoft Forms or SharePoint Connectors (App Keycards), an agent can read closed survey exports from a locked folder, execute the hygiene and privacy check, pause for your approval, and save the draft HTML page and slide outline for leadership sign-off."
+      },
+      "relatedCoursePart": {
+        "label": "Go deeper in Advanced Workflows (Chained Checklists)",
+        "href": "/put-ai-to-work?screen=build-first-chain"
       }
     },
     {
@@ -1551,6 +1567,10 @@
         ],
         "authorYourOwnSkill": "Once you refine your department's exact cost categories and Excel tab names (Raw, Assumptions, Scenarios), save them into your own department-budget/SKILL.md so next year's kickoff starts from your real chart of accounts.",
         "connectToolsNext": "In Excel Copilot Skills or Claude Cowork with IT-approved SharePoint or Excel Connectors (App Keycards), the AI can open your read-only prior-year budget workbook directly, run the audit, and populate a draft Scenarios tab for your hand verification."
+      },
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 1.7 (Verify Spreadsheets)",
+        "href": "/learn?part=1&screen=a-5-free-copilot"
       }
     },
     {
@@ -1792,7 +1812,11 @@
           "Proposing a shared service contract or workspace remodel? Keep the 3-option Do Nothing baseline and swap '3-year cost table' for '5-year ownership vs. lease comparison with maintenance cap checks.'"
         ],
         "authorYourOwnSkill": "If your department submits recurring capital or budget requests, embed your organization's standard approval thresholds, fiscal-year window, and required memo headings into a custom business-case SKILL.md.",
-        "connectToolsNext": "In an approved agent workspace with SharePoint or Excel Connectors (App Keycards), an agent can pull historical repair or spend totals from your approved ledger, flag missing vendor quote lines, and draft the cost table into Excel for your hand verification. Ready to go further? Put AI to Work · Level 3 (The Orchestrator, Screens 3.1 to 3.5) runs this as a full five-phase consulting engagement with an isolated Red Team Critic."
+        "connectToolsNext": "In an approved agent workspace with SharePoint or Excel Connectors (App Keycards), an agent can pull historical repair or spend totals from your approved ledger, flag missing vendor quote lines, and draft the cost table into Excel for your hand verification. Ready to go further? Advanced Workflows · Level 3 (Project Orchestration, Screens 3.1 to 3.5) runs this as a full five-phase consulting engagement with an isolated Red Team Critic."
+      },
+      "relatedCoursePart": {
+        "label": "Go deeper in Advanced Workflows (Level 3 Orchestration)",
+        "href": "/put-ai-to-work?screen=engagement-phases"
       }
     },
     {
@@ -2030,7 +2054,11 @@
           "Want a visual web prototype to show IT? Add 'Also draft a single-file HTML mock-up using 5 made-up rows so we can review the layout with IT before building a Microsoft List.'"
         ],
         "authorYourOwnSkill": "At Level 3, you are ready to author your own SKILL.md! Run Skill Packager on your approved tracker layout + Friday rollup format so your skill embeds your team's exact column names, tool rules, and self-check rubric.",
-        "connectToolsNext": "When your organization approves Microsoft Lists / SharePoint Connectors (App Keycards) in Copilot Cowork or an agent, the AI can read your live List every Friday morning, run the hygiene & self-check loop automatically, and place a polished draft rollup in your inbox for your 2-minute sign-off. Ready to go further? Put AI to Work · Level 5 (The Director, Screens 5.1 to 5.3) pairs recurring status tracking with scheduled Monday briefings and a two-bucket Morning Desk."
+        "connectToolsNext": "When your organization approves Microsoft Lists / SharePoint Connectors (App Keycards) in Copilot Cowork or an agent, the AI can read your live List every Friday morning, run the hygiene & self-check loop automatically, and place a polished draft rollup in your inbox for your 2-minute sign-off. Ready to go further? Advanced Workflows · Level 5 (Multi-Model Portfolios, Screens 5.1 to 5.3) pairs recurring status tracking with scheduled Monday briefings and a two-bucket Morning Desk."
+      },
+      "relatedCoursePart": {
+        "label": "Go deeper in Advanced Workflows (Level 4 Routines)",
+        "href": "/put-ai-to-work?screen=design-your-team"
       }
     },
     {
@@ -2272,7 +2300,11 @@
           "Untangling slow vendor onboarding or travel reimbursements? Keep the Clean vs. Reworked split and swap '5-item intake checklist' for a 'pre-submission required-attachment gate' before requests enter approval."
         ],
         "authorYourOwnSkill": "At Level 3, turn your approved stage definitions, text-to-flowchart (Mermaid) diagram style, and 2-week pilot metrics into your own continuous-improvement SKILL.md using Skill Packager so every team process review follows the same playbook.",
-        "connectToolsNext": "With an approved Microsoft Lists, SharePoint, or Power Automate Connector (App Keycard), an agent can read new pilot request timestamps after 14 days, re-run the Clean vs. Reworked comparison automatically, and draft your before-and-after results brief. Ready to go further? Put AI to Work · Level 2 (The Designer, Screens 2.1 to 2.3) turns your process map into a gated, repeatable multi-step chain."
+        "connectToolsNext": "With an approved Microsoft Lists, SharePoint, or Power Automate Connector (App Keycard), an agent can read new pilot request timestamps after 14 days, re-run the Clean vs. Reworked comparison automatically, and draft your before-and-after results brief. Ready to go further? Advanced Workflows · Level 2 (Chained Workflows, Screens 2.1 to 2.3) turns your process map into a gated, repeatable multi-step chain."
+      },
+      "relatedCoursePart": {
+        "label": "Paired with Lead & Govern (Leading an AI-Ready Team)",
+        "href": "/field-guide?topic=leading-an-ai-ready-team"
       }
     },
     {
@@ -2515,6 +2547,10 @@
         ],
         "authorYourOwnSkill": "If you organize recurring office socials or quarterly town halls, package your favorite layout and brand colors into a team-event SKILL.md so any coworker can generate a matching invite in five minutes.",
         "connectToolsNext": "Pair your interactive page with a real Microsoft Forms or Google Forms link for sign-ups, or use a Microsoft 365 Connector (App Keycard) in an approved agent workspace to read live Form responses and refresh the dish count automatically."
+      },
+      "relatedCoursePart": {
+        "label": "Prototype interactive pages in Build a Starter App",
+        "href": "/build-an-app"
       }
     },
     {
@@ -2763,6 +2799,10 @@
         ],
         "authorYourOwnSkill": "Run Skill Packager on your approved cleanup rules and column letters to create a recurring monthly reconciliation SKILL.md your backup teammate can run when you are out of office.",
         "connectToolsNext": "With an approved SharePoint or Excel Connector (App Keycard), an agent can read both monthly exports from a shared folder, run the key-drift and balance audit, and stage the exception tables for your review before any reminder emails are drafted."
+      },
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 2.4 (Monthly Checks)",
+        "href": "/learn?part=2&screen=b-4-excel-skills"
       }
     },
     {
@@ -3006,6 +3046,10 @@
         ],
         "authorYourOwnSkill": "Save your department's exact ticket categories, known seasonal months, and preferred Excel summary columns into a quarterly-trends SKILL.md so every review compares apples to apples.",
         "connectToolsNext": "With an approved ServiceNow, Jira, SharePoint, or Excel Connector (App Keycard), an agent can pull each month's clean ticket export, run the duplicate and missing-month audit, and flag emerging multi-month climbs for your review."
+      },
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 2.3 (KPI Dashboard)",
+        "href": "/learn?part=2&screen=b-3-excel-dashboard"
       }
     },
     {
@@ -3249,6 +3293,10 @@
         ],
         "authorYourOwnSkill": "If you review quarterly customer or employee comments every quarter, save your organization's recurring theme codebook into a custom SKILL.md so Q1, Q2, Q3, and Q4 theme counts stay directly comparable.",
         "connectToolsNext": "With an approved Microsoft Forms, SharePoint, or Excel Connector (App Keycard), an agent can read new quarter-end survey exports, run the scrub-and-codebook workflow, and output the coded spreadsheet and 10-row audit sheet for your review."
+      },
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 3.5 (AI Council Polish)",
+        "href": "/learn?part=3&screen=c-4-claude-cowork"
       }
     },
     {
@@ -3491,7 +3539,11 @@
           "Want Excel to adjust weights live during the committee meeting? Enter weights as percentages summing to 100% and use =SUMPRODUCT(weights, scores) (or =SUMPRODUCT(weights, scores)/SUM(weights) if entered as whole numbers)."
         ],
         "authorYourOwnSkill": "Add your organization's mandatory procurement checks (such as security review, accessibility compliance, insurance minimums, or renewal-cap limits) into your own vendor-comparison SKILL.md.",
-        "connectToolsNext": "With an approved SharePoint or OneDrive Connector (App Keycard), an agent can read all competing vendor PDFs from a shared vendor bid folder, populate an Excel weighted scorecard template with live SUMPRODUCT formulas, and draft the vendor Q&A emails for your review. Ready to go further? Put AI to Work · Level 1 (The Client, Screen 1.2) expands this into a full market scan and 8-question vendor demo guide."
+        "connectToolsNext": "With an approved SharePoint or OneDrive Connector (App Keycard), an agent can read all competing vendor PDFs from a shared vendor bid folder, populate an Excel weighted scorecard template with live SUMPRODUCT formulas, and draft the vendor Q&A emails for your review. Ready to go further? Advanced Workflows · Level 1 (Scoped Research, Screen 1.2) expands this into a full market scan and 8-question vendor demo guide."
+      },
+      "relatedCoursePart": {
+        "label": "Paired with Lead & Govern (Vendor Checks)",
+        "href": "/field-guide?topic=leading-and-governing-ai"
       }
     },
     {
@@ -3725,7 +3777,11 @@
           "Need leadership budget sign-off first? Add 'Flag any unbudgeted cost item as [Needs Budget Approval] before moving to the kickoff email.'"
         ],
         "authorYourOwnSkill": "If your team kicks off recurring projects (like seasonal events, hiring waves, or software rollouts), save your approved charter headings and standard approver roles into a short team SKILL.md using Skill Packager.",
-        "connectToolsNext": "In an approved workspace with Microsoft Planner, SharePoint, or Teams Connectors (App Keycards), an agent can read your approved charter and draft the initial Planner tasks or SharePoint project page for your review. Ready to go further? Put AI to Work · Level 4 (The Manager, Screen 4.1) uses this exact single-owner RACI thinking to design a standing AI agent team."
+        "connectToolsNext": "In an approved workspace with Microsoft Planner, SharePoint, or Teams Connectors (App Keycards), an agent can read your approved charter and draft the initial Planner tasks or SharePoint project page for your review. Ready to go further? Advanced Workflows · Level 4 (Standing Routines, Screen 4.1) uses this exact single-owner RACI thinking to design a standing AI agent team."
+      },
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 3.3 (Plan-Before-Build)",
+        "href": "/learn?part=3&screen=c-2-copilot-cowork"
       }
     },
     {
@@ -3962,6 +4018,10 @@
         ],
         "authorYourOwnSkill": "Once your team loves a recap layout, paste your favorite finished recap into Skill Packager and ask AI to save your exact column headers, tone, and absent-owner checks as your own weekly-sync/SKILL.md.",
         "connectToolsNext": "Inside an agentic workspace with Microsoft 365 Connectors (App Keycards) approved by IT, the AI can read your Teams transcript directly, pause for your approval on the audit, and post the approved recap straight into your team channel or Planner board."
+      },
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 1.6 (Editable Pages)",
+        "href": "/learn?part=1&screen=a-4-ms-learn-chat"
       }
     },
     {
@@ -4201,6 +4261,10 @@
         ],
         "authorYourOwnSkill": "Run Skill Packager on your favorite finished newsletter so your team's custom SKILL.md remembers your exact recurring sections (such as Kudos, Upcoming Dates, and Quick Tips) and tone rules every month.",
         "connectToolsNext": "With an approved SharePoint or Microsoft Teams Connector (App Keycard), an agent can gather monthly updates from a designated submissions channel, run the roster and privacy audit, and save a draft newsletter for your review before anything posts."
+      },
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 3.4 (Reusable Checklist)",
+        "href": "/learn?part=3&screen=c-3-build-skill-md"
       }
     },
     {
@@ -4448,6 +4512,10 @@
         ],
         "authorYourOwnSkill": "Run Skill Packager on your finished hub layout and organization footer template to create a reusable internal-minisite SKILL.md any department can use for their own SOPs.",
         "connectToolsNext": "With an approved SharePoint or Confluence Connector (App Keycard), an agent can watch your source SOP folder for updated versions, compare what changed side by side since the Last Verified Date, and propose exact line-by-line edits for the Owner's approval."
+      },
+      "relatedCoursePart": {
+        "label": "Paired with Core Course 2.2 (Scenario Quiz)",
+        "href": "/learn?part=2&screen=b-2-study-agent"
       }
     },
     {
@@ -4693,6 +4761,10 @@
         ],
         "authorYourOwnSkill": "If your office manages multiple intake forms (HR, Facilities, Finance, IT), save your Truth Table format, result-card fields, and footer ownership standard into a reusable policy-router SKILL.md.",
         "connectToolsNext": "When your organization approves SharePoint, Microsoft Forms, or Power Apps Connectors (App Keycards), your verified Truth Table can power direct links to live intake forms or notify the policy owner automatically when a linked SOP updates."
+      },
+      "relatedCoursePart": {
+        "label": "Prototype interactive helpers in Build a Starter App",
+        "href": "/build-an-app"
       }
     }
   ]

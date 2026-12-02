@@ -112,8 +112,9 @@ export function PlaybookSection({
                 <strong className="font-semibold text-[var(--accent-teal-dark)]">
                   How to use this map today:
                 </strong>{" "}
-                Skim Stages 1–6 as your roadmap for Parts 1–3. On Screen 1.3
-                below, you only practice <strong>Stage 0 (Project Folder &amp; Brief)</strong>.
+                Skim Stages 1 to 6 as your roadmap for Parts 1 to 3. Next, on{" "}
+                <strong>Screen 1.4</strong>, you will practice{" "}
+                <strong>Stage 0 (Project Folder &amp; Brief)</strong> hands-on.
               </p>
             )}
           </div>

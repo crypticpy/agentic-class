@@ -2,12 +2,12 @@ export type CoursePartId = "part-1" | "part-2" | "part-3" | "part-4";
 
 export type CourseScreenKind =
   | "setup-safety"
+  | "playbook-only"
   | "lesson"
-  | "playbook-and-lesson"
   | "building-blocks"
   | "app-artifact-vs-app"
   | "app-where-you-build"
-  | "app-vcs-and-lesson"
+  | "app-vcs-only"
   | "app-starter-lab"
   | "app-hosting-choice";
 
@@ -21,9 +21,9 @@ export interface CourseScreenDef {
   kind: CourseScreenKind;
   /** Primary lesson ID in data/learning-paths.json (when screen teaches a guided lesson). */
   lessonId?: string;
-  /** Secondary lesson ID (used on Screen 4.7 for Replit vs. Lovable side-by-side switcher). */
+  /** Secondary lesson ID (used on Replit vs. Lovable side-by-side switcher). */
   secondaryLessonId?: string;
-  /** Optional completion key stored in completedAppSteps for non-lesson concept/lab screens. */
+  /** Completion key stored in completedAppSteps for concept/lab screens. */
   progressStepKey?: string;
 }
 
@@ -38,6 +38,12 @@ export interface CoursePartDef {
   screens: CourseScreenDef[];
 }
 
+export const APP_BUILDER_ROUTE = "/build-an-app";
+
+/**
+ * 3-Part Core Course (/learn): safe foundations, everyday office deliverables,
+ * and reusable checklists. Kept intentionally free of developer tooling.
+ */
 export const COURSE_PARTS: CoursePartDef[] = [
   {
     id: "part-1",
@@ -46,7 +52,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
     title: "Part 1: Start Safely & Everyday Foundations",
     legacyPathId: "path-foundations",
     summary:
-      "Check your setup and data safety, learn Chat vs. Workflow vs. Agent, organize a Project Folder, and ground AI in official policies.",
+      "Check your setup and data safety, learn Chat vs. Workflow vs. Agent, walk through the 6-Stage Playbook, organize a Project Folder, and ground AI in official policies.",
     screens: [
       {
         id: "setup-safety",
@@ -65,17 +71,25 @@ export const COURSE_PARTS: CoursePartDef[] = [
         lessonId: "a-1-agents-explained",
       },
       {
+        id: "playbook-overview",
+        partId: "part-1",
+        shortLabel: "1.3 Project Playbook",
+        title: "The 6-Stage AI Project Playbook",
+        kind: "playbook-only",
+        progressStepKey: "course-playbook-overview",
+      },
+      {
         id: "a-2-copilot-notebooks",
         partId: "part-1",
-        shortLabel: "1.3 Folder & Playbook",
-        title: "Your Project Folder & The 6-Stage Playbook",
-        kind: "playbook-and-lesson",
+        shortLabel: "1.4 Project Folder",
+        title: "Set Up Your First Project Folder",
+        kind: "lesson",
         lessonId: "a-2-copilot-notebooks",
       },
       {
         id: "a-3-notebooks-setup",
         partId: "part-1",
-        shortLabel: "1.4 Grounded Policies",
+        shortLabel: "1.5 Grounded Policies",
         title: "Lock AI to Official Policies (Grounded Notebook)",
         kind: "lesson",
         lessonId: "a-3-notebooks-setup",
@@ -83,7 +97,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
       {
         id: "a-4-ms-learn-chat",
         partId: "part-1",
-        shortLabel: "1.5 Editable Pages",
+        shortLabel: "1.6 Editable Pages",
         title: "Move Out of Scrolling Chat Into an Editable Page",
         kind: "lesson",
         lessonId: "a-4-ms-learn-chat",
@@ -91,7 +105,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
       {
         id: "a-5-free-copilot",
         partId: "part-1",
-        shortLabel: "1.6 Verify & Restart",
+        shortLabel: "1.7 Verify & Restart",
         title: "Verify Uploaded Spreadsheets & Save a Restart Note",
         kind: "lesson",
         lessonId: "a-5-free-copilot",
@@ -152,11 +166,11 @@ export const COURSE_PARTS: CoursePartDef[] = [
   {
     id: "part-3",
     number: 3,
-    shortLabel: "Part 3 · Building Blocks & Skills",
-    title: "Part 3: Building Blocks, Multi-Step Workflows & Polishing",
+    shortLabel: "Part 3 · Reusable Checklists",
+    title: "Part 3: Building Blocks, Reusable Checklists & Polishing",
     legacyPathId: "path-cowork-skills",
     summary:
-      "Learn Skills, Connectors and MCP, and the Trust Ladder first. Then steer a real multi-step workflow, package a reusable SKILL.md, and polish with the 4-Role AI Council. Every exercise works in a free chat tool; Cowork is optional.",
+      "Learn Reusable Checklists, Connectors, and the Trust Ladder first. Then steer a multi-step workflow, save a portable checklist, and polish with the 4-Role AI Council.",
     screens: [
       {
         id: "building-blocks",
@@ -185,8 +199,8 @@ export const COURSE_PARTS: CoursePartDef[] = [
       {
         id: "c-3-build-skill-md",
         partId: "part-3",
-        shortLabel: "3.4 Package SKILL.md",
-        title: "Package What Worked Into a Reusable SKILL.md",
+        shortLabel: "3.4 Reusable Checklist",
+        title: "Package What Worked Into a Reusable Checklist",
         kind: "lesson",
         lessonId: "c-3-build-skill-md",
       },
@@ -208,130 +222,180 @@ export const COURSE_PARTS: CoursePartDef[] = [
       },
     ],
   },
-  {
-    id: "part-4",
-    number: 4,
-    shortLabel: "Part 4 · Build an App",
-    title: "Part 4: Build Your First Real App",
-    legacyPathId: "path-next-level-app",
-    summary:
-      "Start inside Gemini, Claude, or ChatGPT, understand workplace IT realities and version control (Git, GitHub, Azure DevOps), preview two starter apps, and optionally practice hosting.",
-    screens: [
-      {
-        id: "artifact-vs-app",
-        partId: "part-4",
-        shortLabel: "4.1 Artifact vs. App",
-        title: "Artifact vs. Real App: What Changes?",
-        kind: "app-artifact-vs-app",
-        progressStepKey: "artifact-vs-app",
-      },
-      {
-        id: "local-vs-cloud",
-        partId: "part-4",
-        shortLabel: "4.2 Where You Build",
-        title: "Where You Build & Workplace IT Reality",
-        kind: "app-where-you-build",
-        progressStepKey: "local-vs-cloud",
-      },
-      {
-        id: "example-apps",
-        partId: "part-4",
-        shortLabel: "4.3 Starter App Preview",
-        title: "Preview Two Starter Apps & Their Files",
-        kind: "app-starter-lab",
-        progressStepKey: "example-apps",
-      },
-      {
-        id: "safety-gear",
-        partId: "part-4",
-        shortLabel: "4.4 Git, Azure DevOps & Folders",
-        title: "Version Control, GitHub, Azure DevOps & App Folders",
-        kind: "app-vcs-and-lesson",
-        lessonId: "d-3-cursor-noncoders",
-        progressStepKey: "safety-gear",
-      },
-      {
-        id: "d-1-copilot-apps",
-        partId: "part-4",
-        shortLabel: "4.5 1-Page App Plan",
-        title: "Have the Scoping Conversation (1-Page App Plan)",
-        kind: "lesson",
-        lessonId: "d-1-copilot-apps",
-      },
-      {
-        id: "d-2-primary-tool-build",
-        partId: "part-4",
-        shortLabel: "4.6 First Prototype",
-        title: "Build Your First Prototype in Gemini, Claude, or ChatGPT",
-        kind: "lesson",
-        lessonId: "d-2-primary-tool-build",
-      },
-      {
-        id: "hosting-practice",
-        partId: "part-4",
-        shortLabel: "4.7 Optional: Replit / Lovable",
-        title: "Optional Hosting Practice: Set Up Replit or Lovable",
-        kind: "app-hosting-choice",
-        lessonId: "d-10-replit-setup",
-        secondaryLessonId: "d-2-lovable-build",
-      },
-      {
-        id: "d-4-git-checkpoints",
-        partId: "part-4",
-        shortLabel: "4.8 Save Points & Undo",
-        title: "Save Points & Undo Before Any Big AI Edit",
-        kind: "lesson",
-        lessonId: "d-4-git-checkpoints",
-      },
-      {
-        id: "d-5-supabase-data",
-        partId: "part-4",
-        shortLabel: "4.9 Where Data Lives",
-        title: "Where Does Data Live? Browser vs. Lists vs. Database",
-        kind: "lesson",
-        lessonId: "d-5-supabase-data",
-      },
-      {
-        id: "d-6-vibe-security",
-        partId: "part-4",
-        shortLabel: "4.10 Safety Check",
-        title: "Safety & Security Check Before Sharing",
-        kind: "lesson",
-        lessonId: "d-6-vibe-security",
-      },
-      {
-        id: "d-7-debugging-ai",
-        partId: "part-4",
-        shortLabel: "4.11 Fix Errors",
-        title: "Fix Errors Step by Step (Browser Console)",
-        kind: "lesson",
-        lessonId: "d-7-debugging-ai",
-      },
-      {
-        id: "d-8-deploy-vercel",
-        partId: "part-4",
-        shortLabel: "4.12 Practice Hosting",
-        title: "Publish a Personal Practice Link & Workplace IT Hosting",
-        kind: "lesson",
-        lessonId: "d-8-deploy-vercel",
-      },
-      {
-        id: "d-9-automate-instead",
-        partId: "part-4",
-        shortLabel: "4.13 Automate Instead",
-        title: "Know When a 3-Step Automation Beats a Custom App",
-        kind: "lesson",
-        lessonId: "d-9-automate-instead",
-      },
-    ],
-  },
 ];
+
+/**
+ * Dedicated Starter App Builder Track (/build-an-app), surfaced under Build & Automate
+ * so everyday staff finish the 3-Part Core Course without hitting Git, databases, or hosting first.
+ */
+export const APP_BUILDER_PART: CoursePartDef = {
+  id: "part-4",
+  number: 4,
+  shortLabel: "Build a Starter App",
+  title: "Build a Starter App",
+  legacyPathId: "path-next-level-app",
+  summary:
+    "Prototype interactive tools inside Gemini, Claude, or ChatGPT, learn version control and workplace IT guardrails, test optional hosted builders, and know when simple automation wins.",
+  screens: [
+    {
+      id: "artifact-vs-app",
+      partId: "part-4",
+      shortLabel: "1. Artifact vs. App",
+      title: "Artifact vs. Real App: What Changes?",
+      kind: "app-artifact-vs-app",
+      progressStepKey: "artifact-vs-app",
+    },
+    {
+      id: "local-vs-cloud",
+      partId: "part-4",
+      shortLabel: "2. Where You Build",
+      title: "Where You Build & Workplace IT Reality",
+      kind: "app-where-you-build",
+      progressStepKey: "local-vs-cloud",
+    },
+    {
+      id: "example-apps",
+      partId: "part-4",
+      shortLabel: "3. Starter App Preview",
+      title: "Preview Two Starter Apps & Their Files",
+      kind: "app-starter-lab",
+      progressStepKey: "example-apps",
+    },
+    {
+      id: "safety-gear",
+      partId: "part-4",
+      shortLabel: "4. Git & Save Gear",
+      title: "Version Control, GitHub & Azure DevOps Explained",
+      kind: "app-vcs-only",
+      progressStepKey: "safety-gear",
+    },
+    {
+      id: "d-3-cursor-noncoders",
+      partId: "part-4",
+      shortLabel: "5. App Folders",
+      title: "How App Project Folders Are Organized",
+      kind: "lesson",
+      lessonId: "d-3-cursor-noncoders",
+    },
+    {
+      id: "d-1-copilot-apps",
+      partId: "part-4",
+      shortLabel: "6. 1-Page App Plan",
+      title: "Have the Scoping Conversation (1-Page App Plan)",
+      kind: "lesson",
+      lessonId: "d-1-copilot-apps",
+    },
+    {
+      id: "d-2-primary-tool-build",
+      partId: "part-4",
+      shortLabel: "7. First Prototype",
+      title: "Build Your First Prototype in Gemini, Claude, or ChatGPT",
+      kind: "lesson",
+      lessonId: "d-2-primary-tool-build",
+    },
+    {
+      id: "hosting-practice",
+      partId: "part-4",
+      shortLabel: "8. Optional: Replit / Lovable",
+      title: "Optional Hosting Practice: Set Up Replit or Lovable",
+      kind: "app-hosting-choice",
+      lessonId: "d-10-replit-setup",
+      secondaryLessonId: "d-2-lovable-build",
+    },
+    {
+      id: "d-4-git-checkpoints",
+      partId: "part-4",
+      shortLabel: "9. Save Points & Undo",
+      title: "Save Points & Undo Before Any Big AI Edit",
+      kind: "lesson",
+      lessonId: "d-4-git-checkpoints",
+    },
+    {
+      id: "d-5-supabase-data",
+      partId: "part-4",
+      shortLabel: "10. Where Data Lives",
+      title: "Where Does Data Live? Browser vs. Lists vs. Database",
+      kind: "lesson",
+      lessonId: "d-5-supabase-data",
+    },
+    {
+      id: "d-6-vibe-security",
+      partId: "part-4",
+      shortLabel: "11. Safety Check",
+      title: "Safety & Security Check Before Sharing",
+      kind: "lesson",
+      lessonId: "d-6-vibe-security",
+    },
+    {
+      id: "d-7-debugging-ai",
+      partId: "part-4",
+      shortLabel: "12. Fix Errors",
+      title: "Fix Errors Step by Step (Browser Console)",
+      kind: "lesson",
+      lessonId: "d-7-debugging-ai",
+    },
+    {
+      id: "d-8-deploy-vercel",
+      partId: "part-4",
+      shortLabel: "13. Practice Hosting",
+      title: "Publish a Personal Practice Link & Workplace IT Hosting",
+      kind: "lesson",
+      lessonId: "d-8-deploy-vercel",
+    },
+    {
+      id: "d-9-automate-instead",
+      partId: "part-4",
+      shortLabel: "14. Automate Instead",
+      title: "Know When a 3-Step Automation Beats a Custom App",
+      kind: "lesson",
+      lessonId: "d-9-automate-instead",
+    },
+  ],
+};
 
 export const ALL_COURSE_SCREENS: CourseScreenDef[] = COURSE_PARTS.flatMap(
   (p) => p.screens
 );
 
-/** Resolves any current or legacy URL param/hash to a valid CourseScreenDef. */
+export const APP_BUILDER_SCREENS: CourseScreenDef[] = APP_BUILDER_PART.screens;
+
+/** Checks if URL query/hash targets a Starter App screen that moved from /learn?part=4 to /build-an-app. */
+export function resolveLegacyAppBuilderRedirect(opts: {
+  part?: string | null;
+  screen?: string | null;
+  path?: string | null;
+  lesson?: string | null;
+  hash?: string | null;
+}): CourseScreenDef | null {
+  const { part, screen, path, lesson, hash } = opts;
+  const hashLesson =
+    hash && hash.startsWith("lesson-") ? hash.slice("lesson-".length) : null;
+  const candidateId = screen || lesson || hashLesson;
+
+  if (candidateId) {
+    if (candidateId === "videos") {
+      return (
+        APP_BUILDER_SCREENS.find((s) => s.id === "hosting-practice") ??
+        APP_BUILDER_SCREENS[0]
+      );
+    }
+    const appMatch = APP_BUILDER_SCREENS.find(
+      (s) =>
+        s.id === candidateId ||
+        s.lessonId === candidateId ||
+        s.secondaryLessonId === candidateId
+    );
+    if (appMatch) return appMatch;
+  }
+
+  if (part === "4" || part === "part-4" || path === "path-next-level-app") {
+    return APP_BUILDER_SCREENS[0];
+  }
+
+  return null;
+}
+
+/** Resolves any current or legacy URL param/hash to a valid Core Course screen. */
 export function resolveCourseScreen(opts: {
   part?: string | null;
   screen?: string | null;
@@ -341,7 +405,6 @@ export function resolveCourseScreen(opts: {
 }): CourseScreenDef {
   const { part, screen, path, lesson, hash } = opts;
 
-  // 1. Direct screen ID or legacy lesson hash (#lesson-...)
   const hashLesson =
     hash && hash.startsWith("lesson-") ? hash.slice("lesson-".length) : null;
   const candidateId = screen || lesson || hashLesson;
@@ -353,29 +416,50 @@ export function resolveCourseScreen(opts: {
         s.secondaryLessonId === candidateId
     );
     if (exact) return exact;
-    // Legacy /build-an-app?step=videos -> jump to Part 4 screen 4.7 hosting / videos
-    if (candidateId === "videos") {
-      return (
-        ALL_COURSE_SCREENS.find((s) => s.id === "hosting-practice") ??
-        ALL_COURSE_SCREENS[0]
-      );
-    }
   }
 
-  // 2. Part number ("1"-"4") or part ID ("part-1"-"part-4")
   if (part) {
     const normalized = part.startsWith("part-") ? part : `part-${part}`;
     const matchedPart = COURSE_PARTS.find((p) => p.id === normalized);
     if (matchedPart) return matchedPart.screens[0];
   }
 
-  // 3. Legacy ?path=path-foundations etc.
   if (path) {
     const matchedPart = COURSE_PARTS.find((p) => p.legacyPathId === path);
     if (matchedPart) return matchedPart.screens[0];
   }
 
   return COURSE_PARTS[0].screens[0];
+}
+
+/** Resolves URL params on /build-an-app to a valid Starter App screen. */
+export function resolveAppBuilderScreen(opts: {
+  screen?: string | null;
+  step?: string | null;
+  lesson?: string | null;
+  hash?: string | null;
+}): CourseScreenDef {
+  const hashLesson =
+    opts.hash && opts.hash.startsWith("lesson-")
+      ? opts.hash.slice("lesson-".length)
+      : null;
+  const candidateId = opts.screen || opts.step || opts.lesson || hashLesson;
+  if (candidateId) {
+    if (candidateId === "videos") {
+      return (
+        APP_BUILDER_SCREENS.find((s) => s.id === "hosting-practice") ??
+        APP_BUILDER_SCREENS[0]
+      );
+    }
+    const exact = APP_BUILDER_SCREENS.find(
+      (s) =>
+        s.id === candidateId ||
+        s.lessonId === candidateId ||
+        s.secondaryLessonId === candidateId
+    );
+    if (exact) return exact;
+  }
+  return APP_BUILDER_SCREENS[0];
 }
 
 /** A screen counts as done when its lesson (either option on the optional hosting screen) or its concept step is checked off. */
@@ -396,14 +480,27 @@ export function isCourseScreenDone(
     : false;
 }
 
-/** Screens that carry a hands-on lesson. The Replit / Lovable pair counts once. */
-export const COURSE_LESSON_SCREENS: CourseScreenDef[] =
-  ALL_COURSE_SCREENS.filter((s) => s.lessonId);
+/** Every screen in the 3-Part Core Course counts uniformly toward completion (no hidden uncounted screens). */
+export const COURSE_LESSON_SCREENS: CourseScreenDef[] = ALL_COURSE_SCREENS;
+export const COURSE_SCREEN_TOTAL = ALL_COURSE_SCREENS.length;
+export const COURSE_LESSON_TOTAL = COURSE_SCREEN_TOTAL;
 
-export const COURSE_LESSON_TOTAL = COURSE_LESSON_SCREENS.length;
+export function countCourseLessonsDone(
+  completedLessonIds: string[],
+  completedAppSteps: string[] = []
+): number {
+  return ALL_COURSE_SCREENS.filter((s) =>
+    isCourseScreenDone(s, completedLessonIds, completedAppSteps)
+  ).length;
+}
 
-export function countCourseLessonsDone(completedLessonIds: string[]): number {
-  return COURSE_LESSON_SCREENS.filter((s) =>
-    isCourseScreenDone(s, completedLessonIds, [])
+export const APP_BUILDER_SCREEN_TOTAL = APP_BUILDER_SCREENS.length;
+
+export function countAppBuilderDone(
+  completedLessonIds: string[],
+  completedAppSteps: string[] = []
+): number {
+  return APP_BUILDER_SCREENS.filter((s) =>
+    isCourseScreenDone(s, completedLessonIds, completedAppSteps)
   ).length;
 }

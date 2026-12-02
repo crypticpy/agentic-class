@@ -237,7 +237,7 @@ export function OpenLessonView({
             example={example}
             platform={platform}
             onSelectPlatform={onSelectPlatform}
-            defaultOpenExample
+            defaultOpenExample={false}
           />
         ) : (
           <div className="space-y-3 text-sm leading-relaxed">

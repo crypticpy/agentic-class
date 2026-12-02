@@ -667,18 +667,21 @@ for (const chapter of guideJson.chapters) {
       if (!/^https:\/\//.test(tool.url ?? "")) errors.push(`${where}: tool ${tool.name} needs an https link`);
     }
     for (const link of entry.related ?? []) {
-      const sectionLink = link.href.match(/^\/(put-ai-to-work|build-bigger-projects)\?screen=([a-z0-9-]+)$/);
+      const sectionLink = link.href.match(/^\/(put-ai-to-work|build-bigger-projects|build-an-app)(\?screen=([a-z0-9-]+))?$/);
       const courseLink = link.href.match(/^\/learn\?part=\d&screen=([a-z0-9-]+)$/);
       const guideLink = link.href.match(/^\/field-guide\?topic=([a-z0-9-]+)$/);
-      const hubLink = link.href.match(/^\/resources(\?(?:tab|track)=[a-z0-9-]+)?$/);
+      const hubLink = link.href.match(/^\/resources(\?[a-z0-9=&-]+)?$/);
+      const toolkitLink = link.href.match(/^\/(projects|skills)(\?[a-z0-9=&-]+)?$/);
       if (sectionLink) {
-        if (!sectionScreenIds[sectionLink[1]]?.has(sectionLink[2])) errors.push(`${where}: link to missing screen ${link.href}`);
+        if (sectionLink[3] && sectionLink[1] !== "build-an-app" && !sectionScreenIds[sectionLink[1]]?.has(sectionLink[3])) {
+          errors.push(`${where}: link to missing screen ${link.href}`);
+        }
       } else if (courseLink) {
         if (!courseOutlineSrc.includes(`id: "${courseLink[1]}"`)) errors.push(`${where}: link to missing course screen ${courseLink[1]}`);
       } else if (guideLink) {
         if (!guideIds.has(guideLink[1])) errors.push(`${where}: link to missing guide page ${guideLink[1]}`);
-      } else if (hubLink) {
-        // Valid Learning Hub deep link
+      } else if (hubLink || toolkitLink) {
+        // Valid Learning Hub or Practical Toolkit deep link
       } else {
         errors.push(`${where}: unrecognised link ${link.href}`);
       }
@@ -689,13 +692,23 @@ for (const token of ["{topic}", "{context}", "{questions}"]) {
   if (!guideJson.teachPreamble?.includes(token)) errors.push(`Field Guide: teachPreamble is missing ${token}`);
 }
 
-// 4e. External Learning Hub (data/learning-hub.json)
+// 4e. Learning Hub (data/learning-hub.json) & Skill ZIP Bundles
+for (const slug of expectedSkills) {
+  const zipPath = path.join(root, "public", "skills", slug, `${slug}.zip`);
+  if (!fs.existsSync(zipPath)) {
+    errors.push(`Skill ${slug} is missing its downloadable ZIP bundle: ${zipPath}`);
+  }
+}
 const hubJson = JSON.parse(
   fs.readFileSync(path.join(root, "data", "learning-hub.json"), "utf8")
 );
 let hubProgramCount = 0;
+let hubPlaybookCount = 0;
 if (!hubJson.portfolioVsCert?.heading || !hubJson.portfolioVsCert?.body) {
   errors.push("Learning Hub: missing portfolioVsCert framing note");
+}
+if (!Array.isArray(hubJson.rolePlaylists) || hubJson.rolePlaylists.length < 4) {
+  errors.push("Learning Hub: expected 4 rolePlaylists");
 }
 if (!Array.isArray(hubJson.tracks) || hubJson.tracks.length < 4) {
   errors.push("Learning Hub: expected at least 4 tracks");
@@ -707,23 +720,43 @@ if (!Array.isArray(hubJson.tracks) || hubJson.tracks.length < 4) {
     }
     for (const item of track.items) {
       hubProgramCount += 1;
-      if (!item.title || !item.provider || !item.kind || !item.bestFor || typeof item.verified !== "boolean") {
+      if (!item.title || !item.provider || !item.kind || !item.bestFor || !item.costTier || typeof item.verified !== "boolean") {
         errors.push(`Learning Hub (${track.id}): item ${item.title ?? "?"} is incomplete`);
       }
-      if (!/^https:\/\//.test(item.url ?? "")) {
+      if (!item.internalHref && !/^https:\/\//.test(item.url ?? "")) {
         errors.push(`Learning Hub (${track.id}): item ${item.title} needs an https:// URL`);
       }
     }
   }
 }
+for (const pillar of hubJson.playbookPillars ?? []) {
+  if (!pillar.id || !pillar.title || !(pillar.items?.length >= 2)) {
+    errors.push(`Learning Hub: playbookPillar ${pillar.id ?? "?"} is incomplete`);
+    continue;
+  }
+  for (const item of pillar.items) {
+    hubPlaybookCount += 1;
+    if (!item.name || !item.affiliation || !item.summary || !/^https:\/\//.test(item.startUrl ?? "") || !/^https:\/\//.test(item.url ?? "")) {
+      errors.push(`Learning Hub (${pillar.id}): playbook item ${item.name ?? "?"} is incomplete`);
+    }
+  }
+}
 for (const book of hubJson.books ?? []) {
+  hubPlaybookCount += 1;
   if (!book.title || !book.author || !book.bestFor || !/^https:\/\//.test(book.url ?? "")) {
     errors.push(`Learning Hub: book ${book.title ?? "?"} is incomplete`);
   }
 }
 for (const voice of hubJson.voicesAndCommunities ?? []) {
+  hubPlaybookCount += 1;
   if (!voice.name || !voice.kind || !voice.whyFollow || !/^https:\/\//.test(voice.url ?? "")) {
     errors.push(`Learning Hub: voice ${voice.name ?? "?"} is incomplete`);
+  }
+}
+for (const codeItem of hubJson.codeLevelResources ?? []) {
+  hubPlaybookCount += 1;
+  if (!codeItem.name || !codeItem.affiliation || !codeItem.summary || !/^https:\/\//.test(codeItem.startUrl ?? "") || !/^https:\/\//.test(codeItem.url ?? "")) {
+    errors.push(`Learning Hub: codeLevelResource ${codeItem.name ?? "?"} is incomplete`);
   }
 }
 if (!hubJson.studyPlanCoachPrompt || hubJson.studyPlanCoachPrompt.length < 250) {
@@ -775,6 +808,7 @@ const editorialImages = [
   "guide-good-enough.webp",
   "guide-project-ideas.webp",
   "guide-leading-governance.webp",
+  "guide-leading-teams.webp",
   "learning-hub-hero.webp",
 ];
 for (const img of editorialImages) {
@@ -792,5 +826,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Put AI to Work screens, ${bridgeScreenCount} Build Bigger Projects screens, ${guideEntryCount} Field Guide pages, ${hubProgramCount} Learning Hub programs, and ${editorialImages.length} editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md + ZIP bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Advanced Workflows screens, ${bridgeScreenCount} Folder Tools screens, ${guideEntryCount} Lead & Govern briefings, ${hubProgramCount} Learning Hub programs + ${hubPlaybookCount} playbooks/books/voices, and ${editorialImages.length} editorial visuals.`
 );

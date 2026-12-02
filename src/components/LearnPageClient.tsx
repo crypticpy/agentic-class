@@ -7,6 +7,7 @@ import {
   COURSE_PARTS,
   isCourseScreenDone,
   resolveCourseScreen,
+  resolveLegacyAppBuilderRedirect,
   type CourseScreenDef,
 } from "@data/course-outline";
 import { PLAYBOOK_STAGES } from "@data/portal-content";
@@ -28,7 +29,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
   const [activeScreenId, setActiveScreenId] = useState<string>(
     COURSE_PARTS[0].screens[0].id
   );
-  const [courseResetKey, setCourseResetKey] = useState(0);
+  const landingScreenIdRef = useRef<string>(COURSE_PARTS[0].screens[0].id);
   const didInitRef = useRef(false);
 
   const {
@@ -65,12 +66,26 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
 
   const totalLessons = COURSE_LESSON_TOTAL;
 
-  // Resolve URL query params (?part=, ?screen=, legacy ?path=, ?lesson=, #lesson-...)
-  // Also re-runs whenever Next.js searchParams change (e.g., clicking "The Course" in nav or breadcrumb)
   useEffect(() => {
     if (!hydrated) return;
     const params = new URLSearchParams(searchKey);
     const hash = decodeURIComponent(window.location.hash.slice(1));
+
+    // Redirect legacy /learn?part=4 or Starter App screen bookmarks to /build-an-app
+    const legacyAppScreen = resolveLegacyAppBuilderRedirect({
+      part: params.get("part"),
+      screen: params.get("screen"),
+      path: params.get("path"),
+      lesson: params.get("lesson"),
+      hash,
+    });
+    if (legacyAppScreen) {
+      router.replace(
+        `/build-an-app?screen=${encodeURIComponent(legacyAppScreen.id)}`
+      );
+      return;
+    }
+
     const hasExplicitTarget = Boolean(
       params.get("part") ||
         params.get("screen") ||
@@ -78,8 +93,6 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
         params.get("lesson") ||
         hash.startsWith("lesson-")
     );
-
-    setCourseResetKey((n) => n + 1);
 
     if (hasExplicitTarget) {
       didInitRef.current = true;
@@ -96,7 +109,6 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
       return;
     }
 
-    // Returning learner with no explicit URL params: resume their active Part's first unfinished screen
     const savedPart = COURSE_PARTS.find(
       (p) => p.legacyPathId === state.activePathId
     );
@@ -108,7 +120,9 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
         (s) =>
           !isCourseScreenDone(s, state.completedLessonIds, state.completedAppSteps)
       );
-      setActiveScreenId((firstUnfinished ?? savedPart.screens[0]).id);
+      const resumeId = (firstUnfinished ?? savedPart.screens[0]).id;
+      landingScreenIdRef.current = resumeId;
+      setActiveScreenId(resumeId);
     } else if (didInitRef.current) {
       setActiveScreenId(COURSE_PARTS[0].screens[0].id);
     }
@@ -116,7 +130,36 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated, searchKey]);
 
+  // Browser Back and Forward step between Core Course screens cleanly
+  useEffect(() => {
+    function onPopState() {
+      const params = new URLSearchParams(window.location.search);
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      if (
+        params.get("part") ||
+        params.get("screen") ||
+        params.get("path") ||
+        params.get("lesson") ||
+        hash.startsWith("lesson-")
+      ) {
+        const resolved = resolveCourseScreen({
+          part: params.get("part"),
+          screen: params.get("screen"),
+          path: params.get("path"),
+          lesson: params.get("lesson"),
+          hash,
+        });
+        setActiveScreenId(resolved.id);
+      } else {
+        setActiveScreenId(landingScreenIdRef.current);
+      }
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   function handleSelectScreen(screen: CourseScreenDef) {
+    if (screen.id === activeScreenId) return;
     setActiveScreenId(screen.id);
     const part = COURSE_PARTS.find((p) => p.id === screen.partId);
     if (part) {
@@ -127,7 +170,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
       url.searchParams.delete("path");
       url.searchParams.delete("lesson");
       url.hash = "";
-      window.history.replaceState({}, "", url.toString());
+      window.history.pushState({}, "", url.toString());
     }
   }
 
@@ -182,7 +225,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
     <SiteFrame
       breadcrumbs={[
         { label: "Home", href: "/" },
-        { label: "The Course", href: "/learn" },
+        { label: "Core Course", href: "/learn" },
         { label: activePart.shortLabel },
         { label: activeScreen.shortLabel },
       ]}
@@ -199,15 +242,14 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
     >
       {({ openTranslator }) => (
         <CoursePlayer
+          mode="course"
           paths={data.paths}
-          tracks={data.tracks}
           resources={data.resources}
           skills={data.skills}
           recipes={data.recipes}
           practiceFiles={data.practiceFiles}
           examples={data.examples}
           activeScreenId={activeScreen.id}
-          courseResetKey={courseResetKey}
           selectedTierId={state.selectedTierId}
           platform={state.platform}
           completedLessonIds={state.completedLessonIds}

@@ -77,10 +77,10 @@
           "minutes": 15,
           "leaveWith": "A clear picture of how an agent tool differs from a chat, and proof that you already know most of it.",
           "idea": [
-            "If you worked through Put AI to Work, you already know how to act as an Orchestrator, Manager, and Director inside a chat tool. Everything so far still happened inside a chat window: you gave AI a file, it returned an answer, and you carried the result somewhere else.",
+            "If you worked through Advanced Workflows, you already know how to run Project Orchestration, Standing Routines, and Multi-Model Portfolios inside a chat tool. Everything so far still happened inside a chat window: you gave AI a file, it returned an answer, and you carried the result somewhere else.",
             "An agent tool changes the room you work in. Picture pointing an agent at a project folder on your own computer: it reads your practice CSV, builds a multi-page interactive report, runs a self-check, and updates three linked files at once while asking your permission before each step. Claude Code, Codex, and Antigravity work this way. They were made for programmers, and they are now usable by anyone who can describe what they want and check the result.",
             "That makes bigger projects possible: a report page built from a data file, a small tool with several screens, or a set of documents that stay consistent with each other. It also means the AI can change and delete real files. The habits in this section exist because of that.",
-            "You already have those habits from the course and from Levels 3 to 5 of Put AI to Work. The table below shows each idea you know beside the name it goes by here.",
+            "You already have those habits from the course and from Levels 3 to 5 of Advanced Workflows. The table below shows each idea you know beside the name it goes by here.",
             "This section is for your own computer and made-up or public information. Do not install these tools on a work computer, or point them at work files, unless your IT team has said yes."
           ],
           "brief": {
@@ -97,8 +97,8 @@
             ],
             "hints": [
               "Good first projects: a one-page report from a data file, a simple tracker, a set of linked training pages.",
-              "If you have not built the starter app in Part 4, do that first. It is the gentlest version of this.",
-              "There is no hurry. Everything in Put AI to Work keeps working without these tools."
+              "If you have not built Build a Starter App, do that first. It is the gentlest version of this.",
+              "There is no hurry. Everything in Advanced Workflows keeps working without these tools."
             ]
           },
           "coachGoal": "decide whether I am ready to use an agent tool that works in a folder on my own computer",
@@ -108,7 +108,7 @@
             "steps": [
               "Confirm the computer is your own, or that IT has approved the tool.",
               "Confirm the project needs no real names, accounts or work files.",
-              "If either answer is no, stop here and stay with Put AI to Work."
+              "If either answer is no, stop here and stay with Advanced Workflows."
             ]
           },
           "departments": {
@@ -122,7 +122,7 @@
               "href": "/learn?part=1&screen=a-1-agents-explained"
             },
             {
-              "label": "Put AI to Work: Your Operating Plan",
+              "label": "Advanced Workflows: Your Operating Plan",
               "href": "/put-ai-to-work?screen=operating-plan"
             }
           ],
@@ -197,7 +197,7 @@
             "finance": "Practice folder: the sample operating budget file from the practice library.",
             "hr": "Practice folder: the sample first-week guide. Never use real staff records."
           },
-          "fallback": "Not able to install software, or not ready to pay? Stay with the starter app in Part 4, which runs in the tool you already have.",
+          "fallback": "Not able to install software, or not ready to pay? Stay with Build a Starter App, which runs in the tool you already have.",
           "buildsOn": [
             {
               "label": "Course 1.1: Your Tool Setup & Data Safety",
@@ -235,10 +235,10 @@
           "skillSlug": "project-instructions-writer",
           "leaveWith": "A one-page file the tool reads at the start of every session, so you never explain the project twice.",
           "idea": [
-            "In Put AI to Work you gave your team a memory: standing instructions kept in a project space. Agent tools have the same thing. It is a plain text file in the project folder, and the tool reads it before it does anything.",
+            "In Advanced Workflows you gave your team a memory: standing instructions kept in a project space. Agent tools have the same thing. It is a plain text file in the project folder, and the tool reads it before it does anything.",
             "The file has an odd name, AGENTS.md or CLAUDE.md, and nothing technical inside. It says what the project is, who it is for, what is in the folder, the rules, and how to check the work.",
             "The most useful lines are the specific ones. \"Never change anything in the data folder.\" \"The total must be 47.\" Leave out any rule the tool has no way to check.",
-            "Keep it to one page. When you correct the tool about the same thing a second time, add one sentence. You practiced the same habit on Put AI to Work Screen 4.4."
+            "Keep it to one page. When you correct the tool about the same thing a second time, add one sentence. You practiced the same habit on Advanced Workflows Screen 4.4."
           ],
           "worked": {
             "intro": "Riley answered five questions and got this file. It names the one file that must never change and gives four numbers the finished page has to match. Keep the answer key outside your practice folder; it is only for your own hand-check.",
@@ -284,7 +284,7 @@
           },
           "buildsOn": [
             {
-              "label": "Put AI to Work 4.2: Give the Team a Memory",
+              "label": "Advanced Workflows 4.2: Give the Team a Memory",
               "href": "/put-ai-to-work?screen=team-memory"
             },
             {
@@ -368,7 +368,7 @@
               "href": "/learn?part=3&screen=c-2-copilot-cowork"
             },
             {
-              "label": "Put AI to Work 3.2: Scope and Diagnose",
+              "label": "Advanced Workflows 3.2: Scope and Diagnose",
               "href": "/put-ai-to-work?screen=scope-diagnose"
             }
           ],
@@ -447,7 +447,7 @@
               "href": "/learn?part=3&screen=building-blocks"
             },
             {
-              "label": "Put AI to Work 2.3: Let the Tool Run the Chain",
+              "label": "Advanced Workflows 2.3: Let the Tool Run the Chain",
               "href": "/put-ai-to-work?screen=tool-runs-chain"
             }
           ],
@@ -480,7 +480,7 @@
             "Sooner or later a change will make things worse. The page that worked will stop working, or a file will be gone. This is normal, and it is the reason to have a way back before you need one.",
             "Each tool has its own undo. It takes the files back to how they were before a recent request. Try it once on purpose, on something that does not matter, so you know how it behaves.",
             "The tool's undo has limits, and they differ by tool. Some cannot undo what a command did. Some need an extra program called Git. So keep a second way back that depends on nothing: a copy of the whole folder.",
-            "When the project works, copy the folder and add a version number to the name. It takes ten seconds and it always works. Part 4 called this a Save Point."
+            "When the project works, copy the folder and add a version number to the name. It takes ten seconds and it always works. Build a Starter App called this a Save Point."
           ],
           "worked": {
             "intro": "Riley asked for a color change that also broke the month filter. This is the message Riley sent before deciding whether to undo.",
@@ -610,7 +610,7 @@
               "href": "/learn?part=3&screen=c-3-build-skill-md"
             },
             {
-              "label": "Put AI to Work 2.2: Build Your First Chain",
+              "label": "Advanced Workflows 2.2: Build Your First Chain",
               "href": "/put-ai-to-work?screen=first-chain"
             }
           ],
@@ -630,9 +630,9 @@
           ],
           "leaveWith": "One job handed to a helper that reports back, and a clear sense of when a helper is worth it.",
           "idea": [
-            "In Levels 4 and 5 of Put AI to Work, you managed a standing team and directed parallel workstreams. Agent tools do both inside one project. The main orchestrator agent can hand a job to a helper, usually called a sub-agent, which does it separately and reports back.",
+            "In Levels 4 and 5 of Advanced Workflows, you managed a standing team and directed parallel workstreams. Agent tools do both inside one project. The main orchestrator agent can hand a job to a helper, usually called a sub-agent, which does it separately and reports back.",
             "Helpers are useful for two things. One is looking: reading a large folder or checking many files, so that the main conversation stays clear. The other is a second opinion: a helper that did not write the work is in a better position to check it.",
-            "A helper knows only what it is told. It does not see your conversation. So the brief matters as much as it did on Screen 1.1 of Put AI to Work: the job, the sources, the limits and what to send back.",
+            "A helper knows only what it is told. It does not see your conversation. So the brief matters as much as it did on Screen 1.1 of Advanced Workflows: the job, the sources, the limits and what to send back.",
             "As you get comfortable, some multi-model workbenches and builders (including Antigravity, Replit, Lovable, and Copilot) even let you assign different models to different helpers, playing to each model's strengths (for example, one model to draft or code and a different model to review). Still, adding helpers does not improve the result by itself. Each one uses your plan allowance, and you still have to read what comes back. Use one when you can name its job, and skip heavy multi-agent swarms until simple two-helper routines feel easy."
           ],
           "worked": {
@@ -681,11 +681,11 @@
           "fallback": "If you cannot tell whether a helper ran, ask the tool to say when one starts and finishes. If your tool or plan has none, open a second session in the same folder and give it the same brief.",
           "buildsOn": [
             {
-              "label": "Put AI to Work 4.1: Design Your Team",
+              "label": "Advanced Workflows 4.1: Design Your Team",
               "href": "/put-ai-to-work?screen=design-team"
             },
             {
-              "label": "Put AI to Work 5.2: Running Work Side by Side",
+              "label": "Advanced Workflows 5.2: Running Work Side by Side",
               "href": "/put-ai-to-work?screen=side-by-side"
             }
           ],
@@ -751,7 +751,7 @@
           },
           "buildsOn": [
             {
-              "label": "Put AI to Work 4.3: Reviewing Instead of Doing",
+              "label": "Advanced Workflows 4.3: Reviewing Instead of Doing",
               "href": "/put-ai-to-work?screen=review-not-do"
             },
             {
@@ -821,7 +821,7 @@
             "hints": [
               "Ask a colleague or friend to open it using only the note. Watch where they get stuck.",
               "Resist adding one more feature. Write it under \"ideas for later\" instead.",
-              "Add the project to your operating plan from Put AI to Work."
+              "Add the project to your operating plan from Advanced Workflows."
             ]
           },
           "coachGoal": "finish a small project built with an agent tool and write a clear handoff note",
@@ -841,7 +841,7 @@
           },
           "buildsOn": [
             {
-              "label": "Put AI to Work: Your Operating Plan",
+              "label": "Advanced Workflows: Your Operating Plan",
               "href": "/put-ai-to-work?screen=operating-plan"
             },
             {

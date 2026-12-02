@@ -16,7 +16,7 @@ interface ProjectsStepperProps {
 
 const LEGACY_STEP_REDIRECTS: Record<string, string> = {
   start: "/learn?part=1&screen=setup-safety",
-  playbook: "/learn?part=1&screen=a-2-copilot-notebooks",
+  playbook: "/learn?part=1&screen=playbook-overview",
   blocks: "/learn?part=3&screen=building-blocks",
 };
 
@@ -37,7 +37,6 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
 
   const totalLessons = COURSE_LESSON_TOTAL;
 
-  // Redirects for legacy /projects?step=start|playbook|blocks bookmarks
   useEffect(() => {
     const requested = searchParams.get("step");
     if (requested && LEGACY_STEP_REDIRECTS[requested]) {
@@ -59,10 +58,13 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
         activeRecipe
           ? [
               { label: "Home", href: "/" },
-              { label: "Work Recipes", href: "/projects" },
+              { label: "Practical Toolkit", href: "/projects" },
               { label: activeRecipe.title },
             ]
-          : [{ label: "Home", href: "/" }, { label: "Work Recipes" }]
+          : [
+              { label: "Home", href: "/" },
+              { label: "Practical Toolkit" },
+            ]
       }
       progressState={state}
       hydrated={hydrated}
@@ -70,11 +72,11 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
     >
       {({ openTranslator }) => (
         <div>
-          {/* Sibling Switcher: Work Recipes <-> Starter Skills */}
+          {/* Sibling Switcher: Work Recipes <-> Reusable Checklists */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
               <nav
-                aria-label="Work Projects and Skills"
+                aria-label="Practical Toolkit sections"
                 className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold"
               >
                 <Link
@@ -90,13 +92,11 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
                   className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
                 >
                   <Wrench className="h-3.5 w-3.5" />
-                  <span>Starter Skills ({data.skills.length})</span>
+                  <span>Reusable Checklists ({data.skills.length})</span>
                 </Link>
               </nav>
               <span className="text-xs text-[var(--ink-muted)]">
-                4-step office workshops and copy-paste{" "}
-                <code className="font-mono text-[11px]">SKILL.md</code>{" "}
-                checklists
+                4-step office workshops paired with reusable checklists
               </span>
             </div>
           </div>
@@ -136,14 +136,14 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
                 >
                   <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
-                  <span>Browse {data.skills.length} Starter Skills</span>
+                  <span>Browse {data.skills.length} Reusable Checklists</span>
                 </Link>
                 <Link
                   href="/learn"
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-teal)] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
                 >
                   <GraduationCap className="h-4 w-4" />
-                  <span>Take the 4-Part Course</span>
+                  <span>Open Core Course</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

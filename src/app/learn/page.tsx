@@ -4,9 +4,9 @@ import { loadPortalData } from "@/lib/portalData";
 import { LearnPageClient } from "@/components/LearnPageClient";
 
 export const metadata: Metadata = {
-  title: "The 4-Part Course | Getting Started with AI at Work",
+  title: "Core Course (3 Parts) | Getting Started with AI at Work",
   description:
-    "One sequential, page-by-page course moving from setup and data safety to everyday office work, building blocks, reusable skills, and building your first real app.",
+    "A calm, self-paced 3-part core course moving from data safety and everyday foundations to real office documents, dashboards, flyers, and reusable checklists.",
 };
 
 export default function LearnPage() {

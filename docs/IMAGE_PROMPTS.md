@@ -43,8 +43,9 @@ Tick each one off as it is made, checked and saved to `public/images/`.
 | 30 | `guide-connectors.webp` | Field Guide | Connectors and MCP |
 | 31 | `guide-good-enough.webp` | Field Guide | Is It Good Enough? |
 | 32 | `guide-project-ideas.webp` | Field Guide | Projects to Try Next |
-| 33 | `guide-leading-governance.webp` | Field Guide | Leading, Sponsoring, and Governing AI Initiatives |
-| 34 | `learning-hub-hero.webp` | Learning Hub | `/resources` External Learning Hub hero |
+| 33 | `guide-leading-governance.webp` | Lead & Govern | Leading, Sponsoring, and Governing AI Initiatives |
+| 34 | `learning-hub-hero.webp` | Learning Hub | `/resources` Learning Hub hero |
+| 35 | `guide-leading-teams.webp` | Lead & Govern | Leading an AI-Ready Team |
 
 ## How to use this file
 
@@ -115,10 +116,10 @@ finished papers with a tick mark. A potted plant and a mug in one corner. Warm
 cream desk surface. No text anywhere.
 ```
 
-### 2. Five Levels of Working with AI
+### 2. Five Levels of Advanced Workflows
 - **File:** `five-levels-ladder.webp`
 - **Where it goes:** Screen 0.1 (The Five Levels), above the ladder the page draws.
-- **Alt text:** A staircase of five ascending levels of working with AI, from Level 1 The Client at the bottom to Level 5 The Director at the top.
+- **Alt text:** A staircase of five ascending levels of advanced workflows, from Level 1 Scoped Research at the bottom to Level 5 Multi-Model Portfolios at the top.
 
 ```
 A staircase of five wide steps rising from bottom left to top right. Each step
@@ -128,13 +129,13 @@ Step colors from bottom to top: deep teal, ochre gold, terracotta, soft sage tea
 deep teal.
 
 Text on the image, exactly:
-Headline: FIVE LEVELS OF WORKING WITH AI
-Subtitle: Grow your skills one level at a time. AI carries more work; you guide direction.
-Step 1: 1. THE CLIENT / Research Assignments
-Step 2: 2. THE DESIGNER / Chained Checklists
-Step 3: 3. THE ORCHESTRATOR / Specialist Phases
-Step 4: 4. THE MANAGER / Standing Agent Team
-Step 5: 5. THE DIRECTOR / Fleets & Multi-Model
+Headline: FIVE LEVELS OF ADVANCED WORKFLOWS
+Subtitle: Grow one level at a time. AI carries more steps; you set goals and check quality.
+Step 1: 1. SCOPED RESEARCH / Clear Briefs & Sources
+Step 2: 2. CHAINED WORKFLOWS / Linked Checklists & Gates
+Step 3: 3. PROJECT ORCHESTRATION / Plan, Delegate & Verify
+Step 4: 4. STANDING ROUTINES / Repeatable Weekly Systems
+Step 5: 5. MULTI-MODEL PORTFOLIOS / Specialist Roles & Models
 Bottom bar: Rule: Climb one level at a time. A human reviews everything before it leaves.
 ```
 
@@ -807,6 +808,28 @@ Box 4: 4. INTAKE CHAIN / Chains and gates
 Box 5: 5. ONE-PAGE REPORT / Plan, build, check
 Box 6: 6. TESTED WEEKLY BRIEFING / Schedule & test set
 Bottom bar: Test: Describe it in one sentence, check it by hand, and use zero real work records.
+```
+
+### 33. Leading an AI-ready team
+- **File:** `guide-leading-teams.webp`
+- **Where it goes:** Lead & Govern page "Leading an AI-Ready Team".
+- **Alt text:** Four connected cards for leading an AI-ready team: Model It Openly, Safe Experimentation, Redesign Together, and Quality Over Count.
+
+```
+Four rounded cards in a clean horizontal row across the middle (alternating deep
+teal, ochre gold, terracotta, and soft sage teal outlines), each with a simple
+flat icon at top (compass, shield, checklist board, checkmark badge), a bold
+uppercase title, and one crisp subtitle line. Gentle connecting arrows link all
+four cards together.
+
+Text on the image, exactly:
+Headline: LEADING AN AI-READY TEAM
+Subtitle: Active manager habits matter twice as much as individual tool tricks
+Card 1: 1. MODEL IT OPENLY / Share real wins & misses
+Card 2: 2. SAFE EXPERIMENTATION / Green data & clear rules
+Card 3: 3. REDESIGN TOGETHER / Brainstorm team workflows
+Card 4: 4. QUALITY OVER COUNT / Reward verified outcomes
+Bottom bar: Rule: Measure hours saved and quality gained, never raw prompt counts.
 ```
 
 ---

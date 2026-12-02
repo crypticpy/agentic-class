@@ -4,7 +4,13 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, GraduationCap } from "lucide-react";
 import type { LearningProgressState } from "@/lib/useLearningProgress";
-import { COURSE_LESSON_TOTAL, countCourseLessonsDone } from "@data/course-outline";
+import {
+  APP_BUILDER_ROUTE,
+  APP_BUILDER_SCREEN_TOTAL,
+  COURSE_LESSON_TOTAL,
+  countAppBuilderDone,
+  countCourseLessonsDone,
+} from "@data/course-outline";
 import { WORK_ROUTE, WORK_SCREEN_TOTAL, WORK_SECTION } from "@data/put-ai-to-work";
 import {
   BRIDGE_ROUTE,
@@ -19,6 +25,7 @@ import {
 } from "@data/field-guide";
 import { HeaderNav } from "./HeaderNav";
 import { BuzzwordDrawer } from "./BuzzwordDrawer";
+import { ProgressModal } from "./ProgressModal";
 
 export interface BreadcrumbItem {
   label: string;
@@ -31,7 +38,7 @@ interface SiteFrameProps {
   progressState?: LearningProgressState;
   hydrated?: boolean;
   totalLessons?: number;
-  /** The course page shows its own progress, so it hides the returning-learner bar. */
+  /** Players that render their own progress strip hide the returning-learner bar. */
   hideProgressBar?: boolean;
   printSummary?: {
     generatedOn: string;
@@ -51,6 +58,7 @@ export function SiteFrame({
   printSummary,
 }: SiteFrameProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [progressModalOpen, setProgressModalOpen] = useState(false);
   const [highlightedTerm, setHighlightedTerm] = useState<string | null>(null);
 
   function openTranslator(term?: string) {
@@ -58,79 +66,89 @@ export function SiteFrame({
     setDrawerOpen(true);
   }
 
-  const completedLessons = countCourseLessonsDone(
-    progressState?.completedLessonIds ?? []
-  );
+  const completedLessonIds = progressState?.completedLessonIds ?? [];
   const completedStages = progressState?.completedStages ?? [];
   const completedAppSteps = progressState?.completedAppSteps ?? [];
-  const stagesDone = completedStages.filter((n) => n > 0).length;
+  const recipeStepChecks = progressState?.recipeStepChecks ?? {};
+
+  const completedLessons = countCourseLessonsDone(
+    completedLessonIds,
+    completedAppSteps
+  );
+  const appBuilderDone = countAppBuilderDone(
+    completedLessonIds,
+    completedAppSteps
+  );
   const workDone = WORK_SECTION.countDone(completedAppSteps);
   const bridgeDone = BRIDGE_SECTION.countDone(completedAppSteps);
   const guideDone = GUIDE_ENTRIES.filter((entry) =>
     completedAppSteps.includes(guideProgressKey(entry.id))
   ).length;
+  const activeRecipesCount = new Set(
+    Object.entries(recipeStepChecks)
+      .filter(([, steps]) => steps.length > 0)
+      .map(([key]) => key.split(":")[0])
+  ).size;
+
   const hasSavedProgress =
     hydrated &&
     (completedLessons > 0 ||
+      appBuilderDone > 0 ||
       completedStages.length > 0 ||
-      completedAppSteps.length > 0);
+      completedAppSteps.length > 0 ||
+      activeRecipesCount > 0);
 
   const resumeTarget = (() => {
     if (completedLessons > 0 && completedLessons < totalLessons) {
-      return { href: "/learn", label: "Resume The Course" };
-    }
-    if (completedLessons >= totalLessons && workDone < WORK_SCREEN_TOTAL) {
-      return {
-        href: WORK_ROUTE,
-        label: workDone > 0 ? "Resume Put AI to Work" : "Start Put AI to Work",
-      };
+      return { href: "/learn", label: "Resume Core Course" };
     }
     if (workDone > 0 && workDone < WORK_SCREEN_TOTAL) {
-      return { href: WORK_ROUTE, label: "Resume Put AI to Work" };
+      return { href: WORK_ROUTE, label: "Resume Advanced Workflows" };
     }
-    if (workDone >= WORK_SCREEN_TOTAL && bridgeDone < BRIDGE_SCREEN_TOTAL) {
-      return {
-        href: BRIDGE_ROUTE,
-        label:
-          bridgeDone > 0
-            ? "Resume Build Bigger Projects"
-            : "Start Build Bigger Projects",
-      };
+    if (appBuilderDone > 0 && appBuilderDone < APP_BUILDER_SCREEN_TOTAL) {
+      return { href: APP_BUILDER_ROUTE, label: "Resume Build a Starter App" };
     }
     if (bridgeDone > 0 && bridgeDone < BRIDGE_SCREEN_TOTAL) {
-      return { href: BRIDGE_ROUTE, label: "Resume Build Bigger Projects" };
+      return { href: BRIDGE_ROUTE, label: "Resume Folder-Based AI Tools" };
     }
-    if (bridgeDone >= BRIDGE_SCREEN_TOTAL && guideDone < GUIDE_ENTRY_TOTAL) {
-      return {
-        href: GUIDE_ROUTE,
-        label: guideDone > 0 ? "Resume The Field Guide" : "Open The Field Guide",
-      };
+    if (activeRecipesCount > 0) {
+      return { href: "/projects", label: "Continue Work Recipes" };
     }
-    if (guideDone > 0) {
-      return { href: GUIDE_ROUTE, label: "Resume The Field Guide" };
+    if (completedLessons >= totalLessons && workDone < WORK_SCREEN_TOTAL) {
+      return { href: WORK_ROUTE, label: "Start Advanced Workflows" };
     }
-    return { href: "/learn", label: "Resume The Course" };
+    if (guideDone > 0 && guideDone < GUIDE_ENTRY_TOTAL) {
+      return { href: GUIDE_ROUTE, label: "Continue Lead & Govern" };
+    }
+    return { href: "/learn", label: "Open Core Course" };
   })();
 
   const progressSummaryParts: string[] = [];
   if (completedLessons > 0) {
     progressSummaryParts.push(
-      `${completedLessons}/${totalLessons} course lessons`
+      `${completedLessons}/${totalLessons} Core Course`
     );
   }
+  if (activeRecipesCount > 0) {
+    progressSummaryParts.push(`${activeRecipesCount} Work Recipes`);
+  }
   if (workDone > 0) {
-    progressSummaryParts.push(`${workDone}/${WORK_SCREEN_TOTAL} Put AI to Work`);
+    progressSummaryParts.push(
+      `${workDone}/${WORK_SCREEN_TOTAL} Advanced Workflows`
+    );
+  }
+  if (appBuilderDone > 0) {
+    progressSummaryParts.push(
+      `${appBuilderDone}/${APP_BUILDER_SCREEN_TOTAL} Starter App`
+    );
   }
   if (bridgeDone > 0) {
     progressSummaryParts.push(
-      `${bridgeDone}/${BRIDGE_SCREEN_TOTAL} Bigger Projects`
+      `${bridgeDone}/${BRIDGE_SCREEN_TOTAL} Folder Tools`
     );
   }
   if (guideDone > 0) {
-    progressSummaryParts.push(`${guideDone}/${GUIDE_ENTRY_TOTAL} Field Guide`);
-  }
-  if (progressSummaryParts.length === 0 && stagesDone > 0) {
-    progressSummaryParts.push(`${stagesDone}/6 playbook stages`);
+    progressSummaryParts.push(`${guideDone}/${GUIDE_ENTRY_TOTAL} Lead & Govern`);
   }
 
   return (
@@ -138,13 +156,14 @@ export function SiteFrame({
       <div className="screen-root flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
         <HeaderNav
           onOpenTranslator={openTranslator}
+          onOpenProgress={() => setProgressModalOpen(true)}
           completedLessonsCount={hydrated ? completedLessons : 0}
           totalLessonsCount={totalLessons}
         />
 
         {/* Breadcrumb Context Strip */}
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/35">
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/35 print:hidden">
             <nav
               aria-label="Breadcrumb"
               className="mx-auto flex max-w-6xl flex-wrap items-center gap-1.5 px-4 py-2 text-xs text-[var(--ink-muted)] sm:px-6"
@@ -152,8 +171,13 @@ export function SiteFrame({
               {breadcrumbs.map((crumb, idx) => {
                 const isLast = idx === breadcrumbs.length - 1;
                 return (
-                  <span key={`${crumb.label}-${idx}`} className="inline-flex items-center gap-1.5">
-                    {idx > 0 && <ChevronRight className="h-3 w-3 text-[var(--ink-muted)]" />}
+                  <span
+                    key={`${crumb.label}-${idx}`}
+                    className="inline-flex items-center gap-1.5"
+                  >
+                    {idx > 0 && (
+                      <ChevronRight className="h-3 w-3 text-[var(--ink-muted)]" />
+                    )}
                     {crumb.href && !isLast ? (
                       <Link
                         href={crumb.href}
@@ -188,35 +212,43 @@ export function SiteFrame({
                 <GraduationCap className="h-4 w-4 shrink-0" />
                 <span>
                   {progressSummaryParts.length > 0 ? (
-                    <>Your progress: {progressSummaryParts.join(" · ")}</>
+                    <>Saved progress: {progressSummaryParts.join(" · ")}</>
                   ) : (
                     <>Welcome back · Your saved progress is loaded</>
                   )}
                 </span>
               </span>
-              <Link
-                href={resumeTarget.href}
-                className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
-              >
-                <span>{resumeTarget.label}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setProgressModalOpen(true)}
+                  className="font-medium text-[var(--ink-secondary)] underline underline-offset-2 hover:text-[var(--ink-primary)]"
+                >
+                  Export / Backup
+                </button>
+                <Link
+                  href={resumeTarget.href}
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
+                >
+                  <span>{resumeTarget.label}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
         )}
 
         <main className="flex-1">{children({ openTranslator })}</main>
 
-        <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-10">
+        <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-10 print:hidden">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-6">
             <div>
               <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)]">
                 Getting Started with AI at Work
               </p>
               <p className="mt-1">
-                Plain-English AI handbook · Reusable{" "}
-                <code className="font-mono text-xs">SKILL.md</code> checklists ·
-                Works from office or home
+                Plain-English AI portal · Reusable checklists &amp; office
+                workshops · Works at the office or home
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4">
@@ -224,31 +256,7 @@ export function SiteFrame({
                 href="/learn"
                 className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
-                The Course
-              </Link>
-              <Link
-                href="/put-ai-to-work"
-                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              >
-                Put AI to Work
-              </Link>
-              <Link
-                href="/build-bigger-projects"
-                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              >
-                Bigger Projects
-              </Link>
-              <Link
-                href="/field-guide"
-                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              >
-                Field Guide
-              </Link>
-              <Link
-                href="/resources"
-                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              >
-                Learning Hub
+                Core Course
               </Link>
               <Link
                 href="/projects"
@@ -260,14 +268,44 @@ export function SiteFrame({
                 href="/skills"
                 className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
-                Starter Skills
+                Reusable Checklists
+              </Link>
+              <Link
+                href="/put-ai-to-work"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Advanced Workflows
+              </Link>
+              <Link
+                href="/build-an-app"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Starter Apps
+              </Link>
+              <Link
+                href="/build-bigger-projects"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Folder Tools
+              </Link>
+              <Link
+                href="/field-guide"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Lead &amp; Govern
+              </Link>
+              <Link
+                href="/resources"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Learning Hub
               </Link>
               <button
                 type="button"
                 onClick={() => openTranslator()}
                 className="font-semibold text-[var(--accent-teal-dark)] hover:underline"
               >
-                Buzzword Translator
+                Buzzwords
               </button>
             </div>
           </div>
@@ -278,6 +316,10 @@ export function SiteFrame({
           onClose={() => setDrawerOpen(false)}
           highlightedTerm={highlightedTerm}
         />
+        <ProgressModal
+          open={progressModalOpen}
+          onClose={() => setProgressModalOpen(false)}
+        />
       </div>
 
       {printSummary && (
@@ -287,7 +329,7 @@ export function SiteFrame({
           </h1>
           <p>
             As of {printSummary.generatedOn} · {printSummary.totalDone} of{" "}
-            {printSummary.totalLessons} guided lessons completed
+            {printSummary.totalLessons} Core Course screens completed
           </p>
           <pre
             style={{

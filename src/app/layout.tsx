@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Getting Started with AI at Work | AI Learning Portal & Starter Skills",
+  title: "Getting Started with AI at Work | Practical AI Portal",
   description:
-    "A zero-login AI at Work Learning Portal for staff, builders, and leaders: guided courses from Client to Director, 19 office workshops, governance guides, and a curated external Learning Hub.",
+    "A zero-login AI learning and enablement portal for staff, builders, and leaders: a 3-part Core Course, 19 office workshops, 41 reusable checklists, Advanced Workflows, governance briefings, and role-based playlists.",
 };
 
 export default function RootLayout({
