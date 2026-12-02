@@ -41,6 +41,7 @@ import { copyText } from "@/lib/clipboard";
 import { assetUrl } from "@/lib/assetUrl";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { LeadGovernPlaybook } from "./LeadGovernPlaybook";
+import { EditorialFigure } from "./EditorialDiagrams";
 import { SiteFrame, type BreadcrumbItem } from "./SiteFrame";
 
 type ActiveTab = "playbook" | "concepts";
@@ -520,15 +521,11 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                   ))}
                 </div>
                 {conceptEntry.image && (
-                  <figure className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-                    <Image
-                      src={assetUrl(conceptEntry.image.src)}
-                      alt={conceptEntry.image.alt}
-                      width={1376}
-                      height={768}
-                      className="h-auto w-full rounded-xl"
-                    />
-                  </figure>
+                  <EditorialFigure
+                    src={conceptEntry.image.src}
+                    alt={conceptEntry.image.alt}
+                    className="mt-5"
+                  />
                 )}
               </ConceptBlock>
 

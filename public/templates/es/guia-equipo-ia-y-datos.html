@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía de 1 Página de IA para el Equipo y Semáforo de Datos</title>
+  <style>
+    :root {
+      --bg-canvas: #faf7f2;
+      --bg-surface: #ffffff;
+      --bg-warm-tint: #f3ede2;
+      --bg-sage-tint: #ebf3f2;
+      --bg-amber-tint: #fbf3e4;
+      --ink-primary: #1f2421;
+      --ink-secondary: #434b46;
+      --ink-muted: #555d58;
+      --accent-teal: #245c5e;
+      --accent-teal-dark: #1b4749;
+      --accent-terracotta: #a6462e;
+      --accent-terracotta-dark: #873622;
+      --border-subtle: #e5ddd0;
+      --border-strong: #cfc2ad;
+      --safety-green-bg: #edf5ef;
+      --safety-green-ink: #1e4d37;
+      --safety-yellow-bg: #fdf5e4;
+      --safety-yellow-ink: #734a10;
+      --safety-red-bg: #fbeceb;
+      --safety-red-ink: #84261e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 3rem;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--bg-warm-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--accent-teal);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-print {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      background-color: var(--accent-terracotta);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      background-color: var(--accent-terracotta-dark);
+    }
+
+    .btn-print:focus-visible,
+    .fill:focus-visible {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+      box-shadow: 0 10px 28px -18px rgba(31, 36, 33, 0.16);
+    }
+
+    .doc-header {
+      border-bottom: 2px solid var(--accent-teal);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kicker {
+      margin: 0 0 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terracotta);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.7rem;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    h2 {
+      margin: 1.5rem 0 0.65rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      color: var(--accent-teal);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.25rem;
+    }
+
+    p {
+      margin: 0 0 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    .notice-box {
+      background-color: var(--bg-amber-tint);
+      border-left: 4px solid var(--accent-terracotta);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+    }
+
+    .notice-box p {
+      color: var(--ink-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .notice-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .commitment-box {
+      background-color: var(--bg-sage-tint);
+      border-left: 4px solid var(--accent-teal);
+      border-radius: 0 10px 10px 0;
+      padding: 0.95rem 1.1rem;
+      margin: 0.65rem 0 0.5rem;
+    }
+
+    .commitment-box p {
+      color: var(--ink-primary);
+      margin-bottom: 0.55rem;
+    }
+
+    .commitment-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.5rem 0 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border-subtle);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-warm-tint);
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .meta-table td:first-child {
+      width: 38%;
+      font-weight: 600;
+      background-color: #faf8f4;
+      color: var(--ink-primary);
+    }
+
+    .fill {
+      display: inline;
+      background-color: var(--bg-warm-tint);
+      color: var(--ink-primary);
+      padding: 0.05rem 0.3rem;
+      border-radius: 4px;
+      border-bottom: 1px dashed var(--border-strong);
+      font-weight: 500;
+    }
+
+    .rule-callout {
+      background-color: var(--bg-warm-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.7rem 0.95rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    .tier-green {
+      background-color: var(--safety-green-bg);
+      color: var(--safety-green-ink);
+      border: 1px solid #b9d8c2;
+    }
+
+    .tier-yellow {
+      background-color: var(--safety-yellow-bg);
+      color: var(--safety-yellow-ink);
+      border: 1px solid #ebd19a;
+    }
+
+    .tier-red {
+      background-color: var(--safety-red-bg);
+      color: var(--safety-red-ink);
+      border: 1px solid #e6b8b3;
+    }
+
+    .row-green td:first-child {
+      background-color: var(--safety-green-bg);
+    }
+
+    .row-yellow td:first-child {
+      background-color: var(--safety-yellow-bg);
+    }
+
+    .row-red td:first-child {
+      background-color: var(--safety-red-bg);
+    }
+
+    .tier-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    ol.norms {
+      margin: 0.5rem 0 0.75rem;
+      padding-left: 1.35rem;
+    }
+
+    ol.norms li {
+      margin-bottom: 0.55rem;
+      color: var(--ink-secondary);
+    }
+
+    ol.norms li strong {
+      color: var(--ink-primary);
+    }
+
+    .escalation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+    }
+
+    .escalation-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent-teal);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.88rem;
+    }
+
+    .escalation-card.urgent {
+      border-top-color: var(--accent-terracotta);
+      background-color: #fdf9f7;
+    }
+
+    .escalation-card h3 {
+      margin: 0 0 0.35rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+    }
+
+    .escalation-card p {
+      margin: 0;
+      font-size: 0.86rem;
+    }
+
+    .doc-footer {
+      margin-top: 1.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 680px) {
+      .sheet {
+        padding: 1.25rem;
+      }
+      .escalation-grid {
+        grid-template-columns: 1fr;
+      }
+      .meta-table td:first-child {
+        width: auto;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.45in;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 9.5pt;
+        line-height: 1.4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        max-width: none;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      h1 {
+        font-size: 15pt;
+      }
+      h2 {
+        font-size: 11pt;
+        margin-top: 0.85rem;
+        margin-bottom: 0.4rem;
+        break-after: avoid;
+      }
+      section,
+      tr,
+      .notice-box,
+      .commitment-box,
+      .escalation-card {
+        break-inside: avoid;
+      }
+      table {
+        font-size: 8.8pt;
+      }
+      th,
+      td {
+        padding: 0.38rem 0.5rem;
+      }
+      .fill {
+        border-bottom: 1px solid var(--border-strong);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print" role="region" aria-label="Herramientas de impresión">
+    <div class="toolbar-left">
+      <span class="pill">Guía imprimible (Español)</span>
+      <span>Puede editar los campos resaltados directamente aquí antes de imprimir o guardar como PDF.</span>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="doc-header">
+      <p class="kicker">Primeros Pasos con la IA en el Trabajo · Hoja Esencial de 1 Página</p>
+      <h1>Guía de 1 Página de IA para el Equipo y Semáforo de Datos (Verde, Amarillo, Rojo)</h1>
+    </header>
+
+    <div class="notice-box" role="note">
+      <p><strong>Cómo usar esta plantilla:</strong> Complete los campos entre corchetes en 15 minutos, revísela con su <strong>Contacto de TI / Seguridad</strong> y con <strong>RR. HH. / Asesoría Legal</strong> antes de publicarla, y compártala en una página de intranet o en una hoja impresa por ambos lados.</p>
+      <p><strong>Aviso importante:</strong> Esta guía inicial es una herramienta educativa y operativa, no asesoría legal ni laboral. Las políticas oficiales de seguridad de TI, las leyes de registros públicos (FOIA / transparencia), los convenios sindicales, las normas HIPAA, FERPA o CJIS y las ordenanzas locales sobre IA siempre tienen prioridad.</p>
+    </div>
+
+    <section aria-labelledby="sec-1">
+      <h2 id="sec-1">1. Responsables y Ciclo de Revisión</h2>
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <td>Nombre del Departamento o Equipo</td>
+            <td><span class="fill" contenteditable="true">[Nombre del Departamento]</span></td>
+          </tr>
+          <tr>
+            <td>Gerente o Responsable de la Guía</td>
+            <td><span class="fill" contenteditable="true">[Nombre, Cargo, Correo / Teams / Slack]</span></td>
+          </tr>
+          <tr>
+            <td>Contacto de TI (Seguridad o Enlace de TI)</td>
+            <td><span class="fill" contenteditable="true">[Contacto de TI: Nombre, Cargo, Correo]</span></td>
+          </tr>
+          <tr>
+            <td>Fecha de Revisión con TI y RR. HH. / Legal</td>
+            <td><span class="fill" contenteditable="true">[Fecha: AAAA-MM-DD]</span></td>
+          </tr>
+          <tr>
+            <td>Próxima Revisión Trimestral</td>
+            <td><span class="fill" contenteditable="true">[Fecha: AAAA-MM-DD (en 90 días)]</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="sec-2">
+      <h2 id="sec-2">2. Por Qué Nuestro Equipo Usa la IA (Compromiso Centrado en las Personas)</h2>
+      <div class="commitment-box">
+        <p>En <span class="fill" contenteditable="true">[Nombre del Departamento]</span>, usamos herramientas aprobadas de IA para quitarnos de encima el trabajo repetitivo de oficina, como <span class="fill" contenteditable="true">[Tarea 1: dar formato a minutas de reunión]</span> y <span class="fill" contenteditable="true">[Tarea 2: redactar borradores de avisos rutinarios]</span>. Así liberamos tiempo para lo que exige criterio humano: <span class="fill" contenteditable="true">[Prioridad 1: resolver casos de residentes o usuarios]</span> y <span class="fill" contenteditable="true">[Prioridad 2: analizar situaciones complejas]</span>.</p>
+        <p><strong>La IA ayuda con los borradores. Las personas somos dueñas de cada decisión, cada dato verificado y cada entrega final.</strong> No usamos la IA para eliminar puestos ni reemplazar personas en esta unidad. Cualquier cambio futuro en funciones o puestos sigue siempre los procesos transparentes de RR. HH. y, cuando corresponda, los acuerdos laborales o sindicales.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-3">
+      <h2 id="sec-3">3. Herramientas Aprobadas y No Aprobadas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" style="width: 34%;">Categoría</th>
+            <th scope="col">Herramientas específicas y reglas de acceso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Herramienta(s) Empresarial(es) Aprobada(s)</strong><span class="tier-sub">Con protección de datos empresariales activada</span></td>
+            <td><span class="fill" contenteditable="true">[Microsoft 365 Copilot / Google Workspace Gemini / ChatGPT Enterprise / Claude for Enterprise]</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cómo acceder o solicitar una licencia</strong></td>
+            <td><span class="fill" contenteditable="true">[Enlace al portal interno de TI o nombre del ticket de mesa de ayuda]</span></td>
+          </tr>
+          <tr>
+            <td><strong>Prohibido para datos laborales</strong></td>
+            <td>Cuentas personales o gratuitas de IA (ChatGPT, Claude o Gemini personales), extensiones de navegador no revisadas, bots no autorizados para grabar reuniones y cualquier herramienta que no aparezca en la lista aprobada arriba.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="sec-4">
+      <h2 id="sec-4">4. El Semáforo de Datos en 10 Segundos (Verde, Amarillo, Rojo)</h2>
+      <div class="rule-callout">
+        <strong>Regla rápida (Prueba del Periódico y Datos Personales):</strong> Si el texto pudiera publicarse mañana en la primera plana del periódico local sin perjudicar a nadie, sin violar la privacidad y sin exponer contraseñas ni infraestructura, es <strong>Verde</strong>. Si tiene la menor duda, deténgase y pregunte antes de pegar nada.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" style="width: 22%;">Nivel</th>
+            <th scope="col" style="width: 45%;">Qué pertenece a este nivel</th>
+            <th scope="col" style="width: 33%;">Acción permitida</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-green">
+            <td>
+              <span class="tier-badge tier-green">VERDE</span>
+              <span class="tier-sub">Público o No Sensible</span>
+            </td>
+            <td>Páginas web públicas, políticas u ordenanzas ya publicadas, plantillas en blanco, agendas de reuniones públicas, datos ficticios o anonimizados de práctica, lluvia de ideas general.</td>
+            <td><strong>Seguro en la(s) herramienta(s) aprobada(s).</strong> Aun así, verifique cada hecho, fecha y cifra antes de compartir.</td>
+          </tr>
+          <tr class="row-yellow">
+            <td>
+              <span class="tier-badge tier-yellow">AMARILLO</span>
+              <span class="tier-sub">Interno, No Sensible</span>
+            </td>
+            <td>Borradores de memorandos internos, calendarios operativos del equipo, planes de proyecto sin datos personales, propuestas de proveedores bajo confidencialidad <em>(confirmar antes que el contrato permita IA empresarial)</em>.</td>
+            <td><strong>SOLO en herramienta empresarial aprobada + consulta previa con su gerente o TI.</strong> Nunca pegar en cuentas personales o gratuitas.</td>
+          </tr>
+          <tr class="row-red">
+            <td>
+              <span class="tier-badge tier-red">ROJO</span>
+              <span class="tier-sub">Restringido o Regulado</span>
+            </td>
+            <td>Datos personales identificables (SSN, fechas de nacimiento, domicilios, teléfonos o correos personales), expedientes de RR. HH. o disciplinarios, registros médicos (HIPAA) o estudiantiles (FERPA), datos financieros, pagos o impuestos, memorandos legales protegidos, expedientes policiales activos, credenciales de ciberseguridad y planos de infraestructura crítica u operación técnica (OT/SCADA).</td>
+            <td><strong>NUNCA pegar en ninguna herramienta de IA</strong>, salvo autorización formal y por escrito de Seguridad de TI y Asesoría Legal para un sistema dedicado y gobernado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="sec-5">
+      <h2 id="sec-5">5. Cinco Normas Diarias del Equipo</h2>
+      <ol class="norms">
+        <li><strong>Revisión Humana Obligatoria:</strong> Nunca envíe, publique ni entregue texto asistido por IA que usted no haya leído por completo, verificado contra fuentes oficiales y aprobado con su propio criterio.</li>
+        <li><strong>Sin Borradores Sin Revisar:</strong> Nunca pase a un compañero una pared de texto generada por IA sin editar para que "la limpie". Respete el tiempo de su equipo.</li>
+        <li><strong>Transparencia Clara:</strong> Indique cuando la IA ayudó a preparar un borrador o resumen, y siga las reglas de su organización sobre avisos de transparencia en documentos públicos.</li>
+        <li><strong>Regla de Tiempo Recuperado:</strong> Cuando un flujo aprobado ahorre tiempo de redacción, ese tiempo recuperado se destina primero a verificar mejor el trabajo, aliviar pendientes acumulados y aprender, nunca a subir metas de producción sin previo aviso. No llevamos cuotas semanales de consultas ni tablas de competencia de uso.</li>
+        <li><strong>Aviso Temprano Sin Culpa:</strong> Si la IA inventa un dato, muestra sesgo o alguien pega por accidente información Amarilla o Roja en la herramienta equivocada, avise de inmediato a <span class="fill" contenteditable="true">[Gerente / Contacto de TI]</span> para corregirlo rápido y aprender juntos.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="sec-6">
+      <h2 id="sec-6">6. Ruta Rápida de Consulta y Escalamiento con TI</h2>
+      <div class="escalation-grid">
+        <div class="escalation-card">
+          <h3>¿Duda con el Semáforo?</h3>
+          <p>Antes de copiar y pegar nada, escriba a <span class="fill" contenteditable="true">[Enlace de IA o Gerente]</span> en <span class="fill" contenteditable="true">[Canal de Teams/Slack o Correo]</span>.</p>
+        </div>
+        <div class="escalation-card">
+          <h3>¿Nueva herramienta o flujo?</h3>
+          <p>Envíe una nota breve de 5 minutos a nuestro socio de TI: <span class="fill" contenteditable="true">[Contacto de TI, Correo]</span>.</p>
+        </div>
+        <div class="escalation-card urgent">
+          <h3>¿Pegó datos sensibles?</h3>
+          <p>Cierre la pestaña y avise hoy mismo sin culpa a <span class="fill" contenteditable="true">[Mesa de Seguridad de TI / Teléfono / Correo]</span> para proteger los datos rápido.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-footer" role="contentinfo">
+      <span>Guía de 1 Página de IA para el Equipo · Plantilla editable en español</span>
+      <span>Verificar con TI y Asesoría Legal antes de su publicación oficial</span>
+    </footer>
+  </main>
+</body>
+</html>

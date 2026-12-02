@@ -43,6 +43,8 @@ import {
 import type { SkillAsset } from "@/lib/types";
 import { copyMarkdownForDocs, copyText } from "@/lib/clipboard";
 import { assetUrl } from "@/lib/assetUrl";
+import { EditorialFigure } from "./EditorialDiagrams";
+import { ComplianceCrosswalk } from "./ComplianceCrosswalk";
 
 interface LeadGovernPlaybookProps {
   activeModuleId: string | null;
@@ -243,15 +245,11 @@ export function LeadGovernPlaybook({
             ))}
           </div>
           {activeModule.image && (
-            <figure className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
-              <Image
-                src={assetUrl(activeModule.image.src)}
-                alt={activeModule.image.alt}
-                width={1376}
-                height={768}
-                className="h-auto w-full rounded-xl"
-              />
-            </figure>
+            <EditorialFigure
+              src={activeModule.image.src}
+              alt={activeModule.image.alt}
+              className="mt-5"
+            />
           )}
         </Block>
 
@@ -280,6 +278,10 @@ export function LeadGovernPlaybook({
             ))}
           </ol>
         </Block>
+
+        {activeModule.id === "governance-lanes-and-shadow-ai" && (
+          <ComplianceCrosswalk className="mt-6" />
+        )}
 
         {/* Real-World Scenario */}
         <Block
@@ -985,6 +987,65 @@ export function LeadGovernPlaybook({
             );
           })}
         </ul>
+
+        {/* Standalone Spanish Essentials Handouts */}
+        <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta-dark)]">
+            Español · Recursos Listos para Imprimir
+          </p>
+          <h3 className="mt-0.5 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+            Spanish 1-Page Team Handouts (3 Guías Esenciales)
+          </h3>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            Standalone, idiomatic Spanish handouts ready to print in any browser
+            (.html) or customize (.md) for bilingual teams and public staff.
+          </p>
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+            {[
+              {
+                title: "Guía de IA para el Equipo y Semáforo de Datos",
+                html: "/templates/es/guia-equipo-ia-y-datos.html",
+                md: "/templates/es/guia-equipo-ia-y-datos.md",
+              },
+              {
+                title: "Matriz de Riesgo y Valor para Pilotos Seguros",
+                html: "/templates/es/matriz-riesgo-y-valor.html",
+                md: "/templates/es/matriz-riesgo-y-valor.md",
+              },
+              {
+                title: "Preguntas Difíciles sobre Riesgo y Responsabilidad",
+                html: "/templates/es/preguntas-riesgo-liderazgo-y-personal.html",
+                md: "/templates/es/preguntas-riesgo-liderazgo-y-personal.md",
+              },
+            ].map((item) => (
+              <div
+                key={item.html}
+                className="flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"
+              >
+                <p className="text-xs font-semibold leading-snug text-[var(--ink-primary)]">
+                  {item.title}
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2 text-[11px] font-semibold">
+                  <a
+                    href={assetUrl(item.html)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-2.5 py-1 text-white hover:bg-[var(--accent-teal-dark)]"
+                  >
+                    <span>Imprimir (.html)</span>
+                  </a>
+                  <a
+                    href={assetUrl(item.md)}
+                    download
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <span>Editar (.md)</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
     </div>
   );

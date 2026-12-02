@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía de Preguntas Difíciles sobre Riesgo y Responsabilidad</title>
+  <style>
+    :root {
+      --bg-canvas: #faf7f2;
+      --bg-surface: #ffffff;
+      --bg-warm-tint: #f3ede2;
+      --bg-sage-tint: #ebf3f2;
+      --bg-amber-tint: #fbf3e4;
+      --ink-primary: #1f2421;
+      --ink-secondary: #434b46;
+      --ink-muted: #555d58;
+      --accent-teal: #245c5e;
+      --accent-teal-dark: #1b4749;
+      --accent-terracotta: #a6462e;
+      --accent-terracotta-dark: #873622;
+      --border-subtle: #e5ddd0;
+      --border-strong: #cfc2ad;
+      --safety-green-bg: #edf5ef;
+      --safety-green-ink: #1e4d37;
+      --safety-yellow-bg: #fdf5e4;
+      --safety-yellow-ink: #734a10;
+      --safety-red-bg: #fbeceb;
+      --safety-red-ink: #84261e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 3rem;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 880px;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--bg-warm-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--accent-teal);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .btn-print {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      background-color: var(--accent-terracotta);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      background-color: var(--accent-terracotta-dark);
+    }
+
+    .btn-print:focus-visible,
+    .fill:focus-visible {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+
+    .sheet {
+      max-width: 880px;
+      margin: 0 auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+      box-shadow: 0 10px 28px -18px rgba(31, 36, 33, 0.16);
+    }
+
+    .doc-header {
+      border-bottom: 2px solid var(--accent-teal);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kicker {
+      margin: 0 0 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terracotta);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    h2 {
+      margin: 1.5rem 0 0.65rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      color: var(--accent-teal);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.25rem;
+    }
+
+    p {
+      margin: 0 0 0.7rem;
+      color: var(--ink-secondary);
+    }
+
+    .notice-box {
+      background-color: var(--bg-amber-tint);
+      border-left: 4px solid var(--accent-terracotta);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+    }
+
+    .notice-box p {
+      color: var(--ink-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .notice-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.5rem 0 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border-subtle);
+      padding: 0.52rem 0.68rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-warm-tint);
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .meta-table td:first-child {
+      width: 38%;
+      font-weight: 600;
+      background-color: #faf8f4;
+      color: var(--ink-primary);
+    }
+
+    .fill {
+      display: inline;
+      background-color: var(--bg-warm-tint);
+      color: var(--ink-primary);
+      padding: 0.05rem 0.3rem;
+      border-radius: 4px;
+      border-bottom: 1px dashed var(--border-strong);
+      font-weight: 500;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+    }
+
+    .rule-card {
+      background-color: var(--bg-sage-tint);
+      border: 1px solid #cadcd9;
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.87rem;
+    }
+
+    .rule-card h3 {
+      margin: 0 0 0.3rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.95rem;
+      color: var(--accent-teal-dark);
+    }
+
+    .rule-card p {
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .ada-box {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-teal);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .ada-dates {
+      margin: 0.45rem 0 0.65rem;
+      padding-left: 1.25rem;
+      color: var(--ink-primary);
+    }
+
+    .ada-dates li {
+      margin-bottom: 0.25rem;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0.55rem 0 0;
+      padding: 0;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin-bottom: 0.4rem;
+      color: var(--ink-primary);
+    }
+
+    .check-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-list input {
+      margin-top: 0.2rem;
+      accent-color: var(--accent-teal);
+      flex: 0 0 auto;
+    }
+
+    .qa-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      margin-top: 0.6rem;
+    }
+
+    .qa-item {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .qa-item h3 {
+      margin: 0 0 0.35rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      color: var(--ink-primary);
+    }
+
+    .qa-num {
+      display: inline-block;
+      background-color: var(--accent-teal);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      margin-right: 0.4rem;
+      vertical-align: 1px;
+    }
+
+    .qa-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .incident-wrap {
+      border: 2px solid var(--accent-terracotta);
+      border-radius: 12px;
+      padding: 0.95rem 1rem 0.55rem;
+      background-color: #fdfaf8;
+      margin-top: 0.6rem;
+    }
+
+    .incident-wrap h2 {
+      margin-top: 0;
+      color: var(--accent-terracotta-dark);
+      border-bottom-color: #e6c6bc;
+    }
+
+    .step-badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .step-1 {
+      background-color: var(--safety-red-bg);
+      color: var(--safety-red-ink);
+    }
+
+    .step-2 {
+      background-color: var(--safety-yellow-bg);
+      color: var(--safety-yellow-ink);
+    }
+
+    .step-3 {
+      background-color: var(--bg-sage-tint);
+      color: var(--accent-teal-dark);
+    }
+
+    .step-4 {
+      background-color: var(--safety-green-bg);
+      color: var(--safety-green-ink);
+    }
+
+    .step-window {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .doc-footer {
+      margin-top: 1.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 720px) {
+      .sheet {
+        padding: 1.25rem;
+      }
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.45in;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 9pt;
+        line-height: 1.38;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        max-width: none;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      h1 {
+        font-size: 14.5pt;
+      }
+      h2 {
+        font-size: 10.6pt;
+        margin-top: 0.8rem;
+        margin-bottom: 0.35rem;
+        break-after: avoid;
+      }
+      section,
+      tr,
+      .notice-box,
+      .rule-card,
+      .ada-box,
+      .qa-item,
+      .incident-wrap {
+        break-inside: avoid;
+      }
+      table {
+        font-size: 8.4pt;
+      }
+      th,
+      td {
+        padding: 0.35rem 0.48rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print" role="region" aria-label="Herramientas de impresión">
+    <div class="toolbar-left">
+      <span class="pill">Guía de consulta imprimible (Español)</span>
+      <span>Personalice los campos resaltados antes de su junta y guarde o imprima como PDF.</span>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="doc-header">
+      <p class="kicker">Primeros Pasos con la IA en el Trabajo · Liderazgo, RR. HH. y Personal</p>
+      <h1>Guía de Preguntas Difíciles sobre Riesgo y Responsabilidad</h1>
+    </header>
+
+    <div class="notice-box" role="note">
+      <p><strong>Propósito:</strong> Use esta guía editable para responder con claridad y calma las preguntas de directivos, RR. HH. y personal sobre seguridad laboral, errores de la IA, niveles de revisión humana, accesibilidad y fugas de datos. Personalice los campos entre corchetes en 10 minutos antes de una junta o del arranque de un piloto.</p>
+      <p><strong>Aviso importante:</strong> Esta guía apoya la preparación práctica del equipo y no constituye asesoría legal ni laboral formal. Confirme siempre con Asesoría Legal, Privacidad, TI, RR. HH. y su Coordinador ADA las normas locales de responsabilidad, retención de registros públicos, convenios sindicales y fechas vigentes de la Ley ADA Título II.</p>
+    </div>
+
+    <section aria-labelledby="sec-contacts">
+      <h2 id="sec-contacts">1. Encabezado del Departamento y Contactos Clave</h2>
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <td>Organización / Departamento</td>
+            <td><span class="fill" contenteditable="true">[Nombre del Departamento]</span></td>
+          </tr>
+          <tr>
+            <td>Responsable de la Guía y Piloto de IA</td>
+            <td><span class="fill" contenteditable="true">[Nombre, Cargo, Correo]</span></td>
+          </tr>
+          <tr>
+            <td>Contacto de TI / Privacidad para Incidentes</td>
+            <td><span class="fill" contenteditable="true">[Contacto de TI / Enlace de Mesa de Ayuda / Teléfono]</span></td>
+          </tr>
+          <tr>
+            <td>Coordinador de Accesibilidad / ADA</td>
+            <td><span class="fill" contenteditable="true">[Nombre, Correo]</span></td>
+          </tr>
+          <tr>
+            <td>Herramienta(s) de IA Aprobada(s)</td>
+            <td><span class="fill" contenteditable="true">[Microsoft 365 Copilot con cuenta laboral]</span></td>
+          </tr>
+          <tr>
+            <td>Fecha de Vigencia / Próxima Revisión</td>
+            <td><span class="fill" contenteditable="true">[Fecha: AAAA-MM-DD]</span> / <span class="fill" contenteditable="true">[Fecha: AAAA-MM-DD (en 90 días)]</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="sec-rules">
+      <h2 id="sec-rules">2. Tres Reglas Básicas en Español Claro</h2>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h3>1. "Sin Escudo del Robot"</h3>
+          <p>Una persona responde por cada palabra publicada y cada decisión. La IA redacta y resume; una persona verifica hechos, citas y accesibilidad.</p>
+        </div>
+        <div class="rule-card">
+          <h3>2. Solo Herramientas Aprobadas</h3>
+          <p>Nunca pegue registros de residentes, clientes, RR. HH., finanzas, salud ni operaciones restringidas en cuentas personales o gratuitas de IA.</p>
+        </div>
+        <div class="rule-card">
+          <h3>3. Aviso Temprano Sin Culpa</h3>
+          <p>Reportar un error de la IA o un pegado accidental en los primeros 15 minutos protege a nuestra comunidad y permite a TI resolverlo rápido.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-tiers">
+      <h2 id="sec-tiers">3. Niveles de Revisión y Aprobación Humana</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" style="width: 22%;">Nivel de riesgo</th>
+            <th scope="col" style="width: 24%;">Ejemplos cotidianos</th>
+            <th scope="col" style="width: 31%;">Revisión humana obligatoria</th>
+            <th scope="col" style="width: 23%;">Aprobación y registro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nivel 1: Borradores Internos</strong></td>
+            <td>Minutas internas, lluvia de ideas, esquemas de uso interno</td>
+            <td>Quien redacta revisa exactitud básica, contexto faltante y cero fuga de datos restringidos</td>
+            <td>El autor responde; no requiere bitácora formal</td>
+          </tr>
+          <tr>
+            <td><strong>Nivel 2: Comunicaciones Externas y Materiales Públicos</strong></td>
+            <td>Volantes, boletines, páginas web, preguntas frecuentes, presentaciones y PDFs públicos</td>
+            <td>Verificar cada fecha, tarifa, enlace y dato contra fuentes oficiales + aprobar el <strong>Control WCAG 2.1 AA</strong></td>
+            <td>Visto bueno de un compañero designado o supervisor antes de publicar</td>
+          </tr>
+          <tr>
+            <td><strong>Nivel 3: Decisiones de Alto Impacto y Orientación Regulada</strong></td>
+            <td>Elegibilidad de beneficios, permisos, evaluaciones de RR. HH., avisos legales o cálculos financieros</td>
+            <td>Verificación independiente contra expedientes oficiales; la IA solo organiza o prepara borrador, nunca decide sola</td>
+            <td>Aprobación firmada del responsable de la decisión + anotar correcciones en el registro</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="sec-ada">
+      <h2 id="sec-ada">4. Verificación Rápida de Accesibilidad (ADA Título II y WCAG 2.1 Nivel AA, 60 Segundos)</h2>
+      <div class="ada-box">
+        <p style="color: var(--ink-primary); margin-bottom: 0.35rem;">Bajo la norma federal del Departamento de Justicia (DOJ) para la Ley ADA Título II, los sitios web, aplicaciones móviles y documentos digitales públicos (incluidos volantes y PDFs) deben cumplir <strong>WCAG 2.1 Nivel AA</strong>. Según la <strong>Regla Final Interina del DOJ del 20 de abril de 2026 (91 FR 20902)</strong>, las fechas se ampliaron un año:</p>
+        <ul class="ada-dates">
+          <li><strong>26 de abril de 2027:</strong> Entidades públicas que atienden a <strong>50,000 o más habitantes</strong> (y la mayoría de las universidades públicas).</li>
+          <li><strong>26 de abril de 2028:</strong> Entidades públicas que atienden a <strong>menos de 50,000 habitantes</strong> y todos los <strong>distritos especiales</strong>.</li>
+        </ul>
+        <p style="font-size: 0.85rem; margin-bottom: 0.45rem;"><em>Confirme siempre las fechas vigentes y normas estatales o locales con Asesoría Legal y su Coordinador ADA.</em></p>
+        <ul class="check-list">
+          <li><input type="checkbox" id="a1" /><label for="a1"><strong>Texto real y seleccionable:</strong> No publique un cartel como imagen plana (PNG o JPG) con texto incrustado por IA; ofrezca texto seleccionable o versión HTML / PDF etiquetado.</label></li>
+          <li><input type="checkbox" id="a2" /><label for="a2"><strong>Texto alternativo (alt text):</strong> Cada imagen informativa, gráfica o ícono tiene descripción clara (y lo decorativo se marca como decorativo).</label></li>
+          <li><input type="checkbox" id="a3" /><label for="a3"><strong>Contraste suficiente:</strong> El texto normal alcanza al menos <strong>4.5:1</strong> y el texto grande al menos <strong>3:1</strong>.</label></li>
+          <li><input type="checkbox" id="a4" /><label for="a4"><strong>Encabezados y orden de lectura reales:</strong> Word, Docs o PDF usan estilos <code>H1</code>/<code>H2</code>, encabezados de tabla y orden lógico para lectores de pantalla.</label></li>
+          <li><input type="checkbox" id="a5" /><label for="a5"><strong>Comprobador de accesibilidad ejecutado:</strong> Cero errores sin resolver en Microsoft Word, Adobe Acrobat o su gestor web.</label></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-qa">
+      <h2 id="sec-qa">5. Ocho Preguntas Difíciles de Liderazgo, RR. HH. y Personal</h2>
+      <div class="qa-list">
+        <article class="qa-item">
+          <h3><span class="qa-num">P1</span>"¿Estamos adoptando la IA para recortar puestos o duplicar la carga de trabajo?"</h3>
+          <p><strong>Respuesta clara:</strong> No. Usamos la IA para quitar fricción en tareas repetitivas de redacción y formato, de modo que el equipo dedique más tiempo al criterio profesional, al alivio de pendientes y al trato directo con la gente. El tiempo que se ahorra se queda en el equipo para trabajar con más calidad y atender la demanda existente, involucrando desde el principio al personal y a RR. HH. ante cualquier cambio de flujo.</p>
+        </article>
+
+        <article class="qa-item">
+          <h3><span class="qa-num">P2</span>"¿Qué pasa si la IA comete un error en un aviso o documento? ¿Quién responde: el proveedor, el empleado o la organización?"</h3>
+          <p><strong>Respuesta clara:</strong> La organización responde, y la persona que revisó y envió el documento es responsable de su exactitud, igual que con cualquier otro documento oficial. No podemos escudarnos en una herramienta ni trasladar la responsabilidad al proveedor de software. Por eso todo material externo requiere revisión humana contra fuentes oficiales antes de salir.</p>
+        </article>
+
+        <article class="qa-item">
+          <h3><span class="qa-num">P3</span>"¿No basta con poner una nota que diga 'Generado con IA, puede contener errores' para cubrirnos?"</h3>
+          <p><strong>Respuesta clara:</strong> No. Un aviso de transparencia sirve para explicar cómo trabajamos, pero nunca excusa dar información equivocada ni publicar un volante inaccesible. La comunidad espera orientación confiable de nuestra parte, diga "beta" o no. Nuestra protección real es la verificación humana y la revisión de accesibilidad, no una advertencia al pie.</p>
+        </article>
+
+        <article class="qa-item">
+          <h3><span class="qa-num">P4</span>"¿Qué hago si pego por accidente el nombre de un residente, una nota de RR. HH. o una hoja privada en una herramienta gratuita de IA?"</h3>
+          <p><strong>Respuesta clara:</strong> Deténgase de inmediato, cierre la pestaña, no vuelva a pegar los datos en otra IA para intentar arreglarlo y envíe el mismo día una nota breve a <span class="fill" contenteditable="true">[Contacto de TI]</span> y a su supervisor. Nadie recibirá regaños ni vergüenza por reportar a tiempo un error honesto. Avisar pronto permite a TI evaluar la retención de datos, pedir su eliminación cuando sea posible y ajustar el proceso de forma segura.</p>
+        </article>
+
+        <article class="qa-item">
+          <h3><span class="qa-num">P5</span>"¿Una política de reporte sin culpa no hará que la gente se descuide o baje el estándar de calidad?"</h3>
+          <p><strong>Respuesta clara:</strong> Al contrario. Reportar sin culpa no significa ignorar las reglas; significa no castigar a quien levanta la mano rápido cuando la IA falla o ocurre un descuido. Cuando hay miedo a hablar, los errores pequeños se esconden hasta que los descubre un residente o una auditoría. Cuando existe confianza para avisar pronto, el equipo detecta fallos antes y revisa con más cuidado.</p>
+        </article>
+
+        <article class="qa-item">
+          <h3><span class="qa-num">P6</span>"¿Por qué los materiales hechos con IA crean riesgo de accesibilidad (WCAG 2.1 AA) si nuestro sitio web ya cumple las normas?"</h3>
+          <p><strong>Respuesta clara:</strong> Porque la IA facilita crear volantes, infografías, presentaciones y PDFs sueltos que pasan por fuera de la plantilla del sitio web. Los generadores de imágenes dejan el texto atrapado dentro de una foto que los lectores de pantalla no pueden leer, y muchos PDFs generados salen sin etiquetas ni orden de lectura. Por eso aplicamos la verificación de 60 segundos de WCAG 2.1 AA antes de publicar.</p>
+        </article>
+
+        <article class="qa-item">
+          <h3><span class="qa-num">P7</span>"¿Cómo sé cuánta revisión humana necesita una tarea y cuándo conviene no usar la IA en absoluto?"</h3>
+          <p><strong>Respuesta clara:</strong> Use nuestra matriz de tres niveles: revisión rápida del autor en borradores internos (Nivel 1), verificación completa con fuentes y accesibilidad más visto bueno de un par o supervisor en materiales públicos (Nivel 2), y verificación independiente más decisión humana firmada en casos de alto impacto (Nivel 3). Omita la IA por completo si la tarea involucra datos Rojos sin herramienta aprobada, si revisar toma más tiempo que escribirlo usted mismo, si un caso sensible exige trato humano directo o si una política o convenio laboral restringe su uso.</p>
+        </article>
+
+        <article class="qa-item">
+          <h3><span class="qa-num">P8</span>"¿Qué hago si la IA da una sugerencia equivocada en un caso importante, y mis consultas cuentan como registros públicos?"</h3>
+          <p><strong>Respuesta clara:</strong> Confíe siempre en los expedientes verificados y en su criterio profesional, rechace o corrija la sugerencia de la IA y anote una línea en el registro de correcciones del equipo para dejar respaldo y mejorar el proceso. En cuanto a registros públicos, en el sector público y áreas reguladas las consultas y borradores de trabajo oficial pueden considerarse registros institucionales según las normas locales: siga <span class="fill" contenteditable="true">[Enlace a la Política de Retención de Registros]</span> y confirme dudas con Secretaría, Archivo o Asesoría Legal.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="incident-wrap" aria-labelledby="sec-incident">
+      <h2 id="sec-incident">6. Tarjeta de Respuesta en 4 Pasos Sin Culpa ante Errores de IA o Fuga de Datos</h2>
+      <p style="font-size: 0.86rem;"><em>Publique esta tarjeta en el canal del equipo o en la intranet. Alineada con NIST AI RMF y la GovAI Coalition.</em></p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" style="width: 22%;">Paso y plazo</th>
+            <th scope="col" style="width: 54%;">Qué hacer de inmediato</th>
+            <th scope="col" style="width: 24%;">Contacto / Responsable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="step-badge step-1">1. Contener</span>
+              <span class="step-window">Primeros 15 minutos</span>
+            </td>
+            <td>Frene el alcance del error. Retire el volante, correo o página con el fallo; pause el flujo o apague el asistente; guarde captura exacta de la instrucción y respuesta. <strong>Si pegó datos privados en una herramienta no aprobada:</strong> cierre la pestaña de inmediato y <strong>NO</strong> vuelva a pegar los datos en otra IA para intentar corregirlo.</td>
+            <td><span class="fill" contenteditable="true">[Empleado + Supervisor Inmediato]</span></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="step-badge step-2">2. Reportar</span>
+              <span class="step-window">El mismo día, sin culpa</span>
+            </td>
+            <td>Envíe una nota breve y objetiva a su supervisor y a TI / Privacidad con cuatro datos: (1) herramienta usada, (2) datos o contenido involucrados, (3) quién los vio y (4) cuándo ocurrió. Reportar pronto está protegido; ocultar una fuga convierte un ajuste de 10 minutos en un incidente público.</td>
+            <td><span class="fill" contenteditable="true">[Contacto de TI / Privacidad y Enlace de Ticket]</span></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="step-badge step-3">3. Corregir y Verificar</span>
+              <span class="step-window">Antes de republicar</span>
+            </td>
+            <td>Envíe una aclaración directa a quien recibió información incorrecta. Verifique la nueva versión contra fuentes oficiales y pase el control WCAG 2.1 AA. En flujos de Nivel 3, anote toda sugerencia de IA rechazada o corregida en el registro de control.</td>
+            <td><span class="fill" contenteditable="true">[Líder de Área / Comunicación]</span></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="step-badge step-4">4. Actualizar Lista</span>
+              <span class="step-window">En menos de 1 semana</span>
+            </td>
+            <td>Haga una revisión de 15 minutos sin buscar culpables, enfocada en el <strong>proceso</strong> y no en la persona. Agregue una regla preventiva a su lista reutilizable (<code>SKILL.md</code>), guía de equipo o permisos de herramienta para evitar que se repita.</td>
+            <td><span class="fill" contenteditable="true">[Responsable del Piloto / Líder de Equipo]</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="sec-log">
+      <h2 id="sec-log">7. Registro Breve de Correcciones Humanas (Solo para Flujos de Nivel 3)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Flujo / Herramienta</th>
+            <th scope="col">Sugerencia de la IA</th>
+            <th scope="col">Decisión humana final</th>
+            <th scope="col">Motivo y fuente verificada</th>
+            <th scope="col">Iniciales</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="fill" contenteditable="true">[AAAA-MM-DD]</span></td>
+            <td><span class="fill" contenteditable="true">[Revisión de permisos]</span></td>
+            <td><span class="fill" contenteditable="true">[Marcó como exento]</span></td>
+            <td><span class="fill" contenteditable="true">[Enviado a revisión completa]</span></td>
+            <td><span class="fill" contenteditable="true">[Código local Sec. 4.2 exige revisión]</span></td>
+            <td><span class="fill" contenteditable="true">[AB]</span></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="doc-footer" role="contentinfo">
+      <span>Guía de Preguntas Difíciles sobre Riesgo y Responsabilidad · Plantilla editable en español</span>
+      <span>Verificar con Asesoría Legal, TI, RR. HH. y Coordinación ADA</span>
+    </footer>
+  </main>
+</body>
+</html>

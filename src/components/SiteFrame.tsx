@@ -7,6 +7,7 @@ import {
   Building2,
   ChevronRight,
   ExternalLink,
+  Globe,
   GraduationCap,
 } from "lucide-react";
 import { ORG_PROFILE } from "@/lib/orgProfile";
@@ -475,6 +476,30 @@ export function SiteFrame({
                 Buzzwords
               </button>
             </div>
+          </div>
+          <div className="mx-auto mt-6 max-w-6xl border-t border-[var(--border-subtle)]/70 px-4 pt-4 sm:px-6">
+            <p className="flex items-start gap-2 text-[11px] leading-relaxed text-[var(--ink-muted)] sm:items-center">
+              <Globe
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-teal)] sm:mt-0"
+                aria-hidden="true"
+              />
+              <span>
+                <strong className="font-semibold text-[var(--ink-secondary)]">
+                  Reading in another language?
+                </strong>{" "}
+                Use your browser&apos;s built-in Translate button (Chrome, Edge,
+                or Safari). Core pages and framework diagrams are written in
+                plain language for clean translation, and Spanish 1-page team
+                handouts are available in{" "}
+                <Link
+                  href="/field-guide"
+                  className="font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-2 hover:decoration-[var(--accent-teal)]"
+                >
+                  Lead &amp; Govern
+                </Link>
+                .
+              </span>
+            </p>
           </div>
         </footer>
 

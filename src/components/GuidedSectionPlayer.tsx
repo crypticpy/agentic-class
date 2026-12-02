@@ -34,6 +34,7 @@ import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
 import { PlatformHelp } from "./PlatformHelp";
 import { AgentToolHelp } from "./AgentToolHelp";
+import { EditorialFigure } from "./EditorialDiagrams";
 import { ExamplePanel, PracticeFileLinks } from "./learning-extras";
 
 interface GuidedSectionPlayerProps {
@@ -361,18 +362,11 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
               {screen.images && screen.images.length > 0 && (
                 <div className="mt-5 space-y-4">
                   {screen.images.map((img) => (
-                    <figure
+                    <EditorialFigure
                       key={img.src}
-                      className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2"
-                    >
-                      <Image
-                        src={assetUrl(img.src)}
-                        alt={img.alt}
-                        width={1376}
-                        height={768}
-                        className="h-auto w-full rounded-xl"
-                      />
-                    </figure>
+                      src={img.src}
+                      alt={img.alt}
+                    />
                   ))}
                 </div>
               )}

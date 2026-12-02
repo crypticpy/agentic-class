@@ -144,6 +144,91 @@ const LEVEL_META: Record<
   },
 };
 
+type SectorPresetId =
+  | "default"
+  | "business"
+  | "nonprofit"
+  | "education"
+  | "healthcare";
+
+const SECTOR_PRESETS: { id: SectorPresetId; label: string }[] = [
+  { id: "default", label: "Cedar Hollow (Practice Files)" },
+  { id: "business", label: "Private Business" },
+  { id: "nonprofit", label: "Nonprofit" },
+  { id: "education", label: "Education" },
+  { id: "healthcare", label: "Healthcare Admin" },
+];
+
+function getSectorAdaptationPrefix(preset: SectorPresetId): string {
+  if (preset === "default") return "";
+  const match = SECTOR_PRESETS.find((item) => item.id === preset);
+  if (!match) return "";
+  return `Context adaptation: Apply this workflow to my ${match.label} team instead of Cedar Hollow Parks & Recreation, keeping all safety rules, verification checks, and output structure intact.\n\n`;
+}
+
+function adaptPromptForSector(text: string, preset: SectorPresetId): string {
+  const prefix = getSectorAdaptationPrefix(preset);
+  return prefix ? `${prefix}${text}` : text;
+}
+
+function SectorPresetSwitcher({
+  sectorPreset,
+  onSelectSector,
+}: {
+  sectorPreset: SectorPresetId;
+  onSelectSector: (preset: SectorPresetId) => void;
+}) {
+  const activePreset = SECTOR_PRESETS.find((item) => item.id === sectorPreset);
+  return (
+    <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+          <Briefcase
+            className="h-3.5 w-3.5 text-[var(--accent-teal)]"
+            aria-hidden="true"
+          />
+          <span>Adapt prompt to my sector</span>
+        </p>
+        {sectorPreset !== "default" && activePreset && (
+          <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
+            Adapted for {activePreset.label}
+          </span>
+        )}
+      </div>
+
+      <div
+        role="group"
+        aria-label="Adapt copied prompt to your sector"
+        className="mt-2 flex flex-wrap gap-1.5"
+      >
+        {SECTOR_PRESETS.map((preset) => {
+          const active = sectorPreset === preset.id;
+          return (
+            <button
+              key={preset.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onSelectSector(preset.id)}
+              className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                active
+                  ? "bg-[var(--accent-teal)] text-white"
+                  : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              {preset.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <p className="mt-2 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+        Practice files use Cedar Hollow sample data; switching sector adapts the
+        copied prompt for your own non-sensitive work.
+      </p>
+    </div>
+  );
+}
+
 export function WorkRecipes({
   categories,
   recipes,
@@ -179,6 +264,7 @@ export function WorkRecipes({
   const [walkthroughStepIdx, setWalkthroughStepIdx] = useState<number>(0);
   const [showStoryReminder, setShowStoryReminder] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [sectorPreset, setSectorPreset] = useState<SectorPresetId>("default");
   const [selfCheckAnswers, setSelfCheckAnswers] = useState<
     Record<string, Record<number, number>>
   >({});
@@ -276,7 +362,7 @@ export function WorkRecipes({
 
   async function copySkill(key: string, skill?: SkillAsset) {
     if (!skill) return;
-    await copyRaw(key, skill.copyPromptText);
+    await copyRaw(key, adaptPromptForSector(skill.copyPromptText, sectorPreset));
   }
 
   const searchParams = useSearchParams();
@@ -700,15 +786,43 @@ export function WorkRecipes({
                 )}
 
               {currentStep.showSkillPrompt &&
+                (recipe.annotatedPrompt || matchingSkill) && (
+                  <SectorPresetSwitcher
+                    sectorPreset={sectorPreset}
+                    onSelectSector={setSectorPreset}
+                  />
+                )}
+
+              {currentStep.showSkillPrompt &&
                 (recipe.annotatedPrompt ? (
                   <AnnotatedPromptXRay
-                    annotatedPrompt={recipe.annotatedPrompt}
-                    matchingSkill={matchingSkill}
+                    annotatedPrompt={
+                      sectorPreset === "default"
+                        ? recipe.annotatedPrompt
+                        : {
+                            ...recipe.annotatedPrompt,
+                            starterPrompt: adaptPromptForSector(
+                              recipe.annotatedPrompt.starterPrompt,
+                              sectorPreset
+                            ),
+                          }
+                    }
+                    matchingSkill={
+                      matchingSkill && sectorPreset !== "default"
+                        ? {
+                            ...matchingSkill,
+                            copyPromptText: adaptPromptForSector(
+                              matchingSkill.copyPromptText,
+                              sectorPreset
+                            ),
+                          }
+                        : matchingSkill
+                    }
                     onOpenTranslator={onOpenTranslator}
                   />
                 ) : (
                   matchingSkill && (
-                    <div className="mt-6 rounded-2xl border border-[var(--accent-terracotta)]/35 bg-[var(--bg-canvas)] p-5">
+                    <div className="mt-4 rounded-2xl border border-[var(--accent-terracotta)]/35 bg-[var(--bg-canvas)] p-5">
                       <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
                         Your ready-to-paste prompt ({matchingSkill.plainTitle})
                       </p>
@@ -757,8 +871,15 @@ export function WorkRecipes({
                   )
                 ))}
 
+              {!currentStep.showSkillPrompt && currentStep.copyPrompt && (
+                <SectorPresetSwitcher
+                  sectorPreset={sectorPreset}
+                  onSelectSector={setSectorPreset}
+                />
+              )}
+
               {currentStep.copyPrompt && (
-                <div className="mt-6 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-canvas)] p-4">
+                <div className="mt-4 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-canvas)] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
                       {currentStep.copyPromptLabel ?? "Copyable follow-up prompt"}
@@ -768,7 +889,10 @@ export function WorkRecipes({
                       onClick={() =>
                         copyRaw(
                           `step-prompt-${recipe.id}-${currentStep.stepNumber}`,
-                          currentStep.copyPrompt ?? ""
+                          adaptPromptForSector(
+                            currentStep.copyPrompt ?? "",
+                            sectorPreset
+                          )
                         )
                       }
                       className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
@@ -792,9 +916,14 @@ export function WorkRecipes({
                       )}
                     </button>
                   </div>
-                  <p className="mt-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-relaxed text-[var(--ink-primary)]">
-                    {currentStep.copyPrompt}
-                  </p>
+                  <div className="mt-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-relaxed text-[var(--ink-primary)]">
+                    {sectorPreset !== "default" && (
+                      <p className="mb-2 border-b border-[var(--border-subtle)] pb-2 font-medium text-[var(--accent-teal-dark)]">
+                        {getSectorAdaptationPrefix(sectorPreset).trim()}
+                      </p>
+                    )}
+                    <p>{currentStep.copyPrompt}</p>
+                  </div>
                 </div>
               )}
 
