@@ -4,10 +4,17 @@ export type LearningHubTrackId =
   | "foundations"
   | "personal-agents"
   | "strategy-governance"
+  | "process-data"
   | "it-leadership";
 
 export type LearningHubRoleId = "staff" | "manager" | "executive" | "builder";
 export type LearningHubCostTier = "free" | "freemium" | "paid";
+export type LearningHubDeliveryBadge =
+  | "Direct University"
+  | "First-Party Lab"
+  | "Open Ecosystem"
+  | "Standards Body"
+  | "This Portal";
 
 export interface LearningHubRoleDef {
   id: LearningHubRoleId;
@@ -36,6 +43,7 @@ export interface LearningHubProgram {
   title: string;
   provider: string;
   kind: string;
+  deliveryBadge?: LearningHubDeliveryBadge;
   level: string;
   cost: string;
   costTier: LearningHubCostTier;
@@ -127,6 +135,10 @@ export interface LearningHubFieldNote {
 export interface LearningHubData {
   checkedOn: string;
   portfolioVsCert: {
+    heading: string;
+    body: string;
+  };
+  vettingNote?: {
     heading: string;
     body: string;
   };

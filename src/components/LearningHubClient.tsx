@@ -50,6 +50,7 @@ const VALID_TRACKS: LearningHubTrackId[] = [
   "foundations",
   "personal-agents",
   "strategy-governance",
+  "process-data",
   "it-leadership",
 ];
 
@@ -102,7 +103,7 @@ function costBadge(tier: LearningHubCostTier) {
   if (tier === "freemium") {
     return (
       <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
-        Free Path · Paid Exam
+        Free Preview / Audit
       </span>
     );
   }
@@ -596,6 +597,16 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                     <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {LEARNING_HUB.portfolioVsCert.body}
                     </p>
+                    {LEARNING_HUB.vettingNote && (
+                      <details className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+                        <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
+                          {LEARNING_HUB.vettingNote.heading}
+                        </summary>
+                        <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                          {LEARNING_HUB.vettingNote.body}
+                        </p>
+                      </details>
+                    )}
                   </div>
                 </div>
               </div>
@@ -615,7 +626,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                       : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)]"
                   }`}
                 >
-                  All 4 Tracks
+                  All {LEARNING_HUB.tracks.length} Tracks
                 </button>
                 {LEARNING_HUB.tracks.map((track) => (
                   <button
@@ -690,9 +701,24 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                           >
                             <div>
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="rounded-full bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)]">
-                                  {item.kind}
-                                </span>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="rounded-full bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)]">
+                                    {item.kind}
+                                  </span>
+                                  {item.deliveryBadge && (
+                                    <span
+                                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                                        item.deliveryBadge === "Direct University"
+                                          ? "bg-[var(--bg-amber-tint)] text-[var(--ink-primary)]"
+                                          : item.deliveryBadge === "Open Ecosystem"
+                                            ? "bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
+                                            : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-muted)]"
+                                      }`}
+                                    >
+                                      {item.deliveryBadge}
+                                    </span>
+                                  )}
+                                </div>
                                 {costBadge(item.costTier)}
                               </div>
 

@@ -811,12 +811,22 @@ let hubPlaybookCount = 0;
 if (!hubJson.portfolioVsCert?.heading || !hubJson.portfolioVsCert?.body) {
   errors.push("Learning Hub: missing portfolioVsCert framing note");
 }
+if (!hubJson.vettingNote?.heading || !hubJson.vettingNote?.body) {
+  errors.push("Learning Hub: missing vettingNote framing note");
+}
 if (!Array.isArray(hubJson.rolePlaylists) || hubJson.rolePlaylists.length < 4) {
   errors.push("Learning Hub: expected 4 rolePlaylists");
 }
-if (!Array.isArray(hubJson.tracks) || hubJson.tracks.length < 4) {
-  errors.push("Learning Hub: expected at least 4 tracks");
+if (!Array.isArray(hubJson.tracks) || hubJson.tracks.length < 5) {
+  errors.push("Learning Hub: expected at least 5 tracks");
 } else {
+  const allowedBadges = new Set([
+    "Direct University",
+    "First-Party Lab",
+    "Open Ecosystem",
+    "Standards Body",
+    "This Portal",
+  ]);
   for (const track of hubJson.tracks) {
     if (!track.id || !track.label || !track.summary || !(track.items?.length >= 2)) {
       errors.push(`Learning Hub: track ${track.id ?? "?"} is incomplete`);
@@ -826,6 +836,9 @@ if (!Array.isArray(hubJson.tracks) || hubJson.tracks.length < 4) {
       hubProgramCount += 1;
       if (!item.title || !item.provider || !item.kind || !item.bestFor || !item.costTier || typeof item.verified !== "boolean") {
         errors.push(`Learning Hub (${track.id}): item ${item.title ?? "?"} is incomplete`);
+      }
+      if (!item.deliveryBadge || !allowedBadges.has(item.deliveryBadge)) {
+        errors.push(`Learning Hub (${track.id}): item ${item.title ?? "?"} missing valid deliveryBadge`);
       }
       if (!item.internalHref && !/^https:\/\//.test(item.url ?? "")) {
         errors.push(`Learning Hub (${track.id}): item ${item.title} needs an https:// URL`);

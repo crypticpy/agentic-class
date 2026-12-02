@@ -4,6 +4,10 @@
     "heading": "An honest note before picking a certification",
     "body": "If your main goal is hands-on capability, a small portfolio of two or three verified workflows, checklists, or prototypes you built and tested yourself usually teaches (and proves) more than a weekend certificate. Recognized certifications still carry real value when you are leading IT governance, evaluating vendors, advising leadership, or requesting formal career-development funding."
   },
+  "vettingNote": {
+    "heading": "How we vet courses: Direct university faculty and first-party labs only",
+    "body": "Every course here is taught directly by university faculty (via campus programs, open courseware, or Coursera and edX university catalogs) or by official first-party AI labs and standards bodies. We intentionally leave out white-labeled third-party bootcamp operators (such as Emeritus, Great Learning, or Simplilearn), even when they license a university brand. Note that Coursera replaced full free auditing with Module 1 Free Preview in August 2025, so Coursera-hosted university courses are labeled Free Preview / Paid Cert, while 100% open courses (such as Harvard CS50, Python for Everybody, Hugging Face, Claude Academy, OpenAI Academy, and Google Skills) are labeled Free."
+  },
   "roles": [
     {
       "id": "staff",
@@ -61,11 +65,11 @@
         },
         {
           "step": 4,
-          "title": "How I AI with Claire Vo",
-          "provider": "Weekly Practitioner Show",
+          "title": "Beginner: Introduction to Generative AI Learning Path",
+          "provider": "Google Cloud / Google Skills",
           "costTier": "free",
-          "why": "Watch 20-minute screen-shares of everyday knowledge workers building real workflows.",
-          "href": "https://www.youtube.com/@howiaipodcast/videos",
+          "why": "Fast, 100% free plain-English micro-courses and official Google Cloud Skill Badges in 1 to 2 hours.",
+          "href": "https://www.skills.google/paths/118",
           "internal": false
         },
         {
@@ -79,11 +83,11 @@
         },
         {
           "step": 6,
-          "title": "Microsoft AB-730 (AI Business Professional)",
-          "provider": "Microsoft Learn",
+          "title": "Prompt Engineering for ChatGPT (or Elements of AI)",
+          "provider": "Vanderbilt University / University of Helsinki",
           "costTier": "freemium",
-          "why": "Free study path (optional ~$99 exam) for M365 Copilot workplace fluency.",
-          "href": "https://learn.microsoft.com/en-us/credentials/certifications/ai-business-professional",
+          "why": "Build durable, tool-neutral prompting patterns with Dr. Jules White (or take Elements of AI for free).",
+          "href": "https://www.coursera.org/learn/prompt-engineering",
           "internal": false
         }
       ]
@@ -91,7 +95,7 @@
     {
       "roleId": "manager",
       "title": "Starter Playlist: Team Leads & Change Managers",
-      "subtitle": "Six practical steps to model AI openly, set quality bars, and redesign team bottlenecks.",
+      "subtitle": "Six practical steps to model AI openly, scope real problems, and redesign team bottlenecks.",
       "steps": [
         {
           "step": 1,
@@ -104,15 +108,6 @@
         },
         {
           "step": 2,
-          "title": "Microsoft WorkLab: 2026 Work Trend Index",
-          "provider": "Microsoft WorkLab",
-          "costTier": "free",
-          "why": "Benchmark data on manager modeling, psychological safety, and collaborative workflow huddles.",
-          "href": "https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization",
-          "internal": false
-        },
-        {
-          "step": 3,
           "title": "Building Effective Human-Agent Teams",
           "provider": "Anthropic / Claude Academy",
           "costTier": "free",
@@ -121,12 +116,21 @@
           "internal": false
         },
         {
+          "step": 3,
+          "title": "Managing Machine Learning Projects (AI Product Management)",
+          "provider": "Duke University (Pratt School of Engineering)",
+          "costTier": "freemium",
+          "why": "Practical university guide to framing business problems, checking data readiness, and measuring AI outcomes.",
+          "href": "https://www.coursera.org/learn/managing-machine-learning-projects",
+          "internal": false
+        },
+        {
           "step": 4,
-          "title": "Generative AI Policy for Your Jurisdiction Workshop",
-          "provider": "Santi Garcés · InnovateUS",
-          "costTier": "free",
-          "why": "90-minute practical workshop on turning high-level rules into workable unit guidelines.",
-          "href": "https://innovate-us.org/generative-ai-policy-for-your-jurisdiction",
+          "title": "Digital Product Management: Modern Fundamentals",
+          "provider": "University of Virginia (Darden School of Business)",
+          "costTier": "freemium",
+          "why": "Turn fuzzy team ideas into testable hypotheses and clear user requirements before automating.",
+          "href": "https://www.coursera.org/learn/uva-darden-digital-product-management",
           "internal": false
         },
         {
@@ -165,20 +169,20 @@
         },
         {
           "step": 2,
+          "title": "Generative AI Learning Plan for Decision Makers",
+          "provider": "Amazon Web Services (AWS Skill Builder)",
+          "costTier": "free",
+          "why": "Free 3-to-4-hour executive primer on picking high-value use cases, readiness checks, and realistic timelines.",
+          "href": "https://explore.skillbuilder.aws/learn/public/learning_plan/view/1909/generative-ai-learning-plan-for-decision-makers",
+          "internal": false
+        },
+        {
+          "step": 3,
           "title": "AI Playbook for State & Local Governments",
           "provider": "Hoover Institution / Jansen Weaver",
           "costTier": "free",
           "why": "7-step pre-procurement roadmap and 5-clause AI Contract Addendum synthesized from 194 agencies.",
           "href": "https://governmentaiplaybook.org/#roadmap",
-          "internal": false
-        },
-        {
-          "step": 3,
-          "title": "GovAI Coalition Templates & San José Handbook",
-          "provider": "City of San José & 700+ Agencies",
-          "costTier": "free",
-          "why": "Adaptable municipal AI policies, Vendor FactSheets, and Algorithmic Impact Assessments.",
-          "href": "https://digitalgovernmenthub.org/library/san-jose-ai-governance-handbook/",
           "internal": false
         },
         {
@@ -201,11 +205,11 @@
         },
         {
           "step": 6,
-          "title": "Microsoft AB-731 (Transformation Leader) or IAPP AIGP",
-          "provider": "Microsoft Learn / IAPP",
-          "costTier": "freemium",
-          "why": "Formalize leadership sponsorship (AB-731 free path) or deep risk governance (AIGP).",
-          "href": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader",
+          "title": "CMU Heinz LEAAID or HBS Online AI Essentials for Business",
+          "provider": "Carnegie Mellon University / Harvard Business School Online",
+          "costTier": "paid",
+          "why": "Direct university executive programs for enterprise agentic governance (CMU) or operating-model redesign (HBS).",
+          "href": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-ai-development-certificate-program",
           "internal": false
         }
       ]
@@ -213,7 +217,7 @@
     {
       "roleId": "builder",
       "title": "Starter Playlist: IT Architects & Technical Builders",
-      "subtitle": "Six structured steps covering prototyping, MCP connectors, security, evaluations, and delivery.",
+      "subtitle": "Six structured steps covering Python foundations, open-source agents, MCP, security, and evals.",
       "steps": [
         {
           "step": 1,
@@ -226,24 +230,33 @@
         },
         {
           "step": 2,
-          "title": "AI Agents for Beginners (18 Runnable Lessons)",
-          "provider": "Microsoft GitHub",
+          "title": "Harvard CS50P (or Michigan Python for Everybody)",
+          "provider": "Harvard University (CS50) / University of Michigan",
           "costTier": "free",
-          "why": "End-to-end engineering lessons including Lesson 10 on production observability and evals.",
-          "href": "https://microsoft.github.io/ai-agents-for-beginners/10-ai-agents-production/",
+          "why": "Free university Python foundations (CS50P or PY4E) so you can inspect, test, and debug AI-written code.",
+          "href": "https://cs50.harvard.edu/python/",
           "internal": false
         },
         {
           "step": 3,
-          "title": "Model Context Protocol (MCP) & Intro Course",
-          "provider": "Linux Foundation AAIF / Claude Academy",
+          "title": "Hugging Face AI Agents Course",
+          "provider": "Hugging Face",
           "costTier": "free",
-          "why": "Learn standardized tool and data boundaries for enterprise connectors.",
-          "href": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+          "why": "100% free, vendor-neutral hands-on agent engineering across smolagents, LangGraph, and LlamaIndex.",
+          "href": "https://huggingface.co/learn/agents-course",
           "internal": false
         },
         {
           "step": 4,
+          "title": "Model Context Protocol (MCP) & Intro Course",
+          "provider": "Anthropic / Claude Academy",
+          "costTier": "free",
+          "why": "Learn standardized tool and data boundaries for enterprise connectors directly from the creators of MCP.",
+          "href": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+          "internal": false
+        },
+        {
+          "step": 5,
           "title": "OWASP Top 10 for Agentic Applications (2026)",
           "provider": "OWASP Foundation",
           "costTier": "free",
@@ -252,21 +265,12 @@
           "internal": false
         },
         {
-          "step": 5,
+          "step": 6,
           "title": "Comprehensive AI Evals FAQ",
           "provider": "Hamel Husain & Shreya Shankar",
           "costTier": "free",
           "why": "Practical error analysis and trace evaluation habits that replace guesswork.",
           "href": "https://hamel.dev/blog/posts/evals-faq/",
-          "internal": false
-        },
-        {
-          "step": 6,
-          "title": "Microsoft AI-103 or PMI-CPMAI",
-          "provider": "Microsoft Learn / PMI",
-          "costTier": "freemium",
-          "why": "Validate cloud agent engineering (AI-103, replaces retired AI-102) or AI project delivery (CPMAI).",
-          "href": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/",
           "internal": false
         }
       ]
@@ -296,11 +300,115 @@
       ],
       "items": [
         {
+          "title": "AI Fluency: Framework and Foundations",
+          "provider": "Anthropic / Claude Academy",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Free Badged Course",
+          "level": "Foundational",
+          "cost": "Free (includes completion badge)",
+          "costTier": "free",
+          "roles": [
+            "staff",
+            "manager",
+            "executive"
+          ],
+          "effort": "~4 hrs",
+          "prereq": "None",
+          "bestFor": "Calm, vendor-neutral 4D Framework (Delegation, Description, Discernment, Diligence) for deciding when to use AI and how to verify outputs.",
+          "startLabel": "Start Course",
+          "startUrl": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+          "url": "https://academy.claude.com/collections/ai-fluency",
+          "verified": true
+        },
+        {
+          "title": "Claude 101",
+          "provider": "Anthropic / Claude Academy",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Free Badged Course",
+          "level": "Foundational",
+          "cost": "Free (includes completion badge)",
+          "costTier": "free",
+          "roles": [
+            "staff",
+            "manager"
+          ],
+          "effort": "~2.5 hrs",
+          "prereq": "None",
+          "bestFor": "Clear, zero-code walkthrough of everyday workplace features including Projects (Project Folders), Artifacts, Skills (Saved Checklists), Connectors, and Research Mode.",
+          "startLabel": "Start Claude 101",
+          "startUrl": "https://academy.claude.com/courses/claude-101",
+          "url": "https://academy.claude.com/courses/claude-101",
+          "verified": true
+        },
+        {
+          "title": "Beginner: Introduction to Generative AI Learning Path",
+          "provider": "Google Cloud / Google Skills",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Free Micro-Course Path",
+          "level": "Foundational",
+          "cost": "Free (includes Google Cloud Skill Badges)",
+          "costTier": "free",
+          "roles": [
+            "staff",
+            "manager",
+            "executive"
+          ],
+          "effort": "~1 to 2 hrs",
+          "prereq": "None",
+          "bestFor": "One of the fastest 100% free plain-English primers from a major lab, covering generative AI, large language models, prompting basics, and responsible AI.",
+          "startLabel": "Start Free Path",
+          "startUrl": "https://www.skills.google/paths/118",
+          "url": "https://www.skills.google/paths/118",
+          "verified": true
+        },
+        {
+          "title": "OpenAI Academy: AI Foundations & Applied AI Foundations",
+          "provider": "OpenAI",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Free Badged Courses",
+          "level": "Foundational",
+          "cost": "Free (with standard ChatGPT account; badge at 80%+)",
+          "costTier": "free",
+          "roles": [
+            "staff",
+            "manager"
+          ],
+          "effort": "~2.5 to 3 hrs combined",
+          "prereq": "None",
+          "bestFor": "Clean, bite-sized official path for ChatGPT workplaces moving from prompting and context hygiene into repeatable multi-step desk workflows.",
+          "startLabel": "Start AI Foundations",
+          "startUrl": "https://academy.openai.com/home/courses/ai-foundations-juzjs",
+          "url": "https://academy.openai.com/home/courses",
+          "verified": true
+        },
+        {
+          "title": "Elements of AI",
+          "provider": "University of Helsinki & MinnaLearn",
+          "deliveryBadge": "Direct University",
+          "kind": "Free University Course",
+          "level": "Foundational",
+          "cost": "Free (includes digital certificate)",
+          "costTier": "free",
+          "roles": [
+            "staff",
+            "manager",
+            "executive"
+          ],
+          "effort": "~30 hrs (self-paced)",
+          "prereq": "None",
+          "bestFor": "Calm, jargon-free university grounding in what AI can and cannot do, staying durable even as individual tools change.",
+          "startLabel": "Start Free Course",
+          "startUrl": "https://www.elementsofai.com/",
+          "url": "https://www.elementsofai.com/",
+          "verified": true
+        },
+        {
           "title": "Microsoft Certified: AI Business Professional (AB-730)",
           "provider": "Microsoft Learn",
+          "deliveryBadge": "First-Party Lab",
           "kind": "Role-Based Certification",
           "level": "Foundational (Non-Technical)",
-          "cost": "Free learning path; ~$99 exam",
+          "cost": "Free learning path; ~$99 optional exam",
           "costTier": "freemium",
           "roles": [
             "staff",
@@ -315,98 +423,64 @@
           "verified": true
         },
         {
-          "title": "AI Fluency: Framework and Foundations",
-          "provider": "Anthropic / Claude Academy",
-          "kind": "Free Badged Course",
+          "title": "Prompt Engineering for ChatGPT (and Specialization)",
+          "provider": "Vanderbilt University (Dr. Jules White)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Course & Specialization",
           "level": "Foundational",
-          "cost": "Free (includes badge)",
-          "costTier": "free",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "costTier": "freemium",
           "roles": [
             "staff",
             "manager"
           ],
-          "effort": "~4 hrs",
+          "effort": "~18 to 19 hrs (full series: ~18 to 40 hrs)",
           "prereq": "None",
-          "bestFor": "Calm, practical framework for delegating, describing, discerning, and verifying everyday AI work across roles.",
-          "startLabel": "Start Course",
-          "startUrl": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
-          "url": "https://academy.claude.com/collections/ai-fluency",
+          "bestFor": "Everyday staff who want repeatable prompt patterns (persona, flipped interaction, template, and critique patterns) that transfer across ChatGPT, Copilot, and Claude.",
+          "startLabel": "Preview Flagship Course",
+          "startUrl": "https://www.coursera.org/learn/prompt-engineering",
+          "url": "https://www.coursera.org/specializations/prompt-engineering",
           "verified": true
         },
         {
-          "title": "Microsoft Certified: Azure AI Fundamentals (AI-901)",
-          "provider": "Microsoft Learn",
-          "kind": "Certification (replaces retired AI-900)",
-          "level": "Foundational (Technical)",
-          "cost": "Free learning path; ~$99 exam",
-          "costTier": "freemium",
+          "title": "Google AI Essentials (and Prompting Essentials)",
+          "provider": "Grow with Google",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Certificate Course",
+          "level": "Foundational",
+          "cost": "~$49/mo Coursera subscription (7-day trial; Financial Aid available)",
+          "costTier": "paid",
           "roles": [
-            "builder",
+            "staff",
             "manager"
           ],
-          "effort": "~15 to 25 hrs",
+          "effort": "~4 to 10 hrs",
           "prereq": "None",
-          "bestFor": "IT staff and technical managers in Azure / Microsoft environments who want a current baseline credential (AI-900 retired June 2026).",
-          "startLabel": "Start Free Path",
-          "startUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
-          "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
+          "bestFor": "Structured zero-code workplace overview covering daily productivity, responsible use, and Google's 5-step prompting framework (Task, Context, References, Evaluate, Iterate).",
+          "startLabel": "View on Coursera",
+          "startUrl": "https://www.coursera.org/specializations/ai-essentials-google",
+          "url": "https://grow.google/ai-essentials/",
           "verified": true
         },
         {
-          "title": "AI for Everyone & Build with Andrew",
-          "provider": "Andrew Ng · DeepLearning.AI",
-          "kind": "Course & Zero-Code Series",
+          "title": "AI for Everyone",
+          "provider": "DeepLearning.AI (Andrew Ng)",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Foundational Course",
           "level": "Foundational",
-          "cost": "Free to audit (~$49 optional cert)",
-          "costTier": "free",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera subscription)",
+          "costTier": "freemium",
           "roles": [
             "staff",
             "manager",
             "executive"
           ],
-          "effort": "~6 to 10 hrs",
+          "effort": "~6 hrs",
           "prereq": "None",
-          "bestFor": "Non-technical managers, analysts, and executives who want durable AI terminology plus quick 30-minute zero-code builds.",
-          "startLabel": "Audit AI for Everyone",
-          "startUrl": "https://www.deeplearning.ai/courses/ai-for-everyone/",
-          "url": "https://www.youtube.com/playlist?list=PLkDaE6sCZn6Fowk0hfL5O5uZWWQegaQz5",
-          "verified": true
-        },
-        {
-          "title": "Google AI Essentials",
-          "provider": "Grow with Google",
-          "kind": "Certificate Course",
-          "level": "Foundational",
-          "cost": "~$49/mo Coursera subscription",
-          "costTier": "paid",
-          "roles": [
-            "staff"
-          ],
-          "effort": "~8 to 10 hrs",
-          "prereq": "None",
-          "bestFor": "Everyday workplace productivity, prompt hygiene, and responsible use basics in under 10 hours.",
+          "bestFor": "Non-technical managers, analysts, and executives who want durable judgment on what AI can and cannot do and how to separate real workflow value from vendor hype.",
           "startLabel": "View Course",
-          "startUrl": "https://grow.google/ai/",
-          "url": "https://grow.google/ai/",
-          "verified": true
-        },
-        {
-          "title": "Elements of AI",
-          "provider": "University of Helsinki & MinnaLearn",
-          "kind": "Free Online Course",
-          "level": "Foundational",
-          "cost": "Free",
-          "costTier": "free",
-          "roles": [
-            "staff",
-            "executive"
-          ],
-          "effort": "~15 to 25 hrs",
-          "prereq": "None",
-          "bestFor": "Calm, jargon-free grounding in core AI concepts that stays durable even as individual tools change.",
-          "startLabel": "Start Free Course",
-          "startUrl": "https://www.elementsofai.com/",
-          "url": "https://www.elementsofai.com/",
+          "startUrl": "https://www.deeplearning.ai/courses/ai-for-everyone/",
+          "url": "https://www.deeplearning.ai/courses/ai-for-everyone/",
           "verified": true
         }
       ]
@@ -438,8 +512,9 @@
       ],
       "items": [
         {
-          "title": "This Portal: Core Course → Advanced Workflows → Folder Tools",
+          "title": "This Portal: Core Course -> Advanced Workflows -> Folder Tools",
           "provider": "Getting Started with AI at Work",
+          "deliveryBadge": "This Portal",
           "kind": "Hands-On Playbook",
           "level": "Beginner to Multi-Model Portfolios",
           "cost": "Free · Zero login",
@@ -461,9 +536,10 @@
         {
           "title": "Building Effective Human-Agent Teams",
           "provider": "Anthropic / Claude Academy",
+          "deliveryBadge": "First-Party Lab",
           "kind": "Free Badged Course",
           "level": "Managers & Team Leads",
-          "cost": "Free (includes badge)",
+          "cost": "Free (includes completion badge)",
           "costTier": "free",
           "roles": [
             "manager",
@@ -478,28 +554,109 @@
           "verified": true
         },
         {
-          "title": "Microsoft Learn: Build AI Agents with Copilot Studio",
-          "provider": "Microsoft Learn",
-          "kind": "Learning Path & Applied Skills",
-          "level": "Intermediate",
-          "cost": "Free self-paced modules & lab credentials",
+          "title": "OpenAI Academy: Agents and Workflows",
+          "provider": "OpenAI",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Free Badged Course",
+          "level": "Foundational to Intermediate",
+          "cost": "Free (with standard ChatGPT account; badge available)",
           "costTier": "free",
           "roles": [
-            "builder",
+            "staff",
             "manager",
+            "builder"
+          ],
+          "effort": "~75 to 90 min",
+          "prereq": "None",
+          "bestFor": "Non-engineers and hybrid builders learning how to delegate multi-step tasks to agents, set clear context boundaries, and insert human review checkpoints.",
+          "startLabel": "Start Course",
+          "startUrl": "https://academy.openai.com/home/courses/agents-and-workflows-bieml",
+          "url": "https://academy.openai.com/home/courses",
+          "verified": true
+        },
+        {
+          "title": "Agentic AI and AI Agents: A Primer for Leaders",
+          "provider": "Vanderbilt University (Dr. Jules White)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Course",
+          "level": "Managers & Team Leads",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "costTier": "freemium",
+          "roles": [
+            "manager",
+            "executive",
             "staff"
           ],
-          "effort": "~4 to 10 hrs",
-          "prereq": "Microsoft 365 familiarity",
-          "bestFor": "Organizations running Microsoft 365 who want to design governed internal agents inside Copilot Studio.",
-          "startLabel": "Start Learning Path",
-          "startUrl": "https://learn.microsoft.com/en-us/training/browse/?products=microsoft-copilot-studio",
-          "url": "https://learn.microsoft.com/en-us/training/browse/?products=microsoft-copilot-studio",
+          "effort": "~6 hrs (3-course series: ~32 hrs)",
+          "prereq": "None",
+          "bestFor": "Managers and staff moving beyond one-off chat prompts into goal-directed agents, tool use, and reusable agentic workflows without writing code.",
+          "startLabel": "Preview Course",
+          "startUrl": "https://www.coursera.org/learn/agentic-ai",
+          "url": "https://www.coursera.org/learn/agentic-ai",
+          "verified": true
+        },
+        {
+          "title": "Hugging Face AI Agents Course",
+          "provider": "Hugging Face",
+          "deliveryBadge": "Open Ecosystem",
+          "kind": "Free Open-Source Course",
+          "level": "Intermediate (Technical)",
+          "cost": "Free (includes milestone & completion certificates)",
+          "costTier": "free",
+          "roles": [
+            "builder"
+          ],
+          "effort": "~12 to 20 hrs",
+          "prereq": "Basic Python familiarity",
+          "bestFor": "Vendor-neutral, hands-on agent engineering covering Thought-Action-Observation loops, tool calling, smolagents, LangGraph, LlamaIndex, and observability.",
+          "startLabel": "Start Free Course",
+          "startUrl": "https://huggingface.co/learn/agents-course",
+          "url": "https://huggingface.co/learn/agents-course",
+          "verified": true
+        },
+        {
+          "title": "5-Day AI Agents Intensive Course with Google",
+          "provider": "Google & Kaggle",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Free Intensive Guide & Codelabs",
+          "level": "Intermediate (Technical)",
+          "cost": "Free (self-paced Kaggle Learn guide and notebooks)",
+          "costTier": "free",
+          "roles": [
+            "builder"
+          ],
+          "effort": "~5 to 10 hrs",
+          "prereq": "Basic Python familiarity",
+          "bestFor": "Builders wanting concise daily whitepapers and runnable notebooks from Google researchers covering tools, memory, MCP, evaluation, and Agent Development Kit (ADK).",
+          "startLabel": "Open 5-Day Guide",
+          "startUrl": "https://www.kaggle.com/learn-guide/5-day-agents",
+          "url": "https://www.kaggle.com/learn-guide/5-day-agents",
+          "verified": true
+        },
+        {
+          "title": "Agentic AI & Short Courses (Workflows & MCP)",
+          "provider": "DeepLearning.AI",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Course & Hands-On Short Courses",
+          "level": "Intermediate",
+          "cost": "Free short courses; full Agentic AI offers Free Preview / Paid Cert",
+          "costTier": "freemium",
+          "roles": [
+            "builder",
+            "manager"
+          ],
+          "effort": "~10 hrs (short courses: ~1 to 2 hrs each)",
+          "prereq": "Basic prompting or light scripting",
+          "bestFor": "Mastering core agentic design patterns (Reflection, Tool Use, Planning, Multi-Agent Collaboration), disciplined error analysis, MCP, and browser-based eval modules.",
+          "startLabel": "Open Agentic AI",
+          "startUrl": "https://www.deeplearning.ai/courses/agentic-ai/",
+          "url": "https://www.deeplearning.ai/short-courses/",
           "verified": true
         },
         {
           "title": "AI Agents for Beginners (18-Lesson Curriculum)",
           "provider": "Microsoft GitHub",
+          "deliveryBadge": "First-Party Lab",
           "kind": "Open-Source Course",
           "level": "Intermediate (Technical)",
           "cost": "Free",
@@ -509,62 +666,24 @@
           ],
           "effort": "~8 to 15 hrs",
           "prereq": "Basic Python or API familiarity",
-          "bestFor": "IT builders learning tool use, planning patterns, multi-agent design, and Lesson 10 production observability.",
-          "startLabel": "Open Lesson 10 (Prod Evals)",
-          "startUrl": "https://microsoft.github.io/ai-agents-for-beginners/10-ai-agents-production/",
+          "bestFor": "IT builders learning tool use, planning patterns, multi-agent design, and Lesson 10 on production observability and evaluations.",
+          "startLabel": "Open Curriculum",
+          "startUrl": "https://microsoft.github.io/ai-agents-for-beginners/",
           "url": "https://github.com/microsoft/ai-agents-for-beginners",
-          "verified": true
-        },
-        {
-          "title": "DeepLearning.AI Short Courses (AI Agents, Workflows & MCP)",
-          "provider": "DeepLearning.AI",
-          "kind": "Short Hands-On Courses",
-          "level": "Intermediate",
-          "cost": "Free / Low-cost",
-          "costTier": "free",
-          "roles": [
-            "builder"
-          ],
-          "effort": "~1 to 2 hrs per course",
-          "prereq": "Basic prompting or light scripting",
-          "bestFor": "Focused modules on multi-agent patterns, evaluations, MCP, and tool-using workflows.",
-          "startLabel": "Browse Short Courses",
-          "startUrl": "https://www.deeplearning.ai/short-courses/",
-          "url": "https://www.deeplearning.ai/courses/agentic-ai",
-          "verified": true
-        },
-        {
-          "title": "OpenAI Academy",
-          "provider": "OpenAI",
-          "kind": "Free Learning Hub",
-          "level": "Foundational to Intermediate",
-          "cost": "Free",
-          "costTier": "free",
-          "roles": [
-            "staff",
-            "manager",
-            "builder"
-          ],
-          "effort": "~1 to 6 hrs",
-          "prereq": "None",
-          "bestFor": "Practical workplace workshops, prompt packs, and agent-building sessions directly from OpenAI.",
-          "startLabel": "Open Academy",
-          "startUrl": "https://academy.openai.com/",
-          "url": "https://academy.openai.com/",
           "verified": true
         }
       ]
     },
     {
       "id": "strategy-governance",
-      "label": "Strategy, Governance & Responsible AI",
+      "label": "Strategy, Leadership & Governance",
       "audience": "Directors, sponsors, managers & risk teams",
       "roles": [
         "executive",
         "manager",
         "builder"
       ],
-      "summary": "Authoritative frameworks, public-sector training, security references, and credentials for managing AI risk, privacy, procurement, and responsible adoption.",
+      "summary": "Direct university executive courses, authoritative governance frameworks, public-sector training, security references, and credentials for managing AI risk, procurement, and responsible adoption.",
       "practiceNote": "Apply these frameworks directly with our Governance Lanes briefing, 6-Question IT Intake check, and One-Page Operating Plan.",
       "practiceLinks": [
         {
@@ -582,11 +701,132 @@
       ],
       "items": [
         {
+          "title": "Leading Enterprise Agentic AI Development (LEAAID)",
+          "provider": "Carnegie Mellon University (Heinz College)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Executive Certificate",
+          "level": "Directors, CIOs & Senior Leaders",
+          "cost": "$4,250 tuition (live virtual cohort certificate)",
+          "costTier": "paid",
+          "roles": [
+            "executive",
+            "manager"
+          ],
+          "effort": "~20 hrs (5 live virtual modules)",
+          "prereq": "Leadership or tech-strategy role",
+          "bestFor": "CIOs, Chief Data and AI Officers, and senior enterprise or public-sector leaders building a governance, red-teaming, and multi-agent rollout blueprint directly with CMU faculty.",
+          "startLabel": "View CMU Heinz Program",
+          "startUrl": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-ai-development-certificate-program",
+          "url": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-ai-development-certificate-program",
+          "verified": true
+        },
+        {
+          "title": "Leading with Agentic AI: Designing Responsible Human-AI Work",
+          "provider": "Carnegie Mellon University (Tepper School of Business)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Executive Program",
+          "level": "Department Heads & Senior Managers",
+          "cost": "$3,500 tuition (2-day live online program)",
+          "costTier": "paid",
+          "roles": [
+            "executive",
+            "manager"
+          ],
+          "effort": "2 full days live online",
+          "prereq": "Management or leadership role",
+          "bestFor": "Department heads and senior managers deciding where autonomous agents add real value, how to divide work between people and agents, and how to preserve clear human accountability.",
+          "startLabel": "View CMU Tepper Program",
+          "startUrl": "https://www.cmu.edu/tepper/executive-education/individual-programs/leading-agentic-ai-designing-responsible-human-ai",
+          "url": "https://www.cmu.edu/tepper/executive-education/individual-programs/leading-agentic-ai-designing-responsible-human-ai",
+          "verified": true
+        },
+        {
+          "title": "AI Essentials for Business",
+          "provider": "Harvard Business School Online (Karim Lakhani & Marco Iansiti)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Executive Course",
+          "level": "Executives, Directors & Operations Leads",
+          "cost": "$1,949 tuition (includes HBS Online certificate)",
+          "costTier": "paid",
+          "roles": [
+            "executive",
+            "manager"
+          ],
+          "effort": "16 to 24 hrs (4 weeks)",
+          "prereq": "None (non-coding)",
+          "bestFor": "Leaders who want the signature HBS case-method perspective on reorganizing operating models around data, predictive AI, generative AI, and responsible governance.",
+          "startLabel": "View HBS Online Course",
+          "startUrl": "https://online.hbs.edu/courses/ai-essentials-for-business",
+          "url": "https://online.hbs.edu/courses/ai-essentials-for-business",
+          "verified": true
+        },
+        {
+          "title": "AI For Business Specialization",
+          "provider": "Wharton (University of Pennsylvania)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Specialization",
+          "level": "Managers & Executives",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "costTier": "freemium",
+          "roles": [
+            "manager",
+            "executive"
+          ],
+          "effort": "~44 hrs (4 courses)",
+          "prereq": "None (non-coding)",
+          "bestFor": "Non-technical managers and executives who want faculty-taught business-school frameworks for ROI, HR/people impacts, bias mitigation, and AI governance.",
+          "startLabel": "Preview Specialization",
+          "startUrl": "https://www.coursera.org/specializations/ai-for-business-wharton",
+          "url": "https://www.coursera.org/specializations/ai-for-business-wharton",
+          "verified": true
+        },
+        {
+          "title": "Generative AI Learning Plan for Decision Makers",
+          "provider": "Amazon Web Services (AWS Skill Builder)",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Free Executive Learning Plan",
+          "level": "Directors & Managers",
+          "cost": "Free (with free AWS Skill Builder account)",
+          "costTier": "free",
+          "roles": [
+            "executive",
+            "manager"
+          ],
+          "effort": "~3 to 4 hrs",
+          "prereq": "None (non-coding)",
+          "bestFor": "Directors and managers looking for a free, practical planning guide on selecting high-value use cases, checking organizational readiness, and setting realistic delivery timelines.",
+          "startLabel": "Start Free Plan",
+          "startUrl": "https://explore.skillbuilder.aws/learn/public/learning_plan/view/1909/generative-ai-learning-plan-for-decision-makers",
+          "url": "https://aws.amazon.com/training/learn-about/generative-ai/",
+          "verified": true
+        },
+        {
+          "title": "OpenAI Academy: Lead AI Adoption",
+          "provider": "OpenAI",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Free Leadership Track",
+          "level": "Managers & Executives",
+          "cost": "Free (with standard ChatGPT account)",
+          "costTier": "free",
+          "roles": [
+            "manager",
+            "executive"
+          ],
+          "effort": "~1 to 2 hrs",
+          "prereq": "None (non-coding)",
+          "bestFor": "Concise, zero-cost leadership lessons focused on moving from early experiments to real operating roadmaps and organization-wide adoption.",
+          "startLabel": "Start Leadership Track",
+          "startUrl": "https://academy.openai.com/home/courses/ai-leadership-fcwe8",
+          "url": "https://academy.openai.com/home/courses",
+          "verified": true
+        },
+        {
           "title": "Microsoft Certified: AI Transformation Leader (AB-731)",
           "provider": "Microsoft Learn",
+          "deliveryBadge": "First-Party Lab",
           "kind": "Leadership Certification",
           "level": "Directors, Managers & IT Sponsors",
-          "cost": "Free learning path; ~$99 exam",
+          "cost": "Free learning path; ~$99 optional exam",
           "costTier": "freemium",
           "roles": [
             "executive",
@@ -601,8 +841,9 @@
           "verified": true
         },
         {
-          "title": "InnovateUS: Responsible AI for Public Organizations",
+          "title": "Responsible AI for Public Organizations",
           "provider": "InnovateUS (Burnes Center for Social Change)",
+          "deliveryBadge": "Direct University",
           "kind": "Free Public-Sector Courses",
           "level": "Public-Sector Leadership & Staff",
           "cost": "Free",
@@ -623,6 +864,7 @@
         {
           "title": "NIST AI Risk Management Framework (AI RMF 1.0 & GenAI Profile)",
           "provider": "National Institute of Standards and Technology (NIST)",
+          "deliveryBadge": "Standards Body",
           "kind": "Authoritative Public Framework",
           "level": "Leadership / Governance",
           "cost": "Free",
@@ -642,6 +884,7 @@
         {
           "title": "OWASP Top 10 for LLM & Agentic Applications (2026)",
           "provider": "OWASP Foundation",
+          "deliveryBadge": "Standards Body",
           "kind": "Security Reference",
           "level": "IT Security & Architects",
           "cost": "Free",
@@ -659,8 +902,9 @@
           "verified": true
         },
         {
-          "title": "IAPP Artificial Intelligence Governance Professional (AIGP)",
+          "title": "Artificial Intelligence Governance Professional (AIGP)",
           "provider": "International Association of Privacy Professionals (IAPP)",
+          "deliveryBadge": "Standards Body",
           "kind": "Professional Certification",
           "level": "Leadership / Governance",
           "cost": "~$649 to $799 exam (training extra)",
@@ -677,8 +921,9 @@
           "verified": true
         },
         {
-          "title": "ISACA Advanced AI Credentials (AAIA, AAISM & AAIR)",
+          "title": "Advanced AI Credentials (AAIA, AAISM & AAIR)",
           "provider": "ISACA",
+          "deliveryBadge": "Standards Body",
           "kind": "Stackable Certifications",
           "level": "IT Audit, Security & Risk Leaders",
           "cost": "~$575 member / ~$760 non-member exam",
@@ -698,6 +943,7 @@
         {
           "title": "ISO/IEC 42001: AI Management System Standard",
           "provider": "International Organization for Standardization (ISO)",
+          "deliveryBadge": "Standards Body",
           "kind": "International Standard",
           "level": "Enterprise Governance",
           "cost": "Paid standard / accredited courses",
@@ -716,15 +962,269 @@
       ]
     },
     {
+      "id": "process-data",
+      "label": "Process Improvement, Business Analysis & Data Foundations",
+      "audience": "Analysts, managers, process owners, and aspiring builders",
+      "roles": [
+        "staff",
+        "manager",
+        "executive",
+        "builder"
+      ],
+      "summary": "Automating a broken process only creates mess faster. Build foundational skills in Lean process mapping, product requirements, empirical statistics, and practical Python so you can design justifiable AI business cases and prove results scientifically.",
+      "practiceNote": "Pair these foundations with our Risk x Value Matrix, Seat & Token Estimator, and Work Recipes so every improvement starts from a clean baseline.",
+      "practiceLinks": [
+        {
+          "label": "Risk x Value Opportunity Matrix",
+          "href": "/field-guide?module=risk-value-quadrant"
+        },
+        {
+          "label": "Budget & KPI Work Recipes",
+          "href": "/projects"
+        }
+      ],
+      "items": [
+        {
+          "title": "Six Sigma Yellow Belt Specialization",
+          "provider": "University System of Georgia (Kennesaw State University)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Specialization",
+          "level": "Process Improvement",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "costTier": "freemium",
+          "roles": [
+            "staff",
+            "manager",
+            "executive"
+          ],
+          "effort": "~10 to 15 hrs (Course 1) / 3 to 6 mos (full)",
+          "prereq": "None",
+          "bestFor": "Learning the DMAIC framework (Define, Measure, Analyze, Improve, Control) so teams fix broken handoffs first and measure before-and-after AI results cleanly.",
+          "startLabel": "Preview Course 1",
+          "startUrl": "https://www.coursera.org/learn/six-sigma-principles",
+          "url": "https://www.coursera.org/specializations/six-sigma-yellow-belt",
+          "verified": true
+        },
+        {
+          "title": "Lean Production",
+          "provider": "Technical University of Munich (TUMx)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Course (edX)",
+          "level": "Process Improvement",
+          "cost": "Free to audit on edX; ~$199 optional verified cert",
+          "costTier": "freemium",
+          "roles": [
+            "staff",
+            "manager",
+            "builder"
+          ],
+          "effort": "~12 to 18 hrs (6 wks, 2 to 3 hrs/wk)",
+          "prereq": "None",
+          "bestFor": "Spotting workflow bottlenecks, excess rework, and waiting time so AI efforts target real operational constraints backed by throughput and flow metrics.",
+          "startLabel": "Audit Free on edX",
+          "startUrl": "https://www.edx.org/learn/business-administration/technische-universitat-munchen-lean-production",
+          "url": "https://www.edx.org/learn/business-administration/technische-universitat-munchen-lean-production",
+          "verified": true
+        },
+        {
+          "title": "What Is Lean Six Sigma? (Official Quality Resources)",
+          "provider": "American Society for Quality (ASQ)",
+          "deliveryBadge": "Standards Body",
+          "kind": "Open Reference Guide",
+          "level": "Foundational",
+          "cost": "Free (no account required)",
+          "costTier": "free",
+          "roles": [
+            "staff",
+            "manager",
+            "executive"
+          ],
+          "effort": "~30 to 60 min",
+          "prereq": "None",
+          "bestFor": "Fast, vendor-neutral orientation to process mapping, root-cause analysis, and defect measurement so teams agree on shared baseline definitions before proposing an AI pilot.",
+          "startLabel": "Read ASQ Guide",
+          "startUrl": "https://asq.org/quality-resources/lean-six-sigma",
+          "url": "https://asq.org/quality-resources/lean-six-sigma",
+          "verified": true
+        },
+        {
+          "title": "AI Product Management Specialization (incl. Managing Machine Learning Projects)",
+          "provider": "Duke University (Pratt School of Engineering)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Specialization",
+          "level": "Business Analysis & Product",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "costTier": "freemium",
+          "roles": [
+            "manager",
+            "builder"
+          ],
+          "effort": "~15 to 18 hrs (Projects course) / ~51 hrs (full 3 courses)",
+          "prereq": "None (non-coding)",
+          "bestFor": "Operations leads, project managers, and analysts scoping AI initiatives, checking data readiness, evaluating model quality, and building privacy and human factors into workflows.",
+          "startLabel": "Preview Projects Course",
+          "startUrl": "https://www.coursera.org/learn/managing-machine-learning-projects",
+          "url": "https://www.coursera.org/specializations/ai-product-management-duke",
+          "verified": true
+        },
+        {
+          "title": "Digital Product Management: Modern Fundamentals (& Agile Meets Design Thinking)",
+          "provider": "University of Virginia (Darden School of Business · Alex Cowan)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Course & Specialization",
+          "level": "Business Analysis & Product",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "costTier": "freemium",
+          "roles": [
+            "staff",
+            "manager",
+            "executive",
+            "builder"
+          ],
+          "effort": "~11 hrs (Course 1) / ~50 to 60 hrs (full 5 courses)",
+          "prereq": "None",
+          "bestFor": "Turning fuzzy workplace ideas into concrete user personas, problem scenarios, and testable hypotheses so teams require real proof of user value before funding builds.",
+          "startLabel": "Preview Course 1",
+          "startUrl": "https://www.coursera.org/learn/uva-darden-digital-product-management",
+          "url": "https://www.coursera.org/specializations/digital-product-management",
+          "verified": true
+        },
+        {
+          "title": "Software Product Management (Client Needs & Requirements)",
+          "provider": "University of Alberta",
+          "deliveryBadge": "Direct University",
+          "kind": "University Specialization",
+          "level": "Business Analysis & Product",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "costTier": "freemium",
+          "roles": [
+            "manager",
+            "builder"
+          ],
+          "effort": "~10 to 15 hrs per course",
+          "prereq": "None",
+          "bestFor": "Translating messy stakeholder requests into clear user stories, acceptance criteria, and review metrics so teams can scope AI-assisted apps and verify whether they solve the problem.",
+          "startLabel": "Preview Requirements Course",
+          "startUrl": "https://www.coursera.org/learn/client-needs-and-software-requirements",
+          "url": "https://www.coursera.org/specializations/product-management",
+          "verified": true
+        },
+        {
+          "title": "The Scrum Guide & Official Open Assessments",
+          "provider": "Scrum.org & ScrumGuides.org",
+          "deliveryBadge": "Standards Body",
+          "kind": "Official Standard & Practice Tests",
+          "level": "Foundational Agile",
+          "cost": "Free (official guide and unlimited assessments)",
+          "costTier": "free",
+          "roles": [
+            "staff",
+            "manager",
+            "builder"
+          ],
+          "effort": "~1 to 2 hrs",
+          "prereq": "None",
+          "bestFor": "Learning empirical process control (transparency, inspection, and adaptation in short increments) so teams run small, time-boxed AI pilots instead of risky year-long projects.",
+          "startLabel": "Take Free Assessments",
+          "startUrl": "https://www.scrum.org/courses/open-assessments",
+          "url": "https://scrumguides.org/",
+          "verified": true
+        },
+        {
+          "title": "Introduction to Statistics",
+          "provider": "Stanford University (Prof. Guenther Walther)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Course",
+          "level": "Data & Measurement",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "costTier": "freemium",
+          "roles": [
+            "staff",
+            "manager",
+            "executive",
+            "builder"
+          ],
+          "effort": "~14 hrs",
+          "prereq": "None (no calculus required)",
+          "bestFor": "Plain-English fluency in sampling, confidence intervals, regression, and hypothesis testing so teams can prove scientifically whether an AI workflow moved the needle or produced noise.",
+          "startLabel": "Preview Course",
+          "startUrl": "https://www.coursera.org/learn/stanford-statistics",
+          "url": "https://www.coursera.org/learn/stanford-statistics",
+          "verified": true
+        },
+        {
+          "title": "Google Data Analytics Professional Certificate",
+          "provider": "Google (Grow with Google)",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Career Certificate Program",
+          "level": "Data & Analytics",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "costTier": "freemium",
+          "roles": [
+            "staff",
+            "manager",
+            "builder"
+          ],
+          "effort": "~15 to 25 hrs (Course 1) / ~180 hrs (full program)",
+          "prereq": "None",
+          "bestFor": "Practical business data literacy across spreadsheets, SQL queries, data cleaning, and dashboards so staff can assemble clean before-and-after operational baselines.",
+          "startLabel": "Preview Course 1",
+          "startUrl": "https://www.coursera.org/learn/foundations-data",
+          "url": "https://www.coursera.org/professional-certificates/google-data-analytics",
+          "verified": true
+        },
+        {
+          "title": "Python for Everybody (PY4E)",
+          "provider": "University of Michigan (Dr. Charles Severance)",
+          "deliveryBadge": "Direct University",
+          "kind": "Free University Open Course",
+          "level": "Practical Python (Zero-Start)",
+          "cost": "Free at py4e.com (optional ~$49/mo Coursera cert)",
+          "costTier": "free",
+          "roles": [
+            "staff",
+            "builder"
+          ],
+          "effort": "~30 to 80 hrs (self-paced)",
+          "prereq": "None",
+          "bestFor": "Non-programmers learning to parse CSV files, read spreadsheets, and inspect AI-generated Python analysis scripts so numbers can be checked repeatably.",
+          "startLabel": "Start Free at PY4E",
+          "startUrl": "https://www.py4e.com/",
+          "url": "https://www.py4e.com/",
+          "verified": true
+        },
+        {
+          "title": "CS50's Introduction to Programming with Python (CS50P)",
+          "provider": "Harvard University (CS50 · David J. Malan)",
+          "deliveryBadge": "Direct University",
+          "kind": "Free University Open Course",
+          "level": "Practical Python & Testing",
+          "cost": "Free (includes free Harvard CS50 digital cert; optional ~$299 edX cert)",
+          "costTier": "free",
+          "roles": [
+            "staff",
+            "builder"
+          ],
+          "effort": "~30 to 80 hrs (9 to 10 wks, self-paced)",
+          "prereq": "None",
+          "bestFor": "Aspiring internal builders learning structured Python, automated unit testing, file handling, and debugging so they can verify AI-written code and build dependable scripts.",
+          "startLabel": "Start Free CS50P",
+          "startUrl": "https://cs50.harvard.edu/python/",
+          "url": "https://cs50.harvard.edu/python/",
+          "verified": true
+        }
+      ]
+    },
+    {
       "id": "it-leadership",
-      "label": "IT Delivery & Cloud AI Credentials",
-      "audience": "IT managers, architects & PMs",
+      "label": "IT Delivery, Cloud & Advanced AI Engineering",
+      "audience": "IT managers, architects, engineers & PMs",
       "roles": [
         "builder",
         "executive",
         "manager"
       ],
-      "summary": "Structured delivery methodologies and cloud/enterprise IT credentials for scoping, evaluating, and shipping real organizational AI projects.",
+      "summary": "University engineering depth, cloud AI credentials, and structured delivery methodologies for scoping, evaluating, and shipping real organizational AI systems.",
       "practiceNote": "Test your scoping and review habits on a real workplace workshop or starter prototype before funding larger builds.",
       "practiceLinks": [
         {
@@ -738,64 +1238,144 @@
       ],
       "items": [
         {
-          "title": "Microsoft Applied Skills: Free Hands-On Lab Credentials",
-          "provider": "Microsoft Learn",
-          "kind": "Hands-On Lab Credentials",
-          "level": "Practical IT / Power Users",
-          "cost": "Free",
-          "costTier": "free",
-          "roles": [
-            "builder",
-            "staff"
-          ],
-          "effort": "~2 to 4 hrs per lab",
-          "prereq": "None",
-          "bestFor": "Proving focused real-world skills (such as building Copilot Studio agents or Azure AI search) via free hands-on assessments instead of multiple-choice exams.",
-          "startLabel": "Browse Free Labs",
-          "startUrl": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills",
-          "url": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills",
-          "verified": true
-        },
-        {
-          "title": "Microsoft Certified: Azure AI Apps & Agents Developer Associate (AI-103)",
-          "provider": "Microsoft Learn",
-          "kind": "Technical Certification (replaces retired AI-102)",
-          "level": "IT Engineers & Architects",
-          "cost": "Free learning path; ~$165 exam",
+          "title": "Machine Learning Specialization",
+          "provider": "Stanford University & DeepLearning.AI (Andrew Ng)",
+          "deliveryBadge": "Direct University",
+          "kind": "University Specialization",
+          "level": "Foundational to Intermediate ML",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
           "costTier": "freemium",
           "roles": [
             "builder"
           ],
-          "effort": "~40 to 60 hrs",
-          "prereq": "Cloud & API development experience",
-          "bestFor": "Technical IT professionals designing, securing, and deploying enterprise AI apps and agents in Microsoft Azure (AI-102 retired June 2026).",
-          "startLabel": "Start Free Path",
-          "startUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/",
-          "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/",
+          "effort": "~90 to 95 hrs (3 courses)",
+          "prereq": "Basic Python & high-school math",
+          "bestFor": "Analysts and technical builders who want the gold-standard, math-intuitive foundation in supervised learning, neural networks, and recommender systems.",
+          "startLabel": "Preview Specialization",
+          "startUrl": "https://www.coursera.org/specializations/machine-learning-introduction",
+          "url": "https://www.coursera.org/specializations/machine-learning-introduction",
           "verified": true
         },
         {
-          "title": "AWS Certified AI Practitioner (AIF-C01)",
+          "title": "Artificial Intelligence Professional Program",
+          "provider": "Stanford Online",
+          "deliveryBadge": "Direct University",
+          "kind": "University Professional Certificate",
+          "level": "Graduate-Level AI Engineering",
+          "cost": "$2,045 per course (3 courses for certificate)",
+          "costTier": "paid",
+          "roles": [
+            "builder"
+          ],
+          "effort": "~10 wks per course (10 to 15 hrs/wk)",
+          "prereq": "Python, probability, calculus & linear algebra",
+          "bestFor": "Employer-sponsored engineers and IT architects seeking an official Stanford School of Engineering certificate backed by real graduate coursework (XCS221, XCS229, XCS224N).",
+          "startLabel": "View Stanford Program",
+          "startUrl": "https://online.stanford.edu/programs/artificial-intelligence-professional-program",
+          "url": "https://online.stanford.edu/programs/artificial-intelligence-professional-program",
+          "verified": true
+        },
+        {
+          "title": "CS50's Introduction to Artificial Intelligence with Python (CS50 AI)",
+          "provider": "Harvard University (CS50 · David J. Malan & Brian Yu)",
+          "deliveryBadge": "Direct University",
+          "kind": "Free University Open Course",
+          "level": "Intermediate AI Engineering",
+          "cost": "Free (includes free Harvard CS50 digital cert; optional $299 edX verified cert)",
+          "costTier": "free",
+          "roles": [
+            "builder"
+          ],
+          "effort": "~70 to 120 hrs (7 wks, self-paced)",
+          "prereq": "Basic Python (such as CS50P or PY4E)",
+          "bestFor": "Builders who know basic Python and want to implement search, logic, probability, machine learning, neural network, and language projects from scratch.",
+          "startLabel": "Start Free CS50 AI",
+          "startUrl": "https://cs50.harvard.edu/ai/",
+          "url": "https://cs50.harvard.edu/ai/",
+          "verified": true
+        },
+        {
+          "title": "Large Language Model Operations (LLMOps) Specialization",
+          "provider": "Duke University",
+          "deliveryBadge": "Direct University",
+          "kind": "University Specialization",
+          "level": "Cloud & ML Engineering",
+          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "costTier": "freemium",
+          "roles": [
+            "builder"
+          ],
+          "effort": "~38+ hrs",
+          "prereq": "Python & cloud fundamentals",
+          "bestFor": "IT leads, cloud engineers, and technical builders deploying open-source and hosted LLMs, retrieval-augmented generation (RAG), and monitoring across AWS, Azure, and Databricks.",
+          "startLabel": "Preview LLMOps",
+          "startUrl": "https://www.coursera.org/specializations/large-language-model-operations",
+          "url": "https://www.coursera.org/specializations/large-language-model-operations",
+          "verified": true
+        },
+        {
+          "title": "CMU 11-768: AI Agents (Open Courseware)",
+          "provider": "Carnegie Mellon University (LTI / School of Computer Science)",
+          "deliveryBadge": "Direct University",
+          "kind": "Free Graduate Open Courseware",
+          "level": "Advanced Agent Engineering",
+          "cost": "Free (public syllabus, slides, and YouTube lectures)",
+          "costTier": "free",
+          "roles": [
+            "builder"
+          ],
+          "effort": "~30 to 50 hrs (full graduate semester)",
+          "prereq": "Python & LLM engineering experience",
+          "bestFor": "Technical builders and AI engineers wanting graduate-level depth from Professors Daniel Fried and Graham Neubig on tool use, memory, skills, planning, and multi-agent coordination.",
+          "startLabel": "Open Course Materials",
+          "startUrl": "https://cmu-agents.com",
+          "url": "https://cmu-agents.com",
+          "verified": true
+        },
+        {
+          "title": "AWS Certified AI Practitioner (AIF-C01) & Skill Builder Agentic Plans",
           "provider": "Amazon Web Services (AWS)",
-          "kind": "Certification",
-          "level": "Foundational to IT Leadership",
-          "cost": "Free prep modules; ~$100 exam",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Certification & Free Cloud Plans",
+          "level": "Foundational to Cloud Builder",
+          "cost": "Free prep & Agentic AI plans on Skill Builder; ~$100 exam",
           "costTier": "freemium",
           "roles": [
             "builder",
-            "executive"
+            "executive",
+            "manager"
           ],
           "effort": "~15 to 25 hrs",
           "prereq": "None",
-          "bestFor": "IT leaders and cross-functional professionals evaluating AI architecture, security, and responsible deployment across AWS and cloud platforms.",
-          "startLabel": "Explore Prep & Exam",
-          "startUrl": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+          "bestFor": "IT leaders and cloud builders evaluating architecture, Responsible AI guardrails, Amazon Bedrock, RAG, MCP, and multi-agent patterns on AWS.",
+          "startLabel": "Open Free Skill Builder",
+          "startUrl": "https://skillbuilder.aws/",
           "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
           "verified": true
         },
         {
-          "title": "PMI-CPMAI (PMI Certified Professional in Managing AI)",
+          "title": "Microsoft Applied Skills (Free Labs) & Azure AI Apps & Agents (AI-103)",
+          "provider": "Microsoft Learn",
+          "deliveryBadge": "First-Party Lab",
+          "kind": "Free Hands-On Labs & Technical Cert",
+          "level": "IT Engineers & Cloud Architects",
+          "cost": "Free Applied Skills labs & AI-103 study path; ~$165 optional exam",
+          "costTier": "freemium",
+          "roles": [
+            "builder"
+          ],
+          "effort": "~2 to 4 hrs per lab; ~40 to 60 hrs for AI-103",
+          "prereq": "Cloud & API development experience for AI-103",
+          "bestFor": "Azure teams proving practical Copilot Studio and Azure AI tasks via free lab assessments or earning the AI-103 developer certification (replaces retired AI-102).",
+          "startLabel": "Browse Free Applied Skills",
+          "startUrl": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills",
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/",
+          "verified": true
+        },
+        {
+          "title": "PMI-CPMAI (Certified Professional in Managing AI)",
           "provider": "Project Management Institute (PMI)",
+          "deliveryBadge": "Standards Body",
           "kind": "Certification & Delivery Methodology",
           "level": "IT PMs & Program Leaders",
           "cost": "~$699 member / ~$899 non-member (course + exam)",
@@ -1213,12 +1793,72 @@
   ],
   "codeLevelResources": [
     {
+      "name": "Hugging Face MCP Course",
+      "affiliation": "Hugging Face & Anthropic",
+      "costTier": "free",
+      "summary": "Free hands-on developer course (with certificates) walking through connecting MCP clients such as Claude Desktop, VS Code, and Cursor to custom MCP servers and Gradio apps.",
+      "startLabel": "Start MCP Course",
+      "startUrl": "https://huggingface.co/learn/mcp-course",
+      "url": "https://huggingface.co/learn/mcp-course",
+      "verified": true
+    },
+    {
+      "name": "Hugging Face LLM Course & A Smol Course",
+      "affiliation": "Hugging Face",
+      "costTier": "free",
+      "summary": "Open-source gold standard covering Transformers, Datasets, Tokenizers, fine-tuning, and reasoning models, paired with A Smol Course for aligning small language models on consumer hardware.",
+      "startLabel": "Open LLM Course",
+      "startUrl": "https://huggingface.co/learn/llm-course",
+      "url": "https://huggingface.co/learn/llm-course",
+      "verified": true
+    },
+    {
+      "name": "Anthropic: Introduction to Model Context Protocol & Claude Code in Action",
+      "affiliation": "Anthropic / Claude Academy",
+      "costTier": "freemium",
+      "summary": "Two concise 1-hour badged courses covering MCP client-server architecture and terminal/IDE agent workflows (Explore, Plan, Code, Commit, CLAUDE.md, hooks, and subagents). Courses are free; running Claude Code locally requires a paid plan or API key.",
+      "startLabel": "Open Claude Code Course",
+      "startUrl": "https://academy.claude.com/courses/claude-code-in-action",
+      "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+      "verified": true
+    },
+    {
+      "name": "OpenAI: A Practical Guide to Building Agents & OpenAI Cookbook",
+      "affiliation": "OpenAI",
+      "costTier": "free",
+      "summary": "Plain-English official manual on when not to build an agent, single-agent vs. manager-worker orchestration, and guardrails, paired with OpenAI's open-source Cookbook of eval and agent notebooks.",
+      "startLabel": "Read Agents PDF Guide",
+      "startUrl": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+      "url": "https://cookbook.openai.com/",
+      "verified": true
+    },
+    {
+      "name": "Google Cloud: Agent Development Kit (ADK) & GEAR Paths",
+      "affiliation": "Google Cloud / Google Skills",
+      "costTier": "freemium",
+      "summary": "Official open-source ADK documentation and Google Skills GEAR learning paths for production multi-agent architecture, MCP integration, and enterprise security on Google Cloud.",
+      "startLabel": "Open ADK Docs",
+      "startUrl": "https://google.github.io/adk-docs/",
+      "url": "https://www.skills.google/catalog?keywords=GEAR",
+      "verified": true
+    },
+    {
+      "name": "Stanford CS229 & CS224N Open Courseware",
+      "affiliation": "Stanford University",
+      "costTier": "free",
+      "summary": "Free graduate syllabi, notes, and public lectures covering machine learning foundations (CS229) and Transformers, NLP, fine-tuning, and post-training alignment (CS224N).",
+      "startLabel": "Open CS229 Materials",
+      "startUrl": "https://cs229.stanford.edu/",
+      "url": "https://web.stanford.edu/class/cs224n/",
+      "verified": true
+    },
+    {
       "name": "Model Context Protocol (MCP) & Agentic AI Foundation",
       "affiliation": "Linux Foundation / AAIF",
       "costTier": "free",
       "summary": "Open vendor-neutral specification and SDKs for connecting AI models to enterprise data and tools with explicit permission boundaries.",
-      "startLabel": "Take Free Intro to MCP",
-      "startUrl": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+      "startLabel": "Open MCP Project",
+      "startUrl": "https://aaif.io/projects/model-context-protocol",
       "url": "https://aaif.io/projects/model-context-protocol",
       "verified": true
     },
@@ -1253,12 +1893,12 @@
       "verified": true
     },
     {
-      "name": "Hugging Face AI Agents Course & Chip Huyen Companion Repo",
-      "affiliation": "Hugging Face / Chip Huyen",
+      "name": "AI Engineering Companion Repo (Chip Huyen)",
+      "affiliation": "Chip Huyen",
       "costTier": "free",
-      "summary": "Free hands-on developer course on open-weights agents paired with Chip Huyen's open-source AI Engineering reference notes.",
-      "startLabel": "Open Agents Course",
-      "startUrl": "https://huggingface.co/agents-course",
+      "summary": "Open-source companion notes, reading lists, and reference code for evaluating, retrieving, and shipping foundation model applications.",
+      "startLabel": "Open Companion Repo",
+      "startUrl": "https://github.com/chiphuyen/aie-book",
       "url": "https://github.com/chiphuyen/aie-book",
       "verified": true
     }
@@ -1277,5 +1917,5 @@
       "note": "Staff will test AI whether policy is ready or not. Giving teams an approved workspace, a 5-point vendor check, and a short IT intake checklist keeps experimentation visible and safe."
     }
   ],
-  "studyPlanCoachPrompt": "Act as my AI learning and enablement advisor. Keep all advice in plain English with zero hype.\n\nContext from my AI at Work Learning Hub (use these vetted tracks, playlists, and sources when advising me):\n1. Foundations & Everyday Staff: Microsoft AB-730 (AI Business Professional, free path, ~$99 exam), Claude Academy AI Fluency (free with badge), Microsoft AI-901 (Azure AI Fundamentals, replaces retired AI-900), DeepLearning.AI AI for Everyone, Google AI Essentials, Elements of AI, and How I AI with Claire Vo.\n2. Team Leads & Change Managers: Microsoft WorkLab 2026 Work Trend Index (free), Claude Academy Building Effective Human-Agent Teams (free 45-min course with badge), Santi Garcés Municipal Policy Workshop (InnovateUS, free), DORA AI-Assisted Delivery Research (free), and Ethan Mollick's Co-Intelligence / One Useful Thing.\n3. Directors, Governance & Public Sector: AI Playbook for State & Local Governments (governmentaiplaybook.org, 7-step roadmap + 5-clause AI Contract Addendum, free), GovAI Coalition & San José AI Governance Handbook (free), NIST AI RMF 1.0 (free), Microsoft AB-731 (AI Transformation Leader, non-coding, free path, ~$99 exam), IAPP AIGP (~$649-$799), ISACA AAIA/AAISM/AAIR (requires CISA/CISM/CISSP/CRISC), OWASP Agentic Top 10 (2026), and CSA Agentic Maturity Model.\n4. IT Delivery & Technical Builders: Microsoft Applied Skills free labs, Microsoft AI-103 (Azure AI Apps & Agents Developer, replaces retired AI-102, ~$165), AWS AIF-C01 (~$100), PMI-CPMAI (~$699-$899 course + exam, no PMP required), Microsoft AI Agents for Beginners (18 free lessons), MCP (Linux Foundation AAIF), and Hamel Husain & Shreya Shankar's AI Evals FAQ.\n\nCore rule from this hub: pair any course or certification with 2 or 3 small, verified workflows or prototypes built with safe Green (made-up or public) data so learning turns into real judgment. Remind me that exam codes, fees, and policies change over time and to verify details on the provider's official site.\n\nStart by asking me five short questions and WAIT for my reply before recommending anything:\n1. What is my current role (everyday staff, team lead/manager, director/public-sector sponsor, or IT/technical builder) and AI comfort level?\n2. What is my main goal over the next 90 days (daily productivity, leading a team rollout, governance/procurement, or technical building)?\n3. How many hours per week can I realistically spend, and do I want strictly free / zero-budget resources or employer-funded credentials?\n4. Which workplace ecosystem does my organization use (Microsoft 365/GCC, Google Workspace, AWS, or mixed)?\n5. Do I hold any existing credentials (PMP, CISA, CISM, CISSP), and do I need a short funding justification for my director?\n\nRemind me once not to share private or confidential work details. After I reply, build:\n- A tailored 6-step learning sequence (mixing free playbooks/courses and optional credentials with realistic hours and cost)\n- One practical book, research report, or show from the hub to follow\n- Two small, safe Green-data workplace exercises to build alongside studying\n- A calm week-by-week 90-day schedule\n- (If requested) A ready-to-send 4-sentence funding justification tied to a real operational bottleneck.\n\nStart now by asking only your opening questions, then stop and wait for my reply."
+  "studyPlanCoachPrompt": "Act as my AI learning and enablement advisor. Keep all advice in plain English with zero hype.\n\nContext from my AI at Work Learning Hub (use these vetted direct-university and first-party tracks when advising me; we exclude white-labeled third-party OPM bootcamps):\n1. AI & GenAI Foundations: Anthropic Claude Academy (AI Fluency and Claude 101, free with badges), Google Skills Introduction to Generative AI Learning Path (free with badge), OpenAI Academy AI Foundations (free with badge), University of Helsinki Elements of AI (free), Microsoft AB-730 (AI Business Professional, free path, ~$99 exam), Vanderbilt Prompt Engineering (direct university faculty), Grow with Google AI Essentials, and DeepLearning.AI AI for Everyone.\n2. Workflows, Teams & Agent Builders: Claude Academy Building Effective Human-Agent Teams (free 45-min course), OpenAI Academy Agents and Workflows (free), Vanderbilt Agentic AI Primer for Leaders, Hugging Face AI Agents Course (free with certificates), 5-Day AI Agents Intensive Course with Google on Kaggle (free), DeepLearning.AI Agentic AI & Short Courses, and Microsoft AI Agents for Beginners (18 free lessons).\n3. Strategy, Leadership & Governance: Carnegie Mellon Heinz LEAAID and Tepper Leading with Agentic AI (direct CMU faculty, paid executive programs), Harvard Business School Online AI Essentials for Business (direct HBS faculty, paid), Wharton AI For Business Specialization (Coursera), AWS Skill Builder Generative AI for Decision Makers (free), OpenAI Academy Lead AI Adoption (free), Microsoft AB-731 (AI Transformation Leader, free path, ~$99 exam), InnovateUS Responsible AI for Public Organizations (free), NIST AI RMF 1.0 (free), OWASP Agentic Top 10 (2026, free), IAPP AIGP, ISACA AAIA/AAISM/AAIR, and ISO/IEC 42001.\n4. Process Improvement, Business Analysis & Data Foundations: USG/Kennesaw State Six Sigma Yellow Belt, TUMx Lean Production (free audit on edX), ASQ Lean Six Sigma guide (free), Duke AI Product Management Specialization (including Managing Machine Learning Projects), UVA Darden Digital Product Management & Agile Meets Design Thinking, University of Alberta Software Product Management, Scrum.org Scrum Guide & Open Assessments (free), Stanford Introduction to Statistics (no calculus), Google Data Analytics Certificate, University of Michigan Python for Everybody (free at py4e.com), and Harvard CS50P (free at cs50.harvard.edu/python with free CS50 certificate).\n5. IT Delivery, Cloud & Advanced AI Engineering: Stanford & DeepLearning.AI Machine Learning Specialization, Stanford Online AI Professional Program, Harvard CS50 AI (free at cs50.harvard.edu/ai with free CS50 certificate), Duke LLMOps Specialization, CMU 11-768 AI Agents open courseware (free), Hugging Face MCP & LLM Courses (free), AWS AIF-C01 & Skill Builder Agentic Plans, Microsoft Applied Skills free labs & AI-103, and PMI-CPMAI.\n\nCore rule from this hub: pair any course or certification with 2 or 3 small, verified workflows or prototypes built with safe Green (made-up or public) data, and ground business cases in process baselines and empirical data. Remind me that exam codes, fees, and Coursera preview policies change over time and to verify details on the provider's official site.\n\nStart by asking me five short questions and WAIT for my reply before recommending anything:\n1. What is my current role (everyday staff, team lead/manager, director/public-sector sponsor, or IT/technical builder) and AI comfort level?\n2. What is my main goal over the next 90 days (daily productivity, process/data foundations, leading a team rollout, governance/procurement, or technical building)?\n3. How many hours per week can I realistically spend, and do I want strictly free / zero-budget resources or employer-funded university/industry credentials?\n4. Which workplace ecosystem does my organization use (Microsoft 365/GCC, Google Workspace, AWS, Claude/OpenAI, or mixed)?\n5. Do I hold any existing credentials (PMP, CISA, CISM, CISSP, Lean Six Sigma), and do I need a short funding justification for my director?\n\nRemind me once not to share private or confidential work details. After I reply, build:\n- A tailored 6-step learning sequence (mixing free playbooks/courses and optional credentials with realistic hours and cost)\n- One practical book, research report, or show from the hub to follow\n- Two small, safe Green-data workplace exercises to build alongside studying\n- A calm week-by-week 90-day schedule\n- (If requested) A ready-to-send 4-sentence funding justification tied to a real operational bottleneck.\n\nStart now by asking only your opening questions, then stop and wait for my reply."
 }
