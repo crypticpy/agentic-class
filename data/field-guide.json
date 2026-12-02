@@ -104,7 +104,8 @@
             "A chat answers once and stops. An agent is given a goal and keeps working: it chooses a step, takes it, looks at the result and chooses the next one. That loop is what separates an agent from a chat.",
             "The model inside is the same one you chat with. What turns it into an agent is what is built around it: tools it can use, such as searching, reading files or running a calculation; somewhere to keep notes; and a rule for when to stop.",
             "This is why agents can do long jobs, and also why they can go wrong in new ways. Each step depends on the one before. If it misreads something at step two, every later step builds on that mistake.",
-            "People call the craft of setting this up agentic design. It comes down to four decisions: what the goal is, which tools the agent may use, what it must check along the way, and when it must stop and ask a person."
+            "People call the craft of setting this up agentic design. It comes down to four decisions: what the goal is, which tools the agent may use, what it must check along the way, and when it must stop and ask a person.",
+            "One common failure mode of the agent loop is a runaway fix loop: the agent tries to fix an error, breaks something else, and repeats five times while burning your usage allowance. Use a simple 2-try stop rule: after two failed fixes in a row, stop the agent, revert to a Save Point, and start fresh with a narrower request."
           ],
           "partsTitle": "The loop",
           "parts": [
@@ -206,6 +207,10 @@
             {
               "name": "The conversation so far",
               "text": "Including every wrong turn."
+            },
+            {
+              "name": "When to start a fresh chat",
+              "text": "Start fresh for a Critic/Reviewer, for a second repeatability run, when switching topics, or after 2 failed fix attempts."
             }
           ],
           "example": {
@@ -259,7 +264,7 @@
           "explain": [
             "An agent can only work with what it can reach. In the course you gave it files by uploading them. A connector gives it a live link instead, so it can look up today's calendar, search a shared drive, or read a ticket queue without you exporting anything first.",
             "MCP stands for Model Context Protocol (think of it as a Universal Plug for AI apps). It is a shared standard for building these links, the same way USB-C is a shared standard for plugs. Before it, each AI tool needed its own connector for each app. Now an app maker can build one MCP connector, and the main AI tools can all use it.",
-            "Each connector comes with a list of actions it allows. Some only read, such as searching for a document. Others write, such as sending a message or changing a record. Read the list before you turn a connector on, and turn off the write actions you do not need.",
+            "The security risk has a plain-English name: Prompt Injection (hidden instructions tucked inside an outside email, web page, vendor PDF, or third-party file that try to trick your agent into doing something you did not ask for). When an agent can read untrusted outside content AND also send messages or edit files, an attacker does not need your password to cause trouble. That is why read-only access and manual approval before sending or writing are your strongest guardrails.",
             "A connector also changes who is responsible for what the agent sees. Once it can read an inbox or a records system, everything in there is within its reach, including text written by outside people. For example, an outside email can contain wording that tricks the AI into doing something you did not ask for. For that reason, connecting a work system is a decision for your IT team. The course exercises used exported Green-data files so you could practice safely without one."
           ],
           "partsTitle": "What a connector is made of",
@@ -303,7 +308,8 @@
             "What is the difference between uploading a file and using a connector?",
             "What problem was MCP created to solve?",
             "What is the difference between a read action and a write action, and why does it matter?",
-            "What should I check before turning a connector on?"
+            "What should I check before turning a connector on?",
+            "What is prompt injection in plain English, and why do read-only permissions and manual approval protect against untrusted emails, web pages, or files?"
           ],
           "askYourself": [
             "Which information do you export by hand every week? Would a live link change the result, or only save the export?",
@@ -473,6 +479,10 @@
             {
               "label": "Course 3.5: AI Council",
               "href": "/learn?part=3&screen=c-4-claude-cowork"
+            },
+            {
+              "label": "Put AI to Work 3.5: Hand the Engagement to a Project Manager",
+              "href": "/put-ai-to-work?screen=hand-over"
             }
           ],
           "image": {
@@ -538,7 +548,8 @@
             "How do people keep track of what many agents are doing?",
             "What are the hidden costs of running more agents?",
             "What would a sensible limit be for one person, and how would I know I had passed it?",
-            "What is the practical difference between directing a small agent fleet and running an autonomous swarm, and why are swarms usually too costly for normal office work right now?"
+            "What is the practical difference between directing a small agent fleet and running an autonomous swarm, and why are swarms usually too costly for normal office work right now?",
+            "How should an everyday office worker decide when pairing two different AI models (for example, one to draft and another to critique) is worth the extra step?"
           ],
           "askYourself": [
             "How much time a week could you give to reviewing AI work?",
@@ -552,6 +563,14 @@
             {
               "label": "Put AI to Work 5.4: Right-Size the Fleet",
               "href": "/put-ai-to-work?screen=right-size-fleet"
+            },
+            {
+              "label": "Put AI to Work 5.2: Running Work Side by Side",
+              "href": "/put-ai-to-work?screen=side-by-side"
+            },
+            {
+              "label": "Field Guide: Control Rooms for Many Agents",
+              "href": "/field-guide?topic=control-rooms"
             }
           ],
           "image": {
@@ -624,7 +643,8 @@
             "What does each step up in complexity cost in money, time and risk?",
             "What signs show that a simple approach has truly run out?",
             "How do I measure whether a more complex setup is actually better?",
-            "Can you give me a short checklist for making this decision at work?"
+            "Can you give me a short checklist for making this decision at work?",
+            "Why is pairing a second AI model for a fresh critique often a smarter upgrade than adding a complex multi-agent setup?"
           ],
           "askYourself": [
             "What is the most elaborate AI setup you have built or been shown? What would the simplest version have been?",
@@ -706,9 +726,10 @@
           "leaveIt": [
             "A chat window would do the job.",
             "The files are real work records and IT has not approved the tool.",
-            "You are not able to check the result."
+            "You are not able to check the result.",
+            "You downloaded a third-party SKILL.md from the web without reading its plain-English instructions first."
           ],
-          "toolsNote": "The three covered in Build Bigger Projects. All three have desktop apps.",
+          "toolsNote": "Desktop folder workbenches covered in Build Bigger Projects (all have desktop apps). Browser builders such as Replit and Lovable work in the cloud with similar habits and increasingly offer multi-model choices.",
           "tools": [
             {
               "name": "Claude Code",
@@ -740,7 +761,8 @@
             "What can one of these tools do that a chat window cannot?",
             "What features do they all share, and why does each exist?",
             "What are the real risks of letting an AI change files on my computer, and how are they managed?",
-            "Please search for what has changed in these tools recently, with sources."
+            "Please search for what has changed in these tools recently, with sources.",
+            "What is the practical difference between a desktop folder workbench (like Claude Code, Codex, or Antigravity) and a browser app builder (like Replit or Lovable)?"
           ],
           "askYourself": [
             "What would you build if a patient assistant could work in a folder for an afternoon?",
@@ -908,7 +930,8 @@
           "leaveIt": [
             "You want something that works without upkeep. Use a vendor's app.",
             "It is a work computer. An unmanaged program with your access is exactly what IT policies exist to prevent.",
-            "You have no way to judge whether a piece of open-source software is trustworthy."
+            "You have no way to judge whether a piece of open-source software is trustworthy.",
+            "You have not read every line of any third-party skill or plugin before giving it permission to run."
           ],
           "toolsNote": "Two examples in this category.",
           "tools": [
@@ -948,6 +971,10 @@
             {
               "label": "Build Bigger Projects 2.1: Bring Your Saved Checklists",
               "href": "/build-bigger-projects?screen=bring-skills"
+            },
+            {
+              "label": "Field Guide: Before Any of This Touches Real Work",
+              "href": "/field-guide?topic=before-real-work"
             }
           ],
           "image": {
@@ -1171,7 +1198,8 @@
             "Everything in these sections used Green data (made-up or public information). That was a deliberate limit. The moment an agent touches real workplace data, a different set of rules applies, and they are not yours to waive.",
             "At most workplaces those rules are specific. Records an agent creates or changes may fall under retention policies (or public-records laws if you work in government). Customer and employee information is protected by privacy rules. Buying a tool goes through procurement, and any decision that affects a person needs a named human who made it and can explain it.",
             "You can still go ahead. Bring the right people in early, and bring something concrete with you. An IT or records officer can do a great deal with \"here is my one-page plan, here is what it would touch\" and very little with \"can we use AI?\"",
-            "The most useful thing you can do for your organization is be the person who understands both sides: what these tools can do, and why the rules exist. These sections were written to help you become that person."
+            "The most useful thing you can do for your organization is be the person who understands both sides: what these tools can do, and why the rules exist. These sections were written to help you become that person.",
+            "One frequent question about personal accounts: \"If I turn off model training in my personal settings, can I paste real work files?\" The honest answer is no. Consumer accounts still carry different data-retention windows, audit terms, and human-review clauses than an organization-approved workspace, and untrusted external content (prompt injection inside emails, web pages, or third-party skills) can also create risks. Always check privacy settings on personal practice accounts, keep practice strictly on Green data, and get IT sign-off before real work touches any tool."
           ],
           "partsTitle": "Six questions to bring to IT, records and legal",
           "parts": [
@@ -1222,7 +1250,8 @@
             "What kinds of rules usually apply to AI use at work: privacy, record retention, procurement, and accountability?",
             "What should I find out about a tool's data handling before proposing it?",
             "How do I write a short, specific request to my IT team?",
-            "Which of these rules vary by country or state, so that I must check locally instead of trusting your answer?"
+            "Which of these rules vary by country or state, so that I must check locally instead of trusting your answer?",
+            "How do data-training opt-out and retention settings differ between personal AI accounts and work accounts, and why does opting out on a personal account still not clear it for real work records?"
           ],
           "askYourself": [
             "Do you know who in your organization decides on AI tools? If not, that is the first thing to find out.",
@@ -1240,6 +1269,14 @@
             {
               "label": "Put AI to Work: Your Operating Plan",
               "href": "/put-ai-to-work?screen=operating-plan"
+            },
+            {
+              "label": "Field Guide: Connectors and MCP",
+              "href": "/field-guide?topic=connectors"
+            },
+            {
+              "label": "Field Guide: Bots: Agents That Live in Your Team's Tools",
+              "href": "/field-guide?topic=agents-in-team-chat"
             }
           ],
           "image": {
@@ -1257,7 +1294,8 @@
             "Reading about agents only goes so far. You learn the most from a project you finish, and the easiest projects to finish are small. Each project below fits in one to three sittings and uses Green data only (information that is already public or that you make up).",
             "A good practice project passes three tests. You can describe the finished result in one sentence. You can check it yourself, because you already know the right answer or can verify it by hand. It needs no real names, accounts, or records from work.",
             "Pick by the idea you want to practice. The first two projects work in the chat tool you already have. Projects 3 and 4 use research mode or a multi-step chain. Project 5 uses an agent tool on your own computer (as in Build Bigger Projects), and Project 6 practices a scheduled briefing plus a small test set.",
-            "When you finish one, write three lines about it: what you built, how you checked it, and what you would change. Those notes are useful to bring to your supervisor or IT team if you later want to try something similar with real work."
+            "When you finish one, write three lines about it: what you built, how you checked it, and what you would change. Those notes are useful to bring to your supervisor or IT team if you later want to try something similar with real work.",
+            "Bonus habit for any of the six projects above: once you have a draft, paste it into a second AI model (or a brand-new chat) as a skeptical Red Team reviewer. It is the fastest, lowest-cost way to practice multi-model quality checking."
           ],
           "partsTitle": "Six projects, smallest first",
           "parts": [
@@ -1396,6 +1434,14 @@
             {
               "label": "Use AI as Your Teacher",
               "href": "/field-guide?topic=ai-as-teacher"
+            },
+            {
+              "label": "Put AI to Work: Your Operating Plan",
+              "href": "/put-ai-to-work?screen=operating-plan"
+            },
+            {
+              "label": "Field Guide: Projects to Try Next",
+              "href": "/field-guide?topic=project-ideas"
             }
           ],
           "image": {

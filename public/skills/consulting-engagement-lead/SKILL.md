@@ -26,17 +26,23 @@ Write a problem statement: the decision to be made, who makes it, the deadline, 
 Describe how things work today using the files. Before counting anything, check the data for duplicate rows, inconsistent spellings and missing periods, and say what you found. Then give the three biggest problems, each with a number and its source.
 
 ## Phase 3: Options (role: Strategist)
-Give three real options. One must be "change nothing", costed honestly, including staff time and risk. For each option: cost in year 1 and over 3 years, what it fixes, what it does not fix, and which rules from Phase 1 it meets.
+Give three real options. One must be "change nothing", costed honestly, including staff time and risk. For each option show: cash cost in year 1, cash cost over 3 years, annual staff time kept **strictly separate from cash** (never describe staff hours saved as budget dollars saved), what it fixes, what it does not fix, and which rules from Phase 1 it meets. Show all arithmetic.
 
 ## Phase 4: Recommend (role: Engagement Manager)
 Recommend one option, or a sequence. Put the recommendation in the first sentence. Follow with the three strongest reasons and the three assumptions it depends on.
 
 ## Phase 5: Red Team (role: Critic)
-Change sides. Attack the recommendation as a skeptical finance director would. Give the five or six strongest objections, and say which ones should change the recommendation. Then write the revised recommendation.
+Run the Critic isolated from the earlier reasoning: either tell the user to open a **fresh chat (or a second AI model)** with only the recommendation and source files, or spawn a read-only critic sub-agent that receives only the recommendation and source files. Attack the recommendation as a skeptical finance director with no opening praise, giving the five or six strongest objections tied to numbers or assumptions, flagging any fake cash-vs-staff-time savings, and saying which objections should change the recommendation.
+
+## Lead Orchestrator Mode (Optional, End-to-End Run)
+If the user asks you to run all five phases as a lead orchestrator with sub-agents:
+1. Show your numbered plan first and **STOP** for approval before starting.
+2. Keep the Phase 5 Critic isolated so it sees only the recommendation and source files.
+3. End with an **Account of Work** listing which helper did what, which files were read, every data cleanup change, and any open questions.
 
 ## Manual Verification Checklist
 Tell the user to do these by hand:
-- [ ] Recount one diagnosis number in the source file.
+- [ ] Recount one diagnosis number in the source file (and verify duplicates were removed).
 - [ ] Redo the 3-year cost of the recommended option on a calculator.
-- [ ] Confirm the "change nothing" option includes staff time.
+- [ ] Confirm the "change nothing" option includes both cash and staff time, with hours kept separate from cash savings.
 - [ ] Check the Red Team changed something. If it changed nothing, ask it to try harder.

@@ -15,17 +15,17 @@ skill: put-ai-to-work-coach
 | Peer-city research | A long research assignment from my one-page brief | Choose the cities and the questions | Open three links and confirm the quote and the date |
 | Two-week update on the booking decision | My standing team drafts it | Read, edit and send it myself | Ten-minute review, three facts sampled |
 
-## 2. My team
-| Role | Owns | May not do |
-| --- | --- | --- |
-| Researcher | Facts from outside | State a fact without a link, a quote and a date |
-| Analyst | Numbers from my files | Count before checking for duplicates. Describe hours as money |
-| Drafter | The one-page update | Add anything that is not in a handoff |
-| Critic | A ranked list of objections | See the reasoning first, or repeat a settled objection |
+## 2. My team & model choices
+| Role | Owns | May not do | Tool / model |
+| --- | --- | --- | --- |
+| Researcher | Facts from outside | State a fact without a link, a quote and a date | Deep-research chat |
+| Analyst | Numbers from my files | Count before checking for duplicates. Describe hours as money | Primary work chat |
+| Drafter | The one-page update | Add anything that is not in a handoff | Primary work chat |
+| Critic | A ranked list of objections | See the reasoning first, or repeat a settled objection | Fresh chat (or second model) |
 
-The team shares one project space: standing instructions, five reference files and a running log.
+The team shares one project space: standing instructions, five reference files and a plain-text running log that copies cleanly across models.
 
-## 3. My standing orders
+## 3. My scheduled briefings (standing orders)
 | When | What | Sources |
 | --- | --- | --- |
 | Monday, 7:00 AM | Booking watch briefing | Three public city pages and public news from the last 7 days |

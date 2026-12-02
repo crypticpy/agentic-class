@@ -125,20 +125,20 @@ const LEVEL_META: Record<
   { short: string; label: string; badgeClass: string }
 > = {
   1: {
-    short: "Level 1",
-    label: "Level 1 · Core Habits",
+    short: "Starter",
+    label: "Starter · Core Habits",
     badgeClass:
       "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]",
   },
   2: {
-    short: "Level 2",
-    label: "Level 2 · Methods & Tools",
+    short: "Builder",
+    label: "Builder · Methods & Tools",
     badgeClass:
       "border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]",
   },
   3: {
-    short: "Level 3",
-    label: "Level 3 · Systems & Skills",
+    short: "System",
+    label: "System · Multi-Step & Skills",
     badgeClass:
       "border border-[var(--accent-terracotta)]/35 bg-[var(--bg-amber-tint)] text-[var(--accent-terracotta-dark)]",
   },

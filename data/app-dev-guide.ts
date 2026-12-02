@@ -150,7 +150,7 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     tools:
       "Claude Code, OpenAI Codex, Cursor, Google Antigravity, or VS Code with Copilot",
     bestWhen:
-      "You are on a personal Mac or PC (or an IT-approved developer workstation), have a paid AI coding plan if required, and want full control over files and Git on your own machine.",
+      "You are on a personal Mac or PC (or an IT-approved developer workstation), have a paid AI coding plan if required, and want full control over files and Git on your own machine. When you are ready to try Claude Code, Codex, or Antigravity with a project House Rules file (AGENTS.md / CLAUDE.md), Build Bigger Projects walks you through your first folder project step by step.",
     pros: [
       "Files sit in one folder on your computer (for example, AI-Projects/my-first-app), so you own every line directly.",
       "Works well with Git, GitHub, and your own SKILL.md checklists, with private local previews before anything goes online.",

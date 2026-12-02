@@ -107,6 +107,15 @@ export function PlaybookSection({
               </button>
               , then move through Stages 1–6.
             </p>
+            {embeddedInCourse && (
+              <p className="mt-2.5 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/75 px-3.5 py-2 text-xs leading-relaxed text-[var(--ink-primary)]">
+                <strong className="font-semibold text-[var(--accent-teal-dark)]">
+                  How to use this map today:
+                </strong>{" "}
+                Skim Stages 1–6 as your roadmap for Parts 1–3. On Screen 1.3
+                below, you only practice <strong>Stage 0 (Project Folder &amp; Brief)</strong>.
+              </p>
+            )}
           </div>
 
           <div className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)]">

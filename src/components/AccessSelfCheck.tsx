@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import {
   AlertCircle,
@@ -12,8 +13,36 @@ import {
   ShieldQuestion,
 } from "lucide-react";
 import { ResourceIcon, ResourceThumbnail } from "./video";
+import { SelfCheck } from "./learning-extras";
 import { ACCESS_TIERS, SAFETY_ZONES } from "@data/portal-content";
-import type { AccessTierId, ResourceItem } from "@/lib/types";
+import type { AccessTierId, ResourceItem, SelfCheckQuestion } from "@/lib/types";
+
+const SAFETY_TRIAGE_QUESTIONS: SelfCheckQuestion[] = [
+  {
+    question:
+      "You export an internal department budget table and remove all employee names. Which data tier is it?",
+    options: [
+      "Green: safe to paste into any free personal AI account",
+      "Yellow: still internal organizational numbers; keep it inside your approved work AI workspace",
+      "Red: never allowed in any AI tool under any circumstance",
+    ],
+    correctIndex: 1,
+    explanation:
+      "Removing names helps with privacy, but real internal budgets, drafts, and non-public metrics are still Yellow data and belong only in an IT-approved work AI workspace (never a free personal account).",
+  },
+  {
+    question:
+      "You turn off 'Improve the model for everyone' on your personal ChatGPT or Claude account. Can you now paste resident or HR records for a quick summary?",
+    options: [
+      "Yes, because training is turned off",
+      "Only if you delete the chat afterward",
+      "No: personal accounts are still outside workplace governance; Red data stays out of unapproved tools",
+    ],
+    correctIndex: 2,
+    explanation:
+      "Opting out of training on a consumer account does not grant workplace security, retention, or compliance approval. Real personal, HR, or resident records (Red data) never go into personal AI tools.",
+  },
+];
 
 interface AccessSelfCheckProps {
   selectedTierId: AccessTierId;
@@ -34,6 +63,9 @@ export function AccessSelfCheck({
   onJumpToPath,
   embeddedInCourse = false,
 }: AccessSelfCheckProps) {
+  const [triageAnswers, setTriageAnswers] = useState<Record<number, number>>(
+    {}
+  );
   const activeTier =
     ACCESS_TIERS.find((t) => t.id === selectedTierId) ?? ACCESS_TIERS[0];
   const watchFirst = resources.find(
@@ -148,8 +180,8 @@ export function AccessSelfCheck({
             </div>
 
             <div className="space-y-4 lg:col-span-5">
-              {/* Watch First Video Card right near the top */}
-              {watchFirst && (
+              {/* Watch First Video Card right near the top (hidden when embedded on Screen 1.1 because Screen 1.2 teaches this video) */}
+              {watchFirst && !embeddedInCourse && (
                 <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-4">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
@@ -311,6 +343,25 @@ export function AccessSelfCheck({
                 </div>
               );
             })}
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal)]">
+              Quick Check · Practice Green / Yellow / Red
+            </p>
+            <p className="mt-1 text-xs text-[var(--ink-muted)]">
+              Two quick everyday scenarios before you move to Screen 1.2.
+            </p>
+            <div className="mt-3">
+              <SelfCheck
+                idPrefix="safety-triage"
+                questions={SAFETY_TRIAGE_QUESTIONS}
+                answers={triageAnswers}
+                onAnswer={(q, o) =>
+                  setTriageAnswers((prev) => ({ ...prev, [q]: o }))
+                }
+              />
+            </div>
           </div>
         </div>
       </div>

@@ -251,6 +251,13 @@
       "label": "Linden Ridge 12-Month Review",
       "kind": "Text",
       "description": "A made-up neighboring city's review of its online booking launch, mixing findings, opinion and marketing."
+    },
+    {
+      "id": "booking-two-week-update-draft",
+      "file": "/practice/booking-two-week-update-draft.txt",
+      "label": "Flawed Two-Week Update Draft (For Review)",
+      "kind": "Text",
+      "description": "A fictional AI-drafted two-week update with four planted flaws to practice your 10-minute review routine on Screen 4.3."
     }
   ]
 }

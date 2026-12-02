@@ -9,14 +9,14 @@ skill: agent-team-designer
 **The ongoing work:** until the director decides, Riley needs a short update every two weeks on what is known, what has changed and what is still open.
 
 ## 1. The roster
-| Role | Owns | May not do | Hands over to | A good handoff contains |
+| Role | Owns | May not do | Hands over to | Best-fit model / tool (optional) |
 | --- | --- | --- | --- | --- |
-| **Researcher** | Facts from outside: peer cities, published reviews | State a fact without a link, a quote and a date | Analyst | A table of facts, each with its source, and a "could not confirm" list |
-| **Analyst** | Numbers from our own files | Count before checking for duplicates. Describe hours as money | Drafter | Tables with the arithmetic shown and each number labeled |
-| **Drafter** | The two-week update, one page | Add a fact or number that is not in a handoff | Critic | A draft with every number traceable to a table |
-| **Critic** | A list of objections | See the Drafter's reasoning. Soften an objection | Riley | Objections ranked, each tied to a number or an assumption |
+| **Researcher** | Facts from outside: peer organizations, published reviews | State a fact without a link, a quote and a date | Analyst | Web-research model |
+| **Analyst** | Numbers from our own files | Count before checking for duplicates. Describe hours as money | Drafter | Strong spreadsheet / reasoning model |
+| **Drafter** | The two-week update, one page | Add a fact or number that is not in a handoff | Critic | Plain-English writing model |
+| **Critic** | A list of objections | See the Drafter's reasoning. Soften an objection | Riley | Different model or fresh chat for a second opinion |
 
-Riley owns the decision about what goes to the director, and sends it personally.
+Every handoff passes plain-text tables or Markdown notes so roles can work cleanly even if Riley pairs two different models or tools. Riley owns the decision about what goes to the director, and sends it personally.
 
 ## 2. Instructions for one role (the Analyst)
 > You are the Analyst on the booking system team. You work only from the files in this project. Before counting anything, remove exact duplicate rows and merge categories spelled more than one way, and say what you changed. Label every number as From the files, Assumption or Estimate, and show your arithmetic. Keep staff time separate from cash. If a number you need is not in the files, ask. Do not guess.
@@ -48,5 +48,5 @@ Riley opened a new chat inside the project and typed only: "Where are we, and wh
 
 ## 5. Review routine (ten minutes)
 - Read in full: the first paragraph, every number, the Critic's top three objections.
-- Sample: one number traced back to its file, one outside fact traced to its link.
+- Sample three facts chosen at random: trace each one back to its source file or original link.
 - Send back if: any number has no source, or the Critic raised nothing new.

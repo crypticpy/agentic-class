@@ -254,7 +254,7 @@
             "Writing down what you already believe is the part people skip. If you leave it out, the research tends to confirm it. If you write it down as something to test, you get a fairer answer."
           ],
           "worked": {
-            "intro": "Cedar Hollow Parks & Recreation is deciding whether to replace its 2012 booking system. Here is the prompt that produced its research brief.",
+            "intro": "Read (or attach) booking-system-current-notes.txt to answer the five questions. Riley Park is looking at whether Cedar Hollow should replace its 2012 facility-booking system. Notice that this prompt writes the brief first and forbids starting the research early.",
             "prompt": "Help me write a one-page research assignment. Do not start researching yet.\n\nAsk me these five questions one at a time and wait for each answer:\n1. What decision will this research help someone make, and who makes it?\n2. What do I already know or believe?\n3. What is in scope and what is not?\n4. Which sources do I trust for this, and which do I not?\n5. What should the finished report look like, and how long?\n\nThen write the brief with these headings: The question, The decision it serves, What we already believe (to be tested), In scope, Out of scope, Sources to use first, Sources to treat with caution, What to return, Rules for the researcher.\n\nUnder Rules, include: a working link and a date for every fact; say \"not found\" instead of estimating; separate what a source measured from what it claims.",
             "exampleId": "research-brief-example",
             "practiceFileIds": [
@@ -328,7 +328,7 @@
           ],
           "worked": {
             "intro": "Two made-up vendors sent Cedar Hollow a sales sheet each. This prompt sorts their claims and calculates what each would really cost at 2,340 bookings a year.",
-            "prompt": "I have attached two vendor sales sheets and my notes on how our booking system works today. Both sheets were written by the vendors.\n\nFirst, restate our need in three lines: what the product must do, who uses it, and which rules it must meet. Wait for me to confirm.\n\nThen:\n1. Put each numbered claim in a table: Claim, Who says it, Type, What would prove it. Type must be Checkable fact, Needs proof, or Sales language.\n2. Calculate the true yearly cost of each vendor at our volume. Include every recurring fee and show the arithmetic.\n3. Calculate the total over three years, including one-time costs.\n4. Write 8 demo questions that would expose a weak answer.\n5. List what the sheets do not tell us.\n\nDo not recommend a vendor. Do not estimate a price that is not written down.",
+            "prompt": "I have attached two vendor sales sheets (booking-vendor-one-pagers.txt), our current booking notes (booking-system-current-notes.txt), and our budget notes (booking-system-budget-line.txt). Both sheets were written by the vendors.\n\nFirst, restate our need in three lines: what the product must do, who uses it, and which rules it must meet. Wait for me to confirm.\n\nThen:\n1. Put each numbered claim in a table: Claim, Who says it, Type, What would prove it. Type must be Checkable fact, Needs proof, or Sales language.\n2. Calculate the true yearly cost of each vendor at our volume. Include every recurring fee and show the arithmetic.\n3. Calculate the total over three years, including one-time costs.\n4. Write 8 demo questions that would expose a weak answer.\n5. List what the sheets do not tell us.\n\nDo not recommend a vendor. Do not estimate a price that is not written down.",
             "exampleId": "vendor-scan-example",
             "practiceFileIds": [
               "booking-vendor-one-pagers",
@@ -537,7 +537,7 @@
             "End every item with a \"so what\": one practical sentence. If you cannot write one, the item does not belong in the briefing."
           ],
           "worked": {
-            "intro": "This briefing uses Cedar Hollow's own complaint log for the inside view. The outside half is left as a template on purpose, because your own run should fill it with real, dated sources.",
+            "intro": "This briefing uses Cedar Hollow's own complaint log for the inside view. The outside half is left as a template on purpose, because your own run should fill it with real, dated sources. Keep the answer key outside your chat; it is only for your own hand-check.",
             "prompt": "Write a one-page trend briefing on resident facility booking for our Parks & Recreation Director. I have attached our complaint log and our notes on the current system.\n\nFirst, check the complaint log for duplicate rows and for categories spelled more than one way. Tell me what you found and wait for me to say continue.\n\nPart A, from our files only: three items. For each: What is changing, Evidence (with the count), How sure (Trend, Early signal or Single mention), and So what for us.\n\nPart B, from outside sources: up to three items in the same format. Every item needs a source name, a date and a link. Only call something a Trend if two independent sources agree. Use sources from the last 12 months. Leave out anything with no date.\n\nEnd with: What to watch, What we left out, and today's date.",
             "exampleId": "trend-briefing-example",
             "practiceFileIds": [
@@ -661,7 +661,7 @@
           },
           "capabilities": [],
           "fallback": "",
-          "skillSlug": "process-mapper",
+          "skillSlug": "workflow-chainer",
           "buildsOn": [
             {
               "label": "Course 1.2: Chat vs. Workflow vs. Agent",
@@ -695,7 +695,7 @@
             "Then run the whole chain a second time on the same input. The wording will differ and the numbers should not. If the numbers change between runs, the chain is not yet safe to reuse."
           ],
           "worked": {
-            "intro": "Here the complaint summary chain is run twice on the same practice log. Both runs give 47 unique complaints and the same counts. Compare yours with the answer key.",
+            "intro": "Here the complaint summary chain is run twice on the same practice log. Both runs give 47 unique complaints and the same counts. Compare yours with the answer key. Keep the answer key outside your chat; it is only for your own hand-check.",
             "prompt": "Run the chain below on the attached file, one step at a time.\n\nRules:\n- Do one step, show me the output and the gate check, then stop and wait for me to say continue.\n- If a gate check fails, fix that step before going on.\n- Do not start any step marked \"You decide\".\n\nThe chain:\n1. Data check: remove exact duplicate rows, merge categories spelled more than one way, and list what you changed. Gate: row count before and after.\n2. Count: count by category and by month, with each share. Gate: I will recount one category by hand.\n3. Draft: write a one-page note with three things the director should know. Gate: every number in the note must appear in a table from step 2.\n4. You decide: I will write the recommendation.\n\nDo not call anything a trend from fewer than 12 months of data.",
             "exampleId": "workflow-chain-example",
             "practiceFileIds": [
@@ -718,7 +718,9 @@
             "hints": [
               "Use made-up or scrubbed data for the first two runs.",
               "If the runs disagree, the usual cause is a vague instruction. Tighten that step and run again.",
-              "Save each step's instructions as a saved checklist so the chain card can name them."
+              "Save each step's instructions as a saved checklist so the chain card can name them.",
+              "If the AI skips a STOP gate and runs all steps at once, reply: \"Stop. Ignore Steps 2 to 4 for now. Show me only Step 1 and its gate check so I can verify it first.\"",
+              "Open a brand-new chat for Run 2 so the AI cannot copy its earlier reply."
             ]
           },
           "coachGoal": "run a multi-step chain by hand with a check after every step",
@@ -726,7 +728,7 @@
           "check": {
             "title": "Run it twice and compare",
             "steps": [
-              "Run the chain twice on the same file.",
+              "Open a brand-new chat for Run 2 on the same file so the AI cannot copy Run 1's numbers.",
               "Compare the numbers, not the wording. On the practice log both runs should give 47 unique complaints and 16 about availability.",
               "If any number differs, find the step where the runs split and tighten its instructions."
             ]
@@ -775,8 +777,8 @@
             "Keep the last step for yourself. The agent prepares the package. You decide what it means and what to recommend. That split between preparing and deciding carries through the rest of this section."
           ],
           "worked": {
-            "intro": "Section 4 of the example shows the complaint chain run by an agent in one go. It stopped three times, corrected one of its own sentences, and left the recommendation to Riley.",
-            "prompt": "Run the chain on the attached chain card (from Screen 2.1), using the attached data file (booking-complaint-log.csv).\n\nWork through the steps in order by yourself, with these rules:\n1. Stop at every gate. Show me the gate check and wait for my go-ahead.\n2. If a gate check fails, fix the step and show me again.\n3. Do not start any step marked \"You decide\".\n4. Do not send, share or save anything outside this chat.\n\nWhen you reach the end, give me an account of your work: what you did at each step, what you changed in the data, and anything you were unsure about.\n\n[Attach or paste your chain card here if you are starting a fresh chat, along with your CSV file]",
+            "intro": "Section 4 of the example shows the complaint chain run by an agent in one go. It stopped three times, corrected one of its own sentences, and left the recommendation to Riley. Keep the answer key outside your chat; it is only for your own hand-check.",
+            "prompt": "Run the chain on the attached chain card (from Screen 2.2), using the attached data file (booking-complaint-log.csv).\n\nWork through the steps in order by yourself, with these rules:\n1. Stop at every gate. Show me the gate check and wait for my go-ahead.\n2. If a gate check fails, fix the step and show me again.\n3. Do not start any step marked \"You decide\".\n4. Do not send, share or save anything outside this chat.\n\nWhen you reach the end, give me an account of your work: what you did at each step, what you changed in the data, and anything you were unsure about.\n\n[Attach or paste your chain card here if you are starting a fresh chat, along with your CSV file]",
             "exampleId": "workflow-chain-example",
             "practiceFileIds": [
               "booking-complaint-log",
@@ -798,7 +800,8 @@
             "hints": [
               "Choose manual approval if your tool offers it.",
               "If the agent runs past a gate, stop it and say so. Then add \"wait for my go-ahead\" to the chain card.",
-              "No agent mode? Paste the chain card into a normal chat and say \"continue\" at each gate. You are the conveyor belt, and the chain still works."
+              "No agent mode? Paste the chain card into a normal chat and say \"continue\" at each gate. You are the conveyor belt, and the chain still works.",
+              "If the agent blows past a gate without stopping, reply: \"Stop. Go back to Gate 1, show me only the check and numbers for Step 1, and wait for my approval.\""
             ]
           },
           "coachGoal": "hand a chain to an agent while keeping a check at every step",
@@ -945,7 +948,9 @@
             "hints": [
               "Keep the answer key away from the AI. It is for you.",
               "If you have no data, describe the process step by step and mark every time as your own estimate.",
-              "A project space keeps the files and the scope together for the next two screens."
+              "A project space keeps the files and the scope together for the next two screens.",
+              "Keep this chat open (or copy your agreed Scope and Diagnosis into a note) so you can carry it straight into Screen 3.3.",
+              "If the AI skips ahead to Phase 2 before you approve Phase 1, reply: \"Stop. Let us agree on Phase 1 Scope first before you analyze the files.\""
             ]
           },
           "coachGoal": "scope an operational problem and diagnose how things work today using counted facts",
@@ -997,7 +1002,7 @@
           ],
           "worked": {
             "intro": "This is Phases 3 and 4 of the Cedar Hollow engagement. Notice that \"change nothing\" is not free: it takes $3,600 a year in cash plus 375 hours of staff time (worth about $12,000 in staff capacity, kept separate from the cash budget).",
-            "prompt": "Continue our five-phase consulting engagement using the Scope and Diagnosis we agreed in Screen 3.2. I have also attached two vendor sales sheets.\n\nPhase 3, as Strategist: give three real options. One must be \"change nothing\". For each option show: cash cost in year 1, cash cost over 3 years, staff time a year (kept separate from cash), what it fixes, what it does not fix, and which of our rules it meets. Show all arithmetic. Then stop and wait for me.\n\nPhase 4, as Engagement Manager, only after I say continue: recommend one option or a sequence. Put the recommendation in the first sentence. Give the three strongest reasons, then the three assumptions it depends on.\n\nDo not describe staff hours saved as money saved. Label every number as From the files, Assumption or Estimate.\n\n[Run this in the same chat as Screen 3.2, or paste your agreed Scope and Diagnosis below if starting a fresh chat]",
+            "prompt": "Continue our five-phase consulting engagement using the Scope and Diagnosis we agreed in Screen 3.2. I have also attached our two vendor sales sheets (booking-vendor-one-pagers.txt), our budget notes (booking-system-budget-line.txt), and the Linden Ridge peer review (booking-pilot-evaluation-summary.txt).\n\nPhase 3, as Strategist: give three real options. One must be \"change nothing\". For each option show: cash cost in year 1, cash cost over 3 years, staff time a year (kept separate from cash), what it fixes, what it does not fix, and which of our rules it meets. Show all arithmetic. Then stop and wait for me.\n\nPhase 4, as Engagement Manager, only after I say continue: recommend one option or a sequence. Put the recommendation in the first sentence. Give the three strongest reasons, then the three assumptions it depends on.\n\nDo not describe staff hours saved as money saved. Label every number as From the files, Assumption or Estimate.\n\n[Run this in the same chat as Screen 3.2, or paste your agreed Scope and Diagnosis below if starting a fresh chat]",
             "exampleId": "consulting-engagement-example",
             "practiceFileIds": [
               "booking-vendor-one-pagers",
@@ -1068,11 +1073,12 @@
           ],
           "worked": {
             "intro": "This is Phase 5 of the Cedar Hollow engagement. The critic raised six objections, and four of them changed the recommendation.",
-            "prompt": "You are a skeptical finance director. You did not write the recommendation below and you owe its authors nothing.\n\nRead the recommendation and the source files. Then:\n1. Give the six strongest objections, strongest first. For each one, name the number or assumption it attacks.\n2. Say which objections should change the recommendation, and how.\n3. Name anything the recommendation presents as a saving that is not a saving.\n4. Say what evidence would change your mind.\n\nDo not open with praise. Do not soften an objection. If the recommendation is sound, say so only after you have tried to break it.\n\nRecommendation:\n[Paste only the recommendation and its assumptions here, not the reasoning]",
+            "prompt": "You are a skeptical finance director. You did not write the recommendation below and you owe its authors nothing.\n\nRead the recommendation below and the three attached source files (booking-vendor-one-pagers.txt, booking-pilot-evaluation-summary.txt, and booking-system-budget-line.txt). Then:\n1. Give the six strongest objections, strongest first. For each one, name the number or assumption it attacks.\n2. Say which objections should change the recommendation, and how.\n3. Name anything the recommendation presents as a saving that is not a saving.\n4. Say what evidence would change your mind.\n\nDo not open with praise. Do not soften an objection. If the recommendation is sound, say so only after you have tried to break it.\n\nRecommendation:\n[Paste only the recommendation and its assumptions here, not the reasoning]",
             "exampleId": "consulting-engagement-example",
             "practiceFileIds": [
               "booking-pilot-evaluation-summary",
-              "booking-system-budget-line"
+              "booking-system-budget-line",
+              "booking-vendor-one-pagers"
             ]
           },
           "brief": {
@@ -1090,7 +1096,9 @@
             "hints": [
               "Pick the critic your real audience resembles: a finance director, an auditor, a council member, a front-line supervisor.",
               "Run two critics with different roles and compare what each one caught.",
-              "Save the critic as a skill or a custom helper so you can reuse it."
+              "Save the critic as a skill or a custom helper so you can reuse it.",
+              "Easiest multi-model habit: paste your recommendation into a DIFFERENT AI tool or model for the Red Team so the Critic does not share the Drafter's blind spots.",
+              "After deciding which objections to accept, bring those specific changes back to your Screen 3.3 chat (or revise your recommendation by hand)."
             ]
           },
           "coachGoal": "set up a critic role that properly tests my recommendation",
@@ -1112,7 +1120,7 @@
             "custom-agents"
           ],
           "fallback": "No custom helpers on your account? Open a new chat, paste the critic prompt and the recommendation, and you have the same thing.",
-          "skillSlug": "strategy-critic",
+          "skillSlug": "red-team-critic",
           "buildsOn": [
             {
               "label": "Course 3.5: The 4-Role AI Council",
@@ -1162,7 +1170,10 @@
             "hints": [
               "Choose manual approval if your tool offers it, so the agent asks before each action.",
               "If the agent skips the plan, stop it and ask again. The plan is your first quality check.",
-              "No agent mode? Read the illustration and list what you would have caught."
+              "No agent mode? Read the illustration and list what you would have caught.",
+              "Start a brand-new chat outside your Screen 3.2 to 3.4 conversation so the Lead Agent cannot copy your earlier answers.",
+              "Hit a file-upload limit on a free plan? Attach the CSV file and paste the short .txt notes directly below your prompt.",
+              "If the agent skips the approval step and jumps straight into drafting, reply: \"Stop. Show me only your numbered plan first and wait for my go-ahead.\""
             ]
           },
           "coachGoal": "hand a multi-phase engagement to a lead agent and review its work properly",
@@ -1221,7 +1232,7 @@
           ],
           "worked": {
             "intro": "Riley needs a short update on the booking decision every two weeks. This prompt designs a four-role team for it: Researcher, Analyst, Drafter and Critic.",
-            "prompt": "Help me design a small standing team of AI helpers for work that comes back regularly.\n\nFirst ask me: what work comes back every week or month, what goes in, what must come out, who reads it, and what has gone wrong before.\n\nThen write a roster as a table: Role, Owns, May not do, Hands over to, What a good handoff contains. Use three or four roles with plain names. No two roles may own the same output. Every role needs at least one \"may not do\".\n\nFor each role, write two or three sentences of instructions I can paste into my AI tool.\n\nI am accountable for everything the team produces. Nothing is sent to anyone until I have read it. Do not suggest connecting email, shared drives or work systems.",
+            "prompt": "Help me design a small standing team of AI helpers for work that comes back regularly.\n\nFirst ask me: what work comes back every week or month, what goes in, what must come out, who reads it, and what has gone wrong before.\n\nThen write a roster as a table: Role, Owns, May not do, Hands over to, What a good handoff contains, and (optional) which model or tool fits that role best if I pair more than one. Use three or four roles with plain names. No two roles may own the same output. Every role needs at least one \"may not do\".\n\nFor each role, write two or three sentences of instructions I can paste into my AI tool.\n\nI am accountable for everything the team produces. Nothing is sent to anyone until I have read it. Do not suggest connecting email, shared drives or work systems.",
             "exampleId": "agent-team-example",
             "practiceFileIds": []
           },
@@ -1240,7 +1251,8 @@
             "hints": [
               "Start from the roles you used in Level 3. Most teams need a researcher or analyst, a drafter and a critic.",
               "Write \"may not do\" from mistakes you have already seen.",
-              "If your tool has no custom helpers, save each role's instructions as a saved checklist."
+              "If your tool has no custom helpers, save each role's instructions as a saved checklist.",
+              "Optional multi-model practice: assign one model to draft/analyze and a second model (or fresh chat) as your Critic, passing plain-text tables between them."
             ]
           },
           "coachGoal": "design a small standing team of AI roles for work that comes back regularly",
@@ -1378,10 +1390,12 @@
             "Pick the facts at random. If you only check the parts that look doubtful, you will miss the confident mistakes. Three facts picked at random tell you more than ten that looked doubtful."
           ],
           "worked": {
-            "intro": "Riley reviewed a two-week update in ten minutes. Two sampled facts were right. The third had turned a vendor's sales claim into a finding.",
+            "intro": "Open a brand-new chat (or a second AI model) so the reviewer is independent of the drafter. Paste booking-two-week-update-draft.txt as the draft to review, attach the three source files, and keep the answer key outside the chat for your own hand-check.",
             "prompt": "Help me review a piece of work produced by my AI team. You are a second reviewer. I decide whether it is good enough.\n\nI will give you the work, the instructions the team was given, and the sources.\n\n1. Tell me what to read in full: the first paragraph, every number, every recommendation, and any \"could not confirm\" list.\n2. Choose three facts from the work at random. For each, tell me which source to open and what to look for. Do not tell me whether it is right. I will check and report back.\n3. Compare the work with the instructions and list anything that was asked for and is missing.\n4. After I report my checks, sort every problem as Wrong fact, Skipped step, Overstated claim, Missing item or Style only.\n\nSay plainly what you checked yourself and what you did not.",
             "exampleId": "agent-review-example",
             "practiceFileIds": [
+              "booking-two-week-update-draft",
+              "booking-complaint-log",
               "booking-pilot-evaluation-summary",
               "booking-vendor-one-pagers",
               "booking-complaint-log-answer-key"
@@ -1402,7 +1416,8 @@
             "hints": [
               "Number the facts in the work and ask a colleague for three numbers, or roll a die.",
               "Set a timer. If the review takes thirty minutes, the work or the routine needs changing.",
-              "\"Send back if\" should be specific, such as \"any number with no source\"."
+              "\"Send back if\" should be specific, such as \"any number with no source\".",
+              "Always run this review prompt in a fresh chat (or a second AI tool), never in the same chat that drafted the update."
             ]
           },
           "coachGoal": "review work produced by AI in ten minutes without redoing it",
@@ -1555,6 +1570,7 @@
           "check": {
             "title": "Is every item dated and linked?",
             "steps": [
+              "Before turning on a schedule, run the prompt once by hand to confirm your account can actually open live web links (some work accounts turn web browsing off, which causes guessing).",
               "Check that each line has a date and a link.",
               "Open one link and confirm the page says what the briefing says.",
               "If the briefing reports a change, read the page yourself before you tell anyone."
@@ -1603,8 +1619,8 @@
             "Decide in advance what each workstream should do when it is unsure. Some should stop and ask. Others should leave a blank, list the question, and keep going. If an assignment stops to ask while you are in a meeting, it waits until you are back."
           ],
           "worked": {
-            "intro": "Riley started three assignments before a morning of meetings: more peer-city research, the complaint chain, and a demo question sheet. Section 1 of the example shows the three briefs and the boundary between them.",
-            "prompt": "I am about to start three pieces of work at the same time. Help me write a short brief for each so they do not overlap.\n\nAsk me to describe the three pieces of work. Then for each one write:\n- The job, in one sentence.\n- The sources it may use.\n- What it must not do.\n- What \"done\" looks like.\n- What to do when unsure: stop and ask, or leave a blank and list the question.\n\nThen check the three briefs against each other. If any two could produce the same output or touch the same subject, tell me, and write one sentence for each stating the boundary.\n\nFinish with the order I should start them in, longest first.",
+            "intro": "Riley started three assignments before a morning of meetings: peer refund rules, the complaint chain, and a demo question sheet. Use the prompt below first to draft all three briefs without overlap (then attach booking-complaint-log.csv when running Assignment B and booking-vendor-one-pagers.txt when running Assignment C). Section 1 of the example shows how Riley matched each assignment to the right tool/model strength and wrote clear boundaries.",
+            "prompt": "I am about to start three pieces of work at the same time. Help me write a short brief for each so they do not overlap.\n\nAsk me to describe the three pieces of work. Then for each one write:\n- The job, in one sentence.\n- The sources it may use.\n- What it must not do.\n- Which tool or model strength fits it best (optional, if you use more than one).\n- What \"done\" looks like.\n- What to do when unsure: stop and ask, or leave a blank and list the question.\n\nThen check the three briefs against each other. If any two could produce the same output or touch the same subject, tell me, and write one sentence for each stating the boundary.\n\nFinish with the order I should start them in, longest first.",
             "exampleId": "fleet-desk-example",
             "practiceFileIds": [
               "booking-complaint-log",
@@ -1746,7 +1762,7 @@
           ],
           "worked": {
             "intro": "After a month, Riley listed four standing pieces of work. Three had earned their place. One had produced nothing useful in four weeks and was removed. Sections 4 and 5 of the example show the review and what it all cost.",
-            "prompt": "Help me review everything my AI tools do for me on a regular basis.\n\nAsk me to list each standing piece of work: chains, teams, scheduled briefings and anything else that runs regularly.\n\nFor each one, ask me:\n1. What did it save or catch last month? I must give a real example.\n2. How long did I spend reviewing it?\n3. What information does it touch?\n\nPut the answers in a table and give a verdict for each: Keep, Change or Remove. Recommend Remove for anything where I could not give a real example.\n\nThen tell me the total time I spend reviewing each week, by my own estimates, and ask me whether that feels right.\n\nUse only what I tell you. Do not estimate savings for me.",
+            "prompt": "Help me review everything my AI tools do for me on a regular basis.\n\nAsk me to list each standing piece of work: chains, teams, scheduled briefings and anything else that runs regularly.\n\nFor each one, ask me:\n1. What did it save or catch last month? I must give a real example.\n2. How long did I spend reviewing it?\n3. What information does it touch?\n4. Does any agent hand work to another agent or act without a human stop/check? (If yes, flag it so I add a gate or remove it; keep a bounded fleet, not an autonomous swarm.)\n\nPut the answers in a table and give a verdict for each: Keep, Change or Remove. Recommend Remove for anything where I could not give a real example.\n\nThen tell me the total time I spend reviewing each week, by my own estimates, and ask me whether that feels right.\n\nUse only what I tell you. Do not estimate savings for me.",
             "exampleId": "fleet-desk-example",
             "practiceFileIds": []
           },
@@ -1760,7 +1776,8 @@
             "checkpoints": [
               "Did you give a real example for each \"keep\"?",
               "Did you count all of your review time?",
-              "Did you remove at least one thing, or can you say why not?"
+              "Did you remove at least one thing, or can you say why not?",
+              "Did you check that no agent runs or hands off work without a human checkpoint (bounded fleet, not an autonomous swarm)?"
             ],
             "hints": [
               "If you have been at this for less than a month, review what you have and set a date to do it again.",
@@ -1821,7 +1838,7 @@
           ],
           "worked": {
             "intro": "Here is Riley Park's plan at the end of the section. It fits on one page.",
-            "prompt": "Help me write a one-page operating plan for how I use AI at work. Ask me for each section one at a time and wait for my answer:\n\n1. The work I have handed off. For each: how it runs, what I still do myself, and how I check it.\n2. My team: each role, what it owns, and what it may not do.\n3. My scheduled briefings (standing orders): when each runs, what it produces, and which sources it uses.\n4. My review routine, in three lines.\n5. My safety gates: what data I use, what must be read by me before it goes anywhere, and what I have not connected.\n6. My limits: how many things I run at once, and my rule for removing one.\n7. What I want to learn next.\n\nUse my words. Keep it to one page. Do not add tasks, tools or claims I did not give you.",
+            "prompt": "Help me write a one-page operating plan for how I use AI at work. Ask me for each section one at a time and wait for my answer:\n\n1. The work I have handed off. For each: how it runs, what I still do myself, and how I check it.\n2. My team: each role, what it owns, what it may not do, and which tool or model I use for it (if I pair more than one).\n3. My scheduled briefings (standing orders): when each runs, what it produces, and which sources it uses.\n4. My review routine, in three lines.\n5. My safety gates: what data I use, what must be read by me before it goes anywhere, and what I have not connected.\n6. My limits: how many things I run at once, and my rule for removing one.\n7. What I want to learn next.\n\nUse my words. Keep it to one page. Do not add tasks, tools or claims I did not give you.",
             "exampleId": "operating-plan-example",
             "practiceFileIds": []
           },

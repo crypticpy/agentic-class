@@ -178,7 +178,8 @@
             "hints": [
               "If the install asks for extra tools such as Git, you can say yes. They are safe, and some features need them.",
               "If you get stuck installing, ask your ordinary chat AI. Paste the exact message you see.",
-              "Write down the plan you signed up for and how to cancel it."
+              "Write down the plan you signed up for and how to cancel it.",
+              "Privacy check: even if you turn off \"train on my data\" on a personal account, that still does not approve it for real work files. Stick to Green (made-up or public) data here."
             ]
           },
           "coachGoal": "install one agent tool on my own computer and open it safely on a practice folder",
@@ -240,7 +241,7 @@
             "Keep it to one page. When you correct the tool about the same thing a second time, add one sentence. You practiced the same habit on Put AI to Work Screen 4.4."
           ],
           "worked": {
-            "intro": "Riley answered five questions and got this file. It names the one file that must never change and gives four numbers the finished page has to match.",
+            "intro": "Riley answered five questions and got this file. It names the one file that must never change and gives four numbers the finished page has to match. Keep the answer key outside your practice folder; it is only for your own hand-check.",
             "prompt": "Help me write the instructions file for this project. Do not create any other file.\n\nAsk me these five questions one at a time and wait for each answer:\n1. What is this project for, and who will use the result?\n2. What is in the folder now, and which files must never be changed?\n3. What does finished look like? I should name something that can be checked.\n4. What should you always ask me before doing?\n5. What has gone wrong before in work like this?\n\nThen write the file in plain English, under 300 words, with these headings: What this project is, Who it is for, What is in this folder, Rules, How to check the work, Ask me first.\n\nShow me the file and wait for my approval before you save it.",
             "exampleId": "project-instructions-example",
             "practiceFileIds": [
@@ -320,7 +321,7 @@
             "Ask what it is unsure about. A plan with no open questions usually means the tool guessed. Marking up a plan takes about two minutes. Undoing a wrong build can take an hour."
           ],
           "worked": {
-            "intro": "The first plan for Riley's report had seven steps. Three were wrong: a login page nobody asked for, a trend line the data cannot support, and a step that would have overwritten the original log.",
+            "intro": "The first plan for Riley's report had seven steps. Three were wrong: a login page nobody asked for, a trend line the data cannot support, and a step that would have overwritten the original log. Keep the answer key outside your practice folder; it is only for your own hand-check.",
             "prompt": "Read the instructions file in this folder. Then plan the work below. Do not create or change any file yet.\n\nThe work: a one-page complaint report built from the log in the data folder.\n\nShow me the plan as a numbered list. For each step, say what you will do and how I can check it.\n\nThen tell me:\n1. Anything in the plan that I did not ask for.\n2. Any step that changes or deletes an existing file.\n3. What you are unsure about.\n\nWait for my approval before you start.",
             "exampleId": "build-plan-example",
             "practiceFileIds": [
@@ -399,7 +400,7 @@
             "After a few sessions you may move up one level, so that it edits files without asking and still asks before running commands. Never choose the level that removes every limit. The names differ by tool, and the panel below lists them."
           ],
           "worked": {
-            "intro": "Riley sent this after approving the plan. The report took five short steps, with a look at the page after each one.",
+            "intro": "Riley sent this after approving the plan. The report took five short steps, with a look at the page after each one. Keep the answer key outside your practice folder; it is only for your own hand-check.",
             "prompt": "Start the approved plan. Do step 1 only, then stop.\n\nWhen you stop, tell me:\n1. What you created or changed, as a list of files.\n2. How I can see the result myself, in plain steps.\n3. Anything that did not go as planned.\n\nDo not start step 2 until I say so. Do not create any file that is not in the plan without asking first.",
             "practiceFileIds": [
               "booking-complaint-log",
@@ -421,7 +422,8 @@
             "hints": [
               "To open a page it built, find the file in your folder and double-click it.",
               "If the tool says \"done\" and you see nothing, ask: \"Where is it, and how do I open it?\"",
-              "If it starts doing more than one step, stop it and say so. Then add a rule to your house rules file."
+              "If it starts doing more than one step, stop it and say so. Then add a rule to your house rules file.",
+              "2-try stop rule: if two fixes in a row do not solve a bug (or break something else), stop asking it to patch. Revert to your last Save Point and start a fresh session with a smaller request."
             ]
           },
           "coachGoal": "have an agent tool build a small project one step at a time while I check each step",
@@ -500,7 +502,8 @@
             "hints": [
               "A safe change to practice on: ask it to change a heading, then undo.",
               "Name copies so they sort in order: report-v1, report-v2.",
-              "If the tool offers to set up Git, you can say yes. Then ask it to explain, in two sentences, what that gives you."
+              "If the tool offers to set up Git, you can say yes. Then ask it to explain, in two sentences, what that gives you.",
+              "Use the 2-try stop rule: after two failed fix attempts in a row, stop burning quota in a loop, revert to your saved copy, and reopen a clean session."
             ]
           },
           "coachGoal": "undo an agent tool's changes and keep my own save points",
@@ -633,12 +636,13 @@
             "As you get comfortable, some multi-model workbenches and builders (including Antigravity, Replit, Lovable, and Copilot) even let you assign different models to different helpers, playing to each model's strengths (for example, one model to draft or code and a different model to review). Still, adding helpers does not improve the result by itself. Each one uses your plan allowance, and you still have to read what comes back. Use one when you can name its job, and skip heavy multi-agent swarms until simple two-helper routines feel easy."
           ],
           "worked": {
-            "intro": "Riley asked for one helper to check the finished page against the log, separately from the agent that built it.",
+            "intro": "Riley asked for one helper to check the finished page against the log, separately from the agent that built it. Keep the answer key outside your practice folder; it is only for your own hand-check.",
             "prompt": "Use one helper (a sub-agent) for this job, and tell me when it starts and when it finishes.\n\nThe helper's job: check report.html against the complaint log in the data folder. It must not change any file.\n\nIt should report:\n1. The total number of complaints it counts in the log, counting each complaint once.\n2. The count for each category, with the two spellings of double booking merged.\n3. Any number on the page that does not match its own count.\n\nGive the helper only this brief and the two files. Then show me its report word for word before you add any comment of your own.",
             "practiceFileIds": [
               "booking-complaint-log",
               "booking-complaint-log-answer-key"
-            ]
+            ],
+            "exampleId": "helper-report-example"
           },
           "brief": {
             "goal": "Hand one job in your own project to a helper and read its report.",
@@ -655,7 +659,8 @@
             "hints": [
               "Checking is the best first job for a helper.",
               "Ask for the report word for word. A summary of a report can hide what it found.",
-              "If your plan's allowance runs low, drop the helper before you drop the checks."
+              "If your plan's allowance runs low, drop the helper before you drop the checks.",
+              "Multi-model option: in tools that let you choose models per helper (such as Antigravity, Replit, Lovable, or Copilot), try running the read-only reviewer on a different model from the builder."
             ]
           },
           "coachGoal": "hand one job to a helper agent and judge whether it was worth using",
@@ -703,7 +708,7 @@
             "Sort what you find. A wrong result gets fixed now. Something that has happened before becomes a rule in the house rules file. A difference in looks can usually be left."
           ],
           "worked": {
-            "intro": "Riley's first version showed the right total and two wrong category counts. Only the check of one category against the answer key found it.",
+            "intro": "Riley's first version showed the right total and two wrong category counts. Only the check of one category against the answer key found it. Keep the answer key outside your practice folder; it is only for your own hand-check.",
             "prompt": "Review what you built in this session. Do not change any file.\n\n1. List every file you created, changed or deleted, with one line on why.\n2. Compare the result with the approved plan and with the instructions file. List anything not done, anything done that was not asked for, and any rule not followed.\n3. Give me three tests I can run myself: one with a known answer, one with an awkward input, and one fresh start. Tell me exactly what to do and what I should see.\n\nI will run the tests and tell you what I saw. Do not tell me the result of a test you have not run.",
             "exampleId": "build-review-example",
             "practiceFileIds": [
@@ -798,7 +803,8 @@
           "worked": {
             "intro": "Riley asked the tool to draft the handoff note from what was in the folder, then corrected it by hand.",
             "prompt": "Help me write a handoff note for this project. Save it as README.md in this folder after I approve it.\n\nUse only what is in this folder and what I tell you. Write it in plain English, under 250 words, with these headings:\n1. What this is, and who it is for.\n2. How to open it.\n3. What is in the folder.\n4. What was checked, and how. Ask me for this. Do not fill it in yourself.\n5. What it does not do, and its limits.\n6. How to change it safely.\n\nUnder limits, include: built with an AI agent tool, uses made-up practice data, and not reviewed for use with real information.\n\nShow me the draft and wait.",
-            "practiceFileIds": []
+            "practiceFileIds": [],
+            "exampleId": "handoff-readme-example"
           },
           "brief": {
             "goal": "Finish your own project and write its handoff note.",

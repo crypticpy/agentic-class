@@ -112,11 +112,16 @@
             {
               "action": "At the bottom where it says '[Paste your notes...]', paste your 5 to 10 sample rows and add one sentence about who enters data vs. who reviews it.",
               "why": "Naming the real people using the tool stops AI from designing a generic screen that misses how your front desk actually works."
+            },
+            {
+              "action": "Confirm the Step 1 scope checkpoint before Step 2 builds the spec",
+              "why": "This checklist stops after Step 1 so you can verify Version 1 screens and fields first; reply \"Confirmed, build Step 2\" to generate the full spec and starter prompt."
             }
           ],
           "whatYouShouldSee": "A short spec listing 3 simple screens, your exact form fields, an 'Out of Scope for Version 1' list, and a ready-to-paste starter prompt at the bottom.",
           "showSkillPrompt": true,
-          "quickTip": "Read the 'Out of Scope for version 1' section closely. Crossing off extra features now saves headaches later."
+          "quickTip": "Read the 'Out of Scope for version 1' section closely. Crossing off extra features now saves headaches later.",
+          "showPlatformHelp": true
         },
         {
           "stepNumber": 3,
@@ -138,7 +143,9 @@
           ],
           "whatYouShouldSee": "A clickable 3-screen prototype you can test with made-up entries, without extra login screens you didn't ask for.",
           "showWorkedExample": true,
-          "showCompanionSkills": true
+          "showCompanionSkills": true,
+          "copyPromptLabel": "Copyable Prototype Verification Prompt",
+          "copyPrompt": "Review our prototype before I show a teammate: (1) list any place where real or personal data could accidentally appear, (2) suggest 3 quick hand tests (a normal entry, a blank/awkward entry, and a page refresh), and (3) write a 4-line plain-English summary I can share with my supervisor."
         },
         {
           "stepNumber": 4,
@@ -274,7 +281,19 @@
         ],
         "authorYourOwnSkill": "After building one mini-app spec, use Skill Packager to save your organization's approved hosting choices (such as Microsoft Lists / Power Apps) and IT security review questions into your own internal-app-spec SKILL.md.",
         "connectToolsNext": "When moving from a browser prototype to a real shared office tool, connect your approved Data Table using IT-approved Microsoft Lists, SharePoint, or Power Automate Connectors (App Keycards) so live records stay inside your secure workplace Microsoft 365 account with proper permissions and backups."
-      }
+      },
+      "selfCheck": [
+        {
+          "question": "Before sharing a clickable prototype built with an AI tool, what must be true about its data?",
+          "options": [
+            "It should connect directly to our live HR or customer spreadsheet so leadership sees real names",
+            "It must run on made-up Green sample data only until IT reviews storage, sign-ins, and permissions",
+            "Anyone with the link should be able to edit the underlying database"
+          ],
+          "correctIndex": 1,
+          "explanation": "Prototypes are for proving a workflow quickly with made-up Green data. Real work records wait for IT review."
+        }
+      ]
     },
     {
       "id": "dashboard",
@@ -352,10 +371,15 @@
             {
               "action": "Tell the AI who reads this report (for example, 'my department director in a 5-minute Monday meeting').",
               "why": "Naming the reader keeps the metrics tied to real decisions instead of decorative vanity numbers."
+            },
+            {
+              "action": "Approve the Step 1 Data Readiness Audit and answer its 2 questions",
+              "why": "This checklist pauses after Step 1 to catch duplicates, mixed dates, and blank cells before calculating KPIs; reply \"Confirmed, build Step 2\" once the cleanup looks right."
             }
           ],
           "whatYouShouldSee": "A short data-cleanup list, 3 to 5 focused KPIs with exact Excel formulas, and a simple 3-row layout plan.",
-          "showSkillPrompt": true
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
         },
         {
           "stepNumber": 3,
@@ -378,7 +402,9 @@
           "whatYouShouldSee": "A 1-screen dashboard whose headline numbers match your source sheet to the exact dollar or count.",
           "showWorkedExample": true,
           "showCompanionSkills": true,
-          "showAnswerKeys": true
+          "showAnswerKeys": true,
+          "copyPromptLabel": "Copyable Formula & Total Verification Prompt",
+          "copyPrompt": "Double-check the KPI formulas and summary above against our raw table: (1) confirm whether any duplicate rows, blank cells, or text-formatted numbers could skew the totals, (2) show the exact Excel/Sheets formula for the main total so I can test it by hand, and (3) flag any period with incomplete data."
         },
         {
           "stepNumber": 4,
@@ -514,7 +540,19 @@
         ],
         "authorYourOwnSkill": "Once your director loves the 3-to-5 KPI layout, run Skill Packager to save your exact column headers, formula syntax, and 4-sentence Monday narrative into your own monthly-scorecard SKILL.md.",
         "connectToolsNext": "When your organization enables Excel or SharePoint Connectors (App Keycards) in Copilot Cowork or an agent, the AI can open your monthly export folder, run the data-trap audit, refresh the scorecard checks, and stage a draft Monday brief for your verification."
-      }
+      },
+      "selfCheck": [
+        {
+          "question": "Your AI dashboard builder gives you clean monthly totals on the very first try. What should you do before pasting them into a leadership slide?",
+          "options": [
+            "Trust them if the chart looks neat and well formatted",
+            "Recount at least one grand total and one category total by hand in Excel/Sheets and check whether duplicates or text-formatted numbers skewed the sum",
+            "Ask the same AI chat \"Are you sure?\" and accept it if it says yes"
+          ],
+          "correctIndex": 1,
+          "explanation": "AI can sound confident while missing duplicate rows or text-as-numbers. One 60-second hand check in Excel/Sheets catches silent math errors."
+        }
+      ]
     },
     {
       "id": "training",
@@ -591,10 +629,15 @@
             {
               "action": "Ask for the 1-page quick-reference card first, then the 5-question scenario quiz.",
               "why": "Building one asset at a time produces tighter, cleaner formatting than asking for everything in one giant reply."
+            },
+            {
+              "action": "Approve the Step 1 Source-Section Outline before Step 2 drafts the card",
+              "why": "This checklist stops after Step 1 so you can verify every topic maps to an actual policy section before writing; reply \"Confirmed, go ahead with Step 2\" to generate the Quick-Reference Card."
             }
           ],
           "whatYouShouldSee": "A scannable numbered checklist citing real section numbers, plus realistic workplace scenario questions and an answer key.",
-          "showSkillPrompt": true
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
         },
         {
           "stepNumber": 3,
@@ -616,7 +659,9 @@
           ],
           "whatYouShouldSee": "Clean, plain-language handouts that busy staff can actually scan during a real task.",
           "showWorkedExample": true,
-          "showCompanionSkills": true
+          "showCompanionSkills": true,
+          "copyPromptLabel": "Copyable Policy Citation Audit Prompt",
+          "copyPrompt": "Audit the Quick-Reference Card above line by line against our uploaded policy: list any rule, number, or exception that does NOT have an exact policy section number beside it, and rewrite any jargon into plain everyday staff language."
         },
         {
           "stepNumber": 4,
@@ -749,7 +794,19 @@
         ],
         "authorYourOwnSkill": "If you regularly train staff on updated SOPs, save your department's exact job-aid header, policy-owner sign-off block, and slide format into a custom training SKILL.md.",
         "connectToolsNext": "Pair this workflow with Gemini Notebook (formerly NotebookLM) for source-locked study guides and audio overviews, or an approved SharePoint Connector (App Keycard) so an agent can spot when a source SOP updates and flag which job-aid sections need re-verification."
-      }
+      },
+      "selfCheck": [
+        {
+          "question": "While drafting a 1-page staff job aid from an official policy, AI adds a helpful-sounding rule that is not actually written in the policy PDF. What should you do?",
+          "options": [
+            "Keep it if it sounds like common sense",
+            "Remove it or mark it [TBD: confirm with policy owner] so every step cites an exact policy section",
+            "Ask AI to invent a matching section number"
+          ],
+          "correctIndex": 1,
+          "explanation": "Grounded training cards must trace every rule to an approved policy section. Unwritten rules belong in a [TBD] list for the policy owner."
+        }
+      ]
     },
     {
       "id": "event-flyer",
@@ -824,10 +881,15 @@
             {
               "action": "Pick the one headline that best fits your audience (benefit-first, direct, or warm).",
               "why": "A clear, benefit-first headline is what makes someone actually pause at a break-room bulletin board."
+            },
+            {
+              "action": "Confirm the Step 1 fast facts and calendar weekday before Step 2 drafts headlines",
+              "why": "This checklist pauses after Step 1 so you can verify the exact date, weekday, time, and location first; reply \"Confirmed, go ahead with Step 2\" to get the 3 headline options and layout brief."
             }
           ],
           "whatYouShouldSee": "Three short headline options, a clean Top / Middle / Bottom layout plan, a ready-to-paste design prompt, and alt-text for email sharing.",
-          "showSkillPrompt": true
+          "showSkillPrompt": true,
+          "showPlatformHelp": true
         },
         {
           "stepNumber": 3,
@@ -849,7 +911,9 @@
           ],
           "whatYouShouldSee": "An uncluttered 8.5×11 flyer or Teams banner where the headline, date/time, and RSVP link stand out immediately.",
           "showWorkedExample": true,
-          "showCompanionSkills": true
+          "showCompanionSkills": true,
+          "copyPromptLabel": "Copyable Pre-Print Flyer Check & Alt-Text Prompt",
+          "copyPrompt": "Run a final pre-print check on our event flyer copy: (1) verify whether the calendar date and day of week match, (2) check that a busy reader can find the What, When, Where, and single CTA in 3 seconds, and (3) write 2 sentences of plain-English alt text for email or intranet posting."
         },
         {
           "stepNumber": 4,
@@ -977,7 +1041,19 @@
         ],
         "authorYourOwnSkill": "Add your organization's approved brand colors, logo placement rule, and standard registration disclaimer into a custom event-flyer SKILL.md so every colleague generates on-brand briefs.",
         "connectToolsNext": "When IT approves Canva, Adobe Express, or SharePoint Connectors (App Keycards) in your workspace, an agent can pull approved brand assets and save your finished flyer copy and alt text straight into your team's event folder."
-      }
+      },
+      "selfCheck": [
+        {
+          "question": "Before sending an AI-drafted event flyer to print or posting it in Teams, which check prevents the most embarrassing real-world mistake?",
+          "options": [
+            "Checking that the font is decorative",
+            "Checking on a real calendar that the stated weekday matches the date, scanning the QR code with a phone, and verifying no garbled AI text appears in the image",
+            "Asking AI to add more design elements so every corner is filled"
+          ],
+          "correctIndex": 1,
+          "explanation": "AI frequently pairs the wrong day of the week with a date or garbles small text inside images. Checking the calendar and QR code takes 30 seconds."
+        }
+      ]
     },
     {
       "id": "survey-explainer",
@@ -1716,7 +1792,7 @@
           "Proposing a shared service contract or workspace remodel? Keep the 3-option Do Nothing baseline and swap '3-year cost table' for '5-year ownership vs. lease comparison with maintenance cap checks.'"
         ],
         "authorYourOwnSkill": "If your department submits recurring capital or budget requests, embed your organization's standard approval thresholds, fiscal-year window, and required memo headings into a custom business-case SKILL.md.",
-        "connectToolsNext": "In an approved agent workspace with SharePoint or Excel Connectors (App Keycards), an agent can pull historical repair or spend totals from your approved ledger, flag missing vendor quote lines, and draft the cost table into Excel for your hand verification."
+        "connectToolsNext": "In an approved agent workspace with SharePoint or Excel Connectors (App Keycards), an agent can pull historical repair or spend totals from your approved ledger, flag missing vendor quote lines, and draft the cost table into Excel for your hand verification. Ready to go further? Put AI to Work · Level 3 (The Orchestrator, Screens 3.1 to 3.5) runs this as a full five-phase consulting engagement with an isolated Red Team Critic."
       }
     },
     {
@@ -1954,7 +2030,7 @@
           "Want a visual web prototype to show IT? Add 'Also draft a single-file HTML mock-up using 5 made-up rows so we can review the layout with IT before building a Microsoft List.'"
         ],
         "authorYourOwnSkill": "At Level 3, you are ready to author your own SKILL.md! Run Skill Packager on your approved tracker layout + Friday rollup format so your skill embeds your team's exact column names, tool rules, and self-check rubric.",
-        "connectToolsNext": "When your organization approves Microsoft Lists / SharePoint Connectors (App Keycards) in Copilot Cowork or an agent, the AI can read your live List every Friday morning, run the hygiene & self-check loop automatically, and place a polished draft rollup in your inbox for your 2-minute sign-off."
+        "connectToolsNext": "When your organization approves Microsoft Lists / SharePoint Connectors (App Keycards) in Copilot Cowork or an agent, the AI can read your live List every Friday morning, run the hygiene & self-check loop automatically, and place a polished draft rollup in your inbox for your 2-minute sign-off. Ready to go further? Put AI to Work · Level 5 (The Director, Screens 5.1 to 5.3) pairs recurring status tracking with scheduled Monday briefings and a two-bucket Morning Desk."
       }
     },
     {
@@ -2196,7 +2272,7 @@
           "Untangling slow vendor onboarding or travel reimbursements? Keep the Clean vs. Reworked split and swap '5-item intake checklist' for a 'pre-submission required-attachment gate' before requests enter approval."
         ],
         "authorYourOwnSkill": "At Level 3, turn your approved stage definitions, text-to-flowchart (Mermaid) diagram style, and 2-week pilot metrics into your own continuous-improvement SKILL.md using Skill Packager so every team process review follows the same playbook.",
-        "connectToolsNext": "With an approved Microsoft Lists, SharePoint, or Power Automate Connector (App Keycard), an agent can read new pilot request timestamps after 14 days, re-run the Clean vs. Reworked comparison automatically, and draft your before-and-after results brief."
+        "connectToolsNext": "With an approved Microsoft Lists, SharePoint, or Power Automate Connector (App Keycard), an agent can read new pilot request timestamps after 14 days, re-run the Clean vs. Reworked comparison automatically, and draft your before-and-after results brief. Ready to go further? Put AI to Work · Level 2 (The Designer, Screens 2.1 to 2.3) turns your process map into a gated, repeatable multi-step chain."
       }
     },
     {
@@ -3415,7 +3491,7 @@
           "Want Excel to adjust weights live during the committee meeting? Enter weights as percentages summing to 100% and use =SUMPRODUCT(weights, scores) (or =SUMPRODUCT(weights, scores)/SUM(weights) if entered as whole numbers)."
         ],
         "authorYourOwnSkill": "Add your organization's mandatory procurement checks (such as security review, accessibility compliance, insurance minimums, or renewal-cap limits) into your own vendor-comparison SKILL.md.",
-        "connectToolsNext": "With an approved SharePoint or OneDrive Connector (App Keycard), an agent can read all competing vendor PDFs from a shared vendor bid folder, populate an Excel weighted scorecard template with live SUMPRODUCT formulas, and draft the vendor Q&A emails for your review."
+        "connectToolsNext": "With an approved SharePoint or OneDrive Connector (App Keycard), an agent can read all competing vendor PDFs from a shared vendor bid folder, populate an Excel weighted scorecard template with live SUMPRODUCT formulas, and draft the vendor Q&A emails for your review. Ready to go further? Put AI to Work · Level 1 (The Client, Screen 1.2) expands this into a full market scan and 8-question vendor demo guide."
       }
     },
     {
@@ -3649,7 +3725,7 @@
           "Need leadership budget sign-off first? Add 'Flag any unbudgeted cost item as [Needs Budget Approval] before moving to the kickoff email.'"
         ],
         "authorYourOwnSkill": "If your team kicks off recurring projects (like seasonal events, hiring waves, or software rollouts), save your approved charter headings and standard approver roles into a short team SKILL.md using Skill Packager.",
-        "connectToolsNext": "In an approved workspace with Microsoft Planner, SharePoint, or Teams Connectors (App Keycards), an agent can read your approved charter and draft the initial Planner tasks or SharePoint project page for your review."
+        "connectToolsNext": "In an approved workspace with Microsoft Planner, SharePoint, or Teams Connectors (App Keycards), an agent can read your approved charter and draft the initial Planner tasks or SharePoint project page for your review. Ready to go further? Put AI to Work · Level 4 (The Manager, Screen 4.1) uses this exact single-owner RACI thinking to design a standing AI agent team."
       }
     },
     {

@@ -1,6 +1,6 @@
 ---
 name: event-flyer-brief
-description: Use this skill when creating an event flyer, workplace poster, or announcement banner. Generates audience-tested headline options, a scannable 3-tier visual hierarchy, and print/accessibility guidelines ready for Canva, Microsoft Designer, Copilot Create, or Adobe Express.
+description: Use this skill when creating an event flyer, workplace poster, or announcement banner. Generates audience-tested headline options, a scannable 3-tier visual hierarchy, and print/accessibility guidelines ready for PowerPoint, Copilot Create, Canva, Adobe Express, or Microsoft Designer (personal practice only).
 metadata:
   author: getting-started-ai-portal
   version: "1.0"
@@ -11,7 +11,7 @@ metadata:
 # Event Flyer & Poster Brief
 
 ## Objective
-Produce a clean, uncluttered creative brief and ready-to-paste copy before opening Canva, Microsoft Designer, Copilot Create, or Adobe Express so the finished flyer grabs attention in 3 seconds and leaves no confusion about how to attend.
+Produce a clean, uncluttered creative brief and ready-to-paste copy before opening PowerPoint, Copilot Create, Canva, Adobe Express, or Microsoft Designer (personal practice only; not licensed for commercial/work use) so the finished flyer grabs attention in 3 seconds and leaves no confusion about how to attend.
 
 ## Step 1: Confirm Essential Event Details
 Verify the user has supplied (or flag as `[TBD]`):
@@ -38,7 +38,7 @@ Provide 3 distinct headline + subheadline pairs (max 8 words for the headline):
 - **Tier 3: Clear Action Strip (Bottom 25%):** Single CTA button/box, QR code placeholder with short readable URL underneath, and host contact/logo
 
 ### 3. Ready-to-Paste Design Tool Prompt
-Include a concise prompt tailored for Canva Magic Design, Microsoft Designer, Copilot Create, or Adobe Express specifying calm composition, generous margins, and clean space for text.
+Include a concise prompt tailored for PowerPoint, Copilot Create, Canva Magic Design, Adobe Express, or Microsoft Designer (personal practice only) specifying calm composition, generous margins, and clean space for text.
 
 ## Step 3: Mandatory Accuracy & Accessibility Checklist
 - [ ] **Date vs. Day-of-Week Match:** Confirmed on a real calendar (e.g., Tuesday, October 12, 2027 is actually a Tuesday).

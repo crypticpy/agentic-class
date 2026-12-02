@@ -7,11 +7,11 @@ skill: agent-work-reviewer
 # Running Work Side by Side
 
 ## 1. Three assignments, started before a morning of meetings
-| Assignment | Brief, in one line | Sources it may use | Must not |
-| --- | --- | --- | --- |
-| A. Peer-city refund rules | Compare refund cut-offs in five more cities, official pages only | Public web | State a fact without a link, a quote and a date |
-| B. Complaint summary | Run the Monthly Complaint Summary chain and stop at Gate 3 | The complaint log | Start Step 4, or call anything a trend |
-| C. Demo question pack | Turn the claims check into a one-page question sheet for vendor demos | The vendor one-pagers and the claims table | Recommend a vendor |
+| Assignment | Brief, in one line | Sources it may use | Tool / model strength | Must not |
+| --- | --- | --- | --- | --- |
+| A. Peer refund rules | Compare refund cut-offs in five more peer organizations, official pages only | Public web | Deep-research chat | State a fact without a link, a quote and a date |
+| B. Complaint summary | Run the Monthly Complaint Summary chain and stop at Gate 3 | The complaint log | Reasoning / spreadsheet model | Start Step 4, or call anything a trend |
+| C. Demo question pack | Turn the claims check into a one-page question sheet for vendor demos | The vendor one-pagers and the claims table | Plain-English drafting model | Recommend a vendor |
 
 **No two assignments were given the same job.** A and C both touch vendors and cities, so Riley wrote down the boundary: A covers cities, C covers vendors.
 

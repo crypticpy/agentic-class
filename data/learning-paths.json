@@ -25,7 +25,6 @@
               "safetyLevel": "green",
               "tryExercise": "Pick one recurring task from your week and write down in 3 lines whether it needs a one-time Chat prompt, a Saved Checklist (Skill), or a multi-step Agent.",
               "takeawayCheck": "You can explain the difference between a chatbot, a workflow, and an agent in plain English.",
-              "linkedSkillSlug": "project-scaffolder",
               "watchFor": [
                 "Listen for the one test: who makes the decisions, you or the AI? That separates workflows from agents.",
                 "Notice that adding more steps to a fixed path still makes a workflow, not an agent.",
@@ -751,9 +750,9 @@
                   },
                   {
                     "title": "Paste the prompt and set the audience",
-                    "detail": "Click Copy prompt below and paste it into the chat box. Replace the last line in square brackets with the line below, then press Enter.",
+                    "detail": "Click Copy prompt below and paste it into the chat box. Replace the last line in square brackets with the line below, then press Enter. Because this Saved Checklist includes a built-in STOP gate after Step 1, it will first show you a Source-Section Outline and ask for approval. Confirm it, then reply \"Confirmed, go ahead with Step 2\" to generate the finished card.",
                     "prompt": "Audience: new front-desk staff in their first week. For now, make only the 1-page Quick-Reference Card. Skip the slide outline and the quiz.",
-                    "expect": "A card with 'When to use', 7 to 9 numbered steps with section numbers like (3.2), common mistakes, and a help line.",
+                    "expect": "First turn: a Source-Section Outline asking you to approve before drafting. Second turn (after you reply Confirmed): a 1-page Quick-Reference Card citing policy section numbers.",
                     "show": "skillPrompt",
                     "why": "Telling AI exactly who will read the card (new front-desk staff in week one) keeps the language practical, short, and scannable."
                   },
@@ -1011,9 +1010,9 @@
                   },
                   {
                     "title": "Give the AI the whole sheet",
-                    "detail": "Click Copy prompt and paste it into your chat. Replace the bracketed last line with the line below. Then attach the CSV (+ or paperclip), or open it in Notepad, press Ctrl+A, Ctrl+C and paste.",
+                    "detail": "Click Copy prompt and paste it into your chat. Replace the bracketed last line with the line below. Then attach the CSV (+ or paperclip), or open it in Notepad, press Ctrl+A, Ctrl+C and paste. This Saved Checklist stops after Step 1 for a Data Readiness Audit + 2 quick clarifying questions. Review its cleanup report, answer the 2 questions, and reply \"Confirmed, build Step 2\" to generate the KPIs and formulas.",
                     "prompt": "Reader: my director, in a 5-minute Monday meeting. Here is my whole sheet (fictional practice data):",
-                    "expect": "It lists data problems first, such as mixed month formats and a repeated Swim Lessons row, then 3 to 5 KPIs with Excel formulas.",
+                    "expect": "First turn: a Data Readiness Audit flagging traps and asking 2 quick questions. Second turn (after approval): 3 to 5 KPIs with plain-English Excel formulas.",
                     "show": "skillPrompt",
                     "why": "Handing AI the full practice table with our KPI prompt turns raw rows into 3–5 focused leadership metrics and exact Excel formulas you can inspect."
                   },
@@ -1025,9 +1024,10 @@
                   },
                   {
                     "title": "Compare with the answer key",
-                    "detail": "Now open the Metrics Answer Key. Count how many of the 5 planted problems the AI found. The cleaned revenue total should be $121,605. Did the AI ask about Senior Fitness in November, or invent figures?",
+                    "detail": "Now open the Metrics Answer Key. Count how many of the 5 planted problems the AI found. The cleaned revenue total should be $121,605. Did the AI ask about Senior Fitness in November, or invent figures? Also open the worked KPI Spec example below to see how a clean dashboard specification reads.",
                     "expect": "The AI found most problems and asked rather than guessed. You can say which totals are raw and which are cleaned.",
-                    "why": "Checking your figures against the Answer Key proves whether you caught all five planted spreadsheet traps."
+                    "why": "Checking your figures against the Answer Key proves whether you caught all five planted spreadsheet traps.",
+                    "show": "example"
                   },
                   {
                     "title": "Save the clean-up steps",
@@ -1274,8 +1274,8 @@
                   },
                   {
                     "title": "Run the flyer brief prompt",
-                    "detail": "Click Copy prompt and paste it into your chat. Replace the bracketed last line with all of Riley's notes (in the text file press Ctrl+A, then Ctrl+C, then paste). Press Enter.",
-                    "expect": "A details table, three headline options, a top-middle-bottom layout, and a checklist. The only sign-up route is the RSVP link; no personal email or Riley's name appears.",
+                    "detail": "Click Copy prompt and paste it into your chat. Replace the bracketed last line with all of Riley's notes (in the text file press Ctrl+A, then Ctrl+C, then paste). Press Enter. This Saved Checklist stops after Step 1 to verify the event fast facts and confirm the calendar day of the week matches the date. Reply \"Confirmed, go ahead with Step 2\" to get the 3 headlines and 3-tier layout brief.",
+                    "expect": "First turn: verified event fast facts + calendar day check waiting for your confirmation. Second turn: 3 headline options, a 3-tier layout brief, and a ready-to-paste design prompt.",
                     "show": "skillPrompt",
                     "why": "Running the Event Flyer Brief prompt settles your wording and layout hierarchy before you ever fight with fonts or templates."
                   },
@@ -1822,7 +1822,7 @@
                   },
                   {
                     "title": "Run the AI Council on it",
-                    "detail": "The 4-Role AI Council asks AI to review your draft from four distinct chairs: (1) Strategy Lead (goal & executive clarity), (2) Design & Clarity Critic (readability & clutter), (3) Skeptic & Evidence Checker (weak evidence, risks & blind spots), and (4) End-User Advocate (will busy staff actually use this?). Each role must raise at least 2 concrete fixes while YOU stay in the decision chair. Look at the diagram below, copy your 6-line outline, click Copy prompt, paste it into a new chat, and add: 'Audience: all Parks & Rec staff, many not technical.'",
+                    "detail": "The 4-Role AI Council asks AI to review your draft from four distinct chairs: (1) Strategy Lead (goal & executive clarity), (2) Design & Clarity Critic (readability & clutter), (3) Skeptic & Evidence Checker (weak evidence, risks & blind spots), and (4) End-User Advocate (will busy staff actually use this?). Each role must raise at least 2 concrete fixes while YOU stay in the decision chair. Look at the diagram below, copy your 6-line outline, click Copy prompt, paste it into a new chat, and add: 'Audience: all Parks & Rec staff, many not technical.' Remember to replace the placeholder at the bottom with your 6-line outline from Step 1 before pressing Enter.",
                     "expect": "Four reviewers (Strategy Lead, Design & Clarity Critic, Skeptic & Evidence Checker, End-User Advocate), each with objections and fixes, then a Top 3 list.",
                     "show": "skillPrompt",
                     "why": "Running four distinct reviewer roles (Strategy, Design, Skeptic, and End-User) stops AI from just agreeing with your draft so you hear useful pushback.",
@@ -1854,7 +1854,7 @@
                     "why": "Comparing your choices with Jordan's example reinforces that rejecting suggestions that don't fit your city's context is a sign of good judgment."
                   }
                 ],
-                "whyItMatters": "You practiced treating AI feedback as advice rather than orders: you stay in the decision chair. You can run this 4-role panel early on a project brief to test strategy, or after drafting as a Polish pass to sharpen a finished piece before sharing.",
+                "whyItMatters": "You practiced treating AI feedback as advice rather than orders: you stay in the decision chair. You can run this 4-role panel early on a project brief to test strategy, or after drafting as a Polish pass to sharpen a finished piece before sharing. Pro tip for later: running the AI Council in a DIFFERENT AI model than the one that wrote your draft catches blind spots a single model shares; a multi-model habit you will expand in Put AI to Work.",
                 "stuck": [
                   {
                     "problem": "All four reviewers say roughly the same thing.",
@@ -1974,7 +1974,7 @@
               "lessonTitle": "Right-Size Your Setup: When Simple Beats Complex",
               "scenarioHook": "On Screen 1.2 you sorted one task before trying any of this. Now that you have seen what multi-step workflows can do, it is tempting to over-engineer every task. Here you take three real tasks from your own desk (or Cedar Hollow) and apply Anthropic's and Microsoft's golden rule: start with the simplest setup that reliably gets the job done.",
               "whyBetterThanPlainChat": "Matching the right level of setup to each task (a prompt for one-offs, a Skill for routines, and a multi-step workflow only when needed) saves time and keeps you out of brittle automation loops.",
-              "nextBridge": "You have mastered structured AI projects and multi-step workflows! Ready to turn a painful shared spreadsheet into a small clickable app? Continue to Part 4: Build Your First Real App."
+              "nextBridge": "Keep this 3-task list. After Part 4, if you continue into Put AI to Work, Screen 0.2 uses these exact recurring tasks to grow across five levels from Client to Director (chained checklists, orchestrators, and standing agent teams). First, head into Part 4 to build your first small app."
             }
           ]
         }
@@ -2097,9 +2097,9 @@
                   },
                   {
                     "title": "Run the Mini-App Spec prompt",
-                    "detail": "Click Copy prompt below and paste it into a new chat. Replace the line in square brackets with your six rows, then add the lines below. Press Enter.",
+                    "detail": "Click Copy prompt below and paste it into a new chat. Replace the line in square brackets with your six rows, then add the lines below. Press Enter. This Saved Checklist stops after Step 1 so you can confirm Version 1 scope and fields before it writes the full spec. Reply \"Confirmed, build Step 2\" to get the full spec, starter build prompt, and 5-point safety checklist.",
                     "prompt": "Front desk staff record loans and returns; the facilities lead reviews overdue items. This is a practice prototype outside Microsoft 365, using made-up data only. Version 1 must have no more than 3 screens.",
-                    "expect": "A plan with a purpose, In and Out of Scope lists, a fields table, screens, a starter build prompt and a five-point safety checklist.",
+                    "expect": "First turn: Version 1 scope and data fields waiting for your approval. Second turn: a 1-page spec, copyable starter build prompt, and 5-point safety checklist.",
                     "show": "skillPrompt",
                     "why": "Running the Mini-App Spec prompt turns a messy spreadsheet problem into a crisp 1-page blueprint with defined fields and screens."
                   },
@@ -2112,7 +2112,7 @@
                   },
                   {
                     "title": "Save the plan for Screen 4.6",
-                    "detail": "Compare your plan with the worked example below. Then copy the whole plan into a Word document or note called 'Equipment app spec v1' and save it next to your 'App notes' file from Screen 4.4. Screen 4.6 pastes its starter build prompt straight into Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks) (or Copilot Studio if IT provides it). The example also uses a 7-day loan rule from a practice policy you don't have; your plan won't include it, and that is fine.",
+                    "detail": "Compare your plan with the worked example below. Then copy the whole plan into a Word document or note called 'Equipment app spec v1' and save it next to your 'App notes' file from Screen 4.4. Screen 4.6 pastes its starter build prompt straight into Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks) (or Copilot Studio if IT provides it). The example also uses a 7-day loan rule (from the Facility Booking Policy in Parts 1 and 2; optional here); your plan won't include it, and that is fine.",
                     "expect": "A saved document whose last section is a starter build prompt ready to paste.",
                     "show": "example",
                     "why": "Saving the plan with its starter build prompt at the bottom hands you a clean, ready-to-paste blueprint for Screen 4.6."
@@ -2193,7 +2193,7 @@
                 "steps": [
                   {
                     "title": "Open your primary AI tool and turn on its app panel",
-                    "detail": "In Gemini, click Tools under the prompt box and select Canvas (it builds working apps right inside the main panel). In Claude, start a normal chat with Artifacts enabled. In ChatGPT, start a chat and ask it to use Canvas.",
+                    "detail": "In Gemini, click Tools under the prompt box and select Canvas (it builds working apps right inside the main panel). In Claude, start a normal chat with Artifacts enabled. In ChatGPT, start a chat and ask it to build a single downloadable HTML file you can double-click to preview in your browser (or open in a writing block).",
                     "expect": "A clean workspace ready for your starter build prompt, with no new builder account needed.",
                     "why": "Turning on your chat tool's built-in preview panel lets you build a clickable prototype right where you already work, with no new accounts or installs."
                   },
@@ -2221,7 +2221,7 @@
                 "stuck": [
                   {
                     "problem": "My chat tool gave me code text instead of a clickable preview.",
-                    "fix": "In Gemini, make sure Canvas is toggled on under Tools. In Claude, check Settings > Capabilities and ensure Artifacts is enabled. In ChatGPT, ask: 'Open this in Canvas as a live interactive preview I can click through.'"
+                    "fix": "In Gemini, make sure Canvas is toggled on under Tools. In Claude, check Settings > Capabilities and ensure Artifacts is enabled. In ChatGPT, ask: 'Give me this as a single self-contained HTML file I can download and double-click to open in my browser.'"
                   },
                   {
                     "problem": "My test entries disappear when I refresh the preview.",
@@ -2230,6 +2230,10 @@
                   {
                     "problem": "My work account disables previews or Canvas.",
                     "fix": "Try the exact same steps on a personal account at home using our made-up (Green) sample file, or explore Replit or Lovable on a personal computer (Screen 4.7)."
+                  },
+                  {
+                    "problem": "I jumped straight to Screen 4.6 (or closed my Screen 4.5 tab) and do not have my starter build prompt.",
+                    "fix": "Copy and paste this compact fallback prompt instead: Build a simple, single-page Equipment Sign-Out Tracker prototype for Cedar Hollow Parks & Recreation using made-up Green data only (no logins, no real names, no backend). Include 3 views or sections: (1) Equipment List with 6 made-up items (Item, Status, Borrower, Due Date) and a filter button (All / Available / Checked Out), (2) Sign-Out Form to borrow an available item, and (3) Return button to mark an item back in. Keep it clean, readable, and self-contained."
                   }
                 ],
                 "capabilities": [
@@ -2317,7 +2321,7 @@
                   {
                     "title": "Ask AI to translate unfamiliar filenames",
                     "detail": "Copy those top-level file and folder names into any AI chat with the prompt below so nothing feels like a black box.",
-                    "prompt": "I'm not a developer. These are the top-level files and folders in a small web app project: [paste names]. In one plain-English sentence each, say what it is for, and mark which ones I should never edit by hand.",
+                    "prompt": "Explain what each of these 7 project files or folders does in plain English (one short sentence each, no programmer jargon): Project_Brief.md, package.json, node_modules/, .gitignore, .env.local, data/seed-equipment.json, and src/app/page.tsx. Also flag which one should NEVER be uploaded or shared publicly.",
                     "expect": "One clear sentence per item (for example, 'src holds your screens' and 'package.json lists the add-ons the app needs').",
                     "why": "Asking AI to translate unfamiliar filenames into one plain sentence each proves you never need to memorize coding jargon to stay in control."
                   },
@@ -2462,6 +2466,10 @@
                   {
                     "problem": "Lovable says I am out of daily credits.",
                     "fix": "Stop for today; your work is saved and credits reset tomorrow. Use Chat mode to plan changes before spending a build credit."
+                  },
+                  {
+                    "problem": "I do not have my Screen 4.5 starter prompt handy.",
+                    "fix": "Copy and paste this compact fallback prompt instead: Build a simple, single-page Equipment Sign-Out Tracker prototype for Cedar Hollow Parks & Recreation using made-up Green data only (no logins, no real names, no backend). Include 3 views or sections: (1) Equipment List with 6 made-up items (Item, Status, Borrower, Due Date) and a filter button (All / Available / Checked Out), (2) Sign-Out Form to borrow an available item, and (3) Return button to mark an item back in. Keep it clean, readable, and self-contained."
                   }
                 ],
                 "capabilities": [
@@ -2566,6 +2574,10 @@
                   {
                     "problem": "The Preview shows an error screen.",
                     "fix": "Copy the exact red error text from the Preview or Console pane and tell Replit Agent: 'Explain this error in plain English and propose the smallest fix before editing.'"
+                  },
+                  {
+                    "problem": "I do not have my Screen 4.5 starter prompt handy.",
+                    "fix": "Copy and paste this compact fallback prompt instead: Build a simple, single-page Equipment Sign-Out Tracker prototype for Cedar Hollow Parks & Recreation using made-up Green data only (no logins, no real names, no backend). Include 3 views or sections: (1) Equipment List with 6 made-up items (Item, Status, Borrower, Due Date) and a filter button (All / Available / Checked Out), (2) Sign-Out Form to borrow an available item, and (3) Return button to mark an item back in. Keep it clean, readable, and self-contained."
                   }
                 ],
                 "capabilities": [
@@ -3144,9 +3156,10 @@
                   },
                   {
                     "title": "Take the practice link down when finished",
-                    "detail": "Treat this as a solo personal learning test and delete, unpublish, or stop sharing any link when you finish. Do not share a personal chat, Vercel Hobby, Replit, or Lovable link for team use at work. Show a live demo on your screen or talk with your IT team about approved hosting instead.",
+                    "detail": "Treat this as a solo personal learning test and delete, unpublish, or stop sharing any link when you finish. Do not share a personal chat, Vercel Hobby, Replit, or Lovable link for team use at work. Show a live demo on your screen or talk with your IT team about approved hosting instead. Even if your work laptop blocks hosted links, use the prompt below to draft a clean 5-line IT Handoff Note you can share with your supervisor or IT team.",
                     "expect": "The temporary practice link is removed cleanly.",
-                    "why": "Taking down the temporary practice link honors personal Hobby terms and keeps test links from floating around unattended."
+                    "why": "Taking down the temporary practice link honors personal Hobby terms and keeps test links from floating around unattended.",
+                    "prompt": "Draft a concise 5-line IT Handoff Note for a small practice prototype I built (Cedar Hollow Equipment Sign-Out Tracker). Include: (1) the 1-sentence workplace problem it solves, (2) the 3 screens in Version 1, (3) that it currently runs on made-up Green data only with no real user records, (4) my recommended workplace storage option from our comparison (e.g., Microsoft Lists / SharePoint or IT-approved database), and (5) two clear questions for IT before building a real version. Plain English, under 120 words."
                   }
                 ],
                 "whyItMatters": "You now know how modern web hosting works end-to-end: version control holds your Save Points, and a host puts up the shop window. For official city tools, centralized IT handles governance, security, accessibility, and ongoing support through Microsoft 365 or Azure DevOps.",
@@ -3293,7 +3306,7 @@
               "lessonTitle": "Know When a 3-Step Automation Beats a Custom App",
               "scenarioHook": "Sometimes the smartest decision at work is realizing you don't need a custom web app at all. Here you compare your Cedar Hollow sign-out workflow against a simple Microsoft Form + Power Automate flow so you know when a lightweight trigger-and-action setup is faster, safer, and easier for IT to support.",
               "whyBetterThanPlainChat": "Comparing both routes in a quick conversation with AI saves weeks of unnecessary building when a 3-step form-to-email automation already solves the real problem.",
-              "nextBridge": "You have finished Part 4! Keep using the same everyday rhythm on any future project: Set the scene → Brainstorm → Plan → Build → Polish (and repeat anytime you want to sharpen the work)."
+              "nextBridge": "Congratulations on finishing the 4-Part Course! Ready to put AI to work like a real teammate? Continue into Put AI to Work to grow across five levels from Client to Director (research briefs, chained checklists, orchestrators, standing teams, and multi-model workflows)."
             }
           ]
         }

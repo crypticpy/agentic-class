@@ -33,12 +33,14 @@ Use exactly these four sort values (or **Keep / Change / Remove** when reviewing
 - **Agent, with review:** the steps change each time, and the result can be checked by you in a few minutes.
 - **Not yet:** needs data or a system the user's AI tool is not allowed to touch. Say what would have to change.
 
-## Step 3: Choose Three
-Recommend three pieces of work to hand off first. Prefer work that is frequent, uses information that is safe to share, and is quick for the user to check. For each one give: why this one, what the user will still do themselves, and how they will check the result.
+## Step 3: Choose Three (or Right-Size the Fleet)
+- **In Workload Audit mode:** Recommend three pieces of work to hand off first. Prefer work that is frequent, uses information that is safe to share, and is quick for the user to check. For each one give: why this one, what the user will still do themselves, and how they will check the result in under 10 minutes.
+- **In Fleet Review mode:** Recommend **Remove** for any standing chain, team, or scheduled briefing where the user could not name one concrete thing it saved or caught last month. Add up the user's total weekly review minutes from their own estimates, and flag any job where one agent hands work to another or acts without a human stop/check (keep a bounded fleet, not an autonomous swarm).
 
 ## Step 4: Manual Verification Checklist
 Tell the user to confirm, in their own judgment:
-- [ ] Every "Agent, with review" task has a named way to check the result.
-- [ ] Nothing involving confidential or personal data is on the hand-off list.
-- [ ] The three choices add up to real time, by their own estimates.
+- [ ] Every "Agent, with review" task (or kept fleet job) has a named way to check the result in under 10 minutes.
+- [ ] Nothing involving confidential or personal data is on the handoff list.
+- [ ] The time totals (or weekly review minutes) come strictly from their own estimates.
+- [ ] No standing agent runs or hands off work without a human checkpoint.
 - [ ] Their supervisor would be comfortable seeing this list.

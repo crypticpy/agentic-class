@@ -8,7 +8,7 @@ metadata:
   plain_title: AI Council Validator (4-Role Critique)
 ---
 
-# AI Council Validator (Stage 4 Review & Pressure-Test)
+# AI Council Validator (4-Role Critique & Pressure-Test)
 
 ## Objective
 Prevent polite, surface-level AI agreement by pressure-testing a brief, outline, or draft from four distinct, structured viewpoints, pairing each role with explicit review criteria rather than generic roleplay.
@@ -40,4 +40,4 @@ Prevent polite, surface-level AI agreement by pressure-testing a brief, outline,
 After all 4 roles speak, provide:
 1. **Top 3 Must-Fix Changes** (consensus issues raised across multiple roles)
 2. **Trade-Offs Where Roles Disagreed** (present both sides concisely so the human can decide)
-3. **Human Decision Prompt:** Ask the user which fixes they want to accept before planning (Stage 5, `plan-before-build`) or finalizing the draft.
+3. **Human Decision Prompt:** Ask the user which fixes they want to accept before planning or finalizing the draft.

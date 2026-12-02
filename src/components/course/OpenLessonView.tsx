@@ -320,7 +320,7 @@ export function OpenLessonView({
         )}
       </div>
 
-      {/* 3. Quick Check (ALWAYS OPEN — zero hidden clicks) */}
+      {/* 3. Quick Check (always open, zero hidden clicks) */}
       {selfCheck.length > 0 && (
         <div className="editorial-card p-5 sm:p-6">
           <div className="mb-3 flex items-center gap-2">
@@ -338,36 +338,58 @@ export function OpenLessonView({
         </div>
       )}
 
-      {/* 4. Supporting Video or Official Guide (ALWAYS OPEN AT THE BOTTOM — after hands-on steps!) */}
-      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/45 p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-              {isVideo ? (
-                <PlayCircle className="h-4 w-4" />
-              ) : (
-                <BookOpen className="h-4 w-4" />
-              )}
-              <span>
-                {isVideo
-                  ? "Want to see this in action? Supporting Video"
-                  : "Want to dig deeper? Supporting Guide"}
-              </span>
-            </p>
-            <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
-              {resource.title}
-            </h3>
-            <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-              Now that you&apos;ve walked through the steps above,{" "}
-              {isVideo ? "watch" : "skim"}{" "}
-              <strong className="font-semibold text-[var(--ink-secondary)]">
-                {resource.creator}
-              </strong>
-              {resource.duration ? ` (${resource.duration})` : ""} for a real
-              walkthrough and extra tips.
-            </p>
-          </div>
-        </div>
+      {/* 4. Supporting Video or Official Guide */}
+      {(() => {
+        const isReadingFirst =
+          !isVideo &&
+          /read|skim|not optional/i.test(
+            `${lesson.guide?.steps[0]?.title ?? ""} ${lesson.guide?.steps[0]?.detail ?? ""}`
+          );
+        return (
+          <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/45 p-5 sm:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                  {isVideo ? (
+                    <PlayCircle className="h-4 w-4" />
+                  ) : (
+                    <BookOpen className="h-4 w-4" />
+                  )}
+                  <span>
+                    {isVideo
+                      ? "Want to see this in action? Supporting Video"
+                      : isReadingFirst
+                        ? "Required Short Reading (Used in Step 1)"
+                        : "Want to dig deeper? Supporting Guide"}
+                  </span>
+                </p>
+                <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+                  {resource.title}
+                </h3>
+                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                  {isReadingFirst ? (
+                    <>
+                      Read this short guide from{" "}
+                      <strong className="font-semibold text-[var(--ink-secondary)]">
+                        {resource.creator}
+                      </strong>
+                      {resource.duration ? ` (${resource.duration})` : ""}{" "}
+                      for Step 1 above before finishing the exercise.
+                    </>
+                  ) : (
+                    <>
+                      Now that you&apos;ve walked through the steps above,{" "}
+                      {isVideo ? "watch" : "skim"}{" "}
+                      <strong className="font-semibold text-[var(--ink-secondary)]">
+                        {resource.creator}
+                      </strong>
+                      {resource.duration ? ` (${resource.duration})` : ""} for a
+                      real walkthrough and extra tips.
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
 
         <div
           className={`mt-4 grid gap-4 ${
@@ -471,6 +493,8 @@ export function OpenLessonView({
           </div>
         </div>
       </div>
+        );
+      })()}
 
       {/* 5. My Notes (always open, compact) */}
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
