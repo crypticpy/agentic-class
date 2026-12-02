@@ -39,8 +39,6 @@ import { BuildingBlocksSection } from "./BuildingBlocksSection";
 import { NotebookVsProject } from "./Explainers";
 import { PlaybookSection } from "./PlaybookSection";
 import { ProgressWidget } from "./library/ProgressWidget";
-import { PublicSectorCorner } from "./library/PublicSectorCorner";
-import { ResourceDirectory } from "./library/ResourceDirectory";
 import {
   ArtifactVsAppScreen,
   StarterAppLabScreen,
@@ -93,14 +91,12 @@ interface CoursePlayerProps {
 
 export function CoursePlayer({
   paths,
-  tracks,
   resources,
   skills,
   recipes,
   practiceFiles,
   examples,
   activeScreenId,
-  courseResetKey,
   selectedTierId,
   platform,
   completedLessonIds,
@@ -128,27 +124,19 @@ export function CoursePlayer({
   onJumpToSkill,
   onJumpToRecipe,
 }: CoursePlayerProps) {
-  const [viewMode, setViewMode] = useState<"course" | "directory">("course");
   const [hostingChoice, setHostingChoice] = useState<"replit" | "lovable">(
     "replit"
   );
   const didMountRef = useRef(false);
 
-  // Clicking "The Course" in the breadcrumb or header exits the resource directory back to the course
-  useEffect(() => {
-    if (courseResetKey) {
-      setViewMode("course");
-    }
-  }, [courseResetKey]);
-
-  // Post-render scroll-to-top fix: always snap to top cleanly after screen/view switches
+  // Post-render scroll-to-top fix: always snap to top cleanly after screen switches
   useEffect(() => {
     if (!didMountRef.current) {
       didMountRef.current = true;
       return;
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-  }, [activeScreenId, viewMode]);
+  }, [activeScreenId]);
 
   const resourceMap = useMemo(
     () => new Map(resources.map((r) => [r.id, r])),
@@ -259,10 +247,6 @@ export function CoursePlayer({
     ? recipes.find((r) => r.id === activePath.capstone?.recipeId)
     : undefined;
 
-  const mainTracks = tracks.filter((t) => t.id !== "public-sector");
-  const publicSectorItems = resources.filter(
-    (r) => r.track === "public-sector"
-  );
   const coachSkill = skillMap.get("first-app-coach");
 
   /** Explicit "mark this screen done" toggle. Moving to the next screen never marks anything by itself. */
@@ -353,58 +337,32 @@ export function CoursePlayer({
               </h1>
             </div>
 
-            <div className="flex flex-col items-start gap-2.5 sm:items-end">
-              {/* Mode Toggle */}
-              <div
-                role="tablist"
-                onKeyDown={onTabListKeyDown}
-                aria-label="Course view mode"
-                className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={viewMode === "course"}
-                  tabIndex={viewMode === "course" ? 0 : -1}
-                  onClick={() => setViewMode("course")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors ${
-                    viewMode === "course"
-                      ? "bg-[var(--accent-teal)] text-white"
-                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                  }`}
-                >
+            <div className="flex flex-col items-start gap-2 sm:items-end">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-sage-tint)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-teal-dark)]">
                   <GraduationCap className="h-3.5 w-3.5" />
-                  <span>The Course (4 Parts)</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={viewMode === "directory"}
-                  tabIndex={viewMode === "directory" ? 0 : -1}
-                  onClick={() => setViewMode("directory")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors ${
-                    viewMode === "directory"
-                      ? "bg-[var(--accent-teal)] text-white"
-                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                  }`}
+                  <span>
+                    {totalDoneLessons} of {totalCourseLessons} lessons done
+                  </span>
+                </span>
+                <Link
+                  href="/resources?tab=directory"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                 >
-                  <Library className="h-3.5 w-3.5" />
-                  <span>All {resources.length} Resources</span>
-                </button>
+                  <Library className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                  <span>Video &amp; Guide Library ({resources.length}) →</span>
+                </Link>
               </div>
-
             </div>
           </div>
 
-          {viewMode === "course" && (
-            <>
-              {/* 4-Part Switcher */}
-              <div
-                role="tablist"
-                onKeyDown={onTabListKeyDown}
-                aria-label="Course parts 1 through 4"
-                className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"
-              >
+          {/* 4-Part Switcher */}
+          <div
+            role="tablist"
+            onKeyDown={onTabListKeyDown}
+            aria-label="Course parts 1 through 4"
+            className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"
+          >
                 {COURSE_PARTS.map((part) => {
                   const isActive = part.id === activePart.id;
                   const { done, total } = partProgress(part);
@@ -498,17 +456,14 @@ export function CoursePlayer({
                   })}
                 </div>
               </div>
-            </>
-          )}
         </div>
       </div>
 
       {/* MAIN CONTENT BODY */}
-      {viewMode === "course" ? (
-        <div
-          key={activeScreen.id}
-          className="animate-editorial-in mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10"
-        >
+      <div
+        key={activeScreen.id}
+        className="animate-editorial-in mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10"
+      >
           {/* Compact Part Story Intro Banner on the first screen of each Part */}
           {isFirstScreenInPart && activePath.whyStartHere && (
             <div className="mb-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/60 p-4 sm:p-5">
@@ -763,8 +718,8 @@ export function CoursePlayer({
                   : "; go back to any screen whenever you like."}{" "}
                 Print or copy your progress summary (including your personal
                 notes) to keep for your desk or share with your supervisor, or
-                continue into Put AI to Work to put AI to work like a teammate,
-                growing across five levels from Client to Director.
+                continue into Put AI to Work and grow across five levels from
+                Client to Director.
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <Link
@@ -875,13 +830,6 @@ export function CoursePlayer({
             />
           </div>
         </div>
-      ) : (
-        /* BROWSE ALL 64 RESOURCES DIRECTORY VIEW + PUBLIC SECTOR CORNER */
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <ResourceDirectory tracks={mainTracks} resources={resources} />
-          <PublicSectorCorner items={publicSectorItems} />
-        </div>
-      )}
     </div>
   );
 }

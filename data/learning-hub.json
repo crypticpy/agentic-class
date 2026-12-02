@@ -1,0 +1,423 @@
+{
+  "checkedOn": "2026-12-02",
+  "portfolioVsCert": {
+    "heading": "An honest note before picking a certification",
+    "body": "If your main goal is hands-on capability, a small portfolio of two or three verified workflows, checklists, or prototypes you built and tested yourself usually teaches (and proves) more than a weekend certificate. Recognized certifications still carry real value when you are leading IT governance, evaluating vendors, advising leadership, or requesting formal career-development funding."
+  },
+  "quickPickByRole": [
+    {
+      "role": "Everyday M365 / Office Staff",
+      "pick": "Microsoft AB-730 (AI Business Professional) + This Portal",
+      "why": "Practical workplace prompting, Copilot habits, and safe workflows without coding.",
+      "trackId": "foundations"
+    },
+    {
+      "role": "Hands-On Agent Builder",
+      "pick": "Put AI to Work + Anthropic Academy / Copilot Studio Labs",
+      "why": "Real skills building workflows, SKILL.md checklists, MCP connectors, and bounded fleets.",
+      "trackId": "personal-agents"
+    },
+    {
+      "role": "Department Director or IT Sponsor",
+      "pick": "Microsoft AB-731 (AI Transformation Leader) + NIST AI RMF",
+      "why": "Designed for non-coding leaders governing enterprise AI value, Purview/data rules, and adoption.",
+      "trackId": "strategy-governance"
+    },
+    {
+      "role": "Governance, Privacy or Risk Lead",
+      "pick": "IAPP AIGP (or ISACA AAIA / AAISM if already CISA/CISSP)",
+      "why": "Industry-recognized credentials for AI risk, public-sector policy, and audit oversight.",
+      "trackId": "strategy-governance"
+    },
+    {
+      "role": "IT PM or Technical Architect",
+      "pick": "PMI-CPMAI (delivery) or Microsoft AI-103 / AWS AIF-C01",
+      "why": "Vendor-neutral AI project delivery or cloud architecture and security credentials.",
+      "trackId": "it-leadership"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "foundations",
+      "label": "AI & GenAI Foundations",
+      "audience": "Anyone building core literacy",
+      "summary": "Plain-English mental models of how modern AI works, where it helps, where it hallucinates, and how to evaluate claims without needing a computer science degree.",
+      "practiceNote": "Pair this track with Part 1 of The Course and a quick Work Recipe so concepts turn into real desk habits.",
+      "practiceLinks": [
+        { "label": "Course Part 1: Foundations", "href": "/learn?part=1" },
+        { "label": "Work Recipes (19 Workshops)", "href": "/projects" }
+      ],
+      "items": [
+        {
+          "title": "Microsoft Certified: AI Business Professional (AB-730)",
+          "provider": "Microsoft Learn",
+          "kind": "Role-Based Certification",
+          "level": "Foundational (Non-Technical)",
+          "cost": "Free learning path; ~$99 exam",
+          "effort": "~15 to 20 hrs",
+          "prereq": "None",
+          "bestFor": "Everyday business and public-sector staff in Microsoft 365 organizations proving practical Copilot prompting, workflow, and responsible-use skills.",
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/ai-business-professional",
+          "verified": true
+        },
+        {
+          "title": "Microsoft Certified: Azure AI Fundamentals (AI-901)",
+          "provider": "Microsoft Learn",
+          "kind": "Certification (replaces retired AI-900)",
+          "level": "Foundational (Technical)",
+          "cost": "Free learning path; ~$99 exam",
+          "effort": "~15 to 25 hrs",
+          "prereq": "None",
+          "bestFor": "IT staff and technical managers in Azure / Microsoft environments who want a current baseline credential (AI-900 retired June 2026).",
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
+          "verified": true
+        },
+        {
+          "title": "AI for Everyone (DeepLearning.AI)",
+          "provider": "Andrew Ng · DeepLearning.AI",
+          "kind": "Course",
+          "level": "Foundational",
+          "cost": "Free to audit (~$49 certificate)",
+          "effort": "~6 to 10 hrs",
+          "prereq": "None",
+          "bestFor": "Non-technical managers, analysts, and executives who want durable AI terminology and realistic project intuition.",
+          "url": "https://www.deeplearning.ai/courses/ai-for-everyone/",
+          "verified": true
+        },
+        {
+          "title": "Google AI Essentials",
+          "provider": "Grow with Google",
+          "kind": "Certificate Course",
+          "level": "Foundational",
+          "cost": "~$49/mo Coursera subscription",
+          "effort": "~8 to 10 hrs",
+          "prereq": "None",
+          "bestFor": "Everyday workplace productivity, prompt hygiene, and responsible use basics in under 10 hours.",
+          "url": "https://grow.google/ai/",
+          "verified": true
+        },
+        {
+          "title": "Elements of AI",
+          "provider": "University of Helsinki & MinnaLearn",
+          "kind": "Free Online Course",
+          "level": "Foundational",
+          "cost": "Free",
+          "effort": "~15 to 25 hrs",
+          "prereq": "None",
+          "bestFor": "Calm, jargon-free grounding in core AI concepts that stays durable even as individual tools change.",
+          "url": "https://www.elementsofai.com/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "personal-agents",
+      "label": "Personal AI Agents & Builders",
+      "audience": "Hands-on staff & builders",
+      "summary": "Practical courses and academies for designing workflows, reusable skills, MCP connectors, and personal or small-team AI agents.",
+      "practiceNote": "Put these concepts straight to work in our Client-to-Director curriculum and portable SKILL.md checklist library.",
+      "practiceLinks": [
+        { "label": "Put AI to Work (Levels 1 to 5)", "href": "/put-ai-to-work" },
+        { "label": "Build Bigger Projects", "href": "/build-bigger-projects" },
+        { "label": "41 Starter Skills", "href": "/skills" }
+      ],
+      "items": [
+        {
+          "title": "This Portal: The Course → Put AI to Work → Build Bigger Projects",
+          "provider": "Getting Started with AI at Work",
+          "kind": "Hands-On Playbook",
+          "level": "Beginner to Level 5 Director",
+          "cost": "Free · Zero login",
+          "effort": "Self-paced (~15 to 30 min/screen)",
+          "prereq": "None",
+          "bestFor": "Step-by-step practice moving from safe prompting to chained checklists, orchestrators, standing teams, and folder-based agent tools.",
+          "url": "https://agentic-class-coral.vercel.app/put-ai-to-work",
+          "internalHref": "/put-ai-to-work",
+          "verified": true
+        },
+        {
+          "title": "Anthropic Academy (Claude, Prompting, Agents & MCP)",
+          "provider": "Anthropic",
+          "kind": "Free Courses & Guides",
+          "level": "Foundational to Intermediate",
+          "cost": "Free",
+          "effort": "~2 to 12 hrs per track",
+          "prereq": "None",
+          "bestFor": "Clear, hype-free training on Claude, building effective agents, Claude Code, and the Model Context Protocol (MCP).",
+          "url": "https://academy.claude.com/",
+          "verified": true
+        },
+        {
+          "title": "DeepLearning.AI Short Courses (AI Agents, Workflows & MCP)",
+          "provider": "DeepLearning.AI",
+          "kind": "Short Hands-On Courses",
+          "level": "Intermediate",
+          "cost": "Free / Low-cost",
+          "effort": "~1 to 2 hrs per course",
+          "prereq": "Basic prompting or light scripting",
+          "bestFor": "Focused modules on multi-agent patterns, evaluations, MCP, and tool-using workflows.",
+          "url": "https://www.deeplearning.ai/short-courses/",
+          "verified": true
+        },
+        {
+          "title": "Microsoft Learn: Build AI Agents with Copilot Studio",
+          "provider": "Microsoft Learn",
+          "kind": "Learning Path & Applied Skills",
+          "level": "Intermediate",
+          "cost": "Free self-paced modules & lab credentials",
+          "effort": "~4 to 10 hrs",
+          "prereq": "Microsoft 365 familiarity",
+          "bestFor": "Organizations running Microsoft 365 who want to design governed internal agents inside Copilot Studio.",
+          "url": "https://learn.microsoft.com/en-us/training/browse/?products=microsoft-copilot-studio",
+          "verified": true
+        },
+        {
+          "title": "OpenAI Academy",
+          "provider": "OpenAI",
+          "kind": "Free Learning Hub",
+          "level": "Foundational to Intermediate",
+          "cost": "Free",
+          "effort": "~1 to 6 hrs",
+          "prereq": "None",
+          "bestFor": "Practical workplace workshops, prompt packs, and agent-building sessions directly from OpenAI.",
+          "url": "https://academy.openai.com/",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "strategy-governance",
+      "label": "Strategy, Governance & Responsible AI",
+      "audience": "Leaders, sponsors & risk teams",
+      "summary": "Authoritative frameworks, security references, and credentials for managing AI risk, privacy, procurement, and responsible adoption at scale.",
+      "practiceNote": "Apply these frameworks directly with our Governance briefing, 6-Question IT Intake check, and One-Page Operating Plan.",
+      "practiceLinks": [
+        { "label": "Leading & Governing AI", "href": "/field-guide?topic=leading-and-governing-ai" },
+        { "label": "Before Real Work (6 Questions)", "href": "/field-guide?topic=before-real-work" },
+        { "label": "One-Page Operating Plan", "href": "/put-ai-to-work?screen=operating-plan" }
+      ],
+      "items": [
+        {
+          "title": "Microsoft Certified: AI Transformation Leader (AB-731)",
+          "provider": "Microsoft Learn",
+          "kind": "Leadership Certification",
+          "level": "Directors, Managers & IT Sponsors",
+          "cost": "Free learning path; ~$99 exam",
+          "effort": "~15 to 25 hrs",
+          "prereq": "None (non-coding)",
+          "bestFor": "Department leaders and IT managers sponsoring M365 Copilot, Copilot Studio, Azure AI, and Microsoft Purview governance.",
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader",
+          "verified": true
+        },
+        {
+          "title": "IAPP Artificial Intelligence Governance Professional (AIGP)",
+          "provider": "International Association of Privacy Professionals (IAPP)",
+          "kind": "Professional Certification",
+          "level": "Leadership / Governance",
+          "cost": "~$649 to $799 exam (training extra)",
+          "effort": "~40 to 60 hrs",
+          "prereq": "None (governance/privacy experience helpful)",
+          "bestFor": "Widely respected vendor-neutral credential for IT leaders, privacy officers, and managers governing AI risk, policy, and lifecycle oversight.",
+          "url": "https://iapp.org/certify/aigp/",
+          "verified": true
+        },
+        {
+          "title": "NIST AI Risk Management Framework (AI RMF 1.0 & GenAI Profile)",
+          "provider": "National Institute of Standards and Technology (NIST)",
+          "kind": "Authoritative Public Framework",
+          "level": "Leadership / Governance",
+          "cost": "Free",
+          "effort": "~4 to 8 hrs to read core playbook",
+          "prereq": "None",
+          "bestFor": "The practical U.S. standard (Govern, Map, Measure, Manage) used by public agencies and enterprise IT teams to structure AI governance.",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "verified": true
+        },
+        {
+          "title": "InnovateUS: Responsible AI for the Public Sector",
+          "provider": "InnovateUS (Burnes Center for Social Change)",
+          "kind": "Free Public-Sector Training",
+          "level": "Public-Sector Leadership & Staff",
+          "cost": "Free",
+          "effort": "~2 to 10 hrs (modular workshops)",
+          "prereq": "None",
+          "bestFor": "City, county, and state government staff and leaders navigating procurement, public trust, and practical public-service AI adoption.",
+          "url": "https://innovate-us.org/",
+          "verified": true
+        },
+        {
+          "title": "OWASP GenAI Security Project (Top 10 for LLM & Agentic Apps)",
+          "provider": "OWASP Foundation",
+          "kind": "Security Reference",
+          "level": "IT Security & Architects",
+          "cost": "Free",
+          "effort": "~3 to 6 hrs",
+          "prereq": "Basic IT security concepts",
+          "bestFor": "The standard threat-modeling checklist for reviewing prompt injection, sensitive data disclosure, tool misuse, and agent privilege boundaries.",
+          "url": "https://genai.owasp.org/",
+          "verified": true
+        },
+        {
+          "title": "ISACA Advanced AI Credentials (AAIA, AAISM & AAIR)",
+          "provider": "ISACA",
+          "kind": "Stackable Certifications",
+          "level": "IT Audit, Security & Risk Leaders",
+          "cost": "~$575 member / ~$760 non-member exam",
+          "effort": "~30 to 50 hrs",
+          "prereq": "Requires active CISA, CISM, CISSP, or CRISC",
+          "bestFor": "Experienced IT audit, cybersecurity, and risk leaders adding formal AI Audit (AAIA), AI Security (AAISM), or AI Risk (AAIR) credentials.",
+          "url": "https://www.isaca.org/credentialing/aaia",
+          "verified": true
+        },
+        {
+          "title": "ISO/IEC 42001: AI Management System Standard",
+          "provider": "International Organization for Standardization (ISO)",
+          "kind": "International Standard",
+          "level": "Enterprise Governance",
+          "cost": "Paid standard / accredited courses",
+          "effort": "~20 to 40 hrs (auditor/implementer)",
+          "prereq": "ISO 27001 / management-system familiarity helpful",
+          "bestFor": "Organizations formalizing an auditable AI management system alongside ISO 27001 information security practices.",
+          "url": "https://www.iso.org/standard/81230.html",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "it-leadership",
+      "label": "IT Delivery & Leading AI Initiatives",
+      "audience": "IT managers, architects & PMs",
+      "summary": "Structured delivery methodologies and cloud/enterprise IT credentials for identifying, evaluating, and shipping real organizational AI projects.",
+      "practiceNote": "Test your scoping and review habits on a real workplace workshop or starter prototype before funding larger builds.",
+      "practiceLinks": [
+        { "label": "Work Recipes (19 Office Use Cases)", "href": "/projects" },
+        { "label": "Field Guide: Projects to Try Next", "href": "/field-guide?topic=project-ideas" }
+      ],
+      "items": [
+        {
+          "title": "PMI-CPMAI (PMI Certified Professional in Managing AI)",
+          "provider": "Project Management Institute (PMI)",
+          "kind": "Certification & Delivery Methodology",
+          "level": "IT PMs & Program Leaders",
+          "cost": "~$699 member / ~$899 non-member (course + exam)",
+          "effort": "~25 to 35 hrs (includes 21-hr prep course)",
+          "prereq": "None (no PMP required)",
+          "bestFor": "IT leaders and project managers who need a vendor-neutral methodology to scope data readiness, avoid failed pilots, and ship measurable AI projects.",
+          "url": "https://www.pmi.org/certifications/ai-project-management-cpmai",
+          "verified": true
+        },
+        {
+          "title": "Microsoft Certified: Azure AI Apps & Agents Developer Associate (AI-103)",
+          "provider": "Microsoft Learn",
+          "kind": "Technical Certification (replaces retired AI-102)",
+          "level": "IT Engineers & Architects",
+          "cost": "Free learning path; ~$165 exam",
+          "effort": "~40 to 60 hrs",
+          "prereq": "Cloud & API development experience",
+          "bestFor": "Technical IT professionals designing, securing, and deploying enterprise AI apps and agents in Microsoft Azure (AI-102 retired June 2026).",
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/",
+          "verified": true
+        },
+        {
+          "title": "AWS Certified AI Practitioner (AIF-C01)",
+          "provider": "Amazon Web Services (AWS)",
+          "kind": "Certification",
+          "level": "Foundational to IT Leadership",
+          "cost": "Free prep modules; ~$100 exam",
+          "effort": "~15 to 25 hrs",
+          "prereq": "None",
+          "bestFor": "IT leaders and cross-functional professionals evaluating AI architecture, security, and responsible deployment across AWS and cloud platforms.",
+          "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+          "verified": true
+        },
+        {
+          "title": "Microsoft Applied Skills: Short Lab-Based Credentials",
+          "provider": "Microsoft Learn",
+          "kind": "Hands-On Lab Credentials",
+          "level": "Practical IT / Power Users",
+          "cost": "Free",
+          "effort": "~2 to 4 hrs per lab",
+          "prereq": "None",
+          "bestFor": "Proving focused real-world skills (such as building Copilot Studio agents or Azure AI search) via free hands-on assessments instead of multiple-choice exams.",
+          "url": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "Co-Intelligence: Living and Working with AI",
+      "author": "Ethan Mollick",
+      "bestFor": "The single most readable, practical book for leaders and everyday staff on treating AI as a teammate and understanding its jagged frontier.",
+      "url": "https://www.penguinrandomhouse.com/books/741805/co-intelligence-by-ethan-mollick/",
+      "verified": true
+    },
+    {
+      "title": "AI Engineering: Building Applications with Foundation Models",
+      "author": "Chip Huyen",
+      "bestFor": "Technical IT leaders and architects who want an honest, rigorous guide to evaluations, retrieval, agents, and real-world system trade-offs.",
+      "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+      "verified": true
+    },
+    {
+      "title": "Power and Prediction: The Disruptive Economics of Artificial Intelligence",
+      "author": "Ajay Agrawal, Joshua Gans & Avi Goldfarb",
+      "bestFor": "Managers and executives learning to move from point solutions to system-level workflow redesign while separating AI prediction from human judgment.",
+      "url": "https://store.hbr.org/product/power-and-prediction-the-disruptive-economics-of-artificial-intelligence/10557",
+      "verified": true
+    }
+  ],
+  "voicesAndCommunities": [
+    {
+      "name": "GovAI Coalition (City of San José & 700+ Public Agencies)",
+      "kind": "Open-Source Municipal Templates & Community",
+      "whyFollow": "Free, NIST-aligned municipal AI policies, Vendor FactSheets, Algorithmic Impact Assessments, and incident-response templates you can adapt immediately.",
+      "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/govai-coalition/templates-resources",
+      "verified": true
+    },
+    {
+      "name": "One Useful Thing (Ethan Mollick)",
+      "kind": "Newsletter & Research Essays",
+      "whyFollow": "Clear, evidence-backed experiments on how knowledge workers and leaders actually get value from new AI models without hype.",
+      "url": "https://www.oneusefulthing.org/",
+      "verified": true
+    },
+    {
+      "name": "Simon Willison's Weblog",
+      "kind": "Practitioner Blog",
+      "whyFollow": "Deeply practical, candid notes on real-world LLM tools, coding agents, prompt injection security, and multi-model workflows.",
+      "url": "https://simonwillison.net/",
+      "verified": true
+    },
+    {
+      "name": "Anthropic Research & Engineering Blog",
+      "kind": "Primary Engineering Notes",
+      "whyFollow": "Home of landmark plain-English architecture essays such as Building Effective Agents and practical context-engineering guides.",
+      "url": "https://www.anthropic.com/engineering",
+      "verified": true
+    },
+    {
+      "name": "Andrej Karpathy (YouTube Deep Dives)",
+      "kind": "Visual Video Explainers",
+      "whyFollow": "Rare, patient explanations of how large language models actually work under the hood, accessible to curious IT pros and leaders.",
+      "url": "https://www.youtube.com/@AndrejKarpathy",
+      "verified": true
+    }
+  ],
+  "fieldNotes": [
+    {
+      "title": "Start with boring, frequent bottlenecks",
+      "note": "The highest-value AI wins in most organizations are not flashy moonshots. They are recurring weekly packets, policy lookups, data cleanups, and status rollups where you already know what good looks like."
+    },
+    {
+      "title": "Build a small portfolio alongside any badge",
+      "note": "Pairing one governance or IT credential with two or three working, checked workflows gives you both leadership credibility and firsthand intuition for where AI breaks."
+    },
+    {
+      "title": "Enable safe sandboxes to beat shadow AI",
+      "note": "Staff will test AI whether policy is ready or not. Giving teams an approved workspace, plain-English Green/Yellow/Red rules, and a short IT intake checklist keeps experimentation visible and safe."
+    }
+  ],
+  "studyPlanCoachPrompt": "Act as my AI learning and certification advisor. Keep all advice in plain English with zero hype.\n\nContext from my AI at Work Learning Hub (use these four tracks and vetted sources when advising me):\n1. AI & GenAI Foundations: Microsoft AB-730 (AI Business Professional, ~$99, ~15-20 hrs), Microsoft AI-901 (Azure AI Fundamentals, replaces retired AI-900, ~$99, ~15-25 hrs), DeepLearning.AI AI for Everyone, Google AI Essentials, and Elements of AI.\n2. Personal AI Agents & Builders: hands-on skills moving from safe prompting to chained checklists, orchestrators, standing teams, and folder-based agent tools, plus Anthropic Academy, DeepLearning.AI Agent/MCP short courses, Microsoft Learn Copilot Studio, and OpenAI Academy.\n3. Strategy, Governance & Responsible AI: Microsoft AB-731 (AI Transformation Leader, non-coding, ~$99, ~15-25 hrs), IAPP AIGP (~$649-$799, ~40-60 hrs), NIST AI RMF 1.0 & GenAI Profile (free), InnovateUS Public-Sector AI (free), OWASP GenAI Security Top 10 (free), ISACA AAIA/AAISM/AAIR (requires active CISA/CISM/CISSP/CRISC), and ISO/IEC 42001.\n4. IT Delivery & Leading AI Initiatives: PMI-CPMAI (~$699-$899 bundled 21-hr course + exam, no PMP required), Microsoft AI-103 (Azure AI Apps & Agents Developer, replaces retired AI-102, ~$165, ~40-60 hrs), AWS Certified AI Practitioner AIF-C01 (~$100, ~15-25 hrs), and free Microsoft Applied Skills labs.\n\nCurated books & trusted voices from the hub: Co-Intelligence (Ethan Mollick), AI Engineering (Chip Huyen), Power and Prediction (Agrawal, Gans & Goldfarb), GovAI Coalition public-sector templates, One Useful Thing, Simon Willison's Weblog, Anthropic Engineering Blog, and Andrej Karpathy.\n\nCore rule from this hub: pair any certification with 2 or 3 small, real hands-on workflows or prototypes (using safe Green / made-up or public data) so learning turns into practical judgment. Note clearly that exam codes, fees, and syllabi change over time and advise verifying details on the provider's official page.\n\nStart by asking me five short questions and WAIT for my reply before recommending anything:\n1. What is my current role, organization type (e.g., municipal/public-sector IT, operations manager, analyst), and current AI comfort level?\n2. Which mix do I want over the next 90 days: hands-on agent building, leadership and governance, or both?\n3. How many hours per week can I realistically study, and what is my budget (free only, employer-funded exam, etc.)?\n4. Which cloud or workplace ecosystem does my organization mainly use (Microsoft 365/Azure, Google Workspace, AWS, or mixed)?\n5. Do I already hold any IT, audit, or PM credentials (such as PMP, CISA, CISM, or CISSP), and do I need a short funding justification for my director?\n\nRemind me once not to share private or confidential work details. After I reply, build:\n- One primary certification or structured course (with realistic study hours, ballpark cost, and prerequisite check)\n- One vetted book or trusted voice from the hub to follow\n- Two small, safe Green-data portfolio projects to build alongside studying\n- A week-by-week 90-day schedule\n- (If requested) A ready-to-send 4-sentence funding justification tying this learning path to a real department bottleneck.\n\nStart now by asking only your opening questions, then stop and wait for my reply."
+}

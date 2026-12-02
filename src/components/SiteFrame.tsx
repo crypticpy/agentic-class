@@ -5,6 +5,18 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight, GraduationCap } from "lucide-react";
 import type { LearningProgressState } from "@/lib/useLearningProgress";
 import { COURSE_LESSON_TOTAL, countCourseLessonsDone } from "@data/course-outline";
+import { WORK_ROUTE, WORK_SCREEN_TOTAL, WORK_SECTION } from "@data/put-ai-to-work";
+import {
+  BRIDGE_ROUTE,
+  BRIDGE_SCREEN_TOTAL,
+  BRIDGE_SECTION,
+} from "@data/build-bigger-projects";
+import {
+  GUIDE_ENTRIES,
+  GUIDE_ENTRY_TOTAL,
+  GUIDE_ROUTE,
+  guideProgressKey,
+} from "@data/field-guide";
 import { HeaderNav } from "./HeaderNav";
 import { BuzzwordDrawer } from "./BuzzwordDrawer";
 
@@ -52,11 +64,74 @@ export function SiteFrame({
   const completedStages = progressState?.completedStages ?? [];
   const completedAppSteps = progressState?.completedAppSteps ?? [];
   const stagesDone = completedStages.filter((n) => n > 0).length;
+  const workDone = WORK_SECTION.countDone(completedAppSteps);
+  const bridgeDone = BRIDGE_SECTION.countDone(completedAppSteps);
+  const guideDone = GUIDE_ENTRIES.filter((entry) =>
+    completedAppSteps.includes(guideProgressKey(entry.id))
+  ).length;
   const hasSavedProgress =
     hydrated &&
     (completedLessons > 0 ||
       completedStages.length > 0 ||
       completedAppSteps.length > 0);
+
+  const resumeTarget = (() => {
+    if (completedLessons > 0 && completedLessons < totalLessons) {
+      return { href: "/learn", label: "Resume The Course" };
+    }
+    if (completedLessons >= totalLessons && workDone < WORK_SCREEN_TOTAL) {
+      return {
+        href: WORK_ROUTE,
+        label: workDone > 0 ? "Resume Put AI to Work" : "Start Put AI to Work",
+      };
+    }
+    if (workDone > 0 && workDone < WORK_SCREEN_TOTAL) {
+      return { href: WORK_ROUTE, label: "Resume Put AI to Work" };
+    }
+    if (workDone >= WORK_SCREEN_TOTAL && bridgeDone < BRIDGE_SCREEN_TOTAL) {
+      return {
+        href: BRIDGE_ROUTE,
+        label:
+          bridgeDone > 0
+            ? "Resume Build Bigger Projects"
+            : "Start Build Bigger Projects",
+      };
+    }
+    if (bridgeDone > 0 && bridgeDone < BRIDGE_SCREEN_TOTAL) {
+      return { href: BRIDGE_ROUTE, label: "Resume Build Bigger Projects" };
+    }
+    if (bridgeDone >= BRIDGE_SCREEN_TOTAL && guideDone < GUIDE_ENTRY_TOTAL) {
+      return {
+        href: GUIDE_ROUTE,
+        label: guideDone > 0 ? "Resume The Field Guide" : "Open The Field Guide",
+      };
+    }
+    if (guideDone > 0) {
+      return { href: GUIDE_ROUTE, label: "Resume The Field Guide" };
+    }
+    return { href: "/learn", label: "Resume The Course" };
+  })();
+
+  const progressSummaryParts: string[] = [];
+  if (completedLessons > 0) {
+    progressSummaryParts.push(
+      `${completedLessons}/${totalLessons} course lessons`
+    );
+  }
+  if (workDone > 0) {
+    progressSummaryParts.push(`${workDone}/${WORK_SCREEN_TOTAL} Put AI to Work`);
+  }
+  if (bridgeDone > 0) {
+    progressSummaryParts.push(
+      `${bridgeDone}/${BRIDGE_SCREEN_TOTAL} Bigger Projects`
+    );
+  }
+  if (guideDone > 0) {
+    progressSummaryParts.push(`${guideDone}/${GUIDE_ENTRY_TOTAL} Field Guide`);
+  }
+  if (progressSummaryParts.length === 0 && stagesDone > 0) {
+    progressSummaryParts.push(`${stagesDone}/6 playbook stages`);
+  }
 
   return (
     <>
@@ -107,37 +182,23 @@ export function SiteFrame({
 
         {/* Returning-Learner Progress Bar */}
         {hasSavedProgress && !hideProgressBar && (
-          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]">
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-sage-tint)] print:hidden">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
               <span className="inline-flex items-center gap-2 font-medium text-[var(--accent-teal-dark)]">
                 <GraduationCap className="h-4 w-4 shrink-0" />
                 <span>
-                  {completedLessons > 0 ? (
-                    <>
-                      Your progress: <strong>{completedLessons}</strong>/
-                      {totalLessons} course lessons
-                      {stagesDone > 0 && (
-                        <>
-                          {" · "}
-                          <strong>{stagesDone}</strong>/6 playbook stages
-                        </>
-                      )}
-                    </>
-                  ) : stagesDone > 0 ? (
-                    <>
-                      Your progress: <strong>{stagesDone}</strong>/6 playbook
-                      stages saved
-                    </>
+                  {progressSummaryParts.length > 0 ? (
+                    <>Your progress: {progressSummaryParts.join(" · ")}</>
                   ) : (
                     <>Welcome back · Your saved progress is loaded</>
                   )}
                 </span>
               </span>
               <Link
-                href="/learn"
+                href={resumeTarget.href}
                 className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
               >
-                <span>Resume The Course</span>
+                <span>{resumeTarget.label}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -182,6 +243,12 @@ export function SiteFrame({
                 className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
                 Field Guide
+              </Link>
+              <Link
+                href="/resources"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Learning Hub
               </Link>
               <Link
                 href="/projects"

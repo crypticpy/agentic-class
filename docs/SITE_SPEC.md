@@ -9,9 +9,9 @@
 - **Plain-English First:** Translate buzzwords inline (*Context Packet = Project Folder*, *Skill = Saved Checklist*, *Connector = App Keycard*, *MCP = Universal Plug*, *Orchestrator = Project Manager*) with an expandable **Buzzword Translator** modal.
 - **Laptop-first, zero-auth:** Fast static Next.js site on Vercel; progress is saved in the browser only. Every starter skill supports **Copy as Prompt** and **Download `SKILL.md`**.
 
-## 3. Site Structure (v4)
+## 3. Site Structure (v5 Portal)
 
-Seven destinations: **Home** (`/`), **The Course** (`/learn`), **Put AI to Work** (`/put-ai-to-work`), **Build Bigger Projects** (`/build-bigger-projects`, shown as "Bigger Projects" in the header), **The Field Guide** (`/field-guide`), **Work Recipes** (`/projects`), **Starter Skills** (`/skills`). `/build-an-app` and old `?step=`, `?path=` and `#lesson-<id>` links redirect into the course.
+Eight routes organized under a **6-pillar Portal top navigation** (`Home`, `The Course`, `Put AI to Work`, `Work Recipes`, `Field Guide`, `Learning Hub`) with **4 Front Doors** on `/` (`Level Up Your AI Skills`, `Try a Real Work Project`, `Lead, Govern & Understand AI`, `External Learning Hub`). Standalone routes: **Home** (`/`), **The Course** (`/learn`), **Put AI to Work** (`/put-ai-to-work`), **Build Bigger Projects** (`/build-bigger-projects`), **The Field Guide** (`/field-guide`), **External Learning Hub** (`/resources`), **Work Recipes** (`/projects`), **Starter Skills** (`/skills`). `/build-an-app` and old `?step=`, `?path=` and `#lesson-<id>` links redirect into the course.
 
 ### The Course (`/learn?part=<1-4>&screen=<id>`)
 - The screen order is defined once in `data/course-outline.ts` (`COURSE_PARTS`). Each screen is a lesson from `data/learning-paths.json`, a concept screen, or both.
@@ -82,10 +82,7 @@ The bridge from chat tools to agent tools that work in a folder on the learner's
 The theory-first stage after Build Bigger Projects. The plan and the checked tool facts are in `docs/FIELD_GUIDE_OUTLINE.md`.
 
 - **Route and data.** `/field-guide` is the index; `/field-guide?topic=<id>` opens a page. Content lives in `data/field-guide.json`; helpers are in `data/field-guide.ts`; the page is `src/components/FieldGuideClient.tsx`.
-- **What is live.** 16 pages in four chapters: Learning with AI, The Ideas, The Tools and Judgment.
-- **It explains and does not instruct.** No numbered steps, no briefs, no practice files. Every page ends with a "teach me" prompt built by `buildTeachPrompt`.
-- **Tool pages are about a kind of tool.** Products appear only under "Tools you will hear named", each with an official link and a `verified` flag, under a line saying that naming is not recommending.
-- **Progress** is stored in `completedAppSteps` under `guide:<entryId>`.
-- **Validation.** `npm run validate` checks every page for its parts, that tool links are https, and that links back into the other sections exist.
-- **Header.** With seven destinations the full header shows labels without icons, from 1280 px wide. Narrower screens get the scrolling strip, which keeps its icons.
+- **What is live.** 17 pages in four chapters: Learning with AI, The Ideas, The Tools and Judgment (including `leading-and-governing-ai` for managers and IT sponsors).
+- **External Learning Hub (`/resources`).** Content lives in `data/learning-hub.json` and `data/learning-hub.ts`, rendered by `src/components/LearningHubClient.tsx`. Organizes external certifications and courses across 4 tracks (Foundations, Personal AI Agents, Strategy & Governance, IT Leadership), practical books, trusted voices and communities, lessons from practice, a self-contained 90-day study-plan Coach prompt, and the searchable 64-resource video/guide directory.
+- **Header.** Option-B 6-pillar Portal header fits cleanly on standard desktop laptops from `1024 px` (`lg`) upward; narrower screens get the scrolling pill strip. `/build-bigger-projects` and `/skills` highlight their parent pillar and remain directly linked from Home doors, section CTAs, and the footer.
 

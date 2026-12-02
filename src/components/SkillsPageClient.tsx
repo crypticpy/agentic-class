@@ -11,7 +11,9 @@ import {
   ExternalLink,
   FolderDown,
   Globe,
+  Hammer,
   ShieldCheck,
+  Wrench,
 } from "lucide-react";
 import { EXTERNAL_SKILL_REPOS } from "@data/connectors-and-ecosystems";
 import type { PortalData } from "@/lib/portalData";
@@ -66,6 +68,37 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
     >
       {() => (
         <div>
+          {/* Sibling Switcher: Work Recipes <-> Starter Skills */}
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+              <nav
+                aria-label="Work Projects and Skills"
+                className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold"
+              >
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+                >
+                  <Hammer className="h-3.5 w-3.5" />
+                  <span>Work Recipes ({data.recipes.length})</span>
+                </Link>
+                <Link
+                  href="/skills"
+                  aria-current="page"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3.5 py-1.5 text-white"
+                >
+                  <Wrench className="h-3.5 w-3.5" />
+                  <span>Starter Skills ({data.skills.length})</span>
+                </Link>
+              </nav>
+              <span className="text-xs text-[var(--ink-muted)]">
+                Copy-paste{" "}
+                <code className="font-mono text-[11px]">SKILL.md</code>{" "}
+                checklists paired with Work Recipes
+              </span>
+            </div>
+          </div>
+
           {/* Collapsible Practice Pack Strip right above skills */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <div className="mx-auto max-w-6xl px-4 py-3.5 sm:px-6">

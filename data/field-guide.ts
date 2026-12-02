@@ -72,9 +72,13 @@ export function chapterForEntry(entryId: string): GuideChapter {
 }
 
 export function buildTeachPrompt(entry: GuideEntry): string {
+  const partsSummary = entry.parts
+    .map((p) => `- ${p.name}: ${p.text}`)
+    .join("\n");
+  const contextBlock = `${entry.plain}. ${entry.oneLine}\nKey pillars from this page:\n${partsSummary}`;
   return guide.teachPreamble
     .replace("{topic}", entry.teachTopic)
-    .replace("{context}", `${entry.plain}. ${entry.oneLine}`)
+    .replace("{context}", contextBlock)
     .replace(
       "{questions}",
       entry.teachQuestions.map((q) => `- ${q}`).join("\n")

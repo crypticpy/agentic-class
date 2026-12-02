@@ -7,12 +7,14 @@ import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
+  BriefcaseBusiness,
   Building2,
   Check,
   ClipboardCheck,
   Copy,
   Download,
   Eye,
+  FolderCog,
   Lightbulb,
   MessagesSquare,
   PencilRuler,
@@ -176,7 +178,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
     >
       {({ openTranslator }) => (
         <div>
-          {/* Top rail: title, progress, units, screens */}
+          {/* Top rail: title, progress, sibling stage switcher, units, screens */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
               <div className="flex flex-wrap items-end justify-between gap-3">
@@ -188,10 +190,47 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                     {section.title}
                   </h1>
                 </div>
-                <p className="text-xs font-semibold text-[var(--ink-secondary)]">
-                  {hydrated ? doneCount : 0} of {section.screenTotal} screens
-                  marked done
-                </p>
+                <div className="flex flex-col items-start gap-2 sm:items-end">
+                  <nav
+                    aria-label="Guided post-course stages"
+                    className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold print:hidden"
+                  >
+                    <Link
+                      href="/put-ai-to-work"
+                      aria-current={
+                        section.route === "/put-ai-to-work" ? "page" : undefined
+                      }
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 transition-colors ${
+                        section.route === "/put-ai-to-work"
+                          ? "bg-[var(--accent-teal)] text-white"
+                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      <BriefcaseBusiness className="h-3.5 w-3.5" />
+                      <span>Stage 2: Put AI to Work</span>
+                    </Link>
+                    <Link
+                      href="/build-bigger-projects"
+                      aria-current={
+                        section.route === "/build-bigger-projects"
+                          ? "page"
+                          : undefined
+                      }
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 transition-colors ${
+                        section.route === "/build-bigger-projects"
+                          ? "bg-[var(--accent-teal)] text-white"
+                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      <FolderCog className="h-3.5 w-3.5" />
+                      <span>Stage 3: Build Bigger Projects</span>
+                    </Link>
+                  </nav>
+                  <p className="text-xs font-semibold text-[var(--ink-secondary)]">
+                    {hydrated ? doneCount : 0} of {section.screenTotal} screens
+                    marked done
+                  </p>
+                </div>
               </div>
 
               <div

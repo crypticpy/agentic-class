@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-11-30",
-  "teachPreamble": "Be my teacher for one subject: {topic}.\n\nReference summary from my study guide (align with these plain-English terms):\n{context}\n\nI work in an office and I am not a programmer. Before you explain anything, ask me what I already know about this and which AI tool I use, and wait for my answer. Remind me once not to share private or confidential work details.\n\nThen teach me in small pieces, one idea at a time:\n- Use plain English and one everyday comparison for each idea.\n- Use everyday office and workplace examples.\n- After each piece, ask me one question to check my understanding, and wait.\n- If I get it wrong, explain it a different way.\n\nBe honest about limits. Tell me when something is your opinion, when it may be out of date, and how I could check it. If the subject changes quickly, search for current information and give me your sources (or tell me plainly if web search is turned off on my account instead of guessing).\n\nDo not give me steps to follow in a tool unless I ask. I want to understand the idea first.\n\nI especially want to understand:\n{questions}\n\nFinish by asking me to explain the subject back in my own words, and correct anything I got wrong.\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
+  "teachPreamble": "Be my teacher for one subject: {topic}.\n\nReference summary from my study guide (align with these plain-English terms):\n{context}\n\nBefore you explain anything, ask me my role, what I already know about this, and which AI tool I use, and wait for my answer. Keep your explanations in plain English without unnecessary jargon. Remind me once not to share private or confidential work details.\n\nThen teach me in small pieces, one idea at a time:\n- Use plain English and one everyday comparison for each idea.\n- Use everyday office and workplace examples.\n- After each piece, ask me one question to check my understanding, and wait.\n- If I get it wrong, explain it a different way.\n\nBe honest about limits. Tell me when something is your opinion, when it may be out of date, and how I could check it. If the subject changes quickly, search for current information and give me your sources (or tell me plainly if web search is turned off on my account instead of guessing).\n\nDo not give me steps to follow in a tool unless I ask. I want to understand the idea first.\n\nI especially want to understand:\n{questions}\n\nFinish by asking me to explain the subject back in my own words, and correct anything I got wrong.\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
   "chapters": [
     {
       "id": "learning",
@@ -1196,7 +1196,7 @@
           "oneLine": "Six questions to answer in writing before an agent touches real company records, customer data, or decisions that affect people.",
           "explain": [
             "Everything in these sections used Green data (made-up or public information). That was a deliberate limit. The moment an agent touches real workplace data, a different set of rules applies, and they are not yours to waive.",
-            "At most workplaces those rules are specific. Records an agent creates or changes may fall under retention policies (or public-records laws if you work in government). Customer and employee information is protected by privacy rules. Buying a tool goes through procurement, and any decision that affects a person needs a named human who made it and can explain it.",
+            "Even approved tools carry records and infrastructure boundaries. In public agencies, AI prompts and chat logs can themselves be discoverable public records (and auto-deleting chats without records-officer sign-off can violate retention law). And in regulated or utility environments, critical infrastructure schematics, operational technology (OT/SCADA) configurations, and customer billing PII remain strict Red-tier boundaries that never enter general-purpose AI tools.",
             "You can still go ahead. Bring the right people in early, and bring something concrete with you. An IT or records officer can do a great deal with \"here is my one-page plan, here is what it would touch\" and very little with \"can we use AI?\"",
             "The most useful thing you can do for your organization is be the person who understands both sides: what these tools can do, and why the rules exist. These sections were written to help you become that person.",
             "One frequent question about personal accounts: \"If I turn off model training in my personal settings, can I paste real work files?\" The honest answer is no. Consumer accounts still carry different data-retention windows, audit terms, and human-review clauses than an organization-approved workspace, and untrusted external content (prompt injection inside emails, web pages, or third-party skills) can also create risks. Always check privacy settings on personal practice accounts, keep practice strictly on Green data, and get IT sign-off before real work touches any tool."
@@ -1282,6 +1282,124 @@
           "image": {
             "src": "/images/guide-six-questions.webp",
             "alt": "Six questions to bring to IT, records and legal: what can it reach, what can it change, where does the data go, is what it makes a record, who answers for it, and how do we turn it off."
+          }
+        },
+        {
+          "id": "leading-and-governing-ai",
+          "title": "Leading, Sponsoring, and Governing AI Initiatives",
+          "plain": "AI Governance = Clear rules, risk boundaries, and value checks before scaling",
+          "minutes": 7,
+          "oneLine": "Good AI leadership pairs practical value checks with clear data rules and a safe sandbox, so experimentation stays visible instead of moving underground.",
+          "explain": [
+            "Most organizational AI efforts fail for one of two opposite reasons. Either a department buys an expensive AI product looking for a problem to solve, or IT responds to risk with a blanket ban that pushes everyday staff onto personal accounts where nobody can see what data is being pasted.",
+            "Effective IT and department leaders separate governance into three distinct lanes: (1) Personal productivity inside an approved work chat; (2) Embedded vendor AI (existing SaaS, ERP, GIS, or maintenance vendors turning on AI features by default via an admin toggle, which is often the largest unseen Shadow AI risk in IT); and (3) Enterprise IT delivery (promoted prototypes, shared team bots, and live system integrations).",
+            "Evaluate opportunities by frequency, pain, and verifiability first: boring weekly bottlenecks (status packets, policy Q&A, spreadsheet cleanups, intake triage) beat flashy moonshots because staff already know what a right answer looks like. Measure real outcomes like hours reclaimed, errors caught, and turnaround speed, while keeping staff hours strictly separate from cash budget savings.",
+            "Anchor on shared standards instead of inventing rules from scratch: the NIST AI Risk Management Framework (AI RMF: Govern, Map, Measure, Manage, plus its Generative AI Profile), ISO/IEC 42001, and plain-English Green/Yellow/Red data tiers (explicitly marking resident/HR PII and critical infrastructure or utility OT/SCADA details as Red). When remediating Shadow AI, pair a short time-boxed amnesty with an approved workspace and browser visibility so staff migrate into the open.",
+            "Apply a 5-point Vendor & Procurement Smell Test before approving any tool or embedded vendor AI toggle: (1) contractual no-training and sub-processor disclosure (not just a UI checkbox), (2) appropriate cloud/security boundary (e.g., M365 GCC, FedRAMP, or TX-RAMP), (3) exportable audit logs and public-records retention compliance (remembering prompts themselves can be discoverable records), (4) human override plus resident-facing AI disclosure where required by law (such as Texas TRAIGA/HB 149 for public agencies), and (5) clean data-purge terms on exit. Before graduating a personal pilot to a team tool, require a Pilot-to-Production Gate: a named business owner, an IT support owner, a tested accuracy check, least-privilege permissions, accessibility review, and an annual decommission check."
+          ],
+          "partsTitle": "Four pillars for leaders and IT sponsors",
+          "parts": [
+            {
+              "name": "Value Check & 3 Lanes",
+              "text": "Separate personal productivity, embedded vendor AI toggles, and enterprise IT builds; measure real hours and quality separately from cash savings."
+            },
+            {
+              "name": "Data Tiers & Procurement",
+              "text": "Enforce Green/Yellow/Red rules (keeping PII and critical utility/OT data Red) plus a 5-point vendor check covering no-training terms, records retention, and disclosure."
+            },
+            {
+              "name": "Safe Sandbox vs. Shadow AI",
+              "text": "Pair a time-boxed amnesty with an IT-approved workspace and a 6-question intake review so experimentation stays visible."
+            },
+            {
+              "name": "Pilot-to-Production Gate",
+              "text": "Require a named business owner, IT support owner, accuracy test, least-privilege access, and human sign-off before any pilot scales."
+            }
+          ],
+          "example": {
+            "title": "How an IT leader turned shadow AI into a governed pilot",
+            "text": [
+              "After seeing staff ask about free personal AI tools and noticing two existing software vendors turning on embedded AI toggles, a municipal IT division manager published three clear rules on one page: Green (made-up or public data) for learning anywhere, Yellow (internal work with no personal or private details) inside the approved Microsoft 365 workspace only, and Red (resident, HR, billing, or critical utility/OT records) off-limits without formal review.",
+              "Instead of blocking pilots, the IT team offered a 15-minute intake review using the six questions from this guide and asked each sponsor for a one-page Operating Plan. Within a quarter, three departments launched safe, auditable workflows (policy Q&A cards, monthly complaint summaries, and grant checklist prep) with zero unauthorized system connections."
+            ]
+          },
+          "reachFor": [
+            "You manage a team, sponsor an AI pilot, or help IT evaluate new AI requests and vendor pitches.",
+            "Staff are already experimenting informally and need a safe, clear approved path.",
+            "Leadership wants measurable results without taking on unmanaged privacy, security, or records risk."
+          ],
+          "leaveIt": [
+            "A vendor claims their autonomous AI removes the need for human review or IT governance.",
+            "The proposed pilot starts with high-stakes Red data or public-facing decisions before the team has mastered low-risk internal checks.",
+            "Success is defined as \"deploy AI somewhere\" rather than solving a named operational bottleneck."
+          ],
+          "toolsNote": "Authoritative frameworks, public-sector templates, and training programs widely used by enterprise and public-sector IT leaders.",
+          "tools": [
+            {
+              "name": "NIST AI Risk Management Framework (AI RMF 1.0)",
+              "maker": "National Institute of Standards and Technology (NIST)",
+              "what": "Free U.S. standard (Govern, Map, Measure, Manage) plus the Generative AI Profile for structuring organizational AI risk.",
+              "needs": "Free public documentation.",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+              "verified": true
+            },
+            {
+              "name": "GovAI Coalition Templates (City of San José & 700+ Agencies)",
+              "maker": "GovAI Coalition",
+              "what": "Free open-source municipal AI policies, Vendor FactSheets, Algorithmic Impact Assessments, and incident-response playbooks.",
+              "needs": "Free download.",
+              "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/govai-coalition/templates-resources",
+              "verified": true
+            },
+            {
+              "name": "Microsoft Certified: AI Transformation Leader (AB-731)",
+              "maker": "Microsoft Learn",
+              "what": "Non-coding leadership certification focused on enterprise AI value, governance, Copilot adoption, and Microsoft Purview controls.",
+              "needs": "Free learning path; ~$99 exam.",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader",
+              "verified": true
+            },
+            {
+              "name": "IAPP AIGP Certification",
+              "maker": "International Association of Privacy Professionals",
+              "what": "Leading vendor-neutral certification for governing AI risk, policy, compliance, and lifecycle accountability.",
+              "needs": "~$649 to $799 exam; optional study courses.",
+              "url": "https://iapp.org/certify/aigp/",
+              "verified": true
+            }
+          ],
+          "teachTopic": "leading, sponsoring, and governing AI initiatives inside an organization (value evaluation, NIST AI RMF, risk management, and preventing shadow AI)",
+          "teachQuestions": [
+            "How should an IT or department leader evaluate which AI opportunities are worth sponsoring first, and what red flags signal hype?",
+            "How do the four functions of the NIST AI Risk Management Framework (Govern, Map, Measure, Manage) translate into plain-English steps for a mid-sized organization or public agency?",
+            "How do leaders enable safe AI sandboxes and lightweight intake reviews so staff do not resort to shadow AI on personal accounts?",
+            "What belongs in a simple one-page AI governance policy or pilot charter that both non-technical managers and IT security can agree on?"
+          ],
+          "askYourself": [
+            "If an employee in my organization wants to test a useful AI workflow next week, is there a clear, safe path they can follow without guessing?",
+            "For any AI initiative I sponsor, can I name the specific bottleneck it fixes, the data tier it touches, and the human owner who checks the output?"
+          ],
+          "related": [
+            {
+              "label": "Field Guide: Before Any of This Touches Real Work",
+              "href": "/field-guide?topic=before-real-work"
+            },
+            {
+              "label": "Put AI to Work: Your Operating Plan",
+              "href": "/put-ai-to-work?screen=operating-plan"
+            },
+            {
+              "label": "Learning Hub: Strategy, Governance & Responsible AI",
+              "href": "/resources?track=strategy-governance"
+            },
+            {
+              "label": "Learning Hub: IT Delivery & Leading AI Initiatives",
+              "href": "/resources?track=it-leadership"
+            }
+          ],
+          "image": {
+            "src": "/images/guide-leading-governance.webp",
+            "alt": "Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
           }
         },
         {
@@ -1442,6 +1560,10 @@
             {
               "label": "Field Guide: Projects to Try Next",
               "href": "/field-guide?topic=project-ideas"
+            },
+            {
+              "label": "Learning Hub: Certifications, Books & Trusted Voices",
+              "href": "/resources"
             }
           ],
           "image": {

@@ -43,6 +43,8 @@ Tick each one off as it is made, checked and saved to `public/images/`.
 | 30 | `guide-connectors.webp` | Field Guide | Connectors and MCP |
 | 31 | `guide-good-enough.webp` | Field Guide | Is It Good Enough? |
 | 32 | `guide-project-ideas.webp` | Field Guide | Projects to Try Next |
+| 33 | `guide-leading-governance.webp` | Field Guide | Leading, Sponsoring, and Governing AI Initiatives |
+| 34 | `learning-hub-hero.webp` | Learning Hub | `/resources` External Learning Hub hero |
 
 ## How to use this file
 

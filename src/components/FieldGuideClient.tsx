@@ -336,7 +336,11 @@ export function FieldGuideClient() {
               {entry.tools && entry.tools.length > 0 && (
                 <Block
                   icon={<Wrench className="h-4 w-4" />}
-                  title="Tools you may hear about"
+                  title={
+                    entry.id === "leading-and-governing-ai"
+                      ? "Frameworks & programs you may hear about"
+                      : "Tools you may hear about"
+                  }
                 >
                   {entry.toolsNote && (
                     <p className="mb-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
@@ -379,9 +383,9 @@ export function FieldGuideClient() {
                     ))}
                   </ul>
                   <p className="mt-3 text-xs text-[var(--ink-muted)]">
-                    Naming a tool here is not a recommendation, and none of
-                    these are approved for work use unless your IT team says so.
-                    Checked {checkedLabel}. These tools change quickly.
+                    {entry.id === "leading-and-governing-ai"
+                      ? `Naming a framework or program here is for orientation, not an endorsement. Checked ${checkedLabel}.`
+                      : `Naming a tool here is not a recommendation, and none of these are approved for work use unless your IT team says so. Checked ${checkedLabel}. These tools change quickly.`}
                   </p>
                 </Block>
               )}

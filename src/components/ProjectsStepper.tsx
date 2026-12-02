@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, GraduationCap, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowRight, GraduationCap, Hammer, Wrench } from "lucide-react";
 import type { PortalData } from "@/lib/portalData";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { COURSE_LESSON_TOTAL } from "@data/course-outline";
@@ -70,6 +70,37 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
     >
       {({ openTranslator }) => (
         <div>
+          {/* Sibling Switcher: Work Recipes <-> Starter Skills */}
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+              <nav
+                aria-label="Work Projects and Skills"
+                className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold"
+              >
+                <Link
+                  href="/projects"
+                  aria-current="page"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3.5 py-1.5 text-white"
+                >
+                  <Hammer className="h-3.5 w-3.5" />
+                  <span>Work Recipes ({data.recipes.length})</span>
+                </Link>
+                <Link
+                  href="/skills"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+                >
+                  <Wrench className="h-3.5 w-3.5" />
+                  <span>Starter Skills ({data.skills.length})</span>
+                </Link>
+              </nav>
+              <span className="text-xs text-[var(--ink-muted)]">
+                4-step office workshops and copy-paste{" "}
+                <code className="font-mono text-[11px]">SKILL.md</code>{" "}
+                checklists
+              </span>
+            </div>
+          </div>
+
           <WorkRecipes
             categories={data.workshopCategories}
             recipes={data.recipes}

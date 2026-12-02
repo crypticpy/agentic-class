@@ -1,5 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, Compass, GraduationCap, Hammer, Telescope } from "lucide-react";
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  Compass,
+  FolderCog,
+  GraduationCap,
+  Hammer,
+  Library,
+  Telescope,
+  Wrench,
+} from "lucide-react";
 
 export default function NotFound() {
   return (
@@ -38,7 +48,15 @@ export default function NotFound() {
             href="/put-ai-to-work"
             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
           >
+            <BriefcaseBusiness className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
             <span>Put AI to Work</span>
+          </Link>
+          <Link
+            href="/build-bigger-projects"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <FolderCog className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+            <span>Bigger Projects</span>
           </Link>
           <Link
             href="/projects"
@@ -48,11 +66,25 @@ export default function NotFound() {
             <span>Work Recipes</span>
           </Link>
           <Link
+            href="/skills"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <Wrench className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>Starter Skills</span>
+          </Link>
+          <Link
             href="/field-guide"
             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
           >
             <Telescope className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
             <span>Field Guide</span>
+          </Link>
+          <Link
+            href="/resources"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <Library className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+            <span>Learning Hub</span>
           </Link>
         </div>
       </div>
