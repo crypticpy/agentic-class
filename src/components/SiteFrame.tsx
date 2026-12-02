@@ -72,10 +72,48 @@ export function SiteFrame({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [progressModalOpen, setProgressModalOpen] = useState(false);
   const [highlightedTerm, setHighlightedTerm] = useState<string | null>(null);
+  const [modalPrintSummary, setModalPrintSummary] = useState<
+    SiteFrameProps["printSummary"] | null
+  >(null);
 
   function openTranslator(term?: string) {
     setHighlightedTerm(term ?? null);
     setDrawerOpen(true);
+  }
+
+  function handlePrintReadinessBrief(
+    brief: NonNullable<SiteFrameProps["printSummary"]>
+  ) {
+    setModalPrintSummary(brief);
+    setProgressModalOpen(false);
+
+    const root = document.documentElement;
+    root.classList.add("print-summary-mode");
+
+    let cleanedUp = false;
+    let fallbackTimer: number | null = null;
+
+    const cleanup = () => {
+      if (cleanedUp) return;
+      cleanedUp = true;
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+      root.classList.remove("print-summary-mode");
+      setModalPrintSummary(null);
+      window.removeEventListener("afterprint", cleanup);
+    };
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        window.addEventListener("afterprint", cleanup, { once: true });
+        window.print();
+        if (!cleanedUp) {
+          fallbackTimer = window.setTimeout(cleanup, 2500);
+        }
+      });
+    });
   }
 
   useEffect(() => {
@@ -445,32 +483,45 @@ export function SiteFrame({
           onClose={() => setDrawerOpen(false)}
           highlightedTerm={highlightedTerm}
         />
-        <ProgressModal
-          open={progressModalOpen}
-          onClose={() => setProgressModalOpen(false)}
-        />
+        {progressModalOpen && (
+          <ProgressModal
+            open={progressModalOpen}
+            onClose={() => setProgressModalOpen(false)}
+            onPrintReadinessBrief={handlePrintReadinessBrief}
+          />
+        )}
       </div>
 
-      {printSummary && (
-        <div className="print-summary">
-          <h1 style={{ fontSize: "18pt", fontWeight: 700 }}>
-            Getting Started with AI at Work: my progress
-          </h1>
-          <p>
-            As of {printSummary.generatedOn} · {printSummary.totalDone} of{" "}
-            {printSummary.totalLessons} Core Course screens completed
-          </p>
-          <pre
-            style={{
-              whiteSpace: "pre-wrap",
-              fontFamily: "inherit",
-              marginTop: "1rem",
-            }}
-          >
-            {printSummary.bodyText}
-          </pre>
-        </div>
-      )}
+      {(() => {
+        const activePrintSummary = modalPrintSummary ?? printSummary;
+        if (!activePrintSummary) return null;
+        const isReadinessBrief = Boolean(modalPrintSummary);
+        return (
+          <div className="print-summary">
+            <h1 style={{ fontSize: "18pt", fontWeight: 700 }}>
+              {isReadinessBrief
+                ? "Self-Attested AI Readiness & Impact Brief"
+                : "Getting Started with AI at Work: my progress"}
+            </h1>
+            <p style={{ marginTop: "0.25rem", fontSize: "10.5pt" }}>
+              {isReadinessBrief
+                ? `Getting Started with AI at Work · Generated on ${activePrintSummary.generatedOn} · ${activePrintSummary.totalDone} of ${activePrintSummary.totalLessons} Core Course screens completed`
+                : `As of ${activePrintSummary.generatedOn} · ${activePrintSummary.totalDone} of ${activePrintSummary.totalLessons} Core Course screens completed`}
+            </p>
+            <pre
+              style={{
+                whiteSpace: "pre-wrap",
+                fontFamily: "inherit",
+                fontSize: "10.5pt",
+                lineHeight: 1.45,
+                marginTop: "0.85rem",
+              }}
+            >
+              {activePrintSummary.bodyText}
+            </pre>
+          </div>
+        );
+      })()}
     </>
   );
 }

@@ -23,6 +23,7 @@ import {
   ShieldCheck,
   Sparkles,
   Telescope,
+  Users,
 } from "lucide-react";
 import {
   LEAD_GOVERN_CHECKED_ON,
@@ -40,7 +41,7 @@ import {
   type LeadTemplate,
 } from "@data/lead-and-govern";
 import type { SkillAsset } from "@/lib/types";
-import { copyText } from "@/lib/clipboard";
+import { copyMarkdownForDocs, copyText } from "@/lib/clipboard";
 import { assetUrl } from "@/lib/assetUrl";
 
 interface LeadGovernPlaybookProps {
@@ -111,6 +112,13 @@ export function LeadGovernPlaybook({
   async function handleCopy(key: string, text: string) {
     if (!text) return;
     if (await copyText(text)) {
+      flashCopy(key);
+    }
+  }
+
+  async function handleCopyForDocs(key: string, markdown: string) {
+    if (!markdown) return;
+    if (await copyMarkdownForDocs(markdown)) {
       flashCopy(key);
     }
   }
@@ -385,6 +393,29 @@ export function LeadGovernPlaybook({
                     {copiedKey === `tpl:${activeTemplate.slug}`
                       ? "Template copied"
                       : "Copy template"}
+                  </span>
+                </button>
+              )}
+              {pairedTemplateContent && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleCopyForDocs(
+                      `tpl-docs:${activeTemplate.slug}`,
+                      pairedTemplateContent
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] hover:bg-[var(--bg-sage-tint)]"
+                >
+                  {copiedKey === `tpl-docs:${activeTemplate.slug}` ? (
+                    <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
+                  ) : (
+                    <FileText className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                  )}
+                  <span>
+                    {copiedKey === `tpl-docs:${activeTemplate.slug}`
+                      ? "Copied for Word / Docs"
+                      : "Copy for Word / Docs"}
                   </span>
                 </button>
               )}
@@ -726,6 +757,78 @@ export function LeadGovernPlaybook({
         </div>
       </div>
 
+      {/* Run a 30-Day Team Cohort Launch Kit */}
+      <section
+        aria-label="Run a 30-Day Team Cohort Launch Kit"
+        className="mt-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60 p-5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="inline-flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+              <Users className="h-5 w-5 text-[var(--accent-terracotta)]" />
+              <span>Run a 30-Day Team Cohort (Launch Kit)</span>
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Live weekly manager habits beat solo reading every time, so grab
+              this ready-to-run kit to guide a safe 30-day team pilot starting
+              Monday.
+            </p>
+          </div>
+          <a
+            href={assetUrl("/templates/leader-templates-bundle.zip")}
+            download="leader-templates-bundle.zip"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[var(--accent-teal-dark)]"
+          >
+            <Package className="h-3.5 w-3.5" />
+            <span>Download All Templates + Cohort Kit (.zip)</span>
+          </a>
+        </div>
+        <div className="mt-3.5 flex flex-wrap gap-2 text-xs font-semibold">
+          <a
+            href={assetUrl("/templates/cohort-in-a-box-30-day.md")}
+            download="cohort-in-a-box-30-day.md"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>30-Day Cohort Syllabus (.md)</span>
+          </a>
+          <a
+            href={assetUrl("/templates/manager-4-week-micro-habits.md")}
+            download="manager-4-week-micro-habits.md"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>Manager 4-Week Micro-Habits (.md)</span>
+          </a>
+          <a
+            href={assetUrl("/templates/pilot-value-tracker.csv")}
+            download="pilot-value-tracker.csv"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>Before/After Value Tracker (.csv)</span>
+          </a>
+          <a
+            href={assetUrl("/templates/team-confidence-pulse.md")}
+            download="team-confidence-pulse.md"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>5-Question Confidence Pulse (.md)</span>
+          </a>
+          <a
+            href={assetUrl(
+              "/templates/scorm-launch-kit/scorm-launch-wrapper.zip"
+            )}
+            download="scorm-launch-wrapper.zip"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
+            <span>LMS SCORM 1.2 Launcher (.zip)</span>
+          </a>
+        </div>
+      </section>
+
       {/* 3 Pillars & 10 Modules */}
       {LEAD_GOVERN_PILLARS.map((pillar) => {
         const mods = modulesInPillar(pillar.id);
@@ -815,8 +918,8 @@ export function LeadGovernPlaybook({
             : "border-[var(--border-strong)] bg-[var(--bg-surface)]"
         }`}
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <div>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
               Download, Copy, or Customize with AI
             </p>
@@ -826,13 +929,22 @@ export function LeadGovernPlaybook({
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
               Every template is available as a plain-language Markdown document
-              you can edit right away, plus an interactive{" "}
+              you can edit right away or copy directly into Word or Google Docs,
+              plus an interactive{" "}
               <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-xs">
                 SKILL.md
               </code>{" "}
               prompt that interviews you before drafting your team version.
             </p>
           </div>
+          <a
+            href={assetUrl("/templates/leader-templates-bundle.zip")}
+            download="leader-templates-bundle.zip"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[var(--accent-teal-dark)]"
+          >
+            <Package className="h-3.5 w-3.5" />
+            <span>Download All Templates + Cohort Kit (.zip)</span>
+          </a>
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
@@ -867,6 +979,7 @@ export function LeadGovernPlaybook({
                 skill={skill}
                 copiedKey={copiedKey}
                 onCopy={handleCopy}
+                onCopyForDocs={handleCopyForDocs}
                 onOpenModule={() => onSelectModule(tpl.moduleId)}
               />
             );
@@ -908,6 +1021,7 @@ function TemplateCard({
   skill,
   copiedKey,
   onCopy,
+  onCopyForDocs,
   onOpenModule,
 }: {
   tpl: LeadTemplate;
@@ -916,6 +1030,7 @@ function TemplateCard({
   skill: SkillAsset | undefined;
   copiedKey: string | null;
   onCopy: (key: string, text: string) => void;
+  onCopyForDocs: (key: string, markdown: string) => void;
   onOpenModule: () => void;
 }) {
   return (
@@ -962,6 +1077,24 @@ function TemplateCard({
               )}
               <span>
                 {copiedKey === `shelf-tpl:${tpl.slug}` ? "Copied" : "Copy .md"}
+              </span>
+            </button>
+          )}
+          {rawMd && (
+            <button
+              type="button"
+              onClick={() => onCopyForDocs(`shelf-docs:${tpl.slug}`, rawMd)}
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-teal)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-teal-dark)] hover:bg-[var(--bg-sage-tint)]"
+            >
+              {copiedKey === `shelf-docs:${tpl.slug}` ? (
+                <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
+              ) : (
+                <FileText className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+              )}
+              <span>
+                {copiedKey === `shelf-docs:${tpl.slug}`
+                  ? "Copied for Docs"
+                  : "Copy for Word / Docs"}
               </span>
             </button>
           )}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="ai-at-work-scorm12-launcher" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                      http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="org-ai-at-work">
+    <organization identifier="org-ai-at-work">
+      <title>Getting Started with AI at Work (External Portal Launcher)</title>
+      <item identifier="item-ai-at-work-launch" identifierref="res-ai-at-work-launch" isvisible="true">
+        <title>Launch Getting Started with AI at Work &amp; Confirm Completion</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res-ai-at-work-launch" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html" />
+    </resource>
+  </resources>
+</manifest>
