@@ -857,6 +857,11 @@ Bottom bar: Rule: Measure hours saved and quality gained, never raw prompt count
 - **Where it goes:** Lead & Govern Module 10 ("Ongoing Maintenance & Two-Level Governance (Preventing AI Sprawl)").
 - **Alt text:** Two-level AI maintenance diagram pairing Team and Department Level responsibilities with Enterprise and Central IT responsibilities connected by a shared registry.
 
+### 39. The solo agile AI loop
+- **File:** `solo-agile-product-loop.webp`
+- **Where it goes:** Folder-Based AI Tools Screen 3.2 ("The Solo Agile Sprint Loop") and AI Concepts Field Guide ("Product Thinking & Rapid Agile Loops with AI").
+- **Alt text:** The Solo Agile AI Loop showing five clockwise steps for one owner directing an AI agent crew: 1. Spec One Slice, 2. Build Small, 3. Test and Validate, 4. Release and Log, and 5. Measure Next.
+
 ---
 
 ## Checks before an image is accepted

@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-11-30",
+  "checkedOn": "2026-12-02",
   "departments": [
     {
       "id": "public-works",
@@ -778,8 +778,317 @@
       ]
     },
     {
-      "id": "capstone",
+      "id": "unit-3",
       "number": 3,
+      "status": "live",
+      "shortLabel": "Run It Like a Product",
+      "title": "Run It Like a Product (Solo Agile Loops)",
+      "shiftNumber": null,
+      "summary": "Think like a product owner, run short spec-build-test-release loops with your AI crew, use real feedback to choose what comes next, and keep a solo tool maintainable.",
+      "screens": [
+        {
+          "id": "product-thinking-specs",
+          "label": "3.1",
+          "shortLabel": "3.1 Product Specs",
+          "title": "Think Like a Product Owner: Requirements Before Prompts",
+          "kind": "pattern",
+          "minutes": 20,
+          "toolTopics": [
+            "plan-mode",
+            "instructions-file"
+          ],
+          "skillSlug": "solo-agile-product-loop",
+          "leaveWith": "A crisp one-page SPEC.md (Plain-English Blueprint) with a clear user problem, 3 acceptance criteria, an explicit Out of Scope list, and Always / Ask First / Never boundaries.",
+          "idea": [
+            "When an agent tool can draft a new screen or filter in five minutes, building is no longer the slow part. Deciding is. As a solo builder directing an AI crew, you wear four everyday hats in sequence: Product Owner (choose what matters), Business Analyst (write clear requirements), Scrum Master (keep work in small slices), and QA Lead (check behavior before shipping). Without that discipline, fast prompting turns a handy practice tool into bloated AI slop.",
+            "Instead of steering a project through scattered chat messages, put a short Specification (SPEC.md, or Plain-English Blueprint) right inside your project folder before the agent edits anything. A good spec stays alive as a shared source of truth: it states who uses the tool, the exact problem this version solves, up to three In Scope behaviors, and an explicit Out of Scope list so the agent stops inventing extra pages you never asked for.",
+            "Keep the blueprint brief and modular. Piling dozens of loose rules into one giant prompt triggers what engineers call the curse of instructions: the longer the wall of text, the more rules the model forgets. Write a four-sentence goal yourself, let the agent draft a structured SPEC.md in Plan Mode without changing any code, and trim it down to one clean page under 350 words.",
+            "Close every spec with two concrete anchors. First, write at least three Acceptance Criteria (a Pass/Fail Check Sheet) describing what you will actually see on screen when you test by hand, with zero code reading needed. Second, set Three-Tier Boundaries in plain English: Always do (mandatory habits), Ask first (changes that need your approval), and Never do (hard stops like altering original data or inventing numbers)."
+          ],
+          "worked": {
+            "intro": "Before adding a second view to the Cedar Hollow complaint report, Riley writes a one-page SPEC.md in Plan Mode so the agent builds one focused improvement instead of redesigning the entire page. Keep the answer key outside your practice folder; it is only for your own hand-check.",
+            "prompt": "Stay in Plan Mode and do not edit or create any code files yet.\n\nRead our practice folder and help me draft a one-page SPEC.md (under 350 words) for adding a category filter to our complaint report.\n\nUse these exact six headings:\n1. User Problem: Who uses this report and what specific snag this version fixes.\n2. In Scope (max 3 behaviors): What this version must do.\n3. Out of Scope: At least 3 tempting extras we are skipping for now (such as logins, email alerts, or extra charts).\n4. Acceptance Criteria (3 to 5 Pass/Fail checks): Observable on-screen checks I can verify by clicking, with no code reading.\n5. Three-Tier Boundaries: Plain bullets under Always, Ask First, and Never.\n6. Open Questions: Anything unclear you want me to answer before saving SPEC.md.\n\nShow me the draft and wait for my edits before saving the file.",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Turn a rough feature idea into a tight, one-page SPEC.md before your agent touches a single file.",
+            "done": [
+              "A saved SPEC.md under 350 words at the top level of your practice folder.",
+              "At least 3 observable Acceptance Criteria (Pass/Fail checks) written before building.",
+              "An explicit Out of Scope list plus Always, Ask First, and Never boundaries."
+            ],
+            "checkpoints": [
+              "Could a coworker read SPEC.md in two minutes and tell what the tool will and will not do?",
+              "Can you verify every Acceptance Criterion by clicking through the screen yourself?",
+              "Did you name at least one Ask First boundary and one Never boundary?"
+            ],
+            "hints": [
+              "Start with four plain sentences of your own, let the agent structure the draft, then delete anything you do not need this week.",
+              "If a single requirement takes more than two sentences to explain, split it into two smaller slices.",
+              "Update SPEC.md after a build finishes so future sessions stay anchored to what the tool actually does."
+            ]
+          },
+          "coachGoal": "think like a product owner and write a concise one-page SPEC.md with Acceptance Criteria and Three-Tier Boundaries before prompting an agent to build",
+          "coachFocus": "Help me shrink vague wishes into one clear user problem, 3 observable Pass/Fail Acceptance Criteria, explicit Out of Scope limits, and Always / Ask First / Never boundaries.",
+          "coachContext": "Because folder-based AI agents can build features in minutes, the real bottleneck shifts from coding to product thinking. A solo builder wears four hats in order: Product Owner (decider), Business Analyst (spec writer), Scrum Master (rhythm keeper), and QA Lead (tester). Before editing any file, we write a short one-page SPEC.md (Plain-English Blueprint, under 350 words) in Plan Mode to avoid agent drift and the curse of instructions (overloading the model with long walls of rules). Every SPEC.md must include: (1) User problem, (2) Max 3 In Scope behaviors, (3) Explicit Out of Scope items, (4) At least 3 observable Pass/Fail Acceptance Criteria testable by clicking without reading code, and (5) Three-Tier Boundaries (Always do, Ask first, Never do). Practice only on a personal computer with made-up or public Green data.",
+          "check": {
+            "title": "Would this stop the agent from guessing?",
+            "steps": [
+              "Read your Out of Scope list and confirm it blocks at least two tempting extras you do not want yet.",
+              "Check every Acceptance Criterion: each one must describe a specific number, label, or screen behavior you can verify by hand.",
+              "Confirm your Three-Tier Boundaries protect original practice files and ban made-up figures."
+            ]
+          },
+          "departments": {
+            "public-works": "Write a one-page SPEC.md to add a Status Filter to the made-up service request report, marking email alerts and interactive maps Out of Scope.",
+            "finance": "Write a one-page SPEC.md to add a Variance Over 10% flag to the sample budget comparison, marking multi-year forecasting Out of Scope.",
+            "hr": "Write a one-page SPEC.md to add a First-Week Checklist Progress Bar to the sample onboarding pages, marking employee login accounts Out of Scope."
+          },
+          "buildsOn": [
+            {
+              "label": "Course 3.3: Plan-Before-Build",
+              "href": "/learn?part=3&screen=c-2-copilot-cowork"
+            },
+            {
+              "label": "Workshop: Small Internal App",
+              "href": "/projects?recipe=mini-app"
+            },
+            {
+              "label": "Advanced Workflows 3.2: Scope and Diagnose",
+              "href": "/put-ai-to-work?screen=scope-diagnose"
+            }
+          ],
+          "capabilities": [],
+          "fallback": ""
+        },
+        {
+          "id": "solo-agile-sprint-loop",
+          "label": "3.2",
+          "shortLabel": "3.2 Solo Agile Loop",
+          "title": "The Solo Agile Sprint Loop (Spec, Build, Test, Release)",
+          "kind": "pattern",
+          "minutes": 25,
+          "toolTopics": [
+            "plan-mode",
+            "undo"
+          ],
+          "skillSlug": "solo-agile-product-loop",
+          "images": [
+            {
+              "src": "/images/solo-agile-product-loop.webp",
+              "alt": "The Solo Agile AI Loop showing five clockwise steps for one owner directing an AI agent crew: 1. Spec One Slice, 2. Build Small, 3. Test and Validate, 4. Release and Log, and 5. Measure Next."
+            }
+          ],
+          "leaveWith": "A plain-English BACKLOG.md with a strict 1-item Now cap, plus one small slice shipped cleanly through Spec, Build, Test, and Release without breaking earlier work.",
+          "idea": [
+            "Traditional software teams run two-week Agile sprints because coordinating designers, developers, and testers takes days of handoffs. When you direct an AI agent crew inside a local project folder, building one change compresses from two weeks to one to three hours. The calendar shrinks, while Scrum's three empirical pillars (Transparency, Inspection, and Adaptation) become more important than ever.",
+            "Research from Google's DORA team shows that AI acts as an amplifier. Paired with small batches and clear user focus, AI turns speed into steady, reliable progress. Paired with giant all-at-once prompts asking for five features together, it multiplies tangled bugs and rework that take longer to untangle than building one small piece at a time.",
+            "Keep a tiny plain-English BACKLOG.md (Ranked Wish List) in your project folder with three buckets: Now (strictly 1 active slice max), Next (up to 3 ranked items), and Parking Lot (untested ideas for later). Capping Now at one item is the simplest guardrail in product work because every edit stays small enough to inspect and undo in seconds.",
+            "Run every slice through the five clockwise steps in the loop below: 1. Spec One Slice (confirm Pass/Fail checks in SPEC.md), 2. Build Small (save a backup copy, approve the plan, and build only the Now slice), 3. Test and Validate (run every Pass/Fail check plus one awkward input and one older known answer), 4. Release and Log (save a versioned copy and note what changed), and 5. Measure Next (see how it works in real use before picking the next slice)."
+          ],
+          "worked": {
+            "intro": "Riley has four improvement ideas for the Cedar Hollow complaint report. Instead of asking the agent to build all four in one marathon chat, Riley creates BACKLOG.md with a strict 1-item Now cap and runs a tight loop on Slice 1 (a category filter that keeps the total complaint count exact). Keep the answer key outside your practice folder; it is only for your own hand-check.",
+            "prompt": "Do not edit report.html yet.\n\nCreate a plain-English BACKLOG.md in this folder sorting these four ideas into three sections, with a strict limit of ONE item in Now:\n- Now (1 item max): Add a category filter dropdown that keeps the visible count and total count accurate.\n- Next (up to 3 items): Add a clear Reset Filter button; Add a note showing how many duplicate rows were merged.\n- Parking Lot (later): Dark-mode color switcher.\n\nAfter showing me BACKLOG.md, propose a short plan for ONLY the single Now item. List which files you will touch and the exact Pass/Fail checks that prove both the new filter and the original total of 47 complaints still hold. Stop and wait for my approval.",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Create BACKLOG.md with a strict 1-item Now cap and take one small slice all the way through Spec, Build, Test, and Release.",
+            "done": [
+              "A plain-English BACKLOG.md with exactly 1 item in Now, up to 3 in Next, and extras in Parking Lot.",
+              "A Save Point backup copy made before the agent edited any file.",
+              "One completed slice verified against its Pass/Fail checks plus 1 existing feature re-checked, then logged as a new version."
+            ],
+            "checkpoints": [
+              "Did the agent touch only the files needed for the single Now item?",
+              "Did you test at least one awkward input (such as a blank value or zero-match filter) after building?",
+              "Did you confirm an older known answer still matches before marking the slice done?"
+            ],
+            "hints": [
+              "If a slice takes more than 45 minutes of back-and-forth or touches more than three files, stop, revert to your Save Point, and cut the slice in half.",
+              "Mark the Now item complete and update your version copy before moving the next item up from Next.",
+              "Wear one hat at a time: finish checking as QA Lead before putting your Product Owner hat back on to pick Slice 2."
+            ]
+          },
+          "coachGoal": "run a disciplined 1-to-3-hour Solo Agile Sprint Loop using BACKLOG.md with a strict 1-item Now cap",
+          "coachFocus": "Hold me strictly to 1 small slice in Now, require a Save Point before edits, and walk me through Spec, Build Small, Test and Validate, and Release and Log.",
+          "coachContext": "A solo builder directing AI agents compresses Agile from two-week team sprints into tight 1-to-3-hour slices grounded in Scrum's three empirical pillars (Transparency, Inspection, Adaptation) and Google DORA's finding that AI amplifies small-batch habits while multiplying rework on oversized requests. We maintain a plain-English BACKLOG.md with three buckets: Now (strictly 1 item max), Next (up to 3 items), and Parking Lot (later ideas). Every slice follows five clockwise steps: 1. Spec One Slice, 2. Build Small (plan first, take a Save Point copy, build only the Now slice), 3. Test and Validate (verify new Pass/Fail checks, one awkward input, and one prior known answer), 4. Release and Log (save a versioned copy and record what changed), and 5. Measure Next. If a slice spirals past two fix tries, revert to the Save Point and cut the slice smaller.",
+          "check": {
+            "title": "Did the small batch hold?",
+            "steps": [
+              "Open BACKLOG.md and confirm Now holds at most 1 active slice.",
+              "Compare the agent's list of changed files against the short plan you approved.",
+              "Verify both the new slice's Pass/Fail checks and 1 earlier known answer before moving on."
+            ]
+          },
+          "departments": {
+            "public-works": "Ship 1 small slice adding a Priority Only toggle to the sample service request tracker while checking that the total row count stays exact.",
+            "finance": "Ship 1 small slice adding a Sort by Largest Gap button to the sample budget table while checking that the grand total stays unchanged.",
+            "hr": "Ship 1 small slice adding a Print Clean View button to the sample onboarding checklist while checking that every Day-1 link still opens."
+          },
+          "buildsOn": [
+            {
+              "label": "Course 4.8: Save Points & Undo",
+              "href": "/learn?part=4&screen=d-4-git-checkpoints"
+            },
+            {
+              "label": "Advanced Workflows 2.3: Let the Tool Run the Chain",
+              "href": "/put-ai-to-work?screen=tool-runs-chain"
+            }
+          ],
+          "capabilities": [],
+          "fallback": ""
+        },
+        {
+          "id": "empirical-feedback-loops",
+          "label": "3.3",
+          "shortLabel": "3.3 Data-Driven Next Rounds",
+          "title": "Empirical, Data-Driven Next Rounds",
+          "kind": "pattern",
+          "minutes": 20,
+          "toolTopics": [],
+          "leaveWith": "A 5-line Snag Log from watching a real user, simple before/after time and error notes, and a testable one-sentence Hypothesis picking Round 2 from evidence.",
+          "idea": [
+            "Once Version 1 works, the biggest hazard for solo AI builders is the feature factory trap. Because asking an agent to add another chart, color theme, or export button takes minutes, it feels productive to keep piling on extras every evening. Yet Scrum rests on empiricism: you choose the next change from what you actually observe in real use, not from guesses.",
+            "Good product discovery starts by watching one or two colleagues try a single routine task with your tool while you stay silent. Do not point, explain where to click, or rescue them unless they get completely stuck. Every pause longer than five seconds, every misclick, and every question like 'What does this button mean?' is gold: it shows a real user snag worth fixing.",
+            "You do not need complex analytics software to make data-driven choices. Keep four simple notes in a 5-line Snag Log inside BACKLOG.md: how many minutes the task took before versus after, how many errors or moments of confusion happened, whether people actually returned to use the tool a week later, and whether your last slice broke anything older.",
+            "Turn your single biggest observed snag into a plain one-sentence Hypothesis before touching the tool again: 'We believe adding [small fix] for [user] will produce [observable result], and we will know it worked when [simple check] shows [target].' Every shiny idea that has no real user evidence stays parked in the Parking Lot until data earns it a spot in Next."
+          ],
+          "worked": {
+            "intro": "Riley asks one colleague to open the practice complaint dashboard and find March's busiest category without any hints. Watching silently reveals two real snags in under five minutes. Riley feeds those five raw observation lines (with no real names) to the agent to pick Slice 2 from evidence instead of building a dark-mode toggle.",
+            "prompt": "Do not edit any app files yet.\n\nHere is my 5-line Snag Log from watching a colleague try our practice complaint dashboard (zero real names or work data):\n1. Task time dropped from 12 minutes in the spreadsheet to 4 minutes, with 2 moments of confusion.\n2. Clicked the summary card title twice expecting it to filter by category.\n3. Missed the small Reset Filter link in the top right corner and reloaded the whole page.\n4. Asked whether 'double booking' included the alternate spelling 'double-booking'.\n5. Suggested a dark-mode color switcher at the end as a nice-to-have.\n\nDo three things and stop for my review:\n1. Sort these 5 lines into Bugs, Confusing Labels/Layout, and Unverified Wishes.\n2. Draft ONE testable Hypothesis sentence for the single highest-impact fix for Round 2.\n3. Propose an updated BACKLOG.md that puts the evidence-backed fix at the top of Next and parks the unverified wish in the Parking Lot.",
+            "practiceFileIds": []
+          },
+          "brief": {
+            "goal": "Watch one colleague try your practice tool silently, write a 5-line Snag Log, and use real evidence to choose your next slice.",
+            "done": [
+              "A 5-line Snag Log recording before/after time, error or confusion counts, and exact moments of hesitation.",
+              "One plain-English Hypothesis sentence tying the top observed snag to a small fix and a check.",
+              "An updated BACKLOG.md with evidence-backed fixes in Next and shiny unverified ideas parked in the Parking Lot."
+            ],
+            "checkpoints": [
+              "Did you watch someone complete a routine task WITHOUT jumping in to explain where to click?",
+              "Does your top Next item cite a real observed snag or measured time/error count?",
+              "Did you move at least one tempting personal wish into the Parking Lot until evidence supports it?"
+            ],
+            "hints": [
+              "If a tester hesitates for more than five seconds, treat that as a design snag rather than user error, and write down the exact words they expected to see.",
+              "If no colleague is handy today, open your tool on a second device or phone the next morning and time yourself with fresh eyes.",
+              "Never start Round 2 until at least one logged snag or metric gap justifies changing the tool."
+            ]
+          },
+          "coachGoal": "use silent user observation, a 5-line Snag Log, simple before/after metrics, and a testable Hypothesis to choose my next AI build slice from evidence",
+          "coachFocus": "Help me run a 10-minute silent user test, capture a 5-line Snag Log with time and error counts, write one testable Hypothesis, and park unverified shiny ideas in the Parking Lot.",
+          "coachContext": "To avoid the AI feature factory trap (building unwanted buttons just because agents work fast), solo product owners choose Round 2 empirically using Continuous Discovery and Hypothesis-Driven Development. First, watch 1 or 2 colleagues try a realistic task silently without giving hints. Second, log four simple zero-software metrics in a 5-line Snag Log inside BACKLOG.md: (1) Before/after task time and completion, (2) Error and confusion count (every wrong number or 5-second hesitation), (3) Repeat usage a week later, and (4) Rework or regressions from the previous slice. Third, write one testable Hypothesis: 'We believe [small fix] for [user] will produce [observable result], verified by [simple check].' Keep unverified shiny ideas strictly in the Parking Lot until real evidence justifies building them.",
+          "check": {
+            "title": "Is Round 2 backed by real evidence?",
+            "steps": [
+              "Check that your top Next item in BACKLOG.md points to a specific line in your Snag Log or a measured time/error gap.",
+              "Read your Hypothesis aloud: does it state how you will test whether the fix actually helped?",
+              "Confirm that every pure nice-to-have idea sits in the Parking Lot, not in Now or Next."
+            ]
+          },
+          "departments": {
+            "public-works": "Observation shows reviewers miss duplicate entries; Hypothesis tests adding a visible '1 Duplicate Removed' banner above the summary table and checking confusion counts drop to zero.",
+            "finance": "Observation shows managers misread minus signs on budget gaps; Hypothesis tests replacing minus signs with plain 'Over Budget' and 'Under Budget' labels and re-timing a 5-line check.",
+            "hr": "Observation shows new hires skip Section 3 on phones; Hypothesis tests turning Section 3 into a collapsible 3-item card and watching two testers finish without missing a step."
+          },
+          "buildsOn": [
+            {
+              "label": "Advanced Workflows 4.3: Reviewing Instead of Doing",
+              "href": "/put-ai-to-work?screen=review-not-do"
+            },
+            {
+              "label": "Advanced Workflows 4.4: When the Team Gets It Wrong",
+              "href": "/put-ai-to-work?screen=team-wrong"
+            }
+          ],
+          "capabilities": [],
+          "fallback": ""
+        },
+        {
+          "id": "solo-owner-maintenance",
+          "label": "3.4",
+          "shortLabel": "3.4 Solo Maintenance",
+          "title": "Sustainable Maintenance for One-Person App Owners",
+          "kind": "pattern",
+          "minutes": 20,
+          "toolTopics": [
+            "undo"
+          ],
+          "skillSlug": "ai-tool-maintenance-registry",
+          "leaveWith": "A short human-readable CHANGELOG.md, a permanent test-set/ smoke test folder, vacation-ready handoff notes in README.md, and a clear 3-trigger check for graduating shared tools to IT.",
+          "idea": [
+            "Shipping Version 1 on a quiet weekend is the easy part. Keeping Version 1.4 healthy six months later while doing a full-time job is where solo tools break down. Models update, sample formats shift, and you forget why you added a rule in March. Sustainable solo ownership takes three lightweight folder habits and one honest boundary.",
+            "First, keep a short CHANGELOG.md (What Changed Log) at the top of your folder following the Keep a Changelog pattern: newest version on top, date in YYYY-MM-DD format, and plain-English bullets under Added, Changed, Fixed, and Removed. Never dig through months-old chat histories trying to remember what changed between v1.1 and v1.2.",
+            "Second, guard against silent breakage with a permanent test-set/ folder holding 3 to 5 sample inputs and a known answer key. Re-run that 10-minute smoke test before every release AND after any underlying AI model, agent tool, or browser platform update. Pair it with vacation-ready handoff notes in README.md explaining how to open the tool, run the smoke test, and pause it safely if you are out.",
+            "Third, watch for the Three Graduation Triggers: (1) two or more coworkers rely on the tool for recurring work, (2) it needs to touch real internal workplace data instead of made-up Green samples, or (3) your team would be stuck if you took a two-week vacation. The moment any trigger fires, stop running it as a solo side project and graduate it into your organization's Two-Level AI Maintenance Registry (Lead & Govern Module 10) with IT, a named Backup Owner, and budgeted care time."
+          ],
+          "worked": {
+            "intro": "After shipping three small slices on the practice complaint dashboard, Riley sets up CHANGELOG.md, locks in a permanent test-set/ smoke test, writes vacation-ready handoff notes in README.md, and runs the Three Graduation Triggers check before pitching a real team version to IT. Keep the answer key outside your practice folder; it is only for your own hand-check.",
+            "prompt": "Do not change report.html.\n\nHelp me put Day-2 maintenance hygiene in place for this practice folder by drafting three small items for my approval:\n1. A short CHANGELOG.md (Keep a Changelog format: newest version on top, YYYY-MM-DD date, plain bullets under Added, Changed, Fixed, Removed) covering the versions we actually built.\n2. A 5-check SMOKE_TEST.md inside a test-set/ folder that I can re-run in 10 minutes after any edit or AI platform update. Ask me for any exact known answers you do not see in the folder rather than guessing.\n3. A Vacation-Ready Handoff & Graduation Triggers section for README.md listing: how to open the tool, how to run test-set/, who the backup contact is (leave a blank placeholder for me), and the Three Graduation Triggers (2+ coworkers rely on it, real workplace data, or 2-week vacation dependency).\n\nShow me all three drafts and wait for my approval before saving.",
+            "practiceFileIds": [
+              "booking-complaint-log",
+              "booking-complaint-log-answer-key"
+            ]
+          },
+          "brief": {
+            "goal": "Put lightweight Day-2 maintenance files in your folder and check whether your tool stays a personal practice folder or needs IT graduation.",
+            "done": [
+              "A short CHANGELOG.md with dated plain-English entries under Added, Changed, Fixed, or Removed.",
+              "A permanent test-set/ folder with at least 3 known-answer smoke checks you can re-run in 10 minutes.",
+              "Vacation-ready handoff notes in README.md plus an honest check against all 3 Graduation Triggers."
+            ],
+            "checkpoints": [
+              "Could a coworker tell what changed between v1.0 and your latest version in 30 seconds from CHANGELOG.md?",
+              "Does test-set/ include at least 1 awkward case (duplicate, blank, or zero-match input) alongside known answers?",
+              "Did you check all 3 Graduation Triggers honestly before sharing the tool with teammates?"
+            ],
+            "hints": [
+              "Put one 15-minute calendar reminder per quarter to re-run test-set/; if nobody has opened the tool in 90 days, archive it cleanly instead of letting dead folders pile up.",
+              "Never let the agent invent test results in SMOKE_TEST.md; record only numbers you verified by hand.",
+              "If a graduation trigger fires, bring your clean SPEC.md, CHANGELOG.md, README.md, and test-set/ to IT; that folder gives them everything needed for a Module 10 registry card."
+            ]
+          },
+          "coachGoal": "set up sustainable solo maintenance hygiene (CHANGELOG.md, permanent test-set/ smoke test, vacation-ready README.md, and the 3 Graduation Triggers into IT governance)",
+          "coachFocus": "Walk me through drafting a short CHANGELOG.md, locking in a reusable test-set/ smoke test for model or platform updates, writing vacation-ready handoff notes, and checking the 3 Graduation Triggers.",
+          "coachContext": "Sustainable one-person ownership relies on four lightweight habits rather than heroic fixes: (1) A human-readable CHANGELOG.md (Keep a Changelog format: newest version on top, YYYY-MM-DD date, plain bullets under Added, Changed, Fixed, Removed), (2) A permanent test-set/ smoke test folder holding 3 to 5 sample inputs and known answers, re-run before releases AND after any AI model, tool, or platform update, (3) Vacation-ready handoff notes in README.md so another person can open, test, or pause the tool in 5 minutes, and (4) Checking the Three Graduation Triggers: 2+ coworkers rely on it, it touches real workplace data, or the team would be stuck during a 2-week vacation. When any trigger fires, graduate the tool into the organization's Two-Level AI Maintenance Registry (Lead & Govern Module 10) with IT, a named Backup Owner, and 1 to 2 budgeted hours per month.",
+          "check": {
+            "title": "Is this folder vacation-ready?",
+            "steps": [
+              "Read CHANGELOG.md: every release has a date and plain-English bullets anyone on your team can follow.",
+              "Time yourself running test-set/ from a fresh start: it should finish in under 15 minutes with zero guesswork.",
+              "Check the 3 Graduation Triggers in README.md and decide whether this stays a personal practice folder or needs a Lead & Govern Module 10 IT registry card."
+            ]
+          },
+          "departments": {
+            "public-works": "Keep CHANGELOG.md and a 5-month sample log inside test-set/ so quarterly category updates can be re-checked in 10 minutes before proposing a shared team tool to IT.",
+            "finance": "Keep a dated CHANGELOG.md and a penny-exact sample variance answer key in test-set/ so any AI platform update is verified before sharing with budget analysts.",
+            "hr": "Document annual handbook refresh dates in README.md and trigger IT registration as soon as two HR coordinators want to use the onboarding hub for real new hires."
+          },
+          "buildsOn": [
+            {
+              "label": "Lead & Govern Module 10: Ongoing Maintenance & Two-Level Governance",
+              "href": "/field-guide?module=ongoing-maintenance-and-federated-governance"
+            },
+            {
+              "label": "Advanced Workflows: Your Operating Plan",
+              "href": "/put-ai-to-work?screen=operating-plan"
+            }
+          ],
+          "capabilities": [],
+          "fallback": ""
+        }
+      ]
+    },
+    {
+      "id": "capstone",
+      "number": 4,
       "status": "live",
       "shortLabel": "Finish",
       "title": "Finish and Hand Over",

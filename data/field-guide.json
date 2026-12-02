@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-11-30",
+  "checkedOn": "2026-12-02",
   "teachPreamble": "Be my teacher for one subject: {topic}.\n\nReference summary from my study guide (align with these plain-English terms):\n{context}\n\nBefore you explain anything, ask me my role, what I already know about this, and which AI tool I use, and wait for my answer. Keep your explanations in plain English without unnecessary jargon. Remind me once not to share private or confidential work details.\n\nThen teach me in small pieces, one idea at a time:\n- Use plain English and one everyday comparison for each idea.\n- Use everyday office and workplace examples.\n- After each piece, ask me one question to check my understanding, and wait.\n- If I get it wrong, explain it a different way.\n\nBe honest about limits. Tell me when something is your opinion, when it may be out of date, and how I could check it. If the subject changes quickly, search for current information and give me your sources (or tell me plainly if web search is turned off on my account instead of guessing).\n\nDo not give me steps to follow in a tool unless I ask. I want to understand the idea first.\n\nI especially want to understand:\n{questions}\n\nFinish by asking me to explain the subject back in my own words, and correct anything I got wrong.\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
   "chapters": [
     {
@@ -174,6 +174,123 @@
           "image": {
             "src": "/images/guide-simple-wins.webp",
             "alt": "Six steps from a better prompt up to a fleet, with cost, time and ways to fail rising at each step."
+          }
+        },
+        {
+          "id": "solo-agile-product-loops",
+          "title": "Product Thinking & Rapid Agile Loops with AI",
+          "plain": "Solo Agile = One owner steering an AI crew in short, data-checked cycles",
+          "minutes": 6,
+          "oneLine": "When AI agents can build a draft in an afternoon, your real job shifts from writing things yourself to thinking like a product owner: defining clear requirements, testing small slices, and letting real feedback pick what comes next.",
+          "explain": [
+            "For years, building a small calculator, tracker, or dashboard took weeks of specialist coding, so writing code was the slow part. Folder-based AI agents flip that bottleneck. An agent can build a working first draft in an afternoon, which means your real value shifts from typing to product thinking: deciding what is worth building, writing a clear one-page specification (a plain-English blueprint) before any file changes, and keeping scope tight.",
+            "When one person directs an AI agent crew, you stop acting like a lone typist and wear four everyday hats in sequence. As Product Owner, you pick one useful improvement and say no to clutter. As Business Analyst, you write a short SPEC.md with pass/fail acceptance criteria and clear Always, Ask-First, and Never boundaries. As Scrum Master, you keep the work moving in tiny, timed slices. As QA Lead, you verify every slice against real examples before anyone relies on it.",
+            "Asking an agent to build five big features at once feels fast, but it usually produces tangled errors that take longer to untangle than building one slice at a time. Google Cloud DORA research finds that AI acts as an amplifier: it magnifies strong small-batch habits, or it magnifies chaos and rework. The Scrum Guide calls the antidote empirical process control (making decisions from what you actually observe through transparency, inspection, and adaptation). Short, single-slice loops turn AI speed into dependable progress.",
+            "Fast tools also tempt builders into shiny-feature bloat, adding charts and buttons nobody asked for. Watching two coworkers try a real task and logging where they hesitate keeps Round 2 anchored in evidence instead of guesses. Pair that habit with a dated CHANGELOG.md (a human-readable record of what changed), a tiny folder of known-answer test cases, and a clear check for when a growing tool belongs in your organization's shared maintenance registry with IT."
+          ],
+          "partsTitle": "The five-step solo agile loop",
+          "parts": [
+            {
+              "name": "1. Spec One Slice",
+              "text": "Write a one-page SPEC.md naming the user problem, three pass/fail checks, explicit out-of-scope limits, and Always, Ask-First, and Never boundaries."
+            },
+            {
+              "name": "2. Build Small",
+              "text": "Cap BACKLOG.md at one active item in Now, save a backup copy, approve the agent's plan first, and build only that single slice."
+            },
+            {
+              "name": "3. Test and Validate",
+              "text": "Run your three pass/fail checks plus one awkward input (such as a blank field or duplicate row), and re-check one older feature to confirm nothing broke."
+            },
+            {
+              "name": "4. Release and Log",
+              "text": "Save a dated version and record plain-English bullets under Added, Changed, and Fixed in CHANGELOG.md so you never have to dig through old chats."
+            },
+            {
+              "name": "5. Measure Next",
+              "text": "Watch real users try one routine task, note every snag or hesitation, and let that evidence pick the next single slice instead of guessing."
+            }
+          ],
+          "example": {
+            "title": "Three 90-minute slices for a permit-fee calculator",
+            "text": [
+              "Jordan built a practice permit-fee calculator for Cedar Hollow front-counter staff and had a list of ten flashy extras ready to prompt next, including dark mode, map previews, and email templates. Instead of asking the AI agent for a giant rewrite, Jordan parked all ten wishes in BACKLOG.md and watched two counter clerks run five sample permit applications using version 1.",
+              "Real observation revealed three concrete snags: clerks misread the square-footage tier label, had to retype zero-fee exemptions by hand, and wanted a clean printable receipt line. Jordan tackled each snag in its own focused 90-minute slice: writing a short SPEC.md first, re-checking five known-answer fee cases after each build, and logging v1.1 through v1.3 in CHANGELOG.md. In three short cycles, the calculator cut counter lookup time in half without a single unrequested button."
+            ]
+          },
+          "reachFor": [
+            "You plan to improve a small AI-built tool over several rounds instead of using a throwaway draft once.",
+            "Coworkers or counter staff will use the tool and give you real feedback on what slows them down.",
+            "You notice your prompts getting longer while the agent starts breaking features that worked yesterday."
+          ],
+          "leaveIt": [
+            "You only need a quick one-time draft, mockup, or calculation that you will never update again.",
+            "You are running a 15-minute test to see if an idea is possible at all before starting clean with a spec.",
+            "A shared spreadsheet or existing office tool already handles the job with less upkeep."
+          ],
+          "toolsNote": "These open guides explain the product, spec-first, and small-batch agile habits behind reliable solo and small-team AI building.",
+          "tools": [
+            {
+              "name": "Martin Fowler / Thoughtworks: Spec-Driven Development",
+              "maker": "Thoughtworks (Birgitta Böckeler)",
+              "what": "Explains spec-first, spec-anchored, and spec-as-source workflows so written requirements act as the shared blueprint and stop AI agents from drifting across sessions.",
+              "needs": "Free to read online. Best paired with a plain-English SPEC.md in your project folder.",
+              "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+              "verified": true
+            },
+            {
+              "name": "Google Cloud DORA: AI-Assisted Software Development Research",
+              "maker": "Google Cloud DORA",
+              "what": "Annual research showing that AI amplifies existing habits, and that working in small batches, user-centric focus, and version control turn AI speed into reliable results.",
+              "needs": "Free research report and capability guides online.",
+              "url": "https://dora.dev/research/2025/",
+              "verified": true
+            },
+            {
+              "name": "ScrumGuides.org: The Official Scrum Guide",
+              "maker": "Ken Schwaber and Jeff Sutherland",
+              "what": "The short foundational guide to empirical process control (transparency, inspection, and adaptation) and focused backlog slices that scale down neatly to solo AI work.",
+              "needs": "Free to read in plain web or PDF format (under 15 pages).",
+              "url": "https://scrumguides.org/scrum-guide.html",
+              "verified": true
+            },
+            {
+              "name": "Keep a Changelog",
+              "maker": "Olivier Lacan",
+              "what": "A simple, human-readable standard for CHANGELOG.md using dated entries under Added, Changed, Fixed, and Removed so solo owners and backup teammates can track every release.",
+              "needs": "Free open guide. Works with any plain-text Markdown file.",
+              "url": "https://keepachangelog.com/en/1.1.0/",
+              "verified": true
+            }
+          ],
+          "teachTopic": "product thinking, requirements, and rapid solo agile loops when building tools with AI agents",
+          "teachQuestions": [
+            "Why does writing a one-page spec before prompting prevent AI agents from drifting or breaking older parts?",
+            "How do I wear the Product Owner, Business Analyst, Scrum Master, and QA Lead hats myself without adding heavy paperwork?",
+            "How small should one build slice be, and what signs tell me to undo and split it in half?",
+            "What simple user observations and metrics should decide Round 2 so I avoid building features nobody asked for?"
+          ],
+          "askYourself": [
+            "On the last tool or draft you asked AI to build, what three extras could you have parked in a backlog to ship a cleaner first slice?",
+            "If two coworkers started relying on your helper every week, what would you test and log before handing it off or registering it with IT?"
+          ],
+          "related": [
+            {
+              "label": "Folder-Based AI Tools 3.2: The Solo Agile Sprint Loop",
+              "href": "/build-bigger-projects?screen=solo-agile-sprint-loop"
+            },
+            {
+              "label": "Lead & Govern 10: Ongoing Maintenance & Two-Level Governance",
+              "href": "/field-guide?module=ongoing-maintenance-and-federated-governance"
+            },
+            {
+              "label": "Reusable Checklist: Solo Product Owner & Agent Sprint Planner",
+              "href": "/skills"
+            }
+          ],
+          "image": {
+            "src": "/images/solo-agile-product-loop.webp",
+            "alt": "The Solo Agile AI Loop showing five clockwise steps for one owner directing an AI agent crew: 1. Spec One Slice, 2. Build Small, 3. Test and Validate, 4. Release and Log, and 5. Measure Next."
           }
         }
       ]

@@ -607,6 +607,7 @@ for (const unit of workJson.units) {
       }
       const courseScreen = link.href.match(/^\/learn\?part=\d&screen=([a-z0-9-]+)$/);
       const recipeLink = link.href.match(/^\/projects\?recipe=([a-z0-9-]+)$/);
+      const leadModuleLink = link.href.match(/^\/field-guide\?module=([a-z0-9-]+)$/);
       if (courseScreen) {
         if (!courseOutlineSrc.includes(`id: "${courseScreen[1]}"`)) {
           errors.push(`${where}: "builds on" link points to missing course screen ${courseScreen[1]}`);
@@ -615,6 +616,8 @@ for (const unit of workJson.units) {
         if (!recipeIds.has(recipeLink[1])) {
           errors.push(`${where}: "builds on" link points to missing recipe ${recipeLink[1]}`);
         }
+      } else if (leadModuleLink) {
+        // Valid Lead & Govern module bridge
       } else {
         errors.push(`${where}: unrecognised "builds on" link ${link.href}`);
       }
@@ -959,6 +962,7 @@ const editorialImages = [
   "lead-cost-decision-tree.webp",
   "lead-it-connector-gate.webp",
   "lead-ongoing-maintenance.webp",
+  "solo-agile-product-loop.webp",
   "learning-hub-hero.webp",
 ];
 for (const img of editorialImages) {
