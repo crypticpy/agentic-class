@@ -817,6 +817,34 @@ if (!hubJson.vettingNote?.heading || !hubJson.vettingNote?.body) {
 if (!Array.isArray(hubJson.rolePlaylists) || hubJson.rolePlaylists.length < 4) {
   errors.push("Learning Hub: expected 4 rolePlaylists");
 }
+if (!Array.isArray(hubJson.learningPlans) || hubJson.learningPlans.length < 6) {
+  errors.push(`Learning Hub: expected at least 6 chained learningPlans, found ${hubJson.learningPlans?.length ?? 0}`);
+} else {
+  for (const plan of hubJson.learningPlans) {
+    if (!plan.id || !plan.roleTitle || !plan.whoItsFor || !plan.outcomeSummary || !plan.zeroBudgetOption || !plan.employerFundedUpgrade || !plan.portfolioProof) {
+      errors.push(`Learning Hub: learningPlan ${plan.id ?? "?"} is missing required metadata`);
+      continue;
+    }
+    if (!Array.isArray(plan.stages) || plan.stages.length !== 4) {
+      errors.push(`Learning Hub: learningPlan ${plan.id} must have exactly 4 stages`);
+      continue;
+    }
+    for (const stage of plan.stages) {
+      if (!stage.stageLabel || !stage.goal || !(stage.courses?.length >= 1)) {
+        errors.push(`Learning Hub: learningPlan ${plan.id} stage ${stage.stageNumber ?? "?"} is incomplete`);
+        continue;
+      }
+      for (const c of stage.courses) {
+        if (!c.title || !c.provider || !c.costTier || !c.effort || !c.whyHere || !c.href) {
+          errors.push(`Learning Hub: learningPlan ${plan.id} course ${c.title ?? "?"} is incomplete`);
+        }
+        if (!c.internal && !/^https:\/\//.test(c.href ?? "")) {
+          errors.push(`Learning Hub: learningPlan ${plan.id} external course ${c.title} needs https:// URL`);
+        }
+      }
+    }
+  }
+}
 if (!Array.isArray(hubJson.tracks) || hubJson.tracks.length < 5) {
   errors.push("Learning Hub: expected at least 5 tracks");
 } else {

@@ -132,6 +132,36 @@ export interface LearningHubFieldNote {
   note: string;
 }
 
+export interface LearningHubPlanCourse {
+  title: string;
+  provider: string;
+  costTier: LearningHubCostTier;
+  effort: string;
+  whyHere: string;
+  href: string;
+  internal: boolean;
+}
+
+export interface LearningHubPlanStage {
+  stageNumber: number;
+  stageLabel: string;
+  goal: string;
+  courses: LearningHubPlanCourse[];
+}
+
+export interface LearningHubPlan {
+  id: string;
+  roleTitle: string;
+  emergingTag: string;
+  whoItsFor: string;
+  outcomeSummary: string;
+  estimatedTime: string;
+  zeroBudgetOption: string;
+  employerFundedUpgrade: string;
+  portfolioProof: string;
+  stages: LearningHubPlanStage[];
+}
+
 export interface LearningHubData {
   checkedOn: string;
   portfolioVsCert: {
@@ -144,6 +174,7 @@ export interface LearningHubData {
   };
   roles: LearningHubRoleDef[];
   rolePlaylists: LearningHubPlaylist[];
+  learningPlans: LearningHubPlan[];
   tracks: LearningHubTrack[];
   playbookPillars: LearningHubPlaybookPillar[];
   books: LearningHubBook[];

@@ -38,6 +38,7 @@ import { copyText } from "@/lib/clipboard";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
+import { LearningPlansSection } from "./LearningPlansSection";
 import { ResourceDirectory } from "./library/ResourceDirectory";
 
 type HubTab = "certifications" | "playbooks" | "directory";
@@ -585,6 +586,12 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                   </div>
                 )}
               </section>
+
+              {/* Chained Career & Role Learning Plans (6 Emerging AI Roles) */}
+              <LearningPlansSection
+                plans={LEARNING_HUB.learningPlans ?? []}
+                freeOnly={freeOnly}
+              />
 
               {/* Honest Portfolio vs. Certification Note */}
               <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/65 p-5 sm:p-6">

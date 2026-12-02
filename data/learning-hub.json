@@ -276,6 +276,632 @@
       ]
     }
   ],
+  "learningPlans": [
+    {
+      "id": "everyday-practitioner",
+      "roleTitle": "Everyday AI Practitioner",
+      "emergingTag": "Operations & Admin · Zero-Code",
+      "whoItsFor": "Administrative staff, coordinators, analysts, and knowledge workers who want dependable daily AI habits without writing code.",
+      "outcomeSummary": "You will move from one-off chat prompts to verified document summaries, reusable saved checklists, and repeatable weekly desk routines you can defend to a supervisor.",
+      "estimatedTime": "4 to 6 weeks (2 to 3 hrs/week)",
+      "zeroBudgetOption": "Complete all four stages for $0 using this portal, Claude Academy, Google Skills, and either OpenAI Academy or University of Helsinki Elements of AI.",
+      "employerFundedUpgrade": "If funded, add Microsoft Certified: AI Business Professional (AB-730, ~$99 exam) for M365 teams or Vanderbilt's Prompt Engineering Specialization on Coursera (~$49/mo).",
+      "portfolioProof": "Build a 2-page Green-data SOP packet combining a Project Folder briefing, one reusable Saved Checklist, and a verified before-and-after time log from a recurring weekly task.",
+      "stages": [
+        {
+          "stageNumber": 1,
+          "stageLabel": "Stage 1: Set Safe Habits",
+          "goal": "Lock down data safety rules and a calm verification mindset first so every later workflow stays accurate and policy-compliant.",
+          "courses": [
+            {
+              "title": "Core Course Part 1: Setup & Data Safety",
+              "provider": "This Portal",
+              "costTier": "free",
+              "effort": "~60 min",
+              "whyHere": "Establishes Green/Yellow/Red data rules and basic citation checks before you bring AI into everyday office tasks.",
+              "href": "/learn?part=1",
+              "internal": true
+            },
+            {
+              "title": "AI Fluency: Framework and Foundations",
+              "provider": "Anthropic / Claude Academy",
+              "costTier": "free",
+              "effort": "~4 hrs",
+              "whyHere": "Gives you a vendor-neutral 4D review habit (Delegation, Description, Discernment, Diligence) that transfers across Claude, ChatGPT, and Copilot.",
+              "href": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 2,
+          "stageLabel": "Stage 2: Build Daily Fluency",
+          "goal": "Practice core model concepts and workspace organization so you stop re-explaining background context in every chat.",
+          "courses": [
+            {
+              "title": "Beginner: Introduction to Generative AI Learning Path",
+              "provider": "Google Cloud / Google Skills",
+              "costTier": "free",
+              "effort": "~1 to 2 hrs",
+              "whyHere": "Reinforces how large language models work and why they invent facts, earning official Google Cloud Skill Badges in under two hours.",
+              "href": "https://www.skills.google/paths/118",
+              "internal": false
+            },
+            {
+              "title": "Claude 101",
+              "provider": "Anthropic / Claude Academy",
+              "costTier": "free",
+              "effort": "~2.5 hrs",
+              "whyHere": "Shows how to store recurring context inside Project Folders, Artifacts, and Saved Checklists (or use OpenAI Academy AI Foundations in ChatGPT workplaces).",
+              "href": "https://academy.claude.com/courses/claude-101",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 3,
+          "stageLabel": "Stage 3: Practice Real Workflows",
+          "goal": "Turn foundational literacy into concrete desk output by testing structured multi-step patterns on safe sample files.",
+          "courses": [
+            {
+              "title": "Pick One 4-Step Work Recipe",
+              "provider": "This Portal · Practical Toolkit",
+              "costTier": "free",
+              "effort": "~45 min",
+              "whyHere": "Applies your Stage 1 and Stage 2 habits to produce a real job aid, KPI summary, or meeting action log from safe Green sample data.",
+              "href": "/projects",
+              "internal": true
+            },
+            {
+              "title": "Advanced Workflows: Levels 1 & 2",
+              "provider": "This Portal",
+              "costTier": "free",
+              "effort": "~2 hrs",
+              "whyHere": "Moves you from single prompts to scoped research briefs and chained reusable checklists for recurring weekly work.",
+              "href": "/put-ai-to-work",
+              "internal": true
+            }
+          ]
+        },
+        {
+          "stageNumber": 4,
+          "stageLabel": "Stage 4: Cement Durable Patterns",
+          "goal": "Build tool-neutral prompting skills that hold up even as individual workplace AI products evolve.",
+          "courses": [
+            {
+              "title": "Prompt Engineering for ChatGPT (and Specialization)",
+              "provider": "Vanderbilt University (Dr. Jules White)",
+              "costTier": "freemium",
+              "effort": "~18 to 19 hrs",
+              "whyHere": "Teaches repeatable persona, template, and critique patterns that transfer across every major assistant (or substitute free Elements of AI or Microsoft AB-730 prep).",
+              "href": "https://www.coursera.org/learn/prompt-engineering",
+              "internal": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process-value-analyst",
+      "roleTitle": "AI Process & Value Analyst",
+      "emergingTag": "Business Analysis & Ops · Hybrid",
+      "whoItsFor": "Business analysts, operations leads, and continuous-improvement staff who map workflows, measure bottlenecks, and prove whether an AI pilot saves real time or money.",
+      "outcomeSummary": "You will fix broken handoffs with Lean methods, build clean before-and-after baselines with statistics and data tools, and defend AI business cases with empirical evidence.",
+      "estimatedTime": "8 to 12 weeks (4 to 5 hrs/week)",
+      "zeroBudgetOption": "Complete the full chain for $0 by pairing ASQ's free Lean Six Sigma guide, auditing TUMx Lean Production on edX, previewing Stanford Statistics and Duke AI Project Management, and running this portal's Opportunity Matrix and budget modules.",
+      "employerFundedUpgrade": "If funded, earn Kennesaw State's Six Sigma Yellow Belt Specialization, Stanford's Introduction to Statistics certificate, or the Google Data Analytics Professional Certificate on Coursera (~$49/mo).",
+      "portfolioProof": "Deliver a 3-page Green-data Process Baseline & AI ROI Brief mapping a sample 5-step intake workflow, showing simulated cycle-time variance, and scoring the pilot on the Risk x Value Opportunity Matrix.",
+      "stages": [
+        {
+          "stageNumber": 1,
+          "stageLabel": "Stage 1: Map the Process",
+          "goal": "Spot broken handoffs and waiting time first, because automating a messy workflow only produces errors faster.",
+          "courses": [
+            {
+              "title": "What Is Lean Six Sigma? (Official Quality Resources)",
+              "provider": "American Society for Quality (ASQ)",
+              "costTier": "free",
+              "effort": "~30 to 60 min",
+              "whyHere": "Sets shared definitions for process mapping, root-cause analysis, and defect rates before you gather operational metrics.",
+              "href": "https://asq.org/quality-resources/lean-six-sigma",
+              "internal": false
+            },
+            {
+              "title": "Lean Production",
+              "provider": "Technical University of Munich (TUMx)",
+              "costTier": "freemium",
+              "effort": "~12 to 18 hrs",
+              "whyHere": "Trains you to spot rework loops and queue delays using throughput metrics so AI proposals target real operational constraints.",
+              "href": "https://www.edx.org/learn/business-administration/technische-universitat-munchen-lean-production",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 2,
+          "stageLabel": "Stage 2: Measure with Data",
+          "goal": "Build empirical statistics and clean spreadsheet skills before pitching AI ROI so you can separate real time savings from random noise.",
+          "courses": [
+            {
+              "title": "Introduction to Statistics",
+              "provider": "Stanford University (Prof. Guenther Walther)",
+              "costTier": "freemium",
+              "effort": "~14 hrs",
+              "whyHere": "Gives you plain-English sampling, confidence intervals, and hypothesis testing (without calculus) to verify whether a pilot truly changed outcomes.",
+              "href": "https://www.coursera.org/learn/stanford-statistics",
+              "internal": false
+            },
+            {
+              "title": "Google Data Analytics Professional Certificate",
+              "provider": "Google (Grow with Google)",
+              "costTier": "freemium",
+              "effort": "~15 to 25 hrs (Course 1)",
+              "whyHere": "Sharpens data cleaning, SQL queries, and baseline dashboards so your before-and-after measurements stand up to finance review.",
+              "href": "https://www.coursera.org/learn/foundations-data",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 3,
+          "stageLabel": "Stage 3: Scope AI Value",
+          "goal": "Apply your process maps and data baselines to score candidate AI use cases on feasibility, data readiness, and operational risk.",
+          "courses": [
+            {
+              "title": "AI Product Management Specialization (incl. Managing Machine Learning Projects)",
+              "provider": "Duke University (Pratt School of Engineering)",
+              "costTier": "freemium",
+              "effort": "~15 to 18 hrs",
+              "whyHere": "Connects your Stage 1 and Stage 2 metrics to practical AI scoping, data-readiness checks, and clear model evaluation criteria.",
+              "href": "https://www.coursera.org/learn/managing-machine-learning-projects",
+              "internal": false
+            },
+            {
+              "title": "Picking Low-Risk, High-Value Wins (The Opportunity Matrix)",
+              "provider": "This Portal · Lead & Govern",
+              "costTier": "free",
+              "effort": "~30 min",
+              "whyHere": "Scores candidate department workflows on risk and value so you prioritize public-data quick wins ahead of high-risk builds.",
+              "href": "/field-guide?module=risk-value-quadrant",
+              "internal": true
+            }
+          ]
+        },
+        {
+          "stageNumber": 4,
+          "stageLabel": "Stage 4: Price and Prove ROI",
+          "goal": "Translate measured time savings and license costs into a transparent budget recommendation for leadership.",
+          "courses": [
+            {
+              "title": "Managing AI Budgets, Seat Licenses, and Token Economics",
+              "provider": "This Portal · Lead & Govern",
+              "costTier": "free",
+              "effort": "~30 min",
+              "whyHere": "Pairs your measured process baselines with realistic seat tiers, metered token estimates, and review-time costs before funding requests.",
+              "href": "/field-guide?module=costs-licenses-and-tokens",
+              "internal": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-product-owner",
+      "roleTitle": "AI Product & Workflow Owner",
+      "emergingTag": "Product & Delivery · Hybrid",
+      "whoItsFor": "Project managers, product owners, and internal tool leads who turn messy stakeholder requests into scoped, human-reviewed AI workflows and starter apps.",
+      "outcomeSummary": "You will write testable user requirements, design bounded human-in-the-loop workflows, prototype safe internal tools, and guide pilots cleanly through IT review.",
+      "estimatedTime": "8 to 10 weeks (4 to 5 hrs/week)",
+      "zeroBudgetOption": "Complete Stages 1 through 3 for $0 using Scrum.org's free assessments, OpenAI Academy's Agents and Workflows course, Coursera Module 1 previews for UVA Darden and Duke, and this portal's app and folder-tool walkthroughs.",
+      "employerFundedUpgrade": "If funded, add PMI-CPMAI (~$699 member / ~$899 non-member) for a formal AI delivery credential or complete the full Duke AI Product Management Specialization on Coursera (~$49/mo).",
+      "portfolioProof": "Ship a Green-data internal tool packet containing a 1-page Problem Brief with acceptance criteria, a clickable starter prototype from Build a Starter App, and a completed 6-Question IT Intake review.",
+      "stages": [
+        {
+          "stageNumber": 1,
+          "stageLabel": "Stage 1: Frame User Needs",
+          "goal": "Establish clear problem statements and short iterative delivery cycles before picking an AI platform or writing prompts.",
+          "courses": [
+            {
+              "title": "The Scrum Guide & Official Open Assessments",
+              "provider": "Scrum.org & ScrumGuides.org",
+              "costTier": "free",
+              "effort": "~1 to 2 hrs",
+              "whyHere": "Grounds you in short inspect-and-adapt cycles so internal AI pilots ship in testable increments instead of risky year-long projects.",
+              "href": "https://www.scrum.org/courses/open-assessments",
+              "internal": false
+            },
+            {
+              "title": "Digital Product Management: Modern Fundamentals (& Agile Meets Design Thinking)",
+              "provider": "University of Virginia (Darden School of Business · Alex Cowan)",
+              "costTier": "freemium",
+              "effort": "~11 hrs",
+              "whyHere": "Teaches you to turn fuzzy department ideas into concrete user personas, problem scenarios, and testable hypotheses before funding builds.",
+              "href": "https://www.coursera.org/learn/uva-darden-digital-product-management",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 2,
+          "stageLabel": "Stage 2: Scope AI Workflows",
+          "goal": "Layer AI-specific data checks and human review gates onto your Stage 1 product requirements.",
+          "courses": [
+            {
+              "title": "AI Product Management Specialization (incl. Managing Machine Learning Projects)",
+              "provider": "Duke University (Pratt School of Engineering)",
+              "costTier": "freemium",
+              "effort": "~15 to 18 hrs",
+              "whyHere": "Extends your product scoping with AI data-readiness reviews, privacy safeguards, and clear output quality thresholds.",
+              "href": "https://www.coursera.org/learn/managing-machine-learning-projects",
+              "internal": false
+            },
+            {
+              "title": "OpenAI Academy: Agents and Workflows",
+              "provider": "OpenAI",
+              "costTier": "free",
+              "effort": "~75 to 90 min",
+              "whyHere": "Shows how to break multi-step business chores into bounded agent tasks with explicit context rules and human approval checkpoints.",
+              "href": "https://academy.openai.com/home/courses/agents-and-workflows-bieml",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 3,
+          "stageLabel": "Stage 3: Prototype Safe Tools",
+          "goal": "Move from written requirements to working Green-data prototypes and reusable folder workflows you can test with teammates.",
+          "courses": [
+            {
+              "title": "Build a Starter App",
+              "provider": "This Portal · Build & Automate",
+              "costTier": "free",
+              "effort": "~2 to 3 hrs",
+              "whyHere": "Walks you through scoping a focused internal app, saving Git checkpoints, and testing safe behavior before inviting other users.",
+              "href": "/build-an-app",
+              "internal": true
+            },
+            {
+              "title": "Build Bigger Projects (Folder-Based AI Tools)",
+              "provider": "This Portal · Build & Automate",
+              "costTier": "free",
+              "effort": "~2 hrs",
+              "whyHere": "Demonstrates how to run multi-file Project Folders and Saved Checklists so complex workflows stay transparent and easy to audit.",
+              "href": "/build-bigger-projects",
+              "internal": true
+            }
+          ]
+        },
+        {
+          "stageNumber": 4,
+          "stageLabel": "Stage 4: Formalize Program Delivery",
+          "goal": "Adopt a vendor-neutral AI project management methodology when you begin leading cross-department rollouts.",
+          "courses": [
+            {
+              "title": "PMI-CPMAI (Certified Professional in Managing AI)",
+              "provider": "Project Management Institute (PMI)",
+              "costTier": "paid",
+              "effort": "~25 to 35 hrs",
+              "whyHere": "Ties your product discovery, data-readiness, and pilot skills into a recognized end-to-end AI delivery credential (no PMP required).",
+              "href": "https://www.pmi.org/certifications/ai-project-management-cpmai",
+              "internal": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-ai-lead",
+      "roleTitle": "Team AI Lead & Change Champion",
+      "emergingTag": "People & Enablement · Zero-Code",
+      "whoItsFor": "Frontline managers, L&D enablement leads, and department AI champions who help teams adopt AI safely without fear, burnout, or vanity prompt quotas.",
+      "outcomeSummary": "You will run safe team workshops, set clear human-agent review rules, redesign recurring department bottlenecks, and track hours saved instead of usage counts.",
+      "estimatedTime": "6 to 8 weeks (3 to 4 hrs/week)",
+      "zeroBudgetOption": "Complete the full team-leadership chain for $0 using this portal's Lead & Govern modules, Claude Academy, OpenAI Academy, Wharton's Module 1 preview, and Microsoft's free AB-731 study path.",
+      "employerFundedUpgrade": "If funded, earn Microsoft Certified: AI Transformation Leader (AB-731, ~$99 exam) for M365 teams or complete Wharton's AI For Business Specialization on Coursera (~$49/mo).",
+      "portfolioProof": "Create a 1-page Team AI Operating Plan and a 30-minute Green-data workshop deck highlighting one real time-saver, one real AI mistake, and clear human sign-off rules.",
+      "stages": [
+        {
+          "stageNumber": 1,
+          "stageLabel": "Stage 1: Build Team Trust",
+          "goal": "Establish psychological safety and open manager modeling first so staff share real wins and mistakes instead of hiding AI usage.",
+          "courses": [
+            {
+              "title": "Leading Teams Through AI Without Fear or Burnout",
+              "provider": "This Portal · Lead & Govern",
+              "costTier": "free",
+              "effort": "~30 min",
+              "whyHere": "Covers the four Pillar 1 manager habits that double team adoption without resorting to stressful prompt-count targets.",
+              "href": "/field-guide?module=human-impact-and-adoption",
+              "internal": true
+            },
+            {
+              "title": "Building Effective Human-Agent Teams",
+              "provider": "Anthropic / Claude Academy",
+              "costTier": "free",
+              "effort": "~45 min",
+              "whyHere": "Turns team trust into clear delegation rules and human review checkpoints before you redesign shared tasks.",
+              "href": "https://academy.claude.com/courses/building-effective-human-agent-teams",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 2,
+          "stageLabel": "Stage 2: Redesign Team Habits",
+          "goal": "Help your team move past solo chat experiments into shared, goal-directed workflows with explicit owners.",
+          "courses": [
+            {
+              "title": "Agentic AI and AI Agents: A Primer for Leaders",
+              "provider": "Vanderbilt University (Dr. Jules White)",
+              "costTier": "freemium",
+              "effort": "~6 hrs",
+              "whyHere": "Builds plain-English manager fluency in goal-directed agents and tool workflows without requiring a coding background.",
+              "href": "https://www.coursera.org/learn/agentic-ai",
+              "internal": false
+            },
+            {
+              "title": "Run One Shared Team Recipe & Operating Plan",
+              "provider": "This Portal",
+              "costTier": "free",
+              "effort": "~45 min",
+              "whyHere": "Applies Stage 1 and Stage 2 lessons to draft a 1-page Operating Plan covering approved workflows, review owners, and Red-data limits.",
+              "href": "/put-ai-to-work?screen=operating-plan",
+              "internal": true
+            }
+          ]
+        },
+        {
+          "stageNumber": 3,
+          "stageLabel": "Stage 3: Scale Safe Adoption",
+          "goal": "Connect local team wins to an organized rollout plan so enablement spreads across departments cleanly.",
+          "courses": [
+            {
+              "title": "OpenAI Academy: Lead AI Adoption",
+              "provider": "OpenAI",
+              "costTier": "free",
+              "effort": "~1 to 2 hrs",
+              "whyHere": "Delivers concise, zero-cost change-management guidance for turning early pilot wins into durable department operating routines.",
+              "href": "https://academy.openai.com/home/courses/ai-leadership-fcwe8",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 4,
+          "stageLabel": "Stage 4: Add Leadership Depth",
+          "goal": "Pair hands-on team coaching with business-school strategy or enterprise transformation credentials as your scope grows.",
+          "courses": [
+            {
+              "title": "AI For Business Specialization",
+              "provider": "Wharton (University of Pennsylvania)",
+              "costTier": "freemium",
+              "effort": "~44 hrs (4 courses)",
+              "whyHere": "Adds faculty-taught frameworks for people impacts, ROI, bias checks, and governance across non-technical departments.",
+              "href": "https://www.coursera.org/specializations/ai-for-business-wharton",
+              "internal": false
+            },
+            {
+              "title": "Microsoft Certified: AI Transformation Leader (AB-731)",
+              "provider": "Microsoft Learn",
+              "costTier": "freemium",
+              "effort": "~15 to 25 hrs",
+              "whyHere": "Validates practical adoption, Copilot governance, and change leadership for managers operating in Microsoft 365 environments.",
+              "href": "https://learn.microsoft.com/en-us/credentials/certifications/ai-transformation-leader",
+              "internal": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance-risk-lead",
+      "roleTitle": "AI Governance, Risk & Executive Sponsor",
+      "emergingTag": "Policy, Risk & Public Sector · Leadership",
+      "whoItsFor": "Directors, public-sector sponsors, procurement officers, and risk leads who set practical usage lanes, audit vendors, and stop Shadow AI.",
+      "outcomeSummary": "You will operate a three-lane governance model, vet embedded vendor AI, anchor agency oversight in NIST and OWASP standards, and gate pilots before production.",
+      "estimatedTime": "6 to 10 weeks (3 to 4 hrs/week)",
+      "zeroBudgetOption": "Complete Stages 1 through 3 for $0 using this portal's Lead & Govern Pillars 2 and 3, InnovateUS, AWS Skill Builder for Decision Makers, NIST AI RMF 1.0, and OWASP's 2026 Agentic Top 10.",
+      "employerFundedUpgrade": "If funded, enroll in Carnegie Mellon Heinz College's LEAAID ($4,250), CMU Tepper's Leading with Agentic AI ($3,500), HBS Online's AI Essentials for Business ($1,949), or earn IAPP's AIGP (~$649 to $799 exam) or ISACA's AAIA credential.",
+      "portfolioProof": "Assemble a Green-data Governance Starter Pack containing a 1-page Three-Lane Usage Policy, a 5-point Vendor Smell Test scorecard on a sample SaaS tool, and a completed 6-Question IT Intake review.",
+      "stages": [
+        {
+          "stageNumber": 1,
+          "stageLabel": "Stage 1: Set Governance Lanes",
+          "goal": "Define clear data tiers, procurement checks, and lightweight intake gates first so staff use approved workspaces instead of Shadow AI.",
+          "courses": [
+            {
+              "title": "Governance Lanes, Data Tiers, and Beating Shadow AI",
+              "provider": "This Portal · Lead & Govern",
+              "costTier": "free",
+              "effort": "~30 min",
+              "whyHere": "Anchors Pillars 2 and 3 with the three governance lanes, Green/Yellow/Red boundaries, vendor checks, and Pilot-to-Production intake rules.",
+              "href": "/field-guide?module=governance-lanes-and-shadow-ai",
+              "internal": true
+            }
+          ]
+        },
+        {
+          "stageNumber": 2,
+          "stageLabel": "Stage 2: Build Executive Strategy",
+          "goal": "Pair internal lanes with public-sector and enterprise executive guidance on procurement, public trust, and realistic delivery timelines.",
+          "courses": [
+            {
+              "title": "Responsible AI for Public Organizations",
+              "provider": "InnovateUS (Burnes Center for Social Change)",
+              "costTier": "free",
+              "effort": "~2 to 10 hrs",
+              "whyHere": "Equips municipal, county, and regulated sponsors with practical procurement, equity, and transparency habits.",
+              "href": "https://innovate-us.org/course/responsible-ai-for-public-organizations",
+              "internal": false
+            },
+            {
+              "title": "Generative AI Learning Plan for Decision Makers",
+              "provider": "Amazon Web Services (AWS Skill Builder)",
+              "costTier": "free",
+              "effort": "~3 to 4 hrs",
+              "whyHere": "Helps directors evaluate high-value operational use cases, check organizational readiness, and avoid vendor hype.",
+              "href": "https://explore.skillbuilder.aws/learn/public/learning_plan/view/1909/generative-ai-learning-plan-for-decision-makers",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 3,
+          "stageLabel": "Stage 3: Anchor Risk Standards",
+          "goal": "Map your governance policy and procurement reviews onto authoritative U.S. risk and agentic security standards.",
+          "courses": [
+            {
+              "title": "NIST AI Risk Management Framework (AI RMF 1.0 & GenAI Profile)",
+              "provider": "National Institute of Standards and Technology (NIST)",
+              "costTier": "free",
+              "effort": "~4 to 8 hrs",
+              "whyHere": "Connects your Stage 1 intake lanes directly to the standard U.S. Govern, Map, Measure, and Manage risk lifecycle.",
+              "href": "https://www.nist.gov/itl/ai-risk-management-framework",
+              "internal": false
+            },
+            {
+              "title": "OWASP Top 10 for LLM & Agentic Applications (2026)",
+              "provider": "OWASP Foundation",
+              "costTier": "free",
+              "effort": "~3 to 6 hrs",
+              "whyHere": "Provides a concrete security checklist for reviewing prompt injection, sensitive data leaks, and excessive agent permissions.",
+              "href": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 4,
+          "stageLabel": "Stage 4: Earn Formal Credentials",
+          "goal": "Add direct-university executive education or a formal governance credential when overseeing enterprise-wide AI policy.",
+          "courses": [
+            {
+              "title": "Leading Enterprise Agentic AI Development (LEAAID)",
+              "provider": "Carnegie Mellon University (Heinz College)",
+              "costTier": "paid",
+              "effort": "~20 hrs (5 live virtual modules)",
+              "whyHere": "Culminates your executive path with CMU faculty blueprints on agentic governance and red-teaming (or choose HBS Online AI Essentials or CMU Tepper).",
+              "href": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-ai-development-certificate-program",
+              "internal": false
+            },
+            {
+              "title": "Artificial Intelligence Governance Professional (AIGP)",
+              "provider": "International Association of Privacy Professionals (IAPP)",
+              "costTier": "paid",
+              "effort": "~40 to 60 hrs",
+              "whyHere": "Validates vendor-neutral AI risk and compliance oversight for privacy and risk leads (or pair with ISACA AAIA for certified IT auditors).",
+              "href": "https://iapp.org/certify/aigp/",
+              "internal": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-solutions-builder",
+      "roleTitle": "AI Solutions & Agent Builder",
+      "emergingTag": "IT & Engineering · Technical Builder",
+      "whoItsFor": "IT staff, technical analysts, and internal developers who inspect AI-written code, wire secure tool connectors, and ship evaluated agent systems.",
+      "outcomeSummary": "You will write and test dependable Python scripts, build multi-step agents with Model Context Protocol (MCP) boundaries, run trace evaluations, and deploy monitored cloud LLM services.",
+      "estimatedTime": "12 to 16 weeks (5 to 7 hrs/week)",
+      "zeroBudgetOption": "Complete the full technical build chain for $0 using Harvard CS50P (or Michigan PY4E), Hugging Face AI Agents, Google & Kaggle's 5-Day Agents Guide, Hugging Face's MCP Course, CMU 11-768 Open Courseware, and free Microsoft Applied Skills labs.",
+      "employerFundedUpgrade": "If funded, earn Duke's LLMOps Specialization or Stanford's Machine Learning Specialization on Coursera (~$49/mo), AWS Certified AI Practitioner (AIF-C01, ~$100 exam), Microsoft AI-103 (~$165 exam), or Stanford Online's AI Professional Program.",
+      "portfolioProof": "Ship a sandboxed Green-data agent repository with automated pytest unit tests, a read-only MCP tool server, an OWASP threat review, and a 20-case evaluation scorecard.",
+      "stages": [
+        {
+          "stageNumber": 1,
+          "stageLabel": "Stage 1: Master Practical Python",
+          "goal": "Build clean Python, file-handling, and unit-testing fundamentals first so you can inspect, test, and debug AI-written code.",
+          "courses": [
+            {
+              "title": "CS50's Introduction to Programming with Python (CS50P)",
+              "provider": "Harvard University (CS50 · David J. Malan)",
+              "costTier": "free",
+              "effort": "~30 to 80 hrs",
+              "whyHere": "Teaches structured Python, unit testing, and debugging (or start with Michigan's Python for Everybody at py4e.com) before adopting agent frameworks.",
+              "href": "https://cs50.harvard.edu/python/",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 2,
+          "stageLabel": "Stage 2: Build Core Agents",
+          "goal": "Apply your Stage 1 Python skills to vendor-neutral agent loops, tool calling, memory patterns, and runnable notebook prototypes.",
+          "courses": [
+            {
+              "title": "Hugging Face AI Agents Course",
+              "provider": "Hugging Face",
+              "costTier": "free",
+              "effort": "~12 to 20 hrs",
+              "whyHere": "Turns Python fluency into hands-on Thought-Action-Observation agents across smolagents, LangGraph, and LlamaIndex with free certificates.",
+              "href": "https://huggingface.co/learn/agents-course",
+              "internal": false
+            },
+            {
+              "title": "5-Day AI Agents Intensive Course with Google",
+              "provider": "Google & Kaggle",
+              "costTier": "free",
+              "effort": "~5 to 10 hrs",
+              "whyHere": "Pairs concise Google researcher whitepapers with runnable Kaggle notebooks on agent tools, memory, evaluation, and ADK.",
+              "href": "https://www.kaggle.com/learn-guide/5-day-agents",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 3,
+          "stageLabel": "Stage 3: Wire MCP Workflows",
+          "goal": "Standardize how your agents touch external data and codebases using Model Context Protocol (MCP) boundaries before deploying to production.",
+          "courses": [
+            {
+              "title": "Hugging Face MCP Course",
+              "provider": "Hugging Face & Anthropic",
+              "costTier": "free",
+              "effort": "~6 to 10 hrs",
+              "whyHere": "Walks through connecting MCP clients to custom MCP servers with explicit permission boundaries so Stage 2 agents access data safely.",
+              "href": "https://huggingface.co/learn/mcp-course",
+              "internal": false
+            },
+            {
+              "title": "Anthropic: Introduction to Model Context Protocol & Claude Code in Action",
+              "provider": "Anthropic / Claude Academy",
+              "costTier": "freemium",
+              "effort": "~2 hrs combined",
+              "whyHere": "Combines MCP client-server architecture with disciplined coding-agent workflows (Explore, Plan, Code, Commit, hooks, and subagents).",
+              "href": "https://academy.claude.com/courses/claude-code-in-action",
+              "internal": false
+            }
+          ]
+        },
+        {
+          "stageNumber": 4,
+          "stageLabel": "Stage 4: Scale and Deploy",
+          "goal": "Graduate from local agent prototypes to monitored cloud deployments, retrieval pipelines, and rigorous production evaluations.",
+          "courses": [
+            {
+              "title": "Large Language Model Operations (LLMOps) Specialization",
+              "provider": "Duke University",
+              "costTier": "freemium",
+              "effort": "~38+ hrs",
+              "whyHere": "Builds directly on Python and MCP foundations to ship RAG and monitored LLM pipelines (or pair with free CS50 AI, Stanford ML, or CMU 11-768 open courseware).",
+              "href": "https://www.coursera.org/specializations/large-language-model-operations",
+              "internal": false
+            },
+            {
+              "title": "Microsoft Applied Skills (Free Labs) & Azure AI Apps & Agents (AI-103)",
+              "provider": "Microsoft Learn",
+              "costTier": "freemium",
+              "effort": "~2 to 4 hrs per lab",
+              "whyHere": "Proves hands-on cloud agent delivery via free interactive Azure labs (or use AWS Skill Builder's free Agentic AI plans in AWS environments).",
+              "href": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills",
+              "internal": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "tracks": [
     {
       "id": "foundations",
