@@ -85,7 +85,7 @@ export function ResourceDirectory({
               Featured Videos (Top {featuredVideos.length})
             </h3>
             <span className="text-xs text-[var(--ink-muted)]">
-              Plain-English picks to watch first
+              Plain-Language picks to watch first
             </span>
           </div>
 

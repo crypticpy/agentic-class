@@ -29,7 +29,7 @@ From the pasted timestamp log, calculate and summarize:
 **STOP after Step 1** and ask the user to confirm the observed cycle-time baseline and root causes before drawing the future-state map in Step 2.
 
 ## Step 2: Current-State vs. Future-State Process Map
-Provide two clean, plain-English step-by-step diagrams (numbered text flow or simple Mermaid flowchart):
+Provide two clean, plain-language step-by-step diagrams (numbered text flow or simple Mermaid flowchart):
 - **Current State:** Highlight exact wait points and rework loops
 - **Improved Future State:** Show the 2 to 3 targeted changes (such as an intake pre-check gate, auto-routed approval reminders, or pre-approved thresholds)
 

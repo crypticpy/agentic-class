@@ -22,6 +22,7 @@ import type {
   SkillAsset,
   WorkshopCategory,
 } from "@/lib/types";
+import { assetUrl } from "@/lib/assetUrl";
 
 interface SkillsInventoryProps {
   skills: SkillAsset[];
@@ -169,7 +170,7 @@ export function SkillsInventory({
       .join("\n\n");
 
     return [
-      "Follow the instructions below carefully. Keep your response clear, practical, and in plain English.",
+      "Follow the instructions below carefully. Keep your response clear, practical, and in plain language.",
       "",
       skill.bodyMarkdown,
       "",
@@ -672,7 +673,7 @@ export function SkillsInventory({
                     <a
                       href={
                         installTool === "claude"
-                          ? `/skills/${skill.slug}/${skill.slug}.zip`
+                          ? assetUrl(`/skills/${skill.slug}/${skill.slug}.zip`)
                           : skill.downloadUrl
                       }
                       download={
@@ -725,7 +726,7 @@ export function SkillsInventory({
                         <span className="font-semibold text-[var(--ink-secondary)]">
                           {showRawYaml
                             ? "Raw SKILL.md (with YAML frontmatter)"
-                            : "Plain-English Checklist View"}
+                            : "Plain-Language Checklist View"}
                         </span>
                         <button
                           type="button"

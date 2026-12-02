@@ -10,7 +10,7 @@
       "id": "agents-skills-mcp",
       "label": "2. Agents, Skills, MCP & Personas",
       "shortLabel": "Agents & Skills",
-      "summary": "Plain-English mental models for Agents, open SKILL.md checklists, MCP connectors, and evidence-backed critique."
+      "summary": "Plain-Language mental models for Agents, open SKILL.md checklists, MCP connectors, and evidence-backed critique."
     },
     {
       "id": "cowork-orchestration",
@@ -72,7 +72,7 @@
       "mediaType": "video",
       "title": "Microsoft Copilot Playlist: Basic vs. Premium, Skills & Agent Builder",
       "creator": "Lisa Crosbie",
-      "why": "Best plain-English ongoing library for Basic vs. Premium and monthly changes.",
+      "why": "Best plain-language ongoing library for Basic vs. Premium and monthly changes.",
       "url": "https://www.youtube.com/playlist?list=PLSZfLwFd23SS8rlfSr4B8GlOkFbsBbdVA",
       "featured": true,
       "lastVerified": "2026-11-30"
@@ -158,7 +158,7 @@
       "mediaType": "video",
       "title": "Personal Agents, Clearly Explained",
       "creator": "Jeff Su",
-      "why": "Plain-English guide to personal agent setups.",
+      "why": "Plain-Language guide to personal agent setups.",
       "url": "https://www.youtube.com/watch?v=HdI_aYzgJIg",
       "featured": false,
       "lastVerified": "2026-11-30"
@@ -215,7 +215,7 @@
       "mediaType": "video",
       "title": "What AI Agent Skills Are and How They Work",
       "creator": "IBM Technology",
-      "why": "Clear, plain-English walkthrough of how agent skills work.",
+      "why": "Clear, plain-language walkthrough of how agent skills work.",
       "url": "https://www.youtube.com/watch?v=Lg-meK5IU8Q",
       "featured": false,
       "lastVerified": "2026-11-30"
@@ -408,7 +408,7 @@
       "mediaType": "video",
       "title": "How to Build Skills in Copilot: Step by Step Tutorial",
       "creator": "GenAI Nerd Channel",
-      "why": "Plain-English walkthrough of authoring SKILL.md files.",
+      "why": "Plain-Language walkthrough of authoring SKILL.md files.",
       "url": "https://www.youtube.com/watch?v=9bqKvM3SqLU",
       "featured": true,
       "playbookStages": [6],
@@ -496,7 +496,7 @@
       "mediaType": "video",
       "title": "Lovable Tutorial for Beginners 2026",
       "creator": "James NoCode",
-      "why": "Rapid web prototyping from plain English with practical reminders.",
+      "why": "Rapid web prototyping from plain language with practical reminders.",
       "url": "https://www.youtube.com/watch?v=Tw_5H6d4PRU",
       "featured": false,
       "recipeFeatured": true,
@@ -667,7 +667,7 @@
       "mediaType": "video",
       "title": "Complete Guide to Cursor For Non-Coders (Vibe Coding 101)",
       "creator": "Riley Brown",
-      "why": "Plain-English introduction to AI coding workspaces, folders, and previews for non-engineers.",
+      "why": "Plain-Language introduction to AI coding workspaces, folders, and previews for non-engineers.",
       "url": "https://www.youtube.com/watch?v=faezjTHA5SU",
       "featured": true,
       "lastVerified": "2026-11-30"
@@ -793,7 +793,7 @@
       "mediaType": "video",
       "title": "Python Virtual Environments Explained for Beginners",
       "creator": "Python Made Plain",
-      "why": "Plain-English walkthrough of why every project keeps its own isolated toolbox of packages.",
+      "why": "Plain-Language walkthrough of why every project keeps its own isolated toolbox of packages.",
       "url": "https://www.youtube.com/watch?v=6Zb8bteqhbQ",
       "featured": false,
       "lastVerified": "2026-11-30"
@@ -835,7 +835,7 @@
       "mediaType": "video",
       "title": "Claude Artifacts Tutorial: Build a Working App Without Coding",
       "creator": "ONDRAVO",
-      "why": "Turns a plain-English spec prompt into a clickable app right inside Claude.",
+      "why": "Turns a plain-language spec prompt into a clickable app right inside Claude.",
       "url": "https://www.youtube.com/watch?v=mTkhm_WeBk4",
       "featured": false,
       "lastVerified": "2026-11-30"

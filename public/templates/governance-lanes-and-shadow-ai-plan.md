@@ -12,11 +12,11 @@
 
 ---
 
-## 1. The 3 Governance Lanes (Plain-English Routing Map)
+## 1. The 3 Governance Lanes (Plain-Language Routing Map)
 
 Use this table to route every AI tool, software feature, or project to the right review path without slowing down low-risk work.
 
-| Governance Lane | Plain-English Meaning | Examples | Required Approval | Permitted Data Tiers |
+| Governance Lane | Plain-Language Meaning | Examples | Required Approval | Permitted Data Tiers |
 |---|---|---|---|---|
 | **Lane 1: Approved Personal Productivity Chat** ("Safe Sandbox") | Organization-approved enterprise chat workspace with contractual zero-data-retention and no-training terms. | Enterprise Microsoft Copilot Chat, ChatGPT Enterprise/Edu/Gov, Claude for Enterprise/Gov (confirm your agency's approved tool). | Standard acceptable-use sign-off + brief annual AI awareness training. | **Green** (public) and approved **Yellow** (internal non-sensitive), per agency contract. **Never Red.** |
 | **Lane 2: Embedded Vendor AI Toggles** ("Existing Software Features") | AI features added inside software the agency already owns and pays for. | CRM case summaries, ERP drafting helpers, meeting transcription, ticketing triage toggles. | Lightweight IT + Privacy + Procurement check before enabling (verify no-training opt-out, records retention, and cost). | Scoped to the software's existing data tier and signed contract addendum. |
@@ -29,7 +29,7 @@ Use this table to route every AI tool, software feature, or project to the right
 
 ---
 
-## 2. Plain-English Data Tier Chart (Green / Yellow / Red / OT-SCADA)
+## 2. Plain-Language Data Tier Chart (Green / Yellow / Red / OT-SCADA)
 
 Post this one-page chart on your intranet and include it in team onboarding.
 
@@ -59,7 +59,7 @@ Pair safe harbor with immediate access to your approved Lane 1 workspace before 
 - [ ] Launch a short, 2-question intake form (anonymous option available for trend spotting, named option for migration help).
 
 #### Week 2: Announce the 30-Day Amnesty & Listen
-- [ ] Send a short, plain-English announcement from the Director and CIO explaining the 30-day window and where to sign into the approved workspace.
+- [ ] Send a short, plain-language announcement from the Director and CIO explaining the 30-day window and where to sign into the approved workspace.
 - [ ] Ask staff the two core non-punitive questions:
   1. *"Which AI tools or software features have helped you save time over the past quarter?"*
   2. *"What workflow bottleneck or missing feature pushed you to try them?"*
@@ -72,7 +72,7 @@ Pair safe harbor with immediate access to your approved Lane 1 workspace before 
 - [ ] **Stop Red-Tier Exposure Immediately:** If any submission reveals Red-tier or OT/SCADA data entered into an unapproved tool, partner with IT Security and Privacy immediately under agency incident procedures.
 
 #### Week 4 (Day 30 Transition): Close Window Cleanly & Sustain
-- [ ] Publish a plain-English summary back to staff: *"Here is what we heard, here is what we enabled safely, and here is what is on the roadmap."*
+- [ ] Publish a plain-language summary back to staff: *"Here is what we heard, here is what we enabled safely, and here is what is on the roadmap."*
 - [ ] Reinforce acceptable-use expectations for personal accounts after Day 30 and apply browser data-loss guardrails (DLP) upload blocks where feasible.
 - [ ] Publish the quarterly "Approved Tools List" and schedule the next 90-day check-in.
 

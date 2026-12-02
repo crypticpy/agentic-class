@@ -11,7 +11,7 @@ metadata:
 # Pilot-to-Production Gate & Kill-Switch Planner
 
 ## Objective
-Help a division leader, Business Owner, or IT Support Owner prepare a plain-English governance packet before turning a personal AI experiment into a shared team, department, or resident-facing tool, using autonomy tiers, the NIST AI RMF-mapped 6-Item Graduation Gate, and a 15-minute Emergency Off-Switch (Kill Switch) Card.
+Help a division leader, Business Owner, or IT Support Owner prepare a plain-language governance packet before turning a personal AI experiment into a shared team, department, or resident-facing tool, using autonomy tiers, the NIST AI RMF-mapped 6-Item Graduation Gate, and a 15-minute Emergency Off-Switch (Kill Switch) Card.
 
 ## Safety & Honesty Rules
 1. **No Confidential Inputs:** Remind the user at the start to share only non-confidential, public-level workflow details. Never paste resident/employee PII, HIPAA/CJIS files, internal security credentials, or utility OT/SCADA configurations.

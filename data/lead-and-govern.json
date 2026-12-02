@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-12-02",
-  "coachPreamble": "Act as a practical, plain-English AI leadership coach helping a non-technical manager, director, or project sponsor apply this topic to their team.\n\nTopic: {topic}\n\nCore framing from this briefing:\n{context}\n\nStart by asking me 3 short questions about my team size, our approved AI tools, and what makes this topic urgent for us right now. Wait for my answers before recommending anything. Remind me not to paste confidential HR, resident, financial, or health records.\n\nOnce I reply, help me work through these practical questions in plain English, one step at a time, keeping the focus on human support (relieving busy work, never headcount replacement) and reminding me to confirm legal, HR, pricing, or security specifics with our internal counsel, Finance, and IT teams:\n{questions}",
+  "coachPreamble": "Act as a practical, plain-language AI leadership coach helping a non-technical manager, director, or project sponsor apply this topic to their team.\n\nTopic: {topic}\n\nCore framing from this briefing:\n{context}\n\nStart by asking me 3 short questions about my team size, our approved AI tools, and what makes this topic urgent for us right now. Wait for my answers before recommending anything. Remind me not to paste confidential HR, resident, financial, or health records.\n\nOnce I reply, help me work through these practical questions in plain language, one step at a time, keeping the focus on human support (relieving busy work, never headcount replacement) and reminding me to confirm legal, HR, pricing, or security specifics with our internal counsel, Finance, and IT teams:\n{questions}",
   "pillars": [
     {
       "id": "people-culture",
@@ -236,7 +236,7 @@
           "publisher": "Burnes Center for Social Change (Northeastern University) & InnovateUS",
           "year": "2026",
           "url": "https://innovate-us.org/",
-          "why": "Demonstrates how plain-English courses and live practitioner workshops have trained over 250,000 public-sector workers at zero cost."
+          "why": "Demonstrates how plain-language courses and live practitioner workshops have trained over 250,000 public-sector workers at zero cost."
         },
         {
           "title": "City AI Connect Peer-Learning Network",
@@ -302,7 +302,7 @@
       "explain": [
         "Stalled AI pilots usually fail for two reasons: teams chase flashy demos disconnected from real work, or jump straight into high-stakes systems before building checking habits. MIT Project NANDA's 2025 report found 95% of surveyed enterprise AI pilots had not delivered measurable financial return, mostly because one-off demos never fit daily workflows, while focused back-office improvements paid off steadily.",
         "Score every idea on a 2x2 Risk x Value matrix with one non-negotiable rule: risk is a hard gate, not a trade-off. High value never pulls a high-risk idea into a DIY team pilot. Following NIST and MIT CISR guidance, anything touching private resident or HR records, legal compliance, utility OT/SCADA systems, or hiring, pay, discipline, benefits, billing, or enforcement stays out of informal pilots.",
-        "Spend your first 60 days strictly in Quadrant 1 (Low Risk, High Value): recurring tasks using public or non-sensitive data that a staff member can verify in 2 to 5 minutes. Strong starters include plain-English rewrites of public notices, meeting-packet summaries with source checks, first-draft SOPs from public manuals, and handbook FAQs. Keep Quadrant 2 for workshop practice, escalate Quadrant 3 to IT and Legal, and stop Quadrant 4 immediately.",
+        "Spend your first 60 days strictly in Quadrant 1 (Low Risk, High Value): recurring tasks using public or non-sensitive data that a staff member can verify in 2 to 5 minutes. Strong starters include plain-language rewrites of public notices, meeting-packet summaries with source checks, first-draft SOPs from public manuals, and handbook FAQs. Keep Quadrant 2 for workshop practice, escalate Quadrant 3 to IT and Legal, and stop Quadrant 4 immediately.",
         "Measure results honestly. Keep reclaimed hours separate from cash budget savings: part of saved drafting time goes back into fact-checking, and the rest clears backlogs or speeds service (cash savings only happen when an external bill or overtime line drops). Skip prompt quotas and usage leaderboards too. Google Cloud's 2025 DORA study shows AI amplifies rework when review habits are weak, so track cycle time, backlog relief, and error catches instead."
       ],
       "frameworkTitle": "The four quadrants of the Risk x Value Opportunity Matrix",
@@ -328,7 +328,7 @@
         "title": "How a 45-minute matrix session kept a permitting team out of a risky pilot",
         "text": [
           "During an AI planning workshop, staff in a city permitting office suggested two ambitious projects right away: a public chatbot answering binding zoning questions and an automated pre-screener flagging permit denials. Walking both ideas through the 5-check hard risk gate made the call straightforward: both touched legal compliance and consequential decisions affecting residents, placing them in Quadrant 3 for a formal IT BRM and Legal intake request rather than a do-it-yourself pilot.",
-          "The team then scored six recurring tasks built solely on already-public documents and selected two 30-day Quadrant 1 pilots: plain-English rewrites of public hearing notices and structured first-draft summaries of public comment themes with human source checks. Within 30 days, notice turnaround dropped from four days to one day with zero data incidents, and the manager reported turnaround gains and backlog relief to Finance separately from cash budget savings."
+          "The team then scored six recurring tasks built solely on already-public documents and selected two 30-day Quadrant 1 pilots: plain-language rewrites of public hearing notices and structured first-draft summaries of public comment themes with human source checks. Within 30 days, notice turnaround dropped from four days to one day with zero data incidents, and the manager reported turnaround gains and backlog relief to Finance separately from cash budget savings."
         ]
       },
       "doThis": [
@@ -804,7 +804,7 @@
         "How do I run a 30-day Embedded-AI Admin Toggle Sweep across our existing ERP, CRM, HR, and ticketing platforms?",
         "What is the difference between SOC 2 Type II, FedRAMP, GovRAMP, and Microsoft 365 GCC when reviewing an AI vendor?",
         "Which five questions belong in a 15-minute Vendor Smell Test before a demo turns into a contract?",
-        "What are the five plain-English clauses I should hand Legal and Procurement before signing a new AI tool or renewing an existing SaaS contract?"
+        "What are the five plain-language clauses I should hand Legal and Procurement before signing a new AI tool or renewing an existing SaaS contract?"
       ],
       "askYourself": [
         "Which of our existing ERP, CRM, HR, or ticketing vendors have added an AI button or 'preview feature' in the last six months without a formal IT and Legal review?",
@@ -825,7 +825,7 @@
       },
       "explain": [
         "Blanket AI bans rarely stop busy staff from using AI. They push work onto personal phones and free consumer accounts where IT has zero visibility and no audit trail. IBM's Data Breach research found shadow AI showed up in 1 in 5 breached organizations and added an average of $670,000 in breach costs. Across 194 public-sector deployments reviewed by the Hoover Institution, 46% of staff already used AI while only 38% had policy or training.",
-        "Good governance opens a safe path instead of relying on bans. Split rules into three plain-English governance lanes: Lane 1 (approved personal work chat with zero-data-retention terms), Lane 2 (embedded vendor AI toggles inside existing software, needing a quick IT, Privacy, and Procurement check before turning on), and Lane 3 (enterprise IT builds for shared bots, Connectors or App Keycards, and resident-facing tools).",
+        "Good governance opens a safe path instead of relying on bans. Split rules into three plain-language governance lanes: Lane 1 (approved personal work chat with zero-data-retention terms), Lane 2 (embedded vendor AI toggles inside existing software, needing a quick IT, Privacy, and Procurement check before turning on), and Lane 3 (enterprise IT builds for shared bots, Connectors or App Keycards, and resident-facing tools).",
         "Pair those lanes with a one-page Green, Yellow, and Red data chart anyone can scan in 30 seconds. Green (public policies, press releases, blank templates) is safe in Lane 1 with human review. Yellow (internal drafts, budgets, SOPs without personal identifiers) belongs only inside enterprise-contracted workspaces, never free consumer tools. Red (PII, HIPAA, CJIS, legal privilege, credentials, and utility OT/SCADA maps or controls) is off-limits in general chat tools.",
         "Unmanaged personal accounts also create public-records headaches. In most U.S. states, AI prompts and outputs used for public business can be discoverable under open-records laws, even if an employee typed them on a personal phone. Resident disclosure laws are shifting fast too, from Texas's TRAIGA rules to updated state consumer frameworks and the EU AI Act. Keep public work inside logged agency accounts, and check local disclosure and retention rules with your legal counsel and records officer."
       ],
@@ -837,7 +837,7 @@
         },
         {
           "name": "Green, Yellow, Red, and OT/SCADA Tiers",
-          "text": "Publish one plain-English page separating public (Green), internal enterprise-only (Yellow), and restricted PII, legal, or critical utility OT/SCADA telemetry and network maps (Red)."
+          "text": "Publish one plain-language page separating public (Green), internal enterprise-only (Yellow), and restricted PII, legal, or critical utility OT/SCADA telemetry and network maps (Red)."
         },
         {
           "name": "30-Day Shadow AI Amnesty",
@@ -932,7 +932,7 @@
       "templateSlug": "governance-lanes-and-shadow-ai-plan",
       "coachTopic": "setting up 3 AI Governance Lanes, Green/Yellow/Red/OT-SCADA data tiers, and a 30-day Shadow AI Amnesty without creating a punitive ban",
       "coachQuestions": [
-        "How do I explain the difference between Lane 1, Lane 2 (embedded vendor AI toggles), and Lane 3 to department directors in plain English?",
+        "How do I explain the difference between Lane 1, Lane 2 (embedded vendor AI toggles), and Lane 3 to department directors in plain language?",
         "How should we structure a 30-day Shadow AI Amnesty so staff feel safe sharing what they use while keeping Red-tier data strictly protected?",
         "What practical habits help staff avoid creating public-records or resident-disclosure surprises when using AI at work?",
         "How do I draw a hard boundary around utility OT/SCADA and other Red-tier operational systems without stalling safe Green and Yellow pilots?"
@@ -1004,7 +1004,7 @@
           "answer": "Turning on AI before cleaning up SharePoint permissions turns it into a searchlight over every old file someone left shared with 'Everyone.' IT needs one clean pilot folder, plus protections on sensitive sister sites and connector rules, so a launch does not expose old HR or bid files on day one."
         },
         {
-          "question": "What is an MCP server in plain English, and why does IT review it like new software instead of a browser bookmark?",
+          "question": "What is an MCP server in plain language, and why does IT review it like new software instead of a browser bookmark?",
           "answer": "Think of an MCP server as a plug that lets an AI read internal databases or trigger actions in work apps. Because it handles live logins and feeds instructions straight into the AI, installing an unvetted MCP server is like installing unknown software with access to your accounts. IT only allows reviewed, sandboxed servers with per-user sign-in."
         },
         {
@@ -1064,7 +1064,7 @@
       "coachTopic": "partnering with IT BRM and IT Security to scope least-privilege AI connectors, prevent SharePoint oversharing, and write a 1-page business justification",
       "coachQuestions": [
         "How do I narrow a broad team wish ('connect AI to our files') into a read-only, single-library Phase 1 pilot IT Security can say yes to?",
-        "What does SharePoint oversharing mean in plain English, and what cleanup steps should a business owner finish before calling IT?",
+        "What does SharePoint oversharing mean in plain language, and what cleanup steps should a business owner finish before calling IT?",
         "How do I explain indirect prompt injection and Excessive Agency to my leadership team so they understand why auto-send bots are risky?",
         "What exact evidence should I bring to answer IT Security's 8 standard questions on data, auth, logging, cost caps, and ownership?"
       ],
@@ -1119,7 +1119,7 @@
       },
       "doThis": [
         "Require both a Named Business Owner and a Named IT Support Owner in your agency AI Registry before any tool serves more than one person.",
-        "Run a plain-English Known-Answer Test of 20 to 30 real recent questions plus 5 'should refuse or escalate' edge cases before launch, and re-run it after major policy or model updates.",
+        "Run a plain-language Known-Answer Test of 20 to 30 real recent questions plus 5 'should refuse or escalate' edge cases before launch, and re-run it after major policy or model updates.",
         "Test WCAG 2.1 Level AA accessibility manually (keyboard navigation, screen-reader labels, and a clear human fallback path) on every shared or resident-facing interface.",
         "Drill your Emergency Off-Switch (target under 15 minutes to disable), preserve all audit logs during incidents, and set an automatic 12-month renewal or retirement date."
       ],
@@ -1291,7 +1291,7 @@
           "publisher": "City of San Jose Information Technology Department",
           "year": "2024 to 2026",
           "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory",
-          "why": "Demonstrates a real-world municipal AI registry pairing plain-English tool summaries with standardized vendor AI FactSheets and open-source civic governance handbooks."
+          "why": "Demonstrates a real-world municipal AI registry pairing plain-language tool summaries with standardized vendor AI FactSheets and open-source civic governance handbooks."
         },
         {
           "title": "Power Platform Inventory (Tenant-Wide Agent, App, and Flow Governance)",
@@ -1382,7 +1382,7 @@
       "title": "AI Seat-Tier, Token Cost & Pilot Budget Estimator",
       "pillarId": "accountability-costs",
       "moduleId": "costs-licenses-and-tokens",
-      "summary": "A plain-English budgeting worksheet covering 3-tier seat sizing (Included Chat, Paid Seats, Metered Agents), pilot-vs-scale projections, token multiplier guardrails, breakeven math, and a 90-day seat-reclamation review gate.",
+      "summary": "A plain-language budgeting worksheet covering 3-tier seat sizing (Included Chat, Paid Seats, Metered Agents), pilot-vs-scale projections, token multiplier guardrails, breakeven math, and a 90-day seat-reclamation review gate.",
       "bestFor": "Finance officers, IT managers, and division directors scoping a 90-day AI pilot or defending a Year 1 license and credit budget.",
       "downloadMdUrl": "/templates/ai-cost-seat-budget-estimator.md",
       "skillSlug": "ai-cost-seat-budget-estimator"
@@ -1402,7 +1402,7 @@
       "title": "3 Governance Lanes Map & 30-Day Shadow AI Amnesty Plan",
       "pillarId": "governance-it",
       "moduleId": "governance-lanes-and-shadow-ai",
-      "summary": "A ready-to-edit department rollout kit combining the 3 Governance Lanes routing table, a plain-English Green/Yellow/Red/OT-SCADA Data Tier guide, a 30-day non-punitive Shadow AI Amnesty checklist, and a public-records and legal review checklist.",
+      "summary": "A ready-to-edit department rollout kit combining the 3 Governance Lanes routing table, a plain-language Green/Yellow/Red/OT-SCADA Data Tier guide, a 30-day non-punitive Shadow AI Amnesty checklist, and a public-records and legal review checklist.",
       "bestFor": "Department directors, IT leaders, and division managers replacing informal bans or shadow AI habits with clear, safe enablement rules.",
       "downloadMdUrl": "/templates/governance-lanes-and-shadow-ai-plan.md",
       "skillSlug": "governance-lanes-and-shadow-ai-plan"

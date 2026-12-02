@@ -45,7 +45,7 @@ export const BRIDGE_SECTION = createSection(raw as unknown as SectionRaw, {
   comingIntro: "More units are being written.",
   whatNext: {
     heading: "Leading or governing AI rollouts next?",
-    text: "Lead & Govern AI covers practical team leadership, public-sector and IT governance lanes, vendor review checklists, and plain-English mental models for modern AI systems.",
+    text: "Lead & Govern AI covers practical team leadership, public-sector and IT governance lanes, vendor review checklists, and plain-language mental models for modern AI systems.",
     href: "/field-guide",
     linkLabel: "Open Lead & Govern AI",
   },

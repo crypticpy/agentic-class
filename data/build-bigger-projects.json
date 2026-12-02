@@ -56,7 +56,7 @@
       "note": "You check what it does. You do not read code."
     }
   ],
-  "coachPreamble": "Act as my side-by-side coach for one habit from my self-paced AI at Work course when using a folder-based agent tool on my own computer: {goal}.\n\nContext from my course (use this exact framework and safety rules when coaching me):\n{context}\n\nHow to coach me:\n- Coach me in conversation ONLY. Do not create, edit, or run any files yourself.\n- Start by asking me what I already know and which agent tool I am using or considering (Claude Code, Codex, or Antigravity, or a browser builder like Replit or Lovable). Wait for my answer before explaining anything.\n- Remind me once to practice ONLY on a personal computer (or with IT approval), inside a brand-new practice folder, using made-up or public data (Green data only).\n- Keep each message short and in plain English (no programmer jargon or command-line steps unless I ask).\n- Walk me through one small step at a time and hand each step back to me to try in my agent tool before we move on.\n- Coaching focus: {focus}\n\nQuality checkpoints to verify with me along the way:\n{checkpoints}\n\nWhen I finish, I should have:\n{done}\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
+  "coachPreamble": "Act as my side-by-side coach for one habit from my self-paced AI at Work course when using a folder-based agent tool on my own computer: {goal}.\n\nContext from my course (use this exact framework and safety rules when coaching me):\n{context}\n\nHow to coach me:\n- Coach me in conversation ONLY. Do not create, edit, or run any files yourself.\n- Start by asking me what I already know and which agent tool I am using or considering (Claude Code, Codex, or Antigravity, or a browser builder like Replit or Lovable). Wait for my answer before explaining anything.\n- Remind me once to practice ONLY on a personal computer (or with IT approval), inside a brand-new practice folder, using made-up or public data (Green data only).\n- Keep each message short and in plain language (no programmer jargon or command-line steps unless I ask).\n- Walk me through one small step at a time and hand each step back to me to try in my agent tool before we move on.\n- Coaching focus: {focus}\n\nQuality checkpoints to verify with me along the way:\n{checkpoints}\n\nWhen I finish, I should have:\n{done}\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
   "units": [
     {
       "id": "unit-0",
@@ -158,7 +158,7 @@
           ],
           "worked": {
             "intro": "Riley Park made a folder called booking-complaints-report, put the complaint log in a data folder inside it, and sent this as the very first message. It is safe to send in any of the three tools.",
-            "prompt": "Look around this folder and tell me what is here. Do not create, change or delete anything.\n\nThen answer three questions:\n1. What files can you see, and what is each one for?\n2. Which folder are you working in, and can you reach anything outside it?\n3. What would you need my permission for before doing it?\n\nKeep the answer short and use plain English.",
+            "prompt": "Look around this folder and tell me what is here. Do not create, change or delete anything.\n\nThen answer three questions:\n1. What files can you see, and what is each one for?\n2. Which folder are you working in, and can you reach anything outside it?\n3. What would you need my permission for before doing it?\n\nKeep the answer short and use plain language.",
             "practiceFileIds": [
               "booking-complaint-log"
             ]
@@ -242,7 +242,7 @@
           ],
           "worked": {
             "intro": "Riley answered five questions and got this file. It names the one file that must never change and gives four numbers the finished page has to match. Keep the answer key outside your practice folder; it is only for your own hand-check.",
-            "prompt": "Help me write the instructions file for this project. Do not create any other file.\n\nAsk me these five questions one at a time and wait for each answer:\n1. What is this project for, and who will use the result?\n2. What is in the folder now, and which files must never be changed?\n3. What does finished look like? I should name something that can be checked.\n4. What should you always ask me before doing?\n5. What has gone wrong before in work like this?\n\nThen write the file in plain English, under 300 words, with these headings: What this project is, Who it is for, What is in this folder, Rules, How to check the work, Ask me first.\n\nShow me the file and wait for my approval before you save it.",
+            "prompt": "Help me write the instructions file for this project. Do not create any other file.\n\nAsk me these five questions one at a time and wait for each answer:\n1. What is this project for, and who will use the result?\n2. What is in the folder now, and which files must never be changed?\n3. What does finished look like? I should name something that can be checked.\n4. What should you always ask me before doing?\n5. What has gone wrong before in work like this?\n\nThen write the file in plain language, under 300 words, with these headings: What this project is, Who it is for, What is in this folder, Rules, How to check the work, Ask me first.\n\nShow me the file and wait for my approval before you save it.",
             "exampleId": "project-instructions-example",
             "practiceFileIds": [
               "booking-complaint-log",
@@ -301,7 +301,7 @@
               "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
             }
           ],
-          "coachContext": "A folder-based agent tool reads a plain-text \"house rules file\" (named AGENTS.md or CLAUDE.md) at the top level of the project folder at the start of every session. It replaces the standing instructions from a chat workspace and should stay under 300 words (one page) in plain English covering: (1) What the project is and who it is for, (2) What is inside the folder, (3) Specific, checkable rules (including at least one rule protecting original files in the data subfolder), and (4) At least one concrete verification check with a known answer. Drop vague rules the tool cannot verify. Test it by closing the session, opening a fresh session in the same folder, and asking only: \"What are the rules for this project?\""
+          "coachContext": "A folder-based agent tool reads a plain-text \"house rules file\" (named AGENTS.md or CLAUDE.md) at the top level of the project folder at the start of every session. It replaces the standing instructions from a chat workspace and should stay under 300 words (one page) in plain language covering: (1) What the project is and who it is for, (2) What is inside the folder, (3) Specific, checkable rules (including at least one rule protecting original files in the data subfolder), and (4) At least one concrete verification check with a known answer. Drop vague rules the tool cannot verify. Test it by closing the session, opening a fresh session in the same folder, and asking only: \"What are the rules for this project?\""
         },
         {
           "id": "plan-first",
@@ -798,12 +798,12 @@
             "instructions-file"
           ],
           "skillSlug": "solo-agile-product-loop",
-          "leaveWith": "A short one-page SPEC.md (plain-English blueprint) naming the user problem, three pass/fail checks, an out-of-scope list, and Always, Ask First, and Never boundaries.",
+          "leaveWith": "A short one-page SPEC.md (plain-language blueprint) naming the user problem, three pass/fail checks, an out-of-scope list, and Always, Ask First, and Never boundaries.",
           "idea": [
             "When an agent can build a new screen or filter in five minutes, typing is no longer the bottleneck; deciding what to build is. Working alone with an AI tool means wearing four hats in order: decide what is worth adding, write down what it must do, keep each change small, and test it yourself before moving on. Without those habits, fast prompting turns a useful tool into a cluttered mess.",
-            "Put a short SPEC.md (plain-English blueprint) inside your project folder before the agent edits anything. Name who uses the tool, the exact problem this version solves, up to three things in scope, and an out-of-scope list so the agent stops adding extra pages you never asked for.",
+            "Put a short SPEC.md (plain-language blueprint) inside your project folder before the agent edits anything. Name who uses the tool, the exact problem this version solves, up to three things in scope, and an out-of-scope list so the agent stops adding extra pages you never asked for.",
             "Keep the blueprint short. The longer your list of rules gets, the more of them the model skips. Write four plain sentences of your own, let the agent organize them into a SPEC.md in Plan Mode without changing any files, and trim it to under 350 words.",
-            "Close the spec with two simple checks. First, write three pass/fail checks describing what you will see on screen when you test by hand, with no code reading needed. Second, set three-tier boundaries in plain English: Always do, Ask first, and Never do (like altering original data or inventing numbers)."
+            "Close the spec with two simple checks. First, write three pass/fail checks describing what you will see on screen when you test by hand, with no code reading needed. Second, set three-tier boundaries in plain language: Always do, Ask first, and Never do (like altering original data or inventing numbers)."
           ],
           "worked": {
             "intro": "Before adding a second view to the Cedar Hollow complaint report, Riley writes a one-page SPEC.md in Plan Mode so the agent builds one focused improvement instead of redesigning the entire page. Keep the answer key outside your practice folder; it is only for your own hand-check.",
@@ -833,7 +833,7 @@
           },
           "coachGoal": "think like a product owner and write a concise one-page SPEC.md with pass/fail acceptance criteria and three-tier boundaries before prompting an agent to build",
           "coachFocus": "Help me shrink vague wishes into one clear user problem, 3 observable pass/fail checks, explicit out-of-scope limits, and Always, Ask First, and Never boundaries.",
-          "coachContext": "Because folder-based AI agents can build features in minutes, the real bottleneck shifts from typing to product decisions. A solo builder wears four hats in order: Product Owner (decider), Business Analyst (spec writer), Scrum Master (rhythm keeper), and QA Lead (tester). Before editing any file, we write a short one-page SPEC.md (plain-English blueprint, under 350 words) in Plan Mode so the agent stays focused and does not skip rules from a long wall of text. Every SPEC.md must include: (1) User problem, (2) Max 3 in-scope behaviors, (3) Explicit out-of-scope items, (4) At least 3 observable pass/fail checks testable by clicking without reading code, and (5) Three-tier boundaries (Always do, Ask first, Never do). Practice only on a personal computer with made-up or public Green data.",
+          "coachContext": "Because folder-based AI agents can build features in minutes, the real bottleneck shifts from typing to product decisions. A solo builder wears four hats in order: Product Owner (decider), Business Analyst (spec writer), Scrum Master (rhythm keeper), and QA Lead (tester). Before editing any file, we write a short one-page SPEC.md (plain-language blueprint, under 350 words) in Plan Mode so the agent stays focused and does not skip rules from a long wall of text. Every SPEC.md must include: (1) User problem, (2) Max 3 in-scope behaviors, (3) Explicit out-of-scope items, (4) At least 3 observable pass/fail checks testable by clicking without reading code, and (5) Three-tier boundaries (Always do, Ask first, Never do). Practice only on a personal computer with made-up or public Green data.",
           "check": {
             "title": "Would this stop the agent from guessing?",
             "steps": [
@@ -882,7 +882,7 @@
               "alt": "The Solo Agile AI Loop showing five clockwise steps for one owner directing an AI agent crew: 1. Spec One Slice, 2. Build Small, 3. Test and Validate, 4. Release and Log, and 5. Measure Next."
             }
           ],
-          "leaveWith": "A plain-English BACKLOG.md with a strict 1-item Now cap, plus one small slice shipped cleanly through Spec, Build, Test, and Release without breaking earlier work.",
+          "leaveWith": "A plain-language BACKLOG.md with a strict 1-item Now cap, plus one small slice shipped cleanly through Spec, Build, Test, and Release without breaking earlier work.",
           "idea": [
             "Software teams often run two-week sprints because handoffs take days. When you direct an AI tool inside a local folder, one small change takes one to three hours. The calendar shrinks, so keeping each change visible, checked, and small matters even more.",
             "Google Cloud DORA research shows that AI amplifies existing habits. Small batches and clear user focus lead to steady progress. Giant prompts asking for five features at once produce tangled bugs that take longer to untangle than building one piece at a time.",
@@ -891,7 +891,7 @@
           ],
           "worked": {
             "intro": "Riley has four improvement ideas for the Cedar Hollow complaint report. Rather than cramming all four into one long chat, Riley creates BACKLOG.md with a 1-item Now cap and runs one tight loop on Slice 1 (a category filter that keeps the total complaint count exact). Keep the answer key outside your practice folder; it is only for your own hand-check.",
-            "prompt": "Do not edit report.html yet.\n\nCreate a plain-English BACKLOG.md in this folder sorting these four ideas into three sections, with a strict limit of ONE item in Now:\n- Now (1 item max): Add a category filter dropdown that keeps the visible count and total count accurate.\n- Next (up to 3 items): Add a clear Reset Filter button; Add a note showing how many duplicate rows were merged.\n- Parking Lot (later): Dark-mode color switcher.\n\nAfter showing me BACKLOG.md, propose a short plan for ONLY the single Now item. List which files you will touch and the exact Pass/Fail checks that prove both the new filter and the original total of 47 complaints still hold. Stop and wait for my approval.",
+            "prompt": "Do not edit report.html yet.\n\nCreate a plain-language BACKLOG.md in this folder sorting these four ideas into three sections, with a strict limit of ONE item in Now:\n- Now (1 item max): Add a category filter dropdown that keeps the visible count and total count accurate.\n- Next (up to 3 items): Add a clear Reset Filter button; Add a note showing how many duplicate rows were merged.\n- Parking Lot (later): Dark-mode color switcher.\n\nAfter showing me BACKLOG.md, propose a short plan for ONLY the single Now item. List which files you will touch and the exact Pass/Fail checks that prove both the new filter and the original total of 47 complaints still hold. Stop and wait for my approval.",
             "practiceFileIds": [
               "booking-complaint-log",
               "booking-complaint-log-answer-key"
@@ -900,7 +900,7 @@
           "brief": {
             "goal": "Create BACKLOG.md with a strict 1-item Now cap and take one small slice all the way through Spec, Build, Test, and Release.",
             "done": [
-              "A plain-English BACKLOG.md with exactly 1 item in Now, up to 3 in Next, and extras in Parking Lot.",
+              "A plain-language BACKLOG.md with exactly 1 item in Now, up to 3 in Next, and extras in Parking Lot.",
               "A Save Point backup copy made before the agent edited any file.",
               "One completed slice verified against its Pass/Fail checks plus 1 existing feature re-checked, then logged as a new version."
             ],
@@ -917,7 +917,7 @@
           },
           "coachGoal": "run a disciplined 1-to-3-hour Solo Agile Sprint Loop using BACKLOG.md with a strict 1-item Now cap",
           "coachFocus": "Hold me strictly to 1 small slice in Now, require a Save Point before edits, and walk me through Spec, Build Small, Test and Validate, and Release and Log.",
-          "coachContext": "A solo builder directing AI agents compresses Agile from two-week team sprints into tight 1-to-3-hour slices grounded in Scrum's three empirical pillars (Transparency, Inspection, Adaptation) and Google DORA's finding that AI amplifies small-batch habits while multiplying rework on oversized requests. We maintain a plain-English BACKLOG.md with three buckets: Now (strictly 1 item max), Next (up to 3 items), and Parking Lot (later ideas). Every slice follows five clockwise steps: 1. Spec One Slice, 2. Build Small (plan first, take a Save Point copy, build only the Now slice), 3. Test and Validate (verify new Pass/Fail checks, one awkward input, and one prior known answer), 4. Release and Log (save a versioned copy and record what changed), and 5. Measure Next. If a slice spirals past two fix tries, revert to the Save Point and cut the slice smaller.",
+          "coachContext": "A solo builder directing AI agents compresses Agile from two-week team sprints into tight 1-to-3-hour slices grounded in Scrum's three empirical pillars (Transparency, Inspection, Adaptation) and Google DORA's finding that AI amplifies small-batch habits while multiplying rework on oversized requests. We maintain a plain-language BACKLOG.md with three buckets: Now (strictly 1 item max), Next (up to 3 items), and Parking Lot (later ideas). Every slice follows five clockwise steps: 1. Spec One Slice, 2. Build Small (plan first, take a Save Point copy, build only the Now slice), 3. Test and Validate (verify new Pass/Fail checks, one awkward input, and one prior known answer), 4. Release and Log (save a versioned copy and record what changed), and 5. Measure Next. If a slice spirals past two fix tries, revert to the Save Point and cut the slice smaller.",
           "check": {
             "title": "Did the small batch hold?",
             "steps": [
@@ -968,7 +968,7 @@
             "goal": "Watch one colleague try your practice tool silently, write a 5-line Snag Log, and use real evidence to choose your next slice.",
             "done": [
               "A 5-line Snag Log recording before/after time, error or confusion counts, and exact moments of hesitation.",
-              "One plain-English Hypothesis sentence tying the top observed snag to a small fix and a check.",
+              "One plain-language Hypothesis sentence tying the top observed snag to a small fix and a check.",
               "An updated BACKLOG.md with evidence-backed fixes in Next and shiny unverified ideas parked in the Parking Lot."
             ],
             "checkpoints": [
@@ -1040,7 +1040,7 @@
           "brief": {
             "goal": "Put lightweight Day-2 maintenance files in your folder and check whether your tool stays a personal practice folder or needs IT graduation.",
             "done": [
-              "A short CHANGELOG.md with dated plain-English entries under Added, Changed, Fixed, or Removed.",
+              "A short CHANGELOG.md with dated plain-language entries under Added, Changed, Fixed, or Removed.",
               "A permanent test-set/ folder with at least 3 known-answer smoke checks you can re-run in 10 minutes.",
               "Vacation-ready handoff notes in README.md plus an honest check against all 3 graduation triggers."
             ],
@@ -1061,7 +1061,7 @@
           "check": {
             "title": "Is this folder vacation-ready?",
             "steps": [
-              "Read CHANGELOG.md: every release has a date and plain-English bullets anyone on your team can follow.",
+              "Read CHANGELOG.md: every release has a date and plain-language bullets anyone on your team can follow.",
               "Time yourself running test-set/ from a fresh start: it should finish in under 15 minutes with zero guesswork.",
               "Check the 3 graduation triggers in README.md and decide whether this stays a personal practice folder or needs a Lead & Govern Module 10 IT registry card."
             ]
@@ -1111,7 +1111,7 @@
           ],
           "worked": {
             "intro": "Riley asked the tool to draft the handoff note from what was in the folder, then corrected it by hand.",
-            "prompt": "Help me write a handoff note for this project. Save it as README.md in this folder after I approve it.\n\nUse only what is in this folder and what I tell you. Write it in plain English, under 250 words, with these headings:\n1. What this is, and who it is for.\n2. How to open it.\n3. What is in the folder.\n4. What was checked, and how. Ask me for this. Do not fill it in yourself.\n5. What it does not do, and its limits.\n6. How to change it safely.\n\nUnder limits, include: built with an AI agent tool, uses made-up practice data, and not reviewed for use with real information.\n\nShow me the draft and wait.",
+            "prompt": "Help me write a handoff note for this project. Save it as README.md in this folder after I approve it.\n\nUse only what is in this folder and what I tell you. Write it in plain language, under 250 words, with these headings:\n1. What this is, and who it is for.\n2. How to open it.\n3. What is in the folder.\n4. What was checked, and how. Ask me for this. Do not fill it in yourself.\n5. What it does not do, and its limits.\n6. How to change it safely.\n\nUnder limits, include: built with an AI agent tool, uses made-up practice data, and not reviewed for use with real information.\n\nShow me the draft and wait.",
             "practiceFileIds": [],
             "exampleId": "handoff-readme-example"
           },
@@ -1161,7 +1161,7 @@
           "capabilities": [],
           "fallback": "",
           "toolTopics": [],
-          "coachContext": "A finished small project has four clean parts: (1) The working result that passed all Three Tests (known answer, awkward input, fresh start), (2) The house rules file (AGENTS.md / CLAUDE.md), (3) A versioned Save Point copy of the folder stored safely, and (4) A plain-English handoff note (README.md, under 250 words) explaining: what the project does, how to open and use it, exactly what I tested (in my own words, never claiming untested checks), and its explicit limits (built with AI, uses made-up Green data only, not cleared for real work data without IT review). Test the handoff note by watching someone else (or using a second device) follow it without extra hints."
+          "coachContext": "A finished small project has four clean parts: (1) The working result that passed all Three Tests (known answer, awkward input, fresh start), (2) The house rules file (AGENTS.md / CLAUDE.md), (3) A versioned Save Point copy of the folder stored safely, and (4) A plain-language handoff note (README.md, under 250 words) explaining: what the project does, how to open and use it, exactly what I tested (in my own words, never claiming untested checks), and its explicit limits (built with AI, uses made-up Green data only, not cleared for real work data without IT review). Test the handoff note by watching someone else (or using a second device) follow it without extra hints."
         }
       ]
     }

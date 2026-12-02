@@ -65,7 +65,7 @@ Ask every participant to pick **one recurring, tedious task using only Green (pu
 > 2. **Existing Vendor Enablement Check:** Do our current enterprise agreements with `[Microsoft / AWS / Google / OpenAI / Anthropic]` already include no-cost or credit-backed customer-success workshops (for example, Microsoft ESI, FastTrack, or Copilot Adoption sessions; AWS Solutions-Focused Immersion Days; Google Cloud Customer Engineer workshops; or OpenAI/Anthropic Customer Success onboarding) that we could tailor around three sanitized `[Department Name]` workflows?
 >
 > **Three Proposed Sanitized (Green-Data) Scenarios:**
-> - `[Scenario 1: e.g., Rewriting already-public resident notices into plain English]`
+> - `[Scenario 1: e.g., Rewriting already-public resident notices into plain language]`
 > - `[Scenario 2: e.g., Summarizing published policy handbooks into a staff quick-reference FAQ]`
 > - `[Scenario 3: e.g., Drafting first-pass onboarding checklists from existing non-sensitive SOPs]`
 >

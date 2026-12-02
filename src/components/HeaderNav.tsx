@@ -92,7 +92,7 @@ export function HeaderNav({
               Getting Started with AI at Work
             </span>
             <span className="hidden whitespace-nowrap text-[11px] text-[var(--ink-muted)] xl:block">
-              Plain-English Playbook · No Login
+              Plain-Language Playbook · No Login
             </span>
           </div>
         </Link>

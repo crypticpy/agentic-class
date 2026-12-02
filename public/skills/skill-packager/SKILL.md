@@ -11,7 +11,7 @@ metadata:
 # Skill Packager (Turn a Winning Workflow into a Reusable SKILL.md)
 
 ## Objective
-Capture what actually worked during your project (your best questions, formatting rules, and error checks) and package it into a portable, plain-English `SKILL.md` file following the open `agentskills.io` standard.
+Capture what actually worked during your project (your best questions, formatting rules, and error checks) and package it into a portable, plain-language `SKILL.md` file following the open `agentskills.io` standard.
 
 ## Step 1: Review What Worked
 Ask the user to paste (or review from the current conversation):
@@ -31,12 +31,12 @@ metadata:
   author: your-team-name
   version: "1.0"
   category: process
-  plain_title: Friendly Plain-English Title
+  plain_title: Friendly Plain-Language Title
 ---
 ```
 
 Include these 4 clean sections inside the Markdown body:
-1. **Objective:** 1–2 plain-English sentences on the outcome.
+1. **Objective:** 1–2 plain-language sentences on the outcome.
 2. **Inputs Needed First:** 3–5 bullet questions to ask before drafting.
 3. **Step-by-Step Checklist:** Numbered instructions using active verbs.
 4. **Quality & Safety Checks:** Specific verification checks before finishing (no invented numbers, no Red/PII data).

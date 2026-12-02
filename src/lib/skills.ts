@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { assetUrl } from "./assetUrl";
 import type { SkillAsset } from "./types";
 
 const SKILL_ORDER = [
@@ -72,7 +73,7 @@ export function loadAllSkills(): SkillAsset[] {
       frontmatter.category === "deliverable" ? "deliverable" : "process";
 
     const copyPromptText = [
-      "Follow the instructions below carefully. Keep your response clear, practical, and in plain English.",
+      "Follow the instructions below carefully. Keep your response clear, practical, and in plain language.",
       "",
       body,
       "",
@@ -89,7 +90,7 @@ export function loadAllSkills(): SkillAsset[] {
       category,
       author: frontmatter.author || "getting-started-ai-portal",
       version: frontmatter.version || "1.0",
-      downloadUrl: `/skills/${slug}/SKILL.md`,
+      downloadUrl: assetUrl(`/skills/${slug}/SKILL.md`),
       copyPromptText,
       bodyMarkdown: body,
       rawMarkdown,

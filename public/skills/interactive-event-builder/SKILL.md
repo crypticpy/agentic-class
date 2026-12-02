@@ -37,7 +37,7 @@ Generate one clean, self-contained HTML file featuring:
 ## Step 3: Companion Email / Teams Blurb & Alt Text
 Provide:
 - A 5-line copy-paste Teams/email announcement with the real RSVP link placeholder
-- A 2-sentence plain-English alt-text description for accessibility
+- A 2-sentence plain-language alt-text description for accessibility
 
 ## Step 4: Manual Verification Checklist
 - [ ] Verify the date and day of the week on a real calendar

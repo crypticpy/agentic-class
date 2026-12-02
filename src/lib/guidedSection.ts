@@ -69,7 +69,7 @@ export interface SectionScreen {
   };
   coachGoal: string;
   coachFocus: string;
-  /** Plain-English framework/rules from this screen injected into the Coach prompt so a fresh AI chat has full context. */
+  /** Plain-Language framework/rules from this screen injected into the Coach prompt so a fresh AI chat has full context. */
   coachContext: string;
   /** The verification habit for this screen. */
   check: { title: string; steps: string[] };

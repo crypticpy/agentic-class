@@ -26,7 +26,7 @@
 
 Copy one row per shared Lane 2 (embedded vendor AI toggle) or Lane 3 (custom bot, shared app, or connected workflow) tool.
 
-| 1. Registry ID & Tool Name | 2. Plain-English Purpose & Reuse Tag | 3. Governance Lane & Autonomy Tier | 4. Primary Owner & Backup Owner | 5. Data Tier & Exact Source Location | 6. Underlying Platform, Model & Connectors | 7. Last Verified & Next Review Date | 8. Kill-Switch Owner & Annual Sunset Date | 9. Current Lifecycle Status |
+| 1. Registry ID & Tool Name | 2. Plain-Language Purpose & Reuse Tag | 3. Governance Lane & Autonomy Tier | 4. Primary Owner & Backup Owner | 5. Data Tier & Exact Source Location | 6. Underlying Platform, Model & Connectors | 7. Last Verified & Next Review Date | 8. Kill-Switch Owner & Annual Sunset Date | 9. Current Lifecycle Status |
 |---|---|---|---|---|---|---|---|---|
 | `[e.g., FIN-04: City Procurement & Travel Helper]` | `[1 sentence on job helped + reuse tags: Policy FAQ, Drafting]` | `[Lane 2 / 3; Tier 1 / 2 / 3]` | `Primary: [Name, Title, Email]` / `Backup: [Name, Title, Email]` | `[Green / Yellow; exact SharePoint library or folder URL]` | `[Platform e.g., Copilot Studio; Model version; App Keycards]` | `Verified: [YYYY-MM-DD]` / `Next: [YYYY-MM-DD]` | `Switch: [IT Admin Name]` / `Sunset: [YYYY-MM-DD]` | `[Active (Verified) / Needs Smoke Test / Paused (30-Day Orphan Hold) / Merged / Archived]` |
 | `[DEPT-01: Tool Name]` | `[Purpose + Reuse Tag]` | `[Lane __ / Tier __]` | `Primary: [Name]` / `Backup: [Name]` | `[Data Tier + Source URL]` | `[Platform / Model / Connectors]` | `Verified: [YYYY-MM-DD]` / `Next: [YYYY-MM-DD]` | `Switch: [Name]` / `Sunset: [YYYY-MM-DD]` | `[Status]` |

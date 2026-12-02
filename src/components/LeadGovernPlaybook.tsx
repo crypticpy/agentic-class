@@ -40,6 +40,7 @@ import {
 } from "@data/lead-and-govern";
 import type { SkillAsset } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
+import { assetUrl } from "@/lib/assetUrl";
 
 interface LeadGovernPlaybookProps {
   activeModuleId: string | null;
@@ -162,7 +163,7 @@ export function LeadGovernPlaybook({
           {activeModule.image && (
             <figure className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
               <Image
-                src={activeModule.image.src}
+                src={assetUrl(activeModule.image.src)}
                 alt={activeModule.image.alt}
                 width={1376}
                 height={768}
@@ -244,7 +245,7 @@ export function LeadGovernPlaybook({
           title="Tough questions leadership, IT, and staff will ask"
         >
           <p className="mb-3 text-sm text-[var(--ink-secondary)]">
-            Use these plain-English talking points in staff meetings, budget
+            Use these plain-language talking points in staff meetings, budget
             reviews, or IT intake conversations.
           </p>
           <div className="space-y-2.5">
@@ -310,7 +311,7 @@ export function LeadGovernPlaybook({
                 </button>
               )}
               <a
-                href={activeTemplate.downloadMdUrl}
+                href={assetUrl(activeTemplate.downloadMdUrl)}
                 download={`${activeTemplate.slug}.md`}
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
               >
@@ -342,7 +343,7 @@ export function LeadGovernPlaybook({
               )}
               {pairedSkill && (
                 <a
-                  href={`/skills/${pairedSkill.slug}/${pairedSkill.slug}.zip`}
+                  href={assetUrl(`/skills/${pairedSkill.slug}/${pairedSkill.slug}.zip`)}
                   download={`${pairedSkill.slug}.zip`}
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 >
@@ -567,7 +568,7 @@ export function LeadGovernPlaybook({
         </div>
         <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">
           <Image
-            src="/images/guide-leading-governance.webp"
+            src={assetUrl("/images/guide-leading-governance.webp")}
             alt="Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
             width={1376}
             height={768}
@@ -741,7 +742,7 @@ export function LeadGovernPlaybook({
               {LEAD_GOVERN_TEMPLATE_TOTAL})
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Every template is available as a plain-English Markdown document
+              Every template is available as a plain-language Markdown document
               you can edit right away, plus an interactive{" "}
               <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-xs">
                 SKILL.md
@@ -882,7 +883,7 @@ function TemplateCard({
             </button>
           )}
           <a
-            href={tpl.downloadMdUrl}
+            href={assetUrl(tpl.downloadMdUrl)}
             download={`${tpl.slug}.md`}
             className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
           >
@@ -911,7 +912,7 @@ function TemplateCard({
           )}
           {skill && (
             <a
-              href={`/skills/${skill.slug}/${skill.slug}.zip`}
+              href={assetUrl(`/skills/${skill.slug}/${skill.slug}.zip`)}
               download={`${skill.slug}.zip`}
               className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
             >

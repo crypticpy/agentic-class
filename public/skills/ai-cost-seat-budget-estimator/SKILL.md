@@ -11,7 +11,7 @@ metadata:
 # AI Seat-Tier & Pilot Budget Estimator
 
 ## Objective
-Produce a plain-English, CFO-ready AI pilot and Year 1 budget worksheet that eliminates license waste ("shelfware") and prevents surprise token or credit overages while funding practical staff enablement.
+Produce a plain-language, CFO-ready AI pilot and Year 1 budget worksheet that eliminates license waste ("shelfware") and prevents surprise token or credit overages while funding practical staff enablement.
 
 ## Privacy & Budgeting Guardrails
 1. **Non-Confidential Inputs Only:** Remind the user to use only general headcount ranges, role categories, and non-confidential budget estimates. Never paste employee names, payroll records, or sealed vendor bids into this chat.

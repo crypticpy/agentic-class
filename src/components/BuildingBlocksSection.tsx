@@ -15,6 +15,7 @@ import {
   TRUST_LADDER,
 } from "@data/portal-content";
 import { ConnectorMatrix } from "./ConnectorMatrix";
+import { assetUrl } from "@/lib/assetUrl";
 
 interface BuildingBlocksSectionProps {
   onOpenTranslator: (term?: string) => void;
@@ -67,7 +68,7 @@ export function BuildingBlocksSection({
         <figure className="mt-7 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 shadow-sm">
           <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
             <Image
-              src="/images/building-blocks-visual.webp"
+              src={assetUrl("/images/building-blocks-visual.webp")}
               alt="Warm editorial illustration of a wooden clipboard checklist, brass app keycard, modular plug connector, and desk organizer tray reviewed by human hands."
               fill
               className="object-cover"
@@ -111,7 +112,7 @@ export function BuildingBlocksSection({
             <thead>
               <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/75 text-xs uppercase tracking-wide text-[var(--ink-secondary)]">
                 <th className="px-5 py-3.5 font-semibold">Building Block</th>
-                <th className="px-5 py-3.5 font-semibold">Plain English</th>
+                <th className="px-5 py-3.5 font-semibold">Plain Language</th>
                 <th className="px-5 py-3.5 font-semibold">What It Does</th>
                 <th className="px-5 py-3.5 font-semibold">Best Used When</th>
                 <th className="px-5 py-3.5 font-semibold">Trust Level</th>

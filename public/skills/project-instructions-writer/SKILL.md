@@ -1,6 +1,6 @@
 ---
 name: project-instructions-writer
-description: Use this skill when the user is starting a project in an agent tool that works in a folder on their computer, such as Claude Code, Codex or Antigravity, and needs the short instructions file the tool reads at the start of every session. Interviews the user and writes a one-page AGENTS.md or CLAUDE.md in plain English.
+description: Use this skill when the user is starting a project in an agent tool that works in a folder on their computer, such as Claude Code, Codex or Antigravity, and needs the short instructions file the tool reads at the start of every session. Interviews the user and writes a one-page AGENTS.md or CLAUDE.md in plain language.
 metadata:
   author: getting-started-ai-portal
   version: "1.0"
@@ -14,7 +14,7 @@ metadata:
 Write the one-page file that an agent tool reads before it does anything in a project folder, so the user never has to explain the project twice.
 
 ## Operating Rules
-1. **Plain English, under one page.** Aim for 150 to 300 words. Long files are followed less reliably.
+1. **Plain Language, under one page.** Aim for 150 to 300 words. Long files are followed less reliably.
 2. **Use the user's own words.** Do not add goals, tools or rules they did not give you.
 3. **Rules must be specific.** "Be careful with data" is not a rule. "Never change any file in the data folder" is.
 4. **Do not write any other file.** This skill produces the instructions file only.

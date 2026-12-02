@@ -1,6 +1,6 @@
 ---
 name: ai-tool-maintenance-registry
-description: Use this skill to build a plain-English Day-2 AI maintenance plan, a 9-field Team-to-Enterprise AI Tool Registry, a 30-Day Orphaned Tool handoff rule, and a 15-minute Quarterly Known-Answer Smoke Test scorecard for live shared AI assistants and workflows.
+description: Use this skill to build a plain-language Day-2 AI maintenance plan, a 9-field Team-to-Enterprise AI Tool Registry, a 30-Day Orphaned Tool handoff rule, and a 15-minute Quarterly Known-Answer Smoke Test scorecard for live shared AI assistants and workflows.
 metadata:
   author: getting-started-ai-portal
   version: "1.0"

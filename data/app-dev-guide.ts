@@ -112,7 +112,7 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
       "You are building your first small prototype and want to focus on the idea, screens, and user flow without learning a developer platform first.",
     pros: [
       "Zero new builder accounts or software installs. Gemini Canvas builds a clickable app right inside its main panel, Claude Artifacts previews it beside the chat, and ChatGPT writing blocks do the same.",
-      "Fastest way to turn a plain-English plan into something clickable you can test and show your supervisor.",
+      "Fastest way to turn a plain-language plan into something clickable you can test and show your supervisor.",
       "Great starting point before deciding whether you even want to explore multi-file coding tools later.",
     ],
     tradeoffs: [
@@ -279,7 +279,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         label: "1-page goals & boundaries",
         owner: "You + AI",
         plainEnglish:
-          "Your plain-English anchor: who uses the sign-out app, the 3 screens in the first version, and what you are leaving out for now.",
+          "Your plain-language anchor: who uses the sign-out app, the 3 screens in the first version, and what you are leaving out for now.",
         previewSnippet:
           "# Team Equipment Sign-Out (v1)\nGoal: Let staff check out shared gear in 15 seconds.\nIn scope: Equipment List, Sign-Out Form, Mark Returned.\nOut of scope: Email reminders, user logins (v2).",
       },
@@ -349,7 +349,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whatHappens:
           "Start in Gemini Canvas, Claude Artifacts, or ChatGPT (or in Replit or Lovable if you are exploring on your own), let AI build the list screen, and open the live preview.",
         promptExample:
-          "Build the simplest working list view with 3 made-up equipment items, then explain each main part (or each file, if there are several) in 1 plain-English sentence.",
+          "Build the simplest working list view with 3 made-up equipment items, then explain each main part (or each file, if there are several) in 1 plain-language sentence.",
         safetyNote: "Never let an AI assistant work across your whole Desktop or Documents folder. Give it one project folder.",
       },
       {
@@ -380,7 +380,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whyThisStepMatters:
           "A quick Polish pass from a front-desk user's perspective catches confusing labels and missing return dates, while a separate Safety Check confirms no passwords or real records appear before anyone else sees it.",
         whatHappens:
-          "Run a plain-English Polish and Safety Check (no passwords or keys exposed, made-up sample data only, clear buttons for busy front-desk staff). Use it as a clickable blueprint for leadership or your IT team, or explore a personal practice link on your own.",
+          "Run a plain-language Polish and Safety Check (no passwords or keys exposed, made-up sample data only, clear buttons for busy front-desk staff). Use it as a clickable blueprint for leadership or your IT team, or explore a personal practice link on your own.",
         promptExample:
           "Review our app from two perspectives: (1) a busy front-desk clerk pointing out 3 rough edges we can polish, and (2) a security-minded IT reviewer confirming no passwords or real personal details appear anywhere before I share a preview.",
         safetyNote: "Never assume your IT team can host a personal prototype as-is. Use it as a clickable blueprint to agree on requirements first.",
@@ -392,7 +392,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       "The Scene: At Cedar Hollow Parks & Recreation, our shared equipment checkout sheet keeps getting overwritten. I want a calm 3-screen Team Equipment Sign-Out tracker so front-desk staff can sign gear out in 15 seconds.",
       "",
       "Rules:",
-      "1. Explain any technical term in plain English the first time you use it (for example: Git = Save Point, GitHub = Cloud Vault, localhost = Private Preview), and never ask me to type a command without saying what it does.",
+      "1. Explain any technical term in plain language the first time you use it (for example: Git = Save Point, GitHub = Cloud Vault, localhost = Private Preview), and never ask me to type a command without saying what it does.",
       "2. Use ONLY made-up sample equipment and borrower names (Green data).",
       "3. Follow our rhythm: Set the scene -> Brainstorm -> Plan -> Build -> Polish, pausing for my approval at each milestone.",
       "",
@@ -493,7 +493,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whatHappens:
           "Generate the card grid and category filter buttons inside Gemini Canvas, Claude Artifacts, ChatGPT, or your practice workspace and open the live preview.",
         promptExample:
-          "Create the starter Idea Board using 6 sample ideas and category filter buttons. Explain what each main part (or file) does in plain English before we add upvoting.",
+          "Create the starter Idea Board using 6 sample ideas and category filter buttons. Explain what each main part (or file) does in plain language before we add upvoting.",
         safetyNote: "Confirm the board looks clean on both desktop and phone widths.",
       },
       {
@@ -536,7 +536,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       "The Scene: At Cedar Hollow Parks & Recreation, great workshop ideas get lost in Teams chat. I want a friendly Lunch-and-Learn Idea Board where staff browse topics, upvote favorites, and pitch a new 20-minute idea.",
       "",
       "Rules:",
-      "1. Explain any technical term in plain English the first time you use it (Git = Save Point, Virtual Environment = Separate Toolbox, Sandbox = Safe Practice Space), and never ask me to type a command without saying what it does.",
+      "1. Explain any technical term in plain language the first time you use it (Git = Save Point, Virtual Environment = Separate Toolbox, Sandbox = Safe Practice Space), and never ask me to type a command without saying what it does.",
       "2. Keep version 1 simple, warm, and Green-data only (sample workshop topics, no real personal emails or logins yet).",
       "3. Follow our rhythm: Set the scene -> Brainstorm -> Plan -> Build -> Polish, pausing for my approval at each milestone.",
       "",

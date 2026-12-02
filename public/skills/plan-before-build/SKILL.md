@@ -24,7 +24,7 @@ Read any attached notes, source files, or folder instructions file (`AGENTS.md` 
 - Anything missing, ambiguous, or contradictory that could cause rework
 
 ## Step 2: Propose a Lean Numbered Build Plan (Contractor-Quote Review)
-Write a short, plain-English plan (4 to 8 numbered steps) where every step names what it will do and how the user can check it, then state plainly:
+Write a short, plain-language plan (4 to 8 numbered steps) where every step names what it will do and how the user can check it, then state plainly:
 1. **Anything in the plan the user did not explicitly ask for** (extras or assumptions)
 2. **Any step that creates, changes, or deletes an existing file** (and confirm original source files remain untouched)
 3. **What you are intentionally leaving out** to keep v1 simple

@@ -38,6 +38,7 @@ import {
 } from "@data/lead-and-govern";
 import type { SkillAsset } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
+import { assetUrl } from "@/lib/assetUrl";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { LeadGovernPlaybook } from "./LeadGovernPlaybook";
 import { SiteFrame, type BreadcrumbItem } from "./SiteFrame";
@@ -119,7 +120,7 @@ interface FieldGuideClientProps {
 /**
  * Two-tab /field-guide workspace:
  * 1. Lead & Govern Playbook (default): 10 self-contained leadership & governance modules + 10 templates.
- * 2. AI Concepts Field Guide: 15 plain-English mental models for modern AI systems.
+ * 2. AI Concepts Field Guide: 15 plain-language mental models for modern AI systems.
  */
 export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
   const { state, hydrated, toggleAppStep } = useLearningProgress();
@@ -366,7 +367,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
               <div className="grid items-center gap-6 md:grid-cols-12">
                 <div className="md:col-span-7">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                    Plain-English Reference · {GUIDE_ENTRY_TOTAL} Concept Briefings
+                    Plain-Language Reference · {GUIDE_ENTRY_TOTAL} Concept Briefings
                   </p>
                   <h1 className="mt-1 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
                     AI Concepts Field Guide
@@ -374,7 +375,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                   <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
                     Curious what people mean by agents, context, connectors,
                     sub-agents, orchestration, or fleets? Read any 5-minute
-                    briefing in plain English, with zero coding steps and a
+                    briefing in plain language, with zero coding steps and a
                     Teach-Me prompt at the bottom.
                   </p>
                   <button
@@ -387,7 +388,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                 </div>
                 <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">
                   <Image
-                    src="/images/guide-hero.webp"
+                    src={assetUrl("/images/guide-hero.webp")}
                     alt="Warm editorial overview illustration of the AI Concepts Field Guide."
                     width={1376}
                     height={768}
@@ -401,7 +402,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                   Looking for team rollout, costs, or IT governance?
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  This tab focuses on plain-English AI concepts and how AI tools
+                  This tab focuses on plain-language AI concepts and how AI tools
                   work. For adoption culture, risk matrices, budgets, and IT
                   templates, switch back to the{" "}
                   <button
@@ -521,7 +522,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                 {conceptEntry.image && (
                   <figure className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <Image
-                      src={conceptEntry.image.src}
+                      src={assetUrl(conceptEntry.image.src)}
                       alt={conceptEntry.image.alt}
                       width={1376}
                       height={768}

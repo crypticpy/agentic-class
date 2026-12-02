@@ -92,7 +92,7 @@ export function BuzzwordDrawer({
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#1f2421]/45 p-4 backdrop-blur-[2px] sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label="Plain-English Buzzword Translator"
+      aria-label="Plain-Language Buzzword Translator"
       onClick={onClose}
     >
       <div
@@ -108,7 +108,7 @@ export function BuzzwordDrawer({
                 Buzzword Translator
               </h2>
               <p className="text-xs text-[var(--ink-muted)]">
-                Plain-English meanings for modern AI, data &amp; app terms
+                Plain-Language meanings for modern AI, data &amp; app terms
               </p>
             </div>
           </div>

@@ -1,6 +1,6 @@
 ---
 name: design-story-critic
-description: Use this skill when reviewing a presentation outline, flyer brief, dashboard layout, or training handout for visual hierarchy, clarity, and narrative flow. Applies plain-English design and storytelling principles (one idea per view, scannability, contrast, and clutter removal).
+description: Use this skill when reviewing a presentation outline, flyer brief, dashboard layout, or training handout for visual hierarchy, clarity, and narrative flow. Applies plain-language design and storytelling principles (one idea per view, scannability, contrast, and clutter removal).
 metadata:
   author: getting-started-ai-portal
   version: "1.0"
@@ -25,5 +25,5 @@ Make the user's visual deliverable (slide deck, flyer, dashboard, or 1-pager) ea
 1. **5-Second Glance Verdict:** What a distracted reader currently notices first (and whether that matches the goal).
 2. **Top 5 Clarity & Hierarchy Fixes:** Ranked by impact, with exact before → after wording or layout adjustments.
 3. **Cut List:** Specific words, redundant stats, or visual elements to remove immediately.
-4. **Tightened Headline & Call-to-Action Options:** 3 sharper, plain-English headline alternatives.
+4. **Tightened Headline & Call-to-Action Options:** 3 sharper, plain-language headline alternatives.
 5. **Accessibility Quick Check:** Short checklist tailored to this deliverable format.

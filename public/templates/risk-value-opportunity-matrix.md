@@ -56,7 +56,7 @@ Check every box honestly. **All 5 must be YES** to qualify as **LOW RISK**. If *
 
 | Quadrant | Coordinates | Action Rule | Typical Examples |
 | --- | --- | --- | --- |
-| **Q1: The Sweet Spot** | **Low Risk / High Value** | **START HERE** (Approve for 30-day department pilot in approved tool + human review) | Plain-English rewrites of public notices; summarizing public meeting packets with citation checks; first-draft SOPs from non-sensitive manuals; internal FAQ over published handbooks. |
+| **Q1: The Sweet Spot** | **Low Risk / High Value** | **START HERE** (Approve for 30-day department pilot in approved tool + human review) | Plain-Language rewrites of public notices; summarizing public meeting packets with citation checks; first-draft SOPs from non-sensitive manuals; internal FAQ over published handbooks. |
 | **Q2: Sandbox Practice** | **Low Risk / Low Value** | **QUICK PRACTICE ONLY** (Good for 15-min workshop exercises; do not fund as a project) | Newsletter title ideas; one-off slide outline; practicing formulas on synthetic spreadsheets. |
 | **Q3: Formal Governance Zone** | **High Risk / High Value** | **IT-LED ONLY** (Submit formal intake to IT BRM, Legal, Security & Procurement) | Permit/grant pre-screening with applicant records; public advice chatbots; restricted case-file search; utility predictive analytics (must stay isolated from live OT/SCADA). |
 | **Q4: Hard Stop** | **High Risk / Low Value** *(or Unacceptable Impact)* | **DO NOT DO** (Document and park immediately) | Automated hiring/discipline scoring; automated benefit/utility cutoffs or fines; pasting PII into free consumer tools; connecting unvetted AI to live OT/SCADA or payments. |
@@ -71,7 +71,7 @@ Check every box honestly. **All 5 must be YES** to qualify as **LOW RISK**. If *
 | --- | --- |
 | **Approved Enterprise Tool & Data Tier** | `[Tool Name]` / `[Green Only or IT-Cleared Yellow]` |
 | **Named Human Reviewer (Quality Owner)** | `[Single Named Person responsible for checking outputs]` |
-| **Mandatory Verification Checklist** | 1. `[e.g., Check all dates, dollar figures, and policy citations against source doc]`<br>2. `[e.g., Confirm plain-English tone and zero invented details]`<br>3. `[e.g., Apply agency disclosure note if external-facing]` |
+| **Mandatory Verification Checklist** | 1. `[e.g., Check all dates, dollar figures, and policy citations against source doc]`<br>2. `[e.g., Confirm plain-language tone and zero invented details]`<br>3. `[e.g., Apply agency disclosure note if external-facing]` |
 | **Baseline Metric (Before AI)** | `[e.g., Drafting & formatting notice took 4 business days / 3 hours staff time]` |
 | **Healthy 30-Day Success Metric (No Prompt Quotas!)** | `[e.g., Cut turnaround to 1 day with <= 5% rework rate and zero data incidents]` |
 | **Capacity vs. Cash Separation Note** | **Capacity Reclaimed:** `[How saved hours will be reinvested: verification, backlog relief, resident service]`<br>**Direct Cash Savings (Only if an actual invoice/overtime line drops):** `[None expected / or specific vendor/overtime line]` |

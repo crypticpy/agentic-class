@@ -19,7 +19,7 @@
 
 ---
 
-## 2. Our Three Plain-English Ground Rules
+## 2. Our Three Plain-Language Ground Rules
 
 1. **A human owns every published word and decision ("No Robot Shield").** AI drafts and summarizes; a named staff member verifies facts, policy citations, and accessibility before anything leaves the building.
 2. **Approved work tools only for non-public work.** Never paste resident, customer, HR, financial, health, or restricted operational records into personal or unapproved AI accounts.
@@ -46,7 +46,7 @@ Under the U.S. Department of Justice ADA Title II web accessibility rule, state 
 
 **Run this 5-point check on every AI-assisted public flyer, slide deck, PDF, or web helper:**
 - [ ] **Live, selectable text:** Do NOT publish a flat PNG or JPG poster where AI baked text into an image; provide real selectable text or an accessible HTML/tagged PDF version.
-- [ ] **Alt text present:** Every informative image, chart, or icon has plain-English alternative text (decorative images marked decorative).
+- [ ] **Alt text present:** Every informative image, chart, or icon has plain-language alternative text (decorative images marked decorative).
 - [ ] **Color contrast passes:** Normal text meets at least **4.5:1** contrast (and large text meets **3:1**).
 - [ ] **Real headings and reading order:** Word, Docs, or PDF exports use proper `H1`/`H2` heading styles, table headers, and logical screen-reader reading order.
 - [ ] **Built-in Accessibility Checker run:** Zero unresolved errors in Microsoft Word, Adobe Acrobat, or your web CMS checker (see Section508.gov PDF guide for remediation steps).

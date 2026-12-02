@@ -71,7 +71,7 @@
       "upgradeToCowork": [
         "Drop the full Context Packet (Project Folder) and mini-app-spec SKILL.md into Copilot Cowork, Claude Cowork, or a personal coding tool.",
         "Run the Plan-Before-Build gate so the agent confirms screens, data storage, and security before generating code.",
-        "Ask the agent to generate the interactive prototype, made-up sample rows, and a plain-English user guide, then use it as a clickable blueprint when talking with your IT team."
+        "Ask the agent to generate the interactive prototype, made-up sample rows, and a plain-language user guide, then use it as a clickable blueprint when talking with your IT team."
       ],
       "walkthroughSteps": [
         {
@@ -98,7 +98,7 @@
         },
         {
           "stepNumber": 2,
-          "title": "Turn your rows into a plain-English app plan",
+          "title": "Turn your rows into a plain-language app plan",
           "whatThisMeans": "If you open an app tool cold and type 'make me a tracker', it guesses wildly and adds logins or extra tabs you never asked for. Running the Mini-App Spec prompt first gives you a clear 1-page blueprint to hand the tool.",
           "howToDoIt": [
             {
@@ -145,7 +145,7 @@
           "showWorkedExample": true,
           "showCompanionSkills": true,
           "copyPromptLabel": "Copyable Prototype Verification Prompt",
-          "copyPrompt": "Review our prototype before I show a teammate: (1) list any place where real or personal data could accidentally appear, (2) suggest 3 quick hand tests (a normal entry, a blank/awkward entry, and a page refresh), and (3) write a 4-line plain-English summary I can share with my supervisor."
+          "copyPrompt": "Review our prototype before I show a teammate: (1) list any place where real or personal data could accidentally appear, (2) suggest 3 quick hand tests (a normal entry, a blank/awkward entry, and a page refresh), and (3) write a 4-line plain-language summary I can share with my supervisor."
         },
         {
           "stepNumber": 4,
@@ -224,7 +224,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how five short rules turn a vague 'build me an app' request into a safe 3-screen prototype.",
-        "starterPrompt": "Act as a practical internal-tools advisor helping me turn this messy shared tracking spreadsheet into a clean 1-page App Spec and clickable 3-screen prototype using made-up sample data only. First, inspect my sample columns and ask me 3 quick scoping questions about who enters items, who updates status, and where the final tool will live (such as Microsoft Lists, Power Apps, or a chat preview). Next, propose a plain-English executable plan locking our Version 1 boundary (3 core actions In Scope, everything else Out of Scope), clean data-table fields with validation rules, and max 3 screens (List View, Add/Edit Form, and Action View), and STOP for my approval. Once I say Approved, deliver the 1-page spec, a paste-ready build prompt (or single-file HTML prototype with sample rows only, zero logins, and clear local-only storage notice), and a 5-item Security and Privacy checklist. Before showing me the final output, self-check that zero extra screens or logins crept in, every required field has a clear validation rule, and zero real personal details (names, emails, IDs) or passwords appear anywhere.",
+        "starterPrompt": "Act as a practical internal-tools advisor helping me turn this messy shared tracking spreadsheet into a clean 1-page App Spec and clickable 3-screen prototype using made-up sample data only. First, inspect my sample columns and ask me 3 quick scoping questions about who enters items, who updates status, and where the final tool will live (such as Microsoft Lists, Power Apps, or a chat preview). Next, propose a plain-language executable plan locking our Version 1 boundary (3 core actions In Scope, everything else Out of Scope), clean data-table fields with validation rules, and max 3 screens (List View, Add/Edit Form, and Action View), and STOP for my approval. Once I say Approved, deliver the 1-page spec, a paste-ready build prompt (or single-file HTML prototype with sample rows only, zero logins, and clear local-only storage notice), and a 5-item Security and Privacy checklist. Before showing me the final output, self-check that zero extra screens or logins crept in, every required field has a clear validation rule, and zero real personal details (names, emails, IDs) or passwords appear anywhere.",
         "highlights": [
           {
             "id": "internal-tools-advisor",
@@ -247,7 +247,7 @@
           {
             "id": "v1-spec-executable-plan",
             "label": "Lock 3-screen v1 plan + STOP gate",
-            "exactText": "Next, propose a plain-English executable plan locking our Version 1 boundary (3 core actions In Scope, everything else Out of Scope), clean data-table fields with validation rules, and max 3 screens (List View, Add/Edit Form, and Action View), and STOP for my approval.",
+            "exactText": "Next, propose a plain-language executable plan locking our Version 1 boundary (3 core actions In Scope, everything else Out of Scope), clean data-table fields with validation rules, and max 3 screens (List View, Add/Edit Form, and Action View), and STOP for my approval.",
             "tone": "terracotta",
             "whyItIsHere": "Locks down scope creep with an explicit Out-of-Scope list and structured field types before a single screen is built.",
             "ifYouSkipIt": "AI invents notifications, user profiles, and admin analytics tabs you never asked for.",
@@ -793,7 +793,7 @@
       },
       "scaleUp": {
         "adaptPromptSwaps": [
-          "Creating a customer-facing FAQ instead of staff training? Keep the strict source-citation rule and swap the 3 formats for '1-page plain-English FAQ + 3-bullet call-script summary.'",
+          "Creating a customer-facing FAQ instead of staff training? Keep the strict source-citation rule and swap the 3 formats for '1-page plain-language FAQ + 3-bullet call-script summary.'",
           "Building a 15-minute refresher for experienced staff? Drop the basic steps and ask for '5 tricky edge-case scenarios with cited policy explanations.'"
         ],
         "authorYourOwnSkill": "If you regularly train staff on updated SOPs, save your department's exact job-aid header, policy-owner sign-off block, and slide format into a custom training SKILL.md.",
@@ -921,7 +921,7 @@
           "showWorkedExample": true,
           "showCompanionSkills": true,
           "copyPromptLabel": "Copyable Pre-Print Flyer Check & Alt-Text Prompt",
-          "copyPrompt": "Run a final pre-print check on our event flyer copy: (1) verify whether the calendar date and day of week match, (2) check that a busy reader can find the What, When, Where, and single CTA in 3 seconds, and (3) write 2 sentences of plain-English alt text for email or intranet posting."
+          "copyPrompt": "Run a final pre-print check on our event flyer copy: (1) verify whether the calendar date and day of week match, (2) check that a busy reader can find the What, When, Where, and single CTA in 3 seconds, and (3) write 2 sentences of plain-language alt text for email or intranet posting."
         },
         {
           "stepNumber": 4,
@@ -1260,7 +1260,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how one prompt audits survey privacy rules first, then builds both a 5-slide outline and a clickable webpage.",
-        "starterPrompt": "Act as a careful survey research and visual storytelling advisor helping me turn raw survey responses into both a 5-slide leadership outline and a shareable single-file HTML results page. First, audit the file for duplicate IDs, blanks, extreme numeric outliers, and tiny subgroups under 5 people (rolling up any lone small group with a related larger group so nobody can subtract totals to back-calculate individuals), and ask me 2 quick questions about what leadership decisions this survey informs. Next, propose a plain-English executable plan covering the clean metrics (showing both median and mean plus exact sample size n), the 5-slide story arc, and the interactive webpage filters, and STOP for my approval. Once I say Approved, build the 5-slide outline and the single-file HTML explainer page with clickable theme tabs and a Data Notes and Privacy footer. Before showing me the final output, self-check that zero subgroups under 5 appear anywhere, every chart carries its exact n label, and open-ended theme counts state their exact unique denominator clearly without forcing multi-label themes to sum to 100%.",
+        "starterPrompt": "Act as a careful survey research and visual storytelling advisor helping me turn raw survey responses into both a 5-slide leadership outline and a shareable single-file HTML results page. First, audit the file for duplicate IDs, blanks, extreme numeric outliers, and tiny subgroups under 5 people (rolling up any lone small group with a related larger group so nobody can subtract totals to back-calculate individuals), and ask me 2 quick questions about what leadership decisions this survey informs. Next, propose a plain-language executable plan covering the clean metrics (showing both median and mean plus exact sample size n), the 5-slide story arc, and the interactive webpage filters, and STOP for my approval. Once I say Approved, build the 5-slide outline and the single-file HTML explainer page with clickable theme tabs and a Data Notes and Privacy footer. Before showing me the final output, self-check that zero subgroups under 5 appear anywhere, every chart carries its exact n label, and open-ended theme counts state their exact unique denominator clearly without forcing multi-label themes to sum to 100%.",
         "highlights": [
           {
             "id": "survey-story-role",
@@ -1283,11 +1283,11 @@
           {
             "id": "executable-plan-stop",
             "label": "Executable plan + STOP gate",
-            "exactText": "Next, propose a plain-English executable plan covering the clean metrics (showing both median and mean plus exact sample size n), the 5-slide story arc, and the interactive webpage filters, and STOP for my approval.",
+            "exactText": "Next, propose a plain-language executable plan covering the clean metrics (showing both median and mean plus exact sample size n), the 5-slide story arc, and the interactive webpage filters, and STOP for my approval.",
             "tone": "terracotta",
             "whyItIsHere": "Locks in every clean number, privacy roll-up, and webpage filter before AI writes 300 lines of HTML and 5 slides.",
             "ifYouSkipIt": "One wrong privacy grouping or outlier choice has to be stripped out of both the deck and the webpage code.",
-            "reuseAnywhere": "Approve the clean numbers and filter buckets in a plain-English plan before generating any interactive HTML dashboard."
+            "reuseAnywhere": "Approve the clean numbers and filter buckets in a plain-language plan before generating any interactive HTML dashboard."
           },
           {
             "id": "chained-deck-and-html",
@@ -1998,7 +1998,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how pinning one reference date and adding a self-check loop turns messy status notes into a clean tracker and Friday rollup.",
-        "starterPrompt": "Act as an experienced operations advisor helping me turn a messy project log into a clean team tracker and a 5-minute Friday leadership rollup (Reference Date: [Today's Date, e.g., Friday, 2026-12-04]). First, inspect the log for project-tracking blind spots (messy status text, missing single owners, stale updates over 14 days, or past-due milestones still marked On Track) and ask me 3 quick questions about what decisions leadership needs each week. Next, propose a plain-English executable plan covering both our tracker setup and weekly rollup, and STOP for my approval. Once I say Approved, build the 8-column tracker layout with exact Excel Data Validation and conditional-formatting formulas (or Microsoft Lists column types) plus the exception-first Friday rollup. Before showing me the final output, self-check that status counts equal total projects, Blocked and At Risk decisions sit at the top, and date formulas are formatted as Numbers.",
+        "starterPrompt": "Act as an experienced operations advisor helping me turn a messy project log into a clean team tracker and a 5-minute Friday leadership rollup (Reference Date: [Today's Date, e.g., Friday, 2026-12-04]). First, inspect the log for project-tracking blind spots (messy status text, missing single owners, stale updates over 14 days, or past-due milestones still marked On Track) and ask me 3 quick questions about what decisions leadership needs each week. Next, propose a plain-language executable plan covering both our tracker setup and weekly rollup, and STOP for my approval. Once I say Approved, build the 8-column tracker layout with exact Excel Data Validation and conditional-formatting formulas (or Microsoft Lists column types) plus the exception-first Friday rollup. Before showing me the final output, self-check that status counts equal total projects, Blocked and At Risk decisions sit at the top, and date formulas are formatted as Numbers.",
         "highlights": [
           {
             "id": "advisor-ref-date",
@@ -2021,7 +2021,7 @@
           {
             "id": "executable-plan-gate",
             "label": "Lock the executable plan first",
-            "exactText": "Next, propose a plain-English executable plan covering both our tracker setup and weekly rollup, and STOP for my approval.",
+            "exactText": "Next, propose a plain-language executable plan covering both our tracker setup and weekly rollup, and STOP for my approval.",
             "tone": "terracotta",
             "whyItIsHere": "On multi-deliverable builds (or longer 20-minute agent runs), approving an executable plan first guarantees the AI builds the exact system you want.",
             "ifYouSkipIt": "An agent can spend 15 minutes building complex columns or dashboards you never wanted.",
@@ -2244,7 +2244,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how this prompt separates wait time from rework first, then pairs a before-and-after workflow map with a self-check.",
-        "starterPrompt": "Act as an operations process advisor helping me diagnose why our internal request workflow feels slow using real request timestamps instead of guesswork. First, inspect the log to calculate average and median calendar days per stage, compare clean requests against reworked requests, and ask me 2 quick questions about real handoff bottlenecks or approval rules. Next, propose a plain-English executable plan covering our bottleneck audit, Current vs. Future State maps (plain text plus a Mermaid text-to-flowchart diagram), a 5-item intake checklist, and a 2-week pilot plan, and STOP for my approval. Once I say Approved, build all deliverables together and tie every projected time saving honestly to the observed wait or rework data as Estimated Impact. Before showing me the final output, self-check that stage calendar-day averages reconcile to total average turnaround, every fix targets a measured root cause, and no new software is suggested before simple intake fixes.",
+        "starterPrompt": "Act as an operations process advisor helping me diagnose why our internal request workflow feels slow using real request timestamps instead of guesswork. First, inspect the log to calculate average and median calendar days per stage, compare clean requests against reworked requests, and ask me 2 quick questions about real handoff bottlenecks or approval rules. Next, propose a plain-language executable plan covering our bottleneck audit, Current vs. Future State maps (plain text plus a Mermaid text-to-flowchart diagram), a 5-item intake checklist, and a 2-week pilot plan, and STOP for my approval. Once I say Approved, build all deliverables together and tie every projected time saving honestly to the observed wait or rework data as Estimated Impact. Before showing me the final output, self-check that stage calendar-day averages reconcile to total average turnaround, every fix targets a measured root cause, and no new software is suggested before simple intake fixes.",
         "highlights": [
           {
             "id": "ops-process-advisor",
@@ -2267,11 +2267,11 @@
           {
             "id": "executable-plan-gate",
             "label": "Executable plan + STOP gate",
-            "exactText": "Next, propose a plain-English executable plan covering our bottleneck audit, Current vs. Future State maps (plain text plus a Mermaid text-to-flowchart diagram), a 5-item intake checklist, and a 2-week pilot plan, and STOP for my approval.",
+            "exactText": "Next, propose a plain-language executable plan covering our bottleneck audit, Current vs. Future State maps (plain text plus a Mermaid text-to-flowchart diagram), a 5-item intake checklist, and a 2-week pilot plan, and STOP for my approval.",
             "tone": "terracotta",
             "whyItIsHere": "On a 4-deliverable Level 3 build, approving one unified executable plan first keeps the audit, maps, intake checklist, and pilot aligned from the start.",
             "ifYouSkipIt": "AI jumps straight into redesigning steps that policy or leadership will not allow.",
-            "reuseAnywhere": "When chaining 3+ outputs (audit + map + checklist + pilot), require one plain-English executable plan and STOP before building."
+            "reuseAnywhere": "When chaining 3+ outputs (audit + map + checklist + pilot), require one plain-language executable plan and STOP before building."
           },
           {
             "id": "interwoven-tools-honest-impact",
@@ -2423,7 +2423,7 @@
               "why": "Good contrast and inclusive notes make everyone feel comfortable joining."
             },
             {
-              "action": "Post the short 5-line Teams/email blurb along with your real RSVP Form link and plain-English alt text (and print the HTML invite to PDF if your workplace blocks .html email attachments).",
+              "action": "Post the short 5-line Teams/email blurb along with your real RSVP Form link and plain-language alt text (and print the HTML invite to PDF if your workplace blocks .html email attachments).",
               "why": "Pairing a punchy short message with the real sign-up link keeps RSVPs out of reply-all email chains."
             }
           ],
@@ -2526,7 +2526,7 @@
             "tone": "terracotta",
             "whyItIsHere": "Takes 30 seconds to verify the date, time, room, and dish list before AI writes 200 lines of HTML.",
             "ifYouSkipIt": "You end up asking AI to regenerate the whole webpage three times to fix tiny factual typos.",
-            "reuseAnywhere": "Always approve the plain-English facts before letting AI write HTML code."
+            "reuseAnywhere": "Always approve the plain-language facts before letting AI write HTML code."
           },
           {
             "id": "single-file-html-output",
@@ -3113,7 +3113,7 @@
         {
           "stepNumber": 2,
           "title": "Approve the theme list (codebook), then code every comment",
-          "whatThisMeans": "The Fair Open-Ended Comment Coder pauses after Step 1 so you approve 4 to 6 plain-English topic labels (your codebook) first, then tallies exact counts divided by your clean unique total, keeps verbatim quotes word-for-word, and puts loud outliers in proportion.",
+          "whatThisMeans": "The Fair Open-Ended Comment Coder pauses after Step 1 so you approve 4 to 6 plain-language topic labels (your codebook) first, then tallies exact counts divided by your clean unique total, keeps verbatim quotes word-for-word, and puts loud outliers in proportion.",
           "howToDoIt": [
             {
               "action": "Click 'Copy Fair Open-Ended Comment Coder Prompt' below.",
@@ -3236,7 +3236,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how approving a short theme codebook first keeps comment summaries fair, countable, and easy to spot-check.",
-        "starterPrompt": "Act as a fair research advisor helping me analyze open-ended feedback comments so leadership hears what most people actually said, not just the loudest voices. Before summarizing anything, inspect the file for duplicate submissions or accidental personal identifiers, and propose a short 4-to-6-theme codebook in plain English while asking me if any theme should be split or merged. Show me the hygiene check and draft codebook first and STOP for my approval. Once I approve the codebook, code every valid comment into those themes using exact counts divided by our clean unique total, keep sample quotes word-for-word with their row IDs, and put dramatic one-off remarks in proportion. Deliver the ranked theme table, top wins and friction points, and a 10-row spot-check audit table so I can verify your coding by hand.",
+        "starterPrompt": "Act as a fair research advisor helping me analyze open-ended feedback comments so leadership hears what most people actually said, not just the loudest voices. Before summarizing anything, inspect the file for duplicate submissions or accidental personal identifiers, and propose a short 4-to-6-theme codebook in plain language while asking me if any theme should be split or merged. Show me the hygiene check and draft codebook first and STOP for my approval. Once I approve the codebook, code every valid comment into those themes using exact counts divided by our clean unique total, keep sample quotes word-for-word with their row IDs, and put dramatic one-off remarks in proportion. Deliver the ranked theme table, top wins and friction points, and a 10-row spot-check audit table so I can verify your coding by hand.",
         "highlights": [
           {
             "id": "fair-research-role",
@@ -3250,11 +3250,11 @@
           {
             "id": "hygiene-and-codebook",
             "label": "Propose a codebook & interview",
-            "exactText": "Before summarizing anything, inspect the file for duplicate submissions or accidental personal identifiers, and propose a short 4-to-6-theme codebook in plain English while asking me if any theme should be split or merged.",
+            "exactText": "Before summarizing anything, inspect the file for duplicate submissions or accidental personal identifiers, and propose a short 4-to-6-theme codebook in plain language while asking me if any theme should be split or merged.",
             "tone": "teal",
             "whyItIsHere": "Borrows real qualitative research methodology (agreeing on clean theme labels before tagging rows) and catches privacy/duplicate issues up front.",
             "ifYouSkipIt": "AI invents overlapping vague buckets and silently counts duplicate rows inside made-up percentages.",
-            "reuseAnywhere": "Ask AI to 'propose 4 to 6 plain-English theme labels first' whenever you have more than 20 text comments to categorize."
+            "reuseAnywhere": "Ask AI to 'propose 4 to 6 plain-language theme labels first' whenever you have more than 20 text comments to categorize."
           },
           {
             "id": "codebook-stop-gate",
@@ -4089,7 +4089,7 @@
           "howToDoIt": [
             {
               "action": "Click 'Copy Monthly Team Newsletter & Win Spotlight Builder Prompt' below.",
-              "why": "The checklist enforces roster cross-checking, real calendar checks, leak removal, and plain-English warmth."
+              "why": "The checklist enforces roster cross-checking, real calendar checks, leak removal, and plain-language warmth."
             },
             {
               "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with both practice files.",
@@ -4159,7 +4159,7 @@
         {
           "problem": "The newsletter sounds cheesy or full of corporate hype.",
           "likelyCause": "The rough submission included buzzwords like 'seamless, game-changing synergy'.",
-          "fix": "Ask AI to cut all adjectives and recognize the exact measurable win in plain English instead."
+          "fix": "Ask AI to cut all adjectives and recognize the exact measurable win in plain language instead."
         },
         {
           "problem": "The internal budget contingency note stayed in the draft.",
@@ -4455,7 +4455,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how locking AI to approved SOPs and checking dead links first produces an accessible 4-tab onboarding page with a clear owner.",
-        "starterPrompt": "Act as an employee experience and accessible web advisor helping me turn this official onboarding SOP into a welcoming 4-tab single-file HTML New-Hire Hub. First, audit the attached SOP strictly from the source text to organize verified facts with exact section citations, flag every outdated link or unstated fee/rule as [Confirm Before Publishing], and ask me 2 quick questions about how our team plans to host and update the page. Next, propose a plain-English executable plan mapping the 4 tabs (Day 1, Week 1 Checklist, Everyday Tools, Who to Ask), the interactive checklist note (saving locally in the browser only), and the visible Owner and Next Review Date footer, and STOP for my approval. Once I say Approved, build the clean, high-contrast single-file HTML mini-site plus a 3-bullet safe sharing and 6-month maintenance plan. Before showing me the final output, self-check that zero unstated fees, benefits, or live URLs were invented, all 4 tabs switch cleanly, and the SOP number, Owner, and Next Review Date sit visibly in the footer.",
+        "starterPrompt": "Act as an employee experience and accessible web advisor helping me turn this official onboarding SOP into a welcoming 4-tab single-file HTML New-Hire Hub. First, audit the attached SOP strictly from the source text to organize verified facts with exact section citations, flag every outdated link or unstated fee/rule as [Confirm Before Publishing], and ask me 2 quick questions about how our team plans to host and update the page. Next, propose a plain-language executable plan mapping the 4 tabs (Day 1, Week 1 Checklist, Everyday Tools, Who to Ask), the interactive checklist note (saving locally in the browser only), and the visible Owner and Next Review Date footer, and STOP for my approval. Once I say Approved, build the clean, high-contrast single-file HTML mini-site plus a 3-bullet safe sharing and 6-month maintenance plan. Before showing me the final output, self-check that zero unstated fees, benefits, or live URLs were invented, all 4 tabs switch cleanly, and the SOP number, Owner, and Next Review Date sit visibly in the footer.",
         "highlights": [
           {
             "id": "ex-web-advisor",
@@ -4478,7 +4478,7 @@
           {
             "id": "four-tab-executable-plan",
             "label": "4-tab executable plan + STOP gate",
-            "exactText": "Next, propose a plain-English executable plan mapping the 4 tabs (Day 1, Week 1 Checklist, Everyday Tools, Who to Ask), the interactive checklist note (saving locally in the browser only), and the visible Owner and Next Review Date footer, and STOP for my approval.",
+            "exactText": "Next, propose a plain-language executable plan mapping the 4 tabs (Day 1, Week 1 Checklist, Everyday Tools, Who to Ask), the interactive checklist note (saving locally in the browser only), and the visible Owner and Next Review Date footer, and STOP for my approval.",
             "tone": "terracotta",
             "whyItIsHere": "Confirms the tab structure, honest browser-only checklist behavior, and mandatory freshness metadata before a single line of HTML is written.",
             "ifYouSkipIt": "You get a website with no owner or review date that goes silently out of date six months later.",
@@ -4631,7 +4631,7 @@
             },
             {
               "action": "Optional: use the Design & Story Critic or AI Council Validator button below to test whether a brand-new employee understands every question label in under 15 seconds.",
-              "why": "Plain-English button labels beat internal policy jargon every time."
+              "why": "Plain-Language button labels beat internal policy jargon every time."
             },
             {
               "action": "Publish inside your approved SharePoint/intranet space with the Policy #OPS-12 Owner (Operations & Finance) and Last Verified date stamped in the footer (or export the Truth Table as a 1-page printable cheat sheet if IT blocks .html hosting).",
@@ -4704,7 +4704,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how proving every policy cutoff in a Truth Table first prevents a 'Which Form?' helper from routing staff to the wrong form.",
-        "starterPrompt": "Act as a careful operations logic and web usability advisor helping me turn this multi-rule office routing policy into a 3-click single-file HTML 'Which Form?' decision helper. First, build a complete Truth Table mapping every valid combination of category, threshold tier, and special add-on rule strictly from the source policy, explicitly flag every boundary cutoff or timing ambiguity as [Confirm Boundary with Policy Owner], and ask me how each flagged boundary should route. Next, propose a plain-English executable plan covering the 3-question clickable flow, the plain-English result card (exact Form ID, required attachments, approvers, turnaround, and policy citation), and a 5-scenario boundary test script, and STOP for my approval. Once I say Approved, build the clean resettable single-file HTML decision helper (with a Start Over button and collapsible full policy table) plus the 5-scenario test script. Before showing me the final output, self-check that every rule branch in the page logic matches the approved Truth Table exactly, stacked add-on rules fire across every applicable tier, and routine vs. urgent routing rules stay cleanly separated.",
+        "starterPrompt": "Act as a careful operations logic and web usability advisor helping me turn this multi-rule office routing policy into a 3-click single-file HTML 'Which Form?' decision helper. First, build a complete Truth Table mapping every valid combination of category, threshold tier, and special add-on rule strictly from the source policy, explicitly flag every boundary cutoff or timing ambiguity as [Confirm Boundary with Policy Owner], and ask me how each flagged boundary should route. Next, propose a plain-language executable plan covering the 3-question clickable flow, the plain-language result card (exact Form ID, required attachments, approvers, turnaround, and policy citation), and a 5-scenario boundary test script, and STOP for my approval. Once I say Approved, build the clean resettable single-file HTML decision helper (with a Start Over button and collapsible full policy table) plus the 5-scenario test script. Before showing me the final output, self-check that every rule branch in the page logic matches the approved Truth Table exactly, stacked add-on rules fire across every applicable tier, and routine vs. urgent routing rules stay cleanly separated.",
         "highlights": [
           {
             "id": "logic-usability-role",
@@ -4720,14 +4720,14 @@
             "label": "Prove Truth Table & boundaries first",
             "exactText": "First, build a complete Truth Table mapping every valid combination of category, threshold tier, and special add-on rule strictly from the source policy, explicitly flag every boundary cutoff or timing ambiguity as [Confirm Boundary with Policy Owner], and ask me how each flagged boundary should route.",
             "tone": "ochre",
-            "whyItIsHere": "Uses a proven logic discipline (a complete Truth Table) in plain English so every edge case and threshold cutoff is proven before any interactive button logic is written.",
+            "whyItIsHere": "Uses a proven logic discipline (a complete Truth Table) in plain language so every edge case and threshold cutoff is proven before any interactive button logic is written.",
             "ifYouSkipIt": "Exact dollar cutoffs fall through the cracks, stacked attachment rules vanish on higher tiers, and routine requests hit urgent escalation paths.",
-            "reuseAnywhere": "Never generate interactive branching logic without building and auditing a plain-English Truth Table first."
+            "reuseAnywhere": "Never generate interactive branching logic without building and auditing a plain-language Truth Table first."
           },
           {
             "id": "router-executable-plan",
             "label": "Executable plan + STOP gate",
-            "exactText": "Next, propose a plain-English executable plan covering the 3-question clickable flow, the plain-English result card (exact Form ID, required attachments, approvers, turnaround, and policy citation), and a 5-scenario boundary test script, and STOP for my approval.",
+            "exactText": "Next, propose a plain-language executable plan covering the 3-question clickable flow, the plain-language result card (exact Form ID, required attachments, approvers, turnaround, and policy citation), and a 5-scenario boundary test script, and STOP for my approval.",
             "tone": "terracotta",
             "whyItIsHere": "Locks the approved boundary decisions and exact result-card fields before AI generates the interactive code.",
             "ifYouSkipIt": "You discover missing attachment fields or wrong approver labels only after sharing the helper with staff.",

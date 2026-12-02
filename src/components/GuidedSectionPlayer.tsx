@@ -28,6 +28,7 @@ import type { GuidedSection, SectionScreen } from "@/lib/guidedSection";
 import type { PortalData } from "@/lib/portalData";
 import type { PracticeFile } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
+import { assetUrl } from "@/lib/assetUrl";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
@@ -365,7 +366,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                       className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2"
                     >
                       <Image
-                        src={img.src}
+                        src={assetUrl(img.src)}
                         alt={img.alt}
                         width={1376}
                         height={768}
@@ -791,7 +792,7 @@ function Welcome({
         {hero && (
           <figure className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">
             <Image
-              src={hero.src}
+              src={assetUrl(hero.src)}
               alt={hero.alt}
               width={1376}
               height={768}

@@ -45,4 +45,4 @@ Include a concise prompt tailored for PowerPoint, Copilot Create, Canva Magic De
 - [ ] **QR Code & Short URL Tested:** Scanned with a phone camera before printing or sending.
 - [ ] **High Contrast & Legible Print Size:** Dark text on light background (or vice versa), body text at least 12–14pt for 8.5×11 print.
 - [ ] **AI Image Inspection:** Checked for garbled AI-generated text, awkward artifacts, or cropped faces.
-- [ ] **Alt Text Included:** Provide a 2-sentence plain-English alt-text description for email, intranet, or social sharing.
+- [ ] **Alt Text Included:** Provide a 2-sentence plain-language alt-text description for email, intranet, or social sharing.

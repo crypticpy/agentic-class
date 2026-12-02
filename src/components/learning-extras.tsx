@@ -9,6 +9,7 @@ import type {
   WorkedExample,
 } from "@/lib/types";
 import { SimpleMarkdown } from "./SimpleMarkdown";
+import { assetUrl } from "@/lib/assetUrl";
 
 /** Returns the renamed tools mentioned anywhere in the given pieces of copy. */
 export function findRenames(...texts: (string | undefined)[]) {
@@ -76,7 +77,7 @@ export function PracticeFileLinks({
           return (
             <li key={file.id}>
               <a
-                href={file.file}
+                href={assetUrl(file.file)}
                 download
                 title={file.description}
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"

@@ -17,7 +17,7 @@ Turn multi-rule office policies (purchasing, travel, IT access, facilities) into
 1. **Build a Complete Truth Table Before Writing Code:** Map every combination of user choices (`Category x Condition / Dollar Tier x Special Rule -> Exact Form, Approver(s), and Turnaround`) in a plain table first.
 2. **Catch Boundary & Edge-Case Gaps:** Explicitly test exact tier cutoff numbers (such as an exact dollar threshold where two rules meet) and combined conditions (such as an add-on form that applies across every tier, or a non-urgent request submitted after business hours). Flag any ambiguous policy boundary as `[Confirm Boundary with Policy Owner]`.
 3. **Never Guess Missing Forms or Phone Extensions:** Only cite form IDs, approvers, and hotline extensions stated in the source policy.
-4. **Resettable, Accessible 3-Question Layout:** Keep the interactive helper uncluttered (max 3 clicks to an answer, visible Start Over button, plain-English result card showing exact Form ID, Required Attachments, Approvers, Turnaround Timeline, and Policy Citation).
+4. **Resettable, Accessible 3-Question Layout:** Keep the interactive helper uncluttered (max 3 clicks to an answer, visible Start Over button, plain-language result card showing exact Form ID, Required Attachments, Approvers, Turnaround Timeline, and Policy Citation).
 
 ## Step 1: Truth Table & Edge-Case Audit
 Inspect the pasted routing policy and output:

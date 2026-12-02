@@ -35,6 +35,7 @@ import {
 import { COURSE_LESSON_TOTAL } from "@data/course-outline";
 import type { PortalData } from "@/lib/portalData";
 import { copyText } from "@/lib/clipboard";
+import { assetUrl } from "@/lib/assetUrl";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
@@ -331,7 +332,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
 
                 <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5 shadow-sm md:col-span-5">
                   <Image
-                    src="/images/learning-hub-hero.webp"
+                    src={assetUrl("/images/learning-hub-hero.webp")}
                     alt="Warm editorial illustration of a calm study desk with stacked handbooks, a framed certificate, a compass, and a mug."
                     width={1376}
                     height={768}

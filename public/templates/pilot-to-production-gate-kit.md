@@ -16,7 +16,7 @@
 
 ## Part 1: 6-Question Pre-Flight Intake (Complete Before Starting a Shared Pilot)
 
-Complete these six plain-English questions before investing staff time in a shared pilot:
+Complete these six plain-language questions before investing staff time in a shared pilot:
 
 1. **Problem & Measurable Outcome:** What concrete workplace bottleneck are we solving, and what specific metric proves it helped (keeping staff hours saved separate from cash budget savings)?
    - *Answer:* `[Insert bottleneck, baseline metric, and target metric]`

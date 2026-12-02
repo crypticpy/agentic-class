@@ -1,6 +1,6 @@
 ---
 name: governance-lanes-and-shadow-ai-plan
-description: Use this skill to draft a plain-English 3 Governance Lanes map, Green/Yellow/Red/OT-SCADA Data Tier guide, and 30-day non-punitive Shadow AI Amnesty rollout plan tailored to a department or public agency. Asks five scoping questions before drafting and includes public-records and legal review reminders.
+description: Use this skill to draft a plain-language 3 Governance Lanes map, Green/Yellow/Red/OT-SCADA Data Tier guide, and 30-day non-punitive Shadow AI Amnesty rollout plan tailored to a department or public agency. Asks five scoping questions before drafting and includes public-records and legal review reminders.
 metadata:
   author: getting-started-ai-portal
   version: "1.0"
@@ -36,7 +36,7 @@ Once the user answers, draft four clean, ready-to-paste sections:
 1. **The 3 Governance Lanes Table:** Customize Lane 1 (Approved Safe Sandbox Chat), Lane 2 (Embedded Vendor AI Toggles requiring a lightweight IT/Privacy/Procurement check), and Lane 3 (Enterprise IT, Connectors/App Keycards, and shared tools) using the user's actual tools and sign-off roles.
 2. **One-Page Green / Yellow / Red / OT-SCADA Data Tier Chart:** Tailor everyday examples to the user's department. Explicitly keep free consumer accounts off-limits for Yellow data and mark regulated PII and OT/SCADA files strictly Red (noting that a one-page chart does not substitute for formal EPA AWIA / SDWA Section 1433 or CISO reviews).
 3. **30-Day Shadow AI Amnesty Rollout Plan:** Provide a week-by-week checklist covering safe-harbor scope, a calm announcement draft using the two non-punitive survey questions (*"Which AI tools saved you time?"* and *"What workflow friction pushed you to try them?"*), triage into Lanes 1/2/3, and the Day 30 transition to an Approved Tools List and browser DLP (Data Guardrail) rules.
-4. **Public-Records & Disclosure Review Checklist:** Include the plain-English open-records rule of thumb for public business, tenant logging checks, and a clear placeholder reminding the user to confirm jurisdiction-specific open-records, disclosure, and statutory obligations with their agency's legal counsel and IT security team.
+4. **Public-Records & Disclosure Review Checklist:** Include the plain-language open-records rule of thumb for public business, tenant logging checks, and a clear placeholder reminding the user to confirm jurisdiction-specific open-records, disclosure, and statutory obligations with their agency's legal counsel and IT security team.
 
 ## Step 3: Quick Leadership Review Check
 End with 3 short verification checkboxes the leader should review with IT Security, Records, and Legal Counsel before sending the announcement to staff.

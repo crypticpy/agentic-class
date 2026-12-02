@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { assetUrl } from "./assetUrl";
 import type { WorkedExample } from "./types";
 
 /**
@@ -35,7 +36,7 @@ export function loadAllExamples(): WorkedExample[] {
         intro: meta.intro || "",
         skillSlug: meta.skill || undefined,
         bodyMarkdown: (match ? match[2] : raw).trim(),
-        downloadUrl: `/examples/${name}`,
+        downloadUrl: assetUrl(`/examples/${name}`),
       };
     });
 }

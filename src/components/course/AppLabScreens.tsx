@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { assetUrl } from "@/lib/assetUrl";
 import {
   Building2,
   Check,
@@ -201,7 +202,7 @@ export function WhereYouBuildScreen() {
         </p>
       </div>
 
-      {/* Plain-English progression banner */}
+      {/* Plain-Language progression banner */}
       <div className="rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/75 px-5 py-3.5 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-sm">
         <strong className="font-semibold text-[var(--accent-teal-dark)]">
           Everyone follows the same screens next:
@@ -355,7 +356,7 @@ export function VersionControlGearScreen({
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
             As soon as you move past a single chat preview, a handful of terms
             will come up in every tutorial and IT conversation. Here is what
-            they mean in plain English before you explore an app folder on{" "}
+            they mean in plain language before you explore an app folder on{" "}
             <strong>Screen 5</strong>.
           </p>
         </div>
@@ -368,7 +369,7 @@ export function VersionControlGearScreen({
         </button>
       </div>
 
-      {/* Plain-English Primer: Version Control, GitHub & Azure DevOps */}
+      {/* Plain-Language Primer: Version Control, GitHub & Azure DevOps */}
       <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal)]">
           Start Here · Three Terms You Will Hear Right Away
@@ -421,7 +422,7 @@ export function VersionControlGearScreen({
       <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-sm">
         <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
           <Image
-            src="/images/app-safety-gear.webp"
+            src={assetUrl("/images/app-safety-gear.webp")}
             alt="Warm editorial illustration of a bookmarked notebook and pocket watch for Git save points, two separate craft toolboxes for virtual environments, and a bordered craft cutting mat for a safe sandbox."
             fill
             className="object-cover"
@@ -517,7 +518,7 @@ export function StarterAppLabScreen({
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
           Before you plan and build your own prototype in Screens 6 to 11, try
-          a finished Cedar Hollow mini-app below and skim the plain-English list
+          a finished Cedar Hollow mini-app below and skim the plain-language list
           of the files that make it work.
         </p>
       </div>
@@ -728,7 +729,7 @@ export function StarterAppLabScreen({
             <span>What sits inside this app&apos;s project folder</span>
           </h4>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            You never have to write code by hand. You write the plain-English
+            You never have to write code by hand. You write the plain-language
             brief and supply sample data, and AI maintains the rest. (Exact file
             names vary by builder.)
           </p>

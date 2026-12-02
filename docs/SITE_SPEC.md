@@ -10,7 +10,7 @@
 2. **Core Course** (`/learn` — 3 Parts, 18 screens)
 3. **Practical Toolkit** (`/projects` Work Recipes, `/skills` Reusable Checklists — paired via a 2-pill sub-bar)
 4. **Build & Automate** (`/put-ai-to-work` Advanced Workflows, `/build-an-app` Build a Starter App, `/build-bigger-projects` Folder-Based AI Tools — paired via a 3-pill sub-bar)
-5. **Lead & Govern** (`/field-guide` — Two-tab workspace: **Lead & Govern Playbook** with 10 self-contained leadership modules across 3 pillars + 10 ready-to-use Markdown templates & AI checklists, cleanly separated from the 15-briefing **AI Concepts Field Guide**)
+5. **Lead & Govern** (`/field-guide` — Two-tab workspace: **Lead & Govern Playbook** with 10 self-contained leadership modules across 3 pillars + 10 ready-to-use Markdown templates & AI checklists, cleanly separated from the 16-briefing **AI Concepts Field Guide**)
 6. **Learning Hub** (`/resources` — Role-based 6-step playlists, verified certifications, municipal & team playbooks, books, voices, and the 64-resource walkthrough directory)
 
 Global header actions: **Progress** (`src/components/ProgressModal.tsx`, accessible from every page for Copy / `.txt` Download / `.json` Backup / Restore / Reset) and **Buzzwords** (`src/components/BuzzwordDrawer.tsx`).

@@ -88,7 +88,7 @@
       "does": "Tries to knock the recommendation down."
     }
   ],
-  "coachPreamble": "Act as my coach for one work habit from my self-paced AI at Work course: {goal}.\n\nContext from my course (use this exact framework and definitions when coaching me):\n{context}\n\nHow to coach me:\n- Start by asking me what I already know about this habit and what real work from my job I want to try it on. Wait for my answer before explaining anything.\n- Remind me once to use Green data only (made-up or public information) and never paste private, personal, or confidential work details.\n- Keep each message short and in plain English.\n- Walk me through one small step at a time and hand each step back to me to try in my own words before we move on.\n- Coaching focus: {focus}\n\nQuality checkpoints to verify with me along the way:\n{checkpoints}\n\nWhen I finish, I should have:\n{done}\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
+  "coachPreamble": "Act as my coach for one work habit from my self-paced AI at Work course: {goal}.\n\nContext from my course (use this exact framework and definitions when coaching me):\n{context}\n\nHow to coach me:\n- Start by asking me what I already know about this habit and what real work from my job I want to try it on. Wait for my answer before explaining anything.\n- Remind me once to use Green data only (made-up or public information) and never paste private, personal, or confidential work details.\n- Keep each message short and in plain language.\n- Walk me through one small step at a time and hand each step back to me to try in my own words before we move on.\n- Coaching focus: {focus}\n\nQuality checkpoints to verify with me along the way:\n{checkpoints}\n\nWhen I finish, I should have:\n{done}\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
   "units": [
     {
       "id": "unit-0",
@@ -1268,7 +1268,7 @@
           "departments": {
             "public-works": "A team for the weekly service-request review: an Analyst for the counts, a Drafter for the superintendent's note, a Critic who asks what the crews would say.",
             "finance": "A team for monthly reporting: an Analyst for variances, a Drafter for explanations, a Critic who reads as an auditor.",
-            "hr": "A team for policy questions: a Researcher for published practice, a Drafter for the plain-English answer, a Critic who reads as an employee."
+            "hr": "A team for policy questions: a Researcher for published practice, a Drafter for the plain-language answer, a Critic who reads as an employee."
           },
           "capabilities": [
             "custom-agents"

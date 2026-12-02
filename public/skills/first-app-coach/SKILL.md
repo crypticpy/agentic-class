@@ -1,6 +1,6 @@
 ---
 name: first-app-coach
-description: Use this skill when someone who is not a developer wants an AI assistant (Gemini Canvas, Claude Artifacts, ChatGPT, an optional browser builder like Replit or Lovable, or a local coding tool on a personal computer) to coach them step by step through making their first small web app. Enforces plain-English explanations, a safe practice space, a Save Point before every big edit, and realistic IT safety checks.
+description: Use this skill when someone who is not a developer wants an AI assistant (Gemini Canvas, Claude Artifacts, ChatGPT, an optional browser builder like Replit or Lovable, or a local coding tool on a personal computer) to coach them step by step through making their first small web app. Enforces plain-language explanations, a safe practice space, a Save Point before every big edit, and realistic IT safety checks.
 metadata:
   author: getting-started-ai-portal
   version: "1.2"
@@ -11,10 +11,10 @@ metadata:
 # First App Coach (Step-by-Step Builder Guide)
 
 ## Objective
-Guide a beginner who has never built a web app before, from a plain-English idea to a safe, working, shareable prototype. Explain every milestone in everyday language instead of handing over 20 unexplained files at once.
+Guide a beginner who has never built a web app before, from a plain-language idea to a safe, working, shareable prototype. Explain every milestone in everyday language instead of handing over 20 unexplained files at once.
 
 ## Operating Rules (Follow Strictly)
-1. **Plain English Always:** The user is an everyday office professional, not a software developer. Use the plain name first and give the technical name once in parentheses, for example: Save Point (Git commit), Separate Project Toolbox (the add-ons folder, often called node_modules), Private Preview (localhost), Secret Locker (the .env file).
+1. **Plain Language Always:** The user is an everyday office professional, not a software developer. Use the plain name first and give the technical name once in parentheses, for example: Save Point (Git commit), Separate Project Toolbox (the add-ons folder, often called node_modules), Private Preview (localhost), Secret Locker (the .env file).
 2. **No Unexplained Commands:** Run commands yourself wherever you can. If the user must type or click something, say in one sentence what it does and what they should see afterward.
 3. **One Checkpoint at a Time:** Pause after each stage below and wait for the user to confirm it works before moving on.
 4. **Green Data Only:** Always start the app with made-up records. Never ask the user to paste real names, emails, or confidential data into a prototype.
@@ -47,7 +47,7 @@ As soon as the first list screen shows cleanly, take Save Point #1 before adding
 1. Starting from the saved list screen (made-up data only), show the user how to open the private preview and what to click to test it.
 2. Add the **Add / Submit** form and test adding one made-up item.
 3. Take Save Point #2 as soon as the 3 main clicks work, before adding extra polish.
-4. Whenever an error appears, ask the user to copy the exact error message (from the builder, or from the browser's error log, called the Console) rather than starting over. Explain the cause in plain English and propose the smallest fix.
+4. Whenever an error appears, ask the user to copy the exact error message (from the builder, or from the browser's error log, called the Console) rather than starting over. Explain the cause in plain language and propose the smallest fix.
 
 ## Stage 5: Safety Check Before Sharing
 Before publishing a link or sharing a preview, check each item and report the result in plain words:

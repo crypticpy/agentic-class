@@ -11,6 +11,7 @@ import type {
   WorkedExample,
 } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
+import { assetUrl } from "@/lib/assetUrl";
 import { ExamplePanel, PracticeFileLinks } from "../learning-extras";
 import { PlatformHelp } from "../PlatformHelp";
 
@@ -132,7 +133,7 @@ export function LessonGuide({
                     <figure className="mt-2.5 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-xs">
                       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-[var(--bg-canvas)]">
                         <Image
-                          src={step.visual.src}
+                          src={assetUrl(step.visual.src)}
                           alt={step.visual.alt}
                           fill
                           className="object-contain"

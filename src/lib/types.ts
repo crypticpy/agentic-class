@@ -248,7 +248,7 @@ export interface PlatformFeature {
 }
 
 export interface PlatformCapability {
-  /** Plain-English description of the feature. */
+  /** Plain-Language description of the feature. */
   plain: string;
   copilot: PlatformFeature;
   chatgpt: PlatformFeature;
@@ -311,7 +311,7 @@ export interface LearningLesson {
   watchMinutes: number;
   practiceMinutes: number;
   safetyLevel: "green" | "yellow";
-  /** Plain-English lesson headline shown first on the card (above the video title). */
+  /** Plain-Language lesson headline shown first on the card (above the video title). */
   lessonTitle?: string;
   /** 1-2 sentences setting up the workplace situation and why we are doing this step now. */
   scenarioHook?: string;

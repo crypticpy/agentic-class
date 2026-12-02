@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "build:pages": "STATIC_EXPORT=1 next build --webpack",
     "start": "next start",
     "lint": "next lint",
     "validate": "node scripts/validate-content.mjs",

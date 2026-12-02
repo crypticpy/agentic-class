@@ -36,7 +36,7 @@ Inspect the attached policy/SOP and present:
 
 ### 2. Short Training Deck Outline (6–8 Slides)
 - Follow the **one clear idea per slide** rule.
-- For each slide, provide: `Slide Title (takeaway) | Max 3 Short Bullets | Suggested Visual | Speaker Note (plain English)`.
+- For each slide, provide: `Slide Title (takeaway) | Max 3 Short Bullets | Suggested Visual | Speaker Note (plain language)`.
 
 ### 3. 5-Question Practical Knowledge Check
 - Write 5 realistic workplace scenario questions (multiple choice or true/false) testing real judgment rather than memorizing jargon.

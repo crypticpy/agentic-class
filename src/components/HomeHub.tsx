@@ -57,6 +57,7 @@ import {
 import type { PortalData } from "@/lib/portalData";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
+import { assetUrl } from "@/lib/assetUrl";
 
 interface HomeHubProps {
   data: PortalData;
@@ -184,7 +185,7 @@ export function HomeHub({ data }: HomeHubProps) {
                       onClick={() => openTranslator()}
                       className="inline-flex items-center gap-1 font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
                     >
-                      <span>Plain-English Buzzword Translator</span>
+                      <span>Plain-Language Buzzword Translator</span>
                       <ArrowDownRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -194,7 +195,7 @@ export function HomeHub({ data }: HomeHubProps) {
                   <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-sm">
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
                       <Image
-                        src="/images/hero-playbook.webp"
+                        src={assetUrl("/images/hero-playbook.webp")}
                         alt="Warm editorial illustration of scattered desk notes organizing smoothly into a project folder, checklist, dashboard chart, and event flyer."
                         fill
                         priority

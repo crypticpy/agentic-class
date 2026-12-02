@@ -615,10 +615,10 @@ export function WorkRecipes({
                 </button>
               </div>
 
-              {/* Plain-English "What this means" */}
+              {/* Plain-Language "What this means" */}
               <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-                  What this means in plain English
+                  What this means in plain language
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
                   {currentStep.whatThisMeans}

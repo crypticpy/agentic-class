@@ -111,7 +111,7 @@ function Sources({ sources }: { sources: ExplainerSource[] }) {
   );
 }
 
-/** Plain-English "notebook vs. project" explainer, collapsed by default. */
+/** Plain-Language "notebook vs. project" explainer, collapsed by default. */
 export function NotebookVsProject({
   defaultOpen,
   className,

@@ -263,7 +263,7 @@ export function SiteFrame({
                 Getting Started with AI at Work
               </p>
               <p className="mt-1">
-                Plain-English AI portal · Reusable checklists &amp; office
+                Plain-Language AI portal · Reusable checklists &amp; office
                 workshops · Works at the office or home
               </p>
             </div>

@@ -24,7 +24,7 @@
               "practiceMinutes": 5,
               "safetyLevel": "green",
               "tryExercise": "Pick one recurring task from your week and write down in 3 lines whether it needs a one-time Chat prompt, a Saved Checklist (Skill), or a multi-step Agent.",
-              "takeawayCheck": "You can explain the difference between a chatbot, a workflow, and an agent in plain English.",
+              "takeawayCheck": "You can explain the difference between a chatbot, a workflow, and an agent in plain language.",
               "watchFor": [
                 "Listen for the one test: who makes the decisions, you or the AI? That separates workflows from agents.",
                 "Notice that adding more steps to a fixed path still makes a workflow, not an agent.",
@@ -107,7 +107,7 @@
                     "why": "Practicing a quick two-way conversation early gets you used to using AI as a sounding board, asking it to test your reasoning rather than accepting a first guess.",
                     "detail": "Optional. Open any free AI chat, paste the prompt below, and replace the brackets with your three lines.",
                     "prompt": "I am learning three ways to use AI at work: a one-time chat prompt; a Saved Checklist (steps I write once and AI follows every time); and a multi-step agent (AI chooses its own steps and tools). Here is a recurring task and my choice: [paste your 3 lines]. Using the test 'who makes the decisions, me or the AI?', tell me in 3 plain sentences whether you agree and why. No technical terms.",
-                    "expect": "A short, plain-English reply confirming your choice or gently explaining why another option fits better."
+                    "expect": "A short, plain-language reply confirming your choice or gently explaining why another option fits better."
                   },
                   {
                     "title": "Save the note in your AI Practice folder",
@@ -1012,7 +1012,7 @@
                     "title": "Give the AI the whole sheet",
                     "detail": "Click Copy prompt and paste it into your chat. Replace the bracketed last line with the line below. Then attach the CSV (+ or paperclip), or open it in Notepad, press Ctrl+A, Ctrl+C and paste. This Saved Checklist stops after Step 1 for a Data Readiness Audit + 2 quick clarifying questions. Review its cleanup report, answer the 2 questions, and reply \"Confirmed, build Step 2\" to generate the KPIs and formulas.",
                     "prompt": "Reader: my director, in a 5-minute Monday meeting. Here is my whole sheet (fictional practice data):",
-                    "expect": "First turn: a Data Readiness Audit flagging traps and asking 2 quick questions. Second turn (after approval): 3 to 5 KPIs with plain-English Excel formulas.",
+                    "expect": "First turn: a Data Readiness Audit flagging traps and asking 2 quick questions. Second turn (after approval): 3 to 5 KPIs with plain-language Excel formulas.",
                     "show": "skillPrompt",
                     "why": "Handing AI the full practice table with our KPI prompt turns raw rows into 3–5 focused leadership metrics and exact Excel formulas you can inspect."
                   },
@@ -2027,7 +2027,7 @@
               "practiceMinutes": 15,
               "safetyLevel": "green",
               "tryExercise": "Copy the Mini-App Spec skill, paste 5 made-up equipment-checkout rows, and define a 3-screen version 1 boundary before building anything.",
-              "takeawayCheck": "You have a plain-English spec with clear In-Scope vs. Out-of-Scope boundaries.",
+              "takeawayCheck": "You have a plain-language spec with clear In-Scope vs. Out-of-Scope boundaries.",
               "linkedSkillSlug": "mini-app-spec",
               "bridgingLine": "Reza's first move is handing the builder a small mock spreadsheet and a clear description. The Mini-App Spec helps you prepare both on paper first, so your first build stays small and focused.",
               "watchFor": [
@@ -2151,7 +2151,7 @@
               "tryExercise": "Paste your Screen 6 starter prompt into Gemini Canvas, Claude Artifacts, or ChatGPT (writing blocks) using made-up data only, and test adding, filtering, and editing one item.",
               "takeawayCheck": "You built a clickable prototype right inside a primary AI tool you already know, without needing a separate app builder on day one.",
               "linkedSkillSlug": "mini-app-spec",
-              "bridgingLine": "You don't need to start in Replit or Lovable. Watch how a structured plain-English prompt builds a full interactive app right inside Gemini's main Canvas panel, and use the same steps in Claude or ChatGPT.",
+              "bridgingLine": "You don't need to start in Replit or Lovable. Watch how a structured plain-language prompt builds a full interactive app right inside Gemini's main Canvas panel, and use the same steps in Claude or ChatGPT.",
               "watchFor": [
                 "Turning on Canvas (or Claude Artifacts) puts a live clickable preview right beside your chat.",
                 "Starting with a clear, scoped prompt keeps the app focused on your 3 screens instead of bloated extras.",
@@ -2259,7 +2259,7 @@
               "watchMinutes": 10,
               "practiceMinutes": 15,
               "safetyLevel": "green",
-              "tryExercise": "Look at a real app's file list (in the Starter App Preview on Screen 4.3) and ask AI to explain what each top-level folder does in plain English, plus note what version control (Git, GitHub, Azure DevOps) does.",
+              "tryExercise": "Look at a real app's file list (in the Starter App Preview on Screen 4.3) and ask AI to explain what each top-level folder does in plain language, plus note what version control (Git, GitHub, Azure DevOps) does.",
               "takeawayCheck": "Project folders, preview links, version control, and work-laptop boundaries feel clear rather than mysterious.",
               "watchFor": [
                 "The file list on the left is just your project folder; the AI can create and move files there.",
@@ -2321,7 +2321,7 @@
                   {
                     "title": "Ask AI to translate unfamiliar filenames",
                     "detail": "Copy those top-level file and folder names into any AI chat with the prompt below so nothing feels like a black box.",
-                    "prompt": "Explain what each of these 7 project files or folders does in plain English (one short sentence each, no programmer jargon): Project_Brief.md, package.json, node_modules/, .gitignore, .env.local, data/seed-equipment.json, and src/app/page.tsx. Also flag which one should NEVER be uploaded or shared publicly.",
+                    "prompt": "Explain what each of these 7 project files or folders does in plain language (one short sentence each, no programmer jargon): Project_Brief.md, package.json, node_modules/, .gitignore, .env.local, data/seed-equipment.json, and src/app/page.tsx. Also flag which one should NEVER be uploaded or shared publicly.",
                     "expect": "One clear sentence per item (for example, 'src holds your screens' and 'package.json lists the add-ons the app needs').",
                     "why": "Asking AI to translate unfamiliar filenames into one plain sentence each proves you never need to memorize coding jargon to stay in control."
                   },
@@ -2346,7 +2346,7 @@
                 "capabilities": []
               },
               "lessonTitle": "Peek Inside an App Folder (Plus GitHub, Azure DevOps & Work Laptops)",
-              "scenarioHook": "When you move beyond a single chat panel, an app becomes a small folder of files, and terms like Git, GitHub, and Azure DevOps start popping up everywhere. Here you learn what those files do in plain English and why managed work laptops often block local coding installs.",
+              "scenarioHook": "When you move beyond a single chat panel, an app becomes a small folder of files, and terms like Git, GitHub, and Azure DevOps start popping up everywhere. Here you learn what those files do in plain language and why managed work laptops often block local coding installs.",
               "whyBetterThanPlainChat": "Asking AI to translate unfamiliar filenames into one plain sentence each removes the mystery, and knowing how IT teams use Microsoft 365 and Azure DevOps sets realistic expectations from the start.",
               "nextBridge": "You understand how real apps are organized. On Screen 6, you will write a 1-page plan for your own equipment sign-out app before building anything."
             }
@@ -2573,7 +2573,7 @@
                   },
                   {
                     "problem": "The Preview shows an error screen.",
-                    "fix": "Copy the exact red error text from the Preview or Console pane and tell Replit Agent: 'Explain this error in plain English and propose the smallest fix before editing.'"
+                    "fix": "Copy the exact red error text from the Preview or Console pane and tell Replit Agent: 'Explain this error in plain language and propose the smallest fix before editing.'"
                   },
                   {
                     "problem": "I do not have my Screen 6 starter prompt handy.",
@@ -2781,9 +2781,9 @@
                   {
                     "title": "Ask the AI to compare three options",
                     "detail": "Every small app stores its records in one of three places shown below: (1) Browser storage (saved only on this one laptop, great for solo practice), (2) a shared Microsoft List or Google Sheet (one shared table IT already supports for a small team), or (3) a shared database like Supabase (helpful for larger apps, though it requires sign-ins, rules for who sees which records, and IT review). Paste the prompt below into any chat with your answers from Step 1.",
-                    "prompt": "My small team app: [one-line purpose]. Shared by several people: [yes/no]. Several devices: [yes/no]. Must survive a cleared browser: [yes/no]. Personal details: [yes/no]. Compare browser storage, a Microsoft List or Google Sheet, and a database table like Supabase. Recommend the simplest that fits, in plain English, under 150 words.",
+                    "prompt": "My small team app: [one-line purpose]. Shared by several people: [yes/no]. Several devices: [yes/no]. Must survive a cleared browser: [yes/no]. Personal details: [yes/no]. Compare browser storage, a Microsoft List or Google Sheet, and a database table like Supabase. Recommend the simplest that fits, in plain language, under 150 words.",
                     "expect": "A recommendation with a reason; for a shared team tracker, often a List or Sheet.",
-                    "why": "Having AI compare browser storage, Microsoft Lists/Sheets, and a database lays out the trade-offs in plain English before you over-build.",
+                    "why": "Having AI compare browser storage, Microsoft Lists/Sheets, and a database lays out the trade-offs in plain language before you over-build.",
                     "visual": {
                       "src": "/images/where-app-data-lives.webp",
                       "alt": "Diagram titled Where Does Your App's Data Live? showing three cards from left to right: 1. This Browser Only (Solo Practice), 2. Microsoft List / Sheet (Small Team, IT already supports), and 3. Shared Database (Larger Multi-User Apps: needs sign-ins, rules for who sees which records, and IT review).",
@@ -2886,13 +2886,13 @@
                   {
                     "title": "Run a security scan or code check",
                     "detail": "In Lovable, open More > Security and click Run checks. In Replit, open the Secrets panel and review the pre-deployment check. In Gemini Canvas, Claude, ChatGPT, or a local folder, switch to a plain Q&A message (making no edits) and send the prompt in Step 2.",
-                    "expect": "Either a clean scan summary or a short list of items to review in plain English.",
+                    "expect": "Either a clean scan summary or a short list of items to review in plain language.",
                     "why": "Running your tool's built-in security check first catches obvious exposed keys or misconfigurations automatically."
                   },
                   {
                     "title": "Ask where any secrets or passwords live",
                     "detail": "A secret key works like a password for an outside service and must never sit inside files a visitor's browser can read. In your builder's chat/Q&A mode (or any AI chat with your code pasted in), send the prompt below.",
-                    "prompt": "List every API key, password, or secret this project uses, if any. For each one, tell me whether a visitor's web browser could see it, and whether it is stored in a Secrets or environment-variables panel. Plain English, no code.",
+                    "prompt": "List every API key, password, or secret this project uses, if any. For each one, tell me whether a visitor's web browser could see it, and whether it is stored in a Secrets or environment-variables panel. Plain Language, no code.",
                     "expect": "Usually 'no secrets' for a browser-storage prototype, or confirmation that every key sits safely in Secrets.",
                     "why": "Explicitly asking AI where every key or password lives verifies nothing sensitive is sitting in files a visitor's browser can read."
                   },
@@ -2924,7 +2924,7 @@
                   },
                   {
                     "problem": "A security finding uses technical words I do not understand.",
-                    "fix": "Copy the finding into chat and ask: 'Explain this in plain English. Does it matter for a practice app with made-up sample data?'"
+                    "fix": "Copy the finding into chat and ask: 'Explain this in plain language. Does it matter for a practice app with made-up sample data?'"
                   },
                   {
                     "problem": "My work laptop blocks hosted builders (Screen 8).",
@@ -2948,7 +2948,7 @@
               "watchMinutes": 13,
               "practiceMinutes": 15,
               "safetyLevel": "green",
-              "tryExercise": "Next time something breaks, copy the exact Browser Console or build error message and ask AI: 'Explain the root cause in plain English and propose the smallest fix.'",
+              "tryExercise": "Next time something breaks, copy the exact Browser Console or build error message and ask AI: 'Explain the root cause in plain language and propose the smallest fix.'",
               "takeawayCheck": "You stop typing 'it's broken' and give AI exact error clues instead.",
               "watchFor": [
                 "Ask the AI to investigate and suggest a plan first, not just 'fix it'.",
@@ -3026,8 +3026,8 @@
                   {
                     "title": "Ask AI to investigate before changing anything",
                     "detail": "Switch your builder to Chat/Q&A mode so nothing changes yet (or open any AI chat) and send the prompt below with your error pasted in.",
-                    "prompt": "Here is the exact error from my browser Console: [paste]. It happens when I [what you clicked]. Investigate first: explain the root cause in plain English and propose the smallest fix. Do not change anything yet.",
-                    "expect": "A short plain-English explanation pointing to the Test error button, plus a one-step fix such as removing it.",
+                    "prompt": "Here is the exact error from my browser Console: [paste]. It happens when I [what you clicked]. Investigate first: explain the root cause in plain language and propose the smallest fix. Do not change anything yet.",
+                    "expect": "A short plain-language explanation pointing to the Test error button, plus a one-step fix such as removing it.",
                     "why": "Asking AI to investigate and propose the smallest fix before editing stops it from rewriting working screens by mistake."
                   },
                   {
@@ -3159,7 +3159,7 @@
                     "detail": "Treat this as a solo personal learning test and delete, unpublish, or stop sharing any link when you finish. Do not share a personal chat, Vercel Hobby, Replit, or Lovable link for team use at work. Show a live demo on your screen or talk with your IT team about approved hosting instead. Even if your work laptop blocks hosted links, use the prompt below to draft a clean 5-line IT Handoff Note you can share with your supervisor or IT team.",
                     "expect": "The temporary practice link is removed cleanly.",
                     "why": "Taking down the temporary practice link honors personal Hobby terms and keeps test links from floating around unattended.",
-                    "prompt": "Draft a concise 5-line IT Handoff Note for a small practice prototype I built (Cedar Hollow Equipment Sign-Out Tracker). Include: (1) the 1-sentence workplace problem it solves, (2) the 3 screens in Version 1, (3) that it currently runs on made-up Green data only with no real user records, (4) my recommended workplace storage option from our comparison (e.g., Microsoft Lists / SharePoint or IT-approved database), and (5) two clear questions for IT before building a real version. Plain English, under 120 words."
+                    "prompt": "Draft a concise 5-line IT Handoff Note for a small practice prototype I built (Cedar Hollow Equipment Sign-Out Tracker). Include: (1) the 1-sentence workplace problem it solves, (2) the 3 screens in Version 1, (3) that it currently runs on made-up Green data only with no real user records, (4) my recommended workplace storage option from our comparison (e.g., Microsoft Lists / SharePoint or IT-approved database), and (5) two clear questions for IT before building a real version. Plain Language, under 120 words."
                   }
                 ],
                 "whyItMatters": "You now know how modern web hosting works end-to-end: version control holds your Save Points, and a host puts up the shop window. For official city tools, centralized IT handles governance, security, accessibility, and ongoing support through Microsoft 365 or Azure DevOps.",
@@ -3262,7 +3262,7 @@
                   {
                     "title": "Ask the AI to compare both routes",
                     "detail": "Paste the prompt below into any chat, adding your When-then line.",
-                    "prompt": "Task: [your When-then line]. For a small office team, compare a 3-step automation (such as Microsoft Forms plus Power Automate, or Google Forms email alerts) with a custom web app. Cover setup time, who maintains it, data safety and cost. Recommend one in plain English, under 150 words.",
+                    "prompt": "Task: [your When-then line]. For a small office team, compare a 3-step automation (such as Microsoft Forms plus Power Automate, or Google Forms email alerts) with a custom web app. Cover setup time, who maintains it, data safety and cost. Recommend one in plain language, under 150 words.",
                     "expect": "A side-by-side comparison and a recommendation, usually the automation for simple intake.",
                     "why": "Asking AI to compare a 3-step automation against a custom app surfaces setup time, data safety, and long-term IT maintenance side by side."
                   },

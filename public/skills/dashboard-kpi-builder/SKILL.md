@@ -24,7 +24,7 @@ Inspect the provided headers and sample rows (never ask for unredacted personal 
 
 ## Step 2: Define 3–5 Core KPIs (No Metric Bloat)
 For each KPI, output a structured card:
-- **KPI Name & Plain-English Question It Answers**
+- **KPI Name & Plain-Language Question It Answers**
 - **Exact Formula / Calculation Logic** (e.g., Excel `SUMIFS`, `COUNTIFS`, `AVERAGEIFS`, or ratio definition)
 - **Target / Benchmark** (or `[TBD by owner]`)
 - **Best Visual Type** (KPI card, trend line, horizontal bar, or stacked bar; avoid cluttered 3D charts or overloaded pie charts)

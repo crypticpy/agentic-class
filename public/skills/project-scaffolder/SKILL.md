@@ -14,7 +14,7 @@ metadata:
 Turn a vague idea or messy request into an organized **Project Folder (Context Packet)** with clear boundaries, realistic milestones, and a single source of truth before generating any final work.
 
 ## Step 1: Ask 5 Focused Intake Questions (Do Not Skip)
-Before writing the brief or setting up files, ask the user these 5 questions in plain English and wait for their answers (accept short bullet replies):
+Before writing the brief or setting up files, ask the user these 5 questions in plain language and wait for their answers (accept short bullet replies):
 
 1. **Goal & Audience:** Who is this for, and what decision or action should it help them take?
 2. **Deliverable Format:** What does the finished thing look like (e.g., 1-page brief, Excel dashboard, training guide, flyer, small internal app)?

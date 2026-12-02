@@ -72,7 +72,7 @@
 
 *Adapted from the Hoover Institution Government AI Playbook, GovAI Coalition Vendor AI FactSheet, and OMB Memorandum M-25-22. Attach to both new AI agreements and existing SaaS renewals.*
 
-| # | Plain-English Clause Requirement | Status (`Included / Redline Requested / Missing`) | Contract Reference / Notes |
+| # | Plain-Language Clause Requirement | Status (`Included / Redline Requested / Missing`) | Contract Reference / Notes |
 | :--- | :--- | :--- | :--- |
 | **1** | **Contractual No-Training & Data Ownership Warranty:** Customer retains 100% ownership of all prompts, files, context, and outputs; vendor never trains or improves foundation or third-party models on customer data without explicit written opt-in. | `[___]` | `[___]` |
 | **2** | **Sub-Processor Disclosure & 30 to 60 Days Advance Notice:** Vendor lists all underlying AI model providers, hosting regions, and retention windows, and gives 30 to 60 days advance written notice before enabling new AI features, swapping models, or changing data terms. | `[___]` | `[___]` |

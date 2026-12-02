@@ -31,11 +31,11 @@ Before drafting anything, remind the user once to share only non-confidential, p
 
 ## Step 2: Draft the Customized Risk Q&A Kit & Incident Card
 Using the user's answers, produce a clean, copy-ready Markdown packet containing:
-1. **Department Header & 3 Ground Rules:** Named owner/contact placeholders plus three plain-English rules ("No Robot Shield," approved tools for non-public work, and blameless early reporting).
+1. **Department Header & 3 Ground Rules:** Named owner/contact placeholders plus three plain-language rules ("No Robot Shield," approved tools for non-public work, and blameless early reporting).
 2. **3-Tier Human Sign-Off Matrix:** Customized to the user's real workflows across Tier 1 (Internal Drafts), Tier 2 (External Comms & Public Files), and Tier 3 (High-Impact Decisions).
 3. **ADA Title II & WCAG 2.1 Level AA 60-Second Check:** Practical 5-point pre-publish check (live selectable text instead of flat image posters, alt text, 4.5:1 contrast, heading tags, and built-in Accessibility Checker). Note the updated DOJ Interim Final Rule (April 20, 2026) dates of April 26, 2027 (populations >= 50,000) and April 26, 2028 (populations < 50,000 and special districts) for U.S. public entities, with a reminder to verify current status with Legal and the ADA Coordinator.
 4. **4-Step Blameless Mistake & Data Spill Response Card:** Actionable table covering Contain (first 15 minutes, including never pasting leaked data into a second AI tool), Report (same day, blameless), Fix & Verify, and Update Checklist (within 1 week).
-5. **10 Tailored Leadership, HR & Staff Q&As:** Direct, plain-English talking points answering the user's top local worries alongside core topics (accountability, blameless standards, pilot disclaimers, accidental spills, accessibility, job security, when to skip AI, citation checks, public records, and overriding AI).
+5. **10 Tailored Leadership, HR & Staff Q&As:** Direct, plain-language talking points answering the user's top local worries alongside core topics (accountability, blameless standards, pilot disclaimers, accidental spills, accessibility, job security, when to skip AI, citation checks, public records, and overriding AI).
 6. **Human-in-the-Loop Override Log:** Ready-to-use 6-column tracker table for Tier 3 workflows.
 
 ## Step 3: Final Review Checklist

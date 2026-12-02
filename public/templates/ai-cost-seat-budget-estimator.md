@@ -23,7 +23,7 @@
 
 *Match staff to the lowest tier that fits their weekly work. Avoid buying paid seats for 100% of staff on day one.*
 
-| Tier & Billing Model | Plain-English Translation | 2026 Ballpark Reference *(Verify Live)* | Recommended Share of Staff | Your Headcount / Units | Est. Monthly Cost ($) | Est. 12-Month Cost ($) | Target Role Criteria |
+| Tier & Billing Model | Plain-Language Translation | 2026 Ballpark Reference *(Verify Live)* | Recommended Share of Staff | Your Headcount / Units | Est. Monthly Cost ($) | Est. 12-Month Cost ($) | Target Role Criteria |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Tier 1: Included Work Chat** | Secure enterprise chat already bundled in your existing office plan (e.g., M365 Copilot Chat with Entra work login on eligible E3/E5/Business plans) | **$0 incremental** | **60% to 75%** | `[___]` | `$0` | `$0` | Occasional drafting, summarizing uploaded drafts, brainstorming, policy Q&A |
 | **Tier 2: Paid Workplace Seats (Standard)** | Fixed monthly license per person with deeper app integration and shared workspaces (e.g., ChatGPT Business / Claude Team ~$20 to $25/mo; M365 Copilot Business ~$21/mo; M365 Copilot Enterprise ~$30/mo annual) | **~$20 to $30 / user / mo** | **15% to 30%** | `[___]` | `$[___]` | `$[___]` | Daily writers, policy analysts, project managers, heavy Office/meeting roles |
@@ -76,7 +76,7 @@ Metered AI bills jump 5x to 15x faster than expected for four common reasons:
 
 ## 6. Simple Breakeven & Workflow Outcome Tracker
 
-### A. Plain-English Seat Breakeven Formula
+### A. Plain-Language Seat Breakeven Formula
 - `Breakeven Minutes Saved per Month = (Monthly Seat Cost / Fully Loaded Hourly Staff Rate) x 60`
 - **Worked Example:** At a `$50/hour` fully loaded staff cost, a `$30/month` paid seat breaks even at **36 minutes per month** (about 9 minutes per week) of genuine rework avoided.
 - **Your Calculation:** `($[___] / $[___]) x 60 = [___] minutes saved per month`.

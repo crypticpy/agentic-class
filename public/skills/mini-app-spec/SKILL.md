@@ -1,6 +1,6 @@
 ---
 name: mini-app-spec
-description: Use this skill when turning an operational spreadsheet, email chain, or manual form into a small internal app or clickable prototype. Produces a plain-English app specification, data fields, up to 3 user screens, a starter build prompt, and a security/privacy checklist before building in any tool.
+description: Use this skill when turning an operational spreadsheet, email chain, or manual form into a small internal app or clickable prototype. Produces a plain-language app specification, data fields, up to 3 user screens, a starter build prompt, and a security/privacy checklist before building in any tool.
 metadata:
   author: getting-started-ai-portal
   version: "1.1"
@@ -21,10 +21,10 @@ If not already provided, ask the user for:
 
 **STOP after Step 1** and propose the Version 1 scope boundary (3 core actions In Scope, everything else Out of Scope) and clean field list for the user's approval before writing the full spec and build prompt in Step 2.
 
-## Step 2: Produce the Plain-English App Spec & Self-Check Loop
+## Step 2: Produce the Plain-Language App Spec & Self-Check Loop
 Before presenting the final spec and build prompt (or clickable HTML prototype), run an internal self-check pass and fix any gap yourself:
 - Verify the design stays strictly at **3 screens or fewer** with zero unrequested logins, notifications, or complex admin panels.
-- Verify every required field in the Data Table has an explicit type and plain-English validation rule.
+- Verify every required field in the Data Table has an explicit type and plain-language validation rule.
 - Verify zero real personal details (names, emails, IDs) or passwords appear anywhere in sample rows or prototype code, and any browser preview clearly notes local-only storage (wrapping browser storage safely so sandboxed previews never break).
 
 ### 1. Problem & First Version Boundary
@@ -36,7 +36,7 @@ Before presenting the final spec and build prompt (or clickable HTML prototype),
 Provide a clean table with: `Field Name | Type (Text, Choice, Date, Person) | Required? | Example Value | Validation Rule`.
 
 ### 3. Screens & User Flow (Max 3 Screens)
-Describe each screen in plain English (no more than 3; move anything else to Out of Scope):
+Describe each screen in plain language (no more than 3; move anything else to Out of Scope):
 - **Home / List View:** Default columns, search/filter controls, and status badges
 - **Add / Edit Form:** Grouped fields with helper text
 - **Action View:** The one key action button (for example, Mark Returned or Mark Complete)

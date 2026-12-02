@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-12-02",
-  "teachPreamble": "Be my teacher for one subject: {topic}.\n\nReference summary from my study guide (align with these plain-English terms):\n{context}\n\nBefore you explain anything, ask me my role, what I already know about this, and which AI tool I use, and wait for my answer. Keep your explanations in plain English without unnecessary jargon. Remind me once not to share private or confidential work details.\n\nThen teach me in small pieces, one idea at a time:\n- Use plain English and one everyday comparison for each idea.\n- Use everyday office and workplace examples.\n- After each piece, ask me one question to check my understanding, and wait.\n- If I get it wrong, explain it a different way.\n\nBe honest about limits. Tell me when something is your opinion, when it may be out of date, and how I could check it. If the subject changes quickly, search for current information and give me your sources (or tell me plainly if web search is turned off on my account instead of guessing).\n\nDo not give me steps to follow in a tool unless I ask. I want to understand the idea first.\n\nI especially want to understand:\n{questions}\n\nFinish by asking me to explain the subject back in my own words, and correct anything I got wrong.\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
+  "teachPreamble": "Be my teacher for one subject: {topic}.\n\nReference summary from my study guide (align with these plain-language terms):\n{context}\n\nBefore you explain anything, ask me my role, what I already know about this, and which AI tool I use, and wait for my answer. Keep your explanations in plain language without unnecessary jargon. Remind me once not to share private or confidential work details.\n\nThen teach me in small pieces, one idea at a time:\n- Use plain language and one everyday comparison for each idea.\n- Use everyday office and workplace examples.\n- After each piece, ask me one question to check my understanding, and wait.\n- If I get it wrong, explain it a different way.\n\nBe honest about limits. Tell me when something is your opinion, when it may be out of date, and how I could check it. If the subject changes quickly, search for current information and give me your sources (or tell me plainly if web search is turned off on my account instead of guessing).\n\nDo not give me steps to follow in a tool unless I ask. I want to understand the idea first.\n\nI especially want to understand:\n{questions}\n\nFinish by asking me to explain the subject back in my own words, and correct anything I got wrong.\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
   "chapters": [
     {
       "id": "judgment",
@@ -204,7 +204,7 @@
             },
             {
               "name": "4. Release and Log",
-              "text": "Save a dated version and record plain-English bullets under Added, Changed, and Fixed in CHANGELOG.md so you never have to dig through old chats."
+              "text": "Save a dated version and record plain-language bullets under Added, Changed, and Fixed in CHANGELOG.md so you never have to dig through old chats."
             },
             {
               "name": "5. Measure Next",
@@ -234,7 +234,7 @@
               "name": "Martin Fowler / Thoughtworks: Spec-Driven Development",
               "maker": "Thoughtworks (Birgitta Böckeler)",
               "what": "Explains spec-first, spec-anchored, and spec-as-source workflows so written requirements act as the shared blueprint and stop AI agents from drifting across sessions.",
-              "needs": "Free to read online. Best paired with a plain-English SPEC.md in your project folder.",
+              "needs": "Free to read online. Best paired with a plain-language SPEC.md in your project folder.",
               "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
               "verified": true
             },
@@ -440,7 +440,7 @@
           "teachTopic": "choosing and planning a small practice project with AI tools",
           "teachQuestions": [
             "Which of these six small practice projects fits my job best, and why: (1) minutes to action list, (2) policy question sheet, (3) three-organization comparison, (4) intake chain, (5) one-page report, or (6) tested weekly briefing?",
-            "Once we pick one, how would you break that project into three or four plain-English steps? (It is fine to give me steps for this part.)",
+            "Once we pick one, how would you break that project into three or four plain-language steps? (It is fine to give me steps for this part.)",
             "What made-up data would I need so it stays 100% safe to practice with?",
             "How will I check by hand that the finished result is right?"
           ],
@@ -554,7 +554,7 @@
     {
       "id": "ideas",
       "title": "Core AI & Agent Concepts",
-      "summary": "Plain-English mental models for what agents are, how context and connectors work, and how multi-step workflows are coordinated.",
+      "summary": "Plain-Language mental models for what agents are, how context and connectors work, and how multi-step workflows are coordinated.",
       "entries": [
         {
           "id": "what-makes-an-agent",
@@ -726,7 +726,7 @@
           "explain": [
             "An agent can only work with what it can reach. In the course you gave it files by uploading them. A connector gives it a live link instead, so it can look up today's calendar, search a shared drive, or read a ticket queue without you exporting anything first.",
             "MCP stands for Model Context Protocol (think of it as a Universal Plug for AI apps). It is a shared standard for building these links, the same way USB-C is a shared standard for plugs. Before it, each AI tool needed its own connector for each app. Now an app maker can build one MCP connector, and the main AI tools can all use it.",
-            "The security risk has a plain-English name: Prompt Injection (hidden instructions tucked inside an outside email, web page, vendor PDF, or third-party file that try to trick your agent into doing something you did not ask for). When an agent can read untrusted outside content AND also send messages or edit files, an attacker does not need your password to cause trouble. That is why read-only access and manual approval before sending or writing are your strongest guardrails.",
+            "The security risk has a plain-language name: Prompt Injection (hidden instructions tucked inside an outside email, web page, vendor PDF, or third-party file that try to trick your agent into doing something you did not ask for). When an agent can read untrusted outside content AND also send messages or edit files, an attacker does not need your password to cause trouble. That is why read-only access and manual approval before sending or writing are your strongest guardrails.",
             "A connector also changes who is responsible for what the agent sees. Once it can read an inbox or a records system, everything in there is within its reach, including text written by outside people. For example, an outside email can contain wording that tricks the AI into doing something you did not ask for. For that reason, connecting a work system is a decision for your IT team. The course exercises used exported Green-data files so you could practice safely without one."
           ],
           "partsTitle": "What a connector is made of",
@@ -771,7 +771,7 @@
             "What problem was MCP created to solve?",
             "What is the difference between a read action and a write action, and why does it matter?",
             "What should I check before turning a connector on?",
-            "What is prompt injection in plain English, and why do read-only permissions and manual approval protect against untrusted emails, web pages, or files?"
+            "What is prompt injection in plain language, and why do read-only permissions and manual approval protect against untrusted emails, web pages, or files?"
           ],
           "askYourself": [
             "Which information do you export by hand every week? Would a live link change the result, or only save the export?",
@@ -960,7 +960,7 @@
           "oneLine": "A fleet is several orchestrators or agent teams running side by side and on a schedule, with a human Director supervising all of them.",
           "explain": [
             "A standing team (Level 4: Standing Routines) works on one recurring job together. A fleet (Level 5: Multi-Model Portfolios) means directing several orchestrators and teams across long-horizon work at once: three research assignments, a weekly briefing that runs itself, and an agent updating a project folder. What makes it a fleet is that you are no longer watching any one of them.",
-            "A practical fleet often uses more than one model or tool. Platforms such as Microsoft Copilot, Antigravity, Replit, and Lovable let you pick different models for different jobs, such as one model for plain-English writing, another for tables or code, and a separate model to review the draft.",
+            "A practical fleet often uses more than one model or tool. Platforms such as Microsoft Copilot, Antigravity, Replit, and Lovable let you pick different models for different jobs, such as one model for plain-language writing, another for tables or code, and a separate model to review the draft.",
             "You will also hear people talk about agent swarms: large groups of agents messaging one another and self-organizing without tight human checkpoints. Right now, full swarm behavior is too expensive, noisy, and unpredictable for everyday office work. Knowing the word helps you separate practical fleets from hype.",
             "Because the hard part is supervision, a fleet needs what any operations desk needs: one place where everything reports in, a clear split between items that need a decision and items for information, a rule that nothing leaves without human review, and a monthly cleanup of anything that saved nothing."
           ],
@@ -1219,7 +1219,7 @@
             "A chat window would do the job.",
             "The files are real work records and IT has not approved the tool.",
             "You are not able to check the result.",
-            "You downloaded a third-party SKILL.md from the web without reading its plain-English instructions first."
+            "You downloaded a third-party SKILL.md from the web without reading its plain-language instructions first."
           ],
           "toolsNote": "Desktop folder workbenches covered in Folder-Based AI Tools (all have desktop apps). Browser builders such as Replit and Lovable work in the cloud with similar habits and increasingly offer multi-model choices.",
           "tools": [
