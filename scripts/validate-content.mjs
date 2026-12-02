@@ -594,6 +594,9 @@ for (const unit of workJson.units) {
     if (screen.visual === "translations" && !(workJson.translations?.length >= 3)) {
       errors.push(`${where}: the translations visual needs at least 3 rows`);
     }
+    if (typeof screen.coachContext !== "string" || screen.coachContext.trim().length < 120) {
+      errors.push(`${where}: needs a self-contained "coachContext" (>= 120 chars) so the Coach prompt works in a fresh AI chat`);
+    }
     for (const link of screen.buildsOn ?? []) {
       const sectionLink = link.href.match(/^\/(put-ai-to-work|build-bigger-projects)\?screen=([a-z0-9-]+)$/);
       if (sectionLink) {
@@ -618,7 +621,7 @@ for (const unit of workJson.units) {
     }
   }
 }
-for (const token of ["{goal}", "{done}", "{focus}"]) {
+for (const token of ["{goal}", "{context}", "{checkpoints}", "{done}", "{focus}"]) {
   if (!workJson.coachPreamble?.includes(token)) {
     errors.push(`${sectionName}: coachPreamble is missing ${token}`);
   }
@@ -679,7 +682,7 @@ for (const chapter of guideJson.chapters) {
     }
   }
 }
-for (const token of ["{topic}", "{questions}"]) {
+for (const token of ["{topic}", "{context}", "{questions}"]) {
   if (!guideJson.teachPreamble?.includes(token)) errors.push(`Field Guide: teachPreamble is missing ${token}`);
 }
 

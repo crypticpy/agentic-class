@@ -88,7 +88,7 @@
       "does": "Tries to knock the recommendation down."
     }
   ],
-  "coachPreamble": "Act as my coach for one work habit: {goal}.\n\nStart by asking me what I already know about this and what real work I want to try it on. Wait for my answer before explaining anything. Remind me once not to share private, personal, or confidential details.\n\nThen walk me through the job one small step at a time:\n- Keep each message short and in plain English.\n- Hand each step back to me to try in my own words before we move on.\n- Focus on: {focus}\n\nWhen I finish, I should have:\n{done}\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
+  "coachPreamble": "Act as my coach for one work habit from my self-paced AI at Work course: {goal}.\n\nContext from my course (use this exact framework and definitions when coaching me):\n{context}\n\nHow to coach me:\n- Start by asking me what I already know about this habit and what real work from my job I want to try it on. Wait for my answer before explaining anything.\n- Remind me once to use Green data only (made-up or public information) and never paste private, personal, or confidential work details.\n- Keep each message short and in plain English.\n- Walk me through one small step at a time and hand each step back to me to try in my own words before we move on.\n- Coaching focus: {focus}\n\nQuality checkpoints to verify with me along the way:\n{checkpoints}\n\nWhen I finish, I should have:\n{done}\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
   "units": [
     {
       "id": "unit-0",
@@ -162,7 +162,8 @@
               "src": "/images/five-levels-ladder.webp",
               "alt": "A staircase of five ascending levels of working with AI, from Level 1 The Client at the bottom to Level 5 The Director at the top."
             }
-          ]
+          ],
+          "coachContext": "I am placing myself on a five-level skill ladder for everyday office work with AI (as of late 2026 / early 2027). Before Level 1 is basic one-question, one-answer chat. At every level, a human still reviews everything before it leaves, and people should climb one level at a time based on what they do every week (not something they tried once). Levels 1 to 3 work inside a regular chat AI tool; Levels 4 and 5 can also pair different models or tools for their strengths."
         },
         {
           "id": "workload-audit",
@@ -180,7 +181,7 @@
           ],
           "worked": {
             "intro": "Riley Park, Front-Desk Lead at Cedar Hollow, listed ten tasks and sorted them. Open the example to see the full table and the three Riley chose.",
-            "prompt": "Help me audit my workload. I will list 8 to 15 things I do in a normal week or month, with a rough time for each and how often it happens.\n\nWait for my list. Then put each task in a table with these columns: Task, How often, Time each time, Who decides the steps, Who decides if it is right, Sort.\n\nSort each one as Keep, Saved Checklist, Agent with review, or Not yet. Explain each choice in one line.\n\nFinish by recommending three tasks to hand off first. For each, say what I will still do myself and how I will check the result. Use only the tasks and times I give you. Do not invent any.",
+            "prompt": "Help me audit my workload. I will list 8 to 15 things I do in a normal week or month, with a rough time for each and how often it happens.\n\nWait for my list. Then put each task in a table with these columns: Task, How often, Time each time, Who decides the steps, Who decides if it is right, Sort.\n\nSort each task into one of these four buckets:\n- Keep: needs my human judgment, accountability, or relationships.\n- Saved Checklist: repeats the exact same steps every time.\n- Agent, with review: steps vary, and I can check the result myself in 10 minutes or less.\n- Not yet: touches confidential data or a work system my AI tool is not approved to use.\n\nExplain each choice in one line. Finish by recommending three tasks to hand off first. For each, say what I will still do myself and how I will check the result in under 10 minutes. Use only the tasks and times I give you. Do not invent any.",
             "exampleId": "workload-audit-example",
             "practiceFileIds": []
           },
@@ -224,7 +225,8 @@
               "label": "Course 1.2: The \"Who Decides?\" Test",
               "href": "/learn?part=1&screen=a-1-agents-explained"
             }
-          ]
+          ],
+          "coachContext": "We sort 8 to 15 weekly or monthly office tasks using the \"Who Decides?\" test: (1) Who decides the steps? (2) Who decides whether the result is right? Each task lands in exactly one of four buckets: - Keep: requires human judgment, accountability, or relationships. - Saved Checklist: repeats the same fixed steps every time (best for a reusable checklist/workflow). - Agent, with review: the steps vary, and I can verify the output myself in 10 minutes or less. - Not yet: requires confidential data or a live work system that my AI tool is not approved to touch. If I cannot describe a 10-minute verification check in one sentence, move the task back to Keep."
         }
       ]
     },
@@ -307,7 +309,8 @@
               "src": "/images/research-brief-anatomy.webp",
               "alt": "A one-page brief with six labeled parts: the question, the decision it serves, what we already believe, in and out of scope, sources to trust, and what to return."
             }
-          ]
+          ],
+          "coachContext": "In this course, a \"Long Assignment\" (deep research brief) fits on one page and has six required parts before any research starts: (1) The question (must end in a question mark and be answerable with evidence, not an opinion), (2) The decision it serves (who decides what, and by when), (3) What I already believe (including the answer I am hoping for, written down so the research tests it instead of confirming it), (4) In scope and out of scope, (5) Sources to trust vs. sources to treat with caution (such as vendor marketing), and (6) What format to hand back. Do not start researching until the brief is complete."
         },
         {
           "id": "vendor-scan",
@@ -377,7 +380,8 @@
               "label": "Work Recipe: Compare Vendor Quotes Side by Side",
               "href": "/projects?recipe=vendor-quote-comparison"
             }
-          ]
+          ],
+          "coachContext": "An early vendor/market scan happens before formal purchasing and never replaces procurement rules. Every vendor statement must be sorted into one of three categories: (1) Checkable fact (verifiable independently), (2) Needs proof (a claim to test in a demo or reference check), or (3) Sales language (marketing fluff). True yearly cost must be calculated using my own real volumes (checking per-user, per-booking, or transaction fees), and I must redo the arithmetic myself. Finish with 8 pointed demo questions, including one about exporting our data if we ever leave."
         },
         {
           "id": "peer-cities",
@@ -390,7 +394,7 @@
           "idea": [
             "\"How do similar organizations handle this?\" is one of the most useful questions at work. It is also one of the easiest places for AI to answer from memory, mix two organizations together, or cite a five-year-old article as if it were current policy.",
             "Public sources rarely publish real costs or what went wrong. A peer scan gives you a shortlist of comparable organizations to call or email and the exact questions to ask. It does not replace a direct conversation.",
-            "Expect blanks. Cost and \"what went wrong\" are rarely published. Leave a cell blank when nothing was published, and use the blanks as your list of cities to phone."
+            "Expect blanks. Cost and \"what went wrong\" are rarely published. Leave a cell blank when nothing was published, and use the blanks as your list of organizations to call."
           ],
           "worked": {
             "intro": "This is a real snapshot, run on November 30, 2026, of how three real cities let residents book park facilities. Open the example, then open the links and check the quotes yourself. Pages change, so you may find one that no longer matches. Spotting that is what the exercise is for.",
@@ -446,7 +450,8 @@
               "label": "Course 3.2: Audit Sources",
               "href": "/learn?part=3&screen=c-1-skills-vs-mcp"
             }
-          ]
+          ],
+          "coachContext": "A peer-organization scan compares how 3 to 5 similar organizations handle a service, policy, or process. First agree on fair comparison criteria (size, sector, or region). Every filled table cell must come from a primary source (the organization's own website, published report, policy, or audit) and include a live link, a direct quote, and a date. Mark any news article or vendor page clearly. Leave a cell blank when nothing is published and list it in a \"Could not confirm\" section. Blanks become my shortlist of peer organizations to call or email directly."
         },
         {
           "id": "read-evidence",
@@ -514,7 +519,8 @@
               "label": "Course 1.4: Lock AI to Official Policies",
               "href": "/learn?part=1&screen=a-3-notebooks-setup"
             }
-          ]
+          ],
+          "coachContext": "To evaluate a report, audit, or best-practice guide critically instead of summarizing it blindly, sort every key statement into one of four categories: (1) Measured finding (counted or observed with numbers), (2) Opinion, (3) Sales language, or (4) Recommendation. Cite the exact section or page number for each row. Test the strength of each measurement (before/after records vs. self-selected survey, sample size, comparison group, and who paid for the report). Always end with \"What this document does not tell you\" (missing costs, missing staff hours, missing downsides)."
         },
         {
           "id": "trend-briefing",
@@ -584,7 +590,8 @@
               "label": "Work Recipe: Spot Anomalies & Trends in Service Tickets",
               "href": "/projects?recipe=service-ticket-trends"
             }
-          ]
+          ],
+          "coachContext": "A one-page trend briefing answers two questions for a busy leader: what is changing, and what does it mean for us? It follows three strict accuracy rules: (1) Date every claim and drop anything undated (include a \"What we left out\" list and a run date). (2) Count independent sources: one article is only a mention; calling something a \"trend\" requires at least two independent sources (not one vendor press release), and less than 12 months of internal data may just be seasonal. (3) Keep internal file facts strictly separate from outside sources, and end every item with one practical \"so what\" sentence."
         }
       ]
     },
@@ -670,7 +677,8 @@
               "src": "/images/chain-with-gates.webp",
               "alt": "Four steps in a row, data check, count, draft and you decide, with a checkpoint gate between each pair."
             }
-          ]
+          ],
+          "coachContext": "A chain (workflow) links repeated steps so one input turns into a finished package. Before building, map every step in a table with: What goes in, What is done, What comes out, and a Gate (a human verification check after each handoff). Each step's output must match the next step's input. For every handoff, name one specific way an error could slip through silently if unchecked. At least one final judgment step must be marked \"You decide\" so the human stays accountable."
         },
         {
           "id": "first-chain",
@@ -749,7 +757,8 @@
               "src": "/images/chain-with-gates.webp",
               "alt": "Four steps in a row, data check, count, draft and you decide, with a checkpoint gate between each pair."
             }
-          ]
+          ],
+          "coachContext": "Running a chain by hand first proves the workflow works before automating it. Steps can reuse existing saved checklists (prompts or SKILL.md files) linked in order. Stop at every gate and perform the check before passing output to the next step; never wave a gate through. Then run the whole chain a second time on the exact same input: wording may vary, but every counted number must match. If numbers change between runs, tighten the step instructions before saving the one-page chain card."
         },
         {
           "id": "tool-runs-chain",
@@ -767,7 +776,7 @@
           ],
           "worked": {
             "intro": "Section 4 of the example shows the complaint chain run by an agent in one go. It stopped three times, corrected one of its own sentences, and left the recommendation to Riley.",
-            "prompt": "Run the chain on the attached chain card, using the attached file.\n\nWork through the steps in order by yourself, with these rules:\n1. Stop at every gate. Show me the gate check and wait for my go-ahead.\n2. If a gate check fails, fix the step and show me again.\n3. Do not start any step marked \"You decide\".\n4. Do not send, share or save anything outside this chat.\n\nWhen you reach the end, give me an account of your work: what you did at each step, what you changed in the data, and anything you were unsure about.",
+            "prompt": "Run the chain on the attached chain card (from Screen 2.1), using the attached data file (booking-complaint-log.csv).\n\nWork through the steps in order by yourself, with these rules:\n1. Stop at every gate. Show me the gate check and wait for my go-ahead.\n2. If a gate check fails, fix the step and show me again.\n3. Do not start any step marked \"You decide\".\n4. Do not send, share or save anything outside this chat.\n\nWhen you reach the end, give me an account of your work: what you did at each step, what you changed in the data, and anything you were unsure about.\n\n[Attach or paste your chain card here if you are starting a fresh chat, along with your CSV file]",
             "exampleId": "workflow-chain-example",
             "practiceFileIds": [
               "booking-complaint-log",
@@ -821,7 +830,8 @@
               "label": "Course 4.13: Automate Instead",
               "href": "/learn?part=4&screen=d-9-automate-instead"
             }
-          ]
+          ],
+          "coachContext": "Now an agent executes the mapped chain from the chain card in one run, while keeping human control intact. The agent must still stop at every gate, show the gate check, and wait for approval before moving on, and must never perform any step marked \"You decide\". At the end, the agent must provide an \"account of work\" listing what it did at each step, what it changed in the data, and anything it was unsure about. Always read the account of work BEFORE the finished result, and compare key numbers against my earlier by-hand runs."
         }
       ]
     },
@@ -892,7 +902,8 @@
               "src": "/images/engagement-phases.webp",
               "alt": "Five phases in a row, scope, diagnose, options, recommend and challenge, each with the role that does it."
             }
-          ]
+          ],
+          "coachContext": "At Level 3 (The Orchestrator), we use a five-phase consulting method to solve a real operational decision (one where someone must decide whether to do X, with more than one reasonable answer). Each phase uses a separate specialist role so the AI does not agree with itself. In particular, the Critic (Phase 5) runs in a separate chat seeing only the recommendation, never the reasoning. If the problem is just a routine task rather than a real decision, push me to pick a better problem or handle it at Level 1."
         },
         {
           "id": "scope-diagnose",
@@ -967,7 +978,8 @@
               "label": "Course 2.3: Catch 5 CSV Traps",
               "href": "/learn?part=2&screen=b-3-excel-dashboard"
             }
-          ]
+          ],
+          "coachContext": "This covers Phases 1 and 2 of our five-phase consulting engagement. Phase 1 (Scope, as Engagement Manager): define the decision, who decides, deadline, what is out of scope, and the rules/constraints any answer must meet. Phase 2 (Diagnose, as Analyst): count how things work today strictly from source files. Before counting anything, check the data for exact duplicate rows, inconsistent category spellings, and gaps, and list every cleanup change. Label every single number as \"From the files\", \"Assumption\", or \"Estimate\", and list what the data cannot show."
         },
         {
           "id": "options-recommend",
@@ -985,7 +997,7 @@
           ],
           "worked": {
             "intro": "This is Phases 3 and 4 of the Cedar Hollow engagement. Notice that \"change nothing\" is not free: it takes $3,600 a year in cash plus 375 hours of staff time (worth about $12,000 in staff capacity, kept separate from the cash budget).",
-            "prompt": "Continue the engagement using the scope and diagnosis we agreed. I have also attached two vendor sales sheets.\n\nPhase 3, as Strategist: give three real options. One must be \"change nothing\". For each option show: cash cost in year 1, cash cost over 3 years, staff time a year (kept separate from cash), what it fixes, what it does not fix, and which of our rules it meets. Show all arithmetic. Then stop and wait for me.\n\nPhase 4, as Engagement Manager, only after I say continue: recommend one option or a sequence. Put the recommendation in the first sentence. Give the three strongest reasons, then the three assumptions it depends on.\n\nDo not describe staff hours saved as money saved. Label every number as From the files, Assumption or Estimate.",
+            "prompt": "Continue our five-phase consulting engagement using the Scope and Diagnosis we agreed in Screen 3.2. I have also attached two vendor sales sheets.\n\nPhase 3, as Strategist: give three real options. One must be \"change nothing\". For each option show: cash cost in year 1, cash cost over 3 years, staff time a year (kept separate from cash), what it fixes, what it does not fix, and which of our rules it meets. Show all arithmetic. Then stop and wait for me.\n\nPhase 4, as Engagement Manager, only after I say continue: recommend one option or a sequence. Put the recommendation in the first sentence. Give the three strongest reasons, then the three assumptions it depends on.\n\nDo not describe staff hours saved as money saved. Label every number as From the files, Assumption or Estimate.\n\n[Run this in the same chat as Screen 3.2, or paste your agreed Scope and Diagnosis below if starting a fresh chat]",
             "exampleId": "consulting-engagement-example",
             "practiceFileIds": [
               "booking-vendor-one-pagers",
@@ -1037,7 +1049,8 @@
               "label": "Work Recipe: Executive Business Case",
               "href": "/projects?recipe=executive-business-case"
             }
-          ]
+          ],
+          "coachContext": "This covers Phases 3 and 4 of our five-phase consulting engagement. Phase 3 (Options, as Strategist): build three genuine options someone could reasonably pick, and one MUST be \"change nothing\" costed just as honestly as the others. Compare every option on the exact same rows: Year-1 cash cost, 3-year cash cost, and annual staff time kept STRICTLY separate from cash (staff hours saved are not budget dollars saved unless a budget line changes). Show all arithmetic. Phase 4 (Recommend, as Engagement Manager): put the recommendation in the very first sentence, followed by its strongest reasons and the key assumptions it depends on."
         },
         {
           "id": "red-team",
@@ -1105,7 +1118,8 @@
               "label": "Course 3.5: The 4-Role AI Council",
               "href": "/learn?part=3&screen=c-4-claude-cowork"
             }
-          ]
+          ],
+          "coachContext": "This covers Phase 5 (Challenge / Red Team) of our consulting engagement. A useful Critic needs three rules: (1) give it a sharp, specific skeptical role (e.g., skeptical finance director or auditor), (2) start it in a brand-new chat and paste ONLY the recommendation and assumptions (never the reasoning that led to it, so it does not anchor on your argument), and (3) tell it to skip praise and tie every objection to a specific number or assumption. Judge the critic by what it forces you to revise: if nothing changes, the critic was too soft. The human still decides which objections to accept."
         },
         {
           "id": "hand-over",
@@ -1177,7 +1191,8 @@
               "label": "Course 3.1: The Trust Ladder",
               "href": "/learn?part=3&screen=building-blocks"
             }
-          ]
+          ],
+          "coachContext": "This is the Level 3 turning point: handing the entire five-phase consulting engagement (Scope, Diagnose, Options, Recommend, Challenge) to one lead orchestrator agent that assigns specialist helpers (sub-agents). Always require two safeguards: (1) the lead agent shows its step-by-step plan and waits for approval before starting, and (2) it delivers an \"account of work\" at the end showing which helper did what, which files were read, and any open questions. Because I already ran the engagement by hand once, compare at least three numbers and rules against my by-hand run, then send back instruction fixes (fixing the cause, not just the memo)."
         }
       ]
     },
@@ -1263,7 +1278,8 @@
               "src": "/images/standing-team-memory.webp",
               "alt": "Four roles, researcher, analyst, drafter and critic, around a shared folder holding standing instructions, reference files and a running log, with you as manager above."
             }
-          ]
+          ],
+          "coachContext": "At Level 4 (The Manager), a standing agent team handles recurring weekly or monthly work instead of a one-off project. Keep the team small (3 to 4 specialist roles, such as Researcher, Analyst, Drafter, and an independent Critic). Every deliverable must have exactly one owner (like a RACI), every role must have an explicit \"May not do\" boundary, and handoffs between roles must specify what a good handoff contains. As a Manager, I can also pair different AI models or tools for different roles (for example, one model for writing, another for structured analysis, and a separate model as Critic). The human always owns the final review and sign-off."
         },
         {
           "id": "team-memory",
@@ -1344,7 +1360,8 @@
               "src": "/images/standing-team-memory.webp",
               "alt": "Four roles, researcher, analyst, drafter and critic, around a shared folder holding standing instructions, reference files and a running log, with you as manager above."
             }
-          ]
+          ],
+          "coachContext": "A standing AI team forgets everything in a new chat unless given a shared project space (Project Folder / Workspace) containing three parts: (1) Standing instructions (under 200 words: purpose, audience, and rules every role follows), (2) Reference files (documents treated as authoritative sources, Green/approved data only), and (3) A plain-text Running Log (dated list of decisions, corrections, and open questions updated at the end of every session, portable even when switching models or tools). Prove memory works with the \"Fresh-Session Test\": open a brand-new chat in the project space and ask only \"Where are we, and what is still open?\""
         },
         {
           "id": "review-not-do",
@@ -1417,7 +1434,8 @@
               "src": "/images/ten-minute-review.webp",
               "alt": "Three columns: read in full, sample three facts at random, and send back if a number has no source."
             }
-          ]
+          ],
+          "coachContext": "A Manager reviews AI team output in about 10 minutes instead of blindly trusting it or redoing the whole job from scratch. Our 10-minute review routine has three parts: (1) Read in full: the opening paragraph, every number, every recommendation, and any \"could not confirm\" list. (2) Sample at random: pick 3 facts at random (not just ones that look suspicious) and trace each back to its original source myself; if 1 of 3 is wrong, sample 3 more. (3) Send-back rules: define clearly what triggers a send-back (e.g., an unsourced number, a skipped step, or a critic who raised nothing new)."
         },
         {
           "id": "team-wrong",
@@ -1480,7 +1498,8 @@
               "label": "Course 3.6: When Simple Beats Complex",
               "href": "/learn?part=3&screen=c-5-effective-agents"
             }
-          ]
+          ],
+          "coachContext": "When a standing team makes a mistake, first ask whether it is a one-off or a repeat pattern. If it is new, fix the output. If it has happened before, trace the root cause (instructions, reference files, or a handoff) and add ONE specific sentence to the responsible role's instructions rather than rewriting everything. Record the fix with a date in the Running Log, and check after the next run that it held without breaking anything else. Key warning signs to watch for: unsourced numbers, rounded numbers where files have exact ones, staff time described as budget savings, sales language presented as findings, and an agreeable critic."
         }
       ]
     },
@@ -1566,7 +1585,8 @@
               "src": "/images/ready-when-you-arrive.webp",
               "alt": "A written standing order leads to public web pages being checked on a schedule, and a short briefing waiting on a desk in the morning."
             }
-          ]
+          ],
+          "coachContext": "At Level 5 (The Director), a scheduled briefing (also called a standing order) runs automatically on a schedule so preparation is waiting when work starts, never adding off-hours work. Start strictly with PUBLIC sources only (published reports, peer web pages, notices) so no work system connection is needed; connecting any work system requires IT approval and the written briefing spec. A complete written specification includes: schedule/timing, exact topic, allowed public sources, length limit, what it must NOT do, a rule that every item needs a date and link, permission to say \"Nothing new\", and a review/stop date."
         },
         {
           "id": "side-by-side",
@@ -1635,7 +1655,8 @@
               "label": "Course 3.6: Right-Size Your Setup",
               "href": "/learn?part=3&screen=c-5-effective-agents"
             }
-          ]
+          ],
+          "coachContext": "Running 2 or 3 independent AI workstreams in parallel is the everyday office version of an Agent Fleet (Level 5: The Director), often pairing different models or tools by strength. Every workstream needs its own short brief covering: the job in one sentence, allowed sources, what it must NOT do, what \"done\" looks like, and a \"when unsure\" rule (either stop and ask, or leave a blank, list the question, and continue). Boundary rule: no two workstreams get the same job. Whenever two touch the same subject, put an explicit boundary sentence in BOTH briefs stating where one stops and the other starts. Start the longest job first."
         },
         {
           "id": "morning-desk",
@@ -1706,7 +1727,8 @@
               "src": "/images/morning-desk.webp",
               "alt": "Two inbox trays on a desk, one for items that need your decision and one for information, with an arrow showing decisions come first."
             }
-          ]
+          ],
+          "coachContext": "A \"Morning Desk\" is one central place where finished or waiting work from parallel agents lands, sorted into exactly two buckets: (1) Needs my decision (an agent stopped at a gate, asked a question, or needs approval; highest-blocking items first) and (2) For information (finished packets ready for reading and 3-fact random sampling from Screen 4.3). Always clear \"Needs my decision\" first so blocked agents can resume, then sample-review finished work. Core rule: nothing leaves the desk without a human reading it start to finish, and if I forgot I started a job, I am running too many."
         },
         {
           "id": "right-size-fleet",
@@ -1769,7 +1791,8 @@
               "label": "Course 3.6: Right-Size Your Setup",
               "href": "/learn?part=3&screen=c-5-effective-agents"
             }
-          ]
+          ],
+          "coachContext": "Every standing chain, team, or scheduled briefing has three real costs: plan allowance/usage, my review attention, and drift risk. We stop at small, bounded Fleets (often 1 chain, 1 small team, and 1 scheduled briefing) and intentionally skip autonomous agent Swarms (large self-coordinating groups of agents), which are currently too costly and hard to audit for everyday office work. In a monthly fleet audit, list every standing job, name one concrete thing it saved or caught last month, total my actual weekly review minutes, assign a verdict (Keep, Change, or Remove; defaulting to Remove if I cannot name a real example), and write a one-sentence rule for adding anything new."
         }
       ]
     },
@@ -1798,7 +1821,7 @@
           ],
           "worked": {
             "intro": "Here is Riley Park's plan at the end of the section. It fits on one page.",
-            "prompt": "Help me write a one-page operating plan for how I use AI at work. Ask me for each section one at a time and wait for my answer:\n\n1. The work I have handed off. For each: how it runs, what I still do myself, and how I check it.\n2. My team: each role, what it owns, and what it may not do.\n3. My standing orders: when each runs, what it produces, and which sources it uses.\n4. My review routine, in three lines.\n5. My safety gates: what data I use, what must be read by me before it goes anywhere, and what I have not connected.\n6. My limits: how many things I run at once, and my rule for removing one.\n7. What I want to learn next.\n\nUse my words. Keep it to one page. Do not add tasks, tools or claims I did not give you.",
+            "prompt": "Help me write a one-page operating plan for how I use AI at work. Ask me for each section one at a time and wait for my answer:\n\n1. The work I have handed off. For each: how it runs, what I still do myself, and how I check it.\n2. My team: each role, what it owns, and what it may not do.\n3. My scheduled briefings (standing orders): when each runs, what it produces, and which sources it uses.\n4. My review routine, in three lines.\n5. My safety gates: what data I use, what must be read by me before it goes anywhere, and what I have not connected.\n6. My limits: how many things I run at once, and my rule for removing one.\n7. What I want to learn next.\n\nUse my words. Keep it to one page. Do not add tasks, tools or claims I did not give you.",
             "exampleId": "operating-plan-example",
             "practiceFileIds": []
           },
@@ -1838,7 +1861,8 @@
           "capabilities": [],
           "fallback": "",
           "skillSlug": "put-ai-to-work-coach",
-          "buildsOn": []
+          "buildsOn": [],
+          "coachContext": "A one-page Operating Plan summarizes everything I ACTUALLY run today across Levels 1 to 5 (nothing aspirational) so I can share it with a supervisor or IT team. It has seven required sections: (1) Work handed off (how each runs, what I still do, and how I check it), (2) My standing team (roles, owners, \"may not do\" limits, and any model/tool pairings), (3) Scheduled briefings / standing orders (timing, output, public sources), (4) My review routine in three lines, (5) Safety gates (data rules, human sign-off rule, and what is NOT connected to work systems), (6) Limits (max parallel jobs and monthly removal rule), and (7) What I want to learn next."
         }
       ]
     }

@@ -74,6 +74,7 @@ export function chapterForEntry(entryId: string): GuideChapter {
 export function buildTeachPrompt(entry: GuideEntry): string {
   return guide.teachPreamble
     .replace("{topic}", entry.teachTopic)
+    .replace("{context}", `${entry.plain}. ${entry.oneLine}`)
     .replace(
       "{questions}",
       entry.teachQuestions.map((q) => `- ${q}`).join("\n")

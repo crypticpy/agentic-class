@@ -69,6 +69,8 @@ export interface SectionScreen {
   };
   coachGoal: string;
   coachFocus: string;
+  /** Plain-English framework/rules from this screen injected into the Coach prompt so a fresh AI chat has full context. */
+  coachContext: string;
   /** The verification habit for this screen. */
   check: { title: string; steps: string[] };
   /** Short example per department id. */
@@ -168,10 +170,48 @@ export function createSection(raw: SectionRaw, config: SectionConfig): GuidedSec
       screens.filter((s) => completedAppSteps.includes(progressKey(s.id))).length,
     unitForScreen: (screenId) =>
       liveUnits.find((u) => u.screens?.some((s) => s.id === screenId)) ?? liveUnits[0],
-    buildCoachPrompt: (screen) =>
-      raw.coachPreamble
+    buildCoachPrompt: (screen) => {
+      const contextParts: string[] = [screen.coachContext.trim()];
+
+      if (screen.visual === "shifts" && raw.shifts?.length) {
+        contextParts.push(
+          "The Five Levels of Working with AI used in this course:\n" +
+            raw.shifts
+              .map(
+                (s) =>
+                  `- Level ${s.number}: ${s.name} (${s.role}): from ${s.from.toLowerCase()} to ${s.to.toLowerCase()}.`
+              )
+              .join("\n")
+        );
+      }
+
+      if (screen.visual === "phases" && raw.phases?.length) {
+        contextParts.push(
+          "The five consulting engagement phases used in this course:\n" +
+            raw.phases
+              .map((p) => `- Phase ${p.number}: ${p.name} (${p.role}): ${p.does}`)
+              .join("\n")
+        );
+      }
+
+      if (screen.visual === "translations" && raw.translations?.length) {
+        contextParts.push(
+          "How the chat habits from earlier in the course map to folder-based agent tools:\n" +
+            raw.translations
+              .map((t) => `- ${t.known} -> ${t.becomes}: ${t.note}`)
+              .join("\n")
+        );
+      }
+
+      return raw.coachPreamble
         .replace("{goal}", screen.coachGoal)
+        .replace("{context}", contextParts.join("\n\n"))
+        .replace(
+          "{checkpoints}",
+          screen.brief.checkpoints.map((c) => `- ${c}`).join("\n")
+        )
         .replace("{done}", screen.brief.done.map((d) => `- ${d}`).join("\n"))
-        .replace("{focus}", screen.coachFocus),
+        .replace("{focus}", screen.coachFocus);
+    },
   };
 }

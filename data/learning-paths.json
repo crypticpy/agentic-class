@@ -1556,7 +1556,7 @@
                   {
                     "title": "Run the Plan-Before-Build gate with your chosen angle",
                     "detail": "A 'Plan-Before-Build gate' is a simple rule you paste into chat telling AI not to draft the final deliverable yet. Instead, it asks up to 3 clarifying questions and shows you a numbered step-by-step plan for your sign-off first. Pick your favorite angle from Step 2, click Copy prompt below, paste it into the chat along with the request below, and press Enter.",
-                    "prompt": "The deliverable I want: the wording for a one-page staff flyer and a short announcement email. Treat the notes above as my Project Folder.",
+                    "prompt": "The deliverable I want: the wording for a one-page staff flyer and a short announcement email. Treat the notes above (or pasted below) as my Project Folder (my only trusted source facts; do not invent details).",
                     "expect": "A short summary of the notes, a numbered plan of 4 to 8 steps, up to 3 questions with suggested answers, and no flyer yet.",
                     "show": "skillPrompt",
                     "why": "Inserting the Plan-Before-Build gate stops AI from sprinting off and drafting the wrong assets before you approve the steps."
@@ -1705,7 +1705,7 @@
                   {
                     "title": "Load it and test once",
                     "detail": "Start a new chat and attach SKILL.md with the paperclip or + button, or paste its text. Your platform may let you install it as a skill; see the platform notes. Then send the test below.",
-                    "prompt": "Use my attached Saved Checklist on these notes. Week of March 8. Total attendance 212, last week 198. Youth soccer: 48 players, one goal net torn. Swim lessons: 36, a lifeguard was out sick Tuesday. Community garden: 15 volunteers planted new beds. Good news: the senior fitness waitlist is cleared.",
+                    "prompt": "Follow the steps in my attached Saved Checklist (SKILL.md file) on these notes. Week of March 8. Total attendance 212, last week 198. Youth soccer: 48 players, one goal net torn. Swim lessons: 36, a lifeguard was out sick Tuesday. Community garden: 15 volunteers planted new beds. Good news: the senior fitness waitlist is cleared.",
                     "expect": "A subject line, headline numbers, one line per program you gave, a 'Needs attention' list, and nothing invented.",
                     "why": "Testing your newly packaged Skill once on sample notes proves it triggers cleanly and produces consistent output on demand."
                   }

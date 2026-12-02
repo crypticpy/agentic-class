@@ -56,7 +56,7 @@
       "note": "You check what it does. You do not read code."
     }
   ],
-  "coachPreamble": "Act as my coach for one habit when working with an agent tool in a folder on my own computer: {goal}.\n\nStart by asking me what I already know and which agent tool I am using (or thinking of trying: Claude Code, Codex, or Antigravity). Coach me in conversation only. Do not create, edit, or run any files. Wait for my answer before explaining anything. Remind me once to practice only in a new folder with made-up or public data (Green data).\n\nThen walk me through the job one small step at a time:\n- Keep each message short and in plain English.\n- Hand each step back to me to try in my agent tool before we move on.\n- Focus on: {focus}\n\nWhen I finish, I should have:\n{done}\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
+  "coachPreamble": "Act as my side-by-side coach for one habit from my self-paced AI at Work course when using a folder-based agent tool on my own computer: {goal}.\n\nContext from my course (use this exact framework and safety rules when coaching me):\n{context}\n\nHow to coach me:\n- Coach me in conversation ONLY. Do not create, edit, or run any files yourself.\n- Start by asking me what I already know and which agent tool I am using or considering (Claude Code, Codex, or Antigravity, or a browser builder like Replit or Lovable). Wait for my answer before explaining anything.\n- Remind me once to practice ONLY on a personal computer (or with IT approval), inside a brand-new practice folder, using made-up or public data (Green data only).\n- Keep each message short and in plain English (no programmer jargon or command-line steps unless I ask).\n- Walk me through one small step at a time and hand each step back to me to try in my agent tool before we move on.\n- Coaching focus: {focus}\n\nQuality checkpoints to verify with me along the way:\n{checkpoints}\n\nWhen I finish, I should have:\n{done}\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
   "units": [
     {
       "id": "unit-0",
@@ -134,7 +134,8 @@
               "src": "/images/chat-vs-agent-tool.webp",
               "alt": "Two panels. In a chat tool you carry files in and answers out. With an agent tool, the AI works inside a folder and you approve each change."
             }
-          ]
+          ],
+          "coachContext": "I am moving from chat-window AI tools to a folder-based agent workbench (such as Claude Code, Codex, or Antigravity) on my own personal computer. Unlike a chat window where AI only replies with text, an agent tool reads, creates, edits, and deletes real files inside the folder I point it to. Safety gate: this must ONLY be practiced on a personal computer (or with explicit IT approval) using made-up or public data (Green data). A good first project is something too big for one chat window (like a multi-section report from a CSV, a small tracker, or linked training pages) yet small enough to describe in two minutes and finish in a weekend, where I can clearly verify if the output is right."
         },
         {
           "id": "pick-and-setup",
@@ -207,7 +208,8 @@
             }
           ],
           "capabilities": [],
-          "kind": "pattern"
+          "kind": "pattern",
+          "coachContext": "I am choosing and setting up one desktop agent workbench (Claude Code, Codex, or Antigravity) safely for the first time. Key rules from this course: (1) Use the visual desktop app, not the programmer command-line terminal. (2) Before opening the tool, create a brand-new, empty practice folder with a data subfolder holding ONE safe practice file; never point an agent tool at Documents, Desktop, or real work files. (3) Set the tool to its MOST CAUTIOUS permission setting (asks before every file edit or command). (4) Send a read-only first prompt that changes nothing and verifies which folder the agent can see and what requires permission."
         }
       ]
     },
@@ -297,7 +299,8 @@
               "src": "/images/project-loop.webp",
               "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
             }
-          ]
+          ],
+          "coachContext": "A folder-based agent tool reads a plain-text \"house rules file\" (named AGENTS.md or CLAUDE.md) at the top level of the project folder at the start of every session. It replaces the standing instructions from a chat workspace and should stay under 300 words (one page) in plain English covering: (1) What the project is and who it is for, (2) What is inside the folder, (3) Specific, checkable rules (including at least one rule protecting original files in the data subfolder), and (4) At least one concrete verification check with a known answer. Drop vague rules the tool cannot verify. Test it by closing the session, opening a fresh session in the same folder, and asking only: \"What are the rules for this project?\""
         },
         {
           "id": "plan-first",
@@ -376,7 +379,8 @@
               "src": "/images/project-loop.webp",
               "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
             }
-          ]
+          ],
+          "coachContext": "Before an agent tool creates or edits any file, we put it in Plan Mode (propose first, change nothing) and read its plan like a contractor's quote. A good plan is a numbered list where every step states what it will do and how I can check it, plus explicit answers to three questions: (1) Anything in the plan I did not ask for, (2) Any step that changes or deletes an existing file, and (3) What the tool is unsure about (a plan with zero open questions usually means the agent guessed). Never approve a plan until I have removed or adjusted at least one unneeded/risky step and confirmed every remaining step has a check."
         },
         {
           "id": "build-small",
@@ -457,7 +461,8 @@
               "src": "/images/project-loop.webp",
               "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
             }
-          ]
+          ],
+          "coachContext": "Once a plan is approved, we build ONE step at a time instead of letting the agent run ten steps at once, so any mistake is immediately isolated. This applies our Trust Ladder as permission settings: read every permission request before clicking Approve, and ask the tool what a command does if it looks unclear. Never choose an unrestricted/bypass permission mode. After every single step, open the resulting file myself outside the tool, compare what I actually see against what the agent claimed, and verify original data files remain untouched."
         },
         {
           "id": "undo-save",
@@ -527,7 +532,8 @@
               "src": "/images/project-loop.webp",
               "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
             }
-          ]
+          ],
+          "coachContext": "Because agent tools edit real files, I need TWO reliable ways back before a bad change happens: (1) The tool's built-in Undo/Revert/Checkpoint feature: test it once on purpose on a harmless change, and find out what it CANNOT undo (for example, some tools cannot undo shell commands or need Git enabled). (2) A foolproof manual Save Point: copy the entire working project folder OUTSIDE the project folder (so the agent cannot touch it) with a version number in the name (e.g., my-project-v1). Always open the restored version and the saved copy to prove both work independently."
         }
       ]
     },
@@ -607,7 +613,8 @@
           ],
           "capabilities": [],
           "fallback": "",
-          "kind": "pattern"
+          "kind": "pattern",
+          "coachContext": "Portable Saved Checklists use the open agentskills.io SKILL.md format. In a folder-based agent tool, SKILL.md files live inside a project skills folder (such as .claude/skills/<name>/SKILL.md or .agents/skills/<name>/SKILL.md depending on the tool), and the tool discovers them automatically by reading each skill's short description. Safety habit: I drag the downloaded SKILL.md into my practice folder myself so the agent never needs access to my Downloads folder. Verify by asking the tool which skills it sees, running it on one real step, and checking its output line by line against the steps written inside the SKILL.md file."
         },
         {
           "id": "helpers",
@@ -678,7 +685,8 @@
             }
           ],
           "capabilities": [],
-          "kind": "pattern"
+          "kind": "pattern",
+          "coachContext": "In a folder-based agent tool, the main orchestrator can delegate a narrow task to a helper agent (sub-agent) that runs separately and reports back. Helpers are most valuable for two read-only jobs: (1) Looking across many files without filling up the main conversation desk space, and (2) Giving an independent second opinion (a critic that did not build the work). Because a helper does NOT see our main chat history, its brief must stand alone: the exact job, allowed sources, explicit limits (e.g., read-only, change nothing), and what to return unedited. In multi-model tools (Antigravity, Replit, Lovable, Copilot), helpers can even run on different models to play to each model's strengths. Always verify at least one fact from the helper's report by hand and decide honestly whether a helper was worth the extra cost."
         },
         {
           "id": "check-the-build",
@@ -759,7 +767,8 @@
               "src": "/images/project-loop.webp",
               "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
             }
-          ]
+          ],
+          "coachContext": "Non-technical managers verify what an agent built by testing what it DOES rather than reading source code. We use our Three Tests, run by hand: (1) A known answer (verify a specific total AND a specific sub-category count by hand or against an answer key), (2) An awkward input (leave a field blank, type odd text, or pick a filter with zero matches to see how the app responds), and (3) A fresh start (close everything, reopen the project from the folder, and confirm it still works). Also ask the tool for a complete list of every file created, changed, or deleted and compare it against the approved plan. Sort every finding into three buckets: Fix now (wrong result), Add a rule to the house rules file (recurring mistake), or Leave alone (minor visual preference)."
         }
       ]
     },
@@ -836,7 +845,8 @@
           ],
           "capabilities": [],
           "fallback": "",
-          "toolTopics": []
+          "toolTopics": [],
+          "coachContext": "A finished small project has four clean parts: (1) The working result that passed all Three Tests (known answer, awkward input, fresh start), (2) The house rules file (AGENTS.md / CLAUDE.md), (3) A versioned Save Point copy of the folder stored safely, and (4) A plain-English handoff note (README.md, under 250 words) explaining: what the project does, how to open and use it, exactly what I tested (in my own words, never claiming untested checks), and its explicit limits (built with AI, uses made-up Green data only, not cleared for real work data without IT review). Test the handoff note by watching someone else (or using a second device) follow it without extra hints."
         }
       ]
     }
