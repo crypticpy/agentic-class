@@ -625,6 +625,15 @@ export function LeadGovernPlaybook({
           >
             <span>IT Connector Requests</span>
           </button>
+          <button
+            type="button"
+            onClick={() =>
+              onSelectModule("ongoing-maintenance-and-federated-governance")
+            }
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <span>Ongoing Maintenance &amp; Sprawl</span>
+          </button>
           <Link
             href="/resources?tab=playbooks&role=executive"
             className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
@@ -634,7 +643,7 @@ export function LeadGovernPlaybook({
         </div>
       </div>
 
-      {/* 3 Pillars & 9 Modules */}
+      {/* 3 Pillars & 10 Modules */}
       {LEAD_GOVERN_PILLARS.map((pillar) => {
         const mods = modulesInPillar(pillar.id);
         return (
@@ -656,7 +665,11 @@ export function LeadGovernPlaybook({
               {pillar.summary}
             </p>
 
-            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+            <ul
+              className={`mt-4 grid gap-4 ${
+                mods.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"
+              }`}
+            >
               {mods.map((mod) => {
                 const done = hydrated && isDone(mod.id);
                 const tpl = templateForModule(mod.id);

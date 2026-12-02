@@ -21,7 +21,7 @@
       "order": 3,
       "title": "Governance, IT Partnerships & Scaling Safely",
       "subtitle": "Set practical lanes, write approval-ready IT connector requests, and gate shared agents.",
-      "summary": "Replace shadow AI with clear data tiers, partner with IT Security on scoped Connectors (App Keycards), and run a six-item graduation gate and kill-switch before anything scales."
+      "summary": "Replace shadow AI with clear data tiers, partner with IT Security on scoped Connectors (App Keycards), run a six-item graduation gate and kill-switch before scaling, and keep live tools accurate with ongoing two-level maintenance."
     }
   ],
   "modules": [
@@ -1203,6 +1203,137 @@
         "If the person who built our most useful team AI tool left next month, would anyone know what data it touches, how to verify its answers, or how to turn it off?",
         "Which current AI pilot in my area is closest to becoming a shared tool, and which of the six Graduation Gate items still needs work?"
       ]
+    },
+    {
+      "id": "ongoing-maintenance-and-federated-governance",
+      "pillarId": "governance-it",
+      "order": 10,
+      "title": "Ongoing Maintenance & Two-Level Governance (Preventing AI Sprawl)",
+      "plain": "Federated Maintenance = Team owners keep tools accurate while Central IT keeps the shared registry clean",
+      "oneLine": "Launching an AI tool is only Day 1; prevent silent model drift, outdated answers, and helper sprawl by pairing local team owners with a lightweight Central IT registry.",
+      "minutes": 6,
+      "image": {
+        "src": "/images/lead-ongoing-maintenance.webp",
+        "alt": "Two-level AI maintenance diagram pairing Team and Department Level responsibilities (named owner and backup, quarterly accuracy check, refresh changed policies, retire unused helpers) with Enterprise and Central IT responsibilities (shared tool registry, reuse wins across teams, track model and API updates, annual cleanup sweep) connected by a shared registry."
+      },
+      "explain": [
+        "Most organizations spend nearly all their governance energy on Day 1 (approving a pilot and celebrating launch) and leave Day 2 unplanned. Unlike traditional software that keeps producing the same result until someone edits its code, live AI assistants degrade silently over 6 to 12 months. Cloud vendors regularly update and retire older models (OpenAI's Deprecations lifecycle moves models through Active, Deprecated, and Shut Down states with 3 to 6 months of notice for generally available models and as little as 2 weeks for preview models, while Anthropic follows Active, Legacy, Deprecated, and Retired stages), causing answers to shift through Model Drift (silent accuracy slippage) or break outright. In everyday knowledge-worker bots, the top cause of wrong answers is an outdated source PDF (such as last year's fee schedule or travel policy) left inside a linked folder, alongside broken Connectors (App Keycards) and drifting folder permissions. Both the NIST AI Risk Management Framework (Measure and Manage functions) and ISO/IEC 42001:2023 (Annex A.6) treat AI risk care as a continuous operating loop rather than a one-time launch sign-off.",
+        "To keep live tools reliable without turning IT into a bottleneck, leading public and enterprise organizations split ongoing care across two clear levels of Federated Governance (shared two-level stewardship). At Level 1 (Team and Department Level), local business owners own everyday accuracy: keeping prompt checklists and source policies fresh, naming a Primary Owner plus a Backup Owner, and running a 15-minute quarterly Known-Answer Smoke Test (a quick 5-to-10-item answer-key check against approved source documents). At Level 2 (Enterprise and Central IT Level), Central IT, the CIO, and the CISO operate a searchable shared Enterprise AI Catalog, enforce tenant Data Loss Prevention (DLP, or Data Guardrail) and per-user Entra/SSO sign-in rules, track vendor model retirements, and maintain emergency kill switches. Federal guidance (OMB Memoranda M-25-21 and M-25-22), municipal inventories like the City of San Jose's AI Inventory and the GovAI Coalition's standardized vendor AI FactSheets, and McKinsey's 2025 State of AI survey all reinforce this hub-and-spoke design: centralize risk rules, data standards, and the shared catalog while distributing daily workflow ownership to business units.",
+        "Unchecked low-code builders create Agent Sprawl (unmanaged helper clutter) where five departments build five copies of the same policy bot and departed staff leave behind Orphaned Tools (ownerless helpers) that still burn message credits and hold open data paths. Gartner predicted in June 2025 that over 40% of agentic AI projects will be canceled by the end of 2027 due to escalating costs, unclear business value, and inadequate risk controls. Three simple habits stop sprawl cold, modeled on Microsoft Learn's Power Platform Inventory and Orphaned Object clean-up patterns: (1) keep one lightweight 9-field registry card for every shared Lane 2 or Lane 3 tool (leaving personal Lane 1 drafts out of the catalog), (2) enforce a 30-Day Orphaned Tool Rule tied to HR offboarding where ownership shifts automatically to the Backup Owner and any unclaimed tool is paused and archived after 30 calendar days, and (3) run an annual Spring Cleaning sweep where department directors spend 30 minutes choosing Renew, Merge, or Retire for tools idle for 90 days or overdue on quarterly checks.",
+        "Ongoing maintenance only lasts when leaders treat it as real budgeted work instead of unpaid extra chores. Workplace studies highlighted by Microsoft WorkLab and McKinsey warn that expecting staff to maintain prompts, fix broken folders, and verify policy bots on top of a full job creates an invisible workload that leads to burnout and abandoned tools. Managers should budget 1 to 2 protected hours per month per active shared tool inside the owner's regular work plan and recognize stewardship during performance reviews. Just as important, Central IT should frame the shared Enterprise AI Catalog as a Proven Wins Library rather than a bureaucratic trap: teams register their helpers because the catalog lets them borrow vetted tools from other departments, receive proactive vendor model-retirement alerts, and get faster support. Always confirm jurisdiction-specific open-records, retention, and statutory obligations with your agency's legal counsel and IT security team."
+      ],
+      "frameworkTitle": "The two-level, four-rhythm maintenance model",
+      "frameworkParts": [
+        {
+          "name": "Team Owner & Backup",
+          "text": "Every shared Lane 2 or Lane 3 tool has a named Primary Owner, a Backup Owner, and 1 to 2 budgeted hours per month to refresh source policies, audit folder hygiene, and prevent orphaned helpers during staff turnover."
+        },
+        {
+          "name": "Quarterly Smoke Test",
+          "text": "Every 90 days (and within 5 business days of a vendor model update or major policy change), the tool owner runs a 15-minute, 5-to-10-item Known-Answer Smoke Test covering routine facts, fresh updates, and two must-refuse boundary prompts."
+        },
+        {
+          "name": "Shared Central Registry",
+          "text": "Central IT maintains a lightweight searchable Enterprise AI Catalog (a Proven Wins Library) tracking 9 core fields, tenant DLP and SSO guardrails, vendor deprecation alerts, and emergency kill-switch contacts."
+        },
+        {
+          "name": "Annual Cleanup Sweep",
+          "text": "HR offboarding triggers the 30-Day Orphaned Tool Rule to transfer or pause unclaimed tools, while an annual Spring Cleaning review lets directors renew, merge duplicates, or retire 90-day idle tools cleanly."
+        }
+      ],
+      "scenario": {
+        "title": "How Riverview City Solved Five Policy Bots Without Killing Innovation",
+        "text": [
+          "Nine months after Riverview City rolled out enterprise Microsoft 365 Copilot and Copilot Studio, a routine IT license check uncovered 47 active custom agents and shared prompt helpers across nine departments. Five different departments (Public Works, Parks, Permitting, Finance, and Utilities) had independently built their own Procurement and Travel Policy Helper pointing at five separate copies of the purchasing handbook, and two bots were still quoting last year's meal reimbursement rates. Three more bots had been created by an intern and an analyst who left four months earlier, leaving live connectors tied to stale SharePoint folders with no owner in sight. Instead of freezing all agent creation and driving staff back to personal phones, the IT Business Relationship Manager and Deputy City Manager launched a simple two-level maintenance reset.",
+          "Central IT used native Power Platform Inventory to publish a searchable one-page City AI Tool Catalog on the intranet, spotlighting Finance's well-tested Procurement Helper as a Citywide Verified Starter any department could adopt. Each department director then spent 30 minutes sorting their team's helpers into Keep with Backup Owner, Merge into Finance's shared helper, or Retire, retiring four duplicate bots in one afternoon and cleanly pausing the three ownerless bots after a 30-day review window. Every remaining tool owner built a 7-question Known-Answer Smoke Test and received 1.5 protected hours per month for quarterly checks. Six months later, active tools settled at 22 high-trust, widely reused helpers; when a vendor announced a model retirement 90 days out, Central IT alerted the exact six affected owners, every owner verified their bot on the replacement model in 15 minutes, and zero staff or residents saw broken answers."
+        ]
+      },
+      "doThis": [
+        "Split ongoing stewardship clearly between Level 1 (department owners keeping policies, source folders, and quarterly smoke tests fresh) and Level 2 (Central IT running the shared catalog, DLP guardrails, and vendor retirement alerts).",
+        "Keep a 5-to-10-item Known-Answer Smoke Test alongside every shared tool and re-run it quarterly plus within 5 business days of any vendor model update or major policy revision.",
+        "Assign both a Primary Owner and a Backup Owner to every shared Lane 2 or Lane 3 tool, backed by the 30-Day Orphaned Tool Rule and an annual Spring Cleaning sweep.",
+        "Budget 1 to 2 protected hours per month per active shared tool in the owner's normal work plan, and position the central catalog as a Proven Wins Library where teams borrow vetted helpers before building from scratch."
+      ],
+      "avoidThis": [
+        "Treating launch day as the finish line and assuming a live policy bot or workflow agent will stay accurate after source PDFs or cloud AI models change.",
+        "Listing a shared inbox, committee, or external vendor as a tool's owner instead of two named staff members (Primary and Backup Owner).",
+        "Turning tool registration into a 14-page compliance form or multi-week wait that pushes staff back into hidden personal AI accounts.",
+        "Expecting frontline champions to maintain team AI tools off the side of their desk without protected workload hours or a named backup."
+      ],
+      "leadershipQAs": [
+        {
+          "question": "Department Director: 'My team is already stretched thin. Won't registering our AI helpers and running quarterly checks slow us down?'",
+          "answer": "Registering a shared helper takes five minutes once, and a quarterly Known-Answer Smoke Test takes 15 minutes four times a year (one hour total per year). That single hour saves your team from spending days cleaning up after a bot that quoted an outdated fee schedule or broke after a vendor model retirement. Checking the shared Enterprise AI Catalog before building also lets your team borrow a helper another department already tested and cleared with IT Security, saving weeks of setup work."
+        },
+        {
+          "question": "Frontline Tool Owner: 'I built a helpful team assistant on my own initiative. Now I am worried I will be stuck doing unpaid IT support forever.'",
+          "answer": "You should never be stuck supporting a shared tool off the side of your desk. Under two-level federated governance, you do not do IT support: Central IT handles security patches, connector health, platform upgrades, and vendor model retirements. Your role is strictly business accuracy (checking 5 to 10 real questions once a quarter and swapping in updated policy PDFs), and your manager must budget 1 to 2 protected hours per month plus name a Backup Owner so you can take leave or change roles cleanly."
+        },
+        {
+          "question": "Central IT / CISO: 'If we let departments keep building custom agents in a federated model, how do we stop an orphaned bot or silent permission change from causing a data breach?'",
+          "answer": "Federated governance does not mean loose security. Central IT still enforces every technical guardrail at the tenant level: Data Loss Prevention (DLP) connector policies, per-user Entra/SSO sign-in, restricted access to Red-tier folders, and instant emergency kill switches. Pairing HR offboarding with the 30-Day Orphaned Tool Rule and running an annual Spring Cleaning sweep on 90-day inactive tools ensures abandoned bots lose access automatically instead of turning into permanent unmanaged attack surfaces."
+        },
+        {
+          "question": "Finance / Budget Officer: 'We are already seeing duplicate AI subscriptions and rising message-credit bills. How does this framework actually save money?'",
+          "answer": "Gartner warns that over 40% of agentic AI projects risk cancellation by 2027 largely because of runaway costs and unclear value. A shared Enterprise AI Catalog stops five departments from buying or burning message credits on five copies of the same helper. Pairing monthly usage caps with an annual Spring Cleaning decommission sweep lets Finance reclaim unused licenses and idle automation credits each year, directing budget only to tools with active usage and passing accuracy checks."
+        }
+      ],
+      "citations": [
+        {
+          "title": "OMB Memorandum M-25-21: Accelerating Federal Use of AI through Innovation, Governance, and Public Trust",
+          "publisher": "White House Office of Management and Budget (OMB)",
+          "year": "2025",
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf",
+          "why": "Establishes the federal two-level governance benchmark combining Chief AI Officers and enterprise governance boards with annual AI use case inventories and continuous post-deployment monitoring."
+        },
+        {
+          "title": "Artificial Intelligence Inventory & GovAI Coalition",
+          "publisher": "City of San Jose Information Technology Department",
+          "year": "2024 to 2026",
+          "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory",
+          "why": "Demonstrates a real-world municipal AI registry pairing plain-English tool summaries with standardized vendor AI FactSheets and open-source civic governance handbooks."
+        },
+        {
+          "title": "Power Platform Inventory (Tenant-Wide Agent, App, and Flow Governance)",
+          "publisher": "Microsoft Learn",
+          "year": "2025 to 2026",
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/power-platform-inventory",
+          "why": "Documents how Central IT maintains real-time visibility across custom agents and low-code apps to track ownership, monitor usage, and prevent orphaned-tool sprawl."
+        },
+        {
+          "title": "The State of AI: How Organizations Are Rewiring to Capture Value",
+          "publisher": "McKinsey & Company",
+          "year": "2025",
+          "url": "https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value",
+          "why": "Provides global empirical backing for federated hub-and-spoke governance, showing top organizations centralize risk and data governance while distributing AI adoption across business units."
+        },
+        {
+          "title": "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by the End of 2027",
+          "publisher": "Gartner",
+          "year": "2025",
+          "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027",
+          "why": "Quantifies the high cost of unchecked agent sprawl, linking projected cancellations to escalating operational costs, unclear value, and missing governance controls."
+        },
+        {
+          "title": "OpenAI API Model Deprecations Documentation",
+          "publisher": "OpenAI",
+          "year": "2026",
+          "url": "https://platform.openai.com/docs/deprecations",
+          "why": "Provides concrete vendor lifecycle proof (Active, Deprecated, and Shut Down states with 3-to-6-month GA notice windows) showing why unmonitored AI tools silently break or drift without ongoing care."
+        }
+      ],
+      "templateSlug": "ai-tool-maintenance-registry",
+      "coachTopic": "setting up ongoing AI tool maintenance and two-level team plus central IT governance without bureaucracy",
+      "coachQuestions": [
+        "How should we divide Day-2 AI responsibilities between our local department tool owners and Central IT so neither side gets overwhelmed?",
+        "What 5 to 10 questions belong in a 15-minute Quarterly Known-Answer Smoke Test for our team's shared AI assistants?",
+        "How do we put a 30-Day Orphaned Tool Rule and an annual Spring Cleaning sweep in place without scaring staff away from registering helpful tools?",
+        "How much protected monthly stewardship time should managers budget per active shared AI tool so maintenance does not become an invisible workload?"
+      ],
+      "askYourself": [
+        "If an analyst who built one of our team's shared AI helpers moved to a new department next week, who is the named Backup Owner and how quickly would we know?",
+        "When did anyone last run a quick Known-Answer Smoke Test on our active shared assistants to verify they are not quoting last year's fees or outdated policies?"
+      ]
     }
   ],
   "templates": [
@@ -1295,6 +1426,16 @@
       "bestFor": "Division heads, IT owners, and governance committees graduating a pilot into a shared team, department, or resident-facing tool.",
       "downloadMdUrl": "/templates/pilot-to-production-gate-kit.md",
       "skillSlug": "pilot-to-production-gate-kit"
+    },
+    {
+      "slug": "ai-tool-maintenance-registry",
+      "title": "Team-to-Enterprise AI Tool Registry & Quarterly Maintenance Scorecard",
+      "pillarId": "governance-it",
+      "moduleId": "ongoing-maintenance-and-federated-governance",
+      "summary": "A lightweight Day-2 stewardship kit combining a two-level Team vs. Central IT charter, a 9-field AI Tool & Agent Registry, the 30-Day Orphaned Tool handoff rule, a 15-minute 5-to-10-item Quarterly Known-Answer Smoke Test, and a Green/Yellow/Red/Retire decision sign-off.",
+      "bestFor": "Department managers, team tool owners, and central IT stewards keeping live AI assistants, workflows, and small apps accurate, reused, and safe after launch.",
+      "downloadMdUrl": "/templates/ai-tool-maintenance-registry.md",
+      "skillSlug": "ai-tool-maintenance-registry"
     }
   ]
 }

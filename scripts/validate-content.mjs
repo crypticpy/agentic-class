@@ -958,6 +958,7 @@ const editorialImages = [
   "lead-learning-ecosystem.webp",
   "lead-cost-decision-tree.webp",
   "lead-it-connector-gate.webp",
+  "lead-ongoing-maintenance.webp",
   "learning-hub-hero.webp",
 ];
 for (const img of editorialImages) {

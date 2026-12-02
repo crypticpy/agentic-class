@@ -118,7 +118,7 @@ interface FieldGuideClientProps {
 
 /**
  * Two-tab /field-guide workspace:
- * 1. Lead & Govern Playbook (default): 9 self-contained leadership & governance modules + 9 templates.
+ * 1. Lead & Govern Playbook (default): 10 self-contained leadership & governance modules + 10 templates.
  * 2. AI Concepts Field Guide: 15 plain-English mental models for modern AI systems.
  */
 export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
