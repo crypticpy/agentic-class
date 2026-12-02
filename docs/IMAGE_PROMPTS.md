@@ -832,6 +832,26 @@ Card 4: 4. QUALITY OVER COUNT / Reward verified outcomes
 Bottom bar: Rule: Measure hours saved and quality gained, never raw prompt counts.
 ```
 
+### 34. Low-risk, high-value AI wins (2x2 Matrix)
+- **File:** `lead-risk-value-quadrant.webp`
+- **Where it goes:** Lead & Govern Module 3 ("Picking Low-Risk, High-Value AI Wins").
+- **Alt text:** 2x2 Risk versus Value matrix showing where to start: Low-Risk, High-Value public data wins in the green sweet spot, while sensitive personal data or decisions affecting people move to IT and Legal review.
+
+### 35. Building an AI learning culture
+- **File:** `lead-learning-ecosystem.webp`
+- **Where it goes:** Lead & Govern Module 2 ("Building a Learning Culture: Workshops, Peers & Vendor Partners").
+- **Alt text:** Four connected pillars of a team AI learning ecosystem: Live Team Workshops, Peer Show-and-Tell, Cross-Department Network, and IT Partner plus Existing Vendor Training.
+
+### 36. Right-sizing AI licenses and token budgets
+- **File:** `lead-cost-decision-tree.webp`
+- **Where it goes:** Lead & Govern Module 5 ("Estimating AI Costs: Licenses, Seats & Metered Tokens").
+- **Alt text:** Three-step AI cost decision ladder: Included Chat for everyone, Paid Seats for daily heavy users, and Metered Credits or Agents only for proven, high-volume tasks with hard spend caps.
+
+### 37. From safe pilot to approved team tool
+- **File:** `lead-it-connector-gate.webp`
+- **Where it goes:** Lead & Govern Module 8 ("Working with IT: Connectors, Features & Business Cases").
+- **Alt text:** Four-step IT approval path from Safe Sandbox Pilot and 1-Page Business Case through Scoped IT Connector Check to Approved Team Tool with a Kill-Switch.
+
 ---
 
 ## Checks before an image is accepted

@@ -632,6 +632,106 @@ return workScreenCount;
 const workScreenCount = validateSection("Put AI to Work", "put-ai-to-work.json", "put-ai-to-work");
 const bridgeScreenCount = validateSection("Build Bigger Projects", "build-bigger-projects.json", "build-bigger-projects");
 
+// 4c-2. Lead & Govern Playbook (data/lead-and-govern.json) & Markdown Templates
+const leadJson = JSON.parse(
+  fs.readFileSync(path.join(root, "data", "lead-and-govern.json"), "utf8")
+);
+const leadPillarIds = new Set();
+const leadModuleIds = new Set();
+const leadTemplateSlugs = new Set();
+
+if (!Array.isArray(leadJson.pillars) || leadJson.pillars.length !== 3) {
+  errors.push(`Lead & Govern: expected 3 pillars, found ${leadJson.pillars?.length ?? 0}`);
+} else {
+  for (const pillar of leadJson.pillars) {
+    if (!pillar.id || !pillar.title || !pillar.summary) {
+      errors.push(`Lead & Govern: pillar ${pillar.id ?? "?"} is incomplete`);
+    } else if (leadPillarIds.has(pillar.id)) {
+      errors.push(`Lead & Govern: duplicate pillar id ${pillar.id}`);
+    } else {
+      leadPillarIds.add(pillar.id);
+    }
+  }
+}
+
+if (!Array.isArray(leadJson.templates) || leadJson.templates.length < 9) {
+  errors.push(`Lead & Govern: expected at least 9 templates, found ${leadJson.templates?.length ?? 0}`);
+} else {
+  for (const tpl of leadJson.templates) {
+    if (!tpl.slug || !tpl.title || !tpl.pillarId || !tpl.moduleId || !tpl.summary || !tpl.bestFor || !tpl.downloadMdUrl || !tpl.skillSlug) {
+      errors.push(`Lead & Govern: template ${tpl.slug ?? "?"} is missing required fields`);
+      continue;
+    }
+    if (leadTemplateSlugs.has(tpl.slug)) {
+      errors.push(`Lead & Govern: duplicate template slug ${tpl.slug}`);
+    }
+    leadTemplateSlugs.add(tpl.slug);
+    const mdPath = path.join(root, "public", "templates", `${tpl.slug}.md`);
+    if (!fs.existsSync(mdPath)) {
+      errors.push(`Lead & Govern: missing Markdown template file ${mdPath}`);
+    }
+    if (!expectedSkills.includes(tpl.skillSlug)) {
+      errors.push(`Lead & Govern: template ${tpl.slug} references missing skillSlug ${tpl.skillSlug}`);
+    }
+  }
+}
+
+if (!Array.isArray(leadJson.modules) || leadJson.modules.length < 9) {
+  errors.push(`Lead & Govern: expected at least 9 modules, found ${leadJson.modules?.length ?? 0}`);
+} else {
+  for (const mod of leadJson.modules) {
+    const where = `Lead & Govern (${mod.id ?? "?"})`;
+    if (!mod.id || leadModuleIds.has(mod.id)) {
+      errors.push(`${where}: missing or duplicate module id`);
+      continue;
+    }
+    leadModuleIds.add(mod.id);
+    if (!leadPillarIds.has(mod.pillarId)) {
+      errors.push(`${where}: unknown pillarId ${mod.pillarId}`);
+    }
+    for (const field of ["title", "plain", "oneLine", "frameworkTitle", "templateSlug", "coachTopic"]) {
+      if (!mod[field]) errors.push(`${where}: missing ${field}`);
+    }
+    if (!leadTemplateSlugs.has(mod.templateSlug)) {
+      errors.push(`${where}: templateSlug "${mod.templateSlug}" not found in templates list`);
+    }
+    if (!(mod.explain?.length >= 3)) errors.push(`${where}: explain needs >= 3 paragraphs`);
+    if (!(mod.frameworkParts?.length >= 4)) errors.push(`${where}: frameworkParts needs >= 4 items`);
+    if (!mod.scenario?.title || !(mod.scenario?.text?.length >= 2)) {
+      errors.push(`${where}: scenario needs title and >= 2 paragraphs`);
+    }
+    if (!(mod.doThis?.length >= 3) || !(mod.avoidThis?.length >= 3)) {
+      errors.push(`${where}: needs >= 3 doThis and >= 3 avoidThis items`);
+    }
+    if (!(mod.leadershipQAs?.length >= 3)) {
+      errors.push(`${where}: needs >= 3 leadershipQAs`);
+    }
+    if (!(mod.citations?.length >= 4)) {
+      errors.push(`${where}: needs >= 4 verified citations`);
+    } else {
+      for (const c of mod.citations) {
+        if (!c.title || !c.publisher || !c.year || !c.why || !/^https:\/\//.test(c.url ?? "")) {
+          errors.push(`${where}: incomplete or non-https citation ${c.title ?? "?"}`);
+        }
+      }
+    }
+    if (!(mod.coachQuestions?.length >= 3)) errors.push(`${where}: needs >= 3 coachQuestions`);
+    if (!(mod.askYourself?.length >= 2)) errors.push(`${where}: needs >= 2 askYourself items`);
+    if (mod.image?.src) {
+      const imgFile = path.join(root, "public", mod.image.src.replace(/^\//, ""));
+      if (!fs.existsSync(imgFile)) {
+        errors.push(`${where}: missing image ${imgFile}`);
+      }
+    }
+  }
+}
+
+for (const token of ["{topic}", "{context}", "{questions}"]) {
+  if (!leadJson.coachPreamble?.includes(token)) {
+    errors.push(`Lead & Govern: coachPreamble is missing ${token}`);
+  }
+}
+
 // 4d. The Field Guide (data/field-guide.json)
 const guideJson = JSON.parse(
   fs.readFileSync(path.join(root, "data", "field-guide.json"), "utf8")
@@ -670,6 +770,8 @@ for (const chapter of guideJson.chapters) {
       const sectionLink = link.href.match(/^\/(put-ai-to-work|build-bigger-projects|build-an-app)(\?screen=([a-z0-9-]+))?$/);
       const courseLink = link.href.match(/^\/learn\?part=\d&screen=([a-z0-9-]+)$/);
       const guideLink = link.href.match(/^\/field-guide\?topic=([a-z0-9-]+)$/);
+      const leadLink = link.href.match(/^\/field-guide\?module=([a-z0-9-]+)$/);
+      const guideViewLink = link.href.match(/^\/field-guide(\?view=(templates|concepts))?$/);
       const hubLink = link.href.match(/^\/resources(\?[a-z0-9=&-]+)?$/);
       const toolkitLink = link.href.match(/^\/(projects|skills)(\?[a-z0-9=&-]+)?$/);
       if (sectionLink) {
@@ -680,8 +782,10 @@ for (const chapter of guideJson.chapters) {
         if (!courseOutlineSrc.includes(`id: "${courseLink[1]}"`)) errors.push(`${where}: link to missing course screen ${courseLink[1]}`);
       } else if (guideLink) {
         if (!guideIds.has(guideLink[1])) errors.push(`${where}: link to missing guide page ${guideLink[1]}`);
-      } else if (hubLink || toolkitLink) {
-        // Valid Learning Hub or Practical Toolkit deep link
+      } else if (leadLink) {
+        if (!leadModuleIds.has(leadLink[1])) errors.push(`${where}: link to missing Lead & Govern module ${leadLink[1]}`);
+      } else if (guideViewLink || hubLink || toolkitLink) {
+        // Valid Lead & Govern, Learning Hub, or Practical Toolkit deep link
       } else {
         errors.push(`${where}: unrecognised link ${link.href}`);
       }
@@ -809,6 +913,10 @@ const editorialImages = [
   "guide-project-ideas.webp",
   "guide-leading-governance.webp",
   "guide-leading-teams.webp",
+  "lead-risk-value-quadrant.webp",
+  "lead-learning-ecosystem.webp",
+  "lead-cost-decision-tree.webp",
+  "lead-it-connector-gate.webp",
   "learning-hub-hero.webp",
 ];
 for (const img of editorialImages) {
@@ -826,5 +934,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md + ZIP bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Advanced Workflows screens, ${bridgeScreenCount} Folder Tools screens, ${guideEntryCount} Lead & Govern briefings, ${hubProgramCount} Learning Hub programs + ${hubPlaybookCount} playbooks/books/voices, and ${editorialImages.length} editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md + ZIP bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Advanced Workflows screens, ${bridgeScreenCount} Folder Tools screens, ${leadModuleIds.size} Lead & Govern modules + ${leadTemplateSlugs.size} templates, ${guideEntryCount} AI Concepts briefings, ${hubProgramCount} Learning Hub programs + ${hubPlaybookCount} playbooks/books/voices, and ${editorialImages.length} editorial visuals.`
 );

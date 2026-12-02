@@ -10,7 +10,7 @@
 2. **Core Course** (`/learn` — 3 Parts, 18 screens)
 3. **Practical Toolkit** (`/projects` Work Recipes, `/skills` Reusable Checklists — paired via a 2-pill sub-bar)
 4. **Build & Automate** (`/put-ai-to-work` Advanced Workflows, `/build-an-app` Build a Starter App, `/build-bigger-projects` Folder-Based AI Tools — paired via a 3-pill sub-bar)
-5. **Lead & Govern** (`/field-guide` — 18 plain-English briefings led by Chapter 1: *Leadership, Governance & Judgment*)
+5. **Lead & Govern** (`/field-guide` — Two-tab workspace: **Lead & Govern Playbook** with 9 self-contained leadership modules across 3 pillars + 9 ready-to-use Markdown templates & AI checklists, cleanly separated from the 15-briefing **AI Concepts Field Guide**)
 6. **Learning Hub** (`/resources` — Role-based 6-step playlists, verified certifications, municipal & team playbooks, books, voices, and the 64-resource walkthrough directory)
 
 Global header actions: **Progress** (`src/components/ProgressModal.tsx`, accessible from every page for Copy / `.txt` Download / `.json` Backup / Restore / Reset) and **Buzzwords** (`src/components/BuzzwordDrawer.tsx`).
@@ -32,20 +32,19 @@ Global header actions: **Progress** (`src/components/ProgressModal.tsx`, accessi
 
 ### Practical Toolkit (`/projects` & `/skills`)
 - **Work Recipes (`/projects`, `data/recipes.json`):** **19** four-step office workshops across 6 categories and 3 skill levels. Defaults to **6 Recommended Starter Favorites** with a 1-click *"Browse all 19 workshops"* toggle. Every recipe includes safe Cedar Hollow practice files, troubleshooting notes, a paired checklist, and a `relatedCoursePart` bridge. Clicking *"Next"* advances without auto-checking steps.
-- **Reusable Checklists (`/skills`, `public/skills/<slug>/SKILL.md`):** **41** `agentskills.io`-compliant checklists with 1-click **Copy as Prompt**, **`<slug>-SKILL.md`** download, and pre-built **`<slug>.zip`** bundles (`public/skills/<slug>/<slug>.zip`) for 1-click Claude / Cowork uploads. Syncs tool installation instructions with `state.platform`.
+- **Reusable Checklists (`/skills`, `public/skills/<slug>/SKILL.md`):** **50** `agentskills.io`-compliant checklists (41 everyday/project checklists + 9 Lead & Govern leader drafting checklists) with 1-click **Copy as Prompt**, **`<slug>-SKILL.md`** download, and pre-built **`<slug>.zip`** bundles (`public/skills/<slug>/<slug>.zip`) for 1-click Claude / Cowork uploads. Syncs tool installation instructions with `state.platform`.
 
 ### Build & Automate (`/put-ai-to-work`, `/build-an-app`, `/build-bigger-projects`)
 - **Advanced Workflows (`/put-ai-to-work`, `data/put-ai-to-work.json`):** **24 screens** organized across five outcome-based levels (*1. Scoped Research*, *2. Chained Workflows*, *3. Project Orchestration*, *4. Standing Routines*, *5. Multi-Model Portfolios*) plus *Your Operating Plan*. Self-contained Socratic Coach prompts and by-hand fallbacks on every screen.
 - **Build a Starter App (`/build-an-app`, `APP_BUILDER_PART` in `data/course-outline.ts`):** **14 screens** moving from Artifact vs. App, workplace IT guardrails, Starter App Preview, and Git/Azure DevOps save gear to prototyping in Gemini/Claude/ChatGPT, optional Replit/Lovable hosting, RLS safety, debugging, and knowing when simple automation wins.
 - **Folder-Based AI Tools (`/build-bigger-projects`, `data/build-bigger-projects.json`):** **10 screens** bridging workflow habits into local folder tools (*Claude Code*, *Codex*, *Antigravity*) on a personal computer using safe sample data (`data/agent-tool-map.json`).
 
-### Lead & Govern (`/field-guide`, `data/field-guide.json`)
-- **18 plain-English briefings** across 4 reordered chapters:
-  1. **Leadership, Governance & Judgment** (`leading-and-governing-ai`, `leading-an-ai-ready-team`, `before-real-work`, `good-enough`, `simple-wins`)
-  2. **Learning & Staying Grounded** (`ai-as-teacher`, `project-ideas`, `keeping-up`)
-  3. **Core AI & Agent Concepts** (`what-makes-an-agent`, `context`, `connectors`, `sub-agents`, `orchestration`, `fleets`, `agents-in-team-chat`)
-  4. **Optional: Developer & Multi-Agent Tools** (collapsed by default on the index: `agent-workbenches`, `control-rooms`, `run-your-own`)
-- Every briefing ends with a self-contained **Teach-Me prompt**.
+### Lead & Govern (`/field-guide`, `data/lead-and-govern.json` & `data/field-guide.json`)
+- **Two-Tab Workspace with Strict Boundaries** (`LeadGovernPlaybook.tsx` + `FieldGuideClient.tsx`):
+  - **Tab 1 — Lead & Govern Playbook (Default):** **9 self-contained leadership & governance modules** across 3 pillars (*1. People, Culture & Safe Wins*, *2. Accountability, Costs & Procurement*, *3. Governance, IT Partnerships & Scaling Safely*), paired 1:1 with **9 downloadable Markdown templates** (`public/templates/<slug>.md`) and **9 interactive `SKILL.md` + `.zip` drafting checklists**, plus 54 web-verified external citations (6 per module), workplace scenarios, tough executive/HR/staff Q&As, and self-contained leadership coach prompts. Prev/Next navigation stays strictly inside Modules 1–9 and ends on the Leader Templates shelf without drifting into AI Concepts or Learning Hub.
+  - **Tab 2 — AI Concepts Field Guide (`?view=concepts`):** **15 plain-English concept briefings** across 4 chapters (*Practical Judgment & Quality*, *Learning & Staying Grounded*, *Core AI & Agent Concepts*, and collapsed *Optional: Developer & Multi-Agent Tools*), each ending with a self-contained **Teach-Me prompt**.
+  - Legacy `?topic=leading-and-governing-ai`, `?topic=leading-an-ai-ready-team`, and `?topic=before-real-work` URLs map cleanly into their corresponding Lead & Govern Playbook modules.
+- Repeatable multi-agent content production pipeline documented in `docs/CONTENT_PIPELINE.md`.
 
 ### Learning Hub (`/resources`, `data/learning-hub.json` & `data/resources.json`)
 - Persistent **4-Persona Role Switcher** (`Everyday Staff`, `Team Leads & Managers`, `Directors & Public Sector`, `IT & Technical Builders`) + **Free / Zero-Budget Only** toggle across Tabs 1 & 2:
@@ -54,5 +53,5 @@ Global header actions: **Progress** (`src/components/ProgressModal.tsx`, accessi
   - **Tab 3 (`Course Videos & Walkthroughs`):** Searchable 64-resource directory (`<= 3` featured videos per track).
 
 ## 4. Verification
-- `npm run validate` validates all 41 `SKILL.md` + `.zip` bundles, 64 walkthrough resources, 19 recipes, 26 guided lessons, 24 Advanced Workflows screens, 10 Folder Tools screens, 18 Lead & Govern briefings, Learning Hub playlists/tracks/playbooks, and all 45 `1376x768` WebP editorial visuals.
+- `npm run validate` validates all 50 `SKILL.md` + `.zip` bundles, 64 walkthrough resources, 19 recipes, 26 guided lessons, 24 Advanced Workflows screens, 10 Folder Tools screens, 9 Lead & Govern modules + 9 Markdown templates + 54 citations, 15 AI Concepts briefings, Learning Hub playlists/tracks/playbooks, and all 49 `1376x768` WebP editorial visuals.
 - Always run `npm run validate`, `npx tsc --noEmit`, and `npm run build` before shipping.

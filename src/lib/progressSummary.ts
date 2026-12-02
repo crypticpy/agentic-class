@@ -7,6 +7,7 @@ import {
 import { WORK_SECTION } from "@data/put-ai-to-work";
 import { BRIDGE_SECTION } from "@data/build-bigger-projects";
 import { GUIDE_ENTRIES, guideProgressKey } from "@data/field-guide";
+import { LEAD_GOVERN_MODULES, leadProgressKey } from "@data/lead-and-govern";
 import type { LearningPath, RecipeItem, ResourceItem, SkillAsset } from "./types";
 import type { LearningProgressState } from "./useLearningProgress";
 
@@ -123,6 +124,9 @@ export function buildProgressSummary({
     progress.completedAppSteps
   );
   const bridgeDone = BRIDGE_SECTION.countDone(progress.completedAppSteps);
+  const leadDone = LEAD_GOVERN_MODULES.filter((mod) =>
+    progress.completedAppSteps.includes(leadProgressKey(mod.id))
+  ).length;
   const guideDone = GUIDE_ENTRIES.filter((entry) =>
     progress.completedAppSteps.includes(guideProgressKey(entry.id))
   ).length;
@@ -147,10 +151,16 @@ export function buildProgressSummary({
       unit: "screens",
     },
     {
-      title: "Lead & Govern / Field Guide",
+      title: "Lead & Govern Playbook",
+      done: leadDone,
+      total: LEAD_GOVERN_MODULES.length,
+      unit: "modules completed",
+    },
+    {
+      title: "AI Concepts Field Guide",
       done: guideDone,
       total: GUIDE_ENTRIES.length,
-      unit: "pages read",
+      unit: "briefings read",
     },
   ].filter((row) => row.done > 0);
 

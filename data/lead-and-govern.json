@@ -1,0 +1,1300 @@
+{
+  "checkedOn": "2026-12-02",
+  "coachPreamble": "Act as a calm, plain-English organizational AI leadership coach helping a non-technical manager, director, or project sponsor apply this topic to their team.\n\nTopic: {topic}\n\nCore framing from this briefing:\n{context}\n\nStart by asking me 3 short questions about my team size, our approved AI tools, and what makes this topic urgent for us right now. Wait for my answers before recommending anything. Remind me not to paste confidential HR, resident, financial, or health records.\n\nOnce I reply, help me work through these practical questions in plain English, one step at a time, keeping the focus on human enablement (relieving busy work, never headcount replacement) and reminding me to confirm legal, HR, pricing, or security specifics with our internal counsel, Finance, and IT teams:\n{questions}",
+  "pillars": [
+    {
+      "id": "people-culture",
+      "order": 1,
+      "title": "People, Culture & Safe Wins",
+      "subtitle": "Build trust, run hands-on workshops, and pick low-risk, high-value starter projects.",
+      "summary": "Frame AI around relieving busy work (never replacing people), activate peer sharing and contract-included vendor workshops through your IT partner, and prioritize public-data quick wins."
+    },
+    {
+      "id": "accountability-costs",
+      "order": 2,
+      "title": "Accountability, Costs & Procurement",
+      "subtitle": "Answer leadership risk questions, forecast seats and tokens, and vet embedded vendor AI.",
+      "summary": "Set clear human sign-off rules and blameless incident habits, estimate license tiers and metered credits before scaling, and review hidden AI toggles inside existing software contracts."
+    },
+    {
+      "id": "governance-it",
+      "order": 3,
+      "title": "Governance, IT Partnerships & Scaling Safely",
+      "subtitle": "Set practical lanes, write approval-ready IT connector requests, and gate shared agents.",
+      "summary": "Replace shadow AI with clear data tiers, partner with IT Security on scoped Connectors (App Keycards), and run a six-item graduation gate and kill-switch before anything scales."
+    }
+  ],
+  "modules": [
+    {
+      "id": "human-impact-and-adoption",
+      "pillarId": "people-culture",
+      "order": 1,
+      "title": "Leading Teams Through AI Without Fear or Burnout",
+      "plain": "Human-First Adoption = Remove tedious busy work, model honest use, and protect reclaimed time",
+      "oneLine": "Teams adopt AI safely when managers state out loud that it is for removing tedious busy work, model both a win and a mistake, and protect saved time from turning into automatic burnout.",
+      "minutes": 6,
+      "image": {
+        "src": "/images/guide-leading-teams.webp",
+        "alt": "Four connected cards for leading an AI-ready team: Model It Openly, Safe Experimentation, Redesign Together, and Quality Over Count."
+      },
+      "explain": [
+        "In most offices, silent worry is the starting point for AI adoption. Pew Research Center's 2025 survey of 5,273 U.S. workers found that 52% feel worried about future workplace AI use (compared with 36% who feel hopeful), 33% feel overwhelmed, and 63% do not use AI much or at all at work. Gallup's 2025 workplace tracking adds an important warning: employees who use AI daily or weekly actually report higher job-obsolescence fears than infrequent users. Handing out software licenses and hoping familiarity cures anxiety does not work.",
+        "Team culture and visible manager behavior matter far more than solo prompting tips. In Microsoft WorkLab's 2026 Work Trend Index survey, organizational factors (culture, manager support, and talent practices) accounted for 67% of reported AI impact, compared with 32% from individual mindset and habits. In Microsoft's 1,800-worker study, active manager modeling corresponded with higher perceived AI value (+17 points), stronger critical thinking about AI outputs (+22 points), and higher trust (+30 points), while psychological safety corresponded with 1.4x higher frequency of agentic AI use.",
+        "Healthy adoption starts with an honest commitment around purpose and workload. State clearly that approved AI tools are here to shrink tedious busy work (formatting meeting packets, drafting boilerplate summaries, organizing reference notes) so staff can spend more energy on human judgment, resident or client service, and complex problem solving. Never treat faster drafting as a silent workload speedup. Research from BetterUp Labs and Stanford Social Media Lab (Harvard Business Review, 2025) found that roughly 40% to 41% of surveyed full-time U.S. desk workers received AI-generated 'workslop' (polished-looking, low-substance drafts) in the prior month, costing recipients nearly 2 hours per incident to fix and hurting trust in the sender.",
+        "Human review stays essential because AI capability is uneven. In the Harvard Business School, Wharton, and MIT Sloan field experiment ('Navigating the Jagged Technological Frontier'), consultants worked faster and produced stronger results on tasks inside AI's capability frontier, yet were 19 percentage points less likely to reach a correct answer on a trickier analytical task outside that frontier when they over-relied on confident outputs. Managers bridge BCG's 'Silicon Ceiling' (where more than 75% of leaders use generative AI regularly while frontline usage stalls around 51%) by modeling imperfect learning, protecting reclaimed time for quality review and backlog relief, and handling HR or union questions openly."
+      ],
+      "frameworkTitle": "Four leadership habits for an AI-ready team",
+      "frameworkParts": [
+        {
+          "name": "Model It Openly",
+          "text": "Spend three minutes in regular staff meetings showing one real task where AI helped you and one place where it missed context or invented a detail so critical checking is visibly rewarded."
+        },
+        {
+          "name": "Safe Experimentation",
+          "text": "Publish a 1-page team sheet with approved tools and Green, Yellow, and Red data rules, and welcome early reports of errors or accidental pastes without blame."
+        },
+        {
+          "name": "Redesign Together",
+          "text": "Name the repetitive busy work your team wants to shrink and the human-judgment work you want to protect, involving frontline staff early and routing any role questions openly through HR and labor channels."
+        },
+        {
+          "name": "Quality Over Count",
+          "text": "Set a No Unreviewed AI Hand-Offs rule to prevent workslop, and direct reclaimed time first into careful review, backlog relief, and learning rather than automatic output quotas."
+        }
+      ],
+      "scenario": {
+        "title": "How a division manager defused quiet skepticism in two weeks",
+        "text": [
+          "Two months after a local agency turned on enterprise AI licenses, an operations manager noticed only three of her 14 staff members were using them. In one-on-one check-ins, two veteran coordinators admitted they worried the rollout was a prelude to trimming positions, and another worried that finishing monthly packets faster would only add more reports to her plate.",
+          "Instead of sending usage reminders, the manager opened the next staff meeting by naming three tedious tasks she wanted to shrink (formatting public meeting summaries, drafting first-pass SOP updates, and organizing resident FAQ drafts) and setting a Team Reinvestment Rule: reclaimed time goes first into human verification and clearing a six-week documentation backlog. She then shared her screen for three minutes to show an agenda draft AI helped organize alongside a fabricated policy reference it invented, and co-signed a 1-page Green/Yellow/Red guidelines sheet with her IT partner. Within a month, 11 of 14 staff were testing safe weekly workflows and openly sharing verification catches."
+        ]
+      },
+      "doThis": [
+        "State out loud which repetitive busy work AI is meant to reduce and which human-judgment, relationship-centered responsibilities your team is protecting.",
+        "Share one small win and one AI mistake in regular team meetings so staff see that human verification is expected and valued.",
+        "Adopt a Team Reinvestment Rule directing saved drafting time first to careful review, backlog relief, and team learning instead of automatic quota hikes.",
+        "Answer job-security and classification questions transparently by stating your department's current enablement goals and HR or union processes without making lifetime budget promises you do not personally control."
+      ],
+      "avoidThis": [
+        "Do not set weekly prompt quotas or usage leaderboards, which push staff to send unedited workslop that costs colleagues hours to repair.",
+        "Do not frame AI around headcount cuts or assume that handing out tool licenses will automatically relieve employee anxiety.",
+        "Do not allow unreviewed AI drafts to be passed along to teammates, residents, or external partners.",
+        "Do not pretend you already have every answer; BCG's 2025 survey found 43% of leaders worry about their own roles over the next 10 years, and honest co-learning builds more trust than polish."
+      ],
+      "leadershipQAs": [
+        {
+          "question": "Staff ask: 'Be honest, are you having us build AI workflows so you can automate our jobs away next budget cycle?'",
+          "answer": "No, and thank you for asking directly. Our goal in this department is to take repetitive paperwork off our plates (such as formatting meeting packets, rewriting public notices, and summarizing long background docs) so we have more time for work that requires human judgment and relationships. I cannot predict every future organization-wide budget decision years from now, so I will not make hollow promises, but I can give you two concrete commitments today: we are not using AI to eliminate roles in this unit, and any change to job descriptions or classifications goes transparently through HR and union or labor channels, never behind closed doors through a software rollout."
+        },
+        {
+          "question": "Staff ask: 'If I figure out how to finish a report in half the time, does that just mean I get double the reports?'",
+          "answer": "No. When faster drafting turns into a treadmill, people burn out and quality drops, and workplace research shows rushed AI drafts create extra cleanup work for teammates. Our team rule is that reclaimed time goes first into careful human review, clearing backlogs that stress us out, and focusing on higher-judgment service, not automatically inflating output quotas."
+        },
+        {
+          "question": "An executive asks: 'Why are staff not using the AI licenses we paid for? Should we require everyone to log 10 prompts a week?'",
+          "answer": "Requiring prompt counts almost always backfires. Survey findings from Microsoft WorkLab, Gallup, and Harvard Business Review indicate that low adoption is rarely laziness; it reflects uncertainty about safe rules, fear of making a mistake, and lack of live practice. Prompt quotas incentivize throwaway prompts and unedited workslop that wastes colleagues' time. Instead, we will drive real adoption by having managers model real workflows for a few minutes each week, hosting a live team workshop on sanitized tasks, and posting a 1-page Green/Yellow/Red data sheet."
+        },
+        {
+          "question": "A frontline manager asks: 'I am not an AI expert myself. Will I look unprepared if I demo it in front of my team?'",
+          "answer": "You do not need to be a power user, and learning alongside your team is actually one of the strongest signals you can send. In Microsoft's 2026 workplace study, active manager modeling corresponded with noticeably higher team trust and critical thinking about AI outputs. Show one small task where the tool helped and one place where it got something wrong and you caught it. That models the exact habit we want: curious experimentation paired with human judgment."
+        }
+      ],
+      "citations": [
+        {
+          "title": "2026 Work Trend Index Annual Report: Agents, Human Agency, and the Opportunity for Every Organization",
+          "publisher": "Microsoft WorkLab",
+          "year": "2026",
+          "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization",
+          "why": "Reports that organizational factors account for 67% of reported AI impact (vs. 32% individual mindset) and links manager modeling and psychological safety to higher trust and critical thinking."
+        },
+        {
+          "title": "Using AI More Does Not Reassure Workers, Managers Do",
+          "publisher": "Gallup",
+          "year": "2025",
+          "url": "https://www.gallup.com/workplace/654829/using-ai-more-does-not-reassure-workers-managers-do.aspx",
+          "why": "Shows that frequent AI users report higher job-obsolescence anxiety than infrequent users unless managers provide visible, supportive guidance."
+        },
+        {
+          "title": "U.S. Workers Are More Worried Than Hopeful About Future AI Use in the Workplace",
+          "publisher": "Pew Research Center",
+          "year": "2025",
+          "url": "https://www.pewresearch.org/short-reads/2025/02/25/u-s-workers-are-more-worried-than-hopeful-about-future-ai-use-in-the-workplace/",
+          "why": "Provides a non-vendor baseline of 5,273 U.S. workers showing that worry (52%) and overwhelm (33%) are the default starting emotions in most workplaces."
+        },
+        {
+          "title": "AI at Work 2025: Momentum Builds, but Gaps Remain",
+          "publisher": "Boston Consulting Group (BCG)",
+          "year": "2025",
+          "url": "https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain",
+          "why": "Documents the 'Silicon Ceiling' gap between leader usage (>75%) and frontline usage (51%) and notes that 43% of leaders also worry about their own roles."
+        },
+        {
+          "title": "Navigating the Jagged Technological Frontier (HBS Working Paper 24-013)",
+          "publisher": "Harvard Business School / Wharton / MIT Sloan / BCG",
+          "year": "2024",
+          "url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=64769",
+          "why": "Field experiment with 758 consultants demonstrating why human judgment and knowing where AI fails remain irreplaceable."
+        },
+        {
+          "title": "AI-Generated 'Workslop' Is Destroying Productivity",
+          "publisher": "BetterUp Labs & Stanford Social Media Lab (Harvard Business Review)",
+          "year": "2025",
+          "url": "https://hbr.org/2025/09/ai-generated-workslop-is-destroying-productivity",
+          "why": "Shows how unreviewed AI drafts cost recipients nearly 2 hours per incident to clean up and damage workplace trust."
+        }
+      ],
+      "templateSlug": "team-ai-guidelines-sheet",
+      "coachTopic": "leading a team through AI adoption without fear, workslop, or burnout",
+      "coachQuestions": [
+        "How should I introduce AI to a skeptical team so staff see it as relief from tedious busy work rather than a threat to their jobs or a silent workload speedup?",
+        "What does a good 3-minute 'one win, one miss' demo look like for a non-technical manager who is still learning?",
+        "How can I set a practical Team Reinvestment Rule and a No Workslop standard without sounding punitive?",
+        "How should I respond honestly when staff ask about job security, union rules, or future budget cycles?"
+      ],
+      "askYourself": [
+        "Have I explicitly named which tedious tasks we want AI to shrink and which human-judgment work we are protecting?",
+        "If someone on my team saves three hours a week using an approved AI tool, do they know what happens to that reclaimed time?"
+      ]
+    },
+    {
+      "id": "learning-culture-and-partners",
+      "pillarId": "people-culture",
+      "order": 2,
+      "title": "Workshops, Peer Sharing & Using Your Existing Partners",
+      "plain": "AI Learning Ecosystem = Live team practice, peer sharing, your IT account partner, and contract-included vendor workshops",
+      "oneLine": "Video libraries alone rarely build daily habits; teams grow durable skills by pairing live scenario workshops and peer show-and-tells with early IT Business Relationship Manager alignment and existing vendor training.",
+      "minutes": 7,
+      "image": {
+        "src": "/images/lead-learning-ecosystem.webp",
+        "alt": "Four connected cards for building an AI learning culture: Team Workshops, Peer Departments, IT Account Partner, and Vendor Workshops."
+      },
+      "explain": [
+        "Sending staff a link to a self-paced video library is helpful for basic vocabulary, but it rarely changes daily office habits on its own. In BCG's AI at Work 2025 survey, only 36% of employees felt properly trained, while regular AI use and confidence rose sharply once staff received at least five hours of structured training, with live coaching and in-person workshops outperforming passive self-study alone. Blocking 90 minutes for a live 'Bring Your Own Safe Task' workshop lets pairs practice on sanitized, real work and build verification habits together.",
+        "Skills spread fastest across peers rather than solely down an org chart. Short, bi-weekly 20-minute 'Show-and-Tell' sessions (inspired by live screen-share formats like How I AI, where practitioners show one real messy task and one snag instead of polished slide decks) keep learning grounded in everyday work. Cross-department Communities of Practice and volunteer champions multiply safe habits across teams, as demonstrated at scale by InnovateUS (which has trained more than 250,000 public-sector workers through zero-cost courses and workshops), Bloomberg Philanthropies and Johns Hopkins GovEx's City AI Connect, and Microsoft's Champions Community.",
+        "Your strongest early ally is your IT Business Relationship Manager (BRM) or IT Account Manager. As defined by the BRM Institute, an IT BRM connects operating departments with IT Security and Governance during early ideation, translating workflow needs into safe experimentation options before requests stall in a ticket backlog. The Hoover Institution's AI Playbook for State and Local Governments (synthesizing 194 public implementations) reports that 46% of public employees use AI at work while only 38% have governing policy or training. Asking your IT BRM early which pre-approved experimentation tier your team can use today (a practice modeled in the City of San Jose and GovAI Coalition governance handbook) reduces shadow AI and prevents surprise blocks.",
+        "Before paying external consultants out of a tight training budget, check what enablement is already available through your current contracts and free public portals. Depending on your organization's licensing tier and enterprise agreement, existing contracts often include no-cost or credit-backed workshops tailored to sanitized team scenarios: Microsoft Enterprise Skills Initiative (ESI), FastTrack for Microsoft 365, and the Copilot Adoption Hub; AWS Solutions-Focused Immersion Days and Skill Builder; Google Workspace AI Adoption resources, Cloud Skills Boost, and Google Cloud Customer Engineer workshops; OpenAI Academy and ChatGPT Enterprise/Gov customer success; and Anthropic's free Claude Academy (including AI Fluency and Building Effective Human-Agent Teams) plus Claude for Enterprise workshops. Always route vendor requests through your IT BRM or Procurement office first to confirm entitlements and keep sessions inside approved data rules."
+      ],
+      "frameworkTitle": "Four building blocks of an AI learning culture",
+      "frameworkParts": [
+        {
+          "name": "Team Workshops",
+          "text": "Run a 90-minute Bring Your Own Safe Task session where pairs apply an approved tool to real, sanitized Green-data tasks and agree on verification checks."
+        },
+        {
+          "name": "Peer Departments",
+          "text": "Host rotating 20-minute bi-weekly Show-and-Tell sessions (live screen only, no slide decks) opening with a 60-second check naming the approved tool and data tier, and swap verified patterns across departments."
+        },
+        {
+          "name": "IT Account Partner",
+          "text": "Bring your IT BRM or IT Account Manager in before choosing tools to confirm pre-approved experimentation tiers and co-host the opening 15 minutes of team kickoff."
+        },
+        {
+          "name": "Vendor Workshops",
+          "text": "Ask your IT BRM and Procurement office which enablement workshops (Microsoft ESI/FastTrack, AWS Immersion Days, Google Customer Engineers, OpenAI/Anthropic Customer Success) are included in current agreements, paired with free portals like InnovateUS and Claude Academy."
+        }
+      ],
+      "scenario": {
+        "title": "How a department launched live training with zero extra budget",
+        "text": [
+          "A county human services director wanted her 22-person administrative division to build confidence with their newly approved enterprise AI workspace, but she had no discretionary training budget left for the quarter. Instead of sending out an ignored video playlist or calling outside consultants directly, she sent a short request to her IT Business Relationship Manager listing three sanitized, public-data workflow examples and asking two questions: which experimentation tier was pre-approved right now, and whether the county's existing enterprise agreements included any enablement workshops.",
+          "Within a week, the IT BRM confirmed the county's active Microsoft agreement already covered instructor-led skilling workshops and offered to co-host the first 15 minutes on data guardrails. The team ran a 90-minute live session built around their own sanitized resident FAQ and onboarding guide templates, paired with free public-sector modules from InnovateUS, and started a rotating 20-minute Friday Show-and-Tell with a mandatory 60-second safety opening."
+        ]
+      },
+      "doThis": [
+        "Combine lightweight self-paced basics with at least one 90-minute live, hands-on workshop centered on sanitized tasks your team actually performs.",
+        "Build a 60-second safety check into every peer Show-and-Tell so every presenter names the IT-approved tool and the Green or Yellow data tier.",
+        "Partner with your IT BRM or IT Account Manager before running demos or contacting vendors, asking what experimentation level is pre-approved today.",
+        "Verify existing vendor workshop entitlements (such as Microsoft ESI/FastTrack, AWS Immersion Days, Google Customer Engineer sessions, or OpenAI/Anthropic Customer Success) through IT and Procurement before spending training dollars."
+      ],
+      "avoidThis": [
+        "Do not send a link to an online video library and assume team habits will change without live group practice.",
+        "Do not schedule vendor workshops directly without looping in your IT BRM and Procurement office to confirm contract terms and data guardrails.",
+        "Do not let peer Show-and-Tell sessions turn into formal slide presentations or rely on only one technical volunteer every week.",
+        "Do not promise staff that vendor workshops are automatically free; availability depends on your organization's active enterprise agreement and licensing tier."
+      ],
+      "leadershipQAs": [
+        {
+          "question": "Finance asks: 'We already bought access to an online video library. Why pull staff offline for a live 90-minute workshop?'",
+          "answer": "Self-paced videos are useful for basic vocabulary, but they rarely change daily work habits on their own. BCG's 2025 workplace survey found a clear jump in regular usage and confidence once staff receive around five hours of structured training, especially with live coaching and group practice. A single 90-minute workshop using our own sanitized tasks lets staff hear guardrails directly from IT, test verification steps with a partner, and walk away with two repeatable workflows they can use right away."
+        },
+        {
+          "question": "A manager asks: 'I want to test a workflow with my team, but I am worried IT Security will just say no and shut it down.'",
+          "answer": "IT usually has to say no when they get surprised by an unvetted tool after sensitive data has already been pasted into it. Invite your IT Business Relationship Manager or IT Account Manager before you pick a tool and ask a partnership question: 'Here are three low-risk tasks using public data. What approved tool and experimentation level can we use today, and what needs formal review?' That turns IT from a last-minute blocker into a co-designer."
+        },
+        {
+          "question": "Procurement asks: 'We have zero training budget this quarter. How are we supposed to bring in AI trainers?'",
+          "answer": "Start with what your organization already holds and what is legitimately free. Ask your IT BRM and Procurement office to confirm whether existing Microsoft (ESI, FastTrack, Copilot Adoption Hub), AWS (Immersion Days), Google (Customer Engineer or Workspace adoption), OpenAI, or Anthropic contracts include enablement workshops. Pair those with zero-cost portals like InnovateUS (for public-sector teams) and Claude Academy, plus a free 20-minute internal peer Show-and-Tell every two weeks."
+        },
+        {
+          "question": "IT Security asks: 'If we encourage peer show-and-tells across departments, will people start spreading unsafe hacks or shadow AI tools?'",
+          "answer": "Not when we build a 60-second safety check right into the format. Every presenter starts by stating two things: which IT-approved tool they used, and which data tier (Green or IT-cleared Yellow) they used. Inviting an IT BRM or peer champion to drop in occasionally also gives IT an early look at what departments actually need, which lowers shadow AI rather than increasing it."
+        }
+      ],
+      "citations": [
+        {
+          "title": "InnovateUS Free Public-Sector AI Courses & Practitioner Workshops",
+          "publisher": "Burnes Center for Social Change (Northeastern University) & InnovateUS",
+          "year": "2026",
+          "url": "https://innovate-us.org/",
+          "why": "Demonstrates how plain-English courses and live practitioner workshops have trained over 250,000 public-sector workers at zero cost."
+        },
+        {
+          "title": "City AI Connect Peer-Learning Network",
+          "publisher": "Bloomberg Philanthropies & Johns Hopkins GovEx",
+          "year": "2025-2026",
+          "url": "https://cityaiconnect.jhu.edu/",
+          "why": "Provides a real-world model of cross-agency Communities of Practice sharing tested resident-service pilots, policies, and lessons learned."
+        },
+        {
+          "title": "BRMBOK & ALIGN Framework for Business Relationship Management",
+          "publisher": "Business Relationship Management Institute (BRM Institute)",
+          "year": "2025-2026",
+          "url": "https://brm.institute/",
+          "why": "Defines how an IT BRM bridges operating departments and IT Governance during early ideation to turn workflow needs into safe, pre-approved paths."
+        },
+        {
+          "title": "AI Playbook for State and Local Governments",
+          "publisher": "Hoover Institution Veteran Fellowship Program (Jansen Weaver)",
+          "year": "2025-2026",
+          "url": "https://governmentaiplaybook.org/",
+          "why": "Synthesizes 194 public deployments and highlights why engaging IT, legal, and procurement before vendor demos closes the policy and training gap."
+        },
+        {
+          "title": "Microsoft Copilot Adoption Hub, Skilling Center & Champions Community",
+          "publisher": "Microsoft Adoption",
+          "year": "2025-2026",
+          "url": "https://adoption.microsoft.com/copilot/",
+          "why": "Offers ready-to-run scenario promptathons, champion blueprints, and links to enterprise skilling options like Microsoft ESI and FastTrack."
+        },
+        {
+          "title": "Building Effective Human-Agent Teams",
+          "publisher": "Anthropic (Claude Academy)",
+          "year": "2026",
+          "url": "https://academy.claude.com/courses/building-effective-human-agent-teams",
+          "why": "Free 45-minute interactive course on setting clear delegation norms and human review checkpoints for non-technical team leads."
+        }
+      ],
+      "templateSlug": "workshop-and-vendor-training-kit",
+      "coachTopic": "building a live AI learning culture using team workshops, peer show-and-tells, IT BRM partners, and existing vendor enablement",
+      "coachQuestions": [
+        "How do I design a 90-minute 'Bring Your Own Safe Task' workshop so hesitant, non-technical staff leave with a habit they will actually use?",
+        "What is the best way to run a 20-minute bi-weekly peer Show-and-Tell that stays practical and does not spread shadow AI?",
+        "What specific questions should I ask my IT BRM or IT Account Manager before running a workshop or contacting an enterprise vendor?",
+        "How do I find out whether our existing Microsoft, AWS, Google, OpenAI, or Anthropic contracts already include tailored enablement workshops?"
+      ],
+      "askYourself": [
+        "Who is my department's IT Business Relationship Manager or IT Account Manager, and have we met to confirm our pre-approved experimentation tier?",
+        "Do we have a recurring peer space where staff can share one safe, real workflow and one verification catch every two weeks?"
+      ]
+    },
+    {
+      "id": "risk-value-quadrant",
+      "pillarId": "people-culture",
+      "order": 3,
+      "title": "Picking Low-Risk, High-Value Wins (The Opportunity Matrix)",
+      "plain": "Risk x Value Matrix = Filter out high-risk work first, then pick recurring, easily verified wins",
+      "oneLine": "Treat risk as a hard gate that high value can never override, start strictly in the Low-Risk, High-Value quadrant using public or non-sensitive data, and measure workflow outcomes rather than prompt counts.",
+      "minutes": 7,
+      "image": {
+        "src": "/images/lead-risk-value-quadrant.webp",
+        "alt": "A 2x2 matrix comparing Risk and Value to pick Low-Risk, High-Value AI wins using public or non-sensitive data while keeping people decisions human."
+      },
+      "explain": [
+        "Most stalled AI initiatives fail for a predictable reason: teams either chase flashy novelty demos disconnected from real work or jump straight into high-stakes systems before building basic verification discipline. MIT Project NANDA's July 2025 report ('The GenAI Divide: State of AI in Business 2025') found that 95% of surveyed enterprise generative AI pilots had not yet delivered measurable P&L impact, largely because isolated demos were not integrated into core workflows, whereas focused back-office administrative improvements delivered steadier operational returns. McKinsey's 2025 and 2026 State of AI surveys similarly report that organizations capturing value tie AI to redesigned workflows and clear operational metrics rather than scattered micro-pilots.",
+        "To choose smart first projects, evaluate every candidate idea on a 2x2 Risk x Value Opportunity Matrix and enforce one rule above all others: Risk is a hard gate, not a trade-off. High potential value never pulls a high-risk project into a department-led pilot. Both NIST's AI Risk Management Framework (AI RMF 1.0, Generative AI Profile, and 2026 Critical Infrastructure Concept Note) and MIT CISR and MIT Sloan Management Review's 2026 Decision Rights framework classify AI uses by severity of harm, data sensitivity, and human consequence. Any workflow touching private resident or HR records, legal compliance, utility OT/SCADA infrastructure, or decisions affecting hiring, pay, discipline, benefits, eligibility, billing, fines, or safety stays strictly outside DIY team pilots.",
+        "Focus your first 60 days exclusively on Quadrant 1 (Low Risk, High Value): recurring tasks built on already-public or non-sensitive data (zero PII, zero confidential HR, health, or financial records, zero critical infrastructure details) where a knowledgeable staff member can verify accuracy in 2 to 5 minutes. Strong Quadrant 1 wins include plain-English rewrites and translations of already-public notices, summarizing public meeting packets or RFP background sections with citation checks, drafting first-pass SOPs and training checklists from non-sensitive manuals, and building internal FAQ helpers over published handbooks. Keep Quadrant 2 (Low Risk, Low Value) for quick workshop practice, escalate Quadrant 3 (High Risk, High Value) formally to IT, Legal, and Security, and place Quadrant 4 (High Risk, Low Value or unacceptable harm) on an immediate Hard Stop.",
+        "Measure early wins honestly so you protect staff trust and budget credibility. First, separate hours reclaimed from cash budget savings: part of gross drafting time saved properly goes back into human fact-checking, and the rest shows up as faster turnaround, backlog relief, or better public service rather than cash you can immediately remove from payroll (real cash savings only occur when a specific vendor invoice, translation bill, or overtime line actually drops). Second, reject weekly prompt quotas or usage leaderboards (what Gergely Orosz calls 'tokenmaxxing'). Google Cloud's 2025 DORA report found that AI acts as an organizational amplifier that increases rework when verification capacity is weak. Measure workflow cycle time, backlog relief, error catch rates, and staff confidence instead."
+      ],
+      "frameworkTitle": "The four quadrants of the Risk x Value Opportunity Matrix",
+      "frameworkParts": [
+        {
+          "name": "Q1: The Sweet Spot (Low Risk, High Value)",
+          "text": "START HERE with a 30-day department pilot inside an IT-approved tool: public notice rewrites, public meeting packet summaries, first-draft SOPs, and published-handbook FAQs with fast human verification."
+        },
+        {
+          "name": "Q2: Sandbox Practice (Low Risk, Low Value)",
+          "text": "Use for 15-minute workshop icebreakers and muscle memory (such as newsletter title ideas or synthetic spreadsheet exercises), but do not fund as a formal department project."
+        },
+        {
+          "name": "Q3: Formal Governance Zone (High Risk, High Value)",
+          "text": "IT-LED ONLY. Escalate permit pre-screening, public-facing advice chatbots, restricted case-file search, or utility analytics formally to IT BRM, Legal, Security, and Procurement."
+        },
+        {
+          "name": "Q4: Hard Stop (High Risk, Low Value or Unacceptable Impact)",
+          "text": "DO NOT DO. Park or prohibit automated hiring or discipline scoring, benefit or utility cutoffs, pasting PII into consumer tools, or connecting unvetted AI to live OT/SCADA controls."
+        }
+      ],
+      "scenario": {
+        "title": "How a 45-minute matrix session kept a permitting team out of a risky pilot",
+        "text": [
+          "During an AI planning workshop, staff in a city permitting office suggested two ambitious projects right away: a public chatbot answering binding zoning questions and an automated pre-screener flagging permit denials. Walking both ideas through the 5-check Hard Risk Gate made the call straightforward: both touched legal compliance and consequential decisions affecting residents, placing them in Quadrant 3 (Formal Governance Zone) for a formal IT BRM and Legal intake request rather than a do-it-yourself pilot.",
+          "The team then scored six recurring tasks built solely on already-public documents and selected two 30-day Quadrant 1 pilots: plain-English rewrites of public hearing notices and structured first-draft summaries of public comment themes with human source checks. Within 30 days, notice turnaround dropped from four days to one day with zero data incidents, and the manager reported turnaround gains and backlog relief to Finance separately from cash budget savings."
+        ]
+      },
+      "doThis": [
+        "Run every candidate AI idea through a 5-check Hard Risk Gate (data sensitivity, human impact, verifiability, reversibility, and approved tool) before scoring value.",
+        "Confine your first 60 days to two or three Quadrant 1 workflows with Green/public data, a named human reviewer, and a baseline turnaround time.",
+        "Track and report capacity reclaimed (turnaround speed, backlog relief, quality) strictly separately from cash budget savings (eliminated vendor spend or overtime).",
+        "Escalate high-value, sensitive Quadrant 3 ideas to your IT BRM, Legal, and Security partners for formal contracts, testing, and human-override safeguards."
+      ],
+      "avoidThis": [
+        "Do not let a high value score pull a high-risk use case into a department-led DIY pilot.",
+        "Do not use AI to automate or decide hiring, pay, discipline, benefits eligibility, billing, fines, or enforcement actions.",
+        "Do not multiply estimated hours saved by an hourly wage and promise Finance immediate payroll budget cuts.",
+        "Do not measure staff by prompt counts or token leaderboards, which reward performative volume and create downstream verification bottlenecks."
+      ],
+      "leadershipQAs": [
+        {
+          "question": "An executive asks: 'Our biggest pain point is benefits eligibility, hiring, or billing exceptions. Why not pilot AI there first since it has the biggest payoff?'",
+          "answer": "Because high value never cancels out high risk. Both NIST's AI Risk Management Framework and MIT's 2026 Decision Rights framework treat consequential human decisions (hiring, benefits eligibility, discipline, billing, enforcement) as formal governance territory, not DIY department pilots. Starting in Quadrant 1 (Low-Risk, High-Value drafting and summarization on public or non-sensitive data) lets our team build verification habits and deliver visible wins in 30 days while IT, Legal, and Procurement properly scope any Quadrant 3 projects with contracts, bias testing, and human-override safeguards."
+        },
+        {
+          "question": "Finance asks: 'If this pilot saves 20 hours a week across the division, how much cash can we take out of next year's budget?'",
+          "answer": "None yet, and we should stay disciplined about separating hours reclaimed from cash budget savings. Part of gross drafting time saved goes right back into careful human fact-checking, and the rest clears backlogs, speeds up response times, or avoids overtime. Real cash savings only occur when an AI workflow eliminates a specific external vendor invoice, translation bill, or overtime line, so we will track avoided cash spend separately from capacity reclaimed."
+        },
+        {
+          "question": "Staff ask: 'How do I know in 10 seconds whether a document is safe to put into our approved AI tool?'",
+          "answer": "Use the Newspaper and PII Test from our 1-page Green/Yellow/Red sheet: if this text could be printed on the front page of the local newspaper tomorrow without hurting anyone, violating privacy, or exposing passwords or infrastructure, it is Green and safe for our approved enterprise tool. If it contains personal names, contact details, health, HR, or financial records, legal advice, or utility and infrastructure diagrams, stop. Keep it completely out of consumer tools and check our Yellow and Red rules with your manager or IT partner first."
+        },
+        {
+          "question": "A board member asks: 'How do we make sure we do not end up in the 95% of enterprise pilots that fail to deliver measurable value?'",
+          "answer": "MIT Project NANDA's 2025 study found that isolated pilots stall when they chase a vague 'try AI' mandate instead of a real workflow bottleneck, or jump into complex integrations before staff trust the basics. By limiting our first 60 days to two or three Quadrant 1 workflows with a named human owner, a baseline turnaround time, and a clear verification checklist, we deliver measurable operational improvements quickly and only scale what genuinely works."
+        }
+      ],
+      "citations": [
+        {
+          "title": "AI Risk Management Framework (AI RMF 1.0), Generative AI Profile & Critical Infrastructure Concept Note",
+          "publisher": "National Institute of Standards and Technology (NIST)",
+          "year": "2023-2026",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "why": "Establishes the U.S. voluntary standard (Govern, Map, Measure, Manage) for gating AI risk by context, harm severity, and critical infrastructure boundaries."
+        },
+        {
+          "title": "A Framework for Determining When AI Can Make Decisions",
+          "publisher": "MIT CISR / MIT Sloan Management Review",
+          "year": "2026",
+          "url": "https://sloanreview.mit.edu/article/a-framework-for-determining-when-ai-can-make-decisions",
+          "why": "Introduces the 2x2 AI Decision Matrix explaining why consequential and strategic decisions require strict human decision authority and formal governance."
+        },
+        {
+          "title": "GovAI Coalition Templates & San Jose AI Governance Handbook",
+          "publisher": "City of San Jose & GovAI Coalition",
+          "year": "2025-2026",
+          "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory/govai-coalition/templates-resources",
+          "why": "Provides real-world municipal definitions for Low, Medium, and High risk tiers and strict guardrails around civil rights, hiring, benefits, and housing."
+        },
+        {
+          "title": "AI County Compass: Comprehensive Toolkit for Local Governance and Implementation",
+          "publisher": "National Association of Counties (NACo)",
+          "year": "2024-2025",
+          "url": "https://www.naco.org/resource/ai-county-compass-comprehensive-toolkit-local-governance-and-implementation-artificial",
+          "why": "Catalogs practical local-government use cases across permitting, administrative support, resident FAQs, and public communications alongside county guardrails."
+        },
+        {
+          "title": "2025 DORA Report: State of AI-Assisted Software Development",
+          "publisher": "Google Cloud DORA",
+          "year": "2025",
+          "url": "https://dora.dev/dora-report-2025/",
+          "why": "Empirical study of roughly 5,000 professionals showing AI acts as an amplifier that compounds rework when verification capacity is ignored."
+        },
+        {
+          "title": "The GenAI Divide: State of AI in Business 2025",
+          "publisher": "MIT Project NANDA (MIT Media Lab)",
+          "year": "2025",
+          "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+          "why": "Explains why isolated novelty pilots stall without measurable P&L return while focused back-office administrative improvements produce durable value."
+        }
+      ],
+      "templateSlug": "risk-value-opportunity-matrix",
+      "coachTopic": "using a 2x2 Risk x Value Opportunity Matrix to pick low-risk, high-value AI pilots and measure real outcomes",
+      "coachQuestions": [
+        "How do I apply the 5-check Hard Risk Gate to separate safe Quadrant 1 team pilots from Quadrant 3 IT-led governance projects?",
+        "What are the best examples of Low-Risk, High-Value workflows using public or non-sensitive data for a typical department?",
+        "How should I explain the difference between hours reclaimed and cash budget savings to Finance or executive leadership?",
+        "What healthy metrics should I put on a 30-day Pilot Guardrail Card instead of weekly prompt counts?"
+      ],
+      "askYourself": [
+        "Does every AI pilot my team is considering pass all five checks of the Hard Risk Gate before we talk about potential time savings?",
+        "Have I paired each selected pilot with a named human reviewer and a realistic turnaround or quality metric instead of a prompt quota?"
+      ]
+    },
+    {
+      "id": "accountability-and-mistakes",
+      "pillarId": "accountability-costs",
+      "order": 4,
+      "title": "Accountability, Quality, and What Happens If AI Makes a Mistake",
+      "plain": "Human Sign-Off = A named person checks every external or high-stakes AI output before it ships",
+      "oneLine": "There is no robot shield: organizations own every published claim and file, so clear sign-off tiers, accessibility checks, and a blameless 4-step response plan keep mistakes small and fixable.",
+      "minutes": 7,
+      "image": {
+        "src": "/images/guide-good-enough.webp",
+        "alt": "Five steps to evaluate AI work: test cases, pass rules written first, repeat runs, a results table, and a clear decision."
+      },
+      "explain": [
+        "The biggest hesitation among everyday staff and cautious managers is not how to use AI; it is what happens if AI invents a fact, leaks a private record, or sends wrong advice to a resident or customer. Courts and tribunals have already answered the legal question: there is no robot shield. In Moffatt v. Air Canada (2024), a tribunal rejected a company's claim that its website chatbot was a separate entity responsible for its own mistake, and in Mata v. Avianca (2023), a federal court sanctioned attorneys who filed fabricated ChatGPT citations. A disclaimer banner does not protect public trust either, as New York City learned in 2024 when its MyCity business chatbot gave small businesses illegal labor and housing advice despite a pilot warning.",
+        "The operational answer is not banning AI; it is matching human review to the stakes of the work. Internal working drafts such as meeting summaries or outlines need only a quick accuracy and privacy skim by the author. External communications such as flyers, web pages, emails, and PDFs require fact-checking against primary sources plus a peer or supervisor check. High-impact decisions such as benefits eligibility, permitting, HR evaluations, or legal notices require independent verification against official records, a named human decision-maker, and a Human-in-the-Loop Override Log (a Human Sign-Off Checkpoint record) whenever staff reject or change an AI suggestion.",
+        "AI also creates a fast-growing accessibility risk because tools make it easy to generate standalone flyers, charts, and PDFs that bypass your website's built-in templates. Image generators lock text inside flat pictures that screen readers cannot read, and AI-exported PDFs routinely miss heading tags, reading order, alt text, and 4.5:1 color contrast. Under the U.S. Department of Justice ADA Title II web accessibility rule, state and local governments must meet WCAG 2.1 Level AA standards. Following DOJ's April 20, 2026 Interim Final Rule (91 FR 20902), compliance dates were extended by one year to April 26, 2027 for public entities serving populations of 50,000 or more, and April 26, 2028 for entities under 50,000 and special districts. Always confirm current timelines and local requirements with your Legal and ADA Coordinator.",
+        "Even careful teams will occasionally hit a mistake or accidental data paste, so every department needs a blameless 4-step response plan modeled on the NIST AI Risk Management Framework (Manage and Govern) and GovAI Coalition incident templates: Contain in the first 15 minutes, Report to IT and your supervisor the same day without shame, Fix and Verify before republishing, and Update the team's Reusable Checklist (SKILL.md) within a week. Blameless does not mean low standards; it separates honest early reporting from willful policy violations. Microsoft WorkLab's 2026 Work Trend Index found that psychological safety correlates with 1.4x higher agentic AI use and manager modeling raises critical thinking about AI outputs by 22 points, proving that open learning makes teams safer."
+      ],
+      "frameworkTitle": "Four guardrails for accountable, blameless AI quality",
+      "frameworkParts": [
+        {
+          "name": "1. Three Human Sign-Off Tiers",
+          "text": "Match review effort to risk: Tier 1 internal drafts get an author skim, Tier 2 external flyers and web copy get fact and accessibility checks plus peer sign-off, and Tier 3 high-impact decisions require primary-source verification and a Human-in-the-Loop Override Log."
+        },
+        {
+          "name": "2. Primary-Source Fact Verification",
+          "text": "Never rely on an AI-generated citation, statute number, fee, or policy quote without opening the official source document. Treat every AI draft like notes from a fast junior helper who sometimes guesses."
+        },
+        {
+          "name": "3. Mandatory WCAG 2.1 AA Gate",
+          "text": "Before publishing any AI-assisted flyer, PDF, infographic, or web helper, run a 3-minute accessibility check for live selectable text, alt text, color contrast (4.5:1 for normal text), heading structure, and tagged PDF reading order."
+        },
+        {
+          "name": "4. Blameless 4-Step Incident Card",
+          "text": "Follow Contain, Report, Fix and Verify, and Update Checklist. Fast, stigma-free reporting lets IT contain a data spill or public error in minutes rather than discovering it months later."
+        }
+      ],
+      "scenario": {
+        "title": "How a communications team caught an AI flyer mistake in 20 minutes",
+        "text": [
+          "A community services coordinator used an approved AI tool to draft a spring workshop flyer and exported an AI-generated poster image with a summary of fee waivers. During the Tier 2 peer check before posting, a supervisor spotted two problems: the tool had invented an outdated income cutoff from a different state, and the poster baked all event details into a flat image that screen readers could not parse.",
+          "Because the team followed a blameless response checklist, nobody was scolded and nothing went live prematurely. They replaced the figure using the official municipal fee schedule, rebuilt the flyer in their accessible Word template with tagged headings and alt text, and added two lines to their shared event-flyer Reusable Checklist (SKILL.md) so future drafts always link the source fee table and skip text-only images."
+        ]
+      },
+      "doThis": [
+        "Assign a named human reviewer for every Tier 2 external document and Tier 3 high-impact decision, and keep an Override Log for high-stakes reviews.",
+        "Run a 3-minute WCAG 2.1 AA check (selectable text, alt text, contrast, heading tags, and built-in Accessibility Checker) on every public AI-assisted file.",
+        "Post the 4-step blameless Mistake and Data Spill Response Card in your team workspace so staff know exactly who to call in the first 15 minutes.",
+        "Verify current ADA Title II compliance dates, public-records rules, and sector-specific review duties with your Legal, Privacy, and ADA teams."
+      ],
+      "avoidThis": [
+        "Relying on a 'Generated with AI, may contain errors' banner as a substitute for checking facts and legal accuracy.",
+        "Punishing staff for promptly reporting an honest AI mistake or accidental data paste, which drives future errors underground.",
+        "Pasting sensitive or resident data into a second AI tool to troubleshoot after an accidental spill; close the session and notify IT immediately.",
+        "Publishing flat PNG or JPG flyers created by image generators without an accessible text or tagged PDF equivalent."
+      ],
+      "leadershipQAs": [
+        {
+          "question": "If an employee uses AI to draft a notice with a legal or policy error, who is legally responsible: the vendor, the employee, or the organization?",
+          "answer": "The organization is responsible, and the human reviewer who approved and sent the notice is accountable for its accuracy, just as if they had copied an error from an old memo. Rulings such as Moffatt v. Air Canada and Mata v. Avianca make plain that organizations cannot shift blame onto software or hide behind pilot labels. Always confirm jurisdiction-specific liability and policy review rules with Legal."
+        },
+        {
+          "question": "Will a blameless mistake protocol make staff careless with AI outputs?",
+          "answer": "No. Blameless reporting is not the same as zero standards; it separates honest early escalation from willful policy violations. When staff know they can flag a bad output or accidental paste right away without shame, IT and supervisors can fix it in minutes. Microsoft WorkLab's 2026 research shows that teams with psychological safety and manager modeling demonstrate 22 points higher critical thinking about AI outputs."
+        },
+        {
+          "question": "Can we just put a 'Beta / AI-generated' disclaimer on public chatbots and flyers to limit our risk?",
+          "answer": "No. Disclaimers are useful for honest transparency, but they do not excuse wrong advice or inaccessible documents. New York City's MyCity business chatbot carried prominent pilot disclaimers and still damaged public trust when it told business owners they could break labor and housing laws. Use disclaimers for honesty, and rely on human sign-off and accessibility checks for quality."
+        },
+        {
+          "question": "Why do AI-assisted flyers and PDFs create ADA accessibility risk if our main website already uses an accessible template?",
+          "answer": "Because AI makes it fast to produce standalone poster images, slide decks, and PDF downloads that bypass your website's built-in checks. Flat image flyers lock text away from screen readers, and AI-exported PDFs often lack tags and reading order. Under DOJ's ADA Title II rule (WCAG 2.1 Level AA, extended in April 2026 to April 26, 2027 for entities of 50,000 or more population and April 26, 2028 for smaller entities and special districts), public digital documents must be accessible before release."
+        }
+      ],
+      "citations": [
+        {
+          "title": "NIST Generative AI Profile (NIST AI 600-1)",
+          "publisher": "National Institute of Standards and Technology (NIST)",
+          "year": "2024",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "why": "Extends the NIST AI RMF specifically to generative AI confabulation, human-AI oversight boundaries, and incident recovery."
+        },
+        {
+          "title": "GovAI Coalition Templates & AI Incident Response Plan",
+          "publisher": "City of San Jose & GovAI Coalition",
+          "year": "2026",
+          "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory/govai-coalition/templates-resources",
+          "why": "Provides agency-tested AI incident response plans, severity triage criteria, escalation paths, and rollback steps."
+        },
+        {
+          "title": "Moffatt v. Air Canada, 2024 BCCRT 149",
+          "publisher": "British Columbia Civil Resolution Tribunal (CanLII)",
+          "year": "2024",
+          "url": "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+          "why": "Landmark ruling establishing that organizations are fully liable for negligent misrepresentation by their own AI chatbots."
+        },
+        {
+          "title": "NYC's AI Chatbot Tells Businesses to Break the Law",
+          "publisher": "The Markup",
+          "year": "2024",
+          "url": "https://themarkup.org/artificial-intelligence/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law",
+          "why": "Real-world municipal case showing that pilot and beta disclaimers cannot substitute for verification and guardrails."
+        },
+        {
+          "title": "DOJ Interim Final Rule Extending ADA Title II Compliance Dates (91 FR 20902)",
+          "publisher": "U.S. Department of Justice (Federal Register)",
+          "year": "2026",
+          "url": "https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web",
+          "why": "Confirms the updated April 26, 2027 and April 26, 2028 WCAG 2.1 Level AA compliance dates for state and local governments."
+        },
+        {
+          "title": "2026 Work Trend Index Annual Report",
+          "publisher": "Microsoft WorkLab",
+          "year": "2026",
+          "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization",
+          "why": "Documents how psychological safety and manager modeling raise critical thinking about AI outputs and support safer adoption."
+        }
+      ],
+      "templateSlug": "leadership-risk-qa-kit",
+      "coachTopic": "setting human sign-off tiers, ADA Title II accessibility checks, and a blameless 4-step AI mistake response plan",
+      "coachQuestions": [
+        "How should my team divide everyday AI work into Tier 1, Tier 2, and Tier 3 sign-off levels without slowing down low-risk drafts?",
+        "What does the 4-step blameless Mistake and Data Spill Response Protocol look like in practice during the first 15 minutes?",
+        "Why do AI-generated flyers, graphics, and PDFs often fail WCAG 2.1 Level AA accessibility checks, and what 3-minute check catches those issues?",
+        "How can I answer an anxious manager or staff member who worries they will be blamed if an AI tool hallucinates a fact?"
+      ],
+      "askYourself": [
+        "If someone on my team accidentally pasted private work data into an unapproved AI tool today, would they know exactly whom to tell and feel safe reporting it within 15 minutes?",
+        "Which external flyers, notices, or resident-facing PDFs in my department could be drafted with AI next month, and who owns the final fact and accessibility sign-off?"
+      ]
+    },
+    {
+      "id": "costs-licenses-and-tokens",
+      "pillarId": "accountability-costs",
+      "order": 5,
+      "title": "Managing AI Budgets, Seat Licenses, and Token Economics",
+      "plain": "Tokens = Word-pieces metered like utility minutes on an electric or water bill",
+      "oneLine": "Right-sizing AI budgets means matching every employee to the right tier (included chat, targeted paid seats, or capped metered agents) so you cut shelfware waste and prevent runaway token bills.",
+      "minutes": 7,
+      "image": {
+        "src": "/images/lead-cost-decision-tree.webp",
+        "alt": "Three tiers for right-sizing AI licenses and costs: Tier 1 Included Chat, Tier 2 Paid Work Seat, and Tier 3 Metered API with spend caps."
+      },
+      "explain": [
+        "AI software does not bill like traditional flat-rate office tools. Finance officers and department heads run into two opposite budget traps: buying expensive $30 per user per month licenses for occasional users who rarely open them (shelfware), or turning on an automated agent without spending caps and watching metered usage burn through a quarter's budget in two weeks. Understanding three plain-English billing models lets leaders fund real enablement and service quality instead of paying for unused seats or surprise overages.",
+        "Verified 2026 ballpark pricing falls into three clear tiers (always verify live vendor pricing with Finance and Procurement before finalizing a budget). Tier 1 is Included Work Chat at $0 incremental cost, such as Microsoft 365 Copilot Chat with Entra work login on eligible E3, E5, or Business plans; this already covers 60% to 75% of staff for everyday drafting and summarizing. Tier 2 is Paid Workplace Seats at roughly $20 to $30 per user per month on annual plans (for example, ChatGPT Business or Claude Team around $20 to $25, M365 Copilot Business around $21, and M365 Copilot Enterprise around $30, with heavy-usage premium tiers around $100 to $125), best reserved for the 15% to 30% of daily writers, analysts, and managers. Tier 3 is Metered Credits and API Tokens (such as $200 per month for 25,000 Copilot Studio credits, or roughly $0.10 to $20 per million tokens on OpenAI, Anthropic, or Azure OpenAI APIs) for shared team agents and automations.",
+        "Metered token and credit bills multiply in four predictable ways that surprise non-technical buyers. First, every follow-up turn in a chat re-sends the entire prior conversation and attachments, so Turn 10 pays to re-read Turns 1 through 9. Second, output tokens typically cost 3x to 5x more than input tokens, making long essays and extended reasoning steps expensive. Third, autonomous loops and failing retries compound rapidly: The Pragmatic Engineer documented 10x to 15x token spend spikes across 15 organizations in early 2026 when unchecked agent loops ran without caps. Fourth, enterprise grounding carries higher multipliers: in Microsoft Copilot Studio, a classic answer uses 1 credit, a generative answer uses 2 credits, and a tenant-graph-grounded message uses 10 credits.",
+        "McKinsey's 2026 State of AI report found that while 80% of workers see individual productivity gains, only 37% of organizations see enterprise financial impact and 6% achieve high-performer ROI. Buying seats alone does not create value, and cost management should never be framed around cutting staff. Instead, use FinOps for AI discipline: start everyone on $0 included chat, run a 90-day pilot with targeted paid seats and a seat-reclamation rule (reallocate licenses used fewer than 5 days per month), and wrap every metered agent in hard monthly spend caps, 50% / 80% / 100% alerts, prompt caching, and smart model routing (fast low-cost models for routine triage, flagship models only for complex synthesis)."
+      ],
+      "frameworkTitle": "The 3-tier right-sizing framework for AI budgets",
+      "frameworkParts": [
+        {
+          "name": "1. Tier 1 Baseline ($0 Included Chat)",
+          "text": "Give every employee safe access to your included work chat (such as M365 Copilot Chat) first. Track real demand for 60 days so paid license requests come from proven workflows instead of guesswork."
+        },
+        {
+          "name": "2. Tier 2 Targeted Seats + 90-Day Reclamation",
+          "text": "Assign $20 to $30 per month paid seats only to roles with daily high-volume drafting, synthesis, or workspace tasks. Review usage at 90 days and move dormant seats (under 5 active days per month) to waitlisted staff."
+        },
+        {
+          "name": "3. Tier 3 Hard Caps & Smart Model Routing",
+          "text": "Treat metered APIs and Copilot Studio credit packs like a utility meter with a shutoff valve: enforce hard monthly spend caps, 50% / 80% / 100% alerts, retry limits, prompt caching, and small-model routing for routine steps."
+        },
+        {
+          "name": "4. Simple Breakeven & Workflow Outcomes",
+          "text": "Check license math honestly (at $50/hour loaded staff cost, a $30/month seat breaks even at 36 minutes of real rework saved per month) and pair it with service outcomes like backlog cleared or faster turnaround."
+        }
+      ],
+      "scenario": {
+        "title": "How a 200-person department cut $57,000 in planned license waste before signing",
+        "text": [
+          "A municipal agency planned to buy 200 Enterprise Copilot seats at $30 per user per month ($72,000 per year) so every division felt included. Before submitting the budget, the finance lead and IT manager ran the 3-tier worksheet and realized most field staff and occasional writers only needed secure chat for weekly emails and policy lookups.",
+          "They rolled out $0 incremental Microsoft 365 Copilot Chat to all 200 employees, funded a 30-seat paid pilot ($10,800 annualized) for daily policy analysts and project coordinators, and put a $400 monthly hard cap on a single shared intake-triage pilot using metered credits. After 90 days, they reclaimed 4 unused paid seats for waitlisted budget analysts and tracked a 40% reduction in intake backlog without a single surprise invoice."
+        ]
+      },
+      "doThis": [
+        "Verify current vendor list and contract pricing with Finance and Procurement before submitting any pilot or annual AI budget.",
+        "Start universal access on your $0 incremental enterprise-protected work chat before buying organization-wide paid add-on seats.",
+        "Write a 90-day seat-reclamation rule into your pilot charter so underused licenses move to staff with active daily workflows.",
+        "Require hard monthly spending caps, 50% / 80% / 100% billing alerts, and maximum retry limits on every metered API or agent pilot."
+      ],
+      "avoidThis": [
+        "Buying paid $20 to $30 per month licenses for 100% of staff on day one without 60 to 90 days of baseline usage evidence.",
+        "Attaching an uncapped credit card or open cloud subscription to an experimental agent or automation loop.",
+        "Treating vendor-commissioned ROI projections (such as composite TEI models) as guaranteed cash budget savings, or framing AI budgets around headcount cuts.",
+        "Signing rigid 3-to-5-year token or credit commitments when per-token inference prices continue to fall rapidly."
+      ],
+      "leadershipQAs": [
+        {
+          "question": "Should we buy paid AI licenses for every employee right away so nobody feels left out?",
+          "answer": "Almost never. Buying 200 Enterprise seats at $30 per month commits $72,000 per year before you know which workflows genuinely benefit. Give everyone safe, equal access through your $0 incremental enterprise work chat first, run a targeted 20-to-30-seat paid pilot for daily heavy users, and expand paid licenses only when 90-day usage and outcome logs justify them."
+        },
+        {
+          "question": "How do we judge whether a $20 to $30 per month paid seat is actually worth the budget?",
+          "answer": "Pair simple breakeven math with concrete workflow outcomes. At a fully loaded staff cost of $50 per hour, a $30 per month seat breaks even at 36 minutes saved per month (less than 10 minutes a week), provided that time goes toward backlog relief, service quality, or fewer errors rather than extra busywork. Keep staff time reclaimed strictly separate from hard cash budget savings."
+        },
+        {
+          "question": "What stops an experimental AI agent or API tool from running up a $10,000 surprise bill over a weekend?",
+          "answer": "Four controls IT sets before launch: a hard monthly spending cap at the vendor or cloud billing account level (not just an email warning), automated alerts at 50%, 80%, and 100%, a maximum step and retry cap on any automated loop, and routing routine classification tasks to smaller, lower-cost models."
+        },
+        {
+          "question": "Why is our vendor quoting 'credits' or 'message packs' instead of flat per-seat licenses?",
+          "answer": "Because automated agents do work even when no human is logged in, so flat seat fees do not cover compute costs. Credits can be fair only when the vendor maps them clearly to real business actions (for example, 2 credits for a generative answer vs. 10 credits for tenant-graph grounding) and lets you cap overages. Always ask what happens at 100% of your monthly pack: does it pause gracefully or auto-bill at steep overage rates?"
+        }
+      ],
+      "citations": [
+        {
+          "title": "FinOps for AI: Framework Capability",
+          "publisher": "FinOps Foundation",
+          "year": "2026",
+          "url": "https://www.finops.org/framework/capabilities/finops-for-ai/",
+          "why": "Sets the industry standard for governing both metered token workloads and SaaS seat reclamation with unit-cost discipline."
+        },
+        {
+          "title": "The Pulse: Token Spend Breaks Budgets - What Next?",
+          "publisher": "Gergely Orosz (The Pragmatic Engineer)",
+          "year": "2026",
+          "url": "https://blog.pragmaticengineer.com/the-pulse-token-spend-breaks-budgets/",
+          "why": "Documents real-world 10x to 15x token spend spikes across 15 organizations when agentic tools ran without caps or routing."
+        },
+        {
+          "title": "You Are Not a Model. Don't Price Per Token.",
+          "publisher": "Andreessen Horowitz (a16z)",
+          "year": "2026",
+          "url": "https://a16z.com/you-are-not-a-model-dont-price-per-token/",
+          "why": "Explains the difference between raw token APIs, workflow credit packs, and outcome pricing so buyers spot unpredictable pass-through risk."
+        },
+        {
+          "title": "The State of AI in 2026: On the Road to ROI",
+          "publisher": "McKinsey & Company (QuantumBlack)",
+          "year": "2026",
+          "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-in-2026-on-the-road-to-roi",
+          "why": "Shows why 80% individual productivity gains only convert into enterprise value when organizations redesign workflows instead of just buying seats."
+        },
+        {
+          "title": "Microsoft Copilot Pricing and Plans",
+          "publisher": "Microsoft",
+          "year": "2026",
+          "url": "https://www.microsoft.com/en-us/copilot/copilot-pricing-and-plans",
+          "why": "Verifies $0 incremental Copilot Chat eligibility alongside paid Copilot Business ($21/user/mo) and Enterprise ($30/user/mo) tiers."
+        },
+        {
+          "title": "Microsoft Copilot Studio Billing Rates and Management",
+          "publisher": "Microsoft Learn",
+          "year": "2026",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-rates-management",
+          "why": "Details exact credit multipliers (1 credit classic, 2 credits generative, 10 credits tenant graph grounding) that drive real agent costs."
+        }
+      ],
+      "templateSlug": "ai-cost-seat-budget-estimator",
+      "coachTopic": "right-sizing AI seat licenses, preventing runaway token bills, and building a realistic 90-day pilot budget",
+      "coachQuestions": [
+        "How do I decide which employees belong in Tier 1 (included chat), Tier 2 (paid seats), and Tier 3 (metered agents or APIs)?",
+        "Why do multi-turn chats, long outputs, and tenant-graph grounding multiply token and credit bills so quickly?",
+        "What exact spend caps, alert thresholds, and 90-day seat-reclamation rules should Finance and IT agree on before a pilot starts?",
+        "How do I separate staff hours reclaimed from hard cash budget savings when presenting an AI pilot budget to leadership?"
+      ],
+      "askYourself": [
+        "If we checked our current paid AI seats today, how many were used fewer than five days last month and could be reassigned?",
+        "Does every metered AI pilot or credit pack in my department have a hard monthly shutoff cap, or only an email alert after the bill climbs?"
+      ]
+    },
+    {
+      "id": "procurement-and-embedded-ai",
+      "pillarId": "accountability-costs",
+      "order": 6,
+      "title": "Procuring AI Tools and Auditing Embedded Vendor AI",
+      "plain": "Embedded Vendor AI = AI sidebars and helpers added by your existing software vendors via updates",
+      "oneLine": "Your biggest AI procurement blind spot is already inside your current software suite, so pair a 30-day admin toggle sweep with a 5-point vendor smell test and a 5-clause AI contract addendum.",
+      "minutes": 8,
+      "image": {
+        "src": "/images/guide-leading-governance.webp",
+        "alt": "Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
+      },
+      "explain": [
+        "Most leaders picture AI procurement as evaluating a brand-new startup after a glossy demo. In practice, the largest and fastest-growing governance gap is already inside your building: embedded vendor AI. Existing ERP, CRM, HR, GIS, ticketing, and maintenance platforms regularly ship generative AI sidebars, auto-summarizers, and search helpers during routine product updates, often switched on by default or enabled by a broad 'Allow preview features' admin switch. A software contract signed in 2022 for storing database records almost never covers routing sensitive staff or resident data to an external AI model sub-processor (a behind-the-scenes subcontractor).",
+        "Embedded AI also amplifies legacy permission problems. An AI search assistant inside SharePoint, an ERP, or a ticketing system inherits whatever files a user can technically open. If an old folder holding HR evaluations, draft bids, or resident records was left open to 'All Staff,' an embedded AI assistant will surface it instantly. Before buying any new AI tool, IT and department heads should run a 30-day Embedded-AI Admin Toggle Sweep across their top 10 existing SaaS platforms: switch unreviewed AI features to Default-Off, disable automatic preview rollouts, and audit folder permissions before turning on AI search.",
+        "When screening either a new AI tool or an embedded module, cut through compliance buzzwords quickly. SOC 2 Type II proves an auditor checked general security hygiene over several months, but it does not stop a vendor from training on your prompts or silently swapping model providers. Similarly, marketing claims like 'FedRAMP-ready' or 'hosted on AWS/Azure GovCloud' do not mean the vendor's application itself is FedRAMP or GovRAMP (formerly StateRAMP) authorized; always verify the exact product and AI module on fedramp.gov/marketplace or govramp.org, and check state mandates such as TX-RAMP or Microsoft 365 GCC boundaries with IT.",
+        "Standardized public-sector frameworks give even small municipalities and lean organizations real negotiating power. Drawing from the Hoover Institution Government AI Playbook (194 real deployments), the GovAI Coalition Vendor AI FactSheet, and OMB Memorandum M-25-22, run every vendor through a 15-minute 5-Point Vendor Smell Test and bring a 5-Clause AI Contract Addendum to Legal and Procurement before signing or renewing: contractual no-training warranty, sub-processor disclosure with 30 to 60 days advance notice, exportable audit logs for FOIA and discovery, an admin kill-switch with human override hooks, and clean data-portability and certified data-purge terms on exit. Always confirm local procurement thresholds and statutory requirements with Legal and Procurement."
+      ],
+      "frameworkTitle": "Four controls for safe AI procurement and embedded vendor tools",
+      "frameworkParts": [
+        {
+          "name": "1. Embedded-AI Admin Toggle Sweep",
+          "text": "Audit your top 10 existing SaaS, ERP, CRM, and HR systems within 30 days. Set unreviewed AI modules to Default-Off, turn off auto-enabled preview features, and clean up stale 'All Staff' folder permissions."
+        },
+        {
+          "name": "2. Compliance Boundary Reality Check",
+          "text": "Confirm that the AI module itself sits inside your required security boundary (M365 GCC, FedRAMP, GovRAMP, or state RAMP), and never equate SOC 2 Type II or GovCloud hosting with full authorization or no-training protection."
+        },
+        {
+          "name": "3. 5-Point Vendor Smell Test",
+          "text": "Screen every pitch in 15 minutes on five pass-or-pause checks: written no-training terms, named AI sub-processors, admin kill-switch and pilot scoping, compliance boundary match, and audit-log export plus clean exit purge."
+        },
+        {
+          "name": "4. 5-Clause AI Contract Addendum",
+          "text": "Hand Legal and Procurement five standard clauses covering data ownership and no-training, 30-to-60-day sub-processor change notice, exportable FOIA/audit logs, admin kill-switch and human overrides, and portable data export plus certified deletion on exit."
+        }
+      ],
+      "scenario": {
+        "title": "How an IT and procurement check paused a surprise ERP AI rollout",
+        "text": [
+          "During a routine monthly release, an agency's existing HR and ticketing vendor added a 'free' AI case-summarizer button to every employee screen. Because the department had scheduled a quarterly Embedded-AI Admin Toggle Sweep, the IT admin noticed the new switch on day two and toggled it off globally before anyone pasted confidential personnel notes into it.",
+          "Procurement sent the vendor the 5-Point Vendor Smell Test and GovAI Coalition Vendor AI FactSheet. The review revealed the free preview routed prompts to a commercial third-party model outside the agency's government cloud boundary with a 30-day retention window. Keeping the toggle off until the vendor signed the 5-Clause AI Contract Addendum and moved inference into the approved cloud boundary protected employee data without interrupting daily HR operations."
+        ]
+      },
+      "doThis": [
+        "Run a 30-day Embedded-AI Admin Toggle Sweep across your top 10 existing SaaS, ERP, CRM, and HR platforms and set unreviewed AI modules to Default-Off.",
+        "Verify FedRAMP or GovRAMP claims directly on fedramp.gov/marketplace or govramp.org, and confirm whether the specific AI add-on stays inside the authorized boundary.",
+        "Use the 5-Point Vendor Smell Test during initial demos and attach the 5-Clause AI Contract Addendum to both new AI purchases and existing SaaS renewals.",
+        "Keep your Reusable Checklists (SKILL.md), prompts, and knowledge files in open formats you own (Markdown, CSV, SharePoint or Drive) to prevent vendor lock-in, and confirm procurement rules with Legal."
+      ],
+      "avoidThis": [
+        "Assuming an existing ERP, CRM, or HR vendor's 2022 contract covers a newly added 'free' or preview AI assistant.",
+        "Accepting a marketing FAQ, blog post, or SOC 2 Type II badge as proof that your prompts will never train vendor models.",
+        "Turning on embedded AI workspace search before cleaning up over-permissioned folders containing HR, bid, or resident records.",
+        "Locking into multi-year proprietary AI platforms that cannot export your data, audit logs, or configurations cleanly at exit."
+      ],
+      "leadershipQAs": [
+        {
+          "question": "Our existing ERP or CRM vendor turned on an AI assistant 'for free' in a routine update. Do we really need to review it since we vetted the vendor years ago?",
+          "answer": "Yes, right away. Your older contract was vetted for storing database records, not for sending HR, financial, or resident data to third-party AI model sub-processors. Free preview modules often run under separate terms or surface over-permissioned folders. Have IT toggle the feature off globally until the vendor passes the 5-Point Vendor Smell Test and signs an AI contract addendum."
+        },
+        {
+          "question": "A vendor told us they are 'SOC 2 compliant' and 'built on AWS or Azure GovCloud.' Is that enough for public-sector or regulated data?",
+          "answer": "Not by itself. SOC 2 Type II checks general security controls over time, not whether a vendor trains on your prompts or supports public-records exports. Hosting on AWS or Azure GovCloud also does not make the vendor's app FedRAMP or GovRAMP authorized. Verify official listings on fedramp.gov/marketplace or govramp.org, and put no-training and sub-processor rules in writing."
+        },
+        {
+          "question": "We are a lean organization or small municipality. Will large software vendors just ignore our AI contract addendum?",
+          "answer": "You have more bargaining power when you use shared public-sector standards instead of writing custom legal clauses from scratch. Hundreds of agencies use the GovAI Coalition Vendor AI FactSheet and the Hoover Government AI Playbook's 5-clause addendum, so major vendors recognize these exact terms. Even when a large vendor resists redlines, requesting their enterprise zero-data-retention addendum and keeping admin toggles off until it is signed protects you."
+        },
+        {
+          "question": "How do we avoid vendor lock-in when AI tools change every six months?",
+          "answer": "Follow the OMB M-25-22 and Hoover Playbook portability rule: store your knowledge files, prompts, and Reusable Checklists (SKILL.md) in standard open formats inside your own workspace rather than inside one vendor's proprietary vault. Favor annual pilots with explicit data-export and certified data-purge exit clauses over multi-year commitments."
+        }
+      ],
+      "citations": [
+        {
+          "title": "AI Playbook for State and Local Governments",
+          "publisher": "Jansen Weaver / Hoover Institution Veteran Fellowship",
+          "year": "2026",
+          "url": "https://governmentaiplaybook.org/",
+          "why": "Synthesizes 194 real city, county, and state deployments into a pre-procurement roadmap and a plug-and-play 5-clause AI Contract Addendum."
+        },
+        {
+          "title": "GovAI Coalition Templates & Vendor AI FactSheet",
+          "publisher": "City of San Jose & GovAI Coalition",
+          "year": "2026",
+          "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory/govai-coalition/templates-resources",
+          "why": "Provides the public-sector Vendor AI FactSheet, RFP solicitation language, and Data Sharing Agreements used across hundreds of agencies."
+        },
+        {
+          "title": "OMB Memorandum M-25-22: Driving Efficient Acquisition of Artificial Intelligence in Government",
+          "publisher": "White House Office of Management and Budget (OMB)",
+          "year": "2025",
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf",
+          "why": "Sets a 6-phase public AI acquisition lifecycle focused on cross-functional review, data portability, anti-lock-in terms, and contractual no-training rules."
+        },
+        {
+          "title": "Beyond Generation: The Rise of Agentic AI in State Government",
+          "publisher": "National Association of State Chief Information Officers (NASCIO)",
+          "year": "2026",
+          "url": "https://www.nascio.org/wp-content/uploads/2026/03/NASCIO_Agentic-AI-Report_2026_.a11y.pdf",
+          "why": "Benchmarks enterprise AI governance (78% of states use a governance framework; 98% have enterprise AI policies) and highlights procurement and embedded-AI oversight gaps."
+        },
+        {
+          "title": "FedRAMP Marketplace",
+          "publisher": "U.S. General Services Administration (FedRAMP)",
+          "year": "2026",
+          "url": "https://www.fedramp.gov/marketplace",
+          "why": "Authoritative registry to verify whether a cloud or AI product actually holds FedRAMP Authorization rather than merely claiming alignment."
+        },
+        {
+          "title": "GovRAMP (formerly StateRAMP)",
+          "publisher": "GovRAMP",
+          "year": "2026",
+          "url": "https://govramp.org/",
+          "why": "Standardized cloud security verification program built for state and local governments to verify vendor security boundaries."
+        }
+      ],
+      "templateSlug": "vendor-embedded-ai-scorecard",
+      "coachTopic": "auditing embedded vendor AI toggles, running a 5-point vendor smell test, and preparing a 5-clause AI contract addendum",
+      "coachQuestions": [
+        "How do I run a 30-day Embedded-AI Admin Toggle Sweep across our existing ERP, CRM, HR, and ticketing platforms?",
+        "What is the difference between SOC 2 Type II, FedRAMP, GovRAMP, and Microsoft 365 GCC when reviewing an AI vendor?",
+        "Which five questions belong in a 15-minute Vendor Smell Test before a demo turns into a contract?",
+        "What are the five plain-English clauses I should hand Legal and Procurement before signing a new AI tool or renewing an existing SaaS contract?"
+      ],
+      "askYourself": [
+        "Which of our existing ERP, CRM, HR, or ticketing vendors have added an AI button or 'preview feature' in the last six months without a formal IT and Legal review?",
+        "If a SaaS vendor switched underlying AI models tomorrow or we chose to leave at renewal, does our current contract require advance notice and certified data deletion?"
+      ]
+    },
+    {
+      "id": "governance-lanes-and-shadow-ai",
+      "pillarId": "governance-it",
+      "order": 7,
+      "title": "Governance Lanes, Data Tiers, and Beating Shadow AI",
+      "plain": "Governance Lanes = Clear safe paths so staff do not hide AI use on personal accounts",
+      "oneLine": "Blanket AI bans push busy staff onto personal phones and free accounts; clear governance lanes, plain data tiers, and a 30-day amnesty bring experimentation into the open safely.",
+      "minutes": 7,
+      "image": {
+        "src": "/images/guide-leading-governance.webp",
+        "alt": "Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
+      },
+      "explain": [
+        "When an organization reacts to AI risk with a blanket ban, busy staff rarely stop using AI. They move onto personal smartphones, personal email logins, and free consumer chatbots where IT has zero visibility and no audit trail. IBM's Cost of a Data Breach Report found that shadow AI was involved in roughly 1 in 5 breached organizations, added an average of $670,000 to breach costs, and occurred while 63% of breached organizations still lacked formal AI governance policies. In the public sector, the Hoover Institution's AI Playbook for State and Local Governments (covering 194 state, county, and municipal implementations) similarly found that 46% of public employees use AI at work while only 38% have received governing policy or training.",
+        "Effective leaders treat governance as safe enablement rather than punishment. Microsoft WorkLab's 2026 Work Trend Index reports that organizational factors such as culture, manager support, and talent practices account for 67% of AI impact, and psychological safety around experimentation corresponds to 1.4x higher frequency of agentic AI use. Instead of writing one rigid rulebook for every tool, split governance into three plain-English Governance Lanes: Lane 1 (Approved Personal Productivity Chat, your Safe Sandbox with zero-data-retention terms), Lane 2 (Embedded Vendor AI Toggles already built into existing software, which need a lightweight IT, Privacy, and Procurement check before turning on), and Lane 3 (Enterprise IT and Custom Delivery for shared bots, Connectors or App Keycards, and resident-facing tools).",
+        "Pair those three lanes with a one-page Green, Yellow, and Red Data Tier chart that anyone can understand in 30 seconds. Green data (published ordinances, press releases, public web pages, blank templates) is safe inside approved Lane 1 tools, with human review before publishing. Yellow data (draft memos, internal SOPs, project budgets, vendor proposals without personal identifiers) belongs only inside enterprise-contracted workspaces with confirmed no-training terms and tenant audit logging, never in free consumer accounts. Red data (resident or employee PII, HIPAA health records, CJIS law-enforcement files, attorney-client privileged records, credentials, and critical infrastructure Operational Technology or OT/SCADA network maps, PLC configs, and water or utility controls) is strictly prohibited in general chat tools and requires formal CISO, OT engineering, and legal review.",
+        "Public-sector and regulated teams also face real legal duties that make unmanaged personal accounts risky. Under most U.S. public-records laws (such as Washington's RCW 40.14.010 and 42.56.010 analyzed by MRSC) and federal records rules, AI prompts and outputs used to conduct public business can be discoverable public records governed by content and function, even on a personal device. Statutory resident disclosure laws also shift quickly: Texas TRAIGA (HB 149, effective January 1, 2026, enforced by the Texas Attorney General) sets disclosure duties for covered public agencies and healthcare providers; Colorado repealed its original high-risk law (SB 24-205) on May 14, 2026 via SB 26-189 in favor of a narrower consumer ADMT framework effective January 1, 2027; and EU AI Act Article 50 (effective August 2, 2026) sets an international transparency benchmark. Always confirm jurisdiction-specific open-records, disclosure, and statutory obligations with your agency's legal counsel and IT security team."
+      ],
+      "frameworkTitle": "Four building blocks for replacing bans with visible, safe AI governance",
+      "frameworkParts": [
+        {
+          "name": "3 Governance Lanes",
+          "text": "Route work cleanly into Lane 1 (Approved Safe Sandbox chat), Lane 2 (Embedded Vendor AI Toggles needing a quick IT and Procurement check), or Lane 3 (Enterprise IT builds and Connectors)."
+        },
+        {
+          "name": "Green, Yellow, Red, and OT/SCADA Tiers",
+          "text": "Publish one plain-English page separating public (Green), internal enterprise-only (Yellow), and restricted PII, legal, or critical utility OT/SCADA telemetry and network maps (Red)."
+        },
+        {
+          "name": "30-Day Shadow AI Amnesty",
+          "text": "Open a time-boxed, non-punitive disclosure window paired with immediate access to an approved Lane 1 workspace so staff bring useful experiments into audited enterprise accounts."
+        },
+        {
+          "name": "Records & Disclosure Readiness",
+          "text": "Keep public business inside logged enterprise accounts, maintain an approved tools list, and confirm jurisdiction-specific open-records, disclosure, and statutory obligations with your agency's legal counsel and IT security team."
+        }
+      ],
+      "scenario": {
+        "title": "How a city director turned hidden consumer chatbots into a safe 30-day migration",
+        "text": [
+          "After a neighbor city suffered a public-records headache over personal AI chat logs, a municipal operations director noticed staff informally pasting draft grant narratives and even a water-plant PDF into free web chatbots. Instead of issuing a sudden network ban that would simply push staff onto personal phones, the director partnered with IT Security and the Records Officer to publish a one-page 3-Lane and Green/Yellow/Red Data Tier guide alongside immediate access to the city's enterprise-contracted Lane 1 workspace. The guide explicitly flagged all water utility OT/SCADA diagrams, IP schemes, and control files as Red Tier under CISA and EPA critical infrastructure guidance.",
+          "Next, leadership announced a 30-day Shadow AI Amnesty asking staff two non-punitive questions: which AI tools saved them time last quarter, and what workflow friction pushed them to try them. Within three weeks, 34 employees came forward with everyday needs such as meeting summaries, policy lookups, and embedded CRM toggles. IT migrated 28 workflows into the approved Lane 1 workspace, reviewed two existing vendor AI toggles under Lane 2, and logged four promising department ideas into the Lane 3 intake queue before tightening browser DLP (Data Guardrail) blocks on day 31."
+        ]
+      },
+      "doThis": [
+        "Publish your approved Lane 1 Safe Sandbox workspace and 1-page Green/Yellow/Red Data Tier guide before enforcing website blocks.",
+        "Run a 30-day good-faith Shadow AI Amnesty asking what bottlenecks staff are trying to solve, while keeping intentional exposure of Red-tier regulated data strictly out of bounds.",
+        "Audit existing software contracts for Lane 2 Embedded Vendor AI Toggles that vendors may switch on silently during routine updates.",
+        "Treat all critical infrastructure OT/SCADA diagrams, PLC configs, and utility control data as Red Tier, and confirm jurisdiction-specific open-records, disclosure, and statutory obligations with your agency's legal counsel and IT security team."
+      ],
+      "avoidThis": [
+        "Issuing a blanket AI ban with no approved enterprise alternative, which drives work onto personal phones and unlogged personal accounts.",
+        "Assuming a free consumer AI account protects internal Yellow data or stays outside public-records / FOIA discovery when used for agency business.",
+        "Treating a one-page Green/Yellow/Red chart as a complete substitute for EPA AWIA / SDWA Section 1433 risk assessments, CISA OT segmentation, or formal agency legal review.",
+        "Relying on outdated state AI law summaries without checking current statutory changes with your agency's legal counsel."
+      ],
+      "leadershipQAs": [
+        {
+          "question": "Why should we not just block all AI websites on our network until legal finishes a comprehensive policy?",
+          "answer": "Network blocks only stop work laptops, not personal smartphones or home computers. IBM's Cost of a Data Breach research shows shadow AI is already involved in 1 in 5 breached organizations and adds an average of $670,000 in breach costs. The fastest way to lower risk is to pair a 1-page Green/Yellow/Red data rule with one approved Lane 1 enterprise chat workspace so staff have a safe place to work right away."
+        },
+        {
+          "question": "If we run a 30-day Shadow AI Amnesty, are we excusing serious data violations?",
+          "answer": "No. Amnesty covers good-faith disclosure of everyday productivity tools, not intentional theft or exposure of Red-tier regulated data such as SSNs, HIPAA records, CJIS files, or OT/SCADA configurations. Without a time-boxed safe harbor, staff hide their habits and IT flies blind; a 30-day migration window surfaces real workflow bottlenecks and moves staff into audited enterprise accounts cleanly."
+        },
+        {
+          "question": "Are our employees' AI prompts and outputs subject to public-records or FOIA requests?",
+          "answer": "In most U.S. jurisdictions, yes. If an employee uses AI to conduct public business, both the prompt and the output can be discoverable public records, even if typed on a personal account, and retention usually depends on content and business function rather than format. Keeping work inside enterprise accounts with proper retention settings protects the agency far better than unmanaged consumer tools. Always confirm jurisdiction-specific open-records, disclosure, and statutory obligations with your agency's legal counsel and IT security team."
+        },
+        {
+          "question": "Can our water or utility operations staff paste SCADA manuals or plant logs into our approved enterprise AI chat?",
+          "answer": "Generic, publicly published vendor manuals are Green Tier. Anything specific to your facility's OT/SCADA architecture, IP schemes, PLC configurations, operational telemetry, or emergency-response vulnerabilities is Red Tier under CISA and EPA guidance and must never be pasted into general chat tools or connected to cloud AI without formal CISO, OT engineering, and regulatory review."
+        }
+      ],
+      "citations": [
+        {
+          "title": "Cost of a Data Breach Report",
+          "publisher": "IBM & Ponemon Institute",
+          "year": "2026",
+          "url": "https://www.ibm.com/reports/data-breach",
+          "why": "Documents shadow AI prevalence in 20% of breached organizations, an average $670,000 added breach cost, and the 63% AI governance policy gap."
+        },
+        {
+          "title": "AI Playbook for State and Local Governments",
+          "publisher": "Hoover Institution Veteran Fellowship (Jansen Weaver)",
+          "year": "2026",
+          "url": "https://governmentaiplaybook.org/",
+          "why": "Benchmarks 194 state, county, and municipal AI deployments, showing 46% public employee AI use versus 38% policy or training coverage."
+        },
+        {
+          "title": "2026 Work Trend Index Annual Report",
+          "publisher": "Microsoft WorkLab",
+          "year": "2026",
+          "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization",
+          "why": "Shows organizational culture and manager support account for 67% of AI impact, with psychological safety linked to 1.4x higher agentic AI use."
+        },
+        {
+          "title": "San Jose AI Governance Handbook & GovAI Coalition",
+          "publisher": "City of San Jose & Digital Government Hub",
+          "year": "2025",
+          "url": "https://digitalgovernmenthub.org/library/san-jose-ai-governance-handbook/",
+          "why": "Offers an agency-tested municipal playbook for tiered governance lanes, vendor inventories, and resident-facing transparency."
+        },
+        {
+          "title": "AI Policies and Resources for Local Governments",
+          "publisher": "Municipal Research and Services Center (MRSC)",
+          "year": "2026",
+          "url": "https://mrsc.org/explore-topics/technology/it/artificial-intelligence",
+          "why": "Clarifies local-government public-records discoverability and content-based retention rules for AI prompts and outputs."
+        },
+        {
+          "title": "Water and Wastewater Sector Cybersecurity Hub",
+          "publisher": "Cybersecurity and Infrastructure Security Agency (CISA)",
+          "year": "2026",
+          "url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/water-and-wastewater-cybersecurity",
+          "why": "Provides authoritative federal guidance for keeping utility OT/SCADA networks, PLCs, and HMIs strictly segmented from general cloud tools."
+        }
+      ],
+      "templateSlug": "governance-lanes-and-shadow-ai-plan",
+      "coachTopic": "setting up 3 AI Governance Lanes, Green/Yellow/Red/OT-SCADA data tiers, and a 30-day Shadow AI Amnesty without creating a punitive ban",
+      "coachQuestions": [
+        "How do I explain the difference between Lane 1, Lane 2 (embedded vendor AI toggles), and Lane 3 to department directors in plain English?",
+        "How should we structure a 30-day Shadow AI Amnesty so staff feel safe sharing what they use while keeping Red-tier data strictly protected?",
+        "What practical habits help staff avoid creating public-records or resident-disclosure surprises when using AI at work?",
+        "How do I draw a hard boundary around utility OT/SCADA and other Red-tier operational systems without stalling safe Green and Yellow pilots?"
+      ],
+      "askYourself": [
+        "If an employee on my team wants to try an AI tool next week, can they find our approved Lane 1 workspace and 1-page Green/Yellow/Red rules in under two minutes?",
+        "Which existing software vendors in my department have already added embedded AI toggles that nobody has reviewed with IT or Procurement yet?"
+      ]
+    },
+    {
+      "id": "working-with-it-connectors",
+      "pillarId": "governance-it",
+      "order": 8,
+      "title": "Partnering With IT: Connectors, Least Privilege, and Business Justifications",
+      "plain": "Connector = App Keycard; Least Privilege = Only the one room and read-only badge needed",
+      "oneLine": "IT rarely says no because it dislikes innovation; IT pauses vague requests, and a 1-page least-privilege business case turns friction into a fast, safe pilot.",
+      "minutes": 8,
+      "image": {
+        "src": "/images/lead-it-connector-gate.webp",
+        "alt": "Four connected gates from safe pilot to approved team tool: Business Case, Least Privilege, Quality and ADA, and Named Owners."
+      },
+      "explain": [
+        "Department leaders often hit a wall when asking IT to turn on Microsoft Copilot Studio, SharePoint or Teams Connectors (App Keycards), Model Context Protocol (MCP) servers (Universal Plugs that connect AI to apps and databases), or live API integrations. Most stalls happen because business teams pitch a broad wish ('Connect AI to our shared drive!') instead of a tightly scoped operational case. When sponsors partner early with their IT Business Relationship Manager (BRM) and IT Security and bring exact data scope, permission boundaries, human checkpoints, and budget math on one page, conversations shift rapidly from 'not right now' to 'here is how we run a safe 60-day pilot.'",
+        "Understanding IT's top four technical concerns in plain English makes collaboration far smoother. First is the oversharing amplifier: tools like Microsoft 365 Copilot inherit existing user permissions, so forgotten 'Everyone except external users' SharePoint links suddenly become searchable in seconds. Microsoft's oversharing blueprint addresses this by discovering exposure with Microsoft Purview DSPM for AI and SharePoint Data Access Governance (DAG) reports, containing sensitive sites with site-level Restricted Content Discovery (RCD, which replaces retired tenant-wide Restricted SharePoint Search blocked for new tenants starting July 31, 2026), and applying Purview sensitivity labels and Data Loss Prevention (DLP, or Data Guardrails).",
+        "Second is Excessive Agency (OWASP LLM06:2025) and Agentic Tool Misuse (OWASP Agentic Top 10 2026), paired with indirect prompt injection: hidden instructions buried inside an email, PDF, or web page can trick an over-permissioned agent into leaking files or sending unauthorized replies if no human approval gate stands in the way. Third, MCP servers (governed under the Linux Foundation's Agentic AI Foundation) are real software carrying live credentials, not harmless browser bookmarks. OWASP and official MCP security standards require sandboxed execution, per-user OAuth 2.1 audience-bound tokens (never raw token passthrough or shared admin keys), and protection against tool poisoning. Fourth, Power Platform and Copilot Studio DLP (Data Guardrail) policies separate Business, Non-Business, and Blocked connectors so an agent cannot copy internal files out to an unapproved external service.",
+        "Business sponsors can earn fast IT trust by following four golden rules of Least Privilege on every request: start Phase 1 Read-Only, point to one freshly audited site or folder (never the whole tenant), require a mandatory human click-to-approve before any external message or database write, and use per-user SSO / Entra ID / OAuth 2.1 delegated identity rather than shared admin keys. Always pair your technical request with a clear human-impact statement (reinvesting saved staff hours into higher-value public or customer service, never headcount reduction) and confirm jurisdiction-specific open-records, disclosure, and statutory obligations with your agency's legal counsel and IT security team."
+      ],
+      "frameworkTitle": "Four golden rules of Least Privilege for business-led IT connector requests",
+      "frameworkParts": [
+        {
+          "name": "Read-Only First",
+          "text": "Request read-only or draft-only access for Phase 1 pilots to prove accuracy on search and summaries before ever asking for write, edit, delete, or auto-send permissions."
+        },
+        {
+          "name": "Single Audited Library",
+          "text": "Point the Connector (App Keycard) to one clean SharePoint site, library, or table audited for stray Red files and broken 'Everyone' links, never an entire shared drive."
+        },
+        {
+          "name": "Human-in-the-Loop Writes",
+          "text": "Require an explicit human click to review and approve every external email, resident message, ticket filing, or database update to blunt hallucinations and indirect prompt injection."
+        },
+        {
+          "name": "Per-User Delegated Identity",
+          "text": "Insist on per-user SSO, Entra ID, or OAuth 2.1 delegated permissions with tenant audit logging and hard monthly spending caps, never shared admin keys or token passthrough."
+        }
+      ],
+      "scenario": {
+        "title": "How a permitting manager turned a 6-month IT backlog into a 3-week approved pilot",
+        "text": [
+          "A permitting division manager originally asked IT to connect Copilot Studio to a 12-year-old department SharePoint site so staff could look up zoning rules faster. IT Security paused the ticket immediately because the legacy site still held inherited read links to old HR memos and unreviewed vendor bids. Instead of fighting the pause, the manager met with their IT BRM and completed a 1-Page Business Justification addressing IT's eight core security, data, cost, and ownership questions up front.",
+          "The revised request scoped Phase 1 to a single freshly created SharePoint library containing only Green-tier public ordinances and approved Yellow-tier internal SOPs, verified read-only mode with zero external write connectors, confirmed per-user Entra ID permissions and Purview audit logging, set a hard monthly message-credit cap, and named both a Business Owner and a 60-day exit review date. IT Security approved the bounded pilot in three weeks, and permitting analysts cut routine code-lookup time while keeping every resident reply reviewed by a human."
+        ]
+      },
+      "doThis": [
+        "Walk into your IT BRM intake meeting with a completed 1-Page Business Justification answering all 8 IT Security questions (data tier, folder permissions, read-only scope, per-user auth, vendor no-training terms, audit logs, budget ceiling, and off-switch owner).",
+        "Audit and clean permissions on one dedicated pilot library first, and ask IT about site-level Restricted Content Discovery (RCD) for sensitive sister SharePoint sites.",
+        "Specify a realistic fallback workflow in case IT denies or pauses a live Connector, such as using a clean exported snapshot inside your approved Lane 1 workspace.",
+        "Frame value around removing routine lookup friction and reinvesting staff time into higher-quality human service, never cutting headcount."
+      ],
+      "avoidThis": [
+        "Asking IT to 'connect AI to all of SharePoint' or 'give the bot our shared drive' before cleaning up legacy oversharing.",
+        "Installing unvetted community MCP servers (Universal Plugs) on work laptops or pasting personal admin access tokens into third-party tools.",
+        "Enabling automatic external replies or database writes in Phase 1 without a mandatory human click-to-approve checkpoint.",
+        "Assuming a DLP (Data Guardrail) policy or sandbox makes an agent 100% immune to indirect prompt injection; always layer least privilege, human approval, and an emergency off-switch."
+      ],
+      "leadershipQAs": [
+        {
+          "question": "We already pay for Microsoft 365. Why can IT not just turn on Copilot and Copilot Studio connectors for our whole division this week?",
+          "answer": "Turning on AI before cleaning up SharePoint permissions turns the tool into a fast searchlight over every old file someone accidentally shared with 'Everyone.' IT needs a clean, bounded pilot library (plus site-level Restricted Content Discovery on sensitive sister sites and Power Platform DLP connector rules) so a rollout does not cause an internal data leak on day one."
+        },
+        {
+          "question": "What is an MCP server in plain English, and why does IT review it like new software instead of a browser bookmark?",
+          "answer": "An MCP server is a standardized 'Universal Plug' or App Keycard adapter that lets an AI actually read internal databases or trigger actions in work apps. Because it handles live credentials and feeds tool instructions straight into the AI's context, an unvetted MCP server carries the same risk as installing unknown software with access to your accounts. IT only allows reviewed, sandboxed servers using scoped OAuth 2.1 permissions."
+        },
+        {
+          "question": "Can we give our pilot bot write access to update our CRM or send emails so we can measure full time savings right away?",
+          "answer": "Not in Phase 1. Under OWASP's Excessive Agency and Agentic security guidance, write and send permissions multiply the blast radius of hallucinations and indirect prompt injection. Start read-only or draft-only, where the AI prepares a draft and a human clicks Save or Send. Once accuracy and audit logs are proven, IT can review narrow, human-approved write actions."
+        },
+        {
+          "question": "How do we get IT's attention when they already have a six-month project backlog?",
+          "answer": "Bring a completed 1-Page Business Justification to your IT BRM that answers all eight security, data, cost, and ownership questions up front. IT backlogs often stall on vague requests that require weeks of discovery meetings; a pre-scoped, read-only, single-library pilot with a named Business Owner and hard budget ceiling moves much faster."
+        }
+      ],
+      "citations": [
+        {
+          "title": "Mitigate Microsoft 365 Copilot Oversharing",
+          "publisher": "Microsoft Learn",
+          "year": "2026",
+          "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-oversharing",
+          "why": "Provides Microsoft's official blueprint for discovering oversharing with Purview DSPM for AI, containing exposure, and applying sensitivity labels."
+        },
+        {
+          "title": "Restricted Content Discovery for SharePoint Sites",
+          "publisher": "Microsoft Learn",
+          "year": "2026",
+          "url": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery",
+          "why": "Documents site-level containment controls (replacing retired tenant-wide Restricted SharePoint Search) to keep sensitive sites out of AI grounding."
+        },
+        {
+          "title": "Copilot Studio Security and Governance Overview",
+          "publisher": "Microsoft Learn",
+          "year": "2026",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance",
+          "why": "Explains how IT governs Copilot Studio agents across Entra ID identity, Power Platform environments, and Purview audit logging."
+        },
+        {
+          "title": "Power Platform Data Loss Prevention (DLP) Policies Overview",
+          "publisher": "Microsoft Learn",
+          "year": "2026",
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention",
+          "why": "Clarifies how Business, Non-Business, and Blocked connector groups prevent AI agents from mixing internal data with unapproved external tools."
+        },
+        {
+          "title": "OWASP Top 10 for Agentic Applications (2026)",
+          "publisher": "OWASP GenAI Security Project",
+          "year": "2026",
+          "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+          "why": "Defines top agentic risks including Goal Hijack, Tool Misuse, and Privilege Abuse, reinforcing least-privilege and human checkpoints."
+        },
+        {
+          "title": "A Practical Guide for Secure MCP Server Development",
+          "publisher": "OWASP GenAI Security Project",
+          "year": "2026",
+          "url": "https://genai.owasp.org/resource/a-practical-guide-for-secure-mcp-server-development",
+          "why": "Establishes practical security checks for MCP servers, including sandboxing, OAuth 2.1 delegation, and defending against tool poisoning."
+        }
+      ],
+      "templateSlug": "it-business-justification-request",
+      "coachTopic": "partnering with IT BRM and IT Security to scope least-privilege AI connectors, prevent SharePoint oversharing, and write a 1-page business justification",
+      "coachQuestions": [
+        "How do I narrow a broad team wish ('connect AI to our files') into a read-only, single-library Phase 1 pilot IT Security can say yes to?",
+        "What does SharePoint oversharing mean in plain English, and what cleanup steps should a business owner finish before calling IT?",
+        "How do I explain indirect prompt injection and Excessive Agency to my leadership team so they understand why auto-send bots are risky?",
+        "What exact evidence should I bring to answer IT Security's 8 standard questions on data, auth, logging, cost caps, and ownership?"
+      ],
+      "askYourself": [
+        "If IT asked me today which exact folder or table our proposed AI tool needs to read, and confirmed it holds zero Red-tier files, could I point to it right now?",
+        "What is our practical Phase 1 fallback if IT says a live Connector has to wait six months for broader cleanup?"
+      ]
+    },
+    {
+      "id": "pilot-to-production-gate",
+      "pillarId": "governance-it",
+      "order": 9,
+      "title": "Governing Agentic Platforms and the Pilot-to-Production Gate",
+      "plain": "Pilot-to-Production Gate = Six clear checks before a personal experiment becomes a shared tool",
+      "oneLine": "Personal AI drafts affect one person, but shared team bots and resident-facing agents multiply risk; match oversight to autonomy and require six clear checks before launch.",
+      "minutes": 8,
+      "image": {
+        "src": "/images/guide-six-questions.webp",
+        "alt": "Six questions to answer before any AI tool touches real work: data tier, who can read it, what it can change, who reviews it, how to undo, and IT approval."
+      },
+      "explain": [
+        "A personal AI experiment affects one employee's draft. The moment a team proposes turning a prompt workflow, Copilot Studio bot, or vendor agent into a shared department or resident-facing tool, the risk profile changes completely. MIT Project NANDA's State of AI in Business 2025 study found that 95% of isolated enterprise generative AI pilots failed to deliver measurable business value because they lacked workflow integration, clear business ownership, and production governance. At the same time, OWASP 2026 security polling notes that while 40% of surveyed organizations run agents in production, only 21% maintain real-time agent registries.",
+        "As the Cloud Security Alliance (CSA) and Singapore's IMDA Model AI Governance Framework for Agentic AI emphasize, governing agentic platforms shifts leadership's job from checking what a model says to bounding what an autonomous system can do. Match oversight rigor to autonomy using three plain-English tiers: Tier 1 (Read-Only Information Assistant searching a curated library for internal staff), Tier 2 (Draft-and-Approve Workflow Agent staging multi-step drafts with mandatory human click-to-approve), and Tier 3 (High-Impact or Resident-Facing Agent touching public guidance, sensitive decisions, or state-changing actions, which requires full Legal, Privacy, Accessibility, and CISO sign-off).",
+        "Before launching any shared pilot, start with a 6-Question Pre-Flight Intake covering bottleneck, tier, highest data classification, worst realistic error, dual ownership, and 60-to-90-day exit criteria. Then, before any pilot graduates to shared production, require a 6-Item Pilot-to-Production Gate mapped to the four functions of the NIST AI Risk Management Framework (Govern, Map, Measure, Manage): (1) a Named Business Owner, (2) a Named IT Support Owner, (3) a Known-Answer Accuracy Test (Evaluation) of at least 20 to 30 real workplace questions plus 5 'should refuse or escalate' edge cases, (4) Least-Privilege Access and Data Tier Verification, (5) ADA Accessibility and AI Disclosure Review, and (6) a tested Emergency Off-Switch (Kill Switch) with an Annual Decommission Check.",
+        "Two compliance and lifecycle details deserve special executive attention. First, under the U.S. Department of Justice ADA Title II web and mobile accessibility rule (WCAG 2.1 Level AA), compliance deadlines were extended on April 20, 2026 to April 26, 2027 (populations 50,000 and above) and April 26, 2028 (under 50,000 and special districts); automated AI checkers or overlays never replace manual accessibility testing and a visible 'Talk to a person' fallback. Second, models drift without notice and policies change, so every shared agent needs a tested 15-minute Emergency Off-Switch, preserved audit logs, and an automatic 12-month renewal check. Always confirm jurisdiction-specific open-records, disclosure, and statutory obligations with your agency's legal counsel and IT security team."
+      ],
+      "frameworkTitle": "Four pillars of the NIST-aligned Pilot-to-Production Gate",
+      "frameworkParts": [
+        {
+          "name": "Dual Accountability (Govern)",
+          "text": "Assign both one Named Business Owner (responsible for factual policy accuracy and renewal) and one Named IT Support Owner (responsible for connector security, spending caps, and patching) in your AI Registry."
+        },
+        {
+          "name": "Risk & Tier Scoping (Map)",
+          "text": "Match review depth to Tier 1, 2, or 3 autonomy, verify least-privilege Green/Yellow data boundaries, and complete WCAG 2.1 Level AA accessibility and resident AI disclosure checks."
+        },
+        {
+          "name": "Known-Answer Testing (Measure)",
+          "text": "Replace vague vibe checks with a domain-specific Known-Answer Test of 20 to 30 real workplace questions plus 5 refusal or escalation prompts scored Pass/Fail against verified answers."
+        },
+        {
+          "name": "Kill Switch & Renewal (Manage)",
+          "text": "Test a 15-minute Emergency Off-Switch, keep a manual fallback workflow ready, enforce monthly budget ceilings, and auto-retire any shared tool that misses its 12-month owner renewal."
+        }
+      ],
+      "scenario": {
+        "title": "How a 6-item Graduation Gate caught model drift before a resident portal went live",
+        "text": [
+          "A county services division piloted an internal Copilot Studio assistant to help front-desk staff answer parks, licensing, and fee questions. Early demos looked impressive, and the team asked to embed the bot directly onto the public county website. Because moving from an internal pilot to a public-facing tool jumped the project to Tier 3, the division ran the 6-Item Pilot-to-Production Gate before launch.",
+          "During the Known-Answer Accuracy Test of 30 recent resident questions and 5 out-of-scope prompts, the bot confidently quoted an outdated fee schedule on four cases and failed keyboard screen-reader navigation during the ADA accessibility check. Rather than cancelling the project, the Named Business Owner updated the single source library, fixed the UI keyboard traps with IT, added a prominent 'Talk to a person' link and counsel-reviewed AI notice, and verified the 15-minute Emergency Off-Switch. The assistant launched safely with zero surprise complaints and a calendar reminder for its 12-month review."
+        ]
+      },
+      "doThis": [
+        "Require both a Named Business Owner and a Named IT Support Owner in your agency AI Registry before any tool serves more than one person.",
+        "Run a plain-English Known-Answer Test of 20 to 30 real recent questions plus 5 'should refuse or escalate' edge cases before launch, and re-run it after major policy or model updates.",
+        "Test WCAG 2.1 Level AA accessibility manually (keyboard navigation, screen-reader labels, and a clear human fallback path) on every shared or resident-facing interface.",
+        "Drill your Emergency Off-Switch (target under 15 minutes to disable), preserve all audit logs during incidents, and set an automatic 12-month renewal or retirement date."
+      ],
+      "avoidThis": [
+        "Graduating a pilot based on a live vendor demo or informal 'vibe check' without documented Pass/Fail known-answer testing.",
+        "Launching shared bots with no single accountable Business Owner, which creates unmaintained 'orphan bots' after staff turnover.",
+        "Relying on automated AI accessibility widgets or overlays to claim ADA Title II compliance without manual testing and human escalation paths.",
+        "Deleting prompt or agent logs during an incident, which destroys both security forensics and required public-records documentation."
+      ],
+      "leadershipQAs": [
+        {
+          "question": "Does a 6-item Graduation Gate slow down innovation and add unnecessary bureaucracy?",
+          "answer": "It speeds up safe launches by telling teams the exact rules on day one instead of surprising them with a security block two days before go-live. Personal Lane 1 experiments skip the gate completely. The gate only applies when a tool becomes shared across a team, connects to enterprise systems, or faces residents, and a well-scoped Tier 1 pilot can clear all six items in a single 45-minute review."
+        },
+        {
+          "question": "Why do we need both a Named Business Owner and a Named IT Support Owner?",
+          "answer": "IT cannot tell whether a policy answer about permitting or leave rules is factually accurate, and a department manager cannot rotate OAuth tokens, monitor API quotas, or apply DLP (Data Guardrail) patches. Dual ownership prevents orphan bots and reflects MIT CISR research linking clear human decision rights to scaled AI performance."
+        },
+        {
+          "question": "How can non-technical managers run a Known-Answer Accuracy Test without hiring data scientists?",
+          "answer": "Gather 20 to 30 real questions your team answered last month, plus 5 tricky or out-of-scope questions where the AI should say 'I do not know, please contact a staff member.' Run them through the pilot tool and score each reply Pass or Fail against your verified answers. If it invents policy rules or misses critical facts, fix the source files or instructions before any team relies on it."
+        },
+        {
+          "question": "Why require an Annual Decommission Check if a shared agent still seems to work fine?",
+          "answer": "Source policies change, cloud models update without notice, staff move to new roles, and unused connectors leave open security doors. Both CSA and IMDA recommend maintaining a live agent registry with periodic re-certification: once a year, the Business Owner spends 15 minutes confirming the tool is still active, accurate, and needed, or IT retires it cleanly."
+        }
+      ],
+      "citations": [
+        {
+          "title": "AI Risk Management Framework (AI RMF 1.0)",
+          "publisher": "National Institute of Standards and Technology (NIST)",
+          "year": "2023",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "why": "Provides the voluntary national standard (Govern, Map, Measure, Manage) that anchors our 6-Item Pilot-to-Production Graduation Gate."
+        },
+        {
+          "title": "Model AI Governance Framework for Agentic AI",
+          "publisher": "Singapore IMDA",
+          "year": "2026",
+          "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf",
+          "why": "Sets an international benchmark for agentic oversight: upfront risk bounds, human accountability, unique agent IDs, fail-safes, and end-user transparency."
+        },
+        {
+          "title": "CSA Agentic NIST AI RMF Profile v1",
+          "publisher": "Cloud Security Alliance (CSA)",
+          "year": "2026",
+          "url": "https://labs.cloudsecurityalliance.org/agentic/agentic-nist-ai-rmf-profile-v1/",
+          "why": "Maps NIST AI RMF functions directly to multi-step agent controls, adoption tiers, registries, spending limits, and emergency kill switches."
+        },
+        {
+          "title": "The GenAI Divide: State of AI in Business 2025",
+          "publisher": "MIT Project NANDA",
+          "year": "2025",
+          "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+          "why": "Documents why 95% of isolated enterprise pilots stall without workflow integration, clear business ownership, and production governance."
+        },
+        {
+          "title": "Frequently Asked Questions (And Answers) About AI Evals",
+          "publisher": "Parlance Labs (Hamel Husain & Shreya Shankar)",
+          "year": "2026",
+          "url": "https://hamel.dev/blog/posts/evals-faq/",
+          "why": "Explains practical domain-specific error analysis and known-answer testing that non-technical teams can run instead of casual vibe checks."
+        },
+        {
+          "title": "Fact Sheet: New Rule on the Accessibility of Web Content and Mobile Apps (ADA Title II)",
+          "publisher": "U.S. Department of Justice (ADA.gov)",
+          "year": "2026",
+          "url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+          "why": "Establishes WCAG 2.1 Level AA requirements and updated compliance deadlines (April 26, 2027 and April 26, 2028) for state and local digital tools."
+        }
+      ],
+      "templateSlug": "pilot-to-production-gate-kit",
+      "coachTopic": "governing shared agentic platforms using autonomy tiers, the 6-Question Pre-Flight Intake, the NIST-mapped 6-Item Pilot-to-Production Gate, and an Emergency Off-Switch",
+      "coachQuestions": [
+        "How do I tell whether a team's proposed AI helper belongs in Tier 1 (Read-Only), Tier 2 (Draft-and-Approve), or Tier 3 (High-Impact / Resident-Facing)?",
+        "How do I design a practical 25-to-35 question Known-Answer Test for my department's pilot without needing data scientists?",
+        "What belongs on a 1-Page Emergency Off-Switch (Kill Switch) Card so our help desk and business owner can pause a misbehaving tool in under 15 minutes?",
+        "What ADA accessibility, public disclosure, and annual renewal checks should we confirm before letting any shared AI tool face staff or residents?"
+      ],
+      "askYourself": [
+        "If the person who built our most useful team AI tool left next month, would anyone know what data it touches, how to verify its answers, or how to turn it off?",
+        "Which current AI pilot in my area is closest to becoming a shared tool, and which of the six Graduation Gate items still needs work?"
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "slug": "team-ai-guidelines-sheet",
+      "title": "1-Page Team AI Guidelines & Green/Yellow/Red Data Sheet",
+      "pillarId": "people-culture",
+      "moduleId": "human-impact-and-adoption",
+      "summary": "A single-page team charter naming your human-first purpose, approved vs. prohibited tools, a 10-second Green/Yellow/Red data traffic light, five everyday team norms (including No Workslop and Reclaimed Time boundaries), and a quick IT escalation path.",
+      "bestFor": "Department heads and frontline managers who want to remove staff guesswork and align with IT in 15 minutes before launching team AI use.",
+      "downloadMdUrl": "/templates/team-ai-guidelines-sheet.md",
+      "skillSlug": "team-ai-guidelines-sheet"
+    },
+    {
+      "slug": "workshop-and-vendor-training-kit",
+      "title": "Live Workshop, Peer Show-and-Tell & Vendor Training Request Kit",
+      "pillarId": "people-culture",
+      "moduleId": "learning-culture-and-partners",
+      "summary": "Three copy-paste manager tools in one kit: a 90-minute Bring Your Own Safe Task workshop agenda, a 20-minute bi-weekly Peer Show-and-Tell script with a 60-second safety check, and an email template for asking your IT BRM about guardrails and contract-included vendor workshops.",
+      "bestFor": "Managers building a live, hands-on team learning rhythm on a tight budget while keeping IT Security and Procurement aligned from day one.",
+      "downloadMdUrl": "/templates/workshop-and-vendor-training-kit.md",
+      "skillSlug": "workshop-and-vendor-training-kit"
+    },
+    {
+      "slug": "risk-value-opportunity-matrix",
+      "title": "Risk x Value Opportunity Matrix Worksheet & 30-Day Pilot Card",
+      "pillarId": "people-culture",
+      "moduleId": "risk-value-quadrant",
+      "summary": "A 45-minute team prioritization worksheet combining a 5-check Hard Risk Gate, a 1-to-5 Value Scorecard, 2x2 Quadrant disposition rules, and a 30-day Pilot Guardrail Card that tracks workflow quality and turnaround without prompt quotas.",
+      "bestFor": "Managers and project sponsors narrowing a brainstorm list down to 2 or 3 strictly Low-Risk, High-Value starter pilots while escalating sensitive ideas to IT and Legal.",
+      "downloadMdUrl": "/templates/risk-value-opportunity-matrix.md",
+      "skillSlug": "risk-value-opportunity-matrix"
+    },
+    {
+      "slug": "leadership-risk-qa-kit",
+      "title": "Leadership & Staff Risk Q&A Talking Points & Incident Card",
+      "pillarId": "accountability-costs",
+      "moduleId": "accountability-and-mistakes",
+      "summary": "A ready-to-customize internal briefing with 10 tough Q&As for directors, HR, and anxious staff, a 3-tier Human Sign-Off Matrix, an ADA Title II / WCAG 2.1 AA quick check, a 4-step blameless Mistake & Data Spill Response Card, and a Human-in-the-Loop Override Log.",
+      "bestFor": "Department heads, HR partners, communications leads, and supervisors preparing for staff town halls or launching safe team AI ground rules.",
+      "downloadMdUrl": "/templates/leadership-risk-qa-kit.md",
+      "skillSlug": "leadership-risk-qa-kit"
+    },
+    {
+      "slug": "ai-cost-seat-budget-estimator",
+      "title": "AI Seat-Tier, Token Cost & Pilot Budget Estimator",
+      "pillarId": "accountability-costs",
+      "moduleId": "costs-licenses-and-tokens",
+      "summary": "A plain-English budgeting worksheet covering 3-tier seat sizing (Included Chat, Paid Seats, Metered Agents), pilot-vs-scale projections, token multiplier guardrails, breakeven math, and a 90-day seat-reclamation review gate.",
+      "bestFor": "Finance officers, IT managers, and division directors scoping a 90-day AI pilot or defending a Year 1 license and credit budget.",
+      "downloadMdUrl": "/templates/ai-cost-seat-budget-estimator.md",
+      "skillSlug": "ai-cost-seat-budget-estimator"
+    },
+    {
+      "slug": "vendor-embedded-ai-scorecard",
+      "title": "Vendor & Embedded-AI Procurement Review Scorecard",
+      "pillarId": "accountability-costs",
+      "moduleId": "procurement-and-embedded-ai",
+      "summary": "A 1-page due-diligence scorecard combining a 30-day Embedded-AI Admin Toggle Sweep, the 5-Point Vendor Smell Test, a compliance boundary check, and the 5-Clause AI Contract Addendum checklist for Legal and Procurement.",
+      "bestFor": "Procurement officers, IT admins, and business owners vetting a new AI product or auditing an existing ERP, CRM, or HR vendor's new AI toggle.",
+      "downloadMdUrl": "/templates/vendor-embedded-ai-scorecard.md",
+      "skillSlug": "vendor-embedded-ai-scorecard"
+    },
+    {
+      "slug": "governance-lanes-and-shadow-ai-plan",
+      "title": "3 Governance Lanes Map & 30-Day Shadow AI Amnesty Plan",
+      "pillarId": "governance-it",
+      "moduleId": "governance-lanes-and-shadow-ai",
+      "summary": "A ready-to-edit department rollout kit combining the 3 Governance Lanes routing table, a plain-English Green/Yellow/Red/OT-SCADA Data Tier guide, a 30-day non-punitive Shadow AI Amnesty checklist, and a public-records and legal review checklist.",
+      "bestFor": "Department directors, IT leaders, and division managers replacing informal bans or shadow AI habits with clear, safe enablement rules.",
+      "downloadMdUrl": "/templates/governance-lanes-and-shadow-ai-plan.md",
+      "skillSlug": "governance-lanes-and-shadow-ai-plan"
+    },
+    {
+      "slug": "it-business-justification-request",
+      "title": "1-Page Business Justification & IT Feature/Connector Request",
+      "pillarId": "governance-it",
+      "moduleId": "working-with-it-connectors",
+      "summary": "An approval-ready 1-page intake form for requesting a Lane 2 embedded vendor AI toggle or Lane 3 Connector (App Keycard) or MCP server, complete with least-privilege scope, budget caps, fallback plan, human-impact statement, and IT Security Q&A prep.",
+      "bestFor": "Managers, program leads, and AI champions preparing for an IT BRM or IT Security intake review.",
+      "downloadMdUrl": "/templates/it-business-justification-request.md",
+      "skillSlug": "it-business-justification-request"
+    },
+    {
+      "slug": "pilot-to-production-gate-kit",
+      "title": "Pilot-to-Production Gate, Pre-Flight Intake & Kill-Switch Kit",
+      "pillarId": "governance-it",
+      "moduleId": "pilot-to-production-gate",
+      "summary": "A three-part operational packet taking any shared workflow or agent from idea to production safely: the 6-Question Pre-Flight Intake, the NIST AI RMF-mapped 6-Item Graduation Gate, and a 1-Page Emergency Off-Switch and Annual Decommission Card.",
+      "bestFor": "Division heads, IT owners, and governance committees graduating a pilot into a shared team, department, or resident-facing tool.",
+      "downloadMdUrl": "/templates/pilot-to-production-gate-kit.md",
+      "skillSlug": "pilot-to-production-gate-kit"
+    }
+  ]
+}

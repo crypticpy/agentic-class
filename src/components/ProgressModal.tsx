@@ -20,6 +20,11 @@ import {
 import { WORK_SCREEN_TOTAL, WORK_SECTION } from "@data/put-ai-to-work";
 import { BRIDGE_SCREEN_TOTAL, BRIDGE_SECTION } from "@data/build-bigger-projects";
 import { GUIDE_ENTRIES, GUIDE_ENTRY_TOTAL, guideProgressKey } from "@data/field-guide";
+import {
+  LEAD_GOVERN_MODULES,
+  LEAD_GOVERN_MODULE_TOTAL,
+  leadProgressKey,
+} from "@data/lead-and-govern";
 import { copyText } from "@/lib/clipboard";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 
@@ -63,6 +68,11 @@ export function ProgressModal({ open, onClose }: ProgressModalProps) {
   const bridgeDone = hydrated
     ? BRIDGE_SECTION.countDone(state.completedAppSteps)
     : 0;
+  const leadDone = hydrated
+    ? LEAD_GOVERN_MODULES.filter((m) =>
+        state.completedAppSteps.includes(leadProgressKey(m.id))
+      ).length
+    : 0;
   const guideDone = hydrated
     ? GUIDE_ENTRIES.filter((e) =>
         state.completedAppSteps.includes(guideProgressKey(e.id))
@@ -81,6 +91,7 @@ export function ProgressModal({ open, onClose }: ProgressModalProps) {
     workDone > 0 ||
     appDone > 0 ||
     bridgeDone > 0 ||
+    leadDone > 0 ||
     guideDone > 0 ||
     activeRecipesCount > 0 ||
     Object.keys(state.lessonNotes).length > 0;
@@ -100,7 +111,8 @@ export function ProgressModal({ open, onClose }: ProgressModalProps) {
       `- Advanced Workflows: ${workDone} of ${WORK_SCREEN_TOTAL} screens completed`,
       `- Build a Starter App: ${appDone} of ${APP_BUILDER_SCREEN_TOTAL} screens completed`,
       `- Folder-Based AI Tools: ${bridgeDone} of ${BRIDGE_SCREEN_TOTAL} screens completed`,
-      `- Lead & Govern Briefings: ${guideDone} of ${GUIDE_ENTRY_TOTAL} pages read`,
+      `- Lead & Govern Playbook: ${leadDone} of ${LEAD_GOVERN_MODULE_TOTAL} modules completed`,
+      `- AI Concepts Field Guide: ${guideDone} of ${GUIDE_ENTRY_TOTAL} briefings read`,
     ];
     const noteEntries = Object.entries(state.lessonNotes).filter(
       ([, v]) => v.trim().length > 0
@@ -197,11 +209,18 @@ export function ProgressModal({ open, onClose }: ProgressModalProps) {
       href: "/build-bigger-projects",
     },
     {
-      label: "Lead & Govern Briefings",
+      label: "Lead & Govern Playbook",
+      done: leadDone,
+      total: LEAD_GOVERN_MODULE_TOTAL,
+      unit: "modules",
+      href: "/field-guide",
+    },
+    {
+      label: "AI Concepts Field Guide",
       done: guideDone,
       total: GUIDE_ENTRY_TOTAL,
       unit: "briefings",
-      href: "/field-guide",
+      href: "/field-guide?view=concepts",
     },
   ];
 

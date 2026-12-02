@@ -23,6 +23,11 @@ import {
   GUIDE_ROUTE,
   guideProgressKey,
 } from "@data/field-guide";
+import {
+  LEAD_GOVERN_MODULES,
+  LEAD_GOVERN_MODULE_TOTAL,
+  leadProgressKey,
+} from "@data/lead-and-govern";
 import { HeaderNav } from "./HeaderNav";
 import { BuzzwordDrawer } from "./BuzzwordDrawer";
 import { ProgressModal } from "./ProgressModal";
@@ -81,6 +86,9 @@ export function SiteFrame({
   );
   const workDone = WORK_SECTION.countDone(completedAppSteps);
   const bridgeDone = BRIDGE_SECTION.countDone(completedAppSteps);
+  const leadDone = LEAD_GOVERN_MODULES.filter((mod) =>
+    completedAppSteps.includes(leadProgressKey(mod.id))
+  ).length;
   const guideDone = GUIDE_ENTRIES.filter((entry) =>
     completedAppSteps.includes(guideProgressKey(entry.id))
   ).length;
@@ -117,8 +125,11 @@ export function SiteFrame({
     if (completedLessons >= totalLessons && workDone < WORK_SCREEN_TOTAL) {
       return { href: WORK_ROUTE, label: "Start Advanced Workflows" };
     }
-    if (guideDone > 0 && guideDone < GUIDE_ENTRY_TOTAL) {
+    if (leadDone > 0 && leadDone < LEAD_GOVERN_MODULE_TOTAL) {
       return { href: GUIDE_ROUTE, label: "Continue Lead & Govern" };
+    }
+    if (guideDone > 0 && guideDone < GUIDE_ENTRY_TOTAL) {
+      return { href: `${GUIDE_ROUTE}?view=concepts`, label: "Continue AI Concepts" };
     }
     return { href: "/learn", label: "Open Core Course" };
   })();
@@ -147,8 +158,13 @@ export function SiteFrame({
       `${bridgeDone}/${BRIDGE_SCREEN_TOTAL} Folder Tools`
     );
   }
+  if (leadDone > 0) {
+    progressSummaryParts.push(
+      `${leadDone}/${LEAD_GOVERN_MODULE_TOTAL} Lead & Govern`
+    );
+  }
   if (guideDone > 0) {
-    progressSummaryParts.push(`${guideDone}/${GUIDE_ENTRY_TOTAL} Lead & Govern`);
+    progressSummaryParts.push(`${guideDone}/${GUIDE_ENTRY_TOTAL} AI Concepts`);
   }
 
   return (

@@ -4,6 +4,7 @@ import learningPathsData from "@data/learning-paths.json";
 import practiceFilesData from "@data/practice-files.json";
 import { loadAllExamples } from "./examples";
 import { loadAllSkills } from "./skills";
+import { loadAllTemplates } from "./templates";
 import type {
   LearningPath,
   PracticeFile,
@@ -24,6 +25,7 @@ export interface PortalData {
   recipes: RecipeItem[];
   practiceFiles: PracticeFile[];
   examples: WorkedExample[];
+  templates: Record<string, string>;
 }
 
 export function loadPortalData(): PortalData {
@@ -39,5 +41,6 @@ export function loadPortalData(): PortalData {
     recipes: recipesData.recipes as RecipeItem[],
     practiceFiles: practiceFilesData.files as PracticeFile[],
     examples: loadAllExamples(),
+    templates: loadAllTemplates(),
   };
 }

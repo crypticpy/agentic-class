@@ -2304,7 +2304,7 @@
       },
       "relatedCoursePart": {
         "label": "Paired with Lead & Govern (Leading an AI-Ready Team)",
-        "href": "/field-guide?topic=leading-an-ai-ready-team"
+        "href": "/field-guide?module=human-impact-and-adoption"
       }
     },
     {
@@ -3543,7 +3543,7 @@
       },
       "relatedCoursePart": {
         "label": "Paired with Lead & Govern (Vendor Checks)",
-        "href": "/field-guide?topic=leading-and-governing-ai"
+        "href": "/field-guide?module=governance-lanes-and-shadow-ai"
       }
     },
     {

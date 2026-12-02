@@ -99,7 +99,7 @@
           "provider": "This Portal · Lead & Govern",
           "costTier": "free",
           "why": "Learn the 4 manager habits that double team adoption without prompt-count mandates.",
-          "href": "/field-guide?topic=leading-an-ai-ready-team",
+          "href": "/field-guide?module=human-impact-and-adoption",
           "internal": true
         },
         {
@@ -160,7 +160,7 @@
           "provider": "This Portal · Lead & Govern",
           "costTier": "free",
           "why": "Master the 3 Governance Lanes, 5-point Vendor Smell Test, and Pilot-to-Production Gate.",
-          "href": "/field-guide?topic=leading-and-governing-ai",
+          "href": "/field-guide?module=governance-lanes-and-shadow-ai",
           "internal": true
         },
         {
@@ -196,7 +196,7 @@
           "provider": "This Portal · Lead & Govern",
           "costTier": "free",
           "why": "Lightweight 15-minute intake check to keep staff pilots visible and out of Red data.",
-          "href": "/field-guide?topic=before-real-work",
+          "href": "/field-guide?module=pilot-to-production-gate",
           "internal": true
         },
         {
@@ -573,7 +573,7 @@
         },
         {
           "label": "6-Question IT Intake",
-          "href": "/field-guide?topic=before-real-work"
+          "href": "/field-guide?module=pilot-to-production-gate"
         },
         {
           "label": "One-Page Operating Plan",

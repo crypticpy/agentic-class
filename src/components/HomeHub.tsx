@@ -43,6 +43,12 @@ import {
   guideProgressKey,
 } from "@data/field-guide";
 import {
+  LEAD_GOVERN_MODULES,
+  LEAD_GOVERN_MODULE_TOTAL,
+  LEAD_GOVERN_TEMPLATE_TOTAL,
+  leadProgressKey,
+} from "@data/lead-and-govern";
+import {
   LEARNING_HUB,
   LEARNING_HUB_PLAYBOOK_TOTAL,
   LEARNING_HUB_PROGRAM_TOTAL,
@@ -71,6 +77,11 @@ export function HomeHub({ data }: HomeHubProps) {
   const doneBridge = hydrated
     ? BRIDGE_SECTION.countDone(state.completedAppSteps)
     : 0;
+  const doneLead = hydrated
+    ? LEAD_GOVERN_MODULES.filter((mod) =>
+        state.completedAppSteps.includes(leadProgressKey(mod.id))
+      ).length
+    : 0;
   const doneGuide = hydrated
     ? GUIDE_ENTRIES.filter((entry) =>
         state.completedAppSteps.includes(guideProgressKey(entry.id))
@@ -97,8 +108,11 @@ export function HomeHub({ data }: HomeHubProps) {
     if (doneLessons >= totalLessons && doneWork < WORK_SCREEN_TOTAL) {
       return { href: WORK_ROUTE, label: "Start Advanced Workflows" };
     }
-    if (doneGuide > 0 && doneGuide < GUIDE_ENTRY_TOTAL) {
+    if (doneLead > 0 && doneLead < LEAD_GOVERN_MODULE_TOTAL) {
       return { href: GUIDE_ROUTE, label: "Continue Lead & Govern" };
+    }
+    if (doneGuide > 0 && doneGuide < GUIDE_ENTRY_TOTAL) {
+      return { href: `${GUIDE_ROUTE}?view=concepts`, label: "Continue AI Concepts" };
     }
     return { href: "/learn", label: "Start Core Course (Part 1)" };
   })();
@@ -429,39 +443,40 @@ export function HomeHub({ data }: HomeHubProps) {
                           <span>Managers, Sponsors &amp; IT Leaders</span>
                         </span>
                         <span className="text-xs font-medium text-[var(--ink-muted)]">
-                          {GUIDE_ENTRY_TOTAL} plain-English briefings
+                          {LEAD_GOVERN_MODULE_TOTAL} modules ·{" "}
+                          {LEAD_GOVERN_TEMPLATE_TOTAL} templates
                         </span>
                       </div>
                       <h3 className="mt-3 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
                         Lead &amp; Govern AI
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                        Managing a team, sponsoring pilots, or setting IT and
-                        procurement guardrails? Start with governance lanes,
-                        vendor checks, manager habits that double team
-                        readiness, and plain-English concept briefings.
+                        Managing a team, sponsoring pilots, or working with IT?
+                        Build a human-first learning culture, prioritize
+                        low-risk high-value wins, forecast license and token
+                        costs, and download approval-ready governance templates.
                       </p>
 
                       <div className="mt-4 flex flex-wrap gap-2 text-xs">
                         <Link
-                          href="/field-guide?topic=leading-and-governing-ai"
+                          href="/field-guide?module=risk-value-quadrant"
                           className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                         >
                           <ShieldCheck className="h-3 w-3 text-[var(--accent-teal)]" />
-                          <span>Governance &amp; Vendor Checks</span>
+                          <span>Risk × Value Matrix</span>
                         </Link>
                         <Link
-                          href="/field-guide?topic=leading-an-ai-ready-team"
+                          href="/field-guide?module=learning-culture-and-partners"
                           className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                         >
                           <Users className="h-3 w-3 text-[var(--accent-terracotta)]" />
-                          <span>Leading an AI-Ready Team</span>
+                          <span>Workshops &amp; Vendor Training</span>
                         </Link>
                         <Link
-                          href="/resources?tab=playbooks&role=executive"
+                          href="/field-guide?view=templates"
                           className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-medium text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                         >
-                          <span>Municipal Playbooks →</span>
+                          <span>{LEAD_GOVERN_TEMPLATE_TOTAL} Leader Templates →</span>
                         </Link>
                       </div>
                     </div>
@@ -471,7 +486,7 @@ export function HomeHub({ data }: HomeHubProps) {
                         href={GUIDE_ROUTE}
                         className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                       >
-                        <span>Open Lead &amp; Govern</span>
+                        <span>Open Lead &amp; Govern Playbook</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>

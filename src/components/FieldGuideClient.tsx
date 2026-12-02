@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   Copy,
   GraduationCap,
@@ -14,6 +15,7 @@ import {
   Lightbulb,
   ListTree,
   Scale,
+  ShieldCheck,
   Telescope,
   Wrench,
 } from "lucide-react";
@@ -27,35 +29,118 @@ import {
   chapterForEntry,
   guideProgressKey,
 } from "@data/field-guide";
+import {
+  LEAD_GOVERN_MODULES,
+  LEAD_GOVERN_MODULE_TOTAL,
+  LEAD_GOVERN_TEMPLATE_TOTAL,
+  LEGACY_TOPIC_TO_MODULE,
+  pillarForModule,
+} from "@data/lead-and-govern";
+import type { SkillAsset } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
 import { useLearningProgress } from "@/lib/useLearningProgress";
-import { SiteFrame } from "./SiteFrame";
+import { LeadGovernPlaybook } from "./LeadGovernPlaybook";
+import { SiteFrame, type BreadcrumbItem } from "./SiteFrame";
 
-/** The Field Guide: an index of ideas and tools, and one page per entry. */
-export function FieldGuideClient() {
+type ActiveTab = "playbook" | "concepts";
+
+interface ParsedRouteState {
+  tab: ActiveTab;
+  moduleId: string | null;
+  topicId: string | null;
+  templatesFocused: boolean;
+}
+
+function parseUrlParams(params: URLSearchParams): ParsedRouteState {
+  const rawModule = params.get("module");
+  const rawTopic = params.get("topic");
+  const rawView = params.get("view");
+
+  if (rawModule && LEAD_GOVERN_MODULES.some((m) => m.id === rawModule)) {
+    return {
+      tab: "playbook",
+      moduleId: rawModule,
+      topicId: null,
+      templatesFocused: false,
+    };
+  }
+
+  if (rawTopic) {
+    const legacyModule = LEGACY_TOPIC_TO_MODULE[rawTopic];
+    if (legacyModule) {
+      return {
+        tab: "playbook",
+        moduleId: legacyModule,
+        topicId: null,
+        templatesFocused: false,
+      };
+    }
+    if (GUIDE_ENTRIES.some((e) => e.id === rawTopic)) {
+      return {
+        tab: "concepts",
+        moduleId: null,
+        topicId: rawTopic,
+        templatesFocused: false,
+      };
+    }
+  }
+
+  if (rawView === "concepts") {
+    return {
+      tab: "concepts",
+      moduleId: null,
+      topicId: null,
+      templatesFocused: false,
+    };
+  }
+
+  if (rawView === "templates") {
+    return {
+      tab: "playbook",
+      moduleId: null,
+      topicId: null,
+      templatesFocused: true,
+    };
+  }
+
+  return {
+    tab: "playbook",
+    moduleId: null,
+    topicId: null,
+    templatesFocused: false,
+  };
+}
+
+interface FieldGuideClientProps {
+  templates: Record<string, string>;
+  skills: SkillAsset[];
+}
+
+/**
+ * Two-tab /field-guide workspace:
+ * 1. Lead & Govern Playbook (default): 9 self-contained leadership & governance modules + 9 templates.
+ * 2. AI Concepts Field Guide: 15 plain-English mental models for modern AI systems.
+ */
+export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
   const { state, hydrated, toggleAppStep } = useLearningProgress();
   const searchParams = useSearchParams();
-  const topicParam = searchParams.get("topic");
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const searchKey = searchParams.toString();
+
+  const [routeState, setRouteState] = useState<ParsedRouteState>(() =>
+    parseUrlParams(new URLSearchParams(searchKey))
+  );
   const [copied, setCopied] = useState(false);
   const didMountRef = useRef(false);
 
-  // Sync with Next.js URL params (covers breadcrumbs, top nav links, and Back/Forward)
+  // Sync with Next.js URL params
   useEffect(() => {
-    setActiveId(
-      topicParam && GUIDE_ENTRIES.some((e) => e.id === topicParam)
-        ? topicParam
-        : null
-    );
+    setRouteState(parseUrlParams(new URLSearchParams(searchKey)));
     setCopied(false);
-  }, [topicParam]);
+  }, [searchKey]);
 
   useEffect(() => {
     function onPopState() {
-      const wanted = new URLSearchParams(window.location.search).get("topic");
-      setActiveId(
-        wanted && GUIDE_ENTRIES.some((e) => e.id === wanted) ? wanted : null
-      );
+      setRouteState(parseUrlParams(new URLSearchParams(window.location.search)));
       setCopied(false);
     }
     window.addEventListener("popstate", onPopState);
@@ -65,157 +150,274 @@ export function FieldGuideClient() {
   useEffect(() => {
     if (!didMountRef.current) {
       didMountRef.current = true;
+      if (routeState.templatesFocused) {
+        window.setTimeout(() => {
+          document
+            .getElementById("leader-templates")
+            ?.scrollIntoView({ behavior: "smooth" });
+        }, 60);
+      }
+      return;
+    }
+    if (routeState.templatesFocused) {
+      window.setTimeout(() => {
+        document
+          .getElementById("leader-templates")
+          ?.scrollIntoView({ behavior: "smooth" });
+      }, 40);
       return;
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-  }, [activeId]);
+  }, [routeState.tab, routeState.moduleId, routeState.topicId, routeState.templatesFocused]);
 
-  function open(id: string | null) {
-    if (id === activeId) return;
-    setActiveId(id);
+  function pushRoute(next: ParsedRouteState) {
+    setRouteState(next);
     setCopied(false);
     const url = new URL(window.location.href);
-    if (id) url.searchParams.set("topic", id);
-    else url.searchParams.delete("topic");
+    url.searchParams.delete("module");
+    url.searchParams.delete("topic");
+    url.searchParams.delete("view");
+
+    if (next.tab === "playbook") {
+      if (next.moduleId) {
+        url.searchParams.set("module", next.moduleId);
+      } else if (next.templatesFocused) {
+        url.searchParams.set("view", "templates");
+      }
+    } else {
+      if (next.topicId) {
+        url.searchParams.set("topic", next.topicId);
+      } else {
+        url.searchParams.set("view", "concepts");
+      }
+    }
     window.history.pushState(null, "", url.toString());
   }
 
-  const isRead = (id: string) =>
-    state.completedAppSteps.includes(guideProgressKey(id));
-  const readCount = GUIDE_ENTRIES.filter((e) => isRead(e.id)).length;
+  function openModule(moduleId: string | null) {
+    pushRoute({
+      tab: "playbook",
+      moduleId,
+      topicId: null,
+      templatesFocused: false,
+    });
+  }
 
-  const index = activeId
-    ? GUIDE_ENTRIES.findIndex((e) => e.id === activeId)
+  function focusTemplates() {
+    pushRoute({
+      tab: "playbook",
+      moduleId: null,
+      topicId: null,
+      templatesFocused: true,
+    });
+  }
+
+  function openConcept(topicId: string | null) {
+    pushRoute({
+      tab: "concepts",
+      moduleId: null,
+      topicId,
+      templatesFocused: false,
+    });
+  }
+
+  const isConceptRead = (id: string) =>
+    state.completedAppSteps.includes(guideProgressKey(id));
+  const conceptReadCount = GUIDE_ENTRIES.filter((e) =>
+    isConceptRead(e.id)
+  ).length;
+
+  const conceptIndex = routeState.topicId
+    ? GUIDE_ENTRIES.findIndex((e) => e.id === routeState.topicId)
     : -1;
-  const entry = index >= 0 ? GUIDE_ENTRIES[index] : null;
-  const chapter = entry ? chapterForEntry(entry.id) : null;
-  const prev = index > 0 ? GUIDE_ENTRIES[index - 1] : null;
-  const next =
-    index >= 0 && index < GUIDE_ENTRIES.length - 1
-      ? GUIDE_ENTRIES[index + 1]
+  const conceptEntry = conceptIndex >= 0 ? GUIDE_ENTRIES[conceptIndex] : null;
+  const conceptChapter = conceptEntry
+    ? chapterForEntry(conceptEntry.id)
+    : null;
+  const prevConcept =
+    conceptIndex > 0 ? GUIDE_ENTRIES[conceptIndex - 1] : null;
+  const nextConcept =
+    conceptIndex >= 0 && conceptIndex < GUIDE_ENTRIES.length - 1
+      ? GUIDE_ENTRIES[conceptIndex + 1]
       : null;
+
+  const activeLeadModule = routeState.moduleId
+    ? LEAD_GOVERN_MODULES.find((m) => m.id === routeState.moduleId) ?? null
+    : null;
+  const activeLeadPillar = activeLeadModule
+    ? pillarForModule(activeLeadModule.id)
+    : null;
+
   const checkedLabel = new Date(
     `${GUIDE_CHECKED_ON}T12:00:00`
   ).toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
+  const breadcrumbs: BreadcrumbItem[] = (() => {
+    if (routeState.tab === "playbook") {
+      if (activeLeadModule && activeLeadPillar) {
+        return [
+          { label: "Home", href: "/" },
+          { label: "Lead & Govern", href: GUIDE_ROUTE },
+          { label: activeLeadPillar.title },
+          { label: activeLeadModule.title },
+        ];
+      }
+      return [{ label: "Home", href: "/" }, { label: "Lead & Govern" }];
+    }
+    if (conceptEntry && conceptChapter) {
+      return [
+        { label: "Home", href: "/" },
+        { label: "Lead & Govern", href: GUIDE_ROUTE },
+        { label: "AI Concepts Field Guide", href: `${GUIDE_ROUTE}?view=concepts` },
+        { label: conceptEntry.title },
+      ];
+    }
+    return [
+      { label: "Home", href: "/" },
+      { label: "Lead & Govern", href: GUIDE_ROUTE },
+      { label: "AI Concepts Field Guide" },
+    ];
+  })();
+
   return (
     <SiteFrame
-      breadcrumbs={
-        entry && chapter
-          ? [
-              { label: "Home", href: "/" },
-              { label: "Lead & Govern", href: GUIDE_ROUTE },
-              { label: chapter.title },
-              { label: entry.title },
-            ]
-          : [{ label: "Home", href: "/" }, { label: "Lead & Govern" }]
-      }
+      breadcrumbs={breadcrumbs}
       progressState={state}
       hydrated={hydrated}
       hideProgressBar
     >
       {({ openTranslator }) => (
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
-          {!entry && (
-            <>
+          {/* Clean 2-Tab Boundary Switcher */}
+          <div
+            role="tablist"
+            aria-label="Lead & Govern and AI Concepts sections"
+            className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-4"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={routeState.tab === "playbook"}
+              onClick={() => openModule(null)}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                routeState.tab === "playbook"
+                  ? "bg-[var(--accent-teal)] text-white shadow-xs"
+                  : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              <ShieldCheck className="h-4 w-4" />
+              <span>Lead &amp; Govern Playbook</span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-[11px] ${
+                  routeState.tab === "playbook"
+                    ? "bg-white/20 text-white"
+                    : "bg-[var(--bg-canvas)] text-[var(--ink-muted)]"
+                }`}
+              >
+                {LEAD_GOVERN_MODULE_TOTAL} modules · {LEAD_GOVERN_TEMPLATE_TOTAL}{" "}
+                templates
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={routeState.tab === "concepts"}
+              onClick={() => openConcept(null)}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                routeState.tab === "concepts"
+                  ? "bg-[var(--accent-teal)] text-white shadow-xs"
+                  : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>AI Concepts Field Guide</span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-[11px] ${
+                  routeState.tab === "concepts"
+                    ? "bg-white/20 text-white"
+                    : "bg-[var(--bg-canvas)] text-[var(--ink-muted)]"
+                }`}
+              >
+                {GUIDE_ENTRY_TOTAL} briefings
+              </span>
+            </button>
+          </div>
+
+          {/* TAB 1: Lead & Govern Playbook */}
+          {routeState.tab === "playbook" && (
+            <LeadGovernPlaybook
+              activeModuleId={routeState.moduleId}
+              templatesFocused={routeState.templatesFocused}
+              onSelectModule={openModule}
+              onFocusTemplates={focusTemplates}
+              completedAppSteps={state.completedAppSteps}
+              hydrated={hydrated}
+              onToggleDone={toggleAppStep}
+              openTranslator={openTranslator}
+              templates={templates}
+              skills={skills}
+            />
+          )}
+
+          {/* TAB 2: AI Concepts Field Guide (Index) */}
+          {routeState.tab === "concepts" && !conceptEntry && (
+            <div className="mt-6">
               <div className="grid items-center gap-6 md:grid-cols-12">
                 <div className="md:col-span-7">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                    Leadership, Governance &amp; Field Guide · Plain-English Briefings
+                    Plain-English Reference · {GUIDE_ENTRY_TOTAL} Concept Briefings
                   </p>
                   <h1 className="mt-1 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                    Lead, Govern &amp; Understand AI
+                    AI Concepts Field Guide
                   </h1>
                   <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-                    Start with practical governance lanes, procurement checks,
-                    and team-leadership habits, or explore plain-English
-                    explanations of modern AI concepts. Every page stands alone
-                    with zero coding steps and ends with a Teach-Me prompt you
-                    can run in your own AI workspace.
+                    Curious what people mean by agents, context, connectors,
+                    sub-agents, orchestration, or fleets? Read any 5-minute
+                    briefing in plain English, with zero coding steps and a
+                    Teach-Me prompt at the bottom.
                   </p>
                   <button
                     type="button"
                     onClick={() => openTranslator()}
                     className="mt-3 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                   >
-                    Want a quick plain-English lookup? Open Buzzwords →
+                    Want a quick one-line lookup? Open Buzzwords →
                   </button>
                 </div>
                 <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">
                   <Image
-                    src="/images/guide-leading-governance.webp"
-                    alt="Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
+                    src="/images/guide-hero.webp"
+                    alt="Warm editorial overview illustration of the AI Concepts Field Guide."
                     width={1376}
                     height={768}
-                    priority
                     className="h-auto w-full rounded-xl"
                   />
                 </figure>
               </div>
 
-              {/* Leadership & Rollout Quick-Start Strip */}
-              <div className="mt-6 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-sage-tint)]/75 p-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-                    Sponsoring a rollout or managing a team? Start here
-                  </p>
-                  <span className="text-xs text-[var(--ink-muted)]">
-                    Direct briefings &amp; playbooks
-                  </span>
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-                  <button
-                    type="button"
-                    onClick={() => open("leading-and-governing-ai")}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-white hover:bg-[var(--accent-teal-dark)]"
-                  >
-                    <span>Governance Lanes &amp; Vendor Checks</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => open("leading-an-ai-ready-team")}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                  >
-                    <span>Leading an AI-Ready Team</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => open("before-real-work")}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                  >
-                    <span>6-Question IT Intake</span>
-                  </button>
-                  <Link
-                    href="/resources?tab=playbooks&role=executive"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
-                  >
-                    <span>Municipal &amp; Team Playbooks →</span>
-                  </Link>
-                  <Link
-                    href="/resources?role=manager"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
-                  >
-                    <span>Role Starter Playlists →</span>
-                  </Link>
-                </div>
-              </div>
-
-              <div className="mt-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4">
+              <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-                  How to use these briefings
+                  Looking for team rollout, costs, or IT governance?
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  Read in any order (most take 5 to 7 minutes). Every page ends
-                  with a self-contained Teach-Me prompt you can paste into
-                  Copilot, ChatGPT, Claude, or Gemini to explore how the topic
-                  applies to your specific unit.
+                  This tab focuses on plain-English AI concepts and mental
+                  models. For adoption culture, risk matrices, budgets, and IT
+                  templates, switch back to the{" "}
+                  <button
+                    type="button"
+                    onClick={() => openModule(null)}
+                    className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                  >
+                    Lead &amp; Govern Playbook
+                  </button>
+                  .
                 </p>
               </div>
 
               <p className="mt-4 text-sm text-[var(--ink-muted)]">
-                {hydrated ? readCount : 0} of {GUIDE_ENTRY_TOTAL} briefings
-                marked read · Reviewed {checkedLabel}
+                {hydrated ? conceptReadCount : 0} of {GUIDE_ENTRY_TOTAL}{" "}
+                concept briefings marked read · Reviewed {checkedLabel}
               </p>
 
               {GUIDE_CHAPTERS.map((c) => {
@@ -225,14 +427,14 @@ export function FieldGuideClient() {
                       <li key={e.id}>
                         <button
                           type="button"
-                          onClick={() => open(e.id)}
+                          onClick={() => openConcept(e.id)}
                           className="editorial-card flex h-full w-full flex-col p-4 text-left transition-colors hover:border-[var(--accent-teal)]"
                         >
                           <span className="flex items-start justify-between gap-2">
                             <span className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
                               {e.title}
                             </span>
-                            {hydrated && isRead(e.id) && (
+                            {hydrated && isConceptRead(e.id) && (
                               <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal)]" />
                             )}
                           </span>
@@ -280,57 +482,61 @@ export function FieldGuideClient() {
                   </section>
                 );
               })}
-            </>
+            </div>
           )}
 
-          {entry && chapter && (
-            <article>
+          {/* TAB 2: AI Concepts Field Guide (Single Entry) */}
+          {routeState.tab === "concepts" && conceptEntry && conceptChapter && (
+            <article className="mt-6">
               <button
                 type="button"
-                onClick={() => open(null)}
+                onClick={() => openConcept(null)}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-teal-dark)] hover:underline"
               >
                 <ArrowLeft className="h-4 w-4" />
-                <span>All pages</span>
+                <span>All AI Concepts briefings</span>
               </button>
               <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                {chapter.title} · About {entry.minutes} minutes
+                {conceptChapter.title} · About {conceptEntry.minutes} minutes
               </p>
               <h1 className="mt-1 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-                {entry.title}
+                {conceptEntry.title}
               </h1>
               <p className="mt-2 inline-block rounded-full bg-[var(--bg-warm-tint)] px-3 py-1 text-sm font-semibold text-[var(--ink-primary)]">
-                {entry.plain}
+                {conceptEntry.plain}
               </p>
               <p className="mt-3 text-lg leading-relaxed text-[var(--ink-secondary)]">
-                {entry.oneLine}
+                {conceptEntry.oneLine}
               </p>
 
-              <Block icon={<Lightbulb className="h-4 w-4" />} title="The idea">
+              <ConceptBlock
+                icon={<Lightbulb className="h-4 w-4" />}
+                title="The idea"
+              >
                 <div className="space-y-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-                  {entry.explain.map((p) => (
+                  {conceptEntry.explain.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
                 </div>
-                {entry.image && (
+                {conceptEntry.image && (
                   <figure className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
                     <Image
-                      src={entry.image.src}
-                      alt={entry.image.alt}
+                      src={conceptEntry.image.src}
+                      alt={conceptEntry.image.alt}
                       width={1376}
                       height={768}
                       className="h-auto w-full rounded-xl"
                     />
                   </figure>
                 )}
-              </Block>
+              </ConceptBlock>
 
-              <Block
+              <ConceptBlock
                 icon={<ListTree className="h-4 w-4" />}
-                title={entry.partsTitle}
+                title={conceptEntry.partsTitle}
               >
                 <ol className="grid gap-2 sm:grid-cols-2">
-                  {entry.parts.map((part, i) => (
+                  {conceptEntry.parts.map((part, i) => (
                     <li
                       key={part.name}
                       className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3"
@@ -347,20 +553,20 @@ export function FieldGuideClient() {
                     </li>
                   ))}
                 </ol>
-              </Block>
+              </ConceptBlock>
 
-              <Block
+              <ConceptBlock
                 icon={<Telescope className="h-4 w-4" />}
-                title={entry.example.title}
+                title={conceptEntry.example.title}
               >
                 <div className="space-y-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-                  {entry.example.text.map((p) => (
+                  {conceptEntry.example.text.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
                 </div>
-              </Block>
+              </ConceptBlock>
 
-              <Block
+              <ConceptBlock
                 icon={<Scale className="h-4 w-4" />}
                 title="When it's worth it (and when to skip it)"
               >
@@ -370,7 +576,7 @@ export function FieldGuideClient() {
                       Use it when
                     </p>
                     <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      {entry.reachFor.map((t) => (
+                      {conceptEntry.reachFor.map((t) => (
                         <li key={t}>{t}</li>
                       ))}
                     </ul>
@@ -380,31 +586,26 @@ export function FieldGuideClient() {
                       Skip it when
                     </p>
                     <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      {entry.leaveIt.map((t) => (
+                      {conceptEntry.leaveIt.map((t) => (
                         <li key={t}>{t}</li>
                       ))}
                     </ul>
                   </div>
                 </div>
-              </Block>
+              </ConceptBlock>
 
-              {entry.tools && entry.tools.length > 0 && (
-                <Block
+              {conceptEntry.tools && conceptEntry.tools.length > 0 && (
+                <ConceptBlock
                   icon={<Wrench className="h-4 w-4" />}
-                  title={
-                    entry.id === "leading-and-governing-ai" ||
-                    entry.id === "leading-an-ai-ready-team"
-                      ? "Frameworks, research & programs"
-                      : "Tools you may hear about"
-                  }
+                  title="Tools you may hear about"
                 >
-                  {entry.toolsNote && (
+                  {conceptEntry.toolsNote && (
                     <p className="mb-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      {entry.toolsNote}
+                      {conceptEntry.toolsNote}
                     </p>
                   )}
                   <ul className="space-y-2.5">
-                    {entry.tools.map((tool) => (
+                    {conceptEntry.tools.map((tool) => (
                       <li
                         key={tool.name}
                         className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-sm leading-relaxed"
@@ -420,7 +621,9 @@ export function FieldGuideClient() {
                             </span>
                           )}
                         </p>
-                        <p className="text-[var(--ink-secondary)]">{tool.what}</p>
+                        <p className="text-[var(--ink-secondary)]">
+                          {tool.what}
+                        </p>
                         <p className="text-[var(--ink-secondary)]">
                           <strong className="font-semibold text-[var(--ink-primary)]">
                             What you need:
@@ -439,23 +642,22 @@ export function FieldGuideClient() {
                     ))}
                   </ul>
                   <p className="mt-3 text-xs text-[var(--ink-muted)]">
-                    {entry.id === "leading-and-governing-ai" ||
-                    entry.id === "leading-an-ai-ready-team"
-                      ? `Naming a framework, study, or program here is for orientation, not an endorsement. Confirm legal or policy requirements with your organization's counsel and IT security team. Checked ${checkedLabel}.`
-                      : `Naming a tool here is not a recommendation, and none of these are approved for work use unless your IT team says so. Checked ${checkedLabel}. These tools change quickly.`}
+                    Naming a tool here is not a recommendation, and none of
+                    these are approved for work use unless your IT team says so.
+                    Checked {checkedLabel}. These tools change quickly.
                   </p>
-                </Block>
+                </ConceptBlock>
               )}
 
-              <Block
+              <ConceptBlock
                 icon={<GraduationCap className="h-4 w-4" />}
                 title="Have your AI teach you"
                 tone="amber"
               >
                 <p className="mb-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  Paste this into the AI tool you already use. It will ask
-                  what you know, teach in small pieces, and check your
-                  understanding along the way.
+                  Paste this into the AI tool you already use. It will ask what
+                  you know, teach in small pieces, and check your understanding
+                  along the way.
                 </p>
                 <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]">
                   <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-2">
@@ -465,7 +667,7 @@ export function FieldGuideClient() {
                     <button
                       type="button"
                       onClick={async () => {
-                        if (await copyText(buildTeachPrompt(entry))) {
+                        if (await copyText(buildTeachPrompt(conceptEntry))) {
                           setCopied(true);
                           window.setTimeout(() => setCopied(false), 2000);
                         }
@@ -477,42 +679,55 @@ export function FieldGuideClient() {
                       ) : (
                         <Copy className="h-3.5 w-3.5" />
                       )}
-                      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+                      <span aria-live="polite">
+                        {copied ? "Copied" : "Copy"}
+                      </span>
                     </button>
                   </div>
                   <pre className="max-h-72 overflow-y-auto whitespace-pre-wrap px-4 py-3 font-sans text-sm leading-relaxed text-[var(--ink-primary)] print:max-h-none print:overflow-visible">
-                    {buildTeachPrompt(entry)}
+                    {buildTeachPrompt(conceptEntry)}
                   </pre>
                 </div>
-              </Block>
+              </ConceptBlock>
 
-              <Block
+              <ConceptBlock
                 icon={<HelpCircle className="h-4 w-4" />}
                 title="Questions to ask yourself"
               >
                 <ul className="list-disc space-y-1.5 pl-5 text-base leading-relaxed text-[var(--ink-secondary)]">
-                  {entry.askYourself.map((q) => (
+                  {conceptEntry.askYourself.map((q) => (
                     <li key={q}>{q}</li>
                   ))}
                 </ul>
-              </Block>
+              </ConceptBlock>
 
-              {entry.related.length > 0 && (
+              {conceptEntry.related.length > 0 && (
                 <div className="mt-6 text-sm">
                   <p className="font-semibold text-[var(--ink-primary)]">
                     Related lessons and pages
                   </p>
                   <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                    {entry.related.map((link) => {
-                      const guideMatch = link.href.match(
+                    {conceptEntry.related.map((link) => {
+                      const topicMatch = link.href.match(
                         /^\/field-guide\?topic=([a-z0-9-]+)$/
+                      );
+                      const moduleMatch = link.href.match(
+                        /^\/field-guide\?module=([a-z0-9-]+)$/
                       );
                       return (
                         <li key={link.href}>
-                          {guideMatch ? (
+                          {moduleMatch ? (
                             <button
                               type="button"
-                              onClick={() => open(guideMatch[1])}
+                              onClick={() => openModule(moduleMatch[1])}
+                              className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                            >
+                              {link.label}
+                            </button>
+                          ) : topicMatch ? (
+                            <button
+                              type="button"
+                              onClick={() => openConcept(topicMatch[1])}
                               className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
                             >
                               {link.label}
@@ -535,31 +750,49 @@ export function FieldGuideClient() {
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
                 <button
                   type="button"
-                  onClick={() => open(prev ? prev.id : null)}
+                  onClick={() =>
+                    openConcept(prevConcept ? prevConcept.id : null)
+                  }
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 >
                   <ArrowLeft className="h-4 w-4 shrink-0" />
-                  <span>{prev ? `Back: ${prev.title}` : "All Field Guide pages"}</span>
+                  <span>
+                    {prevConcept
+                      ? `Back: ${prevConcept.title}`
+                      : "All AI Concepts briefings"}
+                  </span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => toggleAppStep(guideProgressKey(entry.id))}
-                  aria-pressed={isRead(entry.id)}
+                  onClick={() =>
+                    toggleAppStep(guideProgressKey(conceptEntry.id))
+                  }
+                  aria-pressed={isConceptRead(conceptEntry.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold ${
-                    isRead(entry.id)
+                    isConceptRead(conceptEntry.id)
                       ? "border border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--ink-primary)]"
                       : "bg-[var(--accent-teal)] text-white hover:bg-[var(--accent-teal-dark)]"
                   }`}
                 >
                   <Check className="h-4 w-4" />
-                  <span>{isRead(entry.id) ? "Marked read" : "Mark as read"}</span>
+                  <span>
+                    {isConceptRead(conceptEntry.id)
+                      ? "Marked read"
+                      : "Mark as read"}
+                  </span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => open(next ? next.id : null)}
+                  onClick={() =>
+                    openConcept(nextConcept ? nextConcept.id : null)
+                  }
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 >
-                  <span>{next ? `Next: ${next.title}` : "All Field Guide pages"}</span>
+                  <span>
+                    {nextConcept
+                      ? `Next: ${nextConcept.title}`
+                      : "All AI Concepts briefings"}
+                  </span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </button>
               </div>
@@ -571,7 +804,7 @@ export function FieldGuideClient() {
   );
 }
 
-function Block({
+function ConceptBlock({
   icon,
   title,
   tone = "plain",

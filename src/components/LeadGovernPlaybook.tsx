@@ -1,0 +1,953 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpenCheck,
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  FileText,
+  GraduationCap,
+  HelpCircle,
+  Lightbulb,
+  ListTree,
+  MessageSquareQuote,
+  Package,
+  Scale,
+  ShieldCheck,
+  Sparkles,
+  Telescope,
+} from "lucide-react";
+import {
+  LEAD_GOVERN_CHECKED_ON,
+  LEAD_GOVERN_MODULES,
+  LEAD_GOVERN_MODULE_TOTAL,
+  LEAD_GOVERN_PILLARS,
+  LEAD_GOVERN_TEMPLATES,
+  LEAD_GOVERN_TEMPLATE_TOTAL,
+  buildLeadCoachPrompt,
+  leadProgressKey,
+  modulesInPillar,
+  pillarForModule,
+  templateForModule,
+  type LeadModule,
+  type LeadTemplate,
+} from "@data/lead-and-govern";
+import type { SkillAsset } from "@/lib/types";
+import { copyText } from "@/lib/clipboard";
+
+interface LeadGovernPlaybookProps {
+  activeModuleId: string | null;
+  templatesFocused: boolean;
+  onSelectModule: (id: string | null) => void;
+  onFocusTemplates: () => void;
+  completedAppSteps: string[];
+  hydrated: boolean;
+  onToggleDone: (progressKey: string) => void;
+  openTranslator: (term?: string) => void;
+  templates: Record<string, string>;
+  skills: SkillAsset[];
+}
+
+export function LeadGovernPlaybook({
+  activeModuleId,
+  templatesFocused,
+  onSelectModule,
+  onFocusTemplates,
+  completedAppSteps,
+  hydrated,
+  onToggleDone,
+  openTranslator,
+  templates,
+  skills,
+}: LeadGovernPlaybookProps) {
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [pillarFilter, setPillarFilter] = useState<string>("all");
+
+  const skillMap = new Map(skills.map((s) => [s.slug, s]));
+
+  function flashCopy(key: string) {
+    setCopiedKey(key);
+    window.setTimeout(() => {
+      setCopiedKey((curr) => (curr === key ? null : curr));
+    }, 2000);
+  }
+
+  async function handleCopy(key: string, text: string) {
+    if (!text) return;
+    if (await copyText(text)) {
+      flashCopy(key);
+    }
+  }
+
+  const isDone = (id: string) =>
+    completedAppSteps.includes(leadProgressKey(id));
+  const doneCount = LEAD_GOVERN_MODULES.filter((m) => isDone(m.id)).length;
+
+  const moduleIndex = activeModuleId
+    ? LEAD_GOVERN_MODULES.findIndex((m) => m.id === activeModuleId)
+    : -1;
+  const activeModule: LeadModule | null =
+    moduleIndex >= 0 ? LEAD_GOVERN_MODULES[moduleIndex] : null;
+  const activePillar = activeModule ? pillarForModule(activeModule.id) : null;
+  const activeTemplate = activeModule
+    ? templateForModule(activeModule.id)
+    : undefined;
+  const prevModule =
+    moduleIndex > 0 ? LEAD_GOVERN_MODULES[moduleIndex - 1] : null;
+  const nextModule =
+    moduleIndex >= 0 && moduleIndex < LEAD_GOVERN_MODULES.length - 1
+      ? LEAD_GOVERN_MODULES[moduleIndex + 1]
+      : null;
+
+  const checkedLabel = new Date(
+    `${LEAD_GOVERN_CHECKED_ON}T12:00:00`
+  ).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+  const filteredTemplates =
+    pillarFilter === "all"
+      ? LEAD_GOVERN_TEMPLATES
+      : LEAD_GOVERN_TEMPLATES.filter((t) => t.pillarId === pillarFilter);
+
+  if (activeModule && activePillar) {
+    const pairedTemplateContent = activeTemplate
+      ? templates[activeTemplate.slug] ?? ""
+      : "";
+    const pairedSkill = activeTemplate
+      ? skillMap.get(activeTemplate.skillSlug)
+      : undefined;
+
+    return (
+      <article className="mt-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => onSelectModule(null)}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-teal-dark)] hover:underline"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>All Lead &amp; Govern modules</span>
+          </button>
+          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]">
+            Module {activeModule.order} of {LEAD_GOVERN_MODULE_TOTAL}
+          </span>
+        </div>
+
+        <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+          Pillar {activePillar.order} · {activePillar.title} · About{" "}
+          {activeModule.minutes} minutes
+        </p>
+        <h1 className="mt-1 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+          {activeModule.title}
+        </h1>
+        <p className="mt-2 inline-block rounded-full bg-[var(--bg-warm-tint)] px-3.5 py-1 text-sm font-semibold text-[var(--ink-primary)]">
+          {activeModule.plain}
+        </p>
+        <p className="mt-3 text-lg leading-relaxed text-[var(--ink-secondary)]">
+          {activeModule.oneLine}
+        </p>
+
+        {/* Core Explanation + Visual */}
+        <Block icon={<Lightbulb className="h-4 w-4" />} title="The core idea">
+          <div className="space-y-3 text-base leading-relaxed text-[var(--ink-secondary)]">
+            {activeModule.explain.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          {activeModule.image && (
+            <figure className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2">
+              <Image
+                src={activeModule.image.src}
+                alt={activeModule.image.alt}
+                width={1376}
+                height={768}
+                className="h-auto w-full rounded-xl"
+              />
+            </figure>
+          )}
+        </Block>
+
+        {/* 4-Part Framework */}
+        <Block
+          icon={<ListTree className="h-4 w-4" />}
+          title={activeModule.frameworkTitle}
+        >
+          <ol className="grid gap-3 sm:grid-cols-2">
+            {activeModule.frameworkParts.map((part, i) => (
+              <li
+                key={part.name}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3.5"
+              >
+                <p className="text-sm font-semibold text-[var(--ink-primary)]">
+                  <span className="mr-1.5 text-[var(--accent-terracotta)]">
+                    {i + 1}.
+                  </span>
+                  {part.name}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {part.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Block>
+
+        {/* Real-World Scenario */}
+        <Block
+          icon={<Telescope className="h-4 w-4" />}
+          title={activeModule.scenario.title}
+        >
+          <div className="space-y-3 text-base leading-relaxed text-[var(--ink-secondary)]">
+            {activeModule.scenario.text.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </Block>
+
+        {/* Do This / Avoid This */}
+        <Block
+          icon={<Scale className="h-4 w-4" />}
+          title="What works in practice (and what backfires)"
+        >
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]/45 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--safety-green-ink)]">
+                Do this
+              </p>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {activeModule.doThis.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                Avoid this
+              </p>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {activeModule.avoidThis.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Block>
+
+        {/* Tough Questions Leadership, IT & Staff Will Ask */}
+        <Block
+          icon={<MessageSquareQuote className="h-4 w-4" />}
+          title="Tough questions leadership, IT, and staff will ask"
+        >
+          <p className="mb-3 text-sm text-[var(--ink-secondary)]">
+            Use these plain-English talking points in staff meetings, budget
+            reviews, or IT intake conversations.
+          </p>
+          <div className="space-y-2.5">
+            {activeModule.leadershipQAs.map((qa, idx) => (
+              <details
+                key={qa.question}
+                open={idx === 0}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
+              >
+                <summary className="cursor-pointer text-sm font-semibold text-[var(--ink-primary)]">
+                  {qa.question}
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {qa.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </Block>
+
+        {/* Paired Ready-to-Use Template + AI Drafting Checklist */}
+        {activeTemplate && (
+          <Block
+            icon={<FileText className="h-4 w-4" />}
+            title="Ready-to-use template & AI drafting checklist"
+            tone="sage"
+          >
+            <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+              {activeTemplate.title}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {activeTemplate.summary}
+            </p>
+            <p className="mt-1.5 text-xs text-[var(--ink-muted)]">
+              <strong className="font-semibold text-[var(--ink-primary)]">
+                Best for:
+              </strong>{" "}
+              {activeTemplate.bestFor}
+            </p>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {pairedTemplateContent && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleCopy(
+                      `tpl:${activeTemplate.slug}`,
+                      pairedTemplateContent
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                >
+                  {copiedKey === `tpl:${activeTemplate.slug}` ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  <span>
+                    {copiedKey === `tpl:${activeTemplate.slug}`
+                      ? "Template copied"
+                      : "Copy template"}
+                  </span>
+                </button>
+              )}
+              <a
+                href={activeTemplate.downloadMdUrl}
+                download={`${activeTemplate.slug}.md`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+              >
+                <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                <span>Download .md</span>
+              </a>
+              {pairedSkill && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleCopy(
+                      `skill:${pairedSkill.slug}`,
+                      pairedSkill.copyPromptText
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+                >
+                  {copiedKey === `skill:${pairedSkill.slug}` ? (
+                    <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
+                  ) : (
+                    <Sparkles className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+                  )}
+                  <span>
+                    {copiedKey === `skill:${pairedSkill.slug}`
+                      ? "AI drafting prompt copied"
+                      : "Copy AI drafting prompt"}
+                  </span>
+                </button>
+              )}
+              {pairedSkill && (
+                <a
+                  href={`/skills/${pairedSkill.slug}/${pairedSkill.slug}.zip`}
+                  download={`${pairedSkill.slug}.zip`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
+                  <span>Claude ZIP</span>
+                </a>
+              )}
+            </div>
+
+            {pairedTemplateContent && (
+              <details className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+                <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
+                  Preview full template text
+                </summary>
+                <pre className="mt-3 max-h-96 overflow-y-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-canvas)] p-3.5 font-sans text-xs leading-relaxed text-[var(--ink-primary)]">
+                  {pairedTemplateContent}
+                </pre>
+              </details>
+            )}
+          </Block>
+        )}
+
+        {/* Evidence, Benchmarks & External Citations */}
+        <Block
+          icon={<BookOpenCheck className="h-4 w-4" />}
+          title="Evidence, benchmarks & further reading"
+        >
+          <p className="mb-3 text-sm text-[var(--ink-secondary)]">
+            Every framework, risk matrix, and cost benchmark on this page is
+            backed by published research, government playbooks, or official
+            vendor documentation.
+          </p>
+          <ul className="space-y-2.5">
+            {activeModule.citations.map((cite) => (
+              <li
+                key={cite.url}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-sm"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <a
+                    href={cite.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-85"
+                  >
+                    <span>{cite.title}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                  </a>
+                  <span className="rounded-full bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
+                    {cite.publisher} · {cite.year}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  {cite.why}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-[var(--ink-muted)]">
+            Sources verified {checkedLabel}. Naming a vendor, study, or
+            framework is for practical orientation, not an endorsement or legal
+            advice. Always confirm legal, HR, security, and live vendor pricing
+            details with your internal counsel, Finance, and IT teams.
+          </p>
+        </Block>
+
+        {/* Coach Prompt */}
+        <Block
+          icon={<GraduationCap className="h-4 w-4" />}
+          title="Work through this with your AI coach"
+          tone="amber"
+        >
+          <p className="mb-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            Paste this into your approved AI tool (Copilot, ChatGPT, Claude, or
+            Gemini). It will ask three short questions about your team first and
+            help you apply this module to your exact workplace situation.
+          </p>
+          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-secondary)]">
+                Leadership coach prompt
+              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  handleCopy(
+                    `coach:${activeModule.id}`,
+                    buildLeadCoachPrompt(activeModule)
+                  )
+                }
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+              >
+                {copiedKey === `coach:${activeModule.id}` ? (
+                  <Check className="h-3.5 w-3.5" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" />
+                )}
+                <span aria-live="polite">
+                  {copiedKey === `coach:${activeModule.id}`
+                    ? "Copied"
+                    : "Copy"}
+                </span>
+              </button>
+            </div>
+            <pre className="max-h-72 overflow-y-auto whitespace-pre-wrap px-4 py-3 font-sans text-sm leading-relaxed text-[var(--ink-primary)] print:max-h-none print:overflow-visible">
+              {buildLeadCoachPrompt(activeModule)}
+            </pre>
+          </div>
+        </Block>
+
+        {/* Reflection Questions */}
+        <Block
+          icon={<HelpCircle className="h-4 w-4" />}
+          title="Questions to ask yourself"
+        >
+          <ul className="list-disc space-y-1.5 pl-5 text-base leading-relaxed text-[var(--ink-secondary)]">
+            {activeModule.askYourself.map((q) => (
+              <li key={q}>{q}</li>
+            ))}
+          </ul>
+        </Block>
+
+        {/* Strictly Self-Contained Prev / Mark Done / Next Bar */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
+          <button
+            type="button"
+            onClick={() => onSelectModule(prevModule ? prevModule.id : null)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            <span>
+              {prevModule
+                ? `Back: ${prevModule.order}. ${prevModule.title}`
+                : "All Lead & Govern modules"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onToggleDone(leadProgressKey(activeModule.id))}
+            aria-pressed={isDone(activeModule.id)}
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold ${
+              isDone(activeModule.id)
+                ? "border border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--ink-primary)]"
+                : "bg-[var(--accent-teal)] text-white hover:bg-[var(--accent-teal-dark)]"
+            }`}
+          >
+            <Check className="h-4 w-4" />
+            <span>
+              {isDone(activeModule.id) ? "Module marked done" : "Mark module done"}
+            </span>
+          </button>
+
+          {nextModule ? (
+            <button
+              type="button"
+              onClick={() => onSelectModule(nextModule.id)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+            >
+              <span>
+                Next: {nextModule.order}. {nextModule.title}
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onFocusTemplates}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal-dark)]"
+            >
+              <span>Browse all {LEAD_GOVERN_TEMPLATE_TOTAL} Leader Templates</span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </button>
+          )}
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <div className="mt-6">
+      {/* Playbook Hero */}
+      <div className="grid items-center gap-6 md:grid-cols-12">
+        <div className="md:col-span-7">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+            Lead &amp; Govern Playbook · 3 Pillars · {LEAD_GOVERN_MODULE_TOTAL}{" "}
+            Modules · {LEAD_GOVERN_TEMPLATE_TOTAL} Templates
+          </p>
+          <h1 className="mt-1 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+            Lead &amp; Govern AI Across Your Team
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
+            A self-contained leadership playbook for managers, directors, and IT
+            partners. Build a human-first learning culture (freeing staff from
+            tedious busy work, never replacing people), pick low-risk,
+            high-value wins, forecast license and token costs, and write
+            approval-ready IT and governance packets backed by live research.
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => onSelectModule(LEAD_GOVERN_MODULES[0].id)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[var(--accent-teal-dark)]"
+            >
+              <span>Start Module 1</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+            <a
+              href="#leader-templates"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+            >
+              <FileText className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+              <span>Jump to {LEAD_GOVERN_TEMPLATE_TOTAL} Leader Templates</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => openTranslator()}
+              className="text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
+            >
+              Buzzwords →
+            </button>
+          </div>
+        </div>
+        <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">
+          <Image
+            src="/images/guide-leading-governance.webp"
+            alt="Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
+            width={1376}
+            height={768}
+            priority
+            className="h-auto w-full rounded-xl"
+          />
+        </figure>
+      </div>
+
+      {/* Human-First Anchor Strip */}
+      <div className="mt-6 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-sage-tint)]/75 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="inline-flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+            <ShieldCheck className="h-5 w-5 text-[var(--accent-teal)]" />
+            <span>Every module stays inside leadership &amp; governance</span>
+          </p>
+          <span className="text-xs font-medium text-[var(--ink-muted)]">
+            {hydrated ? doneCount : 0} of {LEAD_GOVERN_MODULE_TOTAL} modules
+            marked done · Sources verified {checkedLabel}
+          </span>
+        </div>
+        <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          No coding steps and no drifting into unrelated technical tutorials.
+          Every module includes a real workplace scenario, tough Q&amp;As for
+          executives, HR, and staff, a downloadable template paired with an AI
+          drafting checklist, and 6 verified external citations.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+          <button
+            type="button"
+            onClick={() => onSelectModule("risk-value-quadrant")}
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <span>Risk × Value Matrix</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectModule("learning-culture-and-partners")}
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <span>Workshops &amp; Vendor Training</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectModule("costs-licenses-and-tokens")}
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <span>Seat &amp; Token Cost Planning</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectModule("working-with-it-connectors")}
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <span>IT Connector Requests</span>
+          </button>
+          <Link
+            href="/resources?tab=playbooks&role=executive"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
+          >
+            <span>External Municipal Playbooks →</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* 3 Pillars & 9 Modules */}
+      {LEAD_GOVERN_PILLARS.map((pillar) => {
+        const mods = modulesInPillar(pillar.id);
+        return (
+          <section key={pillar.id} className="mt-9">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
+                  Pillar {pillar.order}
+                </p>
+                <h2 className="mt-0.5 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
+                  {pillar.title}
+                </h2>
+              </div>
+              <span className="text-xs font-medium text-[var(--ink-muted)]">
+                {mods.length} modules · {mods.length} templates
+              </span>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              {pillar.summary}
+            </p>
+
+            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+              {mods.map((mod) => {
+                const done = hydrated && isDone(mod.id);
+                const tpl = templateForModule(mod.id);
+                return (
+                  <li key={mod.id}>
+                    <button
+                      type="button"
+                      onClick={() => onSelectModule(mod.id)}
+                      className="editorial-card editorial-card-interactive flex h-full w-full flex-col justify-between p-4 text-left transition-colors hover:border-[var(--accent-teal)]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
+                            Module {mod.order}
+                          </span>
+                          {done ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--safety-green-ink)]">
+                              <Check className="h-3 w-3" />
+                              Done
+                            </span>
+                          ) : (
+                            <span className="text-[11px] text-[var(--ink-muted)]">
+                              ~{mod.minutes} min
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="mt-2.5 font-editorial text-lg font-semibold leading-snug text-[var(--ink-primary)]">
+                          {mod.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                          {mod.oneLine}
+                        </p>
+                      </div>
+
+                      <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-[var(--ink-muted)]">
+                          <span>{mod.citations.length} verified sources</span>
+                          {tpl && (
+                            <span className="font-semibold text-[var(--accent-teal-dark)]">
+                              Includes template
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+
+      {/* Leader Templates & Checklists Shelf */}
+      <section
+        id="leader-templates"
+        className={`mt-12 scroll-mt-24 rounded-2xl border p-6 ${
+          templatesFocused
+            ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)]/45 ring-2 ring-[var(--accent-teal)]/20"
+            : "border-[var(--border-strong)] bg-[var(--bg-surface)]"
+        }`}
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+              Download, Copy, or Customize with AI
+            </p>
+            <h2 className="mt-0.5 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
+              Leader Templates &amp; Drafting Checklists (
+              {LEAD_GOVERN_TEMPLATE_TOTAL})
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Every template is available as a plain-English Markdown document
+              you can edit right away, plus an interactive{" "}
+              <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-xs">
+                SKILL.md
+              </code>{" "}
+              prompt that interviews you before drafting your team version.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          <FilterPill
+            active={pillarFilter === "all"}
+            onClick={() => setPillarFilter("all")}
+            label={`All (${LEAD_GOVERN_TEMPLATE_TOTAL})`}
+          />
+          {LEAD_GOVERN_PILLARS.map((p) => (
+            <FilterPill
+              key={p.id}
+              active={pillarFilter === p.id}
+              onClick={() => setPillarFilter(p.id)}
+              label={`Pillar ${p.order}: ${p.title}`}
+            />
+          ))}
+        </div>
+
+        <ul className="mt-5 grid gap-4 md:grid-cols-2">
+          {filteredTemplates.map((tpl) => {
+            const pillar = LEAD_GOVERN_PILLARS.find(
+              (p) => p.id === tpl.pillarId
+            );
+            const rawMd = templates[tpl.slug] ?? "";
+            const skill = skillMap.get(tpl.skillSlug);
+            return (
+              <TemplateCard
+                key={tpl.slug}
+                tpl={tpl}
+                pillarLabel={pillar ? `Pillar ${pillar.order}` : "Template"}
+                rawMd={rawMd}
+                skill={skill}
+                copiedKey={copiedKey}
+                onCopy={handleCopy}
+                onOpenModule={() => onSelectModule(tpl.moduleId)}
+              />
+            );
+          })}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function FilterPill({
+  active,
+  onClick,
+  label,
+}: {
+  active: boolean;
+  onClick: () => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+        active
+          ? "bg-[var(--accent-teal)] text-white"
+          : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+      }`}
+    >
+      {label}
+    </button>
+  );
+}
+
+function TemplateCard({
+  tpl,
+  pillarLabel,
+  rawMd,
+  skill,
+  copiedKey,
+  onCopy,
+  onOpenModule,
+}: {
+  tpl: LeadTemplate;
+  pillarLabel: string;
+  rawMd: string;
+  skill: SkillAsset | undefined;
+  copiedKey: string | null;
+  onCopy: (key: string, text: string) => void;
+  onOpenModule: () => void;
+}) {
+  return (
+    <li className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5">
+      <div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
+            {pillarLabel}
+          </span>
+          <button
+            type="button"
+            onClick={onOpenModule}
+            className="text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
+          >
+            Read module →
+          </button>
+        </div>
+        <h3 className="mt-2 font-editorial text-lg font-semibold leading-snug text-[var(--ink-primary)]">
+          {tpl.title}
+        </h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          {tpl.summary}
+        </p>
+        <p className="mt-2 text-xs text-[var(--ink-muted)]">
+          <strong className="font-semibold text-[var(--ink-primary)]">
+            Best for:
+          </strong>{" "}
+          {tpl.bestFor}
+        </p>
+      </div>
+
+      <div className="mt-4 border-t border-[var(--border-subtle)] pt-3.5">
+        <div className="flex flex-wrap gap-2">
+          {rawMd && (
+            <button
+              type="button"
+              onClick={() => onCopy(`shelf-tpl:${tpl.slug}`, rawMd)}
+              className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+            >
+              {copiedKey === `shelf-tpl:${tpl.slug}` ? (
+                <Check className="h-3.5 w-3.5" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
+              <span>
+                {copiedKey === `shelf-tpl:${tpl.slug}` ? "Copied" : "Copy .md"}
+              </span>
+            </button>
+          )}
+          <a
+            href={tpl.downloadMdUrl}
+            download={`${tpl.slug}.md`}
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          >
+            <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+            <span>Download</span>
+          </a>
+          {skill && (
+            <button
+              type="button"
+              onClick={() =>
+                onCopy(`shelf-skill:${skill.slug}`, skill.copyPromptText)
+              }
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+            >
+              {copiedKey === `shelf-skill:${skill.slug}` ? (
+                <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
+              ) : (
+                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+              )}
+              <span>
+                {copiedKey === `shelf-skill:${skill.slug}`
+                  ? "Prompt copied"
+                  : "AI prompt"}
+              </span>
+            </button>
+          )}
+          {skill && (
+            <a
+              href={`/skills/${skill.slug}/${skill.slug}.zip`}
+              download={`${skill.slug}.zip`}
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+            >
+              <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
+              <span>ZIP</span>
+            </a>
+          )}
+        </div>
+
+        {rawMd && (
+          <details className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+            <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
+              Preview template
+            </summary>
+            <pre className="mt-2.5 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-canvas)] p-3 font-sans text-xs leading-relaxed text-[var(--ink-primary)]">
+              {rawMd}
+            </pre>
+          </details>
+        )}
+      </div>
+    </li>
+  );
+}
+
+function Block({
+  icon,
+  title,
+  tone = "plain",
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  tone?: "plain" | "amber" | "sage";
+  children: ReactNode;
+}) {
+  const toneClass =
+    tone === "amber"
+      ? "border-[var(--border-strong)] bg-[var(--bg-amber-tint)]"
+      : tone === "sage"
+        ? "border-[var(--border-strong)] bg-[var(--bg-sage-tint)]/75"
+        : "border-[var(--border-subtle)] bg-[var(--bg-surface)]";
+  return (
+    <section className={`mt-6 rounded-2xl border p-5 sm:p-6 ${toneClass}`}>
+      <h2 className="flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+        <span className="text-[var(--accent-teal)]">{icon}</span>
+        <span>{title}</span>
+      </h2>
+      <div className="mt-3">{children}</div>
+    </section>
+  );
+}
