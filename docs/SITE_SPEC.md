@@ -7,7 +7,7 @@
 - **Dual Static Hosting (Vercel + GitHub Pages):** Builds for Vercel (`npm run build`) and full static export for GitHub Pages or internal intranets (`npm run build:pages`, wired to `.github/workflows/deploy-pages.yml`).
 - **Self-Hosted Typography:** No external Google Fonts requests; uses `@fontsource-variable/fraunces`, `@fontsource-variable/plus-jakarta-sans`, and `@fontsource/jetbrains-mono` for privacy and offline/air-gapped reliability.
 - **Agency & Organization Fork Profile (`ORG_PROFILE`):** Configuration-driven customization via `NEXT_PUBLIC_ORG_*` environment variables or `data/org-profile.local.json` (modeled on `data/org-profile.example.json` and documented in `docs/AGENCY_FORK_GUIDE.md`).
-- **Accessible Visual System:** **53** `1376x768` WebP editorial visuals in `public/images/` paired with `<EditorialFigure />` plain-language text summaries, plus **5** translatable semantic HTML/SVG diagrams in `src/components/EditorialDiagrams.tsx`.
+- **Accessible Visual System:** **49** crisp (`<= 28 words`), 1-click browser-translatable semantic HTML/SVG lesson diagrams in `src/components/EditorialDiagrams.tsx` and `src/components/diagrams/` (covering 100% of all 48 instructional lesson visuals plus Lead & Govern Module 4's dedicated Sign-Off Tiers diagram), paired with 5 warm-editorial section hero WebP illustrations (`53` total WebP assets under `public/images/`).
 - **1-Page Self-Attested AI Readiness & Impact Brief:** Accessible globally via **Progress** (`src/components/ProgressModal.tsx` + `src/components/SiteFrame.tsx`), supporting printable/PDF export, Copy Summary, `.txt` download, and `.json` backup, restore, and reset alongside **Buzzwords** (`src/components/BuzzwordDrawer.tsx`).
 
 ---

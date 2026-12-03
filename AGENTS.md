@@ -25,4 +25,4 @@ This repository powers **"Getting Started with AI at Work"**, an anywhere-access
 - Repeatable multi-agent content production and QA workflow lives in `docs/CONTENT_PIPELINE.md`
 - Section outlines live in `docs/ACTIVATION_OUTLINE.md` (**Put AI to Work**), `docs/BRIDGE_OUTLINE.md` (**Build Bigger Projects**), and `docs/FIELD_GUIDE_OUTLINE.md` (**The Field Guide**); visual prompts live in `docs/IMAGE_PROMPTS.md`
 - Verification and packaging scripts live in `scripts/validate-content.mjs`, `scripts/build-template-bundles.mjs`, and `scripts/check-links.mjs`
-- Custom visual assets (53 `1376x768` WebP infographics) live in `public/images/`, paired with 5 translatable HTML/SVG diagrams in `src/components/EditorialDiagrams.tsx`
+- Custom visual assets (53 `1376x768` WebP illustrations) live in `public/images/`, with all 48 instructional lesson visuals (+ Module 4's dedicated Sign-Off Tiers diagram = **49 translatable HTML/SVG diagrams**) rendered via `src/components/EditorialDiagrams.tsx` and `src/components/diagrams/`

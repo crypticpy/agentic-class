@@ -21,24 +21,38 @@ import {
 import { assetUrl } from "@/lib/assetUrl";
 import {
   ChainWithGatesDiagram,
+  ChatVsAgentToolDiagram,
   DiagramTitleBar,
   EngagementPhasesDiagram,
   FiveLevelsDiagram,
+  MorningDeskDiagram,
+  PermissionDialDiagram,
   ProjectLoopDiagram,
+  ReadyWhenYouArriveDiagram,
   ResearchBriefDiagram,
+  TenMinuteReviewDiagram,
+  ThreeTestsDiagram,
 } from "./diagrams/WorkflowDiagrams";
 import {
+  AiCouncilRolesDiagram,
   AppSafetyGearDiagram,
   BuildingBlocksDiagram,
+  FiveCsvTrapsDiagram,
   FourStageJourneyDiagram,
+  GroundedVsOpenChatDiagram,
   PlaybookJourneyDiagram,
+  ProjectFolderAnatomyDiagram,
+  WhereAppDataLivesDiagram,
+  WhoDecidesDiagram,
 } from "./diagrams/CoreCourseDiagrams";
 import {
+  LeadEmbeddedAiDiagram,
   LeadHeroPillarsDiagram,
   LeadItKeycardScopeDiagram,
   LeadLeadingTeamsDiagram,
   LeadLearningEcosystemDiagram,
   LeadSignOffTiersDiagram,
+  LeadSixChecksDiagram,
   StandingTeamMemoryDiagram,
 } from "./diagrams/LeadGovernDiagrams";
 import {
@@ -46,8 +60,16 @@ import {
   AgentWorkbenchDiagram,
   AiAsTeacherDiagram,
   ConnectorsKeycardDiagram,
+  ContextDeskDiagram,
+  ControlRoomDiagram,
+  FleetDeskDiagram,
+  GoodEnoughEvalDiagram,
+  KeepingUpMonthlyDiagram,
+  OrchestrationPatternsDiagram,
   ProjectIdeasFilterDiagram,
   RunYourOwnAgentDiagram,
+  SimpleWinsRampDiagram,
+  SubAgentsDeskDiagram,
   TeamChatBotsDiagram,
 } from "./diagrams/FieldGuideDiagrams";
 
@@ -573,6 +595,31 @@ const STRUCTURED_DIAGRAMS: Record<string, ComponentType> = {
   "/images/guide-agent-workbench.webp": AgentWorkbenchDiagram,
   "/images/guide-run-your-own.webp": RunYourOwnAgentDiagram,
   "/images/guide-agent-loop.webp": AgentLoopDiagram,
+  // Wave 3 — Core Course & Starter App (6 diagrams)
+  "/images/grounded-vs-open-chat.webp": GroundedVsOpenChatDiagram,
+  "/images/five-csv-traps.webp": FiveCsvTrapsDiagram,
+  "/images/who-decides-diagram.webp": WhoDecidesDiagram,
+  "/images/project-folder-anatomy.webp": ProjectFolderAnatomyDiagram,
+  "/images/ai-council-roles.webp": AiCouncilRolesDiagram,
+  "/images/where-app-data-lives.webp": WhereAppDataLivesDiagram,
+  // Wave 3 — Workflows, Folder Tools & Lead & Govern (8 diagrams)
+  "/images/ten-minute-review.webp": TenMinuteReviewDiagram,
+  "/images/ready-when-you-arrive.webp": ReadyWhenYouArriveDiagram,
+  "/images/morning-desk.webp": MorningDeskDiagram,
+  "/images/chat-vs-agent-tool.webp": ChatVsAgentToolDiagram,
+  "/images/permission-dial.webp": PermissionDialDiagram,
+  "/images/three-tests.webp": ThreeTestsDiagram,
+  "/images/lead-embedded-ai-sweep.webp": LeadEmbeddedAiDiagram,
+  "/images/guide-six-questions.webp": LeadSixChecksDiagram,
+  // Wave 3 — AI Concepts Field Guide (8 diagrams)
+  "/images/guide-good-enough.webp": GoodEnoughEvalDiagram,
+  "/images/guide-simple-wins.webp": SimpleWinsRampDiagram,
+  "/images/guide-keeping-up.webp": KeepingUpMonthlyDiagram,
+  "/images/guide-context-desk.webp": ContextDeskDiagram,
+  "/images/guide-sub-agents.webp": SubAgentsDeskDiagram,
+  "/images/guide-orchestration-patterns.webp": OrchestrationPatternsDiagram,
+  "/images/guide-fleet.webp": FleetDeskDiagram,
+  "/images/guide-control-room.webp": ControlRoomDiagram,
 };
 
 export const VISUAL_TEXT_SUMMARIES: Record<string, string[]> = {

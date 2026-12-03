@@ -2,13 +2,25 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
+  Ban,
   BookmarkCheck,
+  BookOpen,
+  CalendarClock,
   ClipboardCheck,
+  Coffee,
   Eye,
   FileText,
+  FilterX,
+  FolderOpen,
+  Globe,
+  HelpCircle,
+  MessageSquare,
   MessageSquarePlus,
   RotateCcw,
+  Search,
+  SearchCheck,
   ShieldCheck,
+  Target,
   UserCheck,
   Wrench,
 } from "lucide-react";
@@ -152,7 +164,7 @@ function LevelTopologySvg({ level }: { level: 1 | 2 | 3 | 4 | 5 }) {
       </svg>
     );
   }
-  // Level 5: Fleet — multiple orchestrators running parallel teams & nested sub-agents
+  // Level 5: Fleet (multiple orchestrators running parallel teams & nested sub-agents)
   return (
     <svg
       viewBox="0 0 96 40"
@@ -611,6 +623,541 @@ export function ProjectLoopDiagram() {
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** 11. The 10-Minute Manager Review (/images/ten-minute-review.webp) */
+export function TenMinuteReviewDiagram() {
+  const steps = [
+    {
+      num: "1",
+      title: "Read Key Parts",
+      detail: "Opening, numbers, call",
+      Icon: BookOpen,
+      cardClass: "border-[var(--accent-teal)]/45 bg-[var(--bg-sage-tint)]/75",
+      badgeClass: "bg-[var(--accent-teal)] text-white",
+      iconClass: "text-[var(--accent-teal)]",
+    },
+    {
+      num: "2",
+      title: "Spot-Check 3 Facts",
+      detail: "Verify against source",
+      Icon: SearchCheck,
+      cardClass: "border-[var(--accent-ochre)]/45 bg-[var(--bg-amber-tint)]/75",
+      badgeClass: "bg-[var(--accent-ochre)] text-white",
+      iconClass: "text-[var(--accent-ochre)]",
+    },
+    {
+      num: "3",
+      title: "Send It Back",
+      detail: "Any unsourced claim",
+      Icon: RotateCcw,
+      cardClass:
+        "border-[var(--accent-terracotta)]/45 bg-[var(--safety-red-bg)]/70",
+      badgeClass: "bg-[var(--accent-terracotta)] text-white",
+      iconClass: "text-[var(--accent-terracotta)]",
+    },
+  ];
+
+  return (
+    <div role="region" aria-label="The 10-Minute Manager Review">
+      <DiagramTitleBar title="The 10-Minute Manager Review" />
+      <div className="p-4 sm:p-5">
+        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {steps.map((step) => (
+            <li
+              key={step.num}
+              className={`flex flex-col justify-between gap-3 rounded-xl border p-3.5 sm:p-4 ${step.cardClass}`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${step.badgeClass}`}
+                >
+                  {step.num}
+                </span>
+                <step.Icon
+                  aria-hidden="true"
+                  className={`h-5 w-5 shrink-0 ${step.iconClass}`}
+                />
+              </div>
+              <div>
+                <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+                  {step.title}
+                </p>
+                <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
+                  {step.detail}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+/** 12. Ready When You Arrive (/images/ready-when-you-arrive.webp) */
+export function ReadyWhenYouArriveDiagram() {
+  return (
+    <div role="region" aria-label="Ready When You Arrive">
+      <DiagramTitleBar title="Ready When You Arrive" />
+      <div className="p-4 sm:p-5">
+        <div className="grid grid-cols-1 items-center gap-2.5 sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
+          {/* Step 1 */}
+          <div className="flex h-full flex-col justify-between gap-2.5 rounded-xl border border-[var(--accent-teal)]/40 bg-[var(--bg-surface)] p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs font-bold text-white">
+                1
+              </span>
+              <CalendarClock
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-[var(--accent-teal)]"
+              />
+            </div>
+            <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+              Set Standing Order
+            </p>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="flex items-center justify-center text-[var(--accent-teal)]"
+          >
+            <ArrowDown className="h-4 w-4 sm:hidden" />
+            <ArrowRight className="hidden h-4 w-4 sm:block" />
+          </div>
+
+          {/* Step 2 */}
+          <div className="flex h-full flex-col justify-between gap-2.5 rounded-xl border border-[var(--accent-ochre)]/45 bg-[var(--bg-amber-tint)]/70 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-ochre)] text-xs font-bold text-white">
+                2
+              </span>
+              <Globe
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-[var(--accent-ochre)]"
+              />
+            </div>
+            <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+              Public Web Only
+            </p>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="flex items-center justify-center text-[var(--accent-teal)]"
+          >
+            <ArrowDown className="h-4 w-4 sm:hidden" />
+            <ArrowRight className="hidden h-4 w-4 sm:block" />
+          </div>
+
+          {/* Step 3 */}
+          <div className="flex h-full flex-col justify-between gap-2.5 rounded-xl border border-[var(--accent-teal)]/50 bg-[var(--safety-green-bg)]/80 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal-dark)] text-xs font-bold text-white">
+                3
+              </span>
+              <span aria-hidden="true" className="inline-flex items-center gap-1.5 text-[var(--accent-teal-dark)]">
+                <Coffee className="h-4 w-4" />
+                <FileText className="h-4 w-4" />
+              </span>
+            </div>
+            <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+              1-Page Morning Brief
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-3 rounded-lg bg-[var(--bg-warm-tint)]/75 px-3.5 py-2 text-center text-xs font-medium text-[var(--ink-secondary)]">
+          Ask IT before connecting work systems
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** 13. Your Morning Desk (/images/morning-desk.webp) */
+export function MorningDeskDiagram() {
+  return (
+    <div role="region" aria-label="Your Morning Desk">
+      <DiagramTitleBar title="Your Morning Desk" />
+      <div className="p-4 sm:p-5">
+        <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+          {/* Tray 1: Clear First */}
+          <div className="rounded-xl border border-[var(--accent-ochre)]/55 border-b-4 border-b-[var(--accent-ochre)] bg-[var(--bg-amber-tint)]/80 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--accent-ochre)] px-2 text-xs font-bold text-white">
+                1st
+              </span>
+              <HelpCircle
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-[var(--accent-ochre)]"
+              />
+            </div>
+            <p className="mt-3 font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-base">
+              Needs My Decision
+            </p>
+            <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
+              Clear first: agent waiting
+            </p>
+          </div>
+
+          {/* Priority Arrow */}
+          <div
+            aria-hidden="true"
+            className="flex items-center justify-center text-[var(--accent-ochre)]"
+          >
+            <ArrowDown className="h-5 w-5 sm:hidden" />
+            <ArrowRight className="hidden h-5 w-5 sm:block" />
+          </div>
+
+          {/* Tray 2: Review Second */}
+          <div className="rounded-xl border border-[var(--accent-teal)]/50 border-b-4 border-b-[var(--accent-teal)] bg-[var(--bg-sage-tint)]/80 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--accent-teal)] px-2 text-xs font-bold text-white">
+                2nd
+              </span>
+              <Search
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-[var(--accent-teal)]"
+              />
+            </div>
+            <p className="mt-3 font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-base">
+              Ready to Review
+            </p>
+            <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
+              Spot-check 3 facts
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-3 rounded-lg bg-[var(--bg-warm-tint)]/75 px-3.5 py-2 text-center text-xs font-medium text-[var(--ink-secondary)]">
+          Nothing leaves without your read
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** 14. Chat Window vs. Folder Agent (/images/chat-vs-agent-tool.webp) */
+export function ChatVsAgentToolDiagram() {
+  return (
+    <div role="region" aria-label="Chat Window vs. Folder Agent">
+      <DiagramTitleBar title="Chat Window vs. Folder Agent" />
+      <div className="p-4 sm:p-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {/* Left Panel: Chat Tool */}
+          <div className="flex flex-col justify-between gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
+              >
+                <MessageSquare className="h-5 w-5" />
+              </span>
+              {/* Text-free copy-in / copy-out arrows micro-SVG */}
+              <svg
+                viewBox="0 0 84 32"
+                className="h-7 w-20 shrink-0 text-[var(--ink-muted)]"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect
+                  x="4"
+                  y="6"
+                  width="14"
+                  height="20"
+                  rx="2.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="M26 12H58M58 12L53 8M58 12L53 16"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M58 20H26M26 20L31 16M26 20L31 24"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity="0.65"
+                />
+                <rect
+                  x="66"
+                  y="6"
+                  width="14"
+                  height="20"
+                  rx="2.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeDasharray="3 2"
+                />
+              </svg>
+            </div>
+            <div>
+              <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-base">
+                Chat Tool
+              </p>
+              <p className="mt-1 text-xs leading-snug text-[var(--ink-secondary)]">
+                You copy files in and out
+              </p>
+            </div>
+          </div>
+
+          {/* Right Panel: Folder Agent */}
+          <div className="flex flex-col justify-between gap-3 rounded-xl border border-[var(--accent-teal)]/50 bg-[var(--bg-sage-tint)]/80 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--bg-surface)] text-[var(--accent-teal)]"
+              >
+                <FolderOpen className="h-5 w-5" />
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-2.5 py-1 text-xs font-semibold text-white">
+                <UserCheck aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>Approve?</span>
+              </span>
+            </div>
+            <div>
+              <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-base">
+                Folder Agent
+              </p>
+              <p className="mt-1 text-xs leading-snug text-[var(--ink-secondary)]">
+                Edits inside one folder; you approve
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** 15. The Permission Dial (/images/permission-dial.webp) */
+export function PermissionDialDiagram() {
+  return (
+    <div role="region" aria-label="The Permission Dial">
+      <DiagramTitleBar title="The Permission Dial" />
+      <div className="p-4 sm:p-5">
+        {/* Clean un-cropped inline SVG 3-notch rotary dial locked on Notch 1 */}
+        <div className="mb-3.5 flex justify-center">
+          <svg
+            viewBox="0 0 260 128"
+            className="h-28 w-full max-w-[260px]"
+            fill="none"
+            aria-hidden="true"
+          >
+            {/* Outer semicircle arc connecting the 3 notches */}
+            <path
+              d="M 83 71 A 50 50 0 0 1 177 71"
+              stroke="var(--border-strong)"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            {/* Active teal segment highlighting Notch 1 */}
+            <path
+              d="M 83 71 A 50 50 0 0 1 97 50"
+              stroke="var(--accent-teal)"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+
+            {/* Tick marks at left (Notch 1), top (Notch 2), right (Notch 3) */}
+            <line
+              x1="83"
+              y1="71"
+              x2="75.5"
+              y2="68.2"
+              stroke="var(--accent-teal)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <line
+              x1="130"
+              y1="38"
+              x2="130"
+              y2="30"
+              stroke="var(--accent-ochre)"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            <line
+              x1="177"
+              y1="71"
+              x2="184.5"
+              y2="68.2"
+              stroke="var(--accent-terracotta)"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+
+            {/* Notch 1 active halo & teal dot */}
+            <circle
+              cx="65"
+              cy="64"
+              r="11"
+              fill="var(--accent-teal)"
+              opacity="0.16"
+            />
+            <circle cx="65" cy="64" r="6" fill="var(--accent-teal)" />
+
+            {/* Notch 2 ochre dot */}
+            <circle cx="130" cy="20" r="5" fill="var(--accent-ochre)" />
+
+            {/* Notch 3 terracotta dot */}
+            <circle cx="195" cy="64" r="5" fill="var(--accent-terracotta)" />
+
+            {/* Rotary dial knob */}
+            <circle
+              cx="130"
+              cy="88"
+              r="32"
+              fill="var(--bg-surface)"
+              stroke="var(--border-strong)"
+              strokeWidth="2.2"
+            />
+            <circle
+              cx="130"
+              cy="88"
+              r="25"
+              stroke="var(--border-subtle)"
+              strokeWidth="1.2"
+            />
+
+            {/* Teal pointer locked cleanly onto Notch 1 */}
+            <line
+              x1="130"
+              y1="88"
+              x2="105.5"
+              y2="79"
+              stroke="var(--accent-teal)"
+              strokeWidth="4.2"
+              strokeLinecap="round"
+            />
+            <circle cx="130" cy="88" r="5.5" fill="var(--accent-teal)" />
+          </svg>
+        </div>
+
+        {/* 3 Notch Cards */}
+        <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <li className="flex flex-col justify-between gap-2 rounded-xl border border-[var(--accent-teal)]/60 bg-[var(--safety-green-bg)]/85 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs font-bold text-white">
+                1
+              </span>
+              <span className="rounded-full bg-[var(--accent-teal)] px-2 py-0.5 text-[11px] font-semibold text-white">
+                Start here
+              </span>
+            </div>
+            <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+              Ask Every Time
+            </p>
+          </li>
+
+          <li className="flex flex-col justify-between gap-2 rounded-xl border border-[var(--accent-ochre)]/45 bg-[var(--bg-amber-tint)]/75 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-ochre)] text-xs font-bold text-white">
+                2
+              </span>
+              <span className="text-xs font-semibold text-[var(--safety-yellow-ink)]">
+                Later
+              </span>
+            </div>
+            <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+              Edit Files, Ask Commands
+            </p>
+          </li>
+
+          <li className="flex flex-col justify-between gap-2 rounded-xl border border-[var(--accent-terracotta)]/50 bg-[var(--safety-red-bg)]/75 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-terracotta)] text-xs font-bold text-white">
+                3
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--safety-red-ink)]">
+                <Ban aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>Never</span>
+              </span>
+            </div>
+            <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+              No Limits
+            </p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+/** 16. Three Tests, No Code Needed (/images/three-tests.webp) */
+export function ThreeTestsDiagram() {
+  const tests = [
+    {
+      num: "1",
+      title: "Known Answer",
+      detail: "Match hand count",
+      Icon: Target,
+      cardClass: "border-[var(--accent-teal)]/45 bg-[var(--bg-sage-tint)]/75",
+      badgeClass: "bg-[var(--accent-teal)] text-white",
+      iconClass: "text-[var(--accent-teal)]",
+    },
+    {
+      num: "2",
+      title: "Awkward Input",
+      detail: "Blank or zero-match",
+      Icon: FilterX,
+      cardClass: "border-[var(--accent-ochre)]/45 bg-[var(--bg-amber-tint)]/75",
+      badgeClass: "bg-[var(--accent-ochre)] text-white",
+      iconClass: "text-[var(--accent-ochre)]",
+    },
+    {
+      num: "3",
+      title: "Fresh Start",
+      detail: "Close and reopen",
+      Icon: RotateCcw,
+      cardClass: "border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/70",
+      badgeClass: "bg-[var(--accent-teal-dark)] text-white",
+      iconClass: "text-[var(--accent-teal-dark)]",
+    },
+  ];
+
+  return (
+    <div role="region" aria-label="Three Tests, No Code Needed">
+      <DiagramTitleBar title="Three Tests, No Code Needed" />
+      <div className="p-4 sm:p-5">
+        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {tests.map((test) => (
+            <li
+              key={test.num}
+              className={`flex flex-col justify-between gap-3 rounded-xl border p-3.5 sm:p-4 ${test.cardClass}`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${test.badgeClass}`}
+                >
+                  {test.num}
+                </span>
+                <test.Icon
+                  aria-hidden="true"
+                  className={`h-5 w-5 shrink-0 ${test.iconClass}`}
+                />
+              </div>
+              <div>
+                <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+                  {test.title}
+                </p>
+                <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
+                  {test.detail}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );

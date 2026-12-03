@@ -4,11 +4,20 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
+  FileCheck,
+  FileEdit,
+  FileText,
+  FolderLock,
   FolderOpen,
   GraduationCap,
   KeyRound,
   MessageCircle,
+  Power,
+  Shield,
   ShieldCheck,
+  ToggleLeft,
+  ToggleRight,
+  UserCheck,
   Users,
   XCircle,
 } from "lucide-react";
@@ -523,6 +532,136 @@ export function StandingTeamMemoryDiagram() {
             </p>
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** 7. Audit Surprise AI in Current Software (/images/lead-embedded-ai-sweep.webp) */
+export function LeadEmbeddedAiDiagram() {
+  return (
+    <div role="region" aria-label="Audit Surprise AI in Current Software">
+      <DiagramTitleBar title="Audit Surprise AI in Current Software" />
+      <div className="p-4 sm:p-5">
+        <div className="grid grid-cols-1 items-center gap-2.5 sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
+          {/* Beat 1 */}
+          <div className="flex h-full flex-col justify-between gap-2.5 rounded-xl border border-[var(--accent-ochre)]/50 bg-[var(--bg-amber-tint)]/80 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-ochre)] text-xs font-bold text-white">
+                1
+              </span>
+              <ToggleRight
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-[var(--accent-ochre)]"
+              />
+            </div>
+            <div>
+              <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+                Routine Update
+              </p>
+              <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
+                New AI button appears
+              </p>
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="flex items-center justify-center text-[var(--accent-teal)]"
+          >
+            <ArrowDown className="h-4 w-4 sm:hidden" />
+            <ArrowRight className="hidden h-4 w-4 sm:block" />
+          </div>
+
+          {/* Beat 2 */}
+          <div className="flex h-full flex-col justify-between gap-2.5 rounded-xl border border-[var(--accent-teal)]/45 bg-[var(--bg-sage-tint)]/80 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs font-bold text-white">
+                2
+              </span>
+              <ToggleLeft
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-[var(--accent-teal)]"
+              />
+            </div>
+            <div>
+              <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+                Flip Default-Off
+              </p>
+              <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
+                Check folder access
+              </p>
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="flex items-center justify-center text-[var(--accent-teal)]"
+          >
+            <ArrowDown className="h-4 w-4 sm:hidden" />
+            <ArrowRight className="hidden h-4 w-4 sm:block" />
+          </div>
+
+          {/* Beat 3 */}
+          <div className="flex h-full flex-col justify-between gap-2.5 rounded-xl border border-[var(--safety-green-ink)]/35 bg-[var(--safety-green-bg)]/85 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--safety-green-ink)] text-xs font-bold text-white">
+                3
+              </span>
+              <FileCheck
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-[var(--safety-green-ink)]"
+              />
+            </div>
+            <div>
+              <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+                Sign First
+              </p>
+              <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
+                No-training + 5 clauses
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** 8. Six Checks Before Sharing Any Bot (/images/guide-six-questions.webp) */
+export function LeadSixChecksDiagram() {
+  const checks = [
+    { num: "1", question: "What can it reach?", Icon: FolderLock },
+    { num: "2", question: "What can it change?", Icon: FileEdit },
+    { num: "3", question: "Where does data go?", Icon: Shield },
+    { num: "4", question: "Official record?", Icon: FileText },
+    { num: "5", question: "Who owns it?", Icon: UserCheck },
+    { num: "6", question: "15-min off-switch?", Icon: Power },
+  ];
+
+  return (
+    <div role="region" aria-label="Six Checks Before Sharing Any Bot">
+      <DiagramTitleBar title="Six Checks Before Sharing Any Bot" />
+      <div className="p-4 sm:p-5">
+        <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {checks.map((check) => (
+            <li
+              key={check.num}
+              className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-3"
+            >
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs font-bold text-white">
+                {check.num}
+              </span>
+              <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-[var(--ink-primary)]">
+                {check.question}
+              </span>
+              <check.Icon
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 text-[var(--accent-teal-dark)]"
+              />
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );
