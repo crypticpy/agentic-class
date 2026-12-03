@@ -1320,7 +1320,7 @@
       },
       "relatedCoursePart": {
         "label": "Go deeper in Advanced Workflows (Chained Checklists)",
-        "href": "/put-ai-to-work?screen=build-first-chain"
+        "href": "/put-ai-to-work?screen=first-chain"
       }
     },
     {
@@ -2058,7 +2058,7 @@
       },
       "relatedCoursePart": {
         "label": "Go deeper in Advanced Workflows (Level 4 Routines)",
-        "href": "/put-ai-to-work?screen=design-your-team"
+        "href": "/put-ai-to-work?screen=design-team"
       }
     },
     {

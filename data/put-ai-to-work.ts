@@ -3,7 +3,7 @@ import { createSection, type SectionRaw } from "@/lib/guidedSection";
 
 /**
  * "Advanced Workflows" (route kept at /put-ai-to-work for bookmark stability):
- * five outcome-based workflow levels after the 3-Part Core Course.
+ * five levels of AI delegation after the 3-Part Core Course.
  */
 export const WORK_ROUTE = "/put-ai-to-work";
 
@@ -11,11 +11,11 @@ export const WORK_SECTION = createSection(raw as unknown as SectionRaw, {
   route: WORK_ROUTE,
   progressPrefix: "work",
   title: "Advanced Workflows",
-  eyebrow: "Build & Automate · Five Outcome-Based Levels",
+  eyebrow: "Build & Automate · Five Levels of AI Delegation",
   unitWord: "Level",
   welcome: {
     heading:
-      "Move beyond single prompts: build repeatable, multi-step workflows",
+      "From 1-to-1 chat to multi-step workflows, agents, orchestrators, and fleets",
     hero: {
       src: "/images/work-hero.webp",
       alt: "An illustrated desk where one folder of papers flows along arrows into a row of finished reports.",
@@ -23,7 +23,7 @@ export const WORK_SECTION = createSection(raw as unknown as SectionRaw, {
     points: [
       {
         lead: "Same everyday AI tools, bigger outcomes.",
-        text: "Levels 1 to 3 work right inside the approved chat tool you already use. In Levels 4 and 5, you design standing weekly routines and multi-model workflows, with a by-hand option whenever an account lacks a feature.",
+        text: "Start with sharper 1-to-1 Chat and Multi-Step Workflows in the tools you already have, then see how Single Agents, Orchestrators with Sub-Agents, and multi-tier Fleets work, with a by-hand option whenever your account lacks a feature.",
       },
       {
         lead: "Fewer rigid steps, on purpose.",
