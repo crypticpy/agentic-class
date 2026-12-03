@@ -514,17 +514,11 @@ export function LeadGovernPlaybook({
             </div>
 
             {pairedTemplateContent && (
-              <details
+              <TemplateOutlinePreview
+                rawMd={pairedTemplateContent}
                 open={printingAll || undefined}
                 className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5"
-              >
-                <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
-                  Preview full template text
-                </summary>
-                <pre className="mt-3 max-h-96 overflow-y-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-canvas)] p-3.5 font-sans text-xs leading-relaxed text-[var(--ink-primary)] print:max-h-none print:overflow-visible">
-                  {pairedTemplateContent}
-                </pre>
-              </details>
+              />
             )}
           </Block>
         )}
@@ -821,9 +815,9 @@ export function LeadGovernPlaybook({
             </p>
             <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
               Live weekly manager habits beat solo reading every time. Copy any
-              guide below straight into Word or Google Docs, preview it inline,
-              or download the complete offline bundle (which includes printable
-              HTML versions of every worksheet).
+              guide below straight into Word or Google Docs, check what&apos;s
+              inside, or download the complete offline bundle (which includes
+              printable HTML versions of every worksheet).
             </p>
           </div>
           <a
@@ -906,14 +900,11 @@ export function LeadGovernPlaybook({
                   </div>
 
                   {rawMd && (
-                    <details className="mt-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
-                      <summary className="cursor-pointer text-[11px] font-semibold text-[var(--accent-teal-dark)]">
-                        Preview guide
-                      </summary>
-                      <pre className="mt-2 max-h-60 overflow-y-auto whitespace-pre-wrap rounded bg-[var(--bg-surface)] p-2.5 font-sans text-xs leading-relaxed text-[var(--ink-primary)] print:max-h-none print:overflow-visible">
-                        {rawMd}
-                      </pre>
-                    </details>
+                    <TemplateOutlinePreview
+                      rawMd={rawMd}
+                      compact
+                      className="mt-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5"
+                    />
                   )}
                 </div>
               </li>
@@ -921,40 +912,84 @@ export function LeadGovernPlaybook({
           })}
         </ul>
 
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 py-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <a
-              href={assetUrl("/templates/pilot-value-tracker.csv")}
-              download="pilot-value-tracker.csv"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-            >
-              <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-              <span>Before/After Value Tracker (.csv)</span>
-            </a>
-            <a
-              href={assetUrl(
-                "/templates/scorm-launch-kit/scorm-launch-wrapper.zip"
-              )}
-              download="scorm-launch-wrapper.zip"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-            >
-              <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
-              <span>LMS SCORM 1.2 Launcher (.zip)</span>
-            </a>
-            <a
-              href={assetUrl("/templates/scorm-launch-kit/README.md")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-1.5 py-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
-            >
-              <span>Setup guide</span>
-              <ExternalLink className="h-3 w-3 shrink-0" />
-            </a>
+        <div className="mt-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <a
+                href={assetUrl("/templates/pilot-value-tracker.csv")}
+                download="pilot-value-tracker.csv"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+              >
+                <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                <span>Before/After Value Tracker (.csv)</span>
+              </a>
+              <a
+                href={assetUrl(
+                  "/templates/scorm-launch-kit/scorm-launch-wrapper.zip"
+                )}
+                download="scorm-launch-wrapper.zip"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+              >
+                <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
+                <span>LMS SCORM 1.2 Launcher (.zip)</span>
+              </a>
+            </div>
+            <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+              Ready for Workday, Cornerstone, Moodle, or Canvas with zero login
+              or database setup.
+            </p>
           </div>
-          <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-            SCORM 1.2 launcher opens this portal out of the box and can be
-            pointed to a custom fork URL in 1 line.
-          </p>
+
+          <details className="mt-2.5 border-t border-[var(--border-subtle)] pt-2.5">
+            <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
+              How to upload the LMS SCORM 1.2 launcher (3 steps)
+            </summary>
+            <ol className="mt-2 space-y-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <li>
+                <strong className="text-[var(--ink-primary)]">
+                  1. Upload the ZIP as SCORM 1.2:
+                </strong>{" "}
+                Upload{" "}
+                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
+                  scorm-launch-wrapper.zip
+                </code>{" "}
+                directly to Workday Learning, Cornerstone, Moodle, or Canvas. It
+                opens this live portal out of the box and records{" "}
+                <strong className="text-[var(--ink-primary)]">Completed</strong>{" "}
+                when learners confirm completion.
+              </li>
+              <li>
+                <strong className="text-[var(--ink-primary)]">
+                  2. Optional custom fork URL:
+                </strong>{" "}
+                If your agency hosts its own copy, pass{" "}
+                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
+                  ?portal=https://your-site.gov/learn
+                </code>{" "}
+                in your LMS launch parameters, or edit the single{" "}
+                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
+                  DEFAULT_PORTAL_URL
+                </code>{" "}
+                line in{" "}
+                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
+                  index.html
+                </code>{" "}
+                inside the ZIP.
+              </li>
+              <li>
+                <strong className="text-[var(--ink-primary)]">
+                  3. Set to open in a new window &amp; test once:
+                </strong>{" "}
+                Choose{" "}
+                <strong className="text-[var(--ink-primary)]">
+                  Open in New Window
+                </strong>{" "}
+                in your LMS settings and run one quick check with a regular
+                learner account to verify status updates from In Progress to
+                Completed.
+              </li>
+            </ol>
+          </details>
         </div>
       </section>
 
@@ -1432,17 +1467,72 @@ function TemplateCard({
         </div>
 
         {rawMd && (
-          <details className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
-            <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
-              Preview template
-            </summary>
-            <pre className="mt-2.5 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-canvas)] p-3 font-sans text-xs leading-relaxed text-[var(--ink-primary)] print:max-h-none print:overflow-visible">
-              {rawMd}
-            </pre>
-          </details>
+          <TemplateOutlinePreview
+            rawMd={rawMd}
+            className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"
+          />
         )}
       </div>
     </li>
+  );
+}
+
+function extractTemplateSections(rawMd: string): string[] {
+  return rawMd
+    .split(/\r?\n/)
+    .filter((line) => /^##\s+/.test(line))
+    .map((line) =>
+      line
+        .replace(/^##\s+/, "")
+        .replace(/[*_`]/g, "")
+        .trim()
+    )
+    .filter(Boolean);
+}
+
+function TemplateOutlinePreview({
+  rawMd,
+  compact = false,
+  open,
+  className = "",
+}: {
+  rawMd: string;
+  compact?: boolean;
+  open?: boolean;
+  className?: string;
+}) {
+  const sections = extractTemplateSections(rawMd);
+  if (sections.length === 0) return null;
+
+  return (
+    <details open={open} className={className}>
+      <summary
+        className={`cursor-pointer font-semibold text-[var(--accent-teal-dark)] ${
+          compact ? "text-[11px]" : "text-xs"
+        }`}
+      >
+        What&apos;s inside ({sections.length} sections)
+      </summary>
+      <ul
+        className={`mt-2 space-y-1.5 border-t border-[var(--border-subtle)] pt-2 text-[var(--ink-secondary)] ${
+          compact ? "text-[11px] leading-snug" : "text-xs leading-relaxed"
+        }`}
+      >
+        {sections.map((heading) => (
+          <li key={heading} className="flex items-start gap-2">
+            <span
+              aria-hidden="true"
+              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-teal)]"
+            />
+            <span>{heading}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[11px] leading-snug text-[var(--ink-muted)]">
+        Use Copy for Word / Docs above to paste formatted tables and checklists,
+        or download the .zip for printable HTML.
+      </p>
+    </details>
   );
 }
 
