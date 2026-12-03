@@ -56,7 +56,7 @@ Check every box honestly. **All 5 must be YES** to qualify as **LOW RISK**. If *
 
 | Quadrant | Coordinates | Action Rule | Typical Examples |
 | --- | --- | --- | --- |
-| **Q1: The Sweet Spot** | **Low Risk / High Value** | **START HERE** (Approve for 30-day department pilot in approved tool + human review) | Plain-Language rewrites of public notices; summarizing public meeting packets with citation checks; first-draft SOPs from non-sensitive manuals; internal FAQ over published handbooks. |
+| **Q1: The Sweet Spot** | **Low Risk / High Value** | **START HERE** (Approve for 30-day department pilot in approved tool + human review) | Plain-language rewrites of public notices; summarizing public meeting packets with citation checks; first-draft SOPs from non-sensitive manuals; internal FAQ over published handbooks. |
 | **Q2: Sandbox Practice** | **Low Risk / Low Value** | **QUICK PRACTICE ONLY** (Good for 15-min workshop exercises; do not fund as a project) | Newsletter title ideas; one-off slide outline; practicing formulas on synthetic spreadsheets. |
 | **Q3: Formal Governance Zone** | **High Risk / High Value** | **IT-LED ONLY** (Submit formal intake to IT BRM, Legal, Security & Procurement) | Permit/grant pre-screening with applicant records; public advice chatbots; restricted case-file search; utility predictive analytics (must stay isolated from live OT/SCADA). |
 | **Q4: Hard Stop** | **High Risk / Low Value** *(or Unacceptable Impact)* | **DO NOT DO** (Document and park immediately) | Automated hiring/discipline scoring; automated benefit/utility cutoffs or fines; pasting PII into free consumer tools; connecting unvetted AI to live OT/SCADA or payments. |

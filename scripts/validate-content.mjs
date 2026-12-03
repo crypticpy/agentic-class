@@ -35,11 +35,19 @@ for (const slug of expectedSkills) {
   }
 
   const fmLines = fmMatch[1].split(/\r?\n/);
-  const nameLine = fmLines.find((l) => l.startsWith("name:"));
-  const descLine = fmLines.find((l) => l.startsWith("description:"));
+  const nameLine = fmLines.find((l) => l.trim().startsWith("name:"));
+  const descLine = fmLines.find((l) => l.trim().startsWith("description:"));
+  const plainTitleLine = fmLines.find((l) => l.trim().startsWith("plain_title:"));
+  const categoryLine = fmLines.find((l) => l.trim().startsWith("category:"));
 
-  const name = nameLine ? nameLine.slice("name:".length).trim() : "";
-  const desc = descLine ? descLine.slice("description:".length).trim() : "";
+  const name = nameLine ? nameLine.trim().slice("name:".length).trim().replace(/^["']|["']$/g, "") : "";
+  const desc = descLine ? descLine.trim().slice("description:".length).trim().replace(/^["']|["']$/g, "") : "";
+  const plainTitle = plainTitleLine
+    ? plainTitleLine.trim().slice("plain_title:".length).trim().replace(/^["']|["']$/g, "")
+    : "";
+  const category = categoryLine
+    ? categoryLine.trim().slice("category:".length).trim().replace(/^["']|["']$/g, "")
+    : "";
 
   if (name !== slug) {
     errors.push(`${slug}: frontmatter name "${name}" does not match folder`);
@@ -52,6 +60,14 @@ for (const slug of expectedSkills) {
   }
   if (!desc.startsWith("Use this skill")) {
     errors.push(`${slug}: description should begin with "Use this skill..."`);
+  }
+  if (!plainTitle) {
+    errors.push(`${slug}: missing frontmatter plain_title`);
+  }
+  if (!["deliverable", "process", "governance", "app-dev"].includes(category)) {
+    errors.push(
+      `${slug}: invalid or missing frontmatter category "${category}" (expected deliverable | process | governance | app-dev)`
+    );
   }
   if (/chatgpt canvas/i.test(raw)) {
     errors.push(`${slug}: references retired feature "ChatGPT Canvas"`);
@@ -990,7 +1006,46 @@ if (fs.existsSync(layoutPath)) {
   }
 }
 
-// 7. Non-blocking freshness warning for data/*.json checkedOn dates older than 180 days
+// 6b. Validate template & SCORM bundles and Spanish handouts
+const leaderZipPath = path.join(root, "public", "templates", "leader-templates-bundle.zip");
+if (!fs.existsSync(leaderZipPath)) {
+  errors.push("Missing public/templates/leader-templates-bundle.zip");
+} else {
+  const zipBuf = fs.readFileSync(leaderZipPath);
+  if (!zipBuf.includes(Buffer.from("espanol/guia-equipo-ia-y-datos.html"))) {
+    errors.push(
+      "public/templates/leader-templates-bundle.zip is missing Spanish handouts under espanol/ (run npm run bundle:templates)"
+    );
+  }
+}
+
+const scormZipPath = path.join(
+  root,
+  "public",
+  "templates",
+  "scorm-launch-kit",
+  "scorm-launch-wrapper.zip"
+);
+const scormIndexPath = path.join(
+  root,
+  "public",
+  "templates",
+  "scorm-launch-kit",
+  "index.html"
+);
+if (!fs.existsSync(scormZipPath)) {
+  errors.push("Missing public/templates/scorm-launch-kit/scorm-launch-wrapper.zip");
+}
+if (fs.existsSync(scormIndexPath)) {
+  const scormHtml = fs.readFileSync(scormIndexPath, "utf8");
+  if (/YOUR-PORTAL-URL\.example\.org/i.test(scormHtml)) {
+    errors.push(
+      "public/templates/scorm-launch-kit/index.html still contains placeholder YOUR-PORTAL-URL.example.org"
+    );
+  }
+}
+
+// 7. Non-blocking freshness warning for data/*.json checkedOn / lastVerified dates older than 180 days
 const STALE_DAYS_THRESHOLD = 180;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const nowDate = new Date();
@@ -1002,7 +1057,12 @@ const todayUtcMs = Date.UTC(
 const dataDir = path.join(root, "data");
 const dataJsonFiles = fs
   .readdirSync(dataDir)
-  .filter((f) => f.endsWith(".json"))
+  .filter(
+    (f) =>
+      f.endsWith(".json") &&
+      !f.endsWith(".example.json") &&
+      !f.endsWith(".local.json")
+  )
   .sort();
 
 const staleDateWarnings = [];
@@ -1014,7 +1074,7 @@ for (const fileName of dataJsonFiles) {
     } else if (node && typeof node === "object") {
       for (const [key, val] of Object.entries(node)) {
         const nextTrail = trail ? `${trail}.${key}` : key;
-        if (key === "checkedOn" && typeof val === "string") {
+        if ((key === "checkedOn" || key === "lastVerified") && typeof val === "string") {
           const m = val.match(/^(\d{4})-(\d{2})-(\d{2})$/);
           if (m) {
             const checkedMs = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));

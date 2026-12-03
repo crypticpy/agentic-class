@@ -1,13 +1,13 @@
 ---
 title: Worked Example: Project Handoff Note (README.md)
-intro: Riley Park's plain-English handoff note (< 250 words) written at the end of Build Bigger Projects so a colleague or IT lead can open, understand, and evaluate the prototype in two minutes.
+intro: Riley Park's plain-language handoff note (< 250 words) written at the end of Build Bigger Projects so a colleague or IT lead can open, understand, and evaluate the prototype in two minutes.
 skill: agent-build-reviewer
 ---
 
 # Cedar Hollow Booking Complaints Report (Practice Prototype)
 
 ## What this is
-A self-contained one-page HTML report summarizing six months of made-up Cedar Hollow facility-booking complaints (`data/booking-complaint-log.csv`) by category and month, with filter buttons and plain-English takeaways.
+A self-contained one-page HTML report summarizing six months of made-up Cedar Hollow facility-booking complaints (`data/booking-complaint-log.csv`) by category and month, with filter buttons and plain-language takeaways.
 
 ## How to open it
 Double-click `report.html` inside this folder. It opens in any web browser and needs no internet connection, login, or server.
@@ -15,7 +15,7 @@ Double-click `report.html` inside this folder. It opens in any web browser and n
 ## What was checked (and how)
 I ran three checks by hand after the final build:
 1. **Known answers:** Verified `47` unique complaints (after removing duplicate row `CMP-130`), `16` for "Could not see availability", and `9` for "Double booking" (merging hyphenated spellings) against our answer key.
-2. **Awkward input:** Clicked every filter button, including a month/category combination with zero rows, and confirmed the page shows a clean "No matching complaints" message instead of a blank screen.
+2. **Awkward input:** Clicked every filter button, including a month/category combination with no matching rows, and confirmed the page shows a clear "No matching complaints" message instead of a blank screen.
 3. **Fresh start:** Closed the browser and agent tool, reopened `report.html` directly from the folder, and confirmed all totals and filters still work.
 
 ## Limits and data safety

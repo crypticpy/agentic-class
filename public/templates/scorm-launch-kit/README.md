@@ -1,29 +1,36 @@
 # SCORM 1.2 LMS Launch Kit (1-Page Admin Guide)
 
-> **What This Kit Does:** Keeps your agency's **Getting Started with AI at Work** portal completely zero-login while still letting staff launch it from your Learning Management System (LMS) and log a standard **Completed** record. No database, SSO integration, or learner PII leaves your LMS.
+> **What This Kit Does:** Keeps **Getting Started with AI at Work** completely zero-login while still letting staff launch it from your Learning Management System (LMS) and log a standard **Completed** record. No database, SSO integration, or learner PII leaves your LMS. Works **out of the box** against the live public portal (`https://agentic-class-coral.vercel.app/learn`) or can be pointed at your own agency fork in one line.
 
 ---
 
-## What Is Inside This Folder
+## What Is Inside This Package
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Lightweight SCORM 1.2 launcher page. Connects to `window.API` / `window.parent.API`, opens your portal in a new tab, and records `cmi.core.lesson_status = "completed"` when the learner confirms completion. |
+| `index.html` | Lightweight SCORM 1.2 launcher page. Connects to `window.API` / `window.parent.API`, opens the portal in a new tab, and records `cmi.core.lesson_status = "completed"` when the learner confirms completion. |
 | `imsmanifest.xml` | Standard minimal SCORM 1.2 manifest referencing `index.html`. |
-| `scorm-launch-wrapper.zip` | Ready-to-upload SCORM 1.2 package containing `imsmanifest.xml` and `index.html` at the ZIP root. |
+| `README.md` | This 1-page setup and LMS upload reference. |
+| `scorm-launch-wrapper.zip` | Ready-to-upload SCORM 1.2 package containing `imsmanifest.xml`, `index.html`, and `README.md` at the ZIP root. |
 
 ---
 
-## Step 1: Point the Launcher to Your Portal URL (2 Minutes)
+## Step 1: Upload Directly or Point to Your Agency Fork (Optional)
 
+### Option A: Use Out of the Box (Zero Edits)
+`scorm-launch-wrapper.zip` is pre-configured to launch `https://agentic-class-coral.vercel.app/learn`. You can upload `scorm-launch-wrapper.zip` directly to your LMS right now with zero broken links.
+
+*Tip:* If your LMS lets you append launch query parameters, `index.html` also accepts `?portal=https://ai-playbook.youragency.gov/learn` (validated to `https://` URLs only) without editing any files.
+
+### Option B: Point `DEFAULT_PORTAL_URL` to a Custom Agency Fork (1 Line)
 1. Open `index.html` in any plain text editor (Notepad, TextEdit, or VS Code).
 2. Find this single line inside `<script>`:
    ```js
-   var PORTAL_URL = "https://YOUR-PORTAL-URL.example.org/learn";
+   var DEFAULT_PORTAL_URL = "https://agentic-class-coral.vercel.app/learn";
    ```
-3. Replace the placeholder URL with your hosted portal address (for example, `https://ai-playbook.youragency.gov/learn` or a specific route such as `/projects` or `/field-guide`).
+3. Replace that URL with your hosted fork address (for example, `https://ai-playbook.youragency.gov/learn` or a specific route such as `/projects` or `/field-guide`).
 4. Save `index.html`.
-5. Re-zip **only** `imsmanifest.xml` and `index.html` directly at the root of `scorm-launch-wrapper.zip` (do not wrap them inside an extra nested subfolder, or most LMS uploaders will report "missing imsmanifest.xml").
+5. Rebuild the ZIP cleanly by running `node scripts/build-template-bundles.mjs` from the repository root, or manually zip **only** `imsmanifest.xml`, `index.html`, and `README.md` directly at the root of `scorm-launch-wrapper.zip` (do not wrap them inside an extra nested subfolder, or most LMS uploaders will report "missing imsmanifest.xml").
 
 ---
 

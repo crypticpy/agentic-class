@@ -11,6 +11,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { ORG_PROFILE } from "@/lib/orgProfile";
+import type { ProgressSummary } from "@/lib/progressSummary";
 import type { LearningProgressState } from "@/lib/useLearningProgress";
 import {
   APP_BUILDER_ROUTE,
@@ -49,6 +50,7 @@ interface SiteFrameProps {
   children: (controls: { openTranslator: (term?: string) => void }) => ReactNode;
   breadcrumbs?: BreadcrumbItem[];
   progressState?: LearningProgressState;
+  progressSummary?: ProgressSummary;
   hydrated?: boolean;
   totalLessons?: number;
   /** Players that render their own progress strip hide the returning-learner bar. */
@@ -65,6 +67,7 @@ export function SiteFrame({
   children,
   breadcrumbs,
   progressState,
+  progressSummary,
   hydrated = false,
   totalLessons = COURSE_LESSON_TOTAL,
   hideProgressBar = false,
@@ -415,8 +418,8 @@ export function SiteFrame({
                 Getting Started with AI at Work
               </p>
               <p className="mt-1">
-                Plain-Language AI portal · Reusable checklists &amp; office
-                workshops · Works at the office or home
+                A free, plain-language playbook · Reusable checklists &amp;
+                office workshops · Works at the office or home
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4">
@@ -477,7 +480,72 @@ export function SiteFrame({
               </button>
             </div>
           </div>
-          <div className="mx-auto mt-6 max-w-6xl border-t border-[var(--border-subtle)]/70 px-4 pt-4 sm:px-6">
+
+          {ORG_PROFILE.enabled && (
+            <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-[var(--border-subtle)]/70 px-4 pt-4 text-[11px] text-[var(--ink-secondary)] sm:px-6 print:hidden">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-primary)]">
+                <Building2
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-teal)]"
+                  aria-hidden="true"
+                />
+                <span>Configured for {ORG_PROFILE.organizationName}</span>
+              </span>
+              {(ORG_PROFILE.itContactUrl || ORG_PROFILE.policyUrl) && (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  {ORG_PROFILE.itContactUrl && (
+                    <a
+                      href={ORG_PROFILE.itContactUrl}
+                      target={
+                        ORG_PROFILE.itContactUrl.startsWith("https://")
+                          ? "_blank"
+                          : undefined
+                      }
+                      rel={
+                        ORG_PROFILE.itContactUrl.startsWith("https://")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
+                    >
+                      <span>{ORG_PROFILE.itContactLabel || "IT Contact"}</span>
+                      {ORG_PROFILE.itContactUrl.startsWith("https://") && (
+                        <ExternalLink
+                          className="h-3 w-3 shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </a>
+                  )}
+                  {ORG_PROFILE.policyUrl && (
+                    <a
+                      href={ORG_PROFILE.policyUrl}
+                      target={
+                        ORG_PROFILE.policyUrl.startsWith("https://")
+                          ? "_blank"
+                          : undefined
+                      }
+                      rel={
+                        ORG_PROFILE.policyUrl.startsWith("https://")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="inline-flex items-center gap-1 font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
+                    >
+                      <span>Internal AI Policy</span>
+                      {ORG_PROFILE.policyUrl.startsWith("https://") && (
+                        <ExternalLink
+                          className="h-3 w-3 shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="mx-auto mt-5 max-w-6xl border-t border-[var(--border-subtle)]/70 px-4 pt-4 sm:px-6">
             <p className="flex items-start gap-2 text-[11px] leading-relaxed text-[var(--ink-muted)] sm:items-center">
               <Globe
                 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-teal)] sm:mt-0"
@@ -490,12 +558,12 @@ export function SiteFrame({
                 Use your browser&apos;s built-in Translate button (Chrome, Edge,
                 or Safari). Core pages and framework diagrams are written in
                 plain language for clean translation, and Spanish 1-page team
-                handouts are available in{" "}
+                handouts are available under{" "}
                 <Link
-                  href="/field-guide"
+                  href="/field-guide?view=spanish"
                   className="font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-2 hover:decoration-[var(--accent-teal)]"
                 >
-                  Lead &amp; Govern
+                  Spanish Handouts (Español)
                 </Link>
                 .
               </span>
@@ -512,6 +580,7 @@ export function SiteFrame({
           <ProgressModal
             open={progressModalOpen}
             onClose={() => setProgressModalOpen(false)}
+            summary={progressSummary}
             onPrintReadinessBrief={handlePrintReadinessBrief}
           />
         )}
@@ -520,18 +589,19 @@ export function SiteFrame({
       {(() => {
         const activePrintSummary = modalPrintSummary ?? printSummary;
         if (!activePrintSummary) return null;
-        const isReadinessBrief = Boolean(modalPrintSummary);
+        const printableBody = activePrintSummary.bodyText
+          .replace(
+            /^Self-Attested AI Readiness & Impact Brief\r?\nGetting Started with AI at Work\r?\n+/,
+            ""
+          )
+          .trim();
         return (
           <div className="print-summary">
             <h1 style={{ fontSize: "18pt", fontWeight: 700 }}>
-              {isReadinessBrief
-                ? "Self-Attested AI Readiness & Impact Brief"
-                : "Getting Started with AI at Work: my progress"}
+              Self-Attested AI Readiness &amp; Impact Brief
             </h1>
             <p style={{ marginTop: "0.25rem", fontSize: "10.5pt" }}>
-              {isReadinessBrief
-                ? `Getting Started with AI at Work · Generated on ${activePrintSummary.generatedOn} · ${activePrintSummary.totalDone} of ${activePrintSummary.totalLessons} Core Course screens completed`
-                : `As of ${activePrintSummary.generatedOn} · ${activePrintSummary.totalDone} of ${activePrintSummary.totalLessons} Core Course screens completed`}
+              {`Getting Started with AI at Work · Generated on ${activePrintSummary.generatedOn} · ${activePrintSummary.totalDone} of ${activePrintSummary.totalLessons} Core Course screens completed`}
             </p>
             <pre
               style={{
@@ -542,7 +612,7 @@ export function SiteFrame({
                 marginTop: "0.85rem",
               }}
             >
-              {activePrintSummary.bodyText}
+              {printableBody}
             </pre>
           </div>
         );

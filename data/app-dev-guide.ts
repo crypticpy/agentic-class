@@ -105,13 +105,13 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     id: "primary-ai",
     stageLabel: "Start Here · Step 1",
     label: "Inside the AI Chat Tool You Already Use",
-    plainTag: "Easiest First Prototype · Zero Installs Needed",
+    plainTag: "Easiest First Prototype · No Installs Needed",
     tools:
       "Gemini Canvas (builds right in the main panel), Claude Artifacts, ChatGPT writing blocks, or Microsoft Copilot Studio if IT provides it",
     bestWhen:
       "You are building your first small prototype and want to focus on the idea, screens, and user flow without learning a developer platform first.",
     pros: [
-      "Zero new builder accounts or software installs. Gemini Canvas builds a clickable app right inside its main panel, Claude Artifacts previews it beside the chat, and ChatGPT writing blocks do the same.",
+      "No new builder accounts or software installs. Gemini Canvas builds a clickable app right inside its main panel, Claude Artifacts previews it beside the chat, and ChatGPT writing blocks do the same.",
       "Fastest way to turn a plain-language plan into something clickable you can test and show your supervisor.",
       "Great starting point before deciding whether you even want to explore multi-file coding tools later.",
     ],
@@ -222,7 +222,7 @@ export const SAFETY_GEAR_ITEMS: SafetyGearItem[] = [
     term: "Git & GitHub",
     plainName: "Save Points & Undo",
     everydayAnalogy:
-      "Think of Track Changes paired with saved drafts. Whenever your app is working cleanly, you record a named snapshot ('Working version 1'). If a later edit breaks a screen, you restore the clean snapshot instead of starting over.",
+      "Think of Track Changes paired with saved drafts. Whenever your app is working the way you want, you record a named snapshot ('Working version 1'). If a later edit breaks a screen, you restore that snapshot instead of starting over.",
     whyItMatters:
       "AI building tools sometimes fix one button while accidentally breaking another. Git gives you a reliable undo, and GitHub keeps an online backup of your files.",
     starterHabit:
@@ -266,7 +266,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       conversationWay:
         "You set the scene first (who signs gear out vs. who reviews late returns), brainstorm 2 simple layouts, approve a 3-screen plan, build one screen at a time with Save Points, and run a quick Polish pass from a front-desk user's chair, repeating anytime you want to sharpen it.",
     },
-    timeEstimate: "45–60 min with an AI coach",
+    timeEstimate: "45-60 min with an AI coach",
     replaces: "Shared Excel sheets where people overwrite rows or forget return dates.",
     practiceFileUrl: "/practice/equipment-checkout-log.csv",
     practiceFileLabel: "Download practice sheet (40 made-up rows)",
@@ -358,7 +358,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         whyThisStepMatters:
           "Taking a Save Point right after something works gives you a quick rewind button before asking AI for bigger edits.",
         whatHappens:
-          "Once the list shows cleanly on screen, save a named snapshot ('Working v1: equipment list') so you can roll back anytime.",
+          "Once the list appears on screen as expected, save a named snapshot ('Working v1: equipment list') so you can roll back anytime.",
         promptExample:
           "Save this working version as a named snapshot called 'Working v1: equipment list'. If you are in a chat tool (Gemini Canvas, Claude Artifacts, or ChatGPT), show me the full code so I can save a dated copy. If you are Lovable or Replit, tell me how to bookmark or checkpoint it. Confirm no passwords or keys are included.",
         safetyNote: "Ask the AI to confirm in plain words that no passwords or keys are in the saved files.",
@@ -389,7 +389,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
     starterPrompt: [
       "Act as my First App Coach. I am not a developer. Let's have a short planning conversation before building anything.",
       "",
-      "The Scene: At Cedar Hollow Parks & Recreation, our shared equipment checkout sheet keeps getting overwritten. I want a calm 3-screen Team Equipment Sign-Out tracker so front-desk staff can sign gear out in 15 seconds.",
+      "The Scene: At Cedar Hollow Parks & Recreation, our shared equipment checkout sheet keeps getting overwritten. I want a simple, uncluttered 3-screen Team Equipment Sign-Out tracker so front-desk staff can sign gear out in 15 seconds.",
       "",
       "Rules:",
       "1. Explain any technical term in plain language the first time you use it (for example: Git = Save Point, GitHub = Cloud Vault, localhost = Private Preview), and never ask me to type a command without saying what it does.",
@@ -412,7 +412,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       conversationWay:
         "You talk through the warm, low-friction vibe you want first, brainstorm categories together, approve a simple 3-card plan, build with Save Points, and run a Polish pass to make sure busy staff understand every button at a glance.",
     },
-    timeEstimate: "35–50 min with an AI coach",
+    timeEstimate: "35-50 min with an AI coach",
     replaces: "Scattered Teams chat suggestions and forgotten email reply-alls.",
     practiceFileUrl: "/practice/lunch-and-learn-event-details.txt",
     practiceFileLabel: "Download practice notes (.txt)",
@@ -511,7 +511,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         step: 4,
         title: "Add 1-Click Upvotes & Pitch Form",
         whyThisStepMatters:
-          "Adding upvoting and the 3-field Pitch form together, then testing a page reload, shows right away whether staff interactions actually work cleanly.",
+          "Adding upvoting and the 3-field Pitch form together, then testing a page reload, shows right away whether staff interactions save and reload properly.",
         whatHappens:
           "Add upvoting, automatic sorting by top votes, and a 3-field Pitch form. Then check that a new card is still there after you reload the page.",
         promptExample:

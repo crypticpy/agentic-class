@@ -2,7 +2,6 @@
 
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import {
   Check,
   ChevronDown,
@@ -12,8 +11,8 @@ import {
   Sparkles,
   Wrench,
 } from "lucide-react";
+import { EditorialFigure } from "./EditorialDiagrams";
 import { ResourceRowMedia } from "./video";
-import { assetUrl } from "@/lib/assetUrl";
 import { PLAYBOOK_STAGES } from "@data/portal-content";
 import type { ResourceItem } from "@/lib/types";
 
@@ -128,25 +127,22 @@ export function PlaybookSection({
         </div>
 
         {/* Warm Editorial Visual Journey Map */}
-        <figure className="mt-7 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 shadow-sm">
-          <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
-            <Image
-              src={assetUrl("/images/playbook-journey.webp")}
-              alt="Warm editorial pathway connecting six illustrated project stages from folder setup and brainstorming to grounded research, AI Council critique, blueprint sign-off, and finished deliverables."
-              fill
-              className="object-cover"
-            />
-          </div>
-          <figcaption className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs text-[var(--ink-muted)]">
-            <span>
-              Select any stage below for steps, feedback loops, and matching
-              YouTube walkthroughs.
+        <EditorialFigure
+          src="/images/playbook-journey.webp"
+          alt="Warm editorial pathway connecting six illustrated project stages from folder setup and brainstorming to grounded research, AI Council critique, blueprint sign-off, and finished deliverables."
+          className="mt-7 shadow-sm"
+          caption={
+            <span className="flex flex-wrap items-center justify-between gap-2 py-0.5 text-xs text-[var(--ink-muted)]">
+              <span>
+                Select any stage below for steps, feedback loops, and matching
+                YouTube walkthroughs.
+              </span>
+              <span className="font-medium text-[var(--accent-teal-dark)]">
+                You stay in charge of every decision and final check
+              </span>
             </span>
-            <span className="font-medium text-[var(--accent-teal-dark)]">
-              You stay in charge of every decision and final check
-            </span>
-          </figcaption>
-        </figure>
+          }
+        />
 
         {/* Stage 0 Pre-Flight Pill + Balanced 6-Stage Grid (Fixes 7-card orphan on mobile) */}
         <div

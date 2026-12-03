@@ -188,13 +188,13 @@ export function AnnotatedPromptXRay({
   const activeHighlight =
     activeIdx !== null ? orderedHighlights[activeIdx] ?? null : null;
 
-  // Reset exploration state if user switches to a different workshop
+  // Reset exploration state only when switching to a different workshop
   useEffect(() => {
     setActiveIdx(null);
     setHoveredIdx(null);
     setVisitedIds([]);
     setLayout(null);
-  }, [annotatedPrompt.starterPrompt]);
+  }, [annotatedPrompt.highlights]);
 
   const computeLayout = useCallback((idx: number): PopoverLayout => {
     const vw = window.innerWidth;
@@ -308,11 +308,11 @@ export function AnnotatedPromptXRay({
     [activeIdx]
   );
 
-  // Measure real popover height right after render so it NEVER clips or overlaps
+  // Measure real popover height right after render (and when sector adaptation shifts prompt text) so it NEVER clips or overlaps
   useLayoutEffect(() => {
     if (activeIdx === null) return;
     setLayout(computeLayout(activeIdx));
-  }, [activeIdx, computeLayout]);
+  }, [activeIdx, annotatedPrompt.starterPrompt, computeLayout]);
 
   // Keep anchored popover locked to the phrase during resize, scroll, or content height change
   useEffect(() => {
@@ -598,7 +598,7 @@ export function AnnotatedPromptXRay({
 
         {/* Annotated Prompt Manuscript Card */}
         <div className="mt-3.5 rounded-xl border border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-terracotta)] bg-[var(--bg-surface)] px-4 py-4 shadow-2xs sm:px-5 sm:py-5">
-          <p className="text-[14.5px] leading-[2.05] text-[var(--ink-primary)] sm:text-[15px]">
+          <p className="whitespace-pre-wrap text-[14.5px] leading-[2.05] text-[var(--ink-primary)] sm:text-[15px]">
             {segments.map((seg, i) => {
               if (seg.type === "text" || !seg.highlight) {
                 return <span key={i}>{seg.text}</span>;
@@ -776,11 +776,20 @@ export function AnnotatedPromptXRay({
 
             <a
               href={matchingSkill.downloadUrl}
-              download="SKILL.md"
+              download={`${matchingSkill.slug}-SKILL.md`}
               className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
             >
               <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
               <span>Download SKILL.md</span>
+            </a>
+
+            <a
+              href={matchingSkill.zipUrl}
+              download={`${matchingSkill.slug}.zip`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+            >
+              <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+              <span>Download .zip (Claude)</span>
             </a>
           </div>
         </div>

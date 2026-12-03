@@ -100,6 +100,30 @@ export function buildProgressSummary({
       const base = progress.recipeStepChecks[`${recipe.id}:base`] ?? [];
       const cowork = progress.recipeStepChecks[`${recipe.id}:cowork`] ?? [];
       const walkthroughTotal = recipe.walkthroughSteps?.length ?? 0;
+      const baseTotal = recipe.startInBaseChat.length;
+      const coworkTotal = recipe.upgradeToCowork.length;
+
+      if (walkthroughTotal > 0 && walkthrough.length >= walkthroughTotal) {
+        return {
+          title: recipe.title,
+          done: walkthrough.length,
+          total: walkthroughTotal,
+        };
+      }
+      if (coworkTotal > 0 && cowork.length >= coworkTotal) {
+        return {
+          title: recipe.title,
+          done: cowork.length,
+          total: coworkTotal,
+        };
+      }
+      if (baseTotal > 0 && base.length >= baseTotal) {
+        return {
+          title: recipe.title,
+          done: base.length,
+          total: baseTotal,
+        };
+      }
       if (walkthrough.length > 0 && walkthroughTotal > 0) {
         return {
           title: recipe.title,
@@ -111,9 +135,7 @@ export function buildProgressSummary({
       return {
         title: recipe.title,
         done: useCowork ? cowork.length : base.length,
-        total: useCowork
-          ? recipe.upgradeToCowork.length
-          : recipe.startInBaseChat.length,
+        total: useCowork ? coworkTotal : baseTotal,
       };
     })
     .filter((row) => row.done > 0);
@@ -221,5 +243,107 @@ export function summaryToText(summary: ProgressSummary): string {
   if (summary.skillsUsed.length > 0) {
     lines.push(`Reusable checklists practiced: ${summary.skillsUsed.join(", ")}`);
   }
+  return lines.join("\n").trim();
+}
+
+const SAFETY_GATE_STEP_KEY = "course-setup-safety";
+
+/**
+ * Produces the 1-Page Self-Attested AI Readiness & Impact Brief shared across
+ * ProgressModal, LearnPageClient, BuildAnAppClient, and SiteFrame print view.
+ */
+export function buildReadinessBriefText(
+  summary: ProgressSummary,
+  state: LearningProgressState,
+  recipesTotal: number
+): string {
+  const safetyGateDone = state.completedAppSteps.includes(SAFETY_GATE_STEP_KEY);
+  const safetyStatus = safetyGateDone
+    ? "Completed (1.1 Setup & Safety checked off)"
+    : "Not yet completed (review 1.1 Setup & Safety before using workplace data)";
+
+  const completedRecipes = summary.recipes.filter(
+    (r) => r.total > 0 && r.done >= r.total
+  );
+  const inProgressRecipes = summary.recipes.filter(
+    (r) => r.done > 0 && r.done < r.total
+  );
+
+  const workDone = WORK_SECTION.countDone(state.completedAppSteps);
+  const appBuilderDone = countAppBuilderDone(
+    state.completedLessonIds,
+    state.completedAppSteps
+  );
+  const bridgeDone = BRIDGE_SECTION.countDone(state.completedAppSteps);
+  const leadDone = LEAD_GOVERN_MODULES.filter((mod) =>
+    state.completedAppSteps.includes(leadProgressKey(mod.id))
+  ).length;
+  const guideDone = GUIDE_ENTRIES.filter((entry) =>
+    state.completedAppSteps.includes(guideProgressKey(entry.id))
+  ).length;
+
+  const lines: string[] = [
+    "Self-Attested AI Readiness & Impact Brief",
+    "Getting Started with AI at Work",
+    "",
+    `Date: ${summary.generatedOn}`,
+    "Attestation: Self-attested from local browser progress. No login or server verification.",
+    "",
+    "DATA SAFETY GATE",
+    `- Core Data Safety Gate (1.1 Setup & Safety): ${safetyStatus}`,
+    "",
+    "PROGRESS SUMMARY",
+    `- Core Course (3 Parts): ${summary.totalDone} of ${summary.totalLessons} screens completed`,
+    `- Practical Workshops (Work Recipes): ${completedRecipes.length} of ${recipesTotal} completed (${inProgressRecipes.length} in progress)`,
+  ];
+
+  if (completedRecipes.length > 0) {
+    lines.push(
+      `  Completed workshops: ${completedRecipes.map((r) => r.title).join(", ")}`
+    );
+  }
+  if (inProgressRecipes.length > 0) {
+    lines.push(
+      `  Workshops in progress: ${inProgressRecipes
+        .map((r) => `${r.title} (${r.done}/${r.total} steps)`)
+        .join(", ")}`
+    );
+  }
+
+  lines.push(
+    `- Reusable Checklists practiced: ${
+      summary.skillsUsed.length > 0
+        ? `${summary.skillsUsed.length} (${summary.skillsUsed.join(", ")})`
+        : "None recorded yet"
+    }`,
+    `- Advanced Workflows: ${workDone} of ${WORK_SECTION.screenTotal} screens completed`,
+    `- Build a Starter App: ${appBuilderDone} of ${APP_BUILDER_SCREEN_TOTAL} screens completed`,
+    `- Folder-Based AI Tools: ${bridgeDone} of ${BRIDGE_SECTION.screenTotal} screens completed`,
+    `- Lead & Govern Playbook: ${leadDone} of ${LEAD_GOVERN_MODULES.length} modules completed`,
+    `- AI Concepts Field Guide: ${guideDone} of ${GUIDE_ENTRIES.length} briefings read`
+  );
+
+  const trimmedWorkflow = state.briefNotes.topWorkflow.trim();
+  const trimmedTime = state.briefNotes.weeklyTimeReclaimed.trim();
+  if (trimmedWorkflow || trimmedTime) {
+    lines.push("", "WORKFLOW & IMPACT REFLECTION");
+    if (trimmedWorkflow) {
+      lines.push(`- Top workflow improved: ${trimmedWorkflow}`);
+    }
+    if (trimmedTime) {
+      lines.push(`- Estimated weekly time reclaimed: ${trimmedTime}`);
+    }
+  }
+
+  const noteEntries = Object.entries(state.lessonNotes).filter(
+    ([, v]) => v.trim().length > 0
+  );
+  if (noteEntries.length > 0) {
+    lines.push("", "PERSONAL NOTES");
+    for (const [id, text] of noteEntries) {
+      lines.push(`- [${id}]: ${text.trim()}`);
+    }
+  }
+
   return lines.join("\n").trim();
 }

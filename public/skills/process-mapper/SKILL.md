@@ -35,7 +35,7 @@ Provide two clean, plain-language step-by-step diagrams (numbered text flow or s
 
 ## Step 3: Front-Door Intake Checklist, Pilot Plan & Self-Check Loop
 Before presenting the final maps, intake checklist, and pilot plan, run an internal self-check pass and fix any gap yourself:
-- Verify stage-by-stage calendar-day averages reconcile cleanly against total turnaround days (zero silent math drift).
+- Verify stage-by-stage calendar-day averages add up to total turnaround days without rounding or math drift.
 - Verify every proposed Future State fix targets a measured wait or rework root cause from Step 1 rather than pitching new software first.
 - Verify projected time savings are explicitly labeled **Estimated Impact** tied directly to observed baseline numbers.
 

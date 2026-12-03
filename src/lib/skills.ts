@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { assetUrl } from "./assetUrl";
-import type { SkillAsset } from "./types";
+import type { SkillAsset, SkillCategory } from "./types";
 
 const SKILL_ORDER = [
   "project-scaffolder",
@@ -69,8 +69,14 @@ export function loadAllSkills(): SkillAsset[] {
     const { frontmatter, body } = parseFrontmatter(rawMarkdown);
     const lineCount = rawMarkdown.split(/\r?\n/).length;
 
-    const category =
-      frontmatter.category === "deliverable" ? "deliverable" : "process";
+    const rawCategory = frontmatter.category;
+    const category: SkillCategory =
+      rawCategory === "deliverable" ||
+      rawCategory === "process" ||
+      rawCategory === "governance" ||
+      rawCategory === "app-dev"
+        ? rawCategory
+        : "process";
 
     const copyPromptText = [
       "Follow the instructions below carefully. Keep your response clear, practical, and in plain language.",
@@ -91,6 +97,7 @@ export function loadAllSkills(): SkillAsset[] {
       author: frontmatter.author || "getting-started-ai-portal",
       version: frontmatter.version || "1.0",
       downloadUrl: assetUrl(`/skills/${slug}/SKILL.md`),
+      zipUrl: assetUrl(`/skills/${slug}/${slug}.zip`),
       copyPromptText,
       bodyMarkdown: body,
       rawMarkdown,

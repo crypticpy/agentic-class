@@ -37,7 +37,7 @@ Once the user replies, produce five concise, ready-to-use sections tailored to t
 2. **9-Field AI Tool & Agent Registry Table:** Pre-populated example rows tailored to their department covering Registry ID & Name, Purpose & Reuse Tags, Lane/Autonomy Tier, Primary + Backup Owner, Data Tier & Source URL, Platform/Model/Connectors, Last Verified & Next Review Dates, Kill-Switch Owner & Sunset Date, and Lifecycle Status.
 3. **30-Day Orphaned Tool Transfer Rule:** A crisp Day 0 to Day 30 offboarding workflow transferring care to the Backup Owner and auto-pausing unclaimed helpers after 30 calendar days.
 4. **15-Minute Quarterly Known-Answer Smoke Test:** A customized 5-to-10-item answer-key template (4 to 6 routine facts, 1 to 2 freshly updated policy facts, and 2 must-refuse/escalate boundary prompts) checked against approved source documents every 90 days or within 5 business days of a vendor model update.
-5. **5-Point Health Check, Green/Yellow/Red/Retire Sign-Off & Annual Spring Cleaning Sweep:** Action triggers for renewing, merging duplicate helpers, or cleanly retiring 90-day idle tools.
+5. **5-Point Health Check, Green/Yellow/Red/Retire Sign-Off & Annual Spring Cleaning Sweep:** Action triggers for renewing, merging duplicate helpers, or retiring 90-day idle tools.
 
 ## Step 3: Verification Reminder
 Close by reminding the user to confirm local open-records retention, HR offboarding notifications, and IT security kill-switch procedures with their internal IT and Legal teams before rolling out the charter.

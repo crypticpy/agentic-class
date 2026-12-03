@@ -23,9 +23,9 @@ If not already provided, ask the user for:
 
 ## Step 2: Produce the Plain-Language App Spec & Self-Check Loop
 Before presenting the final spec and build prompt (or clickable HTML prototype), run an internal self-check pass and fix any gap yourself:
-- Verify the design stays strictly at **3 screens or fewer** with zero unrequested logins, notifications, or complex admin panels.
+- Verify the design stays strictly at **3 screens or fewer** with no unrequested logins, notifications, or complex admin panels.
 - Verify every required field in the Data Table has an explicit type and plain-language validation rule.
-- Verify zero real personal details (names, emails, IDs) or passwords appear anywhere in sample rows or prototype code, and any browser preview clearly notes local-only storage (wrapping browser storage safely so sandboxed previews never break).
+- Verify no real personal details (names, emails, IDs) or passwords appear anywhere in sample rows or prototype code, and any browser preview clearly notes local-only storage (wrapping browser storage safely so sandboxed previews never break).
 
 ### 1. Problem & First Version Boundary
 - **One-Sentence Purpose:** What manual pain point does this replace?
@@ -53,5 +53,5 @@ Always close with these 5 checks:
 - [ ] **No Red Data in External Prototypes:** Never store personal details (names, emails, SSNs, HR records) or passwords in public/external app builders.
 - [ ] **Access Scope Verified:** Confirm exactly who can view, add, edit, or delete rows.
 - [ ] **Test With Sample Data First:** Verify all forms and filters using 5–10 made-up rows before inviting teammates.
-- [ ] **Backup / Export Path:** Confirm records can be exported cleanly to CSV/Excel.
+- [ ] **Backup / Export Path:** Confirm records export without errors to CSV or Excel.
 - [ ] **Owner Assigned:** Name one person responsible for maintaining or retiring the app.

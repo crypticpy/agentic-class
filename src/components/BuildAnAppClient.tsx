@@ -13,7 +13,10 @@ import {
 import { PLAYBOOK_STAGES } from "@data/portal-content";
 import type { PortalData } from "@/lib/portalData";
 import { copyText } from "@/lib/clipboard";
-import { buildProgressSummary, summaryToText } from "@/lib/progressSummary";
+import {
+  buildProgressSummary,
+  buildReadinessBriefText,
+} from "@/lib/progressSummary";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
 import { CoursePlayer } from "./CoursePlayer";
@@ -61,6 +64,11 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
         })),
       }),
     [state, data]
+  );
+
+  const readinessBriefText = useMemo(
+    () => buildReadinessBriefText(summary, state, data.recipes.length),
+    [summary, state, data.recipes.length]
   );
 
   useEffect(() => {
@@ -146,12 +154,30 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
   function handlePrintSummary() {
     const root = document.documentElement;
     root.classList.add("print-summary-mode");
+
+    let cleanedUp = false;
+    let fallbackTimer: number | null = null;
+
     const cleanup = () => {
+      if (cleanedUp) return;
+      cleanedUp = true;
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
       root.classList.remove("print-summary-mode");
       window.removeEventListener("afterprint", cleanup);
     };
-    window.addEventListener("afterprint", cleanup);
-    window.print();
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        window.addEventListener("afterprint", cleanup, { once: true });
+        window.print();
+        if (!cleanedUp) {
+          fallbackTimer = window.setTimeout(cleanup, 2500);
+        }
+      });
+    });
   }
 
   function handleExportProgress() {
@@ -195,6 +221,7 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
         { label: activeScreen.shortLabel },
       ]}
       progressState={state}
+      progressSummary={summary}
       hydrated={hydrated}
       totalLessons={COURSE_LESSON_TOTAL}
       hideProgressBar
@@ -202,7 +229,7 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
         generatedOn: summary.generatedOn,
         totalDone: summary.totalDone,
         totalLessons: summary.totalLessons,
-        bodyText: summaryToText(summary).split("\n").slice(3).join("\n"),
+        bodyText: readinessBriefText,
       }}
     >
       {({ openTranslator }) => (
@@ -227,7 +254,9 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
             state.lastUpdatedAt !== null ||
             state.completedLessonIds.length > 0 ||
             state.completedStages.length > 0 ||
-            state.completedAppSteps.length > 0
+            state.completedAppSteps.length > 0 ||
+            state.briefNotes.topWorkflow.trim().length > 0 ||
+            state.briefNotes.weeklyTimeReclaimed.trim().length > 0
           }
           onSelectScreen={handleSelectScreen}
           onSelectTier={setSelectedTierId}
@@ -238,7 +267,7 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
           onToggleWatched={toggleWatchedResource}
           onNoteChange={setLessonNote}
           onSelfCheckAnswer={setSelfCheckAnswer}
-          onCopySummary={() => copyText(summaryToText(summary))}
+          onCopySummary={() => copyText(readinessBriefText)}
           onPrintSummary={handlePrintSummary}
           onExportProgress={handleExportProgress}
           onImportProgress={handleImportProgress}

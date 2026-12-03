@@ -1,5 +1,5 @@
 ---
-title: "Example: a plain-English spec for an equipment sign-out tracker"
+title: "Example: a plain-language spec for an equipment sign-out tracker"
 intro: "The mini-app-spec skill, run on the practice spreadsheet equipment-checkout-log.csv (40 equipment loans from September and October 2026)."
 skill: mini-app-spec
 ---

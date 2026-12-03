@@ -108,7 +108,7 @@ export function BuzzwordDrawer({
                 Buzzword Translator
               </h2>
               <p className="text-xs text-[var(--ink-muted)]">
-                Plain-Language meanings for modern AI, data &amp; app terms
+                Plain-language meanings for modern AI, data &amp; app terms
               </p>
             </div>
           </div>

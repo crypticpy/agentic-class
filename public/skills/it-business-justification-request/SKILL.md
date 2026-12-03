@@ -37,10 +37,10 @@ Once the user answers, produce two clean sections:
    - **Header & Classification:** Request title, Lane (2 or 3), Autonomy Tier (1, 2, or 3), pilot window, Named Business Sponsor, Champion, and IT BRM.
    - **Bottleneck, Metrics & Human-Impact Statement:** 3-line problem summary, baseline vs. target metric (hours separated from cash), and explicit service-quality framing.
    - **Exact Data Scope & Oversharing Hygiene:** Single audited source, Green/Yellow confirmation (stop and flag if Red data is mentioned), permission cleanup checklist, and note for IT on site-level Restricted Content Discovery (RCD) for sensitive sister sites.
-   - **Least-Privilege Boundaries:** Read-Only or Draft-Only scope, per-user delegated auth (zero shared admin keys), DLP (Data Guardrail) alignment, and vendor no-training contract check.
+   - **Least-Privilege Boundaries:** Read-Only or Draft-Only scope, per-user delegated auth (no shared admin keys), DLP (Data Guardrail) alignment, and vendor no-training contract check.
    - **Auditability, Budget Ceiling & Exit Plan:** Tenant audit logging, fillable license and hard monthly spending ceiling fields (`$___`), fallback plan if denied, 60/90-day graduation criteria, and named Emergency Off-Switch contacts.
    - **Legal & Compliance Reminder:** Note to confirm jurisdiction-specific open-records, disclosure, and statutory obligations with agency legal counsel and IT security.
 2. **IT Security 8-Question Prep Summary:** Provide brief, tailored bullet answers the sponsor can bring to the intake meeting covering data tier, legacy oversharing, read-only vs. write scope, per-user auth, vendor data terms, audit logs, budget ceiling, and off-switch ownership.
 
 ## Step 3: Pre-Meeting Readiness Check
-Close with 3 quick items to verify before sending the page to the IT BRM (audit folder permissions, confirm zero Red files, and check cost-center approval).
+Close with 3 quick items to verify before sending the page to the IT BRM (audit folder permissions, confirm no Red files are included, and check cost-center approval).

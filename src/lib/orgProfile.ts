@@ -1,3 +1,11 @@
+/**
+ * Client-safe organization profile configuration.
+ *
+ * Reads `NEXT_PUBLIC_ORG_*` environment variables, which can be set directly
+ * in `.env.local` / hosting settings or populated automatically at build time
+ * from a gitignored `data/org-profile.local.json` file via `next.config.ts`
+ * (explicit `NEXT_PUBLIC_ORG_*` env vars always take precedence).
+ */
 export interface OrgProfile {
   enabled: boolean;
   organizationName: string;

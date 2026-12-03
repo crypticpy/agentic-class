@@ -6,6 +6,12 @@ import type { AccessTierId, AgentToolId, PlatformId } from "./types";
 const STORAGE_KEY = "agentic-class:progress:v2";
 /** Earlier saves are read once and carried forward; the old entry is left untouched. */
 const LEGACY_STORAGE_KEYS = ["agentic-class:progress:v1"];
+const LEGACY_BRIEF_NOTES_KEY = "ai-at-work-brief-notes-v1";
+
+export interface ReadinessBriefNotes {
+  topWorkflow: string;
+  weeklyTimeReclaimed: string;
+}
 
 export interface LearningProgressState {
   selectedTierId: AccessTierId;
@@ -25,6 +31,8 @@ export interface LearningProgressState {
   lessonNotes: Record<string, string>;
   /** Chosen option index, keyed by `${lessonId}:${questionIndex}`. */
   selfCheckAnswers: Record<string, number>;
+  /** Optional reflection notes included in the 1-Page Readiness & Impact Brief. */
+  briefNotes: ReadinessBriefNotes;
   lastUpdatedAt: string | null;
 }
 
@@ -40,6 +48,10 @@ const DEFAULT_STATE: LearningProgressState = {
   recipeStepChecks: {},
   lessonNotes: {},
   selfCheckAnswers: {},
+  briefNotes: {
+    topWorkflow: "",
+    weeklyTimeReclaimed: "",
+  },
   lastUpdatedAt: null,
 };
 
@@ -52,6 +64,10 @@ export function normalizeProgress(input: unknown): LearningProgressState {
   const parsed = isPlainObject(input)
     ? (input as Partial<LearningProgressState>)
     : {};
+  const rawBriefNotes: Partial<Record<keyof ReadinessBriefNotes, unknown>> =
+    isPlainObject(parsed.briefNotes)
+      ? (parsed.briefNotes as Record<string, unknown>)
+      : {};
   return {
     selectedTierId: parsed.selectedTierId ?? DEFAULT_STATE.selectedTierId,
     platform:
@@ -84,6 +100,16 @@ export function normalizeProgress(input: unknown): LearningProgressState {
     selfCheckAnswers: isPlainObject(parsed.selfCheckAnswers)
       ? parsed.selfCheckAnswers
       : {},
+    briefNotes: {
+      topWorkflow:
+        typeof rawBriefNotes.topWorkflow === "string"
+          ? rawBriefNotes.topWorkflow
+          : "",
+      weeklyTimeReclaimed:
+        typeof rawBriefNotes.weeklyTimeReclaimed === "string"
+          ? rawBriefNotes.weeklyTimeReclaimed
+          : "",
+    },
     lastUpdatedAt: parsed.lastUpdatedAt ?? null,
   };
 }
@@ -105,11 +131,47 @@ export function useLearningProgress() {
           }
         }
       }
-      if (raw) {
-        const restored = normalizeProgress(JSON.parse(raw));
+      let restored = raw ? normalizeProgress(JSON.parse(raw)) : DEFAULT_STATE;
+      let migratedBriefNotes = false;
+      if (
+        restored.briefNotes.topWorkflow === "" &&
+        restored.briefNotes.weeklyTimeReclaimed === ""
+      ) {
+        const legacyBriefRaw = window.localStorage.getItem(
+          LEGACY_BRIEF_NOTES_KEY
+        );
+        if (legacyBriefRaw) {
+          try {
+            const legacyBrief = JSON.parse(legacyBriefRaw) as unknown;
+            if (isPlainObject(legacyBrief)) {
+              const topWorkflow =
+                typeof legacyBrief.topWorkflow === "string"
+                  ? legacyBrief.topWorkflow
+                  : "";
+              const weeklyTimeReclaimed =
+                typeof legacyBrief.weeklyTimeReclaimed === "string"
+                  ? legacyBrief.weeklyTimeReclaimed
+                  : "";
+              if (topWorkflow || weeklyTimeReclaimed) {
+                restored = {
+                  ...restored,
+                  briefNotes: { topWorkflow, weeklyTimeReclaimed },
+                };
+                migratedBriefNotes = true;
+              }
+            }
+          } catch {
+            // Ignore malformed legacy brief notes
+          }
+        }
+      }
+      if (raw || migratedBriefNotes) {
         setState(restored);
-        if (fromLegacy) {
+        if (fromLegacy || migratedBriefNotes) {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+        }
+        if (migratedBriefNotes) {
+          window.localStorage.removeItem(LEGACY_BRIEF_NOTES_KEY);
         }
       }
     } catch {
@@ -281,6 +343,25 @@ export function useLearningProgress() {
     [persist]
   );
 
+  const setBriefNotes = useCallback(
+    (patch: Partial<ReadinessBriefNotes>) => {
+      persist((prev) => ({
+        ...prev,
+        briefNotes: {
+          topWorkflow:
+            typeof patch.topWorkflow === "string"
+              ? patch.topWorkflow
+              : prev.briefNotes.topWorkflow,
+          weeklyTimeReclaimed:
+            typeof patch.weeklyTimeReclaimed === "string"
+              ? patch.weeklyTimeReclaimed
+              : prev.briefNotes.weeklyTimeReclaimed,
+        },
+      }));
+    },
+    [persist]
+  );
+
   /** Replaces everything with a previously saved progress file. Returns false if it isn't one. */
   const replaceProgress = useCallback((input: unknown): boolean => {
     if (!isPlainObject(input) || !Array.isArray(input.completedLessonIds)) {
@@ -290,6 +371,7 @@ export function useLearningProgress() {
     setState(restored);
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+      window.localStorage.removeItem(LEGACY_BRIEF_NOTES_KEY);
     } catch {
       // Ignore storage quota errors
     }
@@ -300,6 +382,7 @@ export function useLearningProgress() {
     setState(DEFAULT_STATE);
     try {
       window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_BRIEF_NOTES_KEY);
       // Clear older saves too, so a reset doesn't get restored on the next visit
       for (const legacyKey of LEGACY_STORAGE_KEYS) {
         window.localStorage.removeItem(legacyKey);
@@ -323,6 +406,7 @@ export function useLearningProgress() {
     toggleRecipeStep,
     setLessonNote,
     setSelfCheckAnswer,
+    setBriefNotes,
     replaceProgress,
     resetProgress,
   };

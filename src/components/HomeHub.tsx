@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -46,7 +47,9 @@ import {
   LEARNING_HUB_PROGRAM_TOTAL,
   LEARNING_HUB_ROUTE,
 } from "@data/learning-hub";
+import { PLAYBOOK_STAGES } from "@data/portal-content";
 import type { PortalData } from "@/lib/portalData";
+import { buildProgressSummary } from "@/lib/progressSummary";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
 import { assetUrl } from "@/lib/assetUrl";
@@ -126,9 +129,33 @@ export function HomeHub({ data }: HomeHubProps) {
           ? { href: BRIDGE_ROUTE, label: "Resume Folder Tools" }
           : { href: WORK_ROUTE, label: "Open Advanced Workflows" };
 
+  const builderSecondaryLink =
+    builderResume.href === APP_BUILDER_ROUTE
+      ? { href: BRIDGE_ROUTE, label: "Folder-Based AI Tools →" }
+      : builderResume.href === BRIDGE_ROUTE
+        ? { href: APP_BUILDER_ROUTE, label: "Build a Starter App →" }
+        : { href: APP_BUILDER_ROUTE, label: "Starter Apps & Folder Tools →" };
+
+  const progressSummary = useMemo(
+    () =>
+      buildProgressSummary({
+        progress: state,
+        paths: data.paths,
+        resources: data.resources,
+        skills: data.skills,
+        recipes: data.recipes,
+        stageTitles: PLAYBOOK_STAGES.map((s) => ({
+          stage: s.stage,
+          title: s.title,
+        })),
+      }),
+    [state, data]
+  );
+
   return (
     <SiteFrame
       progressState={state}
+      progressSummary={progressSummary}
       hydrated={hydrated}
       totalLessons={totalLessons}
     >
@@ -162,10 +189,10 @@ export function HomeHub({ data }: HomeHubProps) {
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                     <Link
-                      href="/projects?recipe=meeting-action-log"
+                      href="/projects?recipe=event-flyer"
                       className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                     >
-                      <span>Only have 15 minutes? Try a Starter Task</span>
+                      <span>Have 15 to 20 minutes? Try a Starter Task</span>
                       <span aria-hidden="true">→</span>
                     </Link>
                   </div>
@@ -196,7 +223,8 @@ export function HomeHub({ data }: HomeHubProps) {
                     </div>
                     <figcaption className="px-3 py-2 text-xs text-[var(--ink-muted)]">
                       No login required. Progress stays private in your browser,
-                      and every practice file uses safe, made-up (Green) data.
+                      and every practice file uses safe, made-up Cedar Hollow
+                      data.
                     </figcaption>
                   </figure>
                 </div>
@@ -258,7 +286,7 @@ export function HomeHub({ data }: HomeHubProps) {
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <Link
-                        href="/learn"
+                        href="/learn?part=2"
                         className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
                       >
                         Jump to Part 2 or 3 →
@@ -337,10 +365,10 @@ export function HomeHub({ data }: HomeHubProps) {
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <Link
-                        href={APP_BUILDER_ROUTE}
+                        href={builderSecondaryLink.href}
                         className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
                       >
-                        Starter Apps &amp; Folder Tools →
+                        {builderSecondaryLink.label}
                       </Link>
                     </div>
                   </article>
@@ -377,11 +405,10 @@ export function HomeHub({ data }: HomeHubProps) {
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <Link
-                        href="/field-guide?view=templates"
+                        href="/field-guide?view=cohort"
                         className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
                       >
-                        {LEAD_GOVERN_TEMPLATE_TOTAL} Leader Templates &amp;
-                        Workshop Kit →
+                        30-Day Cohort Kit &amp; 10 Leader Templates →
                       </Link>
                     </div>
                   </article>

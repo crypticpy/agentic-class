@@ -29,8 +29,27 @@
     <div id="status" role="status" aria-live="polite">Connecting to your LMS...</div>
   </main>
   <script>
-    // LMS ADMIN: Replace this URL with your organization's hosted portal URL (for example, https://ai-playbook.youragency.gov/learn).
-    var PORTAL_URL = "https://YOUR-PORTAL-URL.example.org/learn";
+    // LMS ADMIN: Works out of the box with the live hosted portal below.
+    // For an agency fork, either replace DEFAULT_PORTAL_URL on this single line
+    // (for example, "https://ai-playbook.youragency.gov/learn") or pass ?portal=https://... on the launch URL.
+    var DEFAULT_PORTAL_URL = "https://agentic-class-coral.vercel.app/learn";
+
+    function resolvePortalUrl(fallbackUrl) {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var rawOverride = (params.get("portal") || "").trim();
+        if (!rawOverride) return fallbackUrl;
+        var parsed = new URL(rawOverride);
+        if (parsed.protocol === "https:") {
+          return parsed.toString();
+        }
+      } catch (e) {
+        // Ignore malformed URLs and fall back to DEFAULT_PORTAL_URL.
+      }
+      return fallbackUrl;
+    }
+
+    var PORTAL_URL = resolvePortalUrl(DEFAULT_PORTAL_URL);
 
     var api = null, initialized = false, finished = false;
     function findAPI(win) {

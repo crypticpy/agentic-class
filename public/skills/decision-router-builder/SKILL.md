@@ -30,7 +30,7 @@ Inspect the pasted routing policy and output:
 Before presenting the finished HTML helper and test script, run an internal self-check pass and fix any gap yourself:
 - Trace every rule branch in the page logic line-by-line against the approved Step 1 Truth Table (checking exact `<` vs. `<=` cutoff boundaries).
 - Verify stacked add-on rules (such as an extra attachment or form required across tiers) trigger on every applicable tier rather than only one branch.
-- Verify non-urgent or after-hours requests follow the exact routine vs. urgent routing rules in the Truth Table, and confirm the Start Over button resets all selections cleanly.
+- Verify non-urgent or after-hours requests follow the exact routine vs. urgent routing rules in the Truth Table, and confirm the Start Over button clears all selections.
 
 Generate one clean, self-contained HTML file featuring:
 - Step-by-step 3-question clickable cards (Category -> Detail/Amount -> Special Trigger like New Vendor or Urgency)

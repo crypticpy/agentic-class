@@ -39,7 +39,7 @@ Draft a concise 5-slide outline (one clear takeaway per slide):
 
 ## Step 3: Single-File Interactive HTML Results Webpage & Self-Check Loop
 Before presenting the final 5-slide outline and interactive HTML page, run an internal self-check pass and fix any gap yourself:
-- Verify zero subgroups with `n < 5` appear in any slide bullet, HTML filter button, hidden filter list inside the webpage, or attributed quote (and confirm no lone small group can be back-calculated from visible totals).
+- Verify no subgroups with `n < 5` appear in any slide bullet, HTML filter button, hidden filter list inside the webpage, or attributed quote (and confirm no lone small group can be back-calculated from visible totals).
 - Verify every headline metric and chart carries its exact valid sample size (`n`) and displays both median and mean when numeric outliers exist.
 - Verify open-ended theme counts state their exact unique denominator clearly (noting that multi-label percentages need not sum to 100%) and include a visible **Data Notes & Privacy** footer.
 

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { ORG_PROFILE } from "@/lib/orgProfile";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import {
   AlertCircle,
   ArrowRight,
+  Building2,
   Check,
   CheckCircle2,
   ExternalLink,
@@ -95,9 +97,10 @@ export function AccessSelfCheck({
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
             Choose whichever setup matches your work or personal account today.
             These are <strong>not skill levels or tracks to skip</strong>.
-            Everyone starts right here and moves through Parts 1, 2, 3, and 4 in
-            order. Picking your setup simply tunes whether Starter Skills
-            highlight <strong>Copy as Prompt</strong> or{" "}
+            Everyone starts right here and moves through Parts 1, 2, and 3 in
+            order, with an optional Starter App lab waiting when you finish.
+            Picking your setup simply tunes whether Starter Skills highlight{" "}
+            <strong>Copy as Prompt</strong> or{" "}
             <strong>Download SKILL.md</strong> first.
           </p>
         </div>
@@ -292,6 +295,88 @@ export function AccessSelfCheck({
               When in doubt, scrub names and IDs before pasting
             </span>
           </div>
+
+          {ORG_PROFILE.enabled && (
+            <div className="mb-4 rounded-2xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)] p-4 sm:p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="space-y-1.5">
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                    <Building2
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>Approved at {ORG_PROFILE.organizationName}</span>
+                  </p>
+                  {ORG_PROFILE.approvedTools.length > 0 && (
+                    <p className="text-sm text-[var(--ink-primary)]">
+                      <strong className="font-semibold">
+                        Approved work AI tools:
+                      </strong>{" "}
+                      {ORG_PROFILE.approvedTools.join(", ")}
+                    </p>
+                  )}
+                  {ORG_PROFILE.note && (
+                    <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      {ORG_PROFILE.note}
+                    </p>
+                  )}
+                </div>
+
+                {(ORG_PROFILE.policyUrl || ORG_PROFILE.itContactUrl) && (
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                    {ORG_PROFILE.policyUrl && (
+                      <a
+                        href={ORG_PROFILE.policyUrl}
+                        target={
+                          ORG_PROFILE.policyUrl.startsWith("https://")
+                            ? "_blank"
+                            : undefined
+                        }
+                        rel={
+                          ORG_PROFILE.policyUrl.startsWith("https://")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
+                      >
+                        <span>Internal AI Policy</span>
+                        {ORG_PROFILE.policyUrl.startsWith("https://") && (
+                          <ExternalLink
+                            className="h-3 w-3 shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </a>
+                    )}
+                    {ORG_PROFILE.itContactUrl && (
+                      <a
+                        href={ORG_PROFILE.itContactUrl}
+                        target={
+                          ORG_PROFILE.itContactUrl.startsWith("https://")
+                            ? "_blank"
+                            : undefined
+                        }
+                        rel={
+                          ORG_PROFILE.itContactUrl.startsWith("https://")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
+                      >
+                        <span>{ORG_PROFILE.itContactLabel || "IT Contact"}</span>
+                        {ORG_PROFILE.itContactUrl.startsWith("https://") && (
+                          <ExternalLink
+                            className="h-3 w-3 shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           <div className="grid gap-4 md:grid-cols-3">
             {SAFETY_ZONES.map((zone) => {

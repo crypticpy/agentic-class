@@ -45,6 +45,7 @@ import type {
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import { AccessSelfCheck } from "./AccessSelfCheck";
 import { BuildingBlocksSection } from "./BuildingBlocksSection";
+import { EditorialFigure } from "./EditorialDiagrams";
 import { NotebookVsProject } from "./Explainers";
 import { PlaybookSection } from "./PlaybookSection";
 import { ProgressWidget } from "./library/ProgressWidget";
@@ -755,6 +756,14 @@ export function CoursePlayer({
                 ? "Save or print your progress summary, apply what you learned in a guided Work Recipe, or explore Folder-Based AI Tools on a personal computer."
                 : "Apply these habits right away on a real desk deliverable in Work Recipes, grow into Advanced Workflows, prototype a Starter App, or explore Lead & Govern."}
             </p>
+            {!isAppBuilder && (
+              <EditorialFigure
+                src="/images/four-stage-journey.webp"
+                alt="Warm editorial roadmap showing all four stages of the learning journey: Stage 1 Learn AI Basics Safely (Core Course), Stage 2 Put AI to Work and Build a Starter App, Stage 3 Folder-Based AI Tools, and Stage 4 Lead and Govern AI."
+                className="mt-5 bg-[var(--bg-surface)] shadow-xs"
+                caption="Your 4-stage roadmap from everyday chat habits to multi-step workflows, folder-based agents, and team governance."
+              />
+            )}
             <div className="mt-4 flex flex-wrap gap-2.5">
               <Link
                 href="/projects"

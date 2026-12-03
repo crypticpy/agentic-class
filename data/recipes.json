@@ -49,9 +49,9 @@
         "1-Page App Spec",
         "Clickable 3-Screen Prototype"
       ],
-      "dataHabitBadge": "Scrubbed 5–10 row sample + reload check",
+      "dataHabitBadge": "Scrubbed 5-10 row sample + reload check",
       "safetyLevel": "green",
-      "timeEstimate": "30–60 min",
+      "timeEstimate": "30-60 min",
       "bestFor": "Equipment sign-outs, shift requests, intake logs, or event RSVPs.",
       "story": {
         "scenario": "At Cedar Hollow Parks & Recreation, the shared equipment checkout spreadsheet keeps getting overwritten every week. Before opening any app tool, you set the scene with a short sample, brainstorm and lock a 3-screen plan, build a clickable prototype in your primary AI chat tool, and run a quick Polish and Safety check.",
@@ -64,7 +64,7 @@
         "ai-council-validator"
       ],
       "startInBaseChat": [
-        "Export a clean, scrubbed sample (5–10 made-up rows) of your spreadsheet.",
+        "Export a clean, scrubbed sample (5 to 10 made-up rows) of your spreadsheet.",
         "Paste the Mini-App Spec prompt to define screens, fields, roles, and what to leave out before building.",
         "Build your first clickable prototype right inside Claude (Artifacts), ChatGPT, or Gemini Canvas, then explore Replit or Lovable on your own later if you want to practice hosting a live link."
       ],
@@ -92,7 +92,7 @@
               "why": "Scrubbing real details first turns your file into safe sample data you can practice with anywhere without risking privacy."
             }
           ],
-          "whatYouShouldSee": "A tiny, safe table with clear column names (like Item, Borrowed By, Due Back, Date Returned) and zero private work data.",
+          "whatYouShouldSee": "A tiny, safe table with clear column names (like Item, Borrowed By, Due Back, Date Returned) and no private work data.",
           "showPracticeFiles": true,
           "quickTip": "If you don't have a spreadsheet handy, just download the practice CSV below and use the first 8 rows."
         },
@@ -107,7 +107,7 @@
             },
             {
               "action": "Open Microsoft Copilot Chat, ChatGPT, Claude, or Gemini and paste the prompt.",
-              "why": "Writing the plan in a normal chat keeps things calm and fast before any code gets written."
+              "why": "Writing the plan in a normal chat keeps things focused and fast before any code gets written."
             },
             {
               "action": "At the bottom where it says '[Paste your notes...]', paste your 5 to 10 sample rows and add one sentence about who enters data vs. who reviews it.",
@@ -224,7 +224,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how five short rules turn a vague 'build me an app' request into a safe 3-screen prototype.",
-        "starterPrompt": "Act as a practical internal-tools advisor helping me turn this messy shared tracking spreadsheet into a clean 1-page App Spec and clickable 3-screen prototype using made-up sample data only. First, inspect my sample columns and ask me 3 quick scoping questions about who enters items, who updates status, and where the final tool will live (such as Microsoft Lists, Power Apps, or a chat preview). Next, propose a plain-language executable plan locking our Version 1 boundary (3 core actions In Scope, everything else Out of Scope), clean data-table fields with validation rules, and max 3 screens (List View, Add/Edit Form, and Action View), and STOP for my approval. Once I say Approved, deliver the 1-page spec, a paste-ready build prompt (or single-file HTML prototype with sample rows only, zero logins, and clear local-only storage notice), and a 5-item Security and Privacy checklist. Before showing me the final output, self-check that zero extra screens or logins crept in, every required field has a clear validation rule, and zero real personal details (names, emails, IDs) or passwords appear anywhere.",
+        "starterPrompt": "Act as a practical internal-tools advisor helping me turn this messy shared tracking spreadsheet into a clean 1-page App Spec and clickable 3-screen prototype using made-up sample data only. First, inspect my sample columns and ask me 3 quick scoping questions about who enters items, who updates status, and where the final tool will live (such as Microsoft Lists, Power Apps, or a chat preview). Next, propose a plain-language executable plan locking our Version 1 boundary (3 core actions In Scope, everything else Out of Scope), clean data-table fields with validation rules, and max 3 screens (List View, Add/Edit Form, and Action View), and STOP for my approval. Once I say Approved, deliver the 1-page spec, a paste-ready build prompt (or single-file HTML prototype with sample rows only, no logins, and clear local-only storage notice), and a 5-item Security and Privacy checklist. Before showing me the final output, self-check that no extra screens or logins crept in, every required field has a clear validation rule, and no real personal details (names, emails, IDs) or passwords appear anywhere.",
         "highlights": [
           {
             "id": "internal-tools-advisor",
@@ -256,7 +256,7 @@
           {
             "id": "spec-prototype-safety",
             "label": "Chain spec + prototype + safety gate",
-            "exactText": "Once I say Approved, deliver the 1-page spec, a paste-ready build prompt (or single-file HTML prototype with sample rows only, zero logins, and clear local-only storage notice), and a 5-item Security and Privacy checklist.",
+            "exactText": "Once I say Approved, deliver the 1-page spec, a paste-ready build prompt (or single-file HTML prototype with sample rows only, no logins, and clear local-only storage notice), and a 5-item Security and Privacy checklist.",
             "tone": "ochre",
             "whyItIsHere": "Gives you both a clickable visual demo to show leadership/IT and the exact data-table spec IT needs to build the real production version safely.",
             "ifYouSkipIt": "You show leadership a mystery prototype with no clear field list, export plan, or data-privacy guardrails.",
@@ -265,7 +265,7 @@
           {
             "id": "app-self-check-loop",
             "label": "Automated scope & safety self-check",
-            "exactText": "Before showing me the final output, self-check that zero extra screens or logins crept in, every required field has a clear validation rule, and zero real personal details (names, emails, IDs) or passwords appear anywhere.",
+            "exactText": "Before showing me the final output, self-check that no extra screens or logins crept in, every required field has a clear validation rule, and no real personal details (names, emails, IDs) or passwords appear anywhere.",
             "tone": "teal",
             "whyItIsHere": "Has AI audit its own spec and prototype for scope creep, missing field validation, and accidental sensitive data before presenting.",
             "ifYouSkipIt": "A stray login screen or unvalidated free-text status box sneaks straight into the prototype.",
@@ -301,18 +301,18 @@
       "category": "data-budgets",
       "icon": "bar-chart",
       "title": "Working Dashboard",
-      "tagline": "Move from raw CSV exports to 3–5 decision-ready KPIs with verified formulas.",
+      "tagline": "Move from raw CSV exports to 3 to 5 decision-ready KPIs with verified formulas.",
       "deliverables": [
         "Excel Scorecard",
-        "3–5 Verified KPIs",
+        "3-5 Verified KPIs",
         "Executive Summary"
       ],
       "dataHabitBadge": "Raw vs. Clean tab + hand-verified =SUM()",
       "safetyLevel": "yellow",
-      "timeEstimate": "25–45 min",
+      "timeEstimate": "25-45 min",
       "bestFor": "Monthly team metrics, budget vs. actuals, ticket queues, or program outcomes.",
       "story": {
-        "scenario": "Your director at Cedar Hollow needs a 5-minute attendance and revenue snapshot for Monday's leadership meeting, not a 15-chart wall. You clean up the export first, talk through who is in the room so AI picks 3–5 focused KPIs with exact Excel formulas, verify one grand total by hand, and polish the executive takeaway.",
+        "scenario": "Your director at Cedar Hollow needs a 5-minute attendance and revenue snapshot for Monday's leadership meeting, not a 15-chart wall. You clean up the export first, talk through who is in the room so AI picks 3 to 5 focused KPIs with exact Excel formulas, verify one grand total by hand, and polish the executive takeaway.",
         "whyThisBeatsPlainChat": "Pasting a raw CSV into plain chat and asking for a dashboard often double-counts rows or skips text-formatted numbers. Setting up a clean table and asking for verifiable Excel formulas keeps every figure trustworthy.",
         "whyPolishMatters": "Running a Polish pass with Strategy Critic lets you read your own dashboard summary through your director's eyes, putting the main decision in the first paragraph and flagging any numbers that need context. You can repeat this pass before any big meeting."
       },
@@ -324,7 +324,7 @@
       ],
       "startInBaseChat": [
         "Paste column headers and 5 anonymized sample rows into Base Copilot or ChatGPT.",
-        "Run the Dashboard KPI Builder prompt to select 3–5 core metrics, exact Excel formulas, and chart recommendations.",
+        "Run the Dashboard KPI Builder prompt to select 3 to 5 core metrics, exact Excel formulas, and chart recommendations.",
         "Build the charts in Excel or Power BI and verify totals against your source sheet before writing the summary."
       ],
       "upgradeToCowork": [
@@ -572,7 +572,7 @@
       ],
       "dataHabitBadge": "Source-locked PDF citations + gap flags",
       "safetyLevel": "yellow",
-      "timeEstimate": "20–40 min",
+      "timeEstimate": "20-40 min",
       "bestFor": "New-hire onboarding, software rollouts, policy refreshers, and team SOPs.",
       "story": {
         "scenario": "New front-desk staff at Cedar Hollow need a clear 1-page job aid and realistic practice quiz based on the official Facility Booking Policy, without misquoting a single refund or safety rule. You ground AI in the exact PDF first, build the handout and scenarios, and polish for scannability.",
@@ -650,7 +650,7 @@
           "howToDoIt": [
             {
               "action": "Open the worked Quick-Reference Card example below and compare formatting and citation style.",
-              "why": "Comparing side by side shows immediately whether your card fits cleanly on one scannable page."
+              "why": "Comparing side by side shows immediately whether your card fits comfortably on one scannable page."
             },
             {
               "action": "Click 3 to 5 citation markers in your notebook to verify they point to the right paragraphs in the policy.",
@@ -674,7 +674,7 @@
           "howToDoIt": [
             {
               "action": "Check every line marked [Needs Subject-Matter Owner Clarification] and send those specific questions to the policy owner.",
-              "why": "Asking 2–3 targeted questions gets a much faster sign-off than emailing a whole policy draft."
+              "why": "Asking 2 to 3 targeted questions gets a much faster sign-off than emailing a whole policy draft."
             },
             {
               "action": "Confirm no procedural steps were invented outside the official source document.",
@@ -830,7 +830,7 @@
       ],
       "dataHabitBadge": "Calendar date check + phone QR scan",
       "safetyLevel": "green",
-      "timeEstimate": "15–30 min",
+      "timeEstimate": "15-30 min",
       "bestFor": "Town halls, workshops, lunch-and-learns, community drives, and internal announcements.",
       "story": {
         "scenario": "A colleague at Cedar Hollow emailed a messy paragraph of notes for an upcoming staff Lunch & Learn and needs a clean 8.5×11 flyer by tomorrow. Instead of opening a design tool cold, you verify the 5 fast facts, brainstorm 3 headline angles with AI, build the layout, and polish for a 5-second hallway glance.",
@@ -909,7 +909,7 @@
               "why": "Seeing how few words belong on a flyer prevents cramming full email paragraphs onto a poster."
             },
             {
-              "action": "Paste your layout brief into Canva (on a personal device), Microsoft Designer, or Copilot Create and pick the cleanest template. ChatGPT and Gemini can also draw flyer art; Claude lays out text cleanly but does not draw photos.",
+              "action": "Paste your layout brief into Canva (on a personal device), Microsoft Designer, or Copilot Create and pick the cleanest template. ChatGPT and Gemini can also draw flyer art; Claude lays out text well but does not draw photos.",
               "why": "Starting from a clean template with pre-written wording makes layout quick and consistent."
             },
             {
@@ -937,7 +937,7 @@
               "why": "Image generators draw letters like shapes and often scramble a digit or weekday."
             },
             {
-              "action": "Check contrast (dark text on a light background prints cleanly even in black and white) and include the alt-text if sending by email.",
+              "action": "Check contrast (dark text on a light background stays crisp even on a black-and-white printer) and include the alt-text if sending by email.",
               "why": "High contrast and alt-text make your flyer accessible to all staff and readable on office printers."
             }
           ],
@@ -969,7 +969,7 @@
         {
           "problem": "The text is hard to read: light letters on a busy photo, or tiny print for the key details.",
           "likelyCause": "AI layouts favor eye-catching visuals over contrast and readable text sizes.",
-          "fix": "Put the text on a solid panel with dark-on-light contrast, keep body text at least 12–14 pt for a letter-size print, and run the Design & Story Critic before printing."
+          "fix": "Put the text on a solid panel with dark-on-light contrast, keep body text at least 12 to 14 pt for a letter-size print, and run the Design & Story Critic before printing."
         }
       ],
       "practiceFileIds": [
@@ -1081,7 +1081,7 @@
       ],
       "dataHabitBadge": "Small-group privacy (n < 5) + median vs. mean",
       "safetyLevel": "yellow",
-      "timeEstimate": "35–50 min",
+      "timeEstimate": "35-50 min",
       "bestFor": "Employee engagement surveys, commute polls, customer feedback, or training evaluations.",
       "story": {
         "scenario": "You just closed a 34-row staff commute and hybrid-schedule survey and need to brief leadership on Monday and share a friendly summary page with the team. Before making any charts, you check for duplicates, suppress a tiny 3-person department for privacy, spot an extreme commute outlier, and audit the open-ended themes.",
@@ -1260,7 +1260,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how one prompt audits survey privacy rules first, then builds both a 5-slide outline and a clickable webpage.",
-        "starterPrompt": "Act as a careful survey research and visual storytelling advisor helping me turn raw survey responses into both a 5-slide leadership outline and a shareable single-file HTML results page. First, audit the file for duplicate IDs, blanks, extreme numeric outliers, and tiny subgroups under 5 people (rolling up any lone small group with a related larger group so nobody can subtract totals to back-calculate individuals), and ask me 2 quick questions about what leadership decisions this survey informs. Next, propose a plain-language executable plan covering the clean metrics (showing both median and mean plus exact sample size n), the 5-slide story arc, and the interactive webpage filters, and STOP for my approval. Once I say Approved, build the 5-slide outline and the single-file HTML explainer page with clickable theme tabs and a Data Notes and Privacy footer. Before showing me the final output, self-check that zero subgroups under 5 appear anywhere, every chart carries its exact n label, and open-ended theme counts state their exact unique denominator clearly without forcing multi-label themes to sum to 100%.",
+        "starterPrompt": "Act as a careful survey research and visual storytelling advisor helping me turn raw survey responses into both a 5-slide leadership outline and a shareable single-file HTML results page. First, audit the file for duplicate IDs, blanks, extreme numeric outliers, and tiny subgroups under 5 people (rolling up any lone small group with a related larger group so nobody can subtract totals to back-calculate individuals), and ask me 2 quick questions about what leadership decisions this survey informs. Next, propose a plain-language executable plan covering the clean metrics (showing both median and mean plus exact sample size n), the 5-slide story arc, and the interactive webpage filters, and STOP for my approval. Once I say Approved, build the 5-slide outline and the single-file HTML explainer page with clickable theme tabs and a Data Notes and Privacy footer. Before showing me the final output, self-check that no subgroups under 5 appear anywhere, every chart carries its exact n label, and open-ended theme counts state their exact unique denominator clearly without forcing multi-label themes to sum to 100%.",
         "highlights": [
           {
             "id": "survey-story-role",
@@ -1301,7 +1301,7 @@
           {
             "id": "privacy-self-check-loop",
             "label": "Automated privacy & math self-check",
-            "exactText": "Before showing me the final output, self-check that zero subgroups under 5 appear anywhere, every chart carries its exact n label, and open-ended theme counts state their exact unique denominator clearly without forcing multi-label themes to sum to 100%.",
+            "exactText": "Before showing me the final output, self-check that no subgroups under 5 appear anywhere, every chart carries its exact n label, and open-ended theme counts state their exact unique denominator clearly without forcing multi-label themes to sum to 100%.",
             "tone": "teal",
             "whyItIsHere": "Makes AI verify privacy compliance and sample-size consistency across every slide and HTML filter before presenting, while respecting that one comment can mention multiple themes.",
             "ifYouSkipIt": "A hidden subgroup leaks into a hidden filter menu inside the webpage, or AI force-fits open-ended comments into fake 100% buckets.",
@@ -1337,7 +1337,7 @@
       ],
       "dataHabitBadge": "Separate fixed actuals vs. editable assumptions",
       "safetyLevel": "yellow",
-      "timeEstimate": "30–45 min",
+      "timeEstimate": "30-45 min",
       "bestFor": "Annual department budgets, grant planning, program renewals, or mid-year re-forecasts.",
       "story": {
         "scenario": "Finance asked for your next-year operating budget proposal by Friday, including a Lean option, a Current Service option, and a modest Growth option. Last year's export includes a $14,500 one-time furniture purchase, a vendor renewal still marked TBD, and one dollar cell stored as text (\"4,200 USD\").",
@@ -1411,7 +1411,7 @@
           "howToDoIt": [
             {
               "action": "Compare your baseline and scenario table against the Budget Answer Key and Worked Example below.",
-              "why": "Checking against known totals proves whether text-formatted cells and one-time lines were handled cleanly."
+              "why": "Checking against known totals proves whether text-formatted cells and one-time lines were handled accurately."
             },
             {
               "action": "In Excel, fix cell D13 from '4,200 USD' to plain 4200, then enter: =SUMIFS(D2:D17, F2:F17, \"Recurring\") for FY26 recurring ($102,500), =SUMIFS(E2:E17, F2:F17, \"Recurring\") for known changes ($2,560), =COUNTIF(E2:E17, \"TBD\") to flag open quotes (1), and =(B20 - $B$19) / $B$19 for variance %.",
@@ -1587,7 +1587,7 @@
       ],
       "dataHabitBadge": "Verified facts vs. estimates + [Not Stated] flags",
       "safetyLevel": "yellow",
-      "timeEstimate": "30–45 min",
+      "timeEstimate": "30-45 min",
       "bestFor": "Equipment replacements, new software requests, staffing proposals, or vendor decisions.",
       "story": {
         "scenario": "Your 8-year-old front-desk multifunction printer broke down 11 times in 9 months, racking up $6,840 in repairs. You have 10 minutes at Thursday's capital review meeting to recommend buying vs. leasing vs. doing nothing, using messy notes and two incomplete vendor quotes.",
@@ -1682,7 +1682,7 @@
           "howToDoIt": [
             {
               "action": "Use the AI Council Validator button below (or copy the quick stress-test prompt) on your 2-page memo to surface the 3 toughest questions Finance will ask.",
-              "why": "Practicing tough questions ahead of time lets you bring calm, concrete answers into the room."
+              "why": "Practicing tough questions ahead of time lets you bring steady, concrete answers into the room."
             },
             {
               "action": "Email the flagged [Not Stated] questions (return shipping, buyout price, Year 4-5 renewal rate, training fees) to the vendors before final sign-off.",
@@ -1833,7 +1833,7 @@
       ],
       "dataHabitBadge": "Controlled dropdowns + stale-update detection",
       "safetyLevel": "yellow",
-      "timeEstimate": "25–40 min",
+      "timeEstimate": "25-40 min",
       "bestFor": "Department initiatives, cross-team rollouts, recurring weekly status updates, or small PMOs.",
       "story": {
         "scenario": "Your team tracks 14 active projects in a shared spreadsheet where people type 'Green', 'on-track', 'kinda behind', or leave Status blank, two projects have no owner, and one project marked 'On Track' actually missed its milestone two weeks ago. You want a simple tracker and a 5-minute Friday rollup.",
@@ -2075,7 +2075,7 @@
       ],
       "dataHabitBadge": "Observed timestamps vs. guesswork + rework audit",
       "safetyLevel": "yellow",
-      "timeEstimate": "30–45 min",
+      "timeEstimate": "30-45 min",
       "bestFor": "Slow approval chains, purchase requests, onboarding handoffs, or error-prone intake forms.",
       "story": {
         "scenario": "Everyone complains that office purchase requests take 'forever', and people blame Finance. Instead of guessing, you pull 15 recent weekday requests with actual timestamps and discover Finance finishes in 1 day once paperwork is complete, while inbox approval waits (5.1 calendar days) and missing quotes/codes/W-9s (40% rework, adding 7 extra days) cause almost the entire delay.",
@@ -2149,7 +2149,7 @@
           "howToDoIt": [
             {
               "action": "Check total calendar days on REQ-201 (Oct 1 to Oct 7 = 6 days) and REQ-204 (Oct 5 to Oct 21 = 16 days) by hand against the AI's summary.",
-              "why": "Spot-checking 2 rows verifies the AI subtracted dates cleanly instead of estimating."
+              "why": "Spot-checking 2 rows verifies the AI calculated exact day counts instead of estimating."
             },
             {
               "action": "Open our Worked Example below to see how the 3 low-cost fixes (required intake form, 2-business-day approval SLA/nudge, under-$500 fast-track) and 5-item intake checklist map directly to the observed root causes.",
@@ -2321,10 +2321,10 @@
       ],
       "dataHabitBadge": "Calendar weekday check + structured dietary tags",
       "safetyLevel": "green",
-      "timeEstimate": "20–35 min",
+      "timeEstimate": "20-35 min",
       "bestFor": "Holiday parties, team potlucks, retirement socials, summer picnics, or office fundraisers.",
       "story": {
-        "scenario": "The Social Committee's email thread for the Winter Potluck & Cozy Sweater Social is already 22 reply-alls deep, nobody knows if we have six desserts and zero main dishes, and the rough chat notes have a sneaky calendar-date mismatch waiting to be caught. You want a fun, welcoming interactive page and clear sign-up.",
+        "scenario": "The Social Committee's email thread for the Winter Potluck & Cozy Sweater Social is already 22 reply-alls deep, nobody knows if we have six desserts and no main dishes, and the rough chat notes have a sneaky calendar-date mismatch waiting to be caught. You want a fun, welcoming interactive page and clear sign-up.",
         "whyThisBeatsPlainChat": "Asking chat cold to 'make a holiday party page' misses wrong weekdays, guesses food-allergen tags that were never confirmed, and forgets to tell coworkers where real sign-ups actually save.",
         "whyPolishMatters": "Running Design & Story Critic makes sure the event date, time, location, allergen reminders, and Sign-Up button pop in five seconds and stay legible on any screen."
       },
@@ -2364,7 +2364,7 @@
           ],
           "whatYouShouldSee": "A verified fast-facts block with the real day of the week confirmed, accurate slot counts, and honest placeholders for unconfirmed dish dietary tags.",
           "showPracticeFiles": true,
-          "quickTip": "This is a Green-data, zero-stress workshop, making it a fun first interactive build to try with teammates who are new to AI."
+          "quickTip": "This is a low-pressure Green-data workshop, making it a fun first interactive build to try with teammates who are new to AI."
         },
         {
           "stepNumber": 2,
@@ -2415,7 +2415,7 @@
           "whatThisMeans": "Holiday graphics often sneak in low-contrast red-on-green text, and many office email/Teams systems block raw .html attachments. Run a 60-second check before posting.",
           "howToDoIt": [
             {
-              "action": "Resize your desktop browser window narrow (phone width) to confirm every heading and button is easy to read and tap (only test on a real phone once hosted on a live link; local .html files do not run interactive scripts cleanly on phones).",
+              "action": "Resize your desktop browser window narrow (phone width) to confirm every heading and button is easy to read and tap (only test on a real phone once hosted on a live link; local .html files often block interactive scripts on phones).",
               "why": "Checking narrow width in your desktop browser catches cramped buttons without fighting mobile file-viewer limits."
             },
             {
@@ -2533,9 +2533,9 @@
             "label": "Self-contained HTML + Teams note",
             "exactText": "Once I approve, build one clean single-file HTML page with live dish counts, dietary filter buttons, high-contrast colors, and a short Teams announcement.",
             "tone": "teal",
-            "whyItIsHere": "Asking for 'one single-file HTML page' guarantees you get something that previews free in Claude Artifacts or Gemini Canvas or opens directly in Chrome/Edge with zero developer tools.",
+            "whyItIsHere": "Asking for 'one single-file HTML page' guarantees you get something that previews free in Claude Artifacts or Gemini Canvas or opens directly in Chrome/Edge with no developer tools.",
             "ifYouSkipIt": "AI splits the code across separate code files that everyday office staff cannot easily open.",
-            "reuseAnywhere": "Use the exact phrase 'one clean single-file HTML page with high-contrast colors' whenever you want a free, zero-setup interactive page."
+            "reuseAnywhere": "Use the exact phrase 'one clean single-file HTML page with high-contrast colors' whenever you want a free interactive page with nothing to install."
           }
         ],
         "whySkillGoesFurther": "A SKILL.md file (interactive-event-builder) saves all of these safety rules plus exact single-file HTML structure, live slot counters, accessible color contrast rules, and a companion alt-text/Teams checklist for every future team social."
@@ -2559,7 +2559,7 @@
       "category": "data-budgets",
       "icon": "git-compare",
       "title": "Reconcile Two Messy Spreadsheets",
-      "tagline": "Match an HR roster against a training or invoice log after cleaning messy IDs, and prove zero rows were silently dropped.",
+      "tagline": "Match an HR roster against a training or invoice log after cleaning messy IDs, and prove no rows were silently dropped.",
       "deliverables": [
         "Clean Merged Summary",
         "Mismatch Exception Log",
@@ -2567,7 +2567,7 @@
       ],
       "dataHabitBadge": "Key normalization + rows-in = rows-out audit",
       "safetyLevel": "yellow",
-      "timeEstimate": "25–40 min",
+      "timeEstimate": "25-40 min",
       "bestFor": "Training compliance checks, invoice vs. purchase order (PO) matching, roster audits, or event attendance reconciliation.",
       "story": {
         "scenario": "HR sent you an Active Staff Roster and Safety sent a separate Training Completion Log. When you run a quick spreadsheet lookup, several people show up missing even though some of them actually completed training under slightly different ID formats, one person retook the quiz, and a non-roster person appears in the training export.",
@@ -2640,7 +2640,7 @@
           "howToDoIt": [
             {
               "action": "Compare your matched count (15 of 18 = 83.3%) and both exception tables (3 missing HR staff; 1 contractor only in Training; 1 repeat retake) against the Reconciliation Answer Key and Worked Example below.",
-              "why": "Checking both sides of the balance proves zero rows were silently dropped."
+              "why": "Checking both sides of the balance proves every row is accounted for."
             },
             {
               "action": "In Excel, clean Staff_ID in two simple helper columns: =TRIM(UPPER(A2)) (strips extra spaces and makes letters uppercase) and 3-digit zero-padding (or use Flash Fill with Ctrl+E), then pull the latest date with =XLOOKUP(..., \"Missing\", 0, -1).",
@@ -2714,7 +2714,7 @@
         {
           "question": "Your HR roster has 18 employees and your training log has 17 rows. After matching, you find 15 matched employees and 3 missing training. Why must you also balance the 17-row Training log?",
           "options": [
-            "To account for the remaining 2 training rows (1 repeat retake and 1 contractor not on the HR roster) so zero records disappear silently.",
+            "To account for the remaining 2 training rows (1 repeat retake and 1 contractor not on the HR roster) so no records disappear silently.",
             "Because Excel will refuse to save the workbook until both tabs have the exact same row count.",
             "Because unmatched training rows automatically count as active employees on the HR roster."
           ],
@@ -2742,7 +2742,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how checking ID formatting, row balances, and exact Excel lookup formulas stops silent matching errors between two sheets.",
-        "starterPrompt": "Act as a careful data operations advisor helping me reconcile two separate office spreadsheets (an official master roster and an activity log) to find who is genuinely missing or mismatched. Before running any lookup, inspect both sheets for key-formatting drift (extra spaces, missing leading zeros, or mixed letter case), duplicate records, and non-roster extras, and ask me how I want duplicates resolved (such as keeping the latest completion date). Enforce the accounting rule that Total Roster Rows must equal Matched plus Missing, with non-roster rows logged separately so zero records vanish silently. Show me your key-cleanup and duplicate audit first and STOP for my approval. Once I confirm the rules, output the balanced summary, two clean exception tables, and exact copy-paste Excel formulas (TRIM/UPPER/TEXT helper columns, order-safe MAXIFS or chronologically sorted XLOOKUP for latest dates, and COUNTIF) I can run in my own workbook.",
+        "starterPrompt": "Act as a careful data operations advisor helping me reconcile two separate office spreadsheets (an official master roster and an activity log) to find who is genuinely missing or mismatched. Before running any lookup, inspect both sheets for key-formatting drift (extra spaces, missing leading zeros, or mixed letter case), duplicate records, and non-roster extras, and ask me how I want duplicates resolved (such as keeping the latest completion date). Enforce the accounting rule that Total Roster Rows must equal Matched plus Missing, with non-roster rows logged separately so no records vanish silently. Show me your key-cleanup and duplicate audit first and STOP for my approval. Once I confirm the rules, output the balanced summary, two clean exception tables, and exact copy-paste Excel formulas (TRIM/UPPER/TEXT helper columns, order-safe MAXIFS or chronologically sorted XLOOKUP for latest dates, and COUNTIF) I can run in my own workbook.",
         "highlights": [
           {
             "id": "reconcile-role",
@@ -2765,7 +2765,7 @@
           {
             "id": "balance-equation",
             "label": "Accounting balance rule",
-            "exactText": "Enforce the accounting rule that Total Roster Rows must equal Matched plus Missing, with non-roster rows logged separately so zero records vanish silently.",
+            "exactText": "Enforce the accounting rule that Total Roster Rows must equal Matched plus Missing, with non-roster rows logged separately so no records vanish silently.",
             "tone": "ochre",
             "whyItIsHere": "Applies a proven reconciliation methodology: every single input row must be accounted for in one exact bucket, with no silent drops.",
             "ifYouSkipIt": "Extra non-roster entries get silently discarded or inflate your completion percentage past 100%.",
@@ -2819,7 +2819,7 @@
       ],
       "dataHabitBadge": "Seasonal spike vs. real growth + missing-month check",
       "safetyLevel": "yellow",
-      "timeEstimate": "25–40 min",
+      "timeEstimate": "25-40 min",
       "bestFor": "IT helpdesk logs, facilities requests, customer support volume, or monthly operational reviews.",
       "story": {
         "scenario": "Your team exported 12 months of 2026 service tickets across three support categories. One category had a single huge month that has everyone panicking, while export quirks (a missing month and a double-exported batch) and a quiet multi-month climb in another category are hiding underneath.",
@@ -2844,7 +2844,7 @@
         {
           "stepNumber": 1,
           "title": "Check month completeness and duplicate export rows first",
-          "whatThisMeans": "Before plotting any trend line, make sure every category actually has all 12 months and zero repeat exports. A missing month creates a fake dip, and a repeated export creates a fake spike.",
+          "whatThisMeans": "Before plotting any trend line, make sure every category actually has all 12 months and no repeat exports. A missing month creates a fake dip, and a repeated export creates a fake spike.",
           "howToDoIt": [
             {
               "action": "Download the 2026 Monthly Service Tickets CSV below (Answer Key appears on Step 3 so you can audit it yourself first).",
@@ -3066,7 +3066,7 @@
       ],
       "dataHabitBadge": "Random 10-row coding audit + verbatim quote check",
       "safetyLevel": "yellow",
-      "timeEstimate": "25–35 min",
+      "timeEstimate": "25-35 min",
       "bestFor": "Customer feedback boxes, town hall Q&A exports, training evaluations, or open-ended survey text.",
       "story": {
         "scenario": "You exported 50 open-ended customer feedback comments from last quarter. A few loud, emotional remarks jump off the page visually, while dozens of calmer comments point toward the real top wins and everyday friction points. You need a fair summary backed by verifiable counts.",
@@ -3174,7 +3174,7 @@
           ],
           "copyPromptLabel": "Copy privacy-safe quote cleanup prompt",
           "copyPrompt": "Review the verbatim sample quotes in my feedback summary. Replace any named employee (like 'Maya at reception') with '[a front-desk staff member]' while keeping the rest of each quote word-for-word, and double-check that all theme percentages divide by 49 unique comments.",
-          "whatYouShouldSee": "An honest, auditable feedback summary where calm high-volume requests outrank two all-caps outliers.",
+          "whatYouShouldSee": "An honest, auditable feedback summary where everyday high-volume requests outrank two all-caps outliers.",
           "showCompanionSkills": true,
           "showSafetyAndFixes": true
         }
@@ -3210,7 +3210,7 @@
       ],
       "selfCheck": [
         {
-          "question": "Two all-caps comments slam the lobby coffee (4.1%), while 16 calm comments say the mobile booking calendar is hard to use (32.7%). How should your leadership summary present both?",
+          "question": "Two all-caps comments slam the lobby coffee (4.1%), while 16 measured comments say the mobile booking calendar is hard to use (32.7%). How should your leadership summary present both?",
           "options": [
             "Rank online scheduling as the #1 issue (16 of 49, 32.7%) and note the 2 lobby coffee remarks honestly in proportion (4.1%).",
             "Highlight lobby coffee first since those customers sounded angriest and might escalate.",
@@ -3313,7 +3313,7 @@
       ],
       "dataHabitBadge": "Section citation per cell + [Not Stated], never $0",
       "safetyLevel": "yellow",
-      "timeEstimate": "30–45 min",
+      "timeEstimate": "30-45 min",
       "bestFor": "Software renewals, vendor bid (RFP) reviews, equipment quotes, or training provider selection.",
       "story": {
         "scenario": "You have 3 competing quotes for a 40-user office training and scheduling platform, quoted in three different formats (annual flat license, per-user monthly rate, and a 3-year bundle) with hidden setup fees and missing contract fine print. You need an apples-to-apples 3-year comparison and transparent weighted scorecard.",
@@ -3560,8 +3560,8 @@
       ],
       "dataHabitBadge": "Single Accountable (A) owner + v1 scope lock",
       "safetyLevel": "green",
-      "timeEstimate": "20–30 min",
-      "bestFor": "Cross-team rollouts, office process changes, software launches, or handing off a new initiative cleanly.",
+      "timeEstimate": "20-30 min",
+      "bestFor": "Cross-team rollouts, office process changes, software launches, or handing off a new initiative with clear ownership.",
       "story": {
         "scenario": "Your team just wrapped a 30-minute brainstorm to launch a shared Outlook room and equipment calendar. The rough whiteboard notes leave a few tasks owned by 'Everyone' or 'Team', toss out a target date that needs checking on a real calendar, and tack on ambitious side ideas with no budget.",
         "whyThisBeatsPlainChat": "Asking plain chat to 'write a project charter' copies 'Everyone' straight into the owner column, repeats wrong calendar weekdays, and blends unbudgeted side ideas into version 1 scope.",
@@ -3622,21 +3622,21 @@
               "why": "Locking dates, budgets, and ownership first keeps the charter and kickoff email consistent."
             }
           ],
-          "whatYouShouldSee": "A crisp 1-page Project Charter, a 6-row RACI table with zero 'Everyone' owners, and a 5-line alignment email.",
+          "whatYouShouldSee": "A crisp 1-page Project Charter, a 6-row RACI table with no 'Everyone' owners, and a 5-line alignment email.",
           "showSkillPrompt": true,
           "showPlatformHelp": true
         },
         {
           "stepNumber": 3,
           "title": "Compare with the worked example and verify every RACI row",
-          "whatThisMeans": "A RACI table only works if every row passes two fast checks: strictly one named 'A', and zero invented names or budgets.",
+          "whatThisMeans": "A RACI table only works if every row passes two fast checks: strictly one named 'A', and no invented names or budgets.",
           "howToDoIt": [
             {
               "action": "Open our Worked Example below and verify the calendar catch (March 12, 2027 is a Friday; Monday is March 15, 2027) and how the Parking Lot separates v1 from Phase 2.",
               "why": "Seeing a clean scope boundary makes it easy to keep your own real projects small and finishable."
             },
             {
-              "action": "Scan the Accountable (A) column row by row: confirm zero rows say 'Everyone', 'Team', or list two names.",
+              "action": "Scan the Accountable (A) column row by row: confirm no rows say 'Everyone', 'Team', or list two names.",
               "why": "Two Accountable owners means both assume the other person is driving the milestone."
             },
             {
@@ -3665,7 +3665,7 @@
               "why": "Keeping the charter visible makes it easy to say 'let's save that for Phase 2' when new side requests pop up mid-project."
             }
           ],
-          "whatYouShouldSee": "A team-aligned 1-page charter and RACI table with confirmed single owners and zero silent scope creep.",
+          "whatYouShouldSee": "A team-aligned 1-page charter and RACI table with confirmed single owners and no silent scope creep.",
           "showCompanionSkills": true,
           "showSafetyAndFixes": true
         }
@@ -3798,7 +3798,7 @@
       ],
       "dataHabitBadge": "Confirm owners + flag absent-teammate commitments",
       "safetyLevel": "yellow",
-      "timeEstimate": "15–25 min",
+      "timeEstimate": "15-25 min",
       "bestFor": "Weekly team syncs, committee meetings, project check-ins, or turning rough transcripts into clean follow-ups.",
       "story": {
         "scenario": "You just finished a 45-minute Tuesday Operations Sync and have messy notes mixing real approved decisions with idle brainstorming, ownerless 'someone should' tasks, a vague 'next Thursday' deadline, and a task someone volunteered an absent coworker for.",
@@ -3840,7 +3840,7 @@
           ],
           "whatYouShouldSee": "Clear awareness of the meeting date, who was actually in the room, and which remarks were brainstorms vs. real decisions.",
           "showPracticeFiles": true,
-          "quickTip": "Never let AI turn a casual 'we should maybe look at X someday' into an approved decision. Move unapproved ideas cleanly into a Parking Lot (saved-for-later list)."
+          "quickTip": "Never let AI turn a casual 'we should maybe look at X someday' into an approved decision. Park unapproved ideas in a separate Parking Lot (saved-for-later list)."
         },
         {
           "stepNumber": 2,
@@ -4004,7 +4004,7 @@
             "label": "Clear deliverable shape",
             "exactText": "Once I confirm the owners and exact calendar dates, draft the 1-page recap and a 5-line Teams post.",
             "tone": "teal",
-            "whyItIsHere": "Naming the exact output format and length (1-page recap + 5-line Teams post) lets AI execute cleanly once you say Approved.",
+            "whyItIsHere": "Naming the exact output format and length (1-page recap + 5-line Teams post) lets AI draft the right structure on the first try once you say Approved.",
             "ifYouSkipIt": "AI writes a 900-word summary nobody reads in Teams.",
             "reuseAnywhere": "Always end your orchestrator prompt by naming the exact length and format you want back after approval."
           }
@@ -4038,7 +4038,7 @@
       ],
       "dataHabitBadge": "Roster fact-check + calendar check + leak scrub",
       "safetyLevel": "yellow",
-      "timeEstimate": "20–30 min",
+      "timeEstimate": "20-30 min",
       "bestFor": "Monthly team updates, staff shoutouts, department newsletters, or internal milestone digests.",
       "story": {
         "scenario": "Four coworkers sent rough chat blurbs for the January 2027 Team Newsletter. Buried inside are spelling/title mistakes, a calendar weekday conflict on the Q1 Town Hall, over-the-top buzzword fluff, and a confidential internal budget note someone accidentally pasted from another email!",
@@ -4067,7 +4067,7 @@
           "howToDoIt": [
             {
               "action": "Download both practice files below: Rough Newsletter Submissions and Official Team Roster CSV.",
-              "why": "Having an authoritative roster beside rough submissions gives both you and AI a single source of truth for names and titles."
+              "why": "Having the official roster beside rough submissions gives both you and AI one authoritative reference list for names and titles."
             },
             {
               "action": "Scan the rough submissions for anything marked internal or confidential and check any upcoming event date against a real calendar.",
@@ -4097,7 +4097,7 @@
             },
             {
               "action": "Review Step 1 of the AI's reply: confirm it caught every roster mismatch, flagged any date or weekday conflict for host confirmation, and removed any internal-only line before approving Step 2.",
-              "why": "Verifying the audit first ensures zero sensitive lines or typos leak into the finished newsletter."
+              "why": "Verifying the audit first ensures no sensitive lines or typos leak into the finished newsletter."
             }
           ],
           "whatYouShouldSee": "A clean Step 1 audit followed by a warm, under-300-word newsletter and a 3-line Teams teaser.",
@@ -4118,7 +4118,7 @@
               "why": "Confirming ambiguous dates with the host prevents dozens of confused calendar replies."
             },
             {
-              "action": "Confirm zero mention of the 6% vendor negotiation or $8,000 contingency appears anywhere, and confirm no unstated details were invented.",
+              "action": "Confirm neither the 6% vendor negotiation nor the $8,000 contingency is mentioned anywhere, and confirm no unstated details were invented.",
               "why": "One final privacy and grounding scan prevents accidental leaks or cross-topic errors."
             }
           ],
@@ -4143,7 +4143,7 @@
               "why": "A 2-minute roster check builds a reputation for reliable team communications."
             }
           ],
-          "whatYouShouldSee": "A trustworthy, warm monthly team update that spotlights real wins with zero typos or leaks.",
+          "whatYouShouldSee": "A trustworthy, warm monthly team update that spotlights real wins without typos or leaks.",
           "showCompanionSkills": true,
           "showSafetyAndFixes": true
         }
@@ -4281,11 +4281,11 @@
       ],
       "dataHabitBadge": "Source-locked SOP facts + Last Verified & Owner stamp",
       "safetyLevel": "yellow",
-      "timeEstimate": "30–45 min",
+      "timeEstimate": "30-45 min",
       "bestFor": "New-hire first-week guides, volunteer onboarding hubs, team playbooks, or department resource mini-sites.",
       "story": {
         "scenario": "New hires currently receive a dense multi-section Standard Operating Procedure (SOP #ONB-04) buried in email, and half of them ask the same Day-1 questions about badges, IT setup, and who to message. You want a welcoming, clickable 4-tab mini-site that sticks strictly to approved SOP facts, flags any dead link or unstated fee, and stamps the Owner and Next Review Date right on the page.",
-        "whyThisBeatsPlainChat": "Asking plain chat to 'make a new-hire onboarding website' invents fake benefits rules, links straight to dead intranet URLs, guesses missing dollar amounts, and leaves zero freshness date so the site goes stale silently.",
+        "whyThisBeatsPlainChat": "Asking plain chat to 'make a new-hire onboarding website' invents fake benefits rules, links straight to dead intranet URLs, guesses missing dollar amounts, and leaves off any review date so the site goes stale silently.",
         "whyPolishMatters": "Running Design & Story Critic makes sure a nervous new hire on Day 1 can find their check-in time, IT helpdesk extension, and buddy tour in five seconds."
       },
       "matchingSkillSlug": "onboarding-hub-builder",
@@ -4332,7 +4332,7 @@
           "howToDoIt": [
             {
               "action": "Click 'Copy Mini Training Website & New-Hire Hub Builder Prompt' below.",
-              "why": "The checklist pauses after Step 1 for your grounding audit, enforces zero invented policies, and builds the mandatory Freshness Stamp automatically."
+              "why": "The checklist pauses after Step 1 for your grounding audit, blocks invented policies, and builds the mandatory Freshness Stamp automatically."
             },
             {
               "action": "Paste it into Claude (Artifacts), Gemini (Canvas), ChatGPT, or Copilot Chat along with SOP #ONB-04.",
@@ -4365,7 +4365,7 @@
               "why": "Visible placeholders make it easy for the policy owner to fill in the final two facts."
             }
           ],
-          "whatYouShouldSee": "A fully working 4-tab onboarding hub where every fact traces cleanly back to SOP #ONB-04.",
+          "whatYouShouldSee": "A working 4-tab onboarding hub where every fact traces directly back to SOP #ONB-04.",
           "showWorkedExample": true
         },
         {
@@ -4374,8 +4374,8 @@
           "whatThisMeans": "Before sharing with new hires, check visual clarity, choose an IT-approved sharing channel, and put the Next Review Date on the calendar.",
           "howToDoIt": [
             {
-              "action": "Optional: use the Design & Story Critic button below (or the print-safe follow-up prompt) to make sure Day 1 essentials pop immediately and print cleanly to PDF.",
-              "why": "A calm, uncluttered Day-1 page helps new teammates feel welcomed instead of overwhelmed."
+              "action": "Optional: use the Design & Story Critic button below (or the print-safe follow-up prompt) to make sure Day 1 essentials stand out right away and print legibly to PDF.",
+              "why": "An uncluttered Day-1 page helps new teammates feel welcomed instead of overwhelmed."
             },
             {
               "action": "Once IT/HR confirm the 2 flagged items, share the mini-site inside your internal SharePoint/intranet folder (or print to a clean 2-page PDF if Outlook/Teams blocks .html files).",
@@ -4455,7 +4455,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how locking AI to approved SOPs and checking dead links first produces an accessible 4-tab onboarding page with a clear owner.",
-        "starterPrompt": "Act as an employee experience and accessible web advisor helping me turn this official onboarding SOP into a welcoming 4-tab single-file HTML New-Hire Hub. First, audit the attached SOP strictly from the source text to organize verified facts with exact section citations, flag every outdated link or unstated fee/rule as [Confirm Before Publishing], and ask me 2 quick questions about how our team plans to host and update the page. Next, propose a plain-language executable plan mapping the 4 tabs (Day 1, Week 1 Checklist, Everyday Tools, Who to Ask), the interactive checklist note (saving locally in the browser only), and the visible Owner and Next Review Date footer, and STOP for my approval. Once I say Approved, build the clean, high-contrast single-file HTML mini-site plus a 3-bullet safe sharing and 6-month maintenance plan. Before showing me the final output, self-check that zero unstated fees, benefits, or live URLs were invented, all 4 tabs switch cleanly, and the SOP number, Owner, and Next Review Date sit visibly in the footer.",
+        "starterPrompt": "Act as an employee experience and accessible web advisor helping me turn this official onboarding SOP into a welcoming 4-tab single-file HTML New-Hire Hub. First, audit the attached SOP strictly from the source text to organize verified facts with exact section citations, flag every outdated link or unstated fee/rule as [Confirm Before Publishing], and ask me 2 quick questions about how our team plans to host and update the page. Next, propose a plain-language executable plan mapping the 4 tabs (Day 1, Week 1 Checklist, Everyday Tools, Who to Ask), the interactive checklist note (saving locally in the browser only), and the visible Owner and Next Review Date footer, and STOP for my approval. Once I say Approved, build the clean, high-contrast single-file HTML mini-site plus a 3-bullet safe sharing and 6-month maintenance plan. Before showing me the final output, self-check that no invented fees, benefits, or live URLs appear, all 4 tabs switch without errors, and the SOP number, Owner, and Next Review Date sit visibly in the footer.",
         "highlights": [
           {
             "id": "ex-web-advisor",
@@ -4496,11 +4496,11 @@
           {
             "id": "hub-self-check-loop",
             "label": "Automated grounding & layout self-check",
-            "exactText": "Before showing me the final output, self-check that zero unstated fees, benefits, or live URLs were invented, all 4 tabs switch cleanly, and the SOP number, Owner, and Next Review Date sit visibly in the footer.",
+            "exactText": "Before showing me the final output, self-check that no invented fees, benefits, or live URLs appear, all 4 tabs switch without errors, and the SOP number, Owner, and Next Review Date sit visibly in the footer.",
             "tone": "teal",
             "whyItIsHere": "Tells AI to audit its own generated HTML for hallucinated links, broken tab buttons, or missing freshness stamps before handing it to you.",
             "ifYouSkipIt": "One dead link or missing footer stamp slips into your Day-1 onboarding packet.",
-            "reuseAnywhere": "Always include an HTML self-check loop verifying zero invented links, working tabs/buttons, and visible ownership stamps."
+            "reuseAnywhere": "Always include an HTML self-check loop verifying no invented links, working tabs/buttons, and visible ownership stamps."
           }
         ],
         "whySkillGoesFurther": "A Level 3 SKILL.md (onboarding-hub-builder) weaves together strict source-locked grounding, accessible 4-tab HTML layout instructions, local-checklist honesty, an internal self-check loop, and optional SharePoint Connector (App Keycard) maintenance notes."
@@ -4532,12 +4532,12 @@
       ],
       "dataHabitBadge": "Complete Truth Table + boundary edge-case audit",
       "safetyLevel": "green",
-      "timeEstimate": "30–45 min",
+      "timeEstimate": "30-45 min",
       "bestFor": "Purchase forms, travel pre-approvals, IT ticket routing, facilities requests, or HR intake triage.",
       "story": {
         "scenario": "Every week, staff submit the wrong purchase, travel, IT, or facilities form because Policy #OPS-12 mixes dollar cutoffs, stacked tax-form rules, and after-hours emergency hotlines. Before building a clickable 3-question 'Which Form?' HTML helper, you prove every single combination and boundary number in a Truth Table so nobody gets routed to the wrong form.",
         "whyThisBeatsPlainChat": "Asking plain chat directly to 'make a Which Form? web helper' misses exact dollar cutoffs, drops stacked attachment rules, and can send non-urgent evening IT requests to an emergency outage hotline.",
-        "whyPolishMatters": "Clicking through a 5-scenario boundary test script proves every single edge case routes cleanly before sharing the helper with busy staff."
+        "whyPolishMatters": "Clicking through a 5-scenario boundary test script proves every single edge case routes to the right form before sharing the helper with busy staff."
       },
       "matchingSkillSlug": "decision-router-builder",
       "companionSkillSlugs": [
@@ -4617,7 +4617,7 @@
               "why": "One typo in a phone extension or form code creates immediate confusion for staff."
             }
           ],
-          "whatYouShouldSee": "5 out of 5 boundary test cases passing cleanly with exact form IDs, attachments, timelines, and approvers.",
+          "whatYouShouldSee": "All 5 boundary test cases passing with exact form IDs, attachments, timelines, and approvers.",
           "showWorkedExample": true
         },
         {
@@ -4631,7 +4631,7 @@
             },
             {
               "action": "Optional: use the Design & Story Critic or AI Council Validator button below to test whether a brand-new employee understands every question label in under 15 seconds.",
-              "why": "Plain-Language button labels beat internal policy jargon every time."
+              "why": "Plain-language button labels beat internal policy jargon every time."
             },
             {
               "action": "Publish inside your approved SharePoint/intranet space with the Policy #OPS-12 Owner (Operations & Finance) and Last Verified date stamped in the footer (or export the Truth Table as a 1-page printable cheat sheet if IT blocks .html hosting).",
@@ -4674,7 +4674,7 @@
       ],
       "platformNotes": {
         "chatgpt": "ChatGPT outputs the self-contained HTML file in chat. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as form-helper.html, and double-click to test in Chrome or Edge.",
-        "copilot": "Unlicensed Copilot Chat provides the single-file HTML code cleanly. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as form-helper.html, and double-click in Edge or Chrome."
+        "copilot": "Unlicensed Copilot Chat generates the full single-file HTML code right in chat. Copy it into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format -> Make Plain Text first), save as form-helper.html, and double-click in Edge or Chrome."
       },
       "selfCheck": [
         {
@@ -4704,7 +4704,7 @@
       },
       "annotatedPrompt": {
         "intro": "See how proving every policy cutoff in a Truth Table first prevents a 'Which Form?' helper from routing staff to the wrong form.",
-        "starterPrompt": "Act as a careful operations logic and web usability advisor helping me turn this multi-rule office routing policy into a 3-click single-file HTML 'Which Form?' decision helper. First, build a complete Truth Table mapping every valid combination of category, threshold tier, and special add-on rule strictly from the source policy, explicitly flag every boundary cutoff or timing ambiguity as [Confirm Boundary with Policy Owner], and ask me how each flagged boundary should route. Next, propose a plain-language executable plan covering the 3-question clickable flow, the plain-language result card (exact Form ID, required attachments, approvers, turnaround, and policy citation), and a 5-scenario boundary test script, and STOP for my approval. Once I say Approved, build the clean resettable single-file HTML decision helper (with a Start Over button and collapsible full policy table) plus the 5-scenario test script. Before showing me the final output, self-check that every rule branch in the page logic matches the approved Truth Table exactly, stacked add-on rules fire across every applicable tier, and routine vs. urgent routing rules stay cleanly separated.",
+        "starterPrompt": "Act as a careful operations logic and web usability advisor helping me turn this multi-rule office routing policy into a 3-click single-file HTML 'Which Form?' decision helper. First, build a complete Truth Table mapping every valid combination of category, threshold tier, and special add-on rule strictly from the source policy, explicitly flag every boundary cutoff or timing ambiguity as [Confirm Boundary with Policy Owner], and ask me how each flagged boundary should route. Next, propose a plain-language executable plan covering the 3-question clickable flow, the plain-language result card (exact Form ID, required attachments, approvers, turnaround, and policy citation), and a 5-scenario boundary test script, and STOP for my approval. Once I say Approved, build the clean resettable single-file HTML decision helper (with a Start Over button and collapsible full policy table) plus the 5-scenario test script. Before showing me the final output, self-check that every rule branch in the page logic matches the approved Truth Table exactly, stacked add-on rules fire across every applicable tier, and routine vs. urgent routing rules stay strictly separated.",
         "highlights": [
           {
             "id": "logic-usability-role",
@@ -4745,7 +4745,7 @@
           {
             "id": "branch-self-check-loop",
             "label": "Automated Truth-Table self-check",
-            "exactText": "Before showing me the final output, self-check that every rule branch in the page logic matches the approved Truth Table exactly, stacked add-on rules fire across every applicable tier, and routine vs. urgent routing rules stay cleanly separated.",
+            "exactText": "Before showing me the final output, self-check that every rule branch in the page logic matches the approved Truth Table exactly, stacked add-on rules fire across every applicable tier, and routine vs. urgent routing rules stay strictly separated.",
             "tone": "teal",
             "whyItIsHere": "Forces AI to trace its own interactive rule logic line-by-line against your approved Truth Table before presenting the finished HTML.",
             "ifYouSkipIt": "An exact cutoff mistake (like under-$500 vs. $500-and-up) or forgotten add-on checkbox silently breaks one path in the generated page.",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   BookOpen,
   Check,
@@ -22,6 +23,7 @@ import type {
   SkillAsset,
   WorkedExample,
 } from "@/lib/types";
+import { BASE_PATH } from "@/lib/assetUrl";
 import { copyText } from "@/lib/clipboard";
 import { getYouTubeId, timestampToSeconds } from "@/lib/youtube";
 import {
@@ -80,6 +82,7 @@ export function OpenLessonView({
   onNoteChange,
   onSelfCheckAnswer,
 }: OpenLessonViewProps) {
+  const pathname = usePathname();
   const [playing, setPlaying] = useState(false);
   const [startSeconds, setStartSeconds] = useState(0);
   const [copied, setCopied] = useState<"prompt" | "link" | null>(null);
@@ -103,10 +106,14 @@ export function OpenLessonView({
   }
 
   async function handleCopy(kind: "prompt" | "link") {
+    const baseRoute = pathname?.includes("/build-an-app")
+      ? "/build-an-app"
+      : "/learn";
+    const trailingSlash = window.location.pathname.endsWith("/") ? "/" : "";
     const text =
       kind === "prompt"
         ? linkedSkill?.copyPromptText
-        : `${window.location.origin}/learn?screen=${encodeURIComponent(lesson.id)}`;
+        : `${window.location.origin}${BASE_PATH}${baseRoute}${trailingSlash}?screen=${encodeURIComponent(lesson.id)}`;
     if (!text) return;
     if (await copyText(text)) {
       setCopied(kind);

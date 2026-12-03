@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { assetUrl } from "@/lib/assetUrl";
 import {
   Building2,
@@ -30,6 +29,7 @@ import {
 import type { SkillAsset } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
 import { onTabListKeyDown } from "@/lib/tabKeys";
+import { EditorialFigure } from "../EditorialDiagrams";
 import { ChatVsCodingProject } from "../Explainers";
 
 const INITIAL_EQUIPMENT = [
@@ -419,21 +419,18 @@ export function VersionControlGearScreen({
       </div>
 
       {/* Warm Editorial Illustration */}
-      <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-sm">
-        <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
-          <Image
-            src={assetUrl("/images/app-safety-gear.webp")}
-            alt="Warm editorial illustration of a bookmarked notebook and pocket watch for Git save points, two separate craft toolboxes for virtual environments, and a bordered craft cutting mat for a safe sandbox."
-            fill
-            className="object-cover"
-          />
-        </div>
-        <figcaption className="grid grid-cols-1 gap-1.5 px-3 py-2.5 text-center text-xs font-medium text-[var(--ink-secondary)] sm:grid-cols-3">
-          <span>Git = Save Points &amp; Undo</span>
-          <span>Virtual Env = Separate Toolboxes</span>
-          <span>Sandbox = Safe Practice Space</span>
-        </figcaption>
-      </figure>
+      <EditorialFigure
+        src="/images/app-safety-gear.webp"
+        alt="Warm editorial illustration of a bookmarked notebook and pocket watch for Git save points, two separate craft toolboxes for virtual environments, and a bordered craft cutting mat for a safe sandbox."
+        className="bg-[var(--bg-surface)] shadow-sm"
+        caption={
+          <span className="grid grid-cols-1 gap-1.5 py-0.5 text-center text-xs font-medium text-[var(--ink-secondary)] sm:grid-cols-3">
+            <span>Git = Save Points &amp; Undo</span>
+            <span>Virtual Env = Separate Toolboxes</span>
+            <span>Sandbox = Safe Practice Space</span>
+          </span>
+        }
+      />
 
       <div className="grid gap-5 lg:grid-cols-3">
         {SAFETY_GEAR_ITEMS.map((item, idx) => {
@@ -578,7 +575,7 @@ export function StarterAppLabScreen({
 
           <div className="flex flex-wrap items-center gap-2">
             <a
-              href={activeExample.practiceFileUrl}
+              href={assetUrl(activeExample.practiceFileUrl)}
               download
               className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
             >
@@ -587,7 +584,7 @@ export function StarterAppLabScreen({
             </a>
             {activeExample.workedExampleUrl && (
               <a
-                href={activeExample.workedExampleUrl}
+                href={assetUrl(activeExample.workedExampleUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -803,14 +800,24 @@ export function StarterAppLabScreen({
             </button>
 
             {coachSkill && (
-              <a
-                href={coachSkill.downloadUrl}
-                download="SKILL.md"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-              >
-                <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                <span>first-app-coach SKILL.md</span>
-              </a>
+              <>
+                <a
+                  href={coachSkill.downloadUrl}
+                  download={`${coachSkill.slug}-SKILL.md`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                  <span>{coachSkill.slug} SKILL.md</span>
+                </a>
+                <a
+                  href={coachSkill.zipUrl}
+                  download={`${coachSkill.slug}.zip`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                  <span>Download .zip (Claude)</span>
+                </a>
+              </>
             )}
           </div>
         </div>

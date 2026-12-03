@@ -37,7 +37,7 @@ Include exact Excel Data Validation steps (or Microsoft List column types) plus 
 
 ## Step 3: Weekly 5-Minute Leadership Rollup & Self-Check Loop
 Before presenting the final tracker setup and Friday rollup, run an internal self-check pass and fix any gap yourself:
-- Verify total status counts across all buckets equal the exact number of project rows (zero silently dropped blanks).
+- Verify total status counts across all buckets equal the exact number of project rows (no dropped blank rows).
 - Verify **Blocked** and **At Risk** decisions appear at the very top of the rollup, before healthy On Track highlights.
 - Verify every date-subtraction formula reminds the user to format the column as **Number** (not Date) and includes an explicit Reference Date or guarded `TODAY()` check.
 

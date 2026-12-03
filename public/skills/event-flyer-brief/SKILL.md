@@ -38,7 +38,7 @@ Provide 3 distinct headline + subheadline pairs (max 8 words for the headline):
 - **Tier 3: Clear Action Strip (Bottom 25%):** Single CTA button/box, QR code placeholder with short readable URL underneath, and host contact/logo
 
 ### 3. Ready-to-Paste Design Tool Prompt
-Include a concise prompt tailored for PowerPoint, Copilot Create, Canva Magic Design, Adobe Express, or Microsoft Designer (personal practice only) specifying calm composition, generous margins, and clean space for text.
+Include a concise prompt tailored for PowerPoint, Copilot Create, Canva Magic Design, Adobe Express, or Microsoft Designer (personal practice only) specifying uncluttered composition, generous margins, and open space for text.
 
 ## Step 3: Mandatory Accuracy & Accessibility Checklist
 - [ ] **Date vs. Day-of-Week Match:** Confirmed on a real calendar (e.g., Tuesday, October 12, 2027 is actually a Tuesday).

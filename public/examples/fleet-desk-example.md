@@ -11,7 +11,7 @@ skill: agent-work-reviewer
 | --- | --- | --- | --- | --- |
 | A. Peer refund rules | Compare refund cut-offs in five more peer organizations, official pages only | Public web | Deep-research chat | State a fact without a link, a quote and a date |
 | B. Complaint summary | Run the Monthly Complaint Summary chain and stop at Gate 3 | The complaint log | Reasoning / spreadsheet model | Start Step 4, or call anything a trend |
-| C. Demo question pack | Turn the claims check into a one-page question sheet for vendor demos | The vendor one-pagers and the claims table | Plain-English drafting model | Recommend a vendor |
+| C. Demo question pack | Turn the claims check into a one-page question sheet for vendor demos | The vendor one-pagers and the claims table | Plain-language drafting model | Recommend a vendor |
 
 **No two assignments were given the same job.** A and C both touch vendors and cities, so Riley wrote down the boundary: A covers cities, C covers vendors.
 

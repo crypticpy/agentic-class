@@ -25,7 +25,7 @@ Tick each one off as it is made, checked and saved to `public/images/`.
 | 12 | `permission-dial.webp` | Build Bigger Projects | 1.3 Build in Small Pieces |
 | 13 | `project-loop.webp` | Build Bigger Projects | 1.1 to 1.4, and 2.3 |
 | 14 | `three-tests.webp` | Build Bigger Projects | 2.3 Check It Like a Manager |
-| 15 | `four-stage-journey.webp` | Home page | Above the section cards |
+| 15 | `four-stage-journey.webp` | Core Course (/learn) | Course completion 'What's Next' roadmap bridge |
 | 16 | `guide-hero.webp` | Field Guide | Home card, index |
 | 17 | `guide-ai-as-teacher.webp` | Field Guide | Use AI as Your Teacher |
 | 18 | `guide-agent-loop.webp` | Field Guide | What Makes Something an Agent |
@@ -393,7 +393,7 @@ Bottom bar: Rule: Check a part as well as the total. A right total can hide wron
 
 ### 15. The whole journey
 - **File:** `four-stage-journey.webp`
-- **Where it goes:** the home page, above the Put AI to Work and Build Bigger Projects cards.
+- **Where it goes:** Core Course (`/learn`), on the course completion "What's Next" roadmap bridge.
 - **Alt text:** A path through four stages: The Course, Put AI to Work, Build Bigger Projects and The Field Guide.
 
 ```

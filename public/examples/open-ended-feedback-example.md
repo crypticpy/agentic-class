@@ -23,7 +23,7 @@ skill: comment-theme-coder
 | **General positive / no changes needed** | Neutral | `2` | `4.1%` | *"Everything went smoothly during my visit, no changes needed."* (`CMT-48`) |
 
 ## 3. Top Wins, Top 3 Issues & Loud Minority Check
-- **Biggest Win (`36.7%`):** Customers consistently praise our front-desk and phone staff for warm, quick, plain-English help.
+- **Biggest Win (`36.7%`):** Customers consistently praise our front-desk and phone staff for warm, quick, plain-language help.
 - **Top 3 Actionable Fixes:** (1) Simplify mobile date-picking and slot visibility on the online scheduling portal (`16` mentions), (2) Pilot one weekly extended evening window until 6:00-6:30 PM (`11` mentions), and (3) Add building entrance, required documents, and a 24-hour reminder to confirmation emails (`9` mentions).
 - **Loud Minority Check:** Two all-caps complaints about lobby coffee (`CMT-46`, `CMT-47`) stand out visually, but represent only `4.1%` of feedback. Fix the online scheduler and confirmation emails first.
 

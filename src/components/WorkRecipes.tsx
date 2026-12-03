@@ -360,9 +360,13 @@ export function WorkRecipes({
     }, 2200);
   }
 
-  async function copySkill(key: string, skill?: SkillAsset) {
+  async function copySkill(
+    key: string,
+    skill?: SkillAsset,
+    preset: SectorPresetId = sectorPreset
+  ) {
     if (!skill) return;
-    await copyRaw(key, adaptPromptForSector(skill.copyPromptText, sectorPreset));
+    await copyRaw(key, adaptPromptForSector(skill.copyPromptText, preset));
   }
 
   const searchParams = useSearchParams();
@@ -370,6 +374,7 @@ export function WorkRecipes({
 
   // Sync bookmarkable ?recipe=<id> URL parameter (covers top nav clicks, links, and browser Back/Forward)
   useEffect(() => {
+    setSectorPreset("default");
     if (recipeParam && recipes.some((r) => r.id === recipeParam)) {
       setActiveWalkthroughId(recipeParam);
       setWalkthroughStepIdx(0);
@@ -380,6 +385,7 @@ export function WorkRecipes({
 
   useEffect(() => {
     function onPopState() {
+      setSectorPreset("default");
       const requested = new URLSearchParams(window.location.search).get("recipe");
       if (requested && recipes.some((r) => r.id === requested)) {
         setActiveWalkthroughId(requested);
@@ -393,6 +399,7 @@ export function WorkRecipes({
   }, [recipes]);
 
   function startWalkthrough(recipeId: string) {
+    setSectorPreset("default");
     setActiveWalkthroughId(recipeId);
     setWalkthroughStepIdx(0);
     setShowStoryReminder(false);
@@ -405,6 +412,7 @@ export function WorkRecipes({
   }
 
   function closeWalkthrough() {
+    setSectorPreset("default");
     setActiveWalkthroughId(null);
     const url = new URL(window.location.href);
     url.searchParams.delete("recipe");
@@ -490,6 +498,34 @@ export function WorkRecipes({
                   </p>
                 </div>
               </div>
+
+              {/* Data Safety Tier Banner */}
+              {recipe.safetyLevel === "green" ? (
+                <div className="mt-3.5 flex items-center gap-2 rounded-xl bg-[var(--safety-green-bg)] px-3.5 py-2 text-xs text-[var(--safety-green-ink)]">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    <strong className="font-semibold">
+                      Green tier · Public / Safe data
+                    </strong>{" "}
+                    · Practice files are 100% synthetic and safe in any tool.
+                  </span>
+                </div>
+              ) : (
+                <div className="mt-3.5 flex items-start gap-2 rounded-xl bg-[var(--safety-yellow-bg)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--safety-yellow-ink)]">
+                  <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  <div>
+                    <p className="font-semibold">
+                      Yellow tier · Redact real names in real work (sample CSV is safe)
+                    </p>
+                    <p className="mt-0.5">
+                      The included Cedar Hollow practice file is 100% synthetic
+                      and safe to use anywhere. When running an equivalent
+                      internal workflow at work, use an approved work account
+                      and redact personal names, emails, and IDs first.
+                    </p>
+                  </div>
+                </div>
+              )}
 
               {/* Stackable Lego Blocks Strip */}
               <div className="mt-3.5 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-xs">
@@ -864,7 +900,16 @@ export function WorkRecipes({
                           className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                         >
                           <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                          <span>Download Checklist (.md)</span>
+                          <span>Download SKILL.md</span>
+                        </a>
+
+                        <a
+                          href={matchingSkill.zipUrl}
+                          download={`${matchingSkill.slug}.zip`}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                        >
+                          <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                          <span>Download .zip (Claude)</span>
                         </a>
                       </div>
                     </div>
@@ -1477,6 +1522,17 @@ export function WorkRecipes({
                           <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[var(--accent-terracotta-dark)]">
                             {categoryLabel}
                           </span>
+                          {recipe.safetyLevel === "green" ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2.5 py-0.5 text-[var(--safety-green-ink)]">
+                              <ShieldCheck className="h-3 w-3" />
+                              <span>Green tier · Public / Safe data</span>
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-yellow-bg)] px-2.5 py-0.5 text-[var(--safety-yellow-ink)]">
+                              <ShieldAlert className="h-3 w-3" />
+                              <span>Yellow tier · Internal-style task</span>
+                            </span>
+                          )}
                           {completedCount > 0 && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[var(--safety-green-ink)]">
                               <Check className="h-3 w-3" />
@@ -1555,7 +1611,9 @@ export function WorkRecipes({
                         <div className="flex flex-wrap items-center gap-2">
                           <button
                             type="button"
-                            onClick={() => copySkill(recipe.id, matchingSkill)}
+                            onClick={() =>
+                              copySkill(recipe.id, matchingSkill, "default")
+                            }
                             className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-semibold transition-colors ${
                               isCopied
                                 ? "bg-[var(--safety-green-ink)] text-white"
@@ -1581,7 +1639,16 @@ export function WorkRecipes({
                             className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                           >
                             <Download className="h-3 w-3 text-[var(--accent-teal)]" />
-                            <span>Checklist (.md)</span>
+                            <span>SKILL.md</span>
+                          </a>
+
+                          <a
+                            href={matchingSkill.zipUrl}
+                            download={`${matchingSkill.slug}.zip`}
+                            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                          >
+                            <Download className="h-3 w-3 text-[var(--accent-teal)]" />
+                            <span>.zip</span>
                           </a>
                         </div>
                       ) : (

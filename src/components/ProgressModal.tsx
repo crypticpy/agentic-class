@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,6 +20,7 @@ import {
   countAppBuilderDone,
   countCourseLessonsDone,
 } from "@data/course-outline";
+import { PLAYBOOK_STAGES } from "@data/portal-content";
 import recipesJson from "@data/recipes.json";
 import { WORK_SCREEN_TOTAL, WORK_SECTION } from "@data/put-ai-to-work";
 import { BRIDGE_SCREEN_TOTAL, BRIDGE_SECTION } from "@data/build-bigger-projects";
@@ -30,9 +31,14 @@ import {
   leadProgressKey,
 } from "@data/lead-and-govern";
 import { copyText } from "@/lib/clipboard";
+import {
+  buildProgressSummary,
+  buildReadinessBriefText,
+  type ProgressSummary,
+} from "@/lib/progressSummary";
+import type { RecipeItem } from "@/lib/types";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 
-const BRIEF_NOTES_STORAGE_KEY = "ai-at-work-brief-notes-v1";
 const SAFETY_GATE_STEP_KEY = "course-setup-safety";
 
 export interface ReadinessBriefPayload {
@@ -45,42 +51,48 @@ export interface ReadinessBriefPayload {
 interface ProgressModalProps {
   open: boolean;
   onClose: () => void;
+  summary?: ProgressSummary;
   onPrintReadinessBrief?: (brief: ReadinessBriefPayload) => void;
 }
 
 export function ProgressModal({
   open,
   onClose,
+  summary,
   onPrintReadinessBrief,
 }: ProgressModalProps) {
-  const { state, hydrated, replaceProgress, resetProgress } =
+  const { state, hydrated, setBriefNotes, replaceProgress, resetProgress } =
     useLearningProgress();
   const [copied, setCopied] = useState(false);
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
-  const [topWorkflow, setTopWorkflow] = useState("");
-  const [weeklyTimeReclaimed, setWeeklyTimeReclaimed] = useState("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(BRIEF_NOTES_STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as {
-        topWorkflow?: unknown;
-        weeklyTimeReclaimed?: unknown;
-      };
-      if (typeof parsed.topWorkflow === "string") {
-        setTopWorkflow(parsed.topWorkflow);
-      }
-      if (typeof parsed.weeklyTimeReclaimed === "string") {
-        setWeeklyTimeReclaimed(parsed.weeklyTimeReclaimed);
-      }
-    } catch {
-      // Ignore storage read errors in restricted browsers
-    }
-  }, []);
+  const totalRecipes = recipesJson.recipes.length;
+
+  const fallbackSummary = useMemo(
+    () =>
+      buildProgressSummary({
+        progress: state,
+        paths: [],
+        resources: [],
+        skills: [],
+        recipes: recipesJson.recipes as unknown as RecipeItem[],
+        stageTitles: PLAYBOOK_STAGES.map((s) => ({
+          stage: s.stage,
+          title: s.title,
+        })),
+      }),
+    [state]
+  );
+
+  const activeSummary = summary ?? fallbackSummary;
+
+  const readinessBriefText = useMemo(
+    () => buildReadinessBriefText(activeSummary, state, totalRecipes),
+    [activeSummary, state, totalRecipes]
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -96,29 +108,10 @@ export function ProgressModal({
 
   if (!open) return null;
 
-  function persistBriefNotes(nextWorkflow: string, nextTime: string) {
-    try {
-      window.localStorage.setItem(
-        BRIEF_NOTES_STORAGE_KEY,
-        JSON.stringify({
-          topWorkflow: nextWorkflow,
-          weeklyTimeReclaimed: nextTime,
-        })
-      );
-    } catch {
-      // Ignore storage write errors in restricted browsers
-    }
-  }
-
-  function handleTopWorkflowChange(value: string) {
-    setTopWorkflow(value);
-    persistBriefNotes(value, weeklyTimeReclaimed);
-  }
-
-  function handleWeeklyTimeChange(value: string) {
-    setWeeklyTimeReclaimed(value);
-    persistBriefNotes(topWorkflow, value);
-  }
+  const topWorkflow = hydrated ? state.briefNotes.topWorkflow : "";
+  const weeklyTimeReclaimed = hydrated
+    ? state.briefNotes.weeklyTimeReclaimed
+    : "";
 
   const safetyGateDone =
     hydrated && state.completedAppSteps.includes(SAFETY_GATE_STEP_KEY);
@@ -146,7 +139,6 @@ export function ProgressModal({
       ).length
     : 0;
 
-  const totalRecipes = recipesJson.recipes.length;
   const recipeMetrics = hydrated
     ? recipesJson.recipes.reduce(
         (acc, recipe) => {
@@ -188,78 +180,12 @@ export function ProgressModal({
     topWorkflow.trim().length > 0 ||
     weeklyTimeReclaimed.trim().length > 0;
 
-  function formatTodayDate(): string {
-    return new Date().toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  }
-
-  function buildReadinessBriefBody(today: string): string {
-    const safetyStatus = safetyGateDone
-      ? "Completed (1.1 Setup & Safety checked off)"
-      : "Not yet completed (review 1.1 Setup & Safety before using workplace data)";
-
-    const lines = [
-      `Date: ${today}`,
-      "Attestation: Self-attested from local browser progress. No login or server verification.",
-      "",
-      "DATA SAFETY GATE",
-      `- Core Data Safety Gate (1.1 Setup & Safety): ${safetyStatus}`,
-      "",
-      "PROGRESS SUMMARY",
-      `- Core Course (3 Parts): ${courseDone} of ${COURSE_SCREEN_TOTAL} screens completed`,
-      `- Practical Toolkit (Work Recipes): ${completedRecipesCount} of ${totalRecipes} completed (${startedRecipesCount} started)`,
-      `- Advanced Workflows: ${workDone} of ${WORK_SCREEN_TOTAL} screens completed`,
-      `- Build a Starter App: ${appDone} of ${APP_BUILDER_SCREEN_TOTAL} screens completed`,
-      `- Folder-Based AI Tools: ${bridgeDone} of ${BRIDGE_SCREEN_TOTAL} screens completed`,
-      `- Lead & Govern Playbook: ${leadDone} of ${LEAD_GOVERN_MODULE_TOTAL} modules completed`,
-      `- AI Concepts Field Guide: ${guideDone} of ${GUIDE_ENTRY_TOTAL} briefings read`,
-    ];
-
-    const trimmedWorkflow = topWorkflow.trim();
-    const trimmedTime = weeklyTimeReclaimed.trim();
-    if (trimmedWorkflow || trimmedTime) {
-      lines.push("", "WORKFLOW & IMPACT REFLECTION");
-      if (trimmedWorkflow) {
-        lines.push(`- Top workflow improved: ${trimmedWorkflow}`);
-      }
-      if (trimmedTime) {
-        lines.push(`- Estimated weekly time reclaimed: ${trimmedTime}`);
-      }
-    }
-
-    const noteEntries = Object.entries(state.lessonNotes).filter(
-      ([, v]) => v.trim().length > 0
-    );
-    if (noteEntries.length > 0) {
-      lines.push("", "PERSONAL NOTES");
-      for (const [id, text] of noteEntries) {
-        lines.push(`- [${id}]: ${text.trim()}`);
-      }
-    }
-
-    return lines.join("\n");
-  }
-
-  function buildPlainTextReport(): string {
-    const today = formatTodayDate();
-    return [
-      "Self-Attested AI Readiness & Impact Brief",
-      "Getting Started with AI at Work",
-      "",
-      buildReadinessBriefBody(today),
-    ].join("\n");
-  }
-
   function handlePrintReadinessBrief() {
-    const today = formatTodayDate();
     const brief: ReadinessBriefPayload = {
-      generatedOn: today,
+      generatedOn: activeSummary.generatedOn,
       totalDone: courseDone,
       totalLessons: COURSE_SCREEN_TOTAL,
-      bodyText: buildReadinessBriefBody(today),
+      bodyText: readinessBriefText,
     };
     if (onPrintReadinessBrief) {
       onPrintReadinessBrief(brief);
@@ -270,7 +196,7 @@ export function ProgressModal({
   }
 
   async function handleCopy() {
-    if (await copyText(buildPlainTextReport())) {
+    if (await copyText(readinessBriefText)) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
@@ -289,7 +215,7 @@ export function ProgressModal({
   }
 
   function handleDownloadTextSummary() {
-    const blob = new Blob([buildPlainTextReport()], {
+    const blob = new Blob([readinessBriefText], {
       type: "text/plain;charset=utf-8",
     });
     const url = URL.createObjectURL(blob);
@@ -459,8 +385,8 @@ export function ProgressModal({
             Optional Readiness Brief Reflection
           </p>
           <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
-            Stored only in this browser and included when you print, copy, or
-            download your brief.
+            Stored only in this browser, backed up with your .json file, and
+            included when you print, copy, or download your brief.
           </p>
           <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
             <div>
@@ -474,7 +400,7 @@ export function ProgressModal({
                 id="brief-top-workflow"
                 type="text"
                 value={topWorkflow}
-                onChange={(e) => handleTopWorkflowChange(e.target.value)}
+                onChange={(e) => setBriefNotes({ topWorkflow: e.target.value })}
                 placeholder="e.g., Monthly program summary & action log"
                 maxLength={140}
                 className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/75"
@@ -491,7 +417,9 @@ export function ProgressModal({
                 id="brief-weekly-time"
                 type="text"
                 value={weeklyTimeReclaimed}
-                onChange={(e) => handleWeeklyTimeChange(e.target.value)}
+                onChange={(e) =>
+                  setBriefNotes({ weeklyTimeReclaimed: e.target.value })
+                }
                 placeholder="e.g., 1.5 hours/week"
                 maxLength={80}
                 className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/75"
@@ -585,13 +513,6 @@ export function ProgressModal({
                 type="button"
                 onClick={() => {
                   resetProgress();
-                  setTopWorkflow("");
-                  setWeeklyTimeReclaimed("");
-                  try {
-                    window.localStorage.removeItem(BRIEF_NOTES_STORAGE_KEY);
-                  } catch {
-                    // Ignore
-                  }
                   setConfirmingReset(false);
                   setStatusMsg("Progress cleared.");
                 }}

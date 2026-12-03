@@ -39,7 +39,7 @@ Ask the user two quick questions:
 - The main page file: the screen the user actually sees and clicks
 
 ## Stage 3: Take Save Point #1
-As soon as the first list screen shows cleanly, take Save Point #1 before adding features: in a chat tool, show the full code so the user can save a dated copy (for example, `signout_working_v1.txt`); in a browser builder, bookmark or checkpoint the version; in a project folder, make a Git commit (setting up Git first if the folder is on their computer):
+As soon as the first list screen loads without errors, take Save Point #1 before adding features: in a chat tool, show the full code so the user can save a dated copy (for example, `signout_working_v1.txt`); in a browser builder, bookmark or checkpoint the version; in a project folder, make a Git commit (setting up Git first if the folder is on their computer):
 - Explain in one sentence: *"If our next edit breaks anything, we can rewind right back to this working version."*
 - Tell the user where to find this Save Point later.
 

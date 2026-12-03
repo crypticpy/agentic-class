@@ -35,4 +35,4 @@ skill: survey-story-builder
 - **Header cards:** `33 Unique Respondents`, `4.0 / 5 Satisfaction (n = 31)`, `24 min Median Commute`.
 - **Filter buttons:** `All Staff (n=33)`, `Operations & Facilities (n=13)`, `Customer Support (n=10)`, `Finance (n=10)` (preventing both small-group exposure and subtraction attacks).
 - **Clickable theme tabs:** `Flexible Start Times`, `Quiet Rooms`, `Parking & Transit`, `Core Days`.
-- **Footer:** Plain-English privacy note explaining why groups under 5 are rolled up rather than shown separately, and how the 240-min commute outlier and 1 remote entry are handled.
+- **Footer:** Plain-language privacy note explaining why groups under 5 are rolled up rather than shown separately, and how the 240-min commute outlier and 1 remote entry are handled.

@@ -20,6 +20,7 @@ import {
   Lightbulb,
   MessagesSquare,
   PencilRuler,
+  Printer,
   ShieldCheck,
   Target,
   Wrench,
@@ -196,7 +197,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                     {section.title}
                   </h1>
                 </div>
-                <div className="flex flex-col items-start gap-2 sm:items-end">
+                <div className="flex flex-col items-start gap-2 sm:items-end print:hidden">
                   <nav
                     aria-label="Build and Automate tracks"
                     className="inline-flex flex-wrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold print:hidden"
@@ -250,7 +251,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                 role="tablist"
                 aria-label={section.unitWord ? `${section.unitWord}s` : "Units"}
                 onKeyDown={onTabListKeyDown}
-                className="mt-3 flex flex-wrap gap-1.5"
+                className="mt-3 flex flex-wrap gap-1.5 print:hidden"
               >
                 {section.liveUnits.map((u) => {
                   const selected = u.id === unit.id;
@@ -294,7 +295,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
               {(unit.screens ?? []).length > 1 && (
                 <nav
                   aria-label={`Screens in ${unit.title}`}
-                  className="mt-2.5 flex flex-wrap gap-1.5"
+                  className="mt-2.5 flex flex-wrap gap-1.5 print:hidden"
                 >
                   {(unit.screens ?? []).map((s) => {
                     const selected = s.id === screen.id;
@@ -329,12 +330,22 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
 
             {/* Screen header */}
             <header>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                {screen.kind === "capstone"
-                  ? "Final project"
-                  : `Screen ${screen.label}`}{" "}
-                · about {screen.minutes} minutes
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+                  {screen.kind === "capstone"
+                    ? "Final project"
+                    : `Screen ${screen.label}`}{" "}
+                  · about {screen.minutes} minutes
+                </p>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)] print:hidden"
+                >
+                  <Printer className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                  <span>Print / Save Screen PDF</span>
+                </button>
+              </div>
               <h2 className="mt-1 font-editorial text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
                 {screen.title}
               </h2>
@@ -504,7 +515,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                     <button
                       type="button"
                       onClick={() => copy("skill", skill.copyPromptText)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] print:hidden"
                     >
                       {copiedKey === "skill" ? (
                         <Check className="h-3 w-3 text-[var(--safety-green-ink)]" />
@@ -517,15 +528,23 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                     </button>
                     <a
                       href={skill.downloadUrl}
-                      download
-                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                      download={`${skill.slug}-SKILL.md`}
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] print:hidden"
                     >
                       <Download className="h-3 w-3" />
                       <span>Download SKILL.md</span>
                     </a>
+                    <a
+                      href={skill.zipUrl}
+                      download={`${skill.slug}.zip`}
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] print:hidden"
+                    >
+                      <Download className="h-3 w-3" />
+                      <span>Download .zip (Claude)</span>
+                    </a>
                     <Link
                       href="/skills"
-                      className="text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                      className="text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 print:hidden"
                     >
                       Browse all skills
                     </Link>
@@ -623,7 +642,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
             {!nextScreen && <ComingNext section={section} />}
 
             {/* Back / Mark done / Next */}
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6 print:hidden">
               {prevScreen ? (
                 <button
                   type="button"
@@ -728,7 +747,7 @@ function PromptBox({
         <button
           type="button"
           onClick={onCopy}
-          className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+          className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)] print:hidden"
         >
           {copied ? (
             <Check className="h-3 w-3" />
@@ -778,7 +797,7 @@ function Welcome({
           <button
             type="button"
             onClick={() => onOpenTranslator()}
-            className="mt-3 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
+            className="mt-3 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80 print:hidden"
           >
             Unfamiliar term? Open the Buzzwords glossary →
           </button>

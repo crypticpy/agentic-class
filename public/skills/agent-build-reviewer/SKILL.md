@@ -17,7 +17,7 @@ Help a non-developer decide whether something an agent built is good enough, by 
 1. **Do not change any file while reviewing.** Report first. The user decides what to fix.
 2. **Test behavior against known answers.** A result is confirmed only when it matches a number or fact the user can check by hand.
 3. **Say what you did not check.** Never describe something as tested when you only read it.
-4. **Plain Language.** Do not show code unless the user asks.
+4. **Plain language.** Do not show code unless the user asks.
 
 ## Step 1: List What Changed
 List every file that was created, changed or deleted in this session, with one line on why. Flag anything outside the project folder and any change to an original data file.

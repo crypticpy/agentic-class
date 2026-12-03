@@ -23,7 +23,7 @@ skill: put-ai-to-work-coach
 | Drafter | The one-page update | Add anything that is not in a handoff | Primary work chat |
 | Critic | A ranked list of objections | See the reasoning first, or repeat a settled objection | Fresh chat (or second model) |
 
-The team shares one project space: standing instructions, five reference files and a plain-text running log that copies cleanly across models.
+The team shares one project space: standing instructions, five reference files and a plain-text running log that copies directly across models.
 
 ## 3. My scheduled briefings (standing orders)
 | When | What | Sources |

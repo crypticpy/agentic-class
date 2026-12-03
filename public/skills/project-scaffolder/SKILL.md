@@ -11,7 +11,7 @@ metadata:
 # Project Scaffolder (Stage 0 Project Setup)
 
 ## Objective
-Turn a vague idea or messy request into an organized **Project Folder (Context Packet)** with clear boundaries, realistic milestones, and a single source of truth before generating any final work.
+Turn a vague idea or messy request into an organized **Project Folder (Context Packet)** with clear boundaries, realistic milestones, and one authoritative project brief before generating any final work.
 
 ## Step 1: Ask 5 Focused Intake Questions (Do Not Skip)
 Before writing the brief or setting up files, ask the user these 5 questions in plain language and wait for their answers (accept short bullet replies):

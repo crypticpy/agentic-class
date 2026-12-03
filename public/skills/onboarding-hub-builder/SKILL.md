@@ -29,8 +29,8 @@ Inspect the pasted SOP and report:
 
 ## Step 2: Single-File Interactive HTML Onboarding Hub & Self-Check Loop
 Before presenting the finished HTML mini-site, run an internal self-check pass and fix any gap yourself:
-- Verify zero unstated fees, benefits, phone extensions, or live URLs were invented outside the attached SOP, and confirm every flagged link/gap stays visibly marked `[Confirm Before Publishing]`.
-- Verify all 4 navigation tabs switch cleanly with accessible contrast and the Week 1 checklist clearly states that checkboxes save in this browser only (and wraps any browser-storage code safely so sandboxed previews never crash).
+- Verify no unstated fees, benefits, phone extensions, or live URLs were invented outside the attached SOP, and confirm every flagged link/gap stays visibly marked `[Confirm Before Publishing]`.
+- Verify all 4 navigation tabs switch without errors, meet accessible contrast, and clearly state on the Week 1 checklist that checkboxes save in this browser only (wrapping any browser-storage code safely so sandboxed previews never crash).
 - Verify the **Source & Last Verified** footer displays the exact SOP #, Document Owner, Effective Date, and Next Scheduled Review Date.
 
 Generate one clean, self-contained HTML file featuring:

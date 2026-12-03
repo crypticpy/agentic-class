@@ -24,7 +24,7 @@ Before drafting anything, remind the user once to share only non-confidential de
 
 1. **Tool Purpose & Audience:** What does this shared AI tool or agent do, who will use it (internal team, whole department, or public residents), and what platform does it run on?
 2. **Autonomy Level & Actions:** Does it only read and summarize documents (Tier 1), stage multi-step drafts for a human to approve (Tier 2), or face residents / trigger state-changing actions (Tier 3)?
-3. **Data Scope & Worst Realistic Mistake:** What is the highest data tier (Green or Yellow, confirming zero Red/OT-SCADA data), and what is the worst harm if the tool gives a wrong answer or hits an indirect prompt injection?
+3. **Data Scope & Worst Realistic Mistake:** What is the highest data tier (Green or Yellow, confirming no Red or OT/SCADA data), and what is the worst harm if the tool gives a wrong answer or hits an indirect prompt injection?
 4. **Dual Owners:** Who will serve as the single Named Business Owner (plus backup), and who is the Named IT Support Owner responsible for connectors, spending caps, and off-switch execution?
 5. **Manual Fallback & Test Cases:** How does the team keep operating manually if the AI goes offline, and what 3 to 5 common question categories (plus out-of-scope topics) should the Known-Answer Test cover?
 

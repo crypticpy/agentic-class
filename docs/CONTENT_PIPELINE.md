@@ -12,8 +12,8 @@ This document defines the repeatable 5-stage workflow used to research, author, 
      - Template field outlines and realistic numerical heuristics
      - Explicit *"Confirm with Legal / IT"* guardrails for jurisdiction-specific rules
 
-2. **Stage 2 · Curriculum Writer & Template Agent (Plain-English Authoring)**
-   - **Goal:** Consume ONLY the Stage 1 Research Brief + `AGENTS.md` and `.agents/rules/portal-ux-rules.md` to write scannable, warm, plain-English modules and ready-to-use assets.
+2. **Stage 2 · Curriculum Writer & Template Agent (Plain-Language Authoring)**
+   - **Goal:** Consume ONLY the Stage 1 Research Brief + `AGENTS.md` and `.agents/rules/portal-ux-rules.md` to write scannable, warm, plain-language modules and ready-to-use assets.
    - **Outputs:**
      - Structured JSON module entries (explanation, 4 structured pillars/quadrants, realistic workplace scenario, *"When to reach for this / Red flags"*, *"Questions leadership will ask + plain answers"*, verified `"Evidence & Citations"` links, self-contained Coach/Teach-Me prompt, reflection questions)
      - Copyable/downloadable Markdown templates under `public/templates/<slug>.md`

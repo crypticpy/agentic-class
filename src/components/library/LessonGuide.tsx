@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Check, Copy, Lightbulb, LifeBuoy, ListChecks, Target } from "lucide-react";
 import type {
   LessonGuide as LessonGuideData,
@@ -11,7 +10,7 @@ import type {
   WorkedExample,
 } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
-import { assetUrl } from "@/lib/assetUrl";
+import { EditorialFigure } from "../EditorialDiagrams";
 import { ExamplePanel, PracticeFileLinks } from "../learning-extras";
 import { PlatformHelp } from "../PlatformHelp";
 
@@ -130,21 +129,12 @@ export function LessonGuide({
                   </p>
 
                   {step.visual && (
-                    <figure className="mt-2.5 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 shadow-xs">
-                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-[var(--bg-canvas)]">
-                        <Image
-                          src={assetUrl(step.visual.src)}
-                          alt={step.visual.alt}
-                          fill
-                          className="object-contain"
-                        />
-                      </div>
-                      {step.visual.caption && (
-                        <figcaption className="px-2 pt-2 text-xs text-[var(--ink-muted)]">
-                          {step.visual.caption}
-                        </figcaption>
-                      )}
-                    </figure>
+                    <EditorialFigure
+                      src={step.visual.src}
+                      alt={step.visual.alt}
+                      className="mt-2.5 bg-[var(--bg-surface)] shadow-xs"
+                      caption={step.visual.caption}
+                    />
                   )}
 
                   {step.show === "skillPrompt" && linkedSkill && (

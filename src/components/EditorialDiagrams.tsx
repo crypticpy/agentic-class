@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import Image from "next/image";
 import { assetUrl } from "@/lib/assetUrl";
 
@@ -8,6 +8,7 @@ export interface EditorialFigureProps {
   width?: number;
   height?: number;
   className?: string;
+  caption?: ReactNode;
 }
 
 function DiagramHeader({
@@ -809,12 +810,84 @@ const STRUCTURED_DIAGRAMS: Record<string, ComponentType> = {
   "/images/solo-agile-product-loop.webp": SoloAgileLoopDiagram,
 };
 
+export const VISUAL_TEXT_SUMMARIES: Record<string, string[]> = {
+  "/images/four-stage-journey.webp": [
+    "Stage 1 (Learn AI Basics Safely): Build core habits in any chat or notebook tool using Project Folders, grounded citations, verified numbers, and reusable checklists.",
+    "Stage 2 (Put AI to Work & Build a Starter App): Apply multi-step workflows, critic passes, and scoped 3-screen prototypes to real recurring office work.",
+    "Stage 3 (Folder-Based AI Tools): Work directly inside local project folders with coding and cowork agents, using Save Points and clean file boundaries.",
+    "Stage 4 (Lead & Govern AI): Guide team rollouts with low-risk quick wins, right-sized seat budgets, clear governance lanes, and ongoing upkeep.",
+  ],
+  "/images/playbook-journey.webp": [
+    "Stage 0 (Set Up Your Project Folder): Save a 1-page Project Brief and organize official sources before asking AI to draft anything.",
+    "Stages 1 and 2 (Grounded Research & Brainstorming): Lock AI to trusted source documents with citations, then explore 2 to 3 framing angles.",
+    "Stages 3 and 4 (Plan-Before-Build & AI Council): Approve a numbered blueprint first and stress-test drafts with four reviewer roles while you keep the final call.",
+    "Stages 5 and 6 (Verified Deliverable & Saved Checklist): Fact-check numbers and citations by hand, then package winning steps into a reusable SKILL.md checklist.",
+  ],
+  "/images/building-blocks-visual.webp": [
+    "Skill (Saved Checklist): A plain-text set of repeatable instructions you can read line by line and reuse across tools.",
+    "Connector (App Keycard): Scoped, IT-approved access that lets an AI tool read or act in another workplace app.",
+    "MCP (Universal Plug): The open standard interface behind modern Connectors so AI hosts talk to external tools consistently.",
+    "Orchestrator + Human Review: A project-manager setup that coordinates multi-step work while keeping a person in charge of approvals and final checks.",
+  ],
+  "/images/app-safety-gear.webp": [
+    "Git (Save Points & Undo): Named snapshots of your working files so you can rewind in seconds if an AI edit breaks a screen.",
+    "Virtual Environment (Separate Toolboxes): Keeps each project's add-ons in its own isolated box so one experiment never breaks another.",
+    "Sandbox (Safe Practice Space): A fenced workspace running strictly on synthetic Green sample data with zero live workplace records or secrets.",
+  ],
+  "/images/guide-leading-governance.webp": [
+    "Prioritize low-risk, high-value wins: Start with recurring public or non-sensitive tasks that staff can verify in minutes.",
+    "Right-size licenses and budgets: Begin on workplace-included chat, review paid seats every 90 days, and set hard monthly caps on metered agents.",
+    "Publish three visible governance lanes: Match approval speed to actual data and system risk so staff use supported paths instead of shadow accounts.",
+    "Share Day 2 maintenance: Pair named department tool owners with a lightweight Central IT registry so active helpers stay accurate.",
+  ],
+  "/images/who-decides-diagram.webp": [
+    "1. One-Time Chat Prompt: You decide on the spot for a quick, one-off request.",
+    "2. Saved Checklist (Workflow): You write the fixed steps once, and AI follows the exact same routine every week or month.",
+    "3. Multi-Step Agent: You set the goal and guardrails, and AI chooses its own steps and tools when the path cannot be planned ahead.",
+    "Takeaway: Most recurring office routines belong in the middle option (Saved Checklist) because you already know the steps.",
+  ],
+  "/images/project-folder-anatomy.webp": [
+    "Project_Brief (Top level): A 1-page anchor stating the bottom-line goal, audience, deadline, and what is out of scope.",
+    "01_Sources: Official policy PDFs and clean, non-sensitive sample spreadsheets kept untouched.",
+    "02_Research_and_Notes: Verified summaries, section citations, and Restart Notes saved outside scrolling chat.",
+    "03_Drafts_and_Critique: Working outlines, editable page drafts, and 4-Role AI Council review decisions.",
+    "04_Final_Deliverable: The human-checked final document alongside any reusable SKILL.md checklist.",
+  ],
+  "/images/grounded-vs-open-chat.webp": [
+    "Open Chat: Pulls from general internet memory and can blend your local rules with plausible-sounding guesses.",
+    "Grounded Notebook: Answers strictly from the specific PDFs or notes you uploaded and attaches clickable [1] and [2] source citations.",
+    "Honest boundaries: When a detail is not in your uploaded files, a grounded setup states that it is not found instead of inventing an answer.",
+    "Verification habit: Always click 2 to 3 citation markers yourself and ask one 'missing-fact' test question before relying on policy answers.",
+  ],
+  "/images/five-csv-traps.webp": [
+    "1. Mixed date formats: Inconsistent month labels (such as '2026-07' mixed with 'Aug 2026') can scramble monthly groupings.",
+    "2. Duplicate rows: Identical entries (such as a September program row listed twice) quietly inflate automated totals.",
+    "3. Blank cells: Missing revenue or attendance cells may be skipped, treated as zero, or guessed unless flagged first.",
+    "4. Numbers stored as text: Quoted figures like '\"2,072\"' can be ignored by spreadsheet =SUM() formulas.",
+    "5. Missing months: Omitted program rows need a human check rather than invented numbers, paired with one manual grand-total check in Excel.",
+  ],
+  "/images/ai-council-roles.webp": [
+    "Strategy Lead: Tests whether the bottom-line goal, scope, and executive takeaway are clear.",
+    "Design & Clarity Critic: Flags dense paragraphs, visual clutter, and confusing hierarchy.",
+    "Skeptic & Evidence Checker: Hunts for unsupported claims, missing citations, privacy risks, and edge cases.",
+    "End-User Advocate: Checks whether busy frontline staff or residents can understand and act on the draft immediately.",
+    "You in the Decision Chair: Require at least 2 concrete objections per reviewer, then choose which fixes to accept or reject and why.",
+  ],
+  "/images/where-app-data-lives.webp": [
+    "1. This Browser Only (Local Storage): Saves practice entries on one device with zero account setup, ideal for solo Green-data prototypes.",
+    "2. Shared Microsoft List or Google Sheet: Gives a small team one shared table inside tools your workplace IT already supports.",
+    "3. Shared Database (such as Supabase): Powers larger multi-user apps, and requires sign-ins, Row-Level Security rules, and IT review.",
+    "Rule of thumb: Pick the simplest storage that matches who needs access, and consult IT before storing any real workplace records.",
+  ],
+};
+
 export function EditorialFigure({
   src,
   alt,
   width = 1376,
   height = 768,
   className = "",
+  caption,
 }: EditorialFigureProps) {
   const DiagramComponent = STRUCTURED_DIAGRAMS[src];
 
@@ -843,6 +916,8 @@ export function EditorialFigure({
     );
   }
 
+  const bulletSummary = VISUAL_TEXT_SUMMARIES[src];
+
   return (
     <figure
       className={`overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 ${className}`.trim()}
@@ -854,13 +929,26 @@ export function EditorialFigure({
         height={height}
         className="h-auto w-full rounded-xl"
       />
+      {caption && (
+        <figcaption className="px-2 pt-2 text-xs text-[var(--ink-muted)]">
+          {caption}
+        </figcaption>
+      )}
       <details className="mt-2 px-2 pb-1">
         <summary className="cursor-pointer rounded-md px-1.5 py-1 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">
           Plain-language text version (screen-reader &amp; translation friendly)
         </summary>
-        <p className="mt-1.5 border-t border-[var(--border-subtle)] pt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-          {alt}
-        </p>
+        {bulletSummary ? (
+          <ul className="mt-1.5 list-disc space-y-1 border-t border-[var(--border-subtle)] pt-2 pl-5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            {bulletSummary.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-1.5 border-t border-[var(--border-subtle)] pt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            {alt}
+          </p>
+        )}
       </details>
     </figure>
   );

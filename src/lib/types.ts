@@ -364,15 +364,22 @@ export interface LearningPath {
   modules: LearningModule[];
 }
 
+export type SkillCategory =
+  | "deliverable"
+  | "process"
+  | "governance"
+  | "app-dev";
+
 export interface SkillAsset {
   slug: string;
   name: string;
   plainTitle: string;
   description: string;
-  category: "process" | "deliverable";
+  category: SkillCategory;
   author: string;
   version: string;
   downloadUrl: string;
+  zipUrl: string;
   copyPromptText: string;
   bodyMarkdown: string;
   rawMarkdown: string;

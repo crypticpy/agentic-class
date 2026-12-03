@@ -4,9 +4,10 @@
  *
  * Generates:
  *  1. public/templates/scorm-launch-kit/scorm-launch-wrapper.zip
- *     (imsmanifest.xml + index.html at ZIP root for SCORM 1.2 LMS upload)
+ *     (imsmanifest.xml + index.html + README.md at ZIP root for SCORM 1.2 LMS upload)
  *  2. public/templates/leader-templates-bundle.zip
- *     (README-START-HERE.html + all 13 printable HTML templates + all 13 Markdown sources + pilot-value-tracker.csv)
+ *     (README-START-HERE.html + all 13 printable HTML templates + all 13 Markdown sources
+ *      + 6 Spanish handouts (.html + .md) under espanol/ + pilot-value-tracker.csv)
  *
  * Zero external dependencies; uses Node built-in zlib + deterministic DOS timestamps.
  */
@@ -480,7 +481,7 @@ function wrapPrintableHtml(title, bodyHtml, slug) {
 `;
 }
 
-function buildBundleIndexHtml(templates) {
+function buildBundleIndexHtml(templates, spanishHandouts = []) {
   const cohortSlugs = new Set([
     "cohort-in-a-box-30-day",
     "manager-4-week-micro-habits",
@@ -500,10 +501,25 @@ function buildBundleIndexHtml(templates) {
       )
       .join("\n")}</div>`;
 
+  const spanishSection =
+    spanishHandouts.length > 0
+      ? `
+    <h2>3. Espa&ntilde;ol &middot; Gu&iacute;as Esenciales para el Equipo (${spanishHandouts.length} Folletos)</h2>
+    <div class="card-grid">${spanishHandouts
+      .map(
+        (item) =>
+          `<a class="card" href="espanol/${escapeHtml(item.slug)}.html">
+            <div class="card-title">${escapeHtml(item.title)}</div>
+            <div class="card-meta">Abrir versi&oacute;n imprimible &rarr; (espanol/${escapeHtml(item.slug)}.html &middot; fuente .md incluida)</div>
+          </a>`
+      )
+      .join("\n")}</div>`
+      : "";
+
   const body = `
     <h1>Leader &amp; Cohort Templates Bundle</h1>
     <blockquote>
-      <p><strong>Start here:</strong> Double-click any card below to open a clean, printable template right in your web browser. Use <strong>Print / Save as PDF</strong> or copy and paste directly into Word, Google Docs, SharePoint, or email. Plain Markdown source files are also included in the <code>markdown-source/</code> folder.</p>
+      <p><strong>Start here:</strong> Double-click any card below to open a clean, printable template right in your web browser. Use <strong>Print / Save as PDF</strong> or copy and paste directly into Word, Google Docs, SharePoint, or email. Plain Markdown source files are also included in <code>markdown-source/</code> and Spanish handouts in <code>espanol/</code>.</p>
     </blockquote>
 
     <h2>1. 30-Day Team Rollout &amp; Measurement Kit</h2>
@@ -517,6 +533,7 @@ function buildBundleIndexHtml(templates) {
 
     <h2>2. Lead &amp; Govern Templates (10 Core Worksheets)</h2>
     ${renderCards(leaderItems)}
+    ${spanishSection}
 
     <hr />
     <p><strong>Reminder:</strong> These starter templates are educational tools, not legal, HR, or IT security advice. Confirm approved tools, data rules, and procurement steps with your internal IT Business Relationship Manager (BRM), HR, and Legal partners before publishing.</p>
@@ -533,7 +550,7 @@ function buildBundleIndexHtml(templates) {
 <body>
   <article class="page">
     <div class="toolbar">
-      <span>Getting Started with AI at Work · Offline Template Pack (${templates.length} Templates + 1 CSV Tracker)</span>
+      <span>Getting Started with AI at Work · Offline Template Pack (${templates.length} Templates + ${spanishHandouts.length} Spanish Handouts + 1 CSV Tracker)</span>
       <div class="toolbar-actions">
         <button class="btn btn-primary" type="button" onclick="window.print()">Print Index</button>
       </div>
@@ -547,7 +564,7 @@ function buildBundleIndexHtml(templates) {
 
 function main() {
   // 1. Build deterministic SCORM 1.2 launcher wrapper ZIP
-  const scormFiles = ["imsmanifest.xml", "index.html"];
+  const scormFiles = ["imsmanifest.xml", "index.html", "README.md"];
   const scormEntries = scormFiles.map((fileName) => {
     const filePath = path.join(scormDir, fileName);
     if (!fs.existsSync(filePath)) {
@@ -598,13 +615,47 @@ function main() {
     });
   }
 
+  // Package Spanish handouts from public/templates/es/ (*.md and *.html) under espanol/
+  const spanishDir = path.join(templatesDir, "es");
+  const spanishHandouts = [];
+  let spanishFileCount = 0;
+
+  if (fs.existsSync(spanishDir)) {
+    const esFiles = fs
+      .readdirSync(spanishDir)
+      .filter((f) => f.endsWith(".md") || f.endsWith(".html"))
+      .sort();
+
+    for (const esFile of esFiles) {
+      const fullPath = path.join(spanishDir, esFile);
+      bundleEntries.push({
+        name: `espanol/${esFile}`,
+        data: fs.readFileSync(fullPath),
+      });
+      spanishFileCount++;
+    }
+
+    const esMdFiles = esFiles.filter((f) => f.endsWith(".md"));
+    for (const esMd of esMdFiles) {
+      const slug = esMd.replace(/\.md$/, "");
+      if (!esFiles.includes(`${slug}.html`)) continue;
+      const mdRaw = fs.readFileSync(path.join(spanishDir, esMd), "utf8");
+      const titleMatch = mdRaw.match(/^#\s+(.+)$/m);
+      const title = titleMatch ? titleMatch[1].trim() : slug;
+      spanishHandouts.push({ slug, title });
+    }
+  }
+
   bundleEntries.push({
     name: "pilot-value-tracker.csv",
     data: fs.readFileSync(csvPath),
   });
   bundleEntries.push({
     name: "README-START-HERE.html",
-    data: Buffer.from(buildBundleIndexHtml(templateMeta), "utf8"),
+    data: Buffer.from(
+      buildBundleIndexHtml(templateMeta, spanishHandouts),
+      "utf8"
+    ),
   });
 
   const bundleZipPath = path.join(templatesDir, "leader-templates-bundle.zip");
@@ -614,7 +665,7 @@ function main() {
   console.log(
     `Built deterministic bundles:\n` +
       ` - ${path.relative(root, scormZipPath)} (${scormEntries.length} files, ${scormZipBuf.length} bytes)\n` +
-      ` - ${path.relative(root, bundleZipPath)} (${bundleEntries.length} files: ${mdFiles.length} .md + ${mdFiles.length} .html + CSV + index, ${bundleZipBuf.length} bytes)`
+      ` - ${path.relative(root, bundleZipPath)} (${bundleEntries.length} files: ${mdFiles.length} .md + ${mdFiles.length} .html + ${spanishFileCount} espanol/ + CSV + index, ${bundleZipBuf.length} bytes)`
   );
 }
 

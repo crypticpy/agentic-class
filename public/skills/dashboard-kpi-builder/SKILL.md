@@ -30,7 +30,7 @@ For each KPI, output a structured card:
 - **Best Visual Type** (KPI card, trend line, horizontal bar, or stacked bar; avoid cluttered 3D charts or overloaded pie charts)
 
 ## Step 3: Layout Blueprint (1-Screen Scannability)
-Organize the dashboard into 3 calm tiers:
+Organize the dashboard into 3 clear tiers:
 1. **Top Row (Headline Numbers):** 3–5 KPI summary cards with period-over-period change
 2. **Middle Row (Drivers & Trends):** 2 focused charts explaining *why* the headline numbers moved
 3. **Bottom Row (Action Table):** Top 5 exceptions, bottlenecks, or items needing follow-up

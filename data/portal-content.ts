@@ -128,7 +128,7 @@ export const ACCESS_TIERS: AccessTier[] = [
     examples: "Free ChatGPT, Claude, Gemini, or unlicensed Microsoft 365 Copilot Chat at work",
     plainEnglish: "A free chat account where you paste context and copy answers out. Every part of this course works here.",
     whatWorksHere: [
-      "Every lesson in Parts 1–4 works using 1-click Copy as Prompt and clean exported files.",
+      "Every lesson in Parts 1 to 4 works using 1-click Copy as Prompt and clean exported files.",
       "Starter Skills automatically highlight Copy as Prompt first. Some exercises upload a practice file; if your tool blocks uploads, paste the file's text instead.",
       "Stick to Green (public or made-up) sample data whenever using a personal free account."
     ],
@@ -166,7 +166,7 @@ export const ACCESS_TIERS: AccessTier[] = [
     whatWorksHere: [
       "Starter Skills automatically highlight Download SKILL.md first so you can install checklists once and reuse them.",
       "Work Recipes default to the Cowork / Agent view alongside the Quick Base Chat option.",
-      "Always pair higher-power modes with Manual / Checkpoint approval and our Part 1–3 folder habits."
+      "Always pair higher-power modes with Manual / Checkpoint approval and our Parts 1 to 3 folder habits."
     ],
     recommendedStart: "Start with Part 1 so your Project Folder, source-grounding, and review habits are in place before you hand AI multi-step work.",
     recommendedPathId: "path-foundations",
@@ -183,10 +183,10 @@ export const ACCESS_TIERS: AccessTier[] = [
     plainEnglish: "You are already experimenting with coding agents or browser app builders. This course gives you the structure, safety checks, and IT habits to use them well.",
     whatWorksHere: [
       "Starter Skills highlight Download SKILL.md first so you can drop checklists straight into your workspace.",
-      "Part 1–3 build the exact Project Brief, Plan-Before-Build, and AI Council habits that keep coding tools on track.",
+      "Parts 1 to 3 build the exact Project Brief, Plan-Before-Build, and AI Council habits that keep coding tools on track.",
       "Part 4 covers Version Control (Git, GitHub, Azure DevOps), centralized IT realities, and starter app previews."
     ],
-    recommendedStart: "Review Data Safety below and move through Parts 1–4 in order, or jump straight to Part 4 anytime using the Part bar at the top.",
+    recommendedStart: "Review Data Safety below and move through Parts 1 to 4 in order, or jump straight to Part 4 anytime using the Part bar at the top.",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "cowork",
@@ -246,7 +246,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
     stage: 1,
     title: "Frame & Brainstorm",
     plainTag: "Explore options before picking one",
-    summary: "Clarify who this is for, what decision or action it should drive, and test 2–3 contrasting angles before locking into a single approach.",
+    summary: "Clarify who this is for, what decision or action it should drive, and test 2 to 3 contrasting angles before locking into a single approach.",
     whatYouDo: [
       "State the audience, real-world constraint (time, budget, format), and success metric.",
       "Ask for 3 distinct approaches (for example, a quick 1-page version vs. an executive version).",
@@ -277,7 +277,7 @@ export const PLAYBOOK_STAGES: PlaybookStage[] = [
       "Ask AI to list missing information separately instead of filling gaps with assumptions.",
       "Save a short, verified Key_Facts.md summary into your Project Folder."
     ],
-    feedbackLoop: "Spot-check 3–5 cited numbers or policy lines against the original source."
+    feedbackLoop: "Spot-check 3 to 5 cited numbers or policy lines against the original source."
   },
   {
     stage: 4,
@@ -347,7 +347,7 @@ export const BUILDING_BLOCKS: BuildingBlock[] = [
   {
     term: "MCP",
     plainName: "Universal Plug",
-    whatItDoes: "Model Context Protocol: the shared USB-C-like standard that lets different AI tools plug into connectors and data sources cleanly.",
+    whatItDoes: "Model Context Protocol: the shared USB-C-like standard that lets different AI tools plug into connectors and data sources using one common format.",
     bestWhen: "Behind the scenes when your IT team or power tools connect AI to internal systems.",
     trustLevel: "Medium Risk"
   },
@@ -629,5 +629,85 @@ export const BUZZWORDS: BuzzwordEntry[] = [
     term: "Codebook, Deduplicate & Parking Lot",
     plainEnglish: "Topic List, Remove Repeats, and Save-for-Later List",
     example: "A codebook is an agreed list of 4 to 6 short theme labels for coding open comments. Deduplicate means removing exact repeat rows before counting. A Parking Lot holds good side ideas so they don't derail your current project."
+  },
+  {
+    term: "Workslop",
+    plainEnglish: "Pretty-Looking Drafts Coworkers Have to Fix",
+    example: "Polished-looking AI output that skips real fact-checking and passes the burden of reading, verifying, and fixing mistakes onto coworkers or supervisors."
+  },
+  {
+    term: "Shadow AI",
+    plainEnglish: "Unapproved Personal AI at Work",
+    example: "Using personal AI accounts, free web tools, or unvetted browser extensions for work tasks without IT visibility or workplace data protections."
+  },
+  {
+    term: "Model Drift",
+    plainEnglish: "When a Silent AI Update Changes Results",
+    example: "When an AI vendor updates a model behind the scenes and an existing prompt, saved checklist, or workflow starts behaving differently than it did last month."
+  },
+  {
+    term: "Federated Governance",
+    plainEnglish: "Central Guardrails, Team-Owned Workflows",
+    example: "Two-level oversight where central IT sets organization-wide safety guardrails and approved connectors while individual teams own day-to-day workflow quality and review."
+  },
+  {
+    term: "Hallucination",
+    plainEnglish: "Confident Made-Up Fact",
+    example: "When an AI states a plausible-sounding fact, quote, citation, policy rule, or number that it actually invented instead of reading from your source."
+  },
+  {
+    term: "Prompt Injection",
+    plainEnglish: "Hidden Instructions Inside a Source",
+    example: "Hidden instructions tucked inside a document, email, or webpage that try to trick an AI assistant into ignoring your rules or sharing information it shouldn't."
+  },
+  {
+    term: "Token",
+    plainEnglish: "Small Text Chunk Used to Measure AI Limits",
+    example: "A small chunk of text, roughly three-quarters of a word, used to measure AI reading limits (context window) and usage costs."
+  },
+  {
+    term: "PII (Personally Identifiable Information)",
+    plainEnglish: "Details That Identify a Real Person",
+    example: "Names, email addresses, ID numbers, home addresses, or combinations of details that can identify a real person (Red-zone data)."
+  },
+  {
+    term: "DLP (Data Loss Prevention)",
+    plainEnglish: "Automatic Guardrails Against Data Leaks",
+    example: "Automatic IT guardrails that stop sensitive files or records from being pasted, uploaded, or shared outside approved workplace systems."
+  },
+  {
+    term: "HIPAA",
+    plainEnglish: "U.S. Patient Health Privacy Rules",
+    example: "U.S. health privacy rules requiring strict protection and signed agreements before patient health information touches any software tool."
+  },
+  {
+    term: "FERPA",
+    plainEnglish: "U.S. Student Records Privacy Law",
+    example: "U.S. education privacy law keeping identifiable student records, grades, and accommodation notes out of unapproved tools."
+  },
+  {
+    term: "FOIA / Public Records",
+    plainEnglish: "Open-Records Disclosure Laws",
+    example: "Open-records laws in public agencies meaning work prompts, drafts, and outputs saved on agency systems may be subject to public disclosure."
+  },
+  {
+    term: "WCAG / ADA Title II",
+    plainEnglish: "Digital Accessibility Standards",
+    example: "Web accessibility standards ensuring digital pages, documents, and visuals work with screen readers, keyboards, captions, and high contrast."
+  },
+  {
+    term: "VPAT (Accessibility Conformance Report)",
+    plainEnglish: "Vendor Accessibility Scorecard",
+    example: "A vendor's standardized scorecard showing how well their software meets accessibility rules before your organization buys or rolls it out."
+  },
+  {
+    term: "SCORM",
+    plainEnglish: "Standard Training Course Zip Package",
+    example: "A standard zip-package format that corporate and agency Learning Management Systems (LMS) use to launch a course and record completion."
+  },
+  {
+    term: "A2A (Agent-to-Agent)",
+    plainEnglish: "Open Standard for Agent Handoffs",
+    example: "An open standard that lets separate specialized AI assistants hand tasks and status updates directly to one another."
   }
 ];

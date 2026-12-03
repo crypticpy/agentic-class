@@ -11,7 +11,7 @@ metadata:
 # Two-Sheet Spreadsheet Reconciler
 
 ## Objective
-Match two office spreadsheets cleanly without losing rows silently, produce a clear exception log separating "Missing from File B" vs. "Only in File B", and give the user copy-paste Excel formulas to verify the match by hand.
+Match two office spreadsheets without losing rows, produce a clear exception log separating "Missing from File B" vs. "Only in File B", and give the user copy-paste Excel formulas to verify the match by hand.
 
 ## Reconciliation & Integrity Rules
 1. **Normalize Keys Before Matching:** Check IDs for extra spaces, lowercase/uppercase drift, and missing leading zeros (for example, `ID-4` vs. `ID-004`, or `"id-009 "`). Show the exact cleaning rule used.

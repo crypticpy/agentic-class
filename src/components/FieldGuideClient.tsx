@@ -14,6 +14,7 @@ import {
   HelpCircle,
   Lightbulb,
   ListTree,
+  Printer,
   Scale,
   ShieldCheck,
   Telescope,
@@ -45,12 +46,20 @@ import { EditorialFigure } from "./EditorialDiagrams";
 import { SiteFrame, type BreadcrumbItem } from "./SiteFrame";
 
 type ActiveTab = "playbook" | "concepts";
+type PlaybookFocusSection = "templates" | "cohort" | "spanish" | null;
 
 interface ParsedRouteState {
   tab: ActiveTab;
   moduleId: string | null;
   topicId: string | null;
-  templatesFocused: boolean;
+  focusSection: PlaybookFocusSection;
+}
+
+function focusSectionDomId(section: PlaybookFocusSection): string | null {
+  if (section === "templates") return "leader-templates";
+  if (section === "cohort") return "cohort-launch-kit";
+  if (section === "spanish") return "spanish-handouts";
+  return null;
 }
 
 function parseUrlParams(params: URLSearchParams): ParsedRouteState {
@@ -63,7 +72,7 @@ function parseUrlParams(params: URLSearchParams): ParsedRouteState {
       tab: "playbook",
       moduleId: rawModule,
       topicId: null,
-      templatesFocused: false,
+      focusSection: null,
     };
   }
 
@@ -74,7 +83,7 @@ function parseUrlParams(params: URLSearchParams): ParsedRouteState {
         tab: "playbook",
         moduleId: legacyModule,
         topicId: null,
-        templatesFocused: false,
+        focusSection: null,
       };
     }
     if (GUIDE_ENTRIES.some((e) => e.id === rawTopic)) {
@@ -82,7 +91,7 @@ function parseUrlParams(params: URLSearchParams): ParsedRouteState {
         tab: "concepts",
         moduleId: null,
         topicId: rawTopic,
-        templatesFocused: false,
+        focusSection: null,
       };
     }
   }
@@ -92,16 +101,20 @@ function parseUrlParams(params: URLSearchParams): ParsedRouteState {
       tab: "concepts",
       moduleId: null,
       topicId: null,
-      templatesFocused: false,
+      focusSection: null,
     };
   }
 
-  if (rawView === "templates") {
+  if (
+    rawView === "templates" ||
+    rawView === "cohort" ||
+    rawView === "spanish"
+  ) {
     return {
       tab: "playbook",
       moduleId: null,
       topicId: null,
-      templatesFocused: true,
+      focusSection: rawView,
     };
   }
 
@@ -109,7 +122,7 @@ function parseUrlParams(params: URLSearchParams): ParsedRouteState {
     tab: "playbook",
     moduleId: null,
     topicId: null,
-    templatesFocused: false,
+    focusSection: null,
   };
 }
 
@@ -121,7 +134,7 @@ interface FieldGuideClientProps {
 /**
  * Two-tab /field-guide workspace:
  * 1. Lead & Govern Playbook (default): 10 self-contained leadership & governance modules + 10 templates.
- * 2. AI Concepts Field Guide: 15 plain-language mental models for modern AI systems.
+ * 2. AI Concepts Field Guide: 16 plain-language mental models for modern AI systems.
  */
 export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
   const { state, hydrated, toggleAppStep } = useLearningProgress();
@@ -150,27 +163,33 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
   }, []);
 
   useEffect(() => {
+    const targetId = focusSectionDomId(routeState.focusSection);
     if (!didMountRef.current) {
       didMountRef.current = true;
-      if (routeState.templatesFocused) {
+      if (targetId) {
         window.setTimeout(() => {
           document
-            .getElementById("leader-templates")
+            .getElementById(targetId)
             ?.scrollIntoView({ behavior: "smooth" });
         }, 60);
       }
       return;
     }
-    if (routeState.templatesFocused) {
+    if (targetId) {
       window.setTimeout(() => {
         document
-          .getElementById("leader-templates")
+          .getElementById(targetId)
           ?.scrollIntoView({ behavior: "smooth" });
       }, 40);
       return;
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-  }, [routeState.tab, routeState.moduleId, routeState.topicId, routeState.templatesFocused]);
+  }, [
+    routeState.tab,
+    routeState.moduleId,
+    routeState.topicId,
+    routeState.focusSection,
+  ]);
 
   function pushRoute(next: ParsedRouteState) {
     setRouteState(next);
@@ -183,8 +202,8 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
     if (next.tab === "playbook") {
       if (next.moduleId) {
         url.searchParams.set("module", next.moduleId);
-      } else if (next.templatesFocused) {
-        url.searchParams.set("view", "templates");
+      } else if (next.focusSection) {
+        url.searchParams.set("view", next.focusSection);
       }
     } else {
       if (next.topicId) {
@@ -201,7 +220,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
       tab: "playbook",
       moduleId,
       topicId: null,
-      templatesFocused: false,
+      focusSection: null,
     });
   }
 
@@ -210,7 +229,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
       tab: "playbook",
       moduleId: null,
       topicId: null,
-      templatesFocused: true,
+      focusSection: "templates",
     });
   }
 
@@ -219,7 +238,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
       tab: "concepts",
       moduleId: null,
       topicId,
-      templatesFocused: false,
+      focusSection: null,
     });
   }
 
@@ -294,7 +313,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
           <div
             role="tablist"
             aria-label="Lead & Govern and AI Concepts sections"
-            className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-4"
+            className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-4 print:hidden"
           >
             <button
               type="button"
@@ -350,7 +369,8 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
           {routeState.tab === "playbook" && (
             <LeadGovernPlaybook
               activeModuleId={routeState.moduleId}
-              templatesFocused={routeState.templatesFocused}
+              templatesFocused={routeState.focusSection === "templates"}
+              focusedSection={routeState.focusSection}
               onSelectModule={openModule}
               onFocusTemplates={focusTemplates}
               completedAppSteps={state.completedAppSteps}
@@ -490,14 +510,29 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
           {/* TAB 2: AI Concepts Field Guide (Single Entry) */}
           {routeState.tab === "concepts" && conceptEntry && conceptChapter && (
             <article className="mt-6">
-              <button
-                type="button"
-                onClick={() => openConcept(null)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-teal-dark)] hover:underline"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                <span>All AI Concepts briefings</span>
-              </button>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => openConcept(null)}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-teal-dark)] hover:underline print:hidden"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>All AI Concepts briefings</span>
+                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)] print:hidden"
+                  >
+                    <Printer className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                    <span>Print / Save Briefing PDF</span>
+                  </button>
+                  <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]">
+                    Briefing {conceptIndex + 1} of {GUIDE_ENTRY_TOTAL}
+                  </span>
+                </div>
+              </div>
               <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
                 {conceptChapter.title} · About {conceptEntry.minutes} minutes
               </p>
@@ -670,7 +705,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                           window.setTimeout(() => setCopied(false), 2000);
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)] print:hidden"
                     >
                       {copied ? (
                         <Check className="h-3.5 w-3.5" />
@@ -745,7 +780,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                 </div>
               )}
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 print:hidden">
                 <button
                   type="button"
                   onClick={() =>

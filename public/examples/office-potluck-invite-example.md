@@ -16,7 +16,7 @@ skill: interactive-event-builder
 
 ## 2. Interactive Single-File HTML Invite Layout
 - **Hero Banner (5-Second Glance):** Warm cream & deep evergreen high-contrast header with Title, **Friday, Dec 18 | 11:45 AM - 1:30 PM | 2nd Floor Commons**, and primary **"Sign Up to Bring a Dish"** button linking to the real team Microsoft Form (`https://forms.office.com/r/cedar-hollow-potluck-demo`).
-- **Live Potluck Slot Tracker (Structured Cards, Zero Guessed Allergens):**
+- **Live Potluck Slot Tracker (Structured Cards, No Guessed Allergens):**
   - **Main Dishes / Slow Cookers (`2 of 6 filled, 4 still needed`):** Maya (Veggie Chili, `[Dietary tags: Confirm with dish host]`), Devon (Pulled Chicken Sliders, `[Dietary tags: Confirm with dish host]`)
   - **Sides & Salads (`1 of 6 filled, 5 still needed`):** Priya (Winter Kale Salad, `[Dietary tags: Confirm with dish host]`)
   - **Desserts & Treats (`1 of 5 filled, 4 still needed`):** Samira (Peppermint Brownies, `[Dietary tags: Confirm with dish host]`)
@@ -24,7 +24,7 @@ skill: interactive-event-builder
 - **Interactive Preview Form + Honest Storage Note:** Lets visitors filter by dietary tag (`Vegetarian`, `Vegan`, `Gluten-Free`, `Nut-Free`, `Dairy-Free`) and test adding a dish in preview mode, with a clear banner: *"Preview mode saves in this browser only; click the official RSVP Form button to reserve your real slot!"*
 - **Optional Activity Card:** White Elephant Gift Swap starts at **12:45 PM sharp** (`$20` max spend; homemade or regifted welcome; completely optional).
 
-## 3. Plain-English Alt-Text & Accessibility Summary
+## 3. Plain-Language Alt-Text & Accessibility Summary
 > **Alt-text for email/intranet image or PDF export:** Warm cream and evergreen holiday invitation for the Cedar Hollow Winter Potluck & Cozy Sweater Social on Friday, December 18, 2026, from 11:45 AM to 1:30 PM in the 2nd Floor Commons Room. Displays open sign-up counts across Mains, Sides, Desserts, and Drinks/Supplies, a 12:45 PM optional White Elephant swap ($20 cap), and an RSVP deadline of Tuesday, December 15 at 4:00 PM.
 
 ## 4. Ready-to-Paste Teams / Email Announcement

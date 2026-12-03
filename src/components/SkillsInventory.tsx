@@ -20,9 +20,9 @@ import type {
   PlatformId,
   RecipeItem,
   SkillAsset,
+  SkillCategory,
   WorkshopCategory,
 } from "@/lib/types";
-import { assetUrl } from "@/lib/assetUrl";
 
 interface SkillsInventoryProps {
   skills: SkillAsset[];
@@ -33,13 +33,39 @@ interface SkillsInventoryProps {
   focusedSkillSlug: string | null;
 }
 
-type FilterKey = "deliverable" | "process" | "all";
+type FilterKey = "all" | SkillCategory;
 type InstallTool =
   | "claude"
   | "copilot"
   | "chatgpt"
   | "gemini"
   | "antigravity";
+
+const CATEGORY_META: Record<
+  SkillCategory,
+  { label: string; badgeClass: string }
+> = {
+  deliverable: {
+    label: "Deliverables",
+    badgeClass:
+      "border border-[var(--accent-terracotta)]/25 bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta-dark)]",
+  },
+  process: {
+    label: "Process & Critique",
+    badgeClass:
+      "border border-[var(--accent-teal)]/25 bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]",
+  },
+  governance: {
+    label: "Governance & Risk",
+    badgeClass:
+      "border border-[var(--accent-ochre)]/35 bg-[var(--bg-amber-tint)] text-[var(--safety-yellow-ink)]",
+  },
+  "app-dev": {
+    label: "Apps & Builders",
+    badgeClass:
+      "border border-[#b9d6be] bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]",
+  },
+};
 
 function renderPlainPreview(bodyMarkdown: string) {
   const lines = bodyMarkdown.split(/\r?\n/).filter((l) => l.trim().length > 0);
@@ -150,10 +176,14 @@ export function SkillsInventory({
     });
   }, [skills, filter, searchQuery, recipeBySkillSlug, categoryLabelMap]);
 
-  const processCount = skills.filter((s) => s.category === "process").length;
   const deliverableCount = skills.filter(
     (s) => s.category === "deliverable"
   ).length;
+  const processCount = skills.filter((s) => s.category === "process").length;
+  const governanceCount = skills.filter(
+    (s) => s.category === "governance"
+  ).length;
+  const appDevCount = skills.filter((s) => s.category === "app-dev").length;
 
   const hasCustomContext = Boolean(
     customGoal.trim() || customAudience.trim() || customNotes.trim()
@@ -248,6 +278,7 @@ export function SkillsInventory({
               className="flex flex-wrap gap-2"
             >
               {[
+                { key: "all" as const, label: `All (${skills.length})` },
                 {
                   key: "deliverable" as const,
                   label: `Deliverables (${deliverableCount})`,
@@ -256,7 +287,14 @@ export function SkillsInventory({
                   key: "process" as const,
                   label: `Process & Critique (${processCount})`,
                 },
-                { key: "all" as const, label: `All (${skills.length})` },
+                {
+                  key: "governance" as const,
+                  label: `Governance & Risk (${governanceCount})`,
+                },
+                {
+                  key: "app-dev" as const,
+                  label: `Apps & Builders (${appDevCount})`,
+                },
               ].map((tab) => {
                 const active = filter === tab.key;
                 return (
@@ -601,15 +639,9 @@ export function SkillsInventory({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${
-                          skill.category === "process"
-                            ? "bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
-                            : "bg-[var(--bg-amber-tint)] text-[var(--accent-terracotta-dark)]"
-                        }`}
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${CATEGORY_META[skill.category].badgeClass}`}
                       >
-                        {skill.category === "process"
-                          ? "Process & Critique"
-                          : "Deliverable"}
+                        {CATEGORY_META[skill.category].label}
                       </span>
                       {pairedRecipe && categoryLabelMap.get(pairedRecipe.category) && (
                         <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
@@ -671,28 +703,29 @@ export function SkillsInventory({
                     </button>
 
                     <a
-                      href={
-                        installTool === "claude"
-                          ? assetUrl(`/skills/${skill.slug}/${skill.slug}.zip`)
-                          : skill.downloadUrl
-                      }
-                      download={
-                        installTool === "claude"
-                          ? `${skill.slug}.zip`
-                          : `${skill.slug}-SKILL.md`
-                      }
-                      className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                        prefersDownload
+                      href={skill.downloadUrl}
+                      download={`${skill.slug}-SKILL.md`}
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+                        prefersDownload && installTool !== "claude"
                           ? "bg-[var(--accent-teal)] text-white hover:bg-[var(--accent-teal-dark)]"
                           : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                       }`}
                     >
                       <Download className="h-3.5 w-3.5" />
-                      <span>
-                        {installTool === "claude"
-                          ? "Claude ZIP"
-                          : "Download (.md)"}
-                      </span>
+                      <span>SKILL.md</span>
+                    </a>
+
+                    <a
+                      href={skill.zipUrl}
+                      download={`${skill.slug}.zip`}
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+                        prefersDownload && installTool === "claude"
+                          ? "bg-[var(--accent-teal)] text-white hover:bg-[var(--accent-teal-dark)]"
+                          : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                      }`}
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>Claude ZIP</span>
                     </a>
                   </div>
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -38,17 +37,59 @@ import {
   pillarForModule,
   templateForModule,
   type LeadModule,
-  type LeadTemplate,
 } from "@data/lead-and-govern";
 import type { SkillAsset } from "@/lib/types";
 import { copyMarkdownForDocs, copyText } from "@/lib/clipboard";
 import { assetUrl } from "@/lib/assetUrl";
+import { ORG_PROFILE } from "@/lib/orgProfile";
 import { EditorialFigure } from "./EditorialDiagrams";
 import { ComplianceCrosswalk } from "./ComplianceCrosswalk";
+
+interface ShelfTemplateItem {
+  slug: string;
+  title: string;
+  summary: string;
+  bestFor: string;
+  downloadMdUrl: string;
+  moduleId?: string;
+  pillarId?: string;
+  skillSlug?: string;
+}
+
+const COHORT_KIT_TEMPLATES: ShelfTemplateItem[] = [
+  {
+    slug: "cohort-in-a-box-30-day",
+    title: "30-Day Team Cohort Syllabus",
+    summary:
+      "Week-by-week 30-day team pilot plan with kickoff agenda, weekly check-ins, and safe practice milestones.",
+    bestFor:
+      "Managers and project leads launching a 4-week team AI pilot starting Monday",
+    downloadMdUrl: "/templates/cohort-in-a-box-30-day.md",
+  },
+  {
+    slug: "manager-4-week-micro-habits",
+    title: "Manager 4-Week Micro-Habits Guide",
+    summary:
+      "Four 10-minute weekly habits for modeling safe AI use, celebrating time saved, and surfacing mistakes early.",
+    bestFor:
+      "Busy supervisors reinforcing practical habits in existing weekly staff huddles",
+    downloadMdUrl: "/templates/manager-4-week-micro-habits.md",
+  },
+  {
+    slug: "team-confidence-pulse",
+    title: "5-Question Team Confidence Pulse",
+    summary:
+      "Short Day 1 and Day 30 pulse survey to track staff clarity, comfort, and time reclaimed without surveillance.",
+    bestFor:
+      "Comparing baseline and Day 30 team confidence alongside your Pilot Value Tracker",
+    downloadMdUrl: "/templates/team-confidence-pulse.md",
+  },
+];
 
 interface LeadGovernPlaybookProps {
   activeModuleId: string | null;
   templatesFocused: boolean;
+  focusedSection?: "templates" | "cohort" | "spanish" | null;
   onSelectModule: (id: string | null) => void;
   onFocusTemplates: () => void;
   completedAppSteps: string[];
@@ -62,6 +103,7 @@ interface LeadGovernPlaybookProps {
 export function LeadGovernPlaybook({
   activeModuleId,
   templatesFocused,
+  focusedSection = null,
   onSelectModule,
   onFocusTemplates,
   completedAppSteps,
@@ -149,10 +191,12 @@ export function LeadGovernPlaybook({
     `${LEAD_GOVERN_CHECKED_ON}T12:00:00`
   ).toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
-  const filteredTemplates =
+  const filteredTemplates: ShelfTemplateItem[] =
     pillarFilter === "all"
       ? LEAD_GOVERN_TEMPLATES
-      : LEAD_GOVERN_TEMPLATES.filter((t) => t.pillarId === pillarFilter);
+      : pillarFilter === "cohort"
+        ? COHORT_KIT_TEMPLATES
+        : LEAD_GOVERN_TEMPLATES.filter((t) => t.pillarId === pillarFilter);
 
   if (activeModule && activePillar) {
     const pairedTemplateContent = activeTemplate
@@ -280,7 +324,7 @@ export function LeadGovernPlaybook({
         </Block>
 
         {activeModule.id === "governance-lanes-and-shadow-ai" && (
-          <ComplianceCrosswalk className="mt-6" />
+          <ComplianceCrosswalk className="mt-6" forceOpen={printingAll} />
         )}
 
         {/* Real-World Scenario */}
@@ -374,7 +418,7 @@ export function LeadGovernPlaybook({
               {activeTemplate.bestFor}
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap gap-2 print:hidden">
               {pairedTemplateContent && (
                 <button
                   type="button"
@@ -550,7 +594,7 @@ export function LeadGovernPlaybook({
                     buildLeadCoachPrompt(activeModule)
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)] print:hidden"
               >
                 {copiedKey === `coach:${activeModule.id}` ? (
                   <Check className="h-3.5 w-3.5" />
@@ -583,7 +627,7 @@ export function LeadGovernPlaybook({
         </Block>
 
         {/* Strictly Self-Contained Prev / Mark Done / Next Bar */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 print:hidden">
           <button
             type="button"
             onClick={() => onSelectModule(prevModule ? prevModule.id : null)}
@@ -682,16 +726,11 @@ export function LeadGovernPlaybook({
             </button>
           </div>
         </div>
-        <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-sm md:col-span-5">
-          <Image
-            src={assetUrl("/images/guide-leading-governance.webp")}
-            alt="Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
-            width={1376}
-            height={768}
-            priority
-            className="h-auto w-full rounded-xl"
-          />
-        </figure>
+        <EditorialFigure
+          src="/images/guide-leading-governance.webp"
+          alt="Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
+          className="md:col-span-5"
+        />
       </div>
 
       {/* Human-First Anchor Strip */}
@@ -761,19 +800,25 @@ export function LeadGovernPlaybook({
 
       {/* Run a 30-Day Team Cohort Launch Kit */}
       <section
+        id="cohort-launch-kit"
         aria-label="Run a 30-Day Team Cohort Launch Kit"
-        className="mt-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60 p-5"
+        className={`mt-5 scroll-mt-24 rounded-2xl border p-5 ${
+          focusedSection === "cohort"
+            ? "border-[var(--accent-teal)] bg-[var(--bg-warm-tint)]/80 ring-2 ring-[var(--accent-teal)]/20"
+            : "border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60"
+        }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
+          <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
               <Users className="h-5 w-5 text-[var(--accent-terracotta)]" />
               <span>Run a 30-Day Team Cohort (Launch Kit)</span>
             </p>
             <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Live weekly manager habits beat solo reading every time, so grab
-              this ready-to-run kit to guide a safe 30-day team pilot starting
-              Monday.
+              Live weekly manager habits beat solo reading every time. Copy any
+              guide below straight into Word or Google Docs, preview it inline,
+              or download the complete offline bundle (which includes printable
+              HTML versions of every worksheet).
             </p>
           </div>
           <a
@@ -785,49 +830,126 @@ export function LeadGovernPlaybook({
             <span>Download All Templates + Cohort Kit (.zip)</span>
           </a>
         </div>
-        <div className="mt-3.5 flex flex-wrap gap-2 text-xs font-semibold">
-          <a
-            href={assetUrl("/templates/cohort-in-a-box-30-day.md")}
-            download="cohort-in-a-box-30-day.md"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-          >
-            <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>30-Day Cohort Syllabus (.md)</span>
-          </a>
-          <a
-            href={assetUrl("/templates/manager-4-week-micro-habits.md")}
-            download="manager-4-week-micro-habits.md"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-          >
-            <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>Manager 4-Week Micro-Habits (.md)</span>
-          </a>
-          <a
-            href={assetUrl("/templates/pilot-value-tracker.csv")}
-            download="pilot-value-tracker.csv"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-          >
-            <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>Before/After Value Tracker (.csv)</span>
-          </a>
-          <a
-            href={assetUrl("/templates/team-confidence-pulse.md")}
-            download="team-confidence-pulse.md"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-          >
-            <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>5-Question Confidence Pulse (.md)</span>
-          </a>
-          <a
-            href={assetUrl(
-              "/templates/scorm-launch-kit/scorm-launch-wrapper.zip"
-            )}
-            download="scorm-launch-wrapper.zip"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-          >
-            <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
-            <span>LMS SCORM 1.2 Launcher (.zip)</span>
-          </a>
+
+        <ul className="mt-4 grid gap-3 md:grid-cols-3">
+          {COHORT_KIT_TEMPLATES.map((doc) => {
+            const rawMd = templates[doc.slug] ?? "";
+            return (
+              <li
+                key={doc.slug}
+                className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+              >
+                <div>
+                  <h3 className="font-editorial text-base font-semibold leading-snug text-[var(--ink-primary)]">
+                    {doc.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    {doc.summary}
+                  </p>
+                </div>
+
+                <div className="mt-3 border-t border-[var(--border-subtle)] pt-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {rawMd && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCopyForDocs(`cohort-docs:${doc.slug}`, rawMd)
+                        }
+                        className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                      >
+                        {copiedKey === `cohort-docs:${doc.slug}` ? (
+                          <Check className="h-3 w-3" />
+                        ) : (
+                          <FileText className="h-3 w-3" />
+                        )}
+                        <span>
+                          {copiedKey === `cohort-docs:${doc.slug}`
+                            ? "Copied for Docs"
+                            : "Copy for Word / Docs"}
+                        </span>
+                      </button>
+                    )}
+                    {rawMd && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCopy(`cohort-md:${doc.slug}`, rawMd)
+                        }
+                        className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                      >
+                        {copiedKey === `cohort-md:${doc.slug}` ? (
+                          <Check className="h-3 w-3 text-[var(--safety-green-ink)]" />
+                        ) : (
+                          <Copy className="h-3 w-3 text-[var(--accent-teal)]" />
+                        )}
+                        <span>
+                          {copiedKey === `cohort-md:${doc.slug}`
+                            ? "Copied"
+                            : "Copy .md"}
+                        </span>
+                      </button>
+                    )}
+                    <a
+                      href={assetUrl(doc.downloadMdUrl)}
+                      download={`${doc.slug}.md`}
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                    >
+                      <Download className="h-3 w-3 text-[var(--accent-teal)]" />
+                      <span>Download .md</span>
+                    </a>
+                  </div>
+
+                  {rawMd && (
+                    <details className="mt-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
+                      <summary className="cursor-pointer text-[11px] font-semibold text-[var(--accent-teal-dark)]">
+                        Preview guide
+                      </summary>
+                      <pre className="mt-2 max-h-60 overflow-y-auto whitespace-pre-wrap rounded bg-[var(--bg-surface)] p-2.5 font-sans text-xs leading-relaxed text-[var(--ink-primary)] print:max-h-none print:overflow-visible">
+                        {rawMd}
+                      </pre>
+                    </details>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <a
+              href={assetUrl("/templates/pilot-value-tracker.csv")}
+              download="pilot-value-tracker.csv"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+            >
+              <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+              <span>Before/After Value Tracker (.csv)</span>
+            </a>
+            <a
+              href={assetUrl(
+                "/templates/scorm-launch-kit/scorm-launch-wrapper.zip"
+              )}
+              download="scorm-launch-wrapper.zip"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+            >
+              <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
+              <span>LMS SCORM 1.2 Launcher (.zip)</span>
+            </a>
+            <a
+              href={assetUrl("/templates/scorm-launch-kit/README.md")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-1.5 py-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
+            >
+              <span>Setup guide</span>
+              <ExternalLink className="h-3 w-3 shrink-0" />
+            </a>
+          </div>
+          <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+            SCORM 1.2 launcher opens this portal out of the box and can be
+            pointed to a custom fork URL in 1 line.
+          </p>
         </div>
       </section>
 
@@ -920,6 +1042,83 @@ export function LeadGovernPlaybook({
             : "border-[var(--border-strong)] bg-[var(--bg-surface)]"
         }`}
       >
+        {ORG_PROFILE.enabled && (
+          <div className="mb-5 flex flex-wrap items-start justify-between gap-3 rounded-xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/80 px-4 py-3.5">
+            <div className="max-w-2xl text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <p className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-teal)]" />
+                <span>
+                  {ORG_PROFILE.organizationName} Template Customization Note
+                </span>
+              </p>
+              <p className="mt-1">
+                {ORG_PROFILE.approvedTools.length > 0 ? (
+                  <>
+                    Approved tools for {ORG_PROFILE.organizationName}:{" "}
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      {ORG_PROFILE.approvedTools.join(", ")}
+                    </strong>
+                    .{" "}
+                  </>
+                ) : (
+                  <>
+                    Align these starter templates with{" "}
+                    {ORG_PROFILE.organizationName}&apos;s approved tools and data
+                    handling rules before sharing with your team.{" "}
+                  </>
+                )}
+                {ORG_PROFILE.note}
+              </p>
+            </div>
+            {(ORG_PROFILE.policyUrl || ORG_PROFILE.itContactUrl) && (
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                {ORG_PROFILE.policyUrl && (
+                  <a
+                    href={ORG_PROFILE.policyUrl}
+                    target={
+                      ORG_PROFILE.policyUrl.startsWith("mailto:")
+                        ? undefined
+                        : "_blank"
+                    }
+                    rel={
+                      ORG_PROFILE.policyUrl.startsWith("mailto:")
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-teal)] bg-[var(--bg-surface)] px-3 py-1.5 text-[var(--accent-teal-dark)] hover:bg-[var(--bg-canvas)]"
+                  >
+                    <span>Internal AI Policy</span>
+                    {!ORG_PROFILE.policyUrl.startsWith("mailto:") && (
+                      <ExternalLink className="h-3 w-3 shrink-0" />
+                    )}
+                  </a>
+                )}
+                {ORG_PROFILE.itContactUrl && (
+                  <a
+                    href={ORG_PROFILE.itContactUrl}
+                    target={
+                      ORG_PROFILE.itContactUrl.startsWith("mailto:")
+                        ? undefined
+                        : "_blank"
+                    }
+                    rel={
+                      ORG_PROFILE.itContactUrl.startsWith("mailto:")
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <span>{ORG_PROFILE.itContactLabel || "IT Contact"}</span>
+                    {!ORG_PROFILE.itContactUrl.startsWith("mailto:") && (
+                      <ExternalLink className="h-3 w-3 shrink-0" />
+                    )}
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
@@ -963,37 +1162,63 @@ export function LeadGovernPlaybook({
               label={`Pillar ${p.order}: ${p.title}`}
             />
           ))}
+          <FilterPill
+            active={pillarFilter === "cohort"}
+            onClick={() => setPillarFilter("cohort")}
+            label={`Cohort Kit (${COHORT_KIT_TEMPLATES.length})`}
+          />
         </div>
 
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
           {filteredTemplates.map((tpl) => {
-            const pillar = LEAD_GOVERN_PILLARS.find(
-              (p) => p.id === tpl.pillarId
-            );
+            const pillar = tpl.pillarId
+              ? LEAD_GOVERN_PILLARS.find((p) => p.id === tpl.pillarId)
+              : undefined;
+            const pillarLabel = pillar
+              ? `Pillar ${pillar.order}`
+              : pillarFilter === "cohort"
+                ? "Cohort Launch Kit"
+                : "Template";
             const rawMd = templates[tpl.slug] ?? "";
-            const skill = skillMap.get(tpl.skillSlug);
+            const skill = tpl.skillSlug
+              ? skillMap.get(tpl.skillSlug)
+              : undefined;
+            const moduleId = tpl.moduleId;
             return (
               <TemplateCard
                 key={tpl.slug}
                 tpl={tpl}
-                pillarLabel={pillar ? `Pillar ${pillar.order}` : "Template"}
+                pillarLabel={pillarLabel}
                 rawMd={rawMd}
                 skill={skill}
                 copiedKey={copiedKey}
                 onCopy={handleCopy}
                 onCopyForDocs={handleCopyForDocs}
-                onOpenModule={() => onSelectModule(tpl.moduleId)}
+                onOpenModule={
+                  moduleId ? () => onSelectModule(moduleId) : undefined
+                }
               />
             );
           })}
         </ul>
 
         {/* Standalone Spanish Essentials Handouts */}
-        <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55 p-4">
+        <section
+          id="spanish-handouts"
+          aria-labelledby="spanish-handouts-heading"
+          className={`mt-6 scroll-mt-24 rounded-xl border p-4 ${
+            focusedSection === "spanish"
+              ? "border-[var(--accent-teal)] bg-[var(--bg-warm-tint)]/80 ring-2 ring-[var(--accent-teal)]/20"
+              : "border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/55"
+          }`}
+        >
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta-dark)]">
             Español · Recursos Listos para Imprimir
           </p>
-          <h3 className="mt-0.5 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+          <h3
+            id="spanish-handouts-heading"
+            className="mt-0.5 font-editorial text-lg font-semibold text-[var(--ink-primary)]"
+          >
             Spanish 1-Page Team Handouts (3 Guías Esenciales)
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
@@ -1045,7 +1270,7 @@ export function LeadGovernPlaybook({
               </div>
             ))}
           </div>
-        </div>
+        </section>
       </section>
     </div>
   );
@@ -1085,14 +1310,14 @@ function TemplateCard({
   onCopyForDocs,
   onOpenModule,
 }: {
-  tpl: LeadTemplate;
+  tpl: ShelfTemplateItem;
   pillarLabel: string;
   rawMd: string;
   skill: SkillAsset | undefined;
   copiedKey: string | null;
   onCopy: (key: string, text: string) => void;
   onCopyForDocs: (key: string, markdown: string) => void;
-  onOpenModule: () => void;
+  onOpenModule?: () => void;
 }) {
   return (
     <li className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5">
@@ -1101,13 +1326,15 @@ function TemplateCard({
           <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
             {pillarLabel}
           </span>
-          <button
-            type="button"
-            onClick={onOpenModule}
-            className="text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
-          >
-            Read module →
-          </button>
+          {onOpenModule && (
+            <button
+              type="button"
+              onClick={onOpenModule}
+              className="text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
+            >
+              Read module →
+            </button>
+          )}
         </div>
         <h3 className="mt-2 font-editorial text-lg font-semibold leading-snug text-[var(--ink-primary)]">
           {tpl.title}
@@ -1165,7 +1392,7 @@ function TemplateCard({
             className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
           >
             <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>Download</span>
+            <span>Download .md</span>
           </a>
           {skill && (
             <button

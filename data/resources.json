@@ -10,7 +10,7 @@
       "id": "agents-skills-mcp",
       "label": "2. Agents, Skills, MCP & Personas",
       "shortLabel": "Agents & Skills",
-      "summary": "Plain-Language mental models for Agents, open SKILL.md checklists, MCP connectors, and evidence-backed critique."
+      "summary": "Plain-language mental models for Agents, open SKILL.md checklists, MCP connectors, and evidence-backed critique."
     },
     {
       "id": "cowork-orchestration",
@@ -34,7 +34,7 @@
       "id": "public-sector",
       "label": "6. Public Sector & Regulated Orgs",
       "shortLabel": "Public Sector",
-      "summary": "Free public-sector AI courses, GCC guidance, and statutory compliance references."
+      "summary": "Free public-sector AI courses, government cloud (GCC) guidance, and statutory compliance references."
     }
   ],
   "resources": [
@@ -83,7 +83,7 @@
       "resourceKind": "guide",
       "format": "Tutorial",
       "mediaType": "article",
-      "title": "Microsoft Copilot Free Version – Complete Tutorial",
+      "title": "Microsoft Copilot Free Version - Complete Tutorial",
       "creator": "Kevin Stratvert",
       "why": "Shows what unlicensed users can accomplish today.",
       "url": "https://kevinstratvert.com/2026/03/10/microsoft-copilot-free-version-complete-tutorial/",
@@ -158,7 +158,7 @@
       "mediaType": "video",
       "title": "Personal Agents, Clearly Explained",
       "creator": "Jeff Su",
-      "why": "Plain-Language guide to personal agent setups.",
+      "why": "Plain-language guide to personal agent setups.",
       "url": "https://www.youtube.com/watch?v=HdI_aYzgJIg",
       "featured": false,
       "lastVerified": "2026-11-30"
@@ -172,7 +172,7 @@
       "mediaType": "video",
       "title": "5 AI Agent Terms You Need to Know",
       "creator": "IBM Technology",
-      "why": "Explains agents.md, skills, MCP, A2A, and sub-agents.",
+      "why": "Explains agents.md, skills, MCP, A2A (agent-to-agent handoffs), and sub-agents.",
       "url": "https://www.youtube.com/watch?v=k5jYwyhDMxA",
       "featured": false,
       "lastVerified": "2026-11-30"
@@ -229,7 +229,7 @@
       "mediaType": "video",
       "title": "The Four Types of Memory Every AI Agent Needs",
       "creator": "IBM Technology",
-      "why": "Explains working, semantic, procedural (skills), and episodic memory.",
+      "why": "Explains working, semantic, procedural (skills), and episodic memory (remembering past sessions and preferences).",
       "url": "https://www.youtube.com/watch?v=BacJ6sEhqMo",
       "featured": false,
       "lastVerified": "2026-11-30"
@@ -408,7 +408,7 @@
       "mediaType": "video",
       "title": "How to Build Skills in Copilot: Step by Step Tutorial",
       "creator": "GenAI Nerd Channel",
-      "why": "Plain-Language walkthrough of authoring SKILL.md files.",
+      "why": "Plain-language walkthrough of authoring SKILL.md files.",
       "url": "https://www.youtube.com/watch?v=9bqKvM3SqLU",
       "featured": true,
       "playbookStages": [6],
@@ -667,7 +667,7 @@
       "mediaType": "video",
       "title": "Complete Guide to Cursor For Non-Coders (Vibe Coding 101)",
       "creator": "Riley Brown",
-      "why": "Plain-Language introduction to AI coding workspaces, folders, and previews for non-engineers.",
+      "why": "Plain-language introduction to AI coding workspaces, folders, and previews for non-engineers.",
       "url": "https://www.youtube.com/watch?v=faezjTHA5SU",
       "featured": true,
       "lastVerified": "2026-11-30"
@@ -793,7 +793,7 @@
       "mediaType": "video",
       "title": "Python Virtual Environments Explained for Beginners",
       "creator": "Python Made Plain",
-      "why": "Plain-Language walkthrough of why every project keeps its own isolated toolbox of packages.",
+      "why": "Plain-language walkthrough of why every project keeps its own isolated toolbox of packages.",
       "url": "https://www.youtube.com/watch?v=6Zb8bteqhbQ",
       "featured": false,
       "lastVerified": "2026-11-30"
@@ -821,7 +821,7 @@
       "mediaType": "video",
       "title": "Gemini Canvas Tutorial: Build a Real App from Scratch (2026)",
       "creator": "Ahmad Kataf",
-      "why": "Builds a working interactive app right inside Gemini's main panel with zero developer setup.",
+      "why": "Builds a working interactive app right inside Gemini's main panel with no developer setup.",
       "url": "https://www.youtube.com/watch?v=Kz4MOl3SxuA",
       "featured": false,
       "lastVerified": "2026-11-30"
@@ -917,7 +917,7 @@
       "mediaType": "article",
       "title": "Microsoft Copilot for US Government",
       "creator": "Microsoft Adoption",
-      "why": "GCC / GCC High capabilities, rollout timelines, and compliance guidance.",
+      "why": "Microsoft Government Community Cloud (GCC / GCC High) capabilities, rollout timelines, and compliance guidance.",
       "url": "https://adoption.microsoft.com/en-us/copilot/us-government/",
       "featured": true,
       "lastVerified": "2026-11-30"

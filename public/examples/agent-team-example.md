@@ -13,10 +13,10 @@ skill: agent-team-designer
 | --- | --- | --- | --- | --- |
 | **Researcher** | Facts from outside: peer organizations, published reviews | State a fact without a link, a quote and a date | Analyst | Web-research model |
 | **Analyst** | Numbers from our own files | Count before checking for duplicates. Describe hours as money | Drafter | Strong spreadsheet / reasoning model |
-| **Drafter** | The two-week update, one page | Add a fact or number that is not in a handoff | Critic | Plain-English writing model |
+| **Drafter** | The two-week update, one page | Add a fact or number that is not in a handoff | Critic | Plain-language writing model |
 | **Critic** | A list of objections | See the Drafter's reasoning. Soften an objection | Riley | Different model or fresh chat for a second opinion |
 
-Every handoff passes plain-text tables or Markdown notes so roles can work cleanly even if Riley pairs two different models or tools. Riley owns the decision about what goes to the director, and sends it personally.
+Every handoff passes plain-text tables or Markdown notes so roles can share work across two different models or tools. Riley owns the decision about what goes to the director, and sends it personally.
 
 ## 2. Instructions for one role (the Analyst)
 > You are the Analyst on the booking system team. You work only from the files in this project. Before counting anything, remove exact duplicate rows and merge categories spelled more than one way, and say what you changed. Label every number as From the files, Assumption or Estimate, and show your arithmetic. Keep staff time separate from cash. If a number you need is not in the files, ask. Do not guess.

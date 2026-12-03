@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import {
   ArrowRight,
   ChevronDown,
@@ -15,7 +14,7 @@ import {
   TRUST_LADDER,
 } from "@data/portal-content";
 import { ConnectorMatrix } from "./ConnectorMatrix";
-import { assetUrl } from "@/lib/assetUrl";
+import { EditorialFigure } from "./EditorialDiagrams";
 
 interface BuildingBlocksSectionProps {
   onOpenTranslator: (term?: string) => void;
@@ -65,22 +64,19 @@ export function BuildingBlocksSection({
         </div>
 
         {/* Warm Editorial Building Blocks Visual */}
-        <figure className="mt-7 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 shadow-sm">
-          <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
-            <Image
-              src={assetUrl("/images/building-blocks-visual.webp")}
-              alt="Warm editorial illustration of a wooden clipboard checklist, brass app keycard, modular plug connector, and desk organizer tray reviewed by human hands."
-              fill
-              className="object-cover"
-            />
-          </div>
-          <figcaption className="grid grid-cols-2 gap-2 px-3 py-2.5 text-center text-xs font-medium text-[var(--ink-secondary)] sm:grid-cols-4">
-            <span>Skill = Saved Checklist</span>
-            <span>Connector = App Keycard</span>
-            <span>MCP = Universal Plug</span>
-            <span>Orchestrator + Human Review</span>
-          </figcaption>
-        </figure>
+        <EditorialFigure
+          src="/images/building-blocks-visual.webp"
+          alt="Warm editorial illustration of a wooden clipboard checklist, brass app keycard, modular plug connector, and desk organizer tray reviewed by human hands."
+          className="mt-7 shadow-sm"
+          caption={
+            <span className="grid grid-cols-2 gap-2 py-0.5 text-center text-xs font-medium text-[var(--ink-secondary)] sm:grid-cols-4">
+              <span>Skill = Saved Checklist</span>
+              <span>Connector = App Keycard</span>
+              <span>MCP = Universal Plug</span>
+              <span>Orchestrator + Human Review</span>
+            </span>
+          }
+        />
 
         {/* 1-Line Execution Flow */}
         <div className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
@@ -106,7 +102,7 @@ export function BuildingBlocksSection({
           </div>
         </div>
 
-        {/* Scannable Comparison Matrix — Table on Desktop, Cards (with Trust Level!) on Mobile */}
+        {/* Scannable Comparison Matrix: Table on Desktop, Cards (with Trust Level!) on Mobile */}
         <div className="mt-7 hidden overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] md:block">
           <table className="w-full border-collapse text-left text-sm">
             <thead>

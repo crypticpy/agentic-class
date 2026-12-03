@@ -82,7 +82,12 @@ function isPlaceholderHost(hostname) {
 function discoverUrls(dataDir) {
   const jsonFiles = fs
     .readdirSync(dataDir)
-    .filter((name) => name.endsWith(".json") && !name.endsWith(".example.json"))
+    .filter(
+      (name) =>
+        name.endsWith(".json") &&
+        !name.endsWith(".example.json") &&
+        !name.endsWith(".local.json")
+    )
     .sort();
 
   const urlToFiles = new Map();

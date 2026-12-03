@@ -16,7 +16,7 @@ Summarize open-ended staff or customer comments accurately so leadership sees wh
 ## Qualitative Coding Rules
 1. **Deduplicate & State Denominator (`n`):** Remove exact duplicate comment IDs first and state both raw rows and clean unique count (`n`).
 2. **Code Row by Row Before Summarizing:** Assign 1 to 2 plain-language theme tags to every single unique comment ID before counting themes. Note openly when multi-label comments make percentages sum above 100%.
-3. **Resist Loud Outlier Bias:** Flag dramatic or all-caps complaints with their exact small count (for example, `2 of 60 = 3.3%`) so they stay in honest proportion beside calmer, higher-volume requests.
+3. **Resist Loud Outlier Bias:** Flag dramatic or all-caps complaints with their exact small count (for example, `2 of 60 = 3.3%`) so they stay in honest proportion beside everyday, higher-volume requests.
 4. **Verbatim Quotes Only:** Copy sample quotes word-for-word from the file (using `...` if trimming) and cite the Comment ID beside each quote.
 
 ## Step 1: Hygiene Check & Theme Codebook
