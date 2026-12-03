@@ -292,6 +292,11 @@ export function LeadGovernPlaybook({
             <EditorialFigure
               src={activeModule.image.src}
               alt={activeModule.image.alt}
+              diagramKey={
+                activeModule.id === "accountability-and-mistakes"
+                  ? "lead-signoff-tiers"
+                  : undefined
+              }
               className="mt-5"
             />
           )}

@@ -66,16 +66,8 @@ export function BuildingBlocksSection({
         {/* Warm Editorial Building Blocks Visual */}
         <EditorialFigure
           src="/images/building-blocks-visual.webp"
-          alt="Warm editorial illustration of a wooden clipboard checklist, brass app keycard, modular plug connector, and desk organizer tray reviewed by human hands."
+          alt="Four everyday AI building blocks: Skill as Saved Checklist, Connector as App Keycard, MCP as Universal Plug, and Orchestrator as Project Manager with human review."
           className="mt-7 shadow-sm"
-          caption={
-            <span className="grid grid-cols-2 gap-2 py-0.5 text-center text-xs font-medium text-[var(--ink-secondary)] sm:grid-cols-4">
-              <span>Skill = Saved Checklist</span>
-              <span>Connector = App Keycard</span>
-              <span>MCP = Universal Plug</span>
-              <span>Orchestrator + Human Review</span>
-            </span>
-          }
         />
 
         {/* 1-Line Execution Flow */}

@@ -428,7 +428,7 @@
       "minutes": 7,
       "image": {
         "src": "/images/guide-good-enough.webp",
-        "alt": "Five steps to evaluate AI work: test cases, pass rules written first, repeat runs, a results table, and a clear decision."
+        "alt": "Three human sign-off tiers matched to stakes: Tier 1 Internal Notes (author skim), Tier 2 Public Files (source, accessibility, and peer check), and Tier 3 High-Stakes Decisions (official records and named log), plus a calm 15-minute blameless mistake containment and reporting habit."
       },
       "explain": [
         "Ask cautious managers what holds them back from AI, and it is rarely how to write a prompt. They worry about what happens when AI invents a policy, leaks a record, or gives bad advice to a resident. Courts have settled the legal side: there is no robot shield. Air Canada was held liable for its chatbot's mistake (2024), lawyers were sanctioned for fake ChatGPT citations (2023), and NYC's MyCity chatbot showed a 'beta' banner will not protect public trust.",
@@ -1083,7 +1083,7 @@
       "minutes": 8,
       "image": {
         "src": "/images/guide-six-questions.webp",
-        "alt": "Six questions to answer before any AI tool touches real work: data tier, who can read it, what it can change, who reviews it, how to undo, and IT approval."
+        "alt": "Six questions to answer before any AI tool touches real work: 1. What can it reach? 2. What can it change? 3. Where does the data go? 4. Is what it makes a record? 5. Who answers for it? 6. How do we switch it off?"
       },
       "explain": [
         "A personal AI experiment affects one person's draft. The moment a team turns a prompt workflow, Copilot Studio bot, or vendor agent into a shared department or public tool, the stakes jump. MIT Project NANDA's 2025 report found 95% of isolated enterprise pilots stalled without workflow ownership, and OWASP 2026 polling found that while 40% of organizations run agents in production, only 21% maintain live registries.",

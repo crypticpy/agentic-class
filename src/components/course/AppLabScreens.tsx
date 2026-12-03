@@ -172,7 +172,7 @@ export function ArtifactVsAppScreen() {
         <strong className="font-semibold text-[var(--accent-teal-dark)]">
           You still don&apos;t have to write code by hand.
         </strong>{" "}
-        The same habits from Parts 1–3 (a short{" "}
+        The same habits from Parts 1 to 3 (a short{" "}
         <code className="font-mono text-xs">Project_Brief.md</code>, made-up
         sample rows, and checking the plan before building) are what keep AI
         coding tools on track.
@@ -421,15 +421,8 @@ export function VersionControlGearScreen({
       {/* Warm Editorial Illustration */}
       <EditorialFigure
         src="/images/app-safety-gear.webp"
-        alt="Warm editorial illustration of a bookmarked notebook and pocket watch for Git save points, two separate craft toolboxes for virtual environments, and a bordered craft cutting mat for a safe sandbox."
-        className="bg-[var(--bg-surface)] shadow-sm"
-        caption={
-          <span className="grid grid-cols-1 gap-1.5 py-0.5 text-center text-xs font-medium text-[var(--ink-secondary)] sm:grid-cols-3">
-            <span>Git = Save Points &amp; Undo</span>
-            <span>Virtual Env = Separate Toolboxes</span>
-            <span>Sandbox = Safe Practice Space</span>
-          </span>
-        }
+        alt="Three app safety guardrails: Git save points to rewind broken edits, Virtual Env separate boxes to keep tools isolated, and Sandbox safe practice with fake data only."
+        className="shadow-sm"
       />
 
       <div className="grid gap-5 lg:grid-cols-3">

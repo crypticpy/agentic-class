@@ -105,7 +105,7 @@ export function PlaybookSection({
               >
                 Context Packet (Project Folder)
               </button>
-              , then move through Stages 1–6.
+              , then move through Stages 1 to 6.
             </p>
             {embeddedInCourse && (
               <p className="mt-2.5 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/75 px-3.5 py-2 text-xs leading-relaxed text-[var(--ink-primary)]">
@@ -129,19 +129,8 @@ export function PlaybookSection({
         {/* Warm Editorial Visual Journey Map */}
         <EditorialFigure
           src="/images/playbook-journey.webp"
-          alt="Warm editorial pathway connecting six illustrated project stages from folder setup and brainstorming to grounded research, AI Council critique, blueprint sign-off, and finished deliverables."
+          alt="Seven-stop AI project rhythm from Stage 0 Folder Setup through Stage 1 Frame Options, Stage 2 Audit Sources, Stage 3 Cite Facts, Stage 4 Critic Pass, Stage 5 Approve Plan, and Stage 6 Build and Save."
           className="mt-7 shadow-sm"
-          caption={
-            <span className="flex flex-wrap items-center justify-between gap-2 py-0.5 text-xs text-[var(--ink-muted)]">
-              <span>
-                Select any stage below for steps, feedback loops, and matching
-                YouTube walkthroughs.
-              </span>
-              <span className="font-medium text-[var(--accent-teal-dark)]">
-                You stay in charge of every decision and final check
-              </span>
-            </span>
-          }
         />
 
         {/* Stage 0 Pre-Flight Pill + Balanced 6-Stage Grid (Fixes 7-card orphan on mobile) */}

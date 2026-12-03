@@ -27,10 +27,34 @@ import {
   ProjectLoopDiagram,
   ResearchBriefDiagram,
 } from "./diagrams/WorkflowDiagrams";
+import {
+  AppSafetyGearDiagram,
+  BuildingBlocksDiagram,
+  FourStageJourneyDiagram,
+  PlaybookJourneyDiagram,
+} from "./diagrams/CoreCourseDiagrams";
+import {
+  LeadHeroPillarsDiagram,
+  LeadItKeycardScopeDiagram,
+  LeadLeadingTeamsDiagram,
+  LeadLearningEcosystemDiagram,
+  LeadSignOffTiersDiagram,
+  StandingTeamMemoryDiagram,
+} from "./diagrams/LeadGovernDiagrams";
+import {
+  AgentLoopDiagram,
+  AgentWorkbenchDiagram,
+  AiAsTeacherDiagram,
+  ConnectorsKeycardDiagram,
+  ProjectIdeasFilterDiagram,
+  RunYourOwnAgentDiagram,
+  TeamChatBotsDiagram,
+} from "./diagrams/FieldGuideDiagrams";
 
 export interface EditorialFigureProps {
   src: string;
   alt: string;
+  diagramKey?: string;
   width?: number;
   height?: number;
   className?: string;
@@ -518,6 +542,7 @@ function SoloAgileLoopDiagram() {
 }
 
 const STRUCTURED_DIAGRAMS: Record<string, ComponentType> = {
+  // Wave 1 (10 diagrams)
   "/images/lead-risk-value-quadrant.webp": RiskValueMatrixDiagram,
   "/images/lead-cost-decision-tree.webp": CostDecisionTreeDiagram,
   "/images/lead-governance-lanes.webp": GovernanceLanesDiagram,
@@ -528,6 +553,26 @@ const STRUCTURED_DIAGRAMS: Record<string, ComponentType> = {
   "/images/chain-with-gates.webp": ChainWithGatesDiagram,
   "/images/engagement-phases.webp": EngagementPhasesDiagram,
   "/images/project-loop.webp": ProjectLoopDiagram,
+  // Wave 2 — Core Course & Starter App (4 diagrams)
+  "/images/four-stage-journey.webp": FourStageJourneyDiagram,
+  "/images/playbook-journey.webp": PlaybookJourneyDiagram,
+  "/images/building-blocks-visual.webp": BuildingBlocksDiagram,
+  "/images/app-safety-gear.webp": AppSafetyGearDiagram,
+  // Wave 2 — Lead & Govern + Team Memory (6 diagrams)
+  "/images/guide-leading-governance.webp": LeadHeroPillarsDiagram,
+  "lead-signoff-tiers": LeadSignOffTiersDiagram,
+  "/images/lead-learning-ecosystem.webp": LeadLearningEcosystemDiagram,
+  "/images/lead-it-connector-gate.webp": LeadItKeycardScopeDiagram,
+  "/images/guide-leading-teams.webp": LeadLeadingTeamsDiagram,
+  "/images/standing-team-memory.webp": StandingTeamMemoryDiagram,
+  // Wave 2 — AI Concepts Field Guide (7 diagrams)
+  "/images/guide-ai-as-teacher.webp": AiAsTeacherDiagram,
+  "/images/guide-project-ideas.webp": ProjectIdeasFilterDiagram,
+  "/images/guide-connectors.webp": ConnectorsKeycardDiagram,
+  "/images/guide-team-chat-agents.webp": TeamChatBotsDiagram,
+  "/images/guide-agent-workbench.webp": AgentWorkbenchDiagram,
+  "/images/guide-run-your-own.webp": RunYourOwnAgentDiagram,
+  "/images/guide-agent-loop.webp": AgentLoopDiagram,
 };
 
 export const VISUAL_TEXT_SUMMARIES: Record<string, string[]> = {
@@ -604,12 +649,13 @@ export const VISUAL_TEXT_SUMMARIES: Record<string, string[]> = {
 export function EditorialFigure({
   src,
   alt,
+  diagramKey,
   width = 1376,
   height = 768,
   className = "",
   caption,
 }: EditorialFigureProps) {
-  const DiagramComponent = STRUCTURED_DIAGRAMS[src];
+  const DiagramComponent = STRUCTURED_DIAGRAMS[diagramKey ?? src];
 
   if (DiagramComponent) {
     return (
