@@ -43,6 +43,14 @@ interface GuidedSectionPlayerProps {
   data: PortalData;
 }
 
+const PROJECT_LOOP_STEPS = [
+  { id: "house-rules", label: "1. Rules" },
+  { id: "plan-first", label: "2. Plan" },
+  { id: "build-small", label: "3. Build" },
+  { id: "check-the-build", label: "4. Check" },
+  { id: "undo-save", label: "5. Save" },
+] as const;
+
 /** Shared page for Put AI to Work and Build Bigger Projects. */
 export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps) {
   const { state, hydrated, setPlatform, setAgentTool, toggleAppStep } =
@@ -169,6 +177,9 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
   );
   const coachPrompt = section.buildCoachPrompt(screen);
   const isFirstScreen = activeIndex === 0;
+  const isProjectLoopScreen =
+    section.route === "/build-bigger-projects" &&
+    PROJECT_LOOP_STEPS.some((step) => step.id === screen.id);
 
   return (
     <SiteFrame
@@ -370,6 +381,12 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                   <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                 ))}
               </div>
+              {isProjectLoopScreen && screen.id === "house-rules" && (
+                <ProjectLoopBar
+                  activeScreenId={screen.id}
+                  onSelect={selectScreen}
+                />
+              )}
               {screen.images && screen.images.length > 0 && (
                 <div className="mt-5 space-y-4">
                   {screen.images.map((img) => (
@@ -381,10 +398,14 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                   ))}
                 </div>
               )}
-              {screen.visual === "shifts" && <ShiftsLadder section={section} />}
-              {screen.visual === "phases" && <PhasesStrip section={section} />}
               {screen.visual === "translations" && (
                 <TranslationsTable section={section} />
+              )}
+              {isProjectLoopScreen && screen.id !== "house-rules" && (
+                <ProjectLoopBar
+                  activeScreenId={screen.id}
+                  onSelect={selectScreen}
+                />
               )}
             </Section>
 
@@ -819,76 +840,47 @@ function Welcome({
   );
 }
 
-/** The five levels of working with AI, drawn as a progression ladder. */
-function ShiftsLadder({ section }: { section: GuidedSection }) {
-  const liveUnitIds = new Set(section.liveUnits.map((u) => u.id));
+/** Compact 1-row orientation bar for the five Project Loop screens. */
+function ProjectLoopBar({
+  activeScreenId,
+  onSelect,
+}: {
+  activeScreenId: string;
+  onSelect: (id: string) => void;
+}) {
   return (
-    <figure className="mt-5">
-      <ol className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-        {section.shifts.map((shift) => {
-          const live = liveUnitIds.has(shift.unitId);
-          return (
-            <li
-              key={shift.number}
-              className="grid gap-x-5 gap-y-1.5 border-t border-[var(--border-subtle)] px-4 py-3.5 first:border-t-0 md:grid-cols-[13.5rem_minmax(0,1fr)_12rem] md:items-center"
+    <nav
+      aria-label="Project Loop steps"
+      className="mt-4 flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs"
+    >
+      <span className="mr-1 font-semibold text-[var(--ink-muted)]">
+        Project Loop:
+      </span>
+      {PROJECT_LOOP_STEPS.map((step, index) => {
+        const active = step.id === activeScreenId;
+        return (
+          <span key={step.id} className="inline-flex items-center gap-1.5">
+            {index > 0 && (
+              <span aria-hidden="true" className="text-[var(--ink-muted)]/70">
+                →
+              </span>
+            )}
+            <button
+              type="button"
+              aria-current={active ? "step" : undefined}
+              onClick={() => onSelect(step.id)}
+              className={`rounded-full px-2.5 py-0.5 font-semibold transition-colors ${
+                active
+                  ? "bg-[var(--accent-teal)] text-white"
+                  : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+              }`}
             >
-              <p className="flex items-center gap-2.5 text-sm font-semibold text-[var(--ink-primary)]">
-                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs text-white">
-                  {shift.number}
-                </span>
-                <span>{shift.name}</span>
-              </p>
-              <p className="text-sm leading-snug text-[var(--ink-secondary)] max-md:pl-[2.125rem]">
-                From <em className="pr-0.5">{shift.from.toLowerCase()}</em> to{" "}
-                <strong className="font-semibold text-[var(--ink-primary)]">
-                  {shift.to.toLowerCase()}
-                </strong>
-              </p>
-              <p className="text-xs font-semibold text-[var(--accent-teal-dark)] max-md:pl-[2.125rem] md:text-right">
-                {shift.role}
-                {!live && " · coming next"}
-              </p>
-            </li>
-          );
-        })}
-      </ol>
-      <figcaption className="mt-2 text-xs text-[var(--ink-muted)]">
-        Each level grows your role from doing single tasks to directing orchestrators and agent teams, while keeping your judgment in charge.
-      </figcaption>
-    </figure>
-  );
-}
-
-/** The five phases of an engagement and the role that does each. */
-function PhasesStrip({ section }: { section: GuidedSection }) {
-  return (
-    <figure className="mt-5">
-      <ol className="grid gap-2 sm:grid-cols-5">
-        {section.phases.map((phase) => (
-          <li
-            key={phase.number}
-            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta)]">
-              Phase {phase.number}
-            </p>
-            <p className="mt-0.5 font-editorial text-base font-semibold text-[var(--ink-primary)]">
-              {phase.name}
-            </p>
-            <p className="mt-1 text-xs font-semibold text-[var(--accent-teal-dark)]">
-              {phase.role}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-              {phase.does}
-            </p>
-          </li>
-        ))}
-      </ol>
-      <figcaption className="mt-2 text-xs text-[var(--ink-muted)]">
-        You approve each phase before the next begins. The critic works alone
-        and sees only the recommendation.
-      </figcaption>
-    </figure>
+              {step.label}
+            </button>
+          </span>
+        );
+      })}
+    </nav>
   );
 }
 

@@ -375,12 +375,6 @@
           "capabilities": [],
           "fallback": "",
           "kind": "pattern",
-          "images": [
-            {
-              "src": "/images/project-loop.webp",
-              "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
-            }
-          ],
           "coachContext": "Before an agent tool creates or edits any file, we put it in Plan Mode (propose first, change nothing) and read its plan like a contractor's quote. A good plan is a numbered list where every step states what it will do and how I can check it, plus explicit answers to three questions: (1) Anything in the plan I did not ask for, (2) Any step that changes or deletes an existing file, and (3) What the tool is unsure about (a plan with zero open questions usually means the agent guessed). Never approve a plan until I have removed or adjusted at least one unneeded/risky step and confirmed every remaining step has a check."
         },
         {
@@ -458,10 +452,6 @@
             {
               "src": "/images/permission-dial.webp",
               "alt": "A dial with three positions: asks every time, edits files without asking, and no limits, which is crossed out."
-            },
-            {
-              "src": "/images/project-loop.webp",
-              "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
             }
           ],
           "coachContext": "Once a plan is approved, we build ONE step at a time instead of letting the agent run ten steps at once, so any mistake is immediately isolated. This applies our Trust Ladder as permission settings: read every permission request before clicking Approve, and ask the tool what a command does if it looks unclear. Never choose an unrestricted/bypass permission mode. After every single step, open the resulting file myself outside the tool, compare what I actually see against what the agent claimed, and verify original data files remain untouched."
@@ -530,12 +520,6 @@
           "capabilities": [],
           "fallback": "",
           "kind": "pattern",
-          "images": [
-            {
-              "src": "/images/project-loop.webp",
-              "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
-            }
-          ],
           "coachContext": "Because agent tools edit real files, I need TWO reliable ways back before a bad change happens: (1) The tool's built-in Undo/Revert/Checkpoint feature: test it once on purpose on a harmless change, and find out what it CANNOT undo (for example, some tools cannot undo shell commands or need Git enabled). (2) A foolproof manual Save Point: copy the entire working project folder OUTSIDE the project folder (so the agent cannot touch it) with a version number in the name (e.g., my-project-v1). Always open the restored version and the saved copy to prove both work independently."
         }
       ]
@@ -767,10 +751,6 @@
             {
               "src": "/images/three-tests.webp",
               "alt": "Three tests for anything an agent builds: a known answer, an awkward input, and a fresh start."
-            },
-            {
-              "src": "/images/project-loop.webp",
-              "alt": "A loop of five steps: house rules, plan, build one step, check it yourself, and save a copy, with an arrow returning from save to build."
             }
           ],
           "coachContext": "Non-technical managers verify what an agent built by testing what it DOES rather than reading source code. We use our Three Tests, run by hand: (1) A known answer (verify a specific total AND a specific sub-category count by hand or against an answer key), (2) An awkward input (leave a field blank, type odd text, or pick a filter with zero matches to see how the app responds), and (3) A fresh start (close everything, reopen the project from the folder, and confirm it still works). Also ask the tool for a complete list of every file created, changed, or deleted and compare it against the approved plan. Sort every finding into three buckets: Fix now (wrong result), Add a rule to the house rules file (recurring mistake), or Leave alone (minor visual preference)."

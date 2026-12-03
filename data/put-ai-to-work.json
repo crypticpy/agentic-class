@@ -105,7 +105,6 @@
           "shortLabel": "0.1 The Five Levels",
           "title": "Five Levels of Working with AI: Where Are You Now?",
           "kind": "concept",
-          "visual": "shifts",
           "minutes": 10,
           "leaveWith": "A clear picture of the five levels, and a note of which level you work at today.",
           "idea": [
@@ -160,10 +159,10 @@
           "images": [
             {
               "src": "/images/five-levels-ladder.webp",
-              "alt": "A staircase of five ascending levels of working with AI, from Level 1 Scoped Research at the bottom to Level 5 Multi-Model Portfolios at the top."
+              "alt": "Five ascending levels of AI delegation: 1. One Research Brief (Client), 2. Linked Checklists (Designer), 3. Specialist Roles (Orchestrator), 4. Standing Team (Manager), and 5. Parallel Streams (Director)."
             }
           ],
-          "coachContext": "I am placing myself on a five-level skill ladder for everyday office work with AI. Before Level 1 is basic one-question, one-answer chat. At every level, a human still reviews everything before it leaves, and people should climb one level at a time based on what they do every week (not something they tried once). Levels 1 to 3 work inside a regular chat AI tool; Levels 4 and 5 can also pair different models or tools for different jobs."
+          "coachContext": "I am placing myself on a five-level skill ladder for everyday office work with AI: Level 1 Scoped Research (Client), Level 2 Chained Workflows (Designer), Level 3 Project Orchestration (Orchestrator), Level 4 Standing Routines (Manager), and Level 5 Multi-Model Portfolios (Director). Before Level 1 is basic one-question, one-answer chat. At every level, a human still reviews everything before it leaves, and people should climb one level at a time based on what they do every week (not something they tried once). Levels 1 to 3 work inside a regular chat AI tool; Levels 4 and 5 can also pair different models or tools for different jobs."
         },
         {
           "id": "workload-audit",
@@ -754,12 +753,6 @@
               "href": "/learn?part=3&screen=c-3-build-skill-md"
             }
           ],
-          "images": [
-            {
-              "src": "/images/chain-with-gates.webp",
-              "alt": "Four steps in a row, data check, count, draft and you decide, with a checkpoint gate between each pair."
-            }
-          ],
           "coachContext": "Running a chain by hand first proves the workflow works before automating it. Steps can reuse existing saved checklists (prompts or SKILL.md files) linked in order. Stop at every gate and perform the check before passing output to the next step; never wave a gate through. Then run the whole chain a second time on the exact same input: wording may vary, but every counted number must match. If numbers change between runs, tighten the step instructions before saving the one-page chain card."
         },
         {
@@ -853,7 +846,6 @@
           "shortLabel": "3.1 How It Works",
           "title": "How a Consulting Engagement Works",
           "kind": "concept",
-          "visual": "phases",
           "minutes": 10,
           "leaveWith": "The five phases of an engagement, the role that does each one, and why keeping them apart gives better advice.",
           "idea": [
@@ -903,10 +895,10 @@
           "images": [
             {
               "src": "/images/engagement-phases.webp",
-              "alt": "Five phases in a row, scope, diagnose, options, recommend and challenge, each with the role that does it."
+              "alt": "Five consulting engagement phases in sequence: 1. Scope (Engagement Manager), 2. Diagnose (Analyst), 3. Options (Strategist), 4. Recommend (Engagement Manager), and 5. Challenge (Critic running in a separate fresh chat) before You Decide."
             }
           ],
-          "coachContext": "At Level 3 (Project Orchestration), we use a five-phase consulting method to solve a real operational decision (one where someone must decide whether to do X, with more than one reasonable answer). Each phase uses a separate specialist role so the AI does not agree with itself. In particular, the Critic (Phase 5) runs in a separate chat seeing only the recommendation, never the reasoning. If the problem is just a routine task rather than a real decision, push me to pick a better problem or handle it at Level 1."
+          "coachContext": "At Level 3 (Project Orchestration), we use a five-phase consulting method to solve a real operational decision (one where someone must decide whether to do X, with more than one reasonable answer): Phase 1 Scope (Engagement Manager), Phase 2 Diagnose (Analyst), Phase 3 Options (Strategist), Phase 4 Recommend (Engagement Manager), and Phase 5 Challenge (Critic). Each phase uses a separate specialist role so the AI does not agree with itself. In particular, the Critic (Phase 5) runs in a separate fresh chat seeing only the recommendation, never the reasoning, before You Decide. If the problem is just a routine task rather than a real decision, push me to pick a better problem or handle it at Level 1."
         },
         {
           "id": "scope-diagnose",
@@ -1283,12 +1275,6 @@
             {
               "label": "Course 3.5: The 4-Role AI Council",
               "href": "/learn?part=3&screen=c-4-claude-cowork"
-            }
-          ],
-          "images": [
-            {
-              "src": "/images/standing-team-memory.webp",
-              "alt": "Four roles, researcher, analyst, drafter and critic, around a shared folder holding standing instructions, reference files and a running log, with you as manager above."
             }
           ],
           "coachContext": "At Level 4 (Standing Routines), a standing agent team handles recurring weekly or monthly work instead of a one-off project. Keep the team small (3 to 4 specialist roles, such as Researcher, Analyst, Drafter, and an independent Critic). Every deliverable must have exactly one owner (like a RACI), every role must have an explicit \"May not do\" boundary, and handoffs between roles must specify what a good handoff contains. As a Manager, I can also pair different AI models or tools for different roles (for example, one model for writing, another for structured analysis, and a separate model as Critic). The human always owns the final review and sign-off."
