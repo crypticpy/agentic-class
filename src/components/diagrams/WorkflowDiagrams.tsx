@@ -23,65 +23,210 @@ export function DiagramTitleBar({ title }: { title: string }) {
   );
 }
 
+/** Inline topology micro-SVGs (text-free so all copy stays live, translatable HTML) */
+function LevelTopologySvg({ level }: { level: 1 | 2 | 3 | 4 | 5 }) {
+  if (level === 1) {
+    // 1-to-1 Chat: You <-> 1 AI
+    return (
+      <svg
+        viewBox="0 0 96 40"
+        className="h-9 w-24 shrink-0 text-[var(--accent-teal)]"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="18" cy="20" r="8" stroke="currentColor" strokeWidth="2" />
+        <path
+          d="M32 16H64M64 16L59 12M64 16L59 20"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M64 24H32M32 24L37 20M32 24L37 28"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity="0.65"
+        />
+        <circle cx="78" cy="20" r="8" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (level === 2) {
+    // Multi-Step Workflow: Fixed order of operations with gates
+    return (
+      <svg
+        viewBox="0 0 96 40"
+        className="h-9 w-24 shrink-0 text-[var(--accent-teal-dark)]"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect x="6" y="13" width="12" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M18 20H28" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="34" cy="20" r="6" fill="currentColor" />
+        <path d="M40 20H54" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M47 13V27" stroke="currentColor" strokeWidth="1.6" strokeDasharray="2 2" opacity="0.7" />
+        <circle cx="60" cy="20" r="6" fill="currentColor" />
+        <path d="M66 20H78" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M72 13V27" stroke="currentColor" strokeWidth="1.6" strokeDasharray="2 2" opacity="0.7" />
+        <circle cx="84" cy="20" r="6" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (level === 3) {
+    // Single Agent: Goal -> autonomous plan/act/check loop -> output
+    return (
+      <svg
+        viewBox="0 0 96 40"
+        className="h-9 w-24 shrink-0 text-[var(--ink-primary)]"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M8 20H24M24 20L20 16M24 20L20 24"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M34 14A14 14 0 0 1 62 14"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M59 10L62.5 14.5L57 15.5"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M62 26A14 14 0 0 1 34 26"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          opacity="0.7"
+        />
+        <path
+          d="M37 30L33.5 25.5L39 24.5"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity="0.7"
+        />
+        <circle cx="48" cy="20" r="6.5" fill="currentColor" />
+        <path
+          d="M68 20H86M86 20L82 16M86 20L82 24"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (level === 4) {
+    // Orchestrator + Sub-Agents: 1 Lead Agent directing a team of sub-agents
+    return (
+      <svg
+        viewBox="0 0 96 40"
+        className="h-9 w-24 shrink-0 text-[var(--accent-ochre)]"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="22" cy="20" r="8" fill="currentColor" />
+        <path
+          d="M30 20H46M46 20L64 8M46 20H64M46 20L64 32"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <circle cx="72" cy="8" r="5" fill="currentColor" opacity="0.78" />
+        <circle cx="72" cy="20" r="5" fill="currentColor" opacity="0.78" />
+        <circle cx="72" cy="32" r="5" fill="currentColor" opacity="0.78" />
+      </svg>
+    );
+  }
+  // Level 5: Fleet — multiple orchestrators running parallel teams & nested sub-agents
+  return (
+    <svg
+      viewBox="0 0 96 40"
+      className="h-9 w-24 shrink-0 text-[var(--accent-terracotta)]"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* You / Director */}
+      <circle cx="10" cy="20" r="5" stroke="currentColor" strokeWidth="2" />
+      {/* Branch to 2 Orchestrators */}
+      <path d="M15 20L27 11M15 20L27 29" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="31" cy="11" r="5" fill="currentColor" />
+      <circle cx="31" cy="29" r="5" fill="currentColor" />
+      {/* Orchestrator 1 -> 2 Agents -> nested sub-agents */}
+      <path d="M36 11L51 6M36 11L51 15" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="54" cy="6" r="3.4" fill="currentColor" opacity="0.82" />
+      <circle cx="54" cy="15" r="3.4" fill="currentColor" opacity="0.82" />
+      <path d="M58 6L74 3.5M58 6L74 8.5M58 15L74 13M58 15L74 17.5" stroke="currentColor" strokeWidth="1.1" opacity="0.7" />
+      <circle cx="78" cy="3.5" r="2.2" fill="currentColor" opacity="0.6" />
+      <circle cx="78" cy="8.5" r="2.2" fill="currentColor" opacity="0.6" />
+      <circle cx="78" cy="13" r="2.2" fill="currentColor" opacity="0.6" />
+      <circle cx="78" cy="17.5" r="2.2" fill="currentColor" opacity="0.6" />
+      {/* Orchestrator 2 -> 2 Agents -> nested sub-agents */}
+      <path d="M36 29L51 25M36 29L51 34" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="54" cy="25" r="3.4" fill="currentColor" opacity="0.82" />
+      <circle cx="54" cy="34" r="3.4" fill="currentColor" opacity="0.82" />
+      <path d="M58 25L74 22.5M58 25L74 27M58 34L74 31.5M58 34L74 36.5" stroke="currentColor" strokeWidth="1.1" opacity="0.7" />
+      <circle cx="78" cy="22.5" r="2.2" fill="currentColor" opacity="0.6" />
+      <circle cx="78" cy="27" r="2.2" fill="currentColor" opacity="0.6" />
+      <circle cx="78" cy="31.5" r="2.2" fill="currentColor" opacity="0.6" />
+      <circle cx="78" cy="36.5" r="2.2" fill="currentColor" opacity="0.6" />
+    </svg>
+  );
+}
+
 /** 6. Five Levels of AI Delegation (/images/five-levels-ladder.webp) */
 export function FiveLevelsDiagram() {
   const levels = [
     {
-      num: "1",
-      label: "One Research Brief",
-      role: "Client role",
-      isStart: true,
-      indentClass: "sm:ml-[0%]",
+      num: 1 as const,
+      label: "1-to-1 Chat",
+      summary: "Ask for one thing, get one result back",
       cardClass:
-        "border-[var(--accent-teal)]/45 bg-[var(--safety-green-bg)]",
+        "border-[var(--accent-teal)]/40 bg-[var(--safety-green-bg)]/80",
       badgeClass: "bg-[var(--accent-teal)] text-white",
-      roleClass:
-        "bg-[var(--bg-surface)] text-[var(--safety-green-ink)] border-[var(--accent-teal)]/25",
     },
     {
-      num: "2",
-      label: "Linked Checklists",
-      role: "Check gates",
-      isStart: false,
-      indentClass: "sm:ml-[6%]",
-      cardClass: "border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]",
+      num: 2 as const,
+      label: "Multi-Step Workflow",
+      summary: "Files run through a fixed order of steps",
+      cardClass: "border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/80",
       badgeClass: "bg-[var(--accent-teal-dark)] text-white",
-      roleClass:
-        "bg-[var(--bg-surface)] text-[var(--accent-teal-dark)] border-[var(--border-subtle)]",
     },
     {
-      num: "3",
-      label: "Specialist Roles",
-      role: "In phases",
-      isStart: false,
-      indentClass: "sm:ml-[12%]",
+      num: 3 as const,
+      label: "Single Agent",
+      summary: "One agent plans a goal and runs its steps",
       cardClass: "border-[var(--border-strong)] bg-[var(--bg-surface)]",
       badgeClass: "bg-[var(--ink-primary)] text-white",
-      roleClass:
-        "bg-[var(--bg-warm-tint)]/75 text-[var(--ink-secondary)] border-[var(--border-subtle)]",
     },
     {
-      num: "4",
-      label: "Standing Team",
-      role: "Shared memory",
-      isStart: false,
-      indentClass: "sm:ml-[18%]",
-      cardClass: "border-[var(--accent-ochre)]/45 bg-[var(--bg-amber-tint)]",
+      num: 4 as const,
+      label: "Orchestrator & Sub-Agents",
+      summary: "One lead plans and directs a specialist team",
+      cardClass: "border-[var(--accent-ochre)]/45 bg-[var(--bg-amber-tint)]/80",
       badgeClass: "bg-[var(--accent-ochre)] text-white",
-      roleClass:
-        "bg-[var(--bg-surface)] text-[var(--safety-yellow-ink)] border-[var(--accent-ochre)]/25",
     },
     {
-      num: "5",
-      label: "Parallel Streams",
-      role: "Morning review",
-      isStart: false,
-      indentClass: "sm:ml-[24%]",
+      num: 5 as const,
+      label: "Fleet",
+      summary: "Parallel orchestrators running multi-tier teams",
       cardClass:
-        "border-[var(--accent-terracotta)]/45 bg-[var(--bg-warm-tint)]",
+        "border-[var(--accent-terracotta)]/45 bg-[var(--bg-warm-tint)]/85",
       badgeClass: "bg-[var(--accent-terracotta)] text-white",
-      roleClass:
-        "bg-[var(--bg-surface)] text-[var(--accent-terracotta-dark)] border-[var(--accent-terracotta)]/25",
     },
   ];
 
@@ -89,36 +234,29 @@ export function FiveLevelsDiagram() {
     <div role="region" aria-label="Five Levels of AI Delegation">
       <DiagramTitleBar title="Five Levels of AI Delegation" />
       <div className="p-4 sm:p-5">
-        <ol className="flex flex-col gap-2.5 sm:flex-col-reverse">
+        <ol className="space-y-2.5">
           {levels.map((level) => (
             <li
               key={level.num}
-              className={`w-full sm:w-[76%] ${level.indentClass}`}
+              className={`flex flex-col gap-2 rounded-xl border px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 ${level.cardClass}`}
             >
-              <div
-                className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 ${level.cardClass}`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${level.badgeClass}`}
-                  >
-                    {level.num}
-                  </span>
-                  <span className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
-                    {level.label}
-                  </span>
-                  {level.isStart && (
-                    <span
-                      aria-hidden="true"
-                      className="inline-block h-2 w-2 rounded-full bg-[var(--accent-teal)]"
-                    />
-                  )}
-                </div>
+              <div className="flex items-center gap-3">
                 <span
-                  className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${level.roleClass}`}
+                  className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${level.badgeClass}`}
                 >
-                  {level.role}
+                  {level.num}
                 </span>
+                <div>
+                  <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
+                    {level.label}
+                  </p>
+                  <p className="text-xs leading-snug text-[var(--ink-secondary)]">
+                    {level.summary}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center justify-end sm:shrink-0">
+                <LevelTopologySvg level={level.num} />
               </div>
             </li>
           ))}

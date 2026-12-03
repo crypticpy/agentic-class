@@ -17,42 +17,42 @@
   "shifts": [
     {
       "number": 1,
-      "name": "Scoped Research",
-      "from": "A quick question",
-      "to": "A full, delegated research assignment",
-      "role": "Clear Briefs & Sources",
+      "name": "1-to-1 Chat",
+      "from": "Vague one-off prompts",
+      "to": "Ask for one clear task (a chart, an Excel cleanup, a scoped brief) and get one result back",
+      "role": "Direct Request & Reply",
       "unitId": "unit-1"
     },
     {
       "number": 2,
-      "name": "Chained Workflows",
+      "name": "Multi-Step Workflow",
       "from": "One task at a time",
-      "to": "Chained checklists with quality gates",
-      "role": "Linked Checklists & Gates",
+      "to": "Multiple inputs or files run through a fixed order of operations with quality gates",
+      "role": "Fixed Order of Steps",
       "unitId": "unit-2"
     },
     {
       "number": 3,
-      "name": "Project Orchestration",
-      "from": "One helper",
-      "to": "Specialist roles working in phases, then a lead orchestrator",
-      "role": "Plan, Delegate & Verify",
+      "name": "Single Agent",
+      "from": "Fixed checklist steps",
+      "to": "One agent takes a goal, makes its own multi-step plan, uses tools, and executes it",
+      "role": "Autonomous Plan & Run",
       "unitId": "unit-3"
     },
     {
       "number": 4,
-      "name": "Standing Routines",
-      "from": "A one-off project",
-      "to": "A standing agent team with memory and multi-model strengths",
-      "role": "Repeatable Weekly Systems",
+      "name": "Orchestrator & Sub-Agents",
+      "from": "One generalist helper",
+      "to": "A primary lead agent plans a large task and directs specialist sub-agents like a small team",
+      "role": "Lead Directing a Team",
       "unitId": "unit-4"
     },
     {
       "number": 5,
-      "name": "Multi-Model Portfolios",
-      "from": "Work waiting on you",
-      "to": "Directing multiple orchestrators and teams on long-horizon work",
-      "role": "Specialist Roles & Models",
+      "name": "Fleet",
+      "from": "One team waiting on you",
+      "to": "Multiple orchestrators drive parallel lanes of teams and nested sub-agents while you direct from above",
+      "role": "Parallel Orchestrators & Lanes",
       "unitId": "unit-5"
     }
   ],
@@ -97,52 +97,52 @@
       "shortLabel": "Start here",
       "title": "Start Here",
       "shiftNumber": null,
-      "summary": "See the five levels of advanced workflows from Scoped Research to Multi-Model Portfolios, find where you are today, and choose three pieces of your own work to delegate.",
+      "summary": "See the five levels of AI delegation from 1-to-1 Chat up to a multi-team Fleet, place where you work today, and choose three pieces of your own work to delegate.",
       "screens": [
         {
           "id": "five-shifts",
           "label": "0.1",
           "shortLabel": "0.1 The Five Levels",
-          "title": "Five Levels of Working with AI: Where Are You Now?",
+          "title": "Five Levels of AI Delegation: Where Are You Now?",
           "kind": "concept",
           "minutes": 10,
-          "leaveWith": "A clear picture of the five levels, and a note of which level you work at today.",
+          "leaveWith": "A clear picture of the five levels of AI automation, and a note of which level you work at today.",
           "idea": [
-            "If you finished the starter course, you can already turn messy notes into a job aid, a dashboard, or a small starter app, one task at a time. Next comes handing off bigger stretches of work while keeping your own judgment in charge.",
-            "Picture a Monday morning where a research briefing on a policy question is already waiting on your desk with linked sources, a recurring weekly summary has been drafted and checked by a separate critic, and two short exception notes are flagged for your decision. You did not spend three hours gathering and formatting. You spent fifteen minutes reviewing, asking two sharp follow-up questions, and making the call.",
-            "Everyday AI delegation grows across five practical levels. You start as the Client handing off one full assignment, grow into the Designer who chains checklists, step into the Orchestrator coordinating specialist roles, become the Manager of a standing team, and finally act as the Director overseeing several workflows at once.",
-            "You do not need new software to begin. Levels 1 through 3 work right inside the AI tool you already use (and if you have already practiced the Level 1 to Level 3 Lego Blocks in Work Recipes, those habits feed straight into Level 3 here). By Levels 4 and 5, you can also pair different models and tools so each one handles the job it does best, with by-hand options whenever your account lacks a feature."
+            "Every AI tool you hear about fits somewhere on one simple five-level ladder of delegation. Understanding these five levels keeps buzzwords from sounding mysterious and helps you pick the simplest level that actually solves your task.",
+            "Level 1 (1-to-1 Chat) is where everyone starts: you ask for one thing ('draw a chart', 'clean up this Excel file', 'summarize these notes') and get one result back. Level 2 (Multi-Step Workflow) processes one or more files through a fixed order of operations you define, stopping at human quality gates along the way. Level 3 (Single Agent) hands a goal to one agent that builds its own multi-step plan, uses tools, checks its work, and loops until done.",
+            "Level 4 (Orchestrator & Sub-Agents) steps up to a team structure: you give a primary lead agent a large-scale task with a clear goal, and it plans the work and directs specialist sub-agents like a small team. Level 5 (Fleet) runs multiple orchestrators across parallel lanes of work at the same time, where each orchestrator manages its own agents and those agents can even delegate to nested sub-agents below them while you review decisions from above.",
+            "You do not need complex software to build these habits. The five units ahead let you practice the progression step by step in your current AI tools: sharpening Level 1 briefs in Unit 1, building Level 2 multi-step workflows in Unit 2, practicing Level 3 and Level 4 agent planning and orchestration across Units 3 and 4, and directing Level 5 parallel lanes from one Morning Desk in Unit 5."
           ],
           "brief": {
-            "goal": "Place yourself on the five levels, using one real example from the last month.",
+            "goal": "Place yourself on the five levels of AI delegation, using one real example from the last month.",
             "done": [
-              "Your current level named, with one real example from your desk",
-              "Your target next level named, with one reason why it fits",
-              "One piece of work you want to bring into Level 1"
+              "Your current level named (1 through 5), with one real example from your desk",
+              "Your target next level named, with one reason why it fits your work",
+              "One recurring task you want to upgrade to the next level"
             ],
             "checkpoints": [
               "Is your example something you really did, not something you could do?",
               "Did you pick the highest level you use every week, not the highest you tried once?"
             ],
             "hints": [
-              "If you mostly ask one question and get one answer, you are right before Level 1. Most people start there.",
-              "If you already chain saved checklists together, you are working at Level 2 (Chained Workflows).",
-              "Most people who finished the course start between Level 1 (Scoped Research) and Level 2 (Chained Workflows)."
+              "If you ask for one thing at a time (a draft, a chart, or an Excel cleanup) and get one reply back, you are at Level 1 (1-to-1 Chat). That is where most people start.",
+              "If you feed files through a fixed sequence of steps or linked checklists with gates, you are working at Level 2 (Multi-Step Workflow).",
+              "If you give one AI a goal and let it plan and run multiple steps on its own (such as Deep Research or a folder agent), you have stepped into Level 3 (Single Agent)."
             ]
           },
-          "coachGoal": "figure out which of the five levels I am on today and choose which one to grow into next",
+          "coachGoal": "figure out which of the five levels of AI delegation I am on today and choose which one to grow into next",
           "coachFocus": "Be honest and encouraging, without flattering me. Ask for real examples from my week.",
           "check": {
             "title": "Check your starting point",
             "steps": [
-              "Look at your last five AI chats. How many were one question and one answer?",
+              "Look at your last five AI chats. How many were Level 1 (one request, one answer)?",
               "Ask yourself: did I check the result, or did I trust it because it sounded right?"
             ]
           },
           "departments": {
-            "public-works": "Level 1 (Scoped Research) might be one research assignment on how peer cities set pothole repair targets. Level 4 (Standing Routines) is a standing team that keeps a weekly eye on service requests.",
-            "finance": "Level 1 (Scoped Research) might be a cited comparison of how peer organizations present their budget to residents. Level 3 (Project Orchestration) is a full options review of a fee change.",
-            "hr": "Level 1 (Scoped Research) might be a review of published research on hybrid-work policies. Level 4 (Standing Routines) is a standing team that prepares each new-hire packet for your review."
+            "public-works": "Level 1 (1-to-1 Chat) might be asking AI to clean one pothole log spreadsheet. Level 2 (Multi-Step Workflow) chains intake, counts, and a draft weekly update. Level 4 (Orchestrator & Sub-Agents) runs a standing specialist team over recurring service requests.",
+            "finance": "Level 1 (1-to-1 Chat) might be summarizing one fee schedule. Level 3 (Single Agent) runs a multi-step cited peer comparison on its own. Level 4 (Orchestrator & Sub-Agents) runs a phased options review with a separate Critic.",
+            "hr": "Level 1 (1-to-1 Chat) drafts one onboarding email. Level 2 (Multi-Step Workflow) turns policy files into a guide plus quiz in fixed order. Level 4 (Orchestrator & Sub-Agents) prepares recurring new-hire packets with a shared team memory."
           },
           "capabilities": [],
           "fallback": "",
@@ -159,10 +159,10 @@
           "images": [
             {
               "src": "/images/five-levels-ladder.webp",
-              "alt": "Five ascending levels of AI delegation: 1. One Research Brief (Client), 2. Linked Checklists (Designer), 3. Specialist Roles (Orchestrator), 4. Standing Team (Manager), and 5. Parallel Streams (Director)."
+              "alt": "Five levels of AI delegation: Level 1 1-to-1 Chat (ask for one thing, get one result back), Level 2 Multi-Step Workflow (files run through a fixed order of steps), Level 3 Single Agent (one agent plans a goal and runs its steps), Level 4 Orchestrator and Sub-Agents (one lead plans and directs a specialist team), and Level 5 Fleet (multiple orchestrators running parallel multi-tier teams)."
             }
           ],
-          "coachContext": "I am placing myself on a five-level skill ladder for everyday office work with AI: Level 1 Scoped Research (Client), Level 2 Chained Workflows (Designer), Level 3 Project Orchestration (Orchestrator), Level 4 Standing Routines (Manager), and Level 5 Multi-Model Portfolios (Director). Before Level 1 is basic one-question, one-answer chat. At every level, a human still reviews everything before it leaves, and people should climb one level at a time based on what they do every week (not something they tried once). Levels 1 to 3 work inside a regular chat AI tool; Levels 4 and 5 can also pair different models or tools for different jobs."
+          "coachContext": "I am placing myself on the five levels of AI automation and delegation: Level 1 is 1-to-1 Chat (you ask for one thing like drawing a chart or processing an Excel file and get one result back); Level 2 is Multi-Step Workflow (multiple inputs or files run through a fixed order of operations with human gates); Level 3 is Single Agent (one agent takes a goal, makes its own multi-step plan, uses tools, and executes it); Level 4 is Orchestrator and Sub-Agents (a primary lead agent plans a large task and directs specialist sub-agents like a small team); and Level 5 is Fleet (multiple orchestrators drive parallel lanes of teams and multiple tiers of sub-agents while a human directs from above). At every level, a human still reviews everything before it leaves, and people should pick the simplest level that fits the job based on what they do every week."
         },
         {
           "id": "workload-audit",
@@ -233,10 +233,10 @@
       "id": "unit-1",
       "number": 1,
       "status": "live",
-      "shortLabel": "Scoped Research",
-      "title": "Scoped Research",
+      "shortLabel": "Scoped Briefs",
+      "title": "Level 1 Upgraded: Scoped Research",
       "shiftNumber": 1,
-      "summary": "Step into the Client role: delegate a full research assignment with a clear brief, run a vendor scan and a peer-organization comparison, check the evidence critically, and build a trend briefing.",
+      "summary": "Upgrade 1-to-1 chat into crisp delegated research briefs: run a vendor scan and peer-organization comparison, check the evidence critically, and build a trend briefing.",
       "screens": [
         {
           "id": "research-brief",
@@ -598,10 +598,10 @@
       "id": "unit-2",
       "number": 2,
       "status": "live",
-      "shortLabel": "Chained Workflows",
-      "title": "Chained Workflows",
+      "shortLabel": "Multi-Step Workflows",
+      "title": "Level 2: Multi-Step Workflows",
       "shiftNumber": 2,
-      "summary": "Step into the Designer role: link saved checklists with human quality gates so one input produces a finished package, first by hand and then as a single agent task.",
+      "summary": "Process multiple inputs in a fixed order of operations: link saved checklists with human quality gates so one input produces a finished package, first by hand and then as a single-agent run.",
       "screens": [
         {
           "id": "task-to-chain",
@@ -835,10 +835,10 @@
       "id": "unit-3",
       "number": 3,
       "status": "live",
-      "shortLabel": "Project Orchestration",
-      "title": "Project Orchestration",
+      "shortLabel": "Agent Orchestration",
+      "title": "Levels 3 & 4: Agent Orchestration",
       "shiftNumber": 3,
-      "summary": "Step into the Orchestrator role: coordinate specialist roles across structured phases like a consulting engagement, then hand coordination to a lead orchestrator agent.",
+      "summary": "Move from a single agent to an orchestrator directing specialist sub-agents across five structured phases, first by hand and then through a primary lead agent.",
       "screens": [
         {
           "id": "engagement-phases",
@@ -852,7 +852,7 @@
             "When an organization hires a consulting firm, it pays for a method: several people with different jobs, working through a problem in a fixed order, with someone in charge who decides what happens next.",
             "You can run AI the same way, with one role for each job. One scopes the problem, one studies how things work today, one builds options, one makes a recommendation, and a critic tries to knock that recommendation down.",
             "Keep the roles apart. If you ask one chat to analyze, recommend and criticize in a single reply, it tends to agree with itself. A separate critic that has not seen the reasoning finds more.",
-            "This is what Orchestration means: one lead coordinating several specialist helpers. At Level 3, you first learn to act as the Orchestrator by hand across the next three screens. On Screen 3.5, you hand that orchestration job to a lead agent (your Project Manager) and see what it gets right and where it needs your check."
+            "This is what Level 4 (Orchestrator and Sub-Agents) means in practice: one lead coordinating several specialist helpers. Across the next three screens you first practice acting as the Orchestrator by hand, and on Screen 3.5 you hand that orchestration job to a primary lead agent and check what it gets right."
           ],
           "brief": {
             "goal": "Choose the problem you will run through an engagement on the next four screens.",
@@ -1203,10 +1203,10 @@
       "id": "unit-4",
       "number": 4,
       "status": "live",
-      "shortLabel": "Standing Routines",
-      "title": "Standing Routines",
+      "shortLabel": "Standing Agent Team",
+      "title": "Level 4: Standing Agent Team",
       "shiftNumber": 4,
-      "summary": "Step into the Manager role: build a standing agent team with named roles, shared memory, multi-model strengths, and a quick routine for reviewing its work.",
+      "summary": "Make orchestration repeatable every week: design a small roster of sub-agent roles, give the team shared memory, pair different models by strength, and run a 10-minute manager review.",
       "screens": [
         {
           "id": "design-team",
@@ -1217,7 +1217,7 @@
           "minutes": 30,
           "leaveWith": "A roster of three or four AI roles: what each owns, what each may not do, and how work is handed over.",
           "idea": [
-            "The engagement in Level 3 had a beginning and an end. Much of your work does not. The same kind of request comes back every week, and each time you set up the same roles again.",
+            "The consulting engagement in Unit 3 had a beginning and an end. Much of your work does not. The same kind of request comes back every week, and each time you set up the same specialist roles again.",
             "A standing team is a set of roles you design once and manage over time. Each role has a job, clear limits, and a place in the order of work. In your tool these may be called custom agents, skills, or sub-agents. We call each one a Specialist.",
             "You also do not have to use the same AI model for every role. Tools like Microsoft Copilot, Antigravity, Replit, and Lovable let you pick different models for different jobs, or you can simply use two tools side by side. Draft a memo in the model whose writing you like best, build a tracker in one that handles tables well, and run your Critic check in a different model so it does not just agree with its own draft.",
             "Keep the team small. Three or four roles is plenty. Give every piece of output one owner, give every role something it may not do, and add a role only when you can name the work it owns."
@@ -1508,10 +1508,10 @@
       "id": "unit-5",
       "number": 5,
       "status": "live",
-      "shortLabel": "Multi-Model Portfolios",
-      "title": "Multi-Model Portfolios",
+      "shortLabel": "Parallel Lanes & Fleets",
+      "title": "Level 5: Parallel Lanes & Fleets",
       "shiftNumber": 5,
-      "summary": "Step into the Director role: oversee multiple orchestrators and agent teams (a fleet) running side by side and on a schedule across long-horizon work and multiple tools.",
+      "summary": "Direct a fleet from above: run multiple orchestrators and agent teams across parallel lanes and scheduled standing orders, then review decisions from one Morning Desk.",
       "screens": [
         {
           "id": "ready-when-you-arrive",
