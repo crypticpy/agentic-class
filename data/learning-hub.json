@@ -1060,7 +1060,7 @@
           "deliveryBadge": "Direct University",
           "kind": "University Course & Specialization",
           "level": "Foundational",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "staff",
@@ -1080,7 +1080,7 @@
           "deliveryBadge": "First-Party Lab",
           "kind": "Certificate Course",
           "level": "Foundational",
-          "cost": "~$49/mo Coursera subscription (7-day trial; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "paid",
           "roles": [
             "staff",
@@ -1100,7 +1100,7 @@
           "deliveryBadge": "First-Party Lab",
           "kind": "Foundational Course",
           "level": "Foundational",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera subscription)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "staff",
@@ -1212,7 +1212,7 @@
           "deliveryBadge": "Direct University",
           "kind": "University Course",
           "level": "Managers & Team Leads",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "manager",
@@ -1398,7 +1398,7 @@
           "deliveryBadge": "Direct University",
           "kind": "University Specialization",
           "level": "Managers & Executives",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "manager",
@@ -1622,7 +1622,7 @@
           "deliveryBadge": "Direct University",
           "kind": "University Specialization",
           "level": "Process Improvement",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "staff",
@@ -1685,7 +1685,7 @@
           "deliveryBadge": "Direct University",
           "kind": "University Specialization",
           "level": "Business Analysis & Product",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "manager",
@@ -1705,7 +1705,7 @@
           "deliveryBadge": "Direct University",
           "kind": "University Course & Specialization",
           "level": "Business Analysis & Product",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "staff",
@@ -1727,7 +1727,7 @@
           "deliveryBadge": "Direct University",
           "kind": "University Specialization",
           "level": "Business Analysis & Product",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "manager",
@@ -1768,7 +1768,7 @@
           "deliveryBadge": "Direct University",
           "kind": "University Course",
           "level": "Data & Measurement",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "staff",
@@ -1790,7 +1790,7 @@
           "deliveryBadge": "First-Party Lab",
           "kind": "Career Certificate Program",
           "level": "Data & Analytics",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "staff",
@@ -1875,7 +1875,7 @@
           "deliveryBadge": "Direct University",
           "kind": "University Specialization",
           "level": "Foundational to Intermediate ML",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "builder"
@@ -1932,7 +1932,7 @@
           "deliveryBadge": "Direct University",
           "kind": "University Specialization",
           "level": "Cloud & ML Engineering",
-          "cost": "Free Preview / Paid Cert (~$49/mo Coursera; Financial Aid available)",
+          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
           "costTier": "freemium",
           "roles": [
             "builder"

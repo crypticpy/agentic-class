@@ -19,6 +19,7 @@ import {
   Library,
   Lightbulb,
   MessagesSquare,
+  PlayCircle,
   Search,
   ShieldCheck,
   Users,
@@ -294,6 +295,35 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
     >
       {() => (
         <div>
+          {/* Sibling Switcher: Courses & Career Plans <-> Video Directory */}
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+              <nav
+                aria-label="Library sections"
+                className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold"
+              >
+                <Link
+                  href="/resources"
+                  aria-current="page"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3.5 py-1.5 text-white"
+                >
+                  <Library className="h-3.5 w-3.5" />
+                  <span>Courses &amp; Career Plans</span>
+                </Link>
+                <Link
+                  href="/videos"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+                >
+                  <PlayCircle className="h-3.5 w-3.5" />
+                  <span>Video Directory</span>
+                </Link>
+              </nav>
+              <span className="text-xs text-[var(--ink-muted)]">
+                Structured programs paired with 69 vetted video channels
+              </span>
+            </div>
+          </div>
+
           {/* Editorial Hero */}
           <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-8 sm:py-10">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -489,6 +519,23 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                         </summary>
                         <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
                           {LEARNING_HUB.vettingNote.body}
+                        </p>
+                        <p className="mt-2 border-t border-[var(--border-subtle)] pt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                          <strong className="font-semibold text-[var(--ink-primary)]">
+                            Paywall heads-up:
+                          </strong>{" "}
+                          Coursera now uses Module-1 Preview Mode on most
+                          specializations rather than free full-course auditing.
+                          Our{" "}
+                          <Link
+                            href="/videos"
+                            className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
+                          >
+                            Video Directory
+                          </Link>{" "}
+                          links directly to 100% free faculty YouTube channels
+                          (Stanford Online, CMU, MIT, UC Berkeley RDI, and Duke
+                          faculty) alongside official academies.
                         </p>
                       </details>
                     )}
@@ -1044,6 +1091,22 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
               aria-labelledby="hub-tab-directory"
               className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 sm:py-10"
             >
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/75 px-5 py-4 text-xs sm:text-sm">
+                <span className="inline-flex items-start gap-2.5 text-[var(--ink-primary)] sm:items-center">
+                  <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)] sm:mt-0" />
+                  <span>
+                    Looking for the full 69-channel AI YouTube &amp; Open
+                    University directory with 30-day watch packs and ratings?
+                  </span>
+                </span>
+                <Link
+                  href="/videos"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-terracotta-dark)]"
+                >
+                  <span>Open Video Directory →</span>
+                </Link>
+              </div>
+
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]/65 px-5 py-3.5 text-xs sm:text-sm">
                 <span className="text-[var(--ink-primary)]">
                   <strong className="font-semibold text-[var(--accent-teal-dark)]">

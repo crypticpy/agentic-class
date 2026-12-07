@@ -14,6 +14,7 @@ import {
   Hammer,
   Library,
   PartyPopper,
+  PlayCircle,
   ShieldCheck,
   Wrench,
 } from "lucide-react";
@@ -814,6 +815,21 @@ export function CoursePlayer({
               >
                 <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
                 <span>Browse {skills.length} Reusable Checklists</span>
+              </Link>
+              <Link
+                href={
+                  isAppBuilder
+                    ? "/videos?domain=app-building"
+                    : "/videos?domain=office-productivity"
+                }
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] transition-colors hover:border-[var(--accent-teal)]"
+              >
+                <PlayCircle className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                <span>
+                  {isAppBuilder
+                    ? "Watch App Building & Vibe Coding Videos →"
+                    : "Watch Office & Everyday AI Videos →"}
+                </span>
               </Link>
               <button
                 type="button"

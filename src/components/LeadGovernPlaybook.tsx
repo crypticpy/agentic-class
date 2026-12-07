@@ -794,6 +794,12 @@ export function LeadGovernPlaybook({
           >
             <span>External Municipal Playbooks →</span>
           </Link>
+          <Link
+            href="/videos?domain=strategy-leadership"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
+          >
+            <span>Strategy &amp; Leadership Videos →</span>
+          </Link>
         </div>
       </div>
 

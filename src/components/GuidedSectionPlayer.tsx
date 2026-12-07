@@ -20,6 +20,7 @@ import {
   Lightbulb,
   MessagesSquare,
   PencilRuler,
+  PlayCircle,
   Printer,
   ShieldCheck,
   Target,
@@ -985,7 +986,23 @@ function ComingNext({ section }: { section: GuidedSection }) {
                   <FolderCog className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
                   <span>Folder-Based AI Tools</span>
                 </Link>
+                <Link
+                  href="/videos?domain=agentic-automation"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
+                >
+                  <PlayCircle className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                  <span>Watch Agentic Workflow &amp; Automation Videos →</span>
+                </Link>
               </>
+            )}
+            {section.route === "/build-bigger-projects" && (
+              <Link
+                href="/videos?domain=app-building"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
+              >
+                <PlayCircle className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                <span>Watch App &amp; Agent Builder Videos →</span>
+              </Link>
             )}
           </div>
         </div>

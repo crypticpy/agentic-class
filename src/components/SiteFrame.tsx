@@ -471,6 +471,12 @@ export function SiteFrame({
               >
                 Learning Hub
               </Link>
+              <Link
+                href="/videos"
+                className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              >
+                Video Directory
+              </Link>
               <button
                 type="button"
                 onClick={() => openTranslator()}

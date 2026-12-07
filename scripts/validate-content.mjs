@@ -927,6 +927,88 @@ if (!hubJson.studyPlanCoachPrompt || hubJson.studyPlanCoachPrompt.length < 250) 
   errors.push("Learning Hub: studyPlanCoachPrompt must be self-contained (>= 250 chars)");
 }
 
+// 4f. Validate Video Directory (data/video-library.json)
+const videoLibPath = path.join(root, "data", "video-library.json");
+const videoLibJson = JSON.parse(fs.readFileSync(videoLibPath, "utf8"));
+const videoDomainIds = new Set();
+const videoHubIds = new Set();
+let videoStandoutCount = 0;
+
+if (!Array.isArray(videoLibJson.domains) || videoLibJson.domains.length < 7) {
+  errors.push(`Video Library: expected >= 7 domains, found ${videoLibJson.domains?.length ?? 0}`);
+} else {
+  for (const dom of videoLibJson.domains) {
+    if (!dom.id || !dom.label || !dom.shortLabel || !dom.description) {
+      errors.push(`Video Library: domain ${dom.id ?? "?"} is incomplete`);
+    } else if (videoDomainIds.has(dom.id)) {
+      errors.push(`Video Library: duplicate domain id ${dom.id}`);
+    } else {
+      videoDomainIds.add(dom.id);
+    }
+  }
+}
+
+if (!Array.isArray(videoLibJson.channels) || videoLibJson.channels.length < 60) {
+  errors.push(`Video Library: expected >= 60 vetted hubs, found ${videoLibJson.channels?.length ?? 0}`);
+} else {
+  for (const ch of videoLibJson.channels) {
+    const where = `Video Library (${ch.id ?? "?"})`;
+    if (!ch.id || !ch.name || !ch.summary || !ch.accessLabel || !ch.scale) {
+      errors.push(`${where}: missing required text fields`);
+      continue;
+    }
+    if (videoHubIds.has(ch.id)) {
+      errors.push(`${where}: duplicate hub id`);
+    }
+    videoHubIds.add(ch.id);
+    if (!videoDomainIds.has(ch.domain)) {
+      errors.push(`${where}: unknown domain "${ch.domain}"`);
+    }
+    if (!["practitioner", "official", "university"].includes(ch.kind)) {
+      errors.push(`${where}: invalid kind "${ch.kind}"`);
+    }
+    if (!["free", "free-videos-paid-labs", "free-with-upsell", "mixed-paywall"].includes(ch.accessModel)) {
+      errors.push(`${where}: invalid accessModel "${ch.accessModel}"`);
+    }
+    if (typeof ch.rating !== "number" || ch.rating < 1 || ch.rating > 5) {
+      errors.push(`${where}: invalid rating ${ch.rating}`);
+    }
+    if (!Array.isArray(ch.tiers) || ch.tiers.length === 0 || ch.tiers.some((t) => ![1, 2, 3, 4].includes(t))) {
+      errors.push(`${where}: invalid tiers`);
+    }
+    if (!/^https:\/\//.test(ch.url ?? "")) {
+      errors.push(`${where}: invalid url ${ch.url}`);
+    }
+    if (ch.secondaryUrl && !/^https:\/\//.test(ch.secondaryUrl)) {
+      errors.push(`${where}: invalid secondaryUrl ${ch.secondaryUrl}`);
+    }
+    for (const vid of ch.standoutVideos ?? []) {
+      videoStandoutCount += 1;
+      if (!vid.title || !/^https:\/\//.test(vid.url ?? "")) {
+        errors.push(`${where}: invalid standoutVideo ${vid.title ?? "?"}`);
+      }
+    }
+  }
+}
+
+if (!Array.isArray(videoLibJson.watchTracks) || videoLibJson.watchTracks.length < 3) {
+  errors.push(`Video Library: expected >= 3 watchTracks, found ${videoLibJson.watchTracks?.length ?? 0}`);
+} else {
+  for (const tr of videoLibJson.watchTracks) {
+    if (!tr.id || !tr.title || !tr.audience || !(tr.weeks?.length >= 4)) {
+      errors.push(`Video Library: watchTrack ${tr.id ?? "?"} needs title, audience, and 4 weeks`);
+      continue;
+    }
+    for (const wk of tr.weeks) {
+      for (const hid of wk.hubIds ?? []) {
+        if (!videoHubIds.has(hid)) {
+          errors.push(`Video Library: watchTrack ${tr.id} week ${wk.week} references unknown hubId "${hid}"`);
+        }
+      }
+    }
+  }
+}
+
 // 5. Validate editorial images
 const editorialImages = [
   "hero-playbook.webp",
@@ -1109,5 +1191,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md + ZIP bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Advanced Workflows screens, ${bridgeScreenCount} Folder Tools screens, ${leadModuleIds.size} Lead & Govern modules + ${leadTemplateSlugs.size} templates, ${guideEntryCount} AI Concepts briefings, ${hubProgramCount} Learning Hub programs + ${hubPlaybookCount} playbooks/books/voices, and ${editorialImages.length} editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md + ZIP bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Advanced Workflows screens, ${bridgeScreenCount} Folder Tools screens, ${leadModuleIds.size} Lead & Govern modules + ${leadTemplateSlugs.size} templates, ${guideEntryCount} AI Concepts briefings, ${hubProgramCount} Learning Hub programs + ${hubPlaybookCount} playbooks/books/voices, ${videoHubIds.size} Video Directory hubs + ${videoStandoutCount} standout videos, and ${editorialImages.length} editorial visuals.`
 );

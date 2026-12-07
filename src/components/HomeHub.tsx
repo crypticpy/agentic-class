@@ -11,6 +11,7 @@ import {
   GraduationCap,
   Hammer,
   Library,
+  PlayCircle,
   ShieldCheck,
 } from "lucide-react";
 import {
@@ -430,14 +431,23 @@ export function HomeHub({ data }: HomeHubProps) {
                       by role
                     </h3>
                   </div>
-                  <Link
-                    href={LEARNING_HUB_ROUTE}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--accent-teal)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[var(--accent-teal-dark)]"
-                  >
-                    <Award className="h-3.5 w-3.5" />
-                    <span>Explore Learning Hub</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
+                    <Link
+                      href={LEARNING_HUB_ROUTE}
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--accent-teal)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[var(--accent-teal-dark)]"
+                    >
+                      <Award className="h-3.5 w-3.5" />
+                      <span>Explore Learning Hub</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      href="/videos"
+                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                    >
+                      <PlayCircle className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                      <span>Browse Video Directory →</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>

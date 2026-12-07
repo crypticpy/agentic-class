@@ -1267,13 +1267,21 @@ export function WorkRecipes({
               finished example, and one data-handling habit.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onOpenTranslator("Skill")}
-            className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
-          >
-            Need a quick term lookup? Buzzword Translator →
-          </button>
+          <div className="flex flex-col items-start gap-2 sm:items-end">
+            <button
+              type="button"
+              onClick={() => onOpenTranslator("Skill")}
+              className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
+            >
+              Need a quick term lookup? Buzzword Translator →
+            </button>
+            <Link
+              href="/videos?domain=office-productivity"
+              className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
+            >
+              Prefer watching videos? Browse Video Directory →
+            </Link>
+          </div>
         </div>
 
         {/* Collapsible 1-Line Data-Handling Habits Bar */}

@@ -14,13 +14,13 @@
 
 ## 2. Unified Information Architecture
 
-### Top Navigation (6 Coherent Pillars: `src/components/HeaderNav.tsx`)
-1. **Home** (`/`)
-2. **Core Course** (`/learn`: 3 Parts, 18 screens)
-3. **Practical Toolkit** (`/projects` Work Recipes and `/skills` Reusable Checklists, paired via a 2-pill sub-bar)
-4. **Build & Automate** (`/put-ai-to-work` Advanced Workflows, `/build-an-app` Build a Starter App, and `/build-bigger-projects` Folder-Based AI Tools, paired via a 3-pill sub-bar)
-5. **Lead & Govern** (`/field-guide`: Two-tab workspace pairing the **Lead & Govern Playbook, 30-Day Cohort Kit & Templates** with the 16-briefing **AI Concepts Field Guide**)
-6. **Learning Hub** (`/resources`: Unified **Guided Role Path Finder**, vetted certifications, municipal and team playbooks, books, voices, and the 64-resource walkthrough directory)
+### Top Navigation (5 Crisp Hierarchical Pillars with Dropdowns: `src/components/HeaderNav.tsx`)
+Clicking the top-left brand title returns to Home (`/`). Desktop navigation groups the portal into 5 top-level pillars (plus a 6-pill mobile bar with 1-tap `Videos`):
+1. **Learn** (`/learn`: Core Course, 3 Parts, 18 screens)
+2. **Toolkit ▾** (`/projects` Work Recipes and `/skills` Reusable Checklists, also paired via a 2-pill sub-bar)
+3. **Build ▾** (`/put-ai-to-work` Advanced Workflows, `/build-an-app` Build a Starter App, and `/build-bigger-projects` Folder-Based AI Tools, also paired via a 3-pill sub-bar)
+4. **Lead & Govern ▾** (`/field-guide` Leader Playbook & Templates, `/field-guide?view=cohort` 30-Day Team Cohort Kit, and `/field-guide?view=concepts` AI Concepts Field Guide)
+5. **Library ▾** (`/resources` Courses & Career Plans, `/videos` Video Directory, and `/resources?tab=playbooks` Playbooks & Public Sector, paired via a 2-pill Library sub-bar between `/resources` and `/videos`)
 
 ### Front Page (`/`)
 - Focused hero featuring a smart-resume primary action, the **"Have 15 to 20 minutes? Try a Starter Task"** quick-win CTA, an optional **`ORG_PROFILE` organization banner** when configured, **4 decluttered Intent Doors** (*Learn AI Basics Safely*, *Practical AI Applications*, *Build Workflows & Projects*, *Lead & Govern AI*), a secondary **Learning Hub** role-path strip, and the **6-Step Conversational Rhythm** overview.
@@ -58,16 +58,18 @@
   - Legacy `?topic=leading-and-governing-ai`, `?topic=leading-an-ai-ready-team`, and `?topic=before-real-work` URLs map directly into their corresponding Lead & Govern Playbook modules.
 - Repeatable multi-agent content production pipeline documented in `docs/CONTENT_PIPELINE.md`.
 
-### Learning Hub (`/resources`, `data/learning-hub.json` & `data/resources.json`)
-- Persistent **4-Persona Role Switcher** (`Everyday Staff`, `Team Leads & Managers`, `Directors & Public Sector`, `IT & Technical Builders`) + **Free / Zero-Budget Only** toggle across Tabs 1 & 2, plus an expandable **Course Vetting Guide** (direct university and first-party lab vetting rule excluding white-labeled OPM bootcamps):
+### Library: Learning Hub (`/resources`) & Video Directory (`/videos`)
+- Paired via a 2-pill Library sub-bar (**`Courses & Career Plans`** `/resources` | **`Video Directory`** `/videos`).
+- **Learning Hub (`/resources`, `data/learning-hub.json` & `data/resources.json`):** Persistent **4-Persona Role Switcher** (`Everyday Staff`, `Team Leads & Managers`, `Directors & Public Sector`, `IT & Technical Builders`) + **Free / Zero-Budget Only** toggle across Tabs 1 & 2, plus an expandable **Course Vetting Guide** (direct university and first-party lab vetting rule excluding white-labeled OPM bootcamps, plus transparent Coursera Module-1 Preview paywall warnings across Coursera-hosted programs):
   - **Tab 1 (`Role Playlists & Certifications`):** Unified **Guided Role Path Finder** with a 2-mode toggle (**`Quick Start (6 Steps)`** | **`Full 4-Stage Career Plan`** across 4 role playlists and 6 chained 4-stage AI career plans in `LearningPlansSection.tsx`), **49 vetted programs across 5 tracks** (*AI & GenAI Foundations*, *Workflows, Teams & Agent Builders*, *Strategy, Leadership & Governance*, *Process Improvement, Business Analysis & Data Foundations*, and *IT Delivery, Cloud & Advanced AI Engineering*) with `deliveryBadge` tags (`Direct University`, `First-Party Lab`, `Open Ecosystem`, `Standards Body`, `This Portal`), Dual-CTA links (`Start Here` + `Explore Hub`), a self-contained 90-day Study Advisor prompt, and rollout lessons.
   - **Tab 2 (`Playbooks, Public Sector & Voices`):** *Municipal & Public-Sector Enablement*, *Governance, Risk & Agentic Security*, *Leading AI-Centered Teams*, *Practical Books & Shows*, plus a collapsible *IT Architects & Developers (Code-Level)* drawer featuring Hugging Face MCP/LLM, Anthropic MCP & Claude Code, OpenAI Cookbook & Agents Guide, Google Cloud ADK, and Stanford CS229/CS224N open courseware.
-  - **Tab 3 (`Course Videos & Walkthroughs`):** Searchable 64-resource directory (`<= 3` featured videos per track).
+  - **Tab 3 (`Course Videos & Walkthroughs`):** Searchable 64-resource directory (`<= 3` featured videos per track) with a top banner linking to `/videos`.
+- **Video Directory (`/videos`, `data/video-library.json` + `data/resources.json`):** Dedicated searchable, self-paced YouTube learning library opening to **All Tiers** by default with **3 optional 30-Day Starter Watch Packs** (*Zero-Code Office Power User*, *Data & Automated Pipelines*, *Agent & App Builder*), **7 subject-matter domains** (*Office & Productivity*, *Data & Analytics*, *App Building & Coding*, *Agentic Automation*, *Strategy & Leadership*, *Official Vendor Academies*, *Open University Courses*) covering **69 vetted hubs** (`48` practitioner channels + `9` official academies + `12` open university hubs) and **76 standout videos**, plus a **Course Walkthroughs** tab surfacing direct YouTube walkthroughs from `data/resources.json`. Supports instant search, Skill Tier (`1` to `4`) filters, **`100% Free Only`** toggle, sort controls, transparent paywall notices for optional paid communities/platforms, and direct outbound YouTube links opening in a new tab.
 
 ---
 
 ## 4. Verification & Link Integrity
-- `npm run validate` (`scripts/validate-content.mjs`) validates all 52 `SKILL.md` + `.zip` bundles, 64 walkthrough resources, 19 recipes, 26 guided lessons, 21 Advanced Workflows screens, 14 Folder Tools screens, 10 Lead & Govern modules + Markdown templates + 60 citations, 16 AI Concepts briefings, 49 Learning Hub programs + 6 chained career learning plans + 36 playbooks/books/voices/code-level resources, and all **53** `1376x768` WebP editorial visuals.
+- `npm run validate` (`scripts/validate-content.mjs`) validates all 52 `SKILL.md` + `.zip` bundles, 64 walkthrough resources, 19 recipes, 26 guided lessons, 21 Advanced Workflows screens, 14 Folder Tools screens, 10 Lead & Govern modules + Markdown templates + 60 citations, 16 AI Concepts briefings, 49 Learning Hub programs + 6 chained career learning plans + 36 playbooks/books/voices/code-level resources, **69 Video Directory hubs + 76 standout videos + 3 watch packs**, and all **53** `1376x768` WebP editorial visuals.
 - `node scripts/build-template-bundles.mjs` builds deterministic `public/templates/leader-templates-bundle.zip` and `public/templates/scorm-launch-kit/scorm-launch-wrapper.zip` archives.
-- `npm run check-links` (`scripts/check-links.mjs` + weekly scheduled `.github/workflows/check-links.yml`) verifies all **304 unique external `https://` URLs** across `data/*.json`.
+- `npm run check-links` (`scripts/check-links.mjs` + weekly scheduled `.github/workflows/check-links.yml`) verifies all unique external `https://` URLs across `data/*.json`.
 - Always run `npm run validate`, `npx tsc --noEmit`, `npm run build`, and `npm run build:pages` before shipping.
