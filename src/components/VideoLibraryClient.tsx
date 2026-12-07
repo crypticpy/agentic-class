@@ -118,6 +118,16 @@ function formatTierRange(tiers: VideoSkillTier[]): string {
   return `Tier ${sorted[0]} to ${sorted[sorted.length - 1]}`;
 }
 
+function formatDomainEntryCount(domainId: VideoDomainId, count: number): string {
+  if (domainId === "official-academies") {
+    return `${count} ${count === 1 ? "academy" : "academies"}`;
+  }
+  if (domainId === "open-universities") {
+    return `${count} ${count === 1 ? "open course" : "open courses"}`;
+  }
+  return `${count} ${count === 1 ? "channel" : "channels"}`;
+}
+
 function kindMeta(kind: VideoHubEntry["kind"]): {
   label: string;
   className: string;
@@ -140,7 +150,7 @@ function kindMeta(kind: VideoHubEntry["kind"]): {
     };
   }
   return {
-    label: "Practitioner",
+    label: "Creator Channel",
     className:
       "bg-[var(--bg-canvas)] text-[var(--ink-secondary)] border-[var(--border-subtle)]",
     Icon: UserCheck,
@@ -779,7 +789,7 @@ export function VideoLibraryClient({
                     className="h-3.5 w-3.5 text-[var(--accent-teal)]"
                     aria-hidden="true"
                   />
-                  <span>{VIDEO_HUB_TOTAL} Vetted Hubs</span>
+                  <span>{VIDEO_HUB_TOTAL} Vetted Channels</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)]">
                   <YouTubeLogo className="h-3 w-[1.05rem]" />
@@ -860,7 +870,7 @@ export function VideoLibraryClient({
                           {track.audience}
                         </p>
                         <p className="mt-2.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                          4-week sequence · {uniqueHubCount} vetted hubs
+                          4-week sequence · {uniqueHubCount} curated channels
                         </p>
                       </div>
 
@@ -1237,7 +1247,7 @@ export function VideoLibraryClient({
                       <strong className="font-semibold text-[var(--accent-teal-dark)]">
                         {activePack.badge}: {activePack.title}
                       </strong>{" "}
-                      ({activePackHubIds?.size ?? 0} curated hubs)
+                      ({activePackHubIds?.size ?? 0} curated channels)
                     </span>
                   </span>
                   <button
@@ -1296,7 +1306,7 @@ export function VideoLibraryClient({
                                 {domain.label}
                               </h3>
                               <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
-                                {hubs.length} {hubs.length === 1 ? "hub" : "hubs"}
+                                {formatDomainEntryCount(domain.id, hubs.length)}
                               </span>
                             </div>
                             <p className="mt-1 text-sm text-[var(--ink-secondary)]">
@@ -1419,8 +1429,10 @@ export function VideoLibraryClient({
                           {selectedDomainMeta.label}
                         </h3>
                         <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
-                          {visibleHubs.length}{" "}
-                          {visibleHubs.length === 1 ? "hub" : "hubs"}
+                          {formatDomainEntryCount(
+                            selectedDomainMeta.id,
+                            visibleHubs.length
+                          )}
                         </span>
                       </div>
                       <p className="mt-1 text-sm text-[var(--ink-secondary)]">

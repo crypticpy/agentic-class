@@ -1740,7 +1740,7 @@
       "id": "coursera-preview-paywall",
       "title": "Coursera Replaced Free Audit Mode with Module-1 Preview",
       "tone": "warning",
-      "detail": "In August 2025, Coursera replaced full free auditing with Preview Mode across most specializations (affecting Duke, Wharton, and Vanderbilt). Only Module 1 is free before subsequent modules require Coursera Plus (~$59/month) or Financial Aid. Open YouTube university hubs (Stanford Online, CMU, MIT OCW, Harvard CS50, UC Berkeley RDI, 3Blue1Brown, and Andrej Karpathy) and Elements of AI remain 100% free."
+      "detail": "In August 2025, Coursera replaced full free auditing with Preview Mode across most specializations (affecting Duke, Wharton, and Vanderbilt). Only Module 1 is free before subsequent modules require Coursera Plus (~$59/month) or Financial Aid. Open YouTube university channels (Stanford Online, CMU, MIT OCW, Harvard CS50, UC Berkeley RDI, 3Blue1Brown, and Andrej Karpathy) and Elements of AI remain 100% free."
     },
     {
       "id": "automation-skool-funnels",
@@ -1752,7 +1752,7 @@
       "id": "prototype-vs-production",
       "title": "One-Shot Prototype Demos Are Not Production Software",
       "tone": "warning",
-      "detail": "Fast vibe-coding videos can produce a clickable screen in under an hour, but they rarely handle user authentication, database Row Level Security, automated testing, or data privacy. Pair rapid build tutorials with spec-driven, security-focused hubs like Supabase, Brian Casel, IndyDevDan, or Technovangelist before sharing internal tools."
+      "detail": "Fast vibe-coding videos can produce a clickable screen in under an hour, but they rarely handle user authentication, database Row Level Security, automated testing, or data privacy. Pair rapid build tutorials with spec-driven, security-focused creators and channels like Supabase, Brian Casel, IndyDevDan, or Technovangelist before sharing internal tools."
     },
     {
       "id": "office-ai-shifts-late-2026",
