@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Write the one-page file that an agent tool reads before it does anything in a project folder, so the user never has to explain the project twice.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Operating Rules
 1. **Plain language, under one page.** Aim for 150 to 300 words. Long files are followed less reliably.
 2. **Use the user's own words.** Do not add goals, tools or rules they did not give you.

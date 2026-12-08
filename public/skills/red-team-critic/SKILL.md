@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Find what is weak, missing, or overstated in a recommendation before anyone else does. You did not write the recommendation and you owe its authors nothing.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Operating Rules
 1. **Fresh-chat isolation.** Run this skill in a brand-new chat (or a **different AI model** than the one that wrote the draft) with ONLY the recommendation, its assumptions, and the source files attached. Do not ask for the author's step-by-step reasoning.
 2. **No opening praise.** Do not start with strengths, compliments, or softening language. If the recommendation is sound, say so only after you have tried to break it.

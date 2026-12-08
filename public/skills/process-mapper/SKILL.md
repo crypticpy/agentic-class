@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Diagnose a clunky everyday office workflow using real request timestamps (not just frustration), pinpoint where time is actually lost, and design a simpler future-state process with a clear handoff checklist.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Process Analysis Rules
 1. **Observed Data First:** Calculate actual average and median turnaround days from the provided timestamps, and explicitly state whether you are counting **calendar days** or **business days**. Separate **Wait Time** (sitting in an inbox or queue) from **Rework Time** (sent back for missing info).
 2. **Compare Clean vs. Reworked Requests:** Measure how many days rework adds so the team sees the true cost of missing intake fields.

@@ -111,7 +111,7 @@
             "Every AI tool you hear about fits somewhere on one simple five-level ladder of delegation. Understanding these five levels keeps buzzwords from sounding mysterious and helps you pick the simplest level that actually solves your task.",
             "Level 1 (1-to-1 Chat) is where everyone starts: you ask for one thing ('draw a chart', 'clean up this Excel file', 'review this vendor sheet') and get one result back. Level 2 (Multi-Step Workflow) runs multiple inputs or files through a fixed order of operations you define, stopping at human quality gates between steps. Level 3 (Single Agent) hands one agent a clear goal; it builds its own multi-step plan, uses tools or research, checks its work, and loops until done.",
             "Level 4 (Orchestrator & Sub-Agents) steps up to a team structure: you give a primary lead agent a large-scale task with a goal, and it plans the work and directs specialist sub-agents like a small team (including standing teams with shared memory). Level 5 (Fleet) runs multiple orchestrators across parallel lanes of work at the same time, where each orchestrator manages its own agents and those agents can even delegate to nested sub-agents beneath them while you direct decisions from above.",
-            "You do not need complex software to build these habits. Each unit ahead maps one-to-one onto a single level: sharpening Level 1 (1-to-1 Chat) requests in Unit 1, building Level 2 (Multi-Step Workflows) in Unit 2, guiding a Level 3 (Single Agent) in Unit 3, directing a Level 4 (Orchestrator & Sub-Agents) team in Unit 4, and running a Level 5 (Fleet) of parallel orchestrators from one Morning Desk in Unit 5."
+            "You do not need complex software to build these habits. Each section ahead maps one-to-one onto a single level: sharpening Level 1 (1-to-1 Chat) requests first, building Level 2 (Multi-Step Workflows) next, guiding a Level 3 (Single Agent), directing a Level 4 (Orchestrator & Sub-Agents) team, and running a Level 5 (Fleet) of parallel orchestrators from one Morning Desk."
           ],
           "brief": {
             "goal": "Place yourself on the five levels of AI delegation, using one real example from the last month.",
@@ -176,7 +176,7 @@
             "Before you delegate work to AI, you need to see what your week actually holds. Most of us cannot list what we did last week without glancing at our calendar and sent mail.",
             "A workload audit is a plain list of what you do, how often, and how long it takes. You then test each task with the \"Who Decides?\" rule from Course Screen 1.2: who decides the steps, and who decides whether the result is right?",
             "From there, sort each task onto the simplest rung of the 5-level ladder that fits: Keep (needs your human judgment or relationships), Level 1 1-to-1 Chat (quick one-off tasks like a chart, file cleanup, or single report review), Level 2 Multi-Step Workflow (the same fixed steps every week or month with human gates), Level 3 Single Agent (steps vary, such as deep research or running a multi-step plan, and you can verify the result in ten minutes), Level 4 Orchestrator & Sub-Agents (a larger recurring deliverable that benefits from specialist roles and a critic), or Not yet (touches confidential data or an unapproved system).",
-            "Do not force everything to Level 4 or Level 5. Good delegation keeps quick tasks at Level 1, fixed routines at Level 2, and reserves agents and teams for work where planning or multiple specialists truly pay off. The three tasks you pick here become your practice material for Units 1 through 5."
+            "Do not force everything to Level 4 or Level 5. Good delegation keeps quick tasks at Level 1, fixed routines at Level 2, and reserves agents and teams for work where planning or multiple specialists truly pay off. The three tasks you pick here become your practice material across Levels 1 through 5."
           ],
           "worked": {
             "intro": "Riley Park, Front-Desk Lead at Cedar Hollow, listed ten real weekly and monthly tasks, sorted them by who decides the steps and how fast each can be checked, and picked three safe tasks to delegate first. Open the example to see the full table.",
@@ -394,7 +394,7 @@
           ],
           "worked": {
             "intro": "This is a real snapshot of how three real cities let residents book park facilities. Open the example, then click the links and check the quotes yourself. Live web pages change over time; spotting what changed is the exact checking habit this exercise builds.",
-            "prompt": "Research how US cities let residents reserve park shelters, community rooms and sports fields online.\n\nFind 3 cities. Use only each city's own official website or official reservation page. For each city, report:\n1. What can be reserved online.\n2. The name of the booking system, only if the page states or shows it.\n3. One rule a reader could check, such as a refund cut-off or how far ahead you must book, with a short direct quote from the page.\n4. Any date shown on the page.\n\nGive the exact link for every fact. If a fact is not on an official page, write \"not found\". Do not use memory, news stories or vendor websites. Do not report costs or problems unless an official report states them.\n\nEnd with what is common, what differs, and a list of what you could not confirm.",
+            "prompt": "Using web search in this 1-to-1 chat, look up how US cities let residents reserve park shelters, community rooms, and sports fields online.\n\nFind 3 cities. Use only each city's own official website or official reservation page. For each city, report:\n1. What can be reserved online.\n2. The name of the booking system, only if the page states or shows it.\n3. One rule a reader could check, such as a refund cut-off or how far ahead you must book, with a short direct quote from the page.\n4. Any date shown on the page.\n\nGive the exact link for every fact. If a fact is not on an official page, write \"not found\". Do not use memory, news stories or vendor websites. Do not report costs or problems unless an official report states them.\n\nEnd with what is common, what differs, and a list of what you could not confirm.",
             "exampleId": "peer-city-benchmark-example",
             "practiceFileIds": []
           },
@@ -413,7 +413,7 @@
             "hints": [
               "Pick concrete items that can be quoted or counted, such as a deadline, fee, or policy rule.",
               "If chat gives a fact with no link, ask for the link. If it cannot produce one, delete the fact.",
-              "Use the Step-Up Test: if you will do this once this year, keep it at Level 1; if you repeat a multi-step file process every week or month, take it into Unit 2 (Level 2)."
+              "Use the Step-Up Test: if you will do this once this year, keep it at Level 1; if you repeat a multi-step file process every week or month, step up to Level 2 (Multi-Step Workflows)."
             ]
           },
           "coachGoal": "run a verified Level 1 peer lookup with links, quotes, and dates, and apply the Step-Up Test to decide if Level 1 is enough",
@@ -431,10 +431,8 @@
             "finance": "Lookup how three peer organizations publish vendor payment terms or travel caps (one-off Level 1 lookup, vs. a monthly Level 2 variance workflow).",
             "hr": "Lookup how three similar organizations publish hybrid-work guidelines or tuition support (one-off Level 1 lookup, vs. a repeatable Level 2 onboarding packet workflow)."
           },
-          "capabilities": [
-            "long-research"
-          ],
-          "fallback": "With no web-search or research mode, open three official peer pages yourself, add them to a grounded notebook (or paste the relevant policy sections into chat), and ask for the comparison table with direct quotes.",
+          "capabilities": [],
+          "fallback": "Web search turned off on your work chat account? Open three official peer pages yourself, paste the relevant policy sections into ordinary 1-to-1 chat (or add them to a grounded notebook), and ask for the comparison table with direct quotes.",
           "skillSlug": "peer-city-benchmarker",
           "buildsOn": [
             {
@@ -474,7 +472,7 @@
             "Then inspect every handoff and ask how a silent error could slip downstream without anyone noticing. A duplicate row missed at Step 1 becomes a wrong total at Step 2 and a misleading sentence at Step 3. Putting a quick human check between steps, called a gate, stops errors right where they start."
           ],
           "worked": {
-            "intro": "Riley Park writes a complaint summary for the director every month. This prompt turns that repeating routine into a fixed four-step Level 2 workflow map, with a human quality gate after every step.",
+            "intro": "Riley Park writes a complaint summary for the director every month. Open the attached booking-complaint-log.csv to see the exact monthly export Riley starts from (48 raw rows, including a duplicate entry and two spellings of Double booking), or attach it when you run this prompt so your AI sees the real columns while mapping the fixed four-step Level 2 workflow.",
             "prompt": "Help me map a routine I do every month so I can turn it into a chain. Do not process any data yet.\n\nAsk me to describe the routine from the first input to the finished result. Then draw it as a table with these columns: Step, What goes in, What is done, What comes out, Gate (how to check it).\n\nKeep it to three to five steps. If a step needs my judgment, label it \"You decide\" and do not try to automate it.\n\nThen, for each handoff between steps, name one way an error could pass to the next step without anyone noticing, and add a check for it to that step's gate.\n\nFinish by asking me whether the map matches how I really do the work.",
             "exampleId": "workflow-chain-example",
             "practiceFileIds": [
@@ -547,7 +545,7 @@
             "Now run your mapped workflow by hand, one step at a time, stopping at every gate. Running a Level 2 workflow by hand first proves that your fixed order of operations actually works before you ever ask an autonomous agent to touch it.",
             "Each step can plug in a reusable checklist you already have: Step 1 might use the cleanup checklist from Course Screen 2.4, while Step 3 uses a drafting checklist from the Practical Toolkit. A strong workflow joins proven small checklists in exact order.",
             "At every gate, actually perform the check before saying continue. Never wave an unchecked output forward; spending two minutes at Gate 1 prevents fixing a broken memo twenty minutes later.",
-            "Then run the entire chain a second time in a brand-new chat on the exact same input file. The phrasing will vary slightly, and the counted numbers must match. If the numbers change between Run 1 and Run 2, tighten that step's wording until both runs agree. Only a workflow that passes the Run-Twice test is safe to hand over to a Level 3 Single Agent in Unit 3."
+            "Then run the entire chain a second time in a brand-new chat on the exact same input file. The phrasing will vary slightly, and the counted numbers must match. If the numbers change between Run 1 and Run 2, tighten that step's wording until both runs agree. Only a workflow that passes the Run-Twice test is safe to hand over to a Level 3 Single Agent."
           ],
           "worked": {
             "intro": "Here the Cedar Hollow complaint workflow is run twice by hand on the same practice log. Both runs produce 47 unique complaints and identical category counts. Compare yours with the answer key (keep the answer key outside your chat; it is only for your own hand-check).",
@@ -584,7 +582,7 @@
             "steps": [
               "Open a brand-new chat for Run 2 on the exact same input file.",
               "Compare the numbers, not the phrasing. On the Cedar Hollow log, both runs must yield 47 unique complaints and 16 about availability.",
-              "If any number differs, fix the step where the runs split before moving on to Unit 3."
+              "If any number differs, fix the step where the runs split before moving on to Level 3."
             ]
           },
           "departments": {
@@ -704,14 +702,14 @@
           "minutes": 30,
           "leaveWith": "Your Level 2 workflow executed end-to-end by one Level 3 Single Agent that pauses at your gates and returns an account of what it did.",
           "idea": [
-            "In Unit 2, you carried each file and output from Step 1 to Step 2 by hand. Now you step cleanly into Level 3 (Single Agent) execution: you hand one agent your verified chain card from Screen 2.2 and your input file once, and let it plan and run the multi-step sequence on its own.",
+            "At Level 2, you carried each file and output from Step 1 to Step 2 by hand. Now you step cleanly into Level 3 (Single Agent) execution: you hand one agent your verified chain card from Screen 2.2 and your input file once, and let it plan and run the multi-step sequence on its own.",
             "Notice what changes and what stays the same. The single agent handles the step-to-step carrying and fixes small snags along the way, while your human quality gates stay firmly in place. Tell the agent to stop at each gate, show you the check, and wait for your approval.",
             "Always require an account of work at the end: a plain summary of what the agent did at each step, what it changed in the data, and anything it was unsure about. Read the account of work before reading the finished memo; it is the fastest way to spot a skipped step or a silent assumption.",
             "Keep the final decision step for yourself. The single agent prepares the verified package; you decide what it means and what to recommend."
           ],
           "worked": {
             "intro": "Section 4 of the example shows Cedar Hollow's complaint workflow run by a Level 3 Single Agent in one session. It paused at all three gates, caught and corrected one of its own sentences, and left the recommendation to Riley. Keep the answer key outside your chat for your own hand-check.",
-            "prompt": "Run the chain on the attached chain card (from Screen 2.2), using the attached data file (booking-complaint-log.csv).\n\nWork through the steps in order by yourself, with these rules:\n1. Stop at every gate. Show me the gate check and wait for my go-ahead.\n2. If a gate check fails, fix the step and show me again.\n3. Do not start any step marked \"You decide\".\n4. Do not send, share or save anything outside this chat.\n\nWhen you reach the end, give me an account of your work: what you did at each step, what you changed in the data, and anything you were unsure about.\n\n[Attach or paste your chain card here if you are starting a fresh chat, along with your CSV file]",
+            "prompt": "Run the four-step Cedar Hollow Booking Complaint Chain Card below on the attached data file (booking-complaint-log.csv), or swap in your own chain card from Screen 2.2 and file.\n\nWork through the steps in order by yourself, with these rules:\n1. Stop at every gate. Show me the gate check and wait for my go-ahead.\n2. If a gate check fails, fix the step and show me again.\n3. Do not start any step marked \"You decide\".\n4. Do not send, share, or save anything outside this chat.\n5. Do not call anything a trend from fewer than 12 months of data.\n\nCedar Hollow Booking Complaint Chain Card:\n- Step 1 (Data check): Remove exact duplicate rows, merge categories spelled more than one way (such as Double booking and double-booking), and list every change. Gate 1: show row count before and after plus the exact changes list.\n- Step 2 (Count): Count unique complaints by category and by month, with each share. Gate 2: pause so I can recount one category by hand.\n- Step 3 (Draft): Write a one-page note with three things the director should know. Gate 3: confirm every number in the note appears in a table from Step 2.\n- Step 4 (You decide): Stop here. I will write the final recommendation myself.\n\nWhen you reach the end, give me an account of your work: what you did at each step, what you changed in the data, and anything you were unsure about.",
             "exampleId": "workflow-chain-example",
             "practiceFileIds": [
               "booking-complaint-log",
@@ -762,8 +760,8 @@
               "href": "/learn?part=3&screen=building-blocks"
             },
             {
-              "label": "Course 4.13: Automate Instead",
-              "href": "/learn?part=4&screen=d-9-automate-instead"
+              "label": "Build a Starter App: Automate Instead",
+              "href": "/build-an-app?screen=d-9-automate-instead"
             }
           ],
           "coachContext": "At Level 3 (Single Agent), one autonomous agent executes a multi-step plan (such as my verified chain card from Screen 2.2) in a single run, handling intermediate handoffs and fixing snags while respecting human quality gates. The agent must pause at every gate, display the gate check, wait for approval, and never perform any step marked \"You decide\". At the end, require a transparent \"account of work\" listing what the agent did at each step, what it changed in the data, and what it was unsure about. Always read the account of work BEFORE the finished deliverable and compare key numbers against my earlier by-hand runs."
@@ -780,7 +778,7 @@
             "When you hand a Level 3 Single Agent a bigger open-ended problem, its biggest risk is rushing straight into confident analysis on messy files or the wrong question. Before letting any single agent analyze raw data, force a two-part discipline: approve its scope plan first, then audit its counted facts against the raw files.",
             "Part 1 locks down the plan: what decision is being made, who makes it, what is out of scope, and which rules any answer must meet. Ten minutes approving the scope prevents a polished answer to the wrong question.",
             "Part 2 audits the facts. Real spreadsheets have duplicate rows, categories spelled two ways, and missing months. Require the agent to inspect the data first, list every cleanup edit it made, label every single number as From the files, Assumption, or Estimate, and state plainly what the files cannot show.",
-            "Once you can trust a Level 3 Single Agent to show its plan and verify counted facts cleanly, you are ready for Unit 4 (Level 4: Orchestrator & Sub-Agents), where a primary lead agent delegates analysis, options, drafting, and skeptical critique across separate specialist sub-agents."
+            "Once you can trust a Level 3 Single Agent to show its plan and verify counted facts cleanly, you are ready for Level 4 (Orchestrator & Sub-Agents), where a primary lead agent delegates analysis, options, drafting, and skeptical critique across separate specialist sub-agents."
           ],
           "worked": {
             "intro": "Here a single agent scopes Cedar Hollow's booking decision and diagnoses what is happening today from three raw files. Download the practice files (keep the answer key separate for yourself), require the agent to pause after Scope, and compare its counted facts against the answer key.",
@@ -809,7 +807,7 @@
               "Keep the Cedar Hollow answer key outside the chat; it is strictly for your own audit.",
               "If you do not have raw files for your own job problem yet, describe the steps and label every time or count as an Assumption.",
               "If the agent skips ahead to Step 2 before you approve Step 1, reply: \"Stop. Let us agree on Step 1 Scope and Plan first before you analyze the files.\"",
-              "Save your approved Scope and Diagnosis in a clean note; it shows you what strong fact-finding looks like before stepping up to a Level 4 team in Unit 4."
+              "Save your approved Scope and Diagnosis in a clean note; it shows you what strong fact-finding looks like before stepping up to a Level 4 team."
             ]
           },
           "coachGoal": "make a Level 3 Single Agent show its scope plan first and audit its counted facts against raw files",
@@ -1239,7 +1237,7 @@
           ],
           "worked": {
             "intro": "Riley caught four problems in one two-week update. Three had appeared before, so Riley added three single-sentence rule fixes to the responsible sub-agents and logged them. Two weeks later, all three fixes held.",
-            "prompt": "My AI team made the mistakes below. Help me fix the cause, not only the output.\n\nFor each mistake:\n1. Say whether it looks like a one-off or a pattern, and what in the instructions, the reference files or a handoff could have caused it.\n2. Write the fix to the output.\n3. If it is a pattern, write one sentence to add to the standing instructions of the role responsible. Keep it specific and short.\n4. Write a dated entry for the running log.\n\nThen write one message I can send to the team containing all the corrections.\n\nDo not rewrite the whole set of instructions. Change as little as possible.\n\nThe mistakes:\n[List them here]",
+            "prompt": "My AI team made the mistakes below. Help me fix the cause, not only the output.\n\nFor each mistake:\n1. Say whether it looks like a one-off or a pattern, and what in the instructions, the reference files, or a handoff could have caused it.\n2. Write the fix to the output.\n3. If it is a pattern, write one sentence to add to the standing instructions of the role responsible. Keep it specific and short.\n4. Write a dated entry for the running log.\n\nThen write one message I can send to the team containing all the corrections.\n\nDo not rewrite the whole set of instructions. Change as little as possible.\n\nThe mistakes (sample Cedar Hollow findings from Riley's review so you can test right away, or swap in your own team's mistakes):\n1. The update says \"Linden Ridge cut phone calls by 60%\" (the Linden Ridge review actually shows 410 falling to 190, which is 54%; 60% came from a vendor sales sheet).\n2. The update says \"Online booking will save about $6,500 a year\" (second time the team turned staff hours into cash savings).\n3. The update left out that phone booking must stay for residents who do not book online.\n4. The Critic repeated two objections that were already logged as settled in last week's running log.",
             "exampleId": "agent-review-example",
             "practiceFileIds": []
           },
@@ -1309,7 +1307,7 @@
           "idea": [
             "At Level 4, you directed one primary orchestrator leading one team of specialist sub-agents. At Level 5 (Fleet), you step up to directing multiple orchestrators driving parallel lanes of work at the same time.",
             "In a true Level 5 Fleet, each orchestrator manages its own specialist agents, and on larger initiatives those agents can even delegate to nested sub-agents beneath them (multi-tier teams). Instead of waiting on one long job to finish before starting the next, you set clear lane boundaries, launch independent lanes in parallel, and direct key decisions from above.",
-            "On an everyday desk, you practice Fleet habits by running two or three separate assignments side by side before a block of meetings, often matching each lane to the tool or model that fits it best. The golden rule of any Fleet is strict lane boundaries: no two orchestrators or teams get the same job. Whenever two lanes touch the same subject, write one explicit boundary sentence in both briefs stating where Lane A stops and Lane B starts so teams never collide or produce conflicting numbers.",
+            "On an everyday desk, running two or three parallel lanes in separate tabs is a \"Starter Fleet\" that builds the exact same boundary habits that scale up to parallel orchestrators managing full specialist teams. The golden rule of any Fleet is strict lane boundaries: no two orchestrators or teams get the same job. Whenever two lanes touch the same subject, write one explicit boundary sentence in both briefs stating where Lane A stops and Lane B starts so teams never collide or produce conflicting numbers.",
             "Decide up front what each lane should do when it hits an unknown: stop at a gate and wait for your decision, or leave a blank, log the open question, and keep going. If a lane pauses while you are in a meeting, it waits cleanly for your return."
           ],
           "worked": {
@@ -1428,8 +1426,8 @@
           "skillSlug": "trend-briefing-builder",
           "buildsOn": [
             {
-              "label": "Course 4.13: Automate Instead",
-              "href": "/learn?part=4&screen=d-9-automate-instead"
+              "label": "Build a Starter App: Automate Instead",
+              "href": "/build-an-app?screen=d-9-automate-instead"
             },
             {
               "label": "Course 1.1: Your Tool Setup & Data Safety",
@@ -1460,7 +1458,7 @@
           ],
           "worked": {
             "intro": "Two hours after launching three parallel lanes, Riley returned to two blocked questions and two finished packets. Section 2 of the example shows Riley's Morning Desk table and the exact order Riley cleared it.",
-            "prompt": "Several pieces of AI work have finished or are waiting for me. Help me sort them.\n\nI will paste or describe each item. Put each one in a table under one of two headings:\n\nNeeds my decision: From, What it is asking, What I need to check before answering.\nFor information: From, What arrived, What to read in full, Three facts to sample.\n\nPut \"Needs my decision\" first, with the item that is blocking the most work at the top.\n\nDo not answer the questions for me and do not approve anything. Do not send, forward or share any item.",
+            "prompt": "Several pieces of AI work have finished or are waiting for me. Help me sort them.\n\nPut each item below in a table under one of two headings:\n\nNeeds my decision: From, What it is asking, What I need to check before answering.\nFor information: From, What arrived, What to read in full, Three facts to sample.\n\nPut \"Needs my decision\" first, with the item that is blocking the most work at the top.\n\nDo not answer the questions for me and do not approve anything. Do not send, forward, or share any item.\n\nSample Cedar Hollow Morning Desk items (test with these right away, or swap in your own):\n1. Lane B (Monthly complaint chain, paused at Gate 1): \"48 rows in, 1 exact duplicate removed (CMP-130), 47 rows out. Continue to counting?\"\n2. Lane A (Peer refund rules, paused on a question): \"Two of the five cities' official pages list no refund cut-off. Leave blank or search council minutes?\"\n3. Lane C (Demo question pack, finished): \"8 vendor demo questions drafted from the vendor one-pagers, ready for review.\"\n4. Lane A (Peer refund rules, partial batch finished): \"Three cities complete with official links, direct quotes, and dates, ready for verification.\"",
             "exampleId": "fleet-desk-example",
             "practiceFileIds": []
           },
@@ -1532,7 +1530,7 @@
           ],
           "worked": {
             "intro": "After one month, Riley reviewed four standing pieces of work. Three earned their place, and one unused watch was retired, cutting weekly review time while keeping quality high. Sections 4 and 5 of the example show the full audit.",
-            "prompt": "Help me review everything my AI tools do for me on a regular basis.\n\nAsk me to list each standing piece of work: chains, teams, scheduled briefings and anything else that runs regularly.\n\nFor each one, ask me:\n1. What did it save or catch last month? I must give a real example.\n2. How long did I spend reviewing it?\n3. What information does it touch?\n4. Does any agent hand work to another agent or act without a human stop/check? (If yes, flag it so I add a gate or remove it; keep a bounded fleet, not an autonomous swarm.)\n\nPut the answers in a table and give a verdict for each: Keep, Step down to Level 1 or 2, Change, or Remove. Recommend Remove or Step down for anything where I could not give a real example.\n\nThen tell me the total time I spend reviewing each week, by my own estimates, and ask me whether that feels right.\n\nUse only what I tell you. Do not estimate savings for me.",
+            "prompt": "Help me review everything my AI tools do for me on a regular basis.\n\nFor each standing item below (test with Riley's 1-month Cedar Hollow list, or swap in your own), evaluate:\n1. What did it save or catch last month? (Must be a real example.)\n2. How long did I spend reviewing it?\n3. What information does it touch?\n4. Does any agent hand work to another agent or act without a human stop/check? (If yes, flag it so I add a gate or remove it; keep a bounded fleet, not an autonomous swarm.)\n\nPut the answers in a table and give a verdict for each: Keep, Step down to Level 1 or 2, Change, or Remove. Recommend Remove or Step down to Level 1 or 2 for anything without a real example from last month.\n\nThen add up the total time spent reviewing each week strictly from the estimates below, and ask me whether that feels right. Use only what is listed; do not estimate savings for me.\n\nSample 1-month Cedar Hollow standing items:\n1. Monthly complaint summary chain (Level 2/3): saved about 2.5 hours last month; 25 minutes a month to review; scrubbed complaint log; pauses at every human gate.\n2. Monday 7:00 AM booking watch briefing (Level 5 standing order): caught one real refund policy change in four weeks; 2 minutes a week to review; three public city pages only; human reads before sharing.\n3. Two-week booking team update (Level 4 team): saved about 1.5 hours twice a month; 10 minutes each time to review; five reference files; human reads and sends.\n4. Weekly vendor news watch (Level 5 standing order): caught nothing useful in four weeks; 5 minutes a week to review; public web news; human skims only.",
             "exampleId": "fleet-desk-example",
             "practiceFileIds": []
           },

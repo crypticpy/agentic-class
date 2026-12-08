@@ -78,20 +78,20 @@ Run this short check **every 90 days** and **within 5 business days** of any ven
 1. **Source Folder Hygiene:** All linked PDFs, SharePoint folders, and prompt instructions match current approved policies, with zero stray Red-tier files added. (`[ ] Yes` / `[ ] Fix Needed`)
 2. **Ownership & Access Rosters:** Both Primary Owner and Backup Owner remain in active roles, and user permissions still match current team rosters. (`[ ] Yes` / `[ ] Reassign`)
 3. **Vendor Model, Connector & Cost Status:** Central IT reports zero unaddressed model retirements (deprecations), broken connectors, or runaway message-credit bills. (`[ ] Clear` / `[ ] IT Ticket Opened`)
-4. **Active Usage & Reuse Value:** At least 3 team members (or the target workflow group) actively used this tool in the past 90 days, and reuse potential is noted in the Proven Wins Library. (`[ ] Active & Valuable` / `[ ] Low Use, Flag for Spring Cleaning`)
+4. **Active Usage & Reuse Value:** At least 3 team members (or the target workflow group) actively used this tool in the past 90 days, and reuse potential is noted in the shared wins library. (`[ ] Yes` / `[ ] Low Use, Flag for Spring Cleaning`)
 5. **Kill-Switch & Human Fallback Readiness:** Emergency off-switch contact is confirmed, audit logging is active, and (for shared or resident-facing tools) human fallback links and WCAG 2.1 Level AA accessibility remain intact. (`[ ] Confirmed` / `[ ] Update Needed`)
 
 ### Quarterly Action Decision & Sign-Off
 - **Overall Status (Check One):**
-  - `[ ] GREEN (Renew for Next Quarter):` All smoke tests and health checks passed; next review scheduled for `[YYYY-MM-DD]`.
-  - `[ ] YELLOW (Keep Live, Minor Fix Within 10 Business Days):` Minor wording or document refresh needed; zero safety, refusal, or critical policy errors. Fix due `[YYYY-MM-DD]`.
-  - `[ ] RED (Pause Immediately):` Critical accuracy drift, refusal failure, oversharing risk, or departed owner with no backup. Notify Kill-Switch Owner (`[Name]`) immediately and preserve all logs.
-  - `[ ] RETIRE / MERGE (Spring Cleaning):` Low usage or duplicated by another verified catalog tool; schedule clean archive or merge with Central IT.
+  - [ ] **GREEN (Renew for Next Quarter):** All smoke tests and health checks passed; next review scheduled for `[YYYY-MM-DD]`.
+  - [ ] **YELLOW (Keep Live, Minor Fix Within 10 Business Days):** Minor wording or document refresh needed; zero safety, refusal, or critical policy errors. Fix due `[YYYY-MM-DD]`.
+  - [ ] **RED (Pause Immediately):** Critical accuracy drift, refusal failure, oversharing risk, or departed owner with no backup. Notify Kill-Switch Owner (`[Name]`) immediately and preserve all logs.
+  - [ ] **RETIRE / MERGE (Spring Cleaning):** Low usage or duplicated by another verified catalog tool; schedule clean archive or merge with Central IT.
 - **Tool Owner Signature & Date:** `[Name / YYYY-MM-DD]`
 - **Central IT Catalog Updated:** `[ ] Yes (Date: [YYYY-MM-DD])`
 
 ### Annual Spring Cleaning Sweep (30 Minutes per Department, Aligned With Fiscal Year)
 Once a year on `[YYYY-MM-DD]`, Central IT delivers a 1-page summary of every department tool with **zero or near-zero usage in the past 90 days** or **overdue quarterly smoke tests**. Department Director (`[Director Name]`) selects one action per listed tool:
-- `[ ] RENEW:` Active usage verified, passing quarterly scorecard logged, and Primary + Backup Owners confirmed for the next 12 months.
-- `[ ] MERGE:` Consolidate duplicate departmental helpers into one citywide/enterprise verified starter (e.g., `[Target Verified Registry ID]`) to cut duplicate credit spend and conflicting answers.
-- `[ ] RETIRE:` Unpublish idle tool, revoke app connectors, reclaim licenses/message credits, preserve required records, and archive configuration cleanly.
+- [ ] **RENEW:** Active usage verified, passing quarterly scorecard logged, and Primary + Backup Owners confirmed for the next 12 months.
+- [ ] **MERGE:** Consolidate duplicate departmental helpers into one citywide/enterprise verified starter (e.g., `[Target Verified Registry ID]`) to cut duplicate credit spend and conflicting answers.
+- [ ] **RETIRE:** Unpublish idle tool, revoke app connectors, reclaim licenses/message credits, preserve required records, and archive configuration cleanly.

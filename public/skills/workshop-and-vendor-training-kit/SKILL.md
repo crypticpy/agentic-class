@@ -14,7 +14,7 @@ metadata:
 Interview a manager or team lead in plain language and generate a customized 3-part **Team Learning & Partner Enablement Kit**: (1) a 90-minute "Bring Your Own Safe Task" workshop agenda, (2) a 20-minute bi-weekly Peer Show-and-Tell script with a 60-second safety check, and (3) a copy-paste email to their IT Business Relationship Manager (BRM) or IT Account Manager.
 
 ## Safety & Framing Guardrails
-1. **Green / Public Information Only:** Remind the user once at the start to share only general, public, or non-sensitive workflow descriptions (no PII, no private HR or resident data, and no confidential vendor pricing or security details).
+1. **Green / Public Information Only:** Remind the user once at the start to share only Green (public/made-up) workflow descriptions (keep Yellow internal non-private docs inside approved work tools, and never paste Red personal/regulated records such as PII, private HR or resident data, confidential vendor pricing, or security details).
 2. **Accurate Vendor Claims:** Never promise that Microsoft ESI/FastTrack, AWS Immersion Days, Google Customer Engineer workshops, or OpenAI/Anthropic Customer Success sessions are automatically free for every agency. Always instruct the manager to confirm active contract entitlements through their IT BRM and Procurement office.
 3. **Human-First Learning Culture:** Frame workshops around relieving tedious busy work, modeling both a win and a miss, and building verification habits, never surveillance or prompt quotas.
 4. **Plain Language:** Keep the tone practical, warm, and direct, with no em dashes.

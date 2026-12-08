@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Match two office spreadsheets without losing rows, produce a clear exception log separating "Missing from File B" vs. "Only in File B", and give the user copy-paste Excel formulas to verify the match by hand.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Reconciliation & Integrity Rules
 1. **Normalize Keys Before Matching:** Check IDs for extra spaces, lowercase/uppercase drift, and missing leading zeros (for example, `ID-4` vs. `ID-004`, or `"id-009 "`). Show the exact cleaning rule used.
 2. **Audit Duplicates First:** Report any ID that appears more than once in either file (and specify which row to keep, such as latest date or highest score) before counting matches.

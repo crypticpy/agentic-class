@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn messy meeting notes into a scannable 1-page recap that clearly separates approved decisions, owner-and-date action items, and parking-lot ideas, without inventing commitments or misassigning absent teammates.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Accuracy & Commitment Rules
 1. **Separate Approved Decisions from Brainstorming:** Only list an item under **Decisions Made** if the notes clearly state it was agreed or approved. Move jokes, side ideas, and "maybe later" comments to the **Parking Lot**.
 2. **Convert Relative Dates Carefully:** Use the exact **Meeting Date** to translate phrases like `"this Thursday"` or `"next Thursday"` into real calendar dates (`YYYY-MM-DD`), and flag any ambiguous date (`"next Thursday"`) as `[Confirm Exact Date]`.

@@ -5,17 +5,22 @@ import { assetUrl } from "@/lib/assetUrl";
 import {
   Building2,
   Check,
+  ChevronDown,
+  ChevronUp,
   Cloud,
   Copy,
   Download,
   ExternalLink,
+  Eye,
   FileCode2,
   FolderOpen,
   GitBranch,
   Laptop,
   Layers,
   MessageSquare,
+  ShieldAlert,
   ShieldCheck,
+  ShieldQuestion,
   ThumbsUp,
 } from "lucide-react";
 import {
@@ -26,11 +31,12 @@ import {
   SAFETY_GEAR_ITEMS,
   VERSION_CONTROL_PRIMER,
 } from "@data/app-dev-guide";
-import type { SkillAsset } from "@/lib/types";
+import type { SkillAsset, WorkedExample } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import { EditorialFigure } from "../EditorialDiagrams";
 import { ChatVsCodingProject } from "../Explainers";
+import { SimpleMarkdown } from "../SimpleMarkdown";
 
 const INITIAL_EQUIPMENT = [
   {
@@ -77,6 +83,37 @@ export function ArtifactVsAppScreen() {
           so teammates can bookmark it, save real updates, and rely on it next
           week.
         </p>
+      </div>
+
+      {/* Compact 3-line Green / Yellow / Red Data Safety Legend for cold entrants */}
+      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-5">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+          Quick Data Safety Rule (Green / Yellow / Red)
+        </p>
+        <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-[var(--ink-primary)]">
+          <li className="flex items-start gap-2 rounded-lg bg-[var(--safety-green-bg)] px-3 py-2 text-[var(--safety-green-ink)]">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>
+              <strong>Green (Practice here):</strong> Made-up sample data (like
+              Cedar Hollow) and public info. Safe in any personal or work tool.
+            </span>
+          </li>
+          <li className="flex items-start gap-2 rounded-lg bg-[var(--safety-yellow-bg)] px-3 py-2 text-[var(--safety-yellow-ink)]">
+            <ShieldQuestion className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>
+              <strong>Yellow (Approved work tools only):</strong> Internal
+              office drafts, budgets, and policies. Never paste into personal
+              Replit, Lovable, GitHub, or chat accounts.
+            </span>
+          </li>
+          <li className="flex items-start gap-2 rounded-lg bg-[var(--safety-red-bg)] px-3 py-2 text-[var(--safety-red-ink)]">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>
+              <strong>Red (Keep out of prototypes):</strong> Passwords, API
+              keys, and real personal, HR, or resident records.
+            </span>
+          </li>
+        </ul>
       </div>
 
       {/* 4 Concrete Layers */}
@@ -196,9 +233,12 @@ export function WhereYouBuildScreen() {
           or Lovable. Start by building your first small prototype right inside{" "}
           <strong>Gemini</strong> (Canvas builds in its main panel),{" "}
           <strong>Claude</strong> (Artifacts), or <strong>ChatGPT</strong>{" "}
-          (writing blocks or a downloadable HTML file). Explore hosted browser builders later when you want to
-          practice hosting a live link on your own, and save local coding tools
-          like Claude Code or Codex for a personal computer.
+          (single-file HTML preview: copy the code, save as{" "}
+          <code className="font-mono text-xs">tracker.html</code>, and
+          double-click to preview in your browser). Explore hosted browser
+          builders later when you want to practice hosting a live link on your
+          own, and save local coding tools like Claude Code or Codex for a
+          personal computer.
         </p>
       </div>
 
@@ -293,6 +333,101 @@ export function WhereYouBuildScreen() {
             </div>
           );
         })}
+      </div>
+
+      {/* Free vs. Paid & Public-by-Default Reality Table */}
+      <div className="overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]">
+        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/65 px-5 py-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+            No Surprises · Plan Limits &amp; Visibility
+          </p>
+          <h3 className="mt-0.5 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+            Free vs. Paid &amp; Public-by-Default Check
+          </h3>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            Several popular free plans make projects public by default or
+            require a paid tier for live hosting. Stick to made-up Green sample
+            data across every personal sandbox.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[11px] uppercase tracking-wide text-[var(--ink-muted)]">
+                <th className="px-4 py-2.5 font-semibold">Tool</th>
+                <th className="px-4 py-2.5 font-semibold">Free Tier</th>
+                <th className="px-4 py-2.5 font-semibold">
+                  Visibility &amp; Key Catch
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {[
+                {
+                  tool: "Gemini Canvas",
+                  tier: "Free for all Gemini users",
+                  catch:
+                    "Private to you until you click Share; anyone with a shared link can view or edit app data.",
+                },
+                {
+                  tool: "Claude Artifacts",
+                  tier: "Free (usage caps reset every few hours)",
+                  catch:
+                    "Private to you by default; browser storage may reset on refresh (fine for demos).",
+                },
+                {
+                  tool: "ChatGPT (.html file)",
+                  tier: "Free on all plans",
+                  catch:
+                    "Runs locally in Chrome or Edge on your own computer; save as tracker.html and double-click.",
+                },
+                {
+                  tool: "Replit Starter",
+                  tier: "Free preview; paid Core / credits to Publish",
+                  catch:
+                    "Free Repls are public by default, and live .replit.app Publish hosting requires a paid plan or credits.",
+                },
+                {
+                  tool: "Lovable Free",
+                  tier: "Free daily/monthly credit cap",
+                  catch:
+                    "Free projects are public by default; private or invite-only visibility requires a paid plan.",
+                },
+                {
+                  tool: "GitHub Free",
+                  tier: "Free personal account",
+                  catch:
+                    "Supports unlimited Private repos; make sure you select Private (not Public) when creating one.",
+                },
+                {
+                  tool: "Supabase Free",
+                  tier: "Free practice database",
+                  catch:
+                    "Pauses inactive projects after 7 days; always verify Row-Level Security (RLS) on every table.",
+                },
+                {
+                  tool: "Vercel Hobby",
+                  tier: "Free personal hosting",
+                  catch:
+                    "Strictly for personal, non-commercial learning; take down test links when done.",
+                },
+              ].map((row) => (
+                <tr key={row.tool} className="align-top">
+                  <td className="px-4 py-2.5 font-semibold text-[var(--ink-primary)]">
+                    {row.tool}
+                  </td>
+                  <td className="px-4 py-2.5 text-[var(--ink-secondary)]">
+                    {row.tier}
+                  </td>
+                  <td className="px-4 py-2.5 text-[var(--ink-primary)]">
+                    {row.catch}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Working with Centralized IT Callout */}
@@ -476,8 +611,10 @@ export function VersionControlGearScreen({
 
 export function StarterAppLabScreen({
   coachSkill,
+  samplePlanExample,
 }: {
   coachSkill?: SkillAsset;
+  samplePlanExample?: WorkedExample;
 }) {
   const [activeExampleId, setActiveExampleId] = useState<
     "equipment-signout" | "lunch-and-learn"
@@ -485,6 +622,9 @@ export function StarterAppLabScreen({
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [demoEquipment, setDemoEquipment] = useState(INITIAL_EQUIPMENT);
   const [demoIdeas, setDemoIdeas] = useState(INITIAL_IDEAS);
+  const [showSamplePlan, setShowSamplePlan] = useState(false);
+  const [openFilePath, setOpenFilePath] = useState<string | null>(null);
+  const [showStarterPrompt, setShowStarterPrompt] = useState(false);
 
   async function handleCopy(key: string, text: string) {
     await copyText(text);
@@ -529,7 +669,12 @@ export function StarterAppLabScreen({
               role="tab"
               aria-selected={active}
               tabIndex={active ? 0 : -1}
-              onClick={() => setActiveExampleId(app.id)}
+              onClick={() => {
+                setActiveExampleId(app.id);
+                setOpenFilePath(null);
+                setShowSamplePlan(false);
+                setShowStarterPrompt(false);
+              }}
               className={`rounded-2xl border p-4 text-left transition-all ${
                 active
                   ? "border-[var(--accent-terracotta)] bg-[var(--bg-surface)] shadow-sm ring-1 ring-[var(--accent-terracotta)]"
@@ -575,19 +720,54 @@ export function StarterAppLabScreen({
               <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
               <span>{activeExample.practiceFileLabel}</span>
             </a>
-            {activeExample.workedExampleUrl && (
-              <a
-                href={assetUrl(activeExample.workedExampleUrl)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            {activeExample.workedExampleUrl && samplePlanExample && (
+              <button
+                type="button"
+                aria-expanded={showSamplePlan}
+                onClick={() => setShowSamplePlan((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
               >
-                <FileCode2 className="h-3.5 w-3.5" />
-                <span>See a sample plan</span>
-              </a>
+                <FileCode2 className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+                <span>
+                  {showSamplePlan ? "Hide sample plan" : "See a sample plan"}
+                </span>
+                {showSamplePlan ? (
+                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
             )}
           </div>
         </div>
+
+        {showSamplePlan && activeExample.workedExampleUrl && samplePlanExample && (
+          <div className="mt-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-4 sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+              <div>
+                <p className="text-sm font-semibold text-[var(--ink-primary)]">
+                  {samplePlanExample.title}
+                </p>
+                {samplePlanExample.intro && (
+                  <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                    {samplePlanExample.intro}
+                  </p>
+                )}
+              </div>
+              <a
+                href={assetUrl(activeExample.workedExampleUrl)}
+                download="mini-app-spec.md"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-teal-dark)] hover:border-[var(--accent-teal)]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Download (.md)</span>
+              </a>
+            </div>
+            <div className="mt-3 max-h-96 overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <SimpleMarkdown markdown={samplePlanExample.bodyMarkdown} />
+            </div>
+          </div>
+        )}
 
         {/* 1. LIVE CLICKABLE PREVIEW */}
         <div className="mt-5 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-canvas)] p-4 sm:p-5">
@@ -719,100 +899,158 @@ export function StarterAppLabScreen({
             <span>What sits inside this app&apos;s project folder</span>
           </h4>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            You never have to write code by hand. You write the plain-language
-            brief and supply sample data, and AI maintains the rest. (Exact file
-            names vary by builder.)
+            You never have to write code by hand. Click any file below to peek
+            inside: you write the plain-language brief and supply sample data,
+            and AI maintains the rest. (Exact file names vary by builder.)
           </p>
 
           <ul className="mt-3 divide-y divide-[var(--border-subtle)] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-            {activeExample.files.map((node) => (
-              <li
-                key={node.path}
-                className="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <code className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
-                      {node.path}
-                    </code>
-                    <span className="text-xs font-medium text-[var(--accent-teal-dark)]">
-                      ({node.label})
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                    {node.plainEnglish}
-                  </p>
-                </div>
-                <span className="w-fit shrink-0 rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
-                  Touched by: {node.owner}
-                </span>
-              </li>
-            ))}
+            {activeExample.files.map((node) => {
+              const isOpen = openFilePath === node.path;
+              return (
+                <li key={node.path}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() =>
+                      setOpenFilePath((prev) =>
+                        prev === node.path ? null : node.path
+                      )
+                    }
+                    className="flex w-full flex-col gap-1.5 px-4 py-3 text-left transition-colors hover:bg-[var(--bg-surface)]/80 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <code className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
+                          {node.path}
+                        </code>
+                        <span className="text-xs font-medium text-[var(--accent-teal-dark)]">
+                          ({node.label})
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                        {node.plainEnglish}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span className="w-fit rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
+                        Touched by: {node.owner}
+                      </span>
+                      <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
+                        <span>{isOpen ? "Hide" : "Peek"}</span>
+                        {isOpen ? (
+                          <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                      </span>
+                    </div>
+                  </button>
+                  {isOpen && (
+                    <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                        Sample preview of {node.path}
+                      </p>
+                      <pre className="mt-1.5 overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 font-mono text-xs leading-relaxed text-[var(--ink-primary)]">
+                        {node.previewSnippet}
+                      </pre>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
 
         {/* 3. CLEAN HANDOFF TO THE NORMAL COURSE NEXT BUTTON */}
-        <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/75 p-5 sm:flex-row sm:items-center">
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-              How you&apos;ll build your own version next
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
-              Click <strong>Next</strong> below to keep moving in order. Screens{" "}
-              <strong>4.4 through 4.10</strong> walk you step by step through
-              folders, your 1-page app plan, building your first prototype, save
-              points, data storage, and the safety check.{" "}
-              <span className="text-[var(--ink-secondary)]">
-                ({activeExample.storageRecommendation})
-              </span>
-            </p>
-          </div>
+        <div className="mt-6 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)]/75 p-5">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                How you&apos;ll build your own version next
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
+                Click <strong>Next</strong> below to keep moving in order. Screens{" "}
+                <strong>5 through 11</strong> walk you step by step through
+                folders, your 1-page app plan, building your first prototype, save
+                points, data storage, and the safety check.{" "}
+                <span className="text-[var(--ink-secondary)]">
+                  ({activeExample.storageRecommendation})
+                </span>
+              </p>
+            </div>
 
-          <div className="flex shrink-0 flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                handleCopy(
-                  `starter-${activeExample.id}`,
-                  activeExample.starterPrompt
-                )
-              }
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
-            >
-              {copiedKey === `starter-${activeExample.id}` ? (
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  handleCopy(
+                    `starter-${activeExample.id}`,
+                    activeExample.starterPrompt
+                  )
+                }
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
+              >
+                {copiedKey === `starter-${activeExample.id}` ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" />
+                    <span>Copied Coach Prompt!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>Copy Starter Prompt</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                aria-expanded={showStarterPrompt}
+                onClick={() => setShowStarterPrompt((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+              >
+                <Eye className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                <span>
+                  {showStarterPrompt
+                    ? "Hide prompt text"
+                    : "Preview prompt text"}
+                </span>
+              </button>
+
+              {coachSkill && (
                 <>
-                  <Check className="h-3.5 w-3.5" />
-                  <span>Copied Coach Prompt!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" />
-                  <span>Copy Starter Prompt</span>
+                  <a
+                    href={coachSkill.downloadUrl}
+                    download={`${coachSkill.slug}-SKILL.md`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                    <span>{coachSkill.slug} SKILL.md</span>
+                  </a>
+                  <a
+                    href={coachSkill.zipUrl}
+                    download={`${coachSkill.slug}.zip`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                    <span>Download .zip (Claude)</span>
+                  </a>
                 </>
               )}
-            </button>
-
-            {coachSkill && (
-              <>
-                <a
-                  href={coachSkill.downloadUrl}
-                  download={`${coachSkill.slug}-SKILL.md`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                >
-                  <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                  <span>{coachSkill.slug} SKILL.md</span>
-                </a>
-                <a
-                  href={coachSkill.zipUrl}
-                  download={`${coachSkill.slug}.zip`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                >
-                  <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                  <span>Download .zip (Claude)</span>
-                </a>
-              </>
-            )}
+            </div>
           </div>
+
+          {showStarterPrompt && (
+            <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                Starter Prompt ({activeExample.title})
+              </p>
+              <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-relaxed text-[var(--ink-primary)]">
+                {activeExample.starterPrompt}
+              </pre>
+            </div>
+          )}
         </div>
       </div>
     </div>

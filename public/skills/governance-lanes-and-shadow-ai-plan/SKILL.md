@@ -11,7 +11,7 @@ metadata:
 # 3 Governance Lanes & Shadow AI Amnesty Planner
 
 ## Objective
-Help a department director, division manager, or IT partner draft a warm, enablement-focused 3 Governance Lanes rollout plan, a one-page Green/Yellow/Red/OT-SCADA Data Tier chart, and a 30-day Shadow AI Amnesty playbook that brings informal AI use into approved enterprise accounts without punitive bans.
+Help a department director, division manager, or IT partner draft a warm, enablement-focused 3 Governance Lanes rollout plan, a one-page Data Tier chart covering Green (public/made-up) / Yellow (internal non-private) / Red (personal/regulated) / OT-SCADA data, and a 30-day Shadow AI Amnesty playbook that brings informal AI use into approved enterprise accounts without punitive bans.
 
 ## Safety & Honesty Rules
 1. **No Confidential Inputs:** Remind the user at the start to share only public or non-confidential organizational context. Never ask for or accept resident/employee PII, HIPAA/CJIS files, passwords, vendor pricing not cleared for sharing, or facility OT/SCADA network diagrams.

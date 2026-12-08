@@ -178,7 +178,7 @@
         {
           "problem": "Your prototype looks finished, but every record you added disappears when you refresh the page or open it on another computer.",
           "likelyCause": "The builder saved data only in your browser until a real data source was connected, as Copilot Studio says openly at 04:01 in the lesson video.",
-          "fix": "Ask the builder 'Where is my data stored right now?' and, once you're happy with the design, for practice, tell it: 'Save records in this browser's local storage so they survive a reload. No database.' Before real team use, ask IT where shared records should live, usually a Microsoft List or Dataverse table they already support."
+          "fix": "Ask the builder 'Where is my data stored right now?' and, once you're happy with the design, for practice, tell it: 'Save records in this browser's local storage so they survive a reload. No database.' Before real team use, ask IT where shared records should live, usually a Microsoft List or Dataverse table (Microsoft's cloud database) they already support."
         },
         {
           "problem": "You shared the app link with a teammate, but they see an empty screen or an access error.",
@@ -339,8 +339,8 @@
           "whatThisMeans": "Most dashboard errors happen because a raw CSV has mixed date formats, duplicate rows, blank cells, numbers stored as text, or missing months. Check your export first (or grab our Cedar Hollow practice CSV with those exact 5 planted issues).",
           "howToDoIt": [
             {
-              "action": "Download the Monthly Program Metrics practice CSV below (plus the Answer Key to check yourself later), or open your own non-sensitive export.",
-              "why": "Having the Answer Key lets you prove whether you and AI caught every hidden spreadsheet snag."
+              "action": "Download the Monthly Program Metrics practice CSV below (the Answer Key appears on Step 3 so you can check yourself first), or open your own non-sensitive export.",
+              "why": "Trying the cleanup audit yourself first and checking against the Answer Key on Step 3 proves whether you and AI caught every hidden spreadsheet snag."
             },
             {
               "action": "Scan the sheet for duplicate rows, blank cells, numbers stored as text, mixed month formats, or missing months, and remove any subtotal rows in your own exports.",
@@ -425,6 +425,7 @@
             }
           ],
           "whatYouShouldSee": "A trustworthy dashboard and short written takeaway you can stand behind in a leadership meeting.",
+          "showAnswerKeys": true,
           "showCompanionSkills": true,
           "showSafetyAndFixes": true
         }
@@ -601,7 +602,7 @@
           "whatThisMeans": "Regular open chat pulls from general internet memory and can accidentally invent policy steps. A 'grounded workspace' (Copilot Workspaces or Gemini Notebook) locks AI strictly to the PDF you upload and gives clickable citations.",
           "howToDoIt": [
             {
-              "action": "Gather the single current, approved version of your SOP or policy PDF (or download our Cedar Hollow Facility Booking Policy PDF below).",
+              "action": "Gather the single current, approved version of your SOP or policy PDF, or download a sample below. Pick ONE practice PDF to upload: either Facility Booking Policy (used in our worked example) or Volunteer Handbook Excerpt (as a second practice option).",
               "why": "Using one approved file prevents outdated policy rules from mixing into staff training."
             },
             {
@@ -1166,8 +1167,8 @@
               "why": "A 2-minute 10-row spot-check catches AI over-counting or cherry-picking dramatic quotes."
             }
           ],
-          "copyPromptLabel": "Copy Step 3 HTML follow-up prompt",
-          "copyPrompt": "The Step 1 audit looks good. Please generate Step 3: a single-file interactive HTML results webpage with top KPI cards (showing exact n), filter buttons for All Staff (n=33), Operations & Facilities (n=13), Customer Support (n=10), and Finance (n=10), clickable comment theme tabs, and a Data Notes & Privacy footer explaining how Facilities (n=3) was rolled up and how the 240-min outlier was handled.",
+          "copyPromptLabel": "Copy Step 2 & Step 3 follow-up prompt",
+          "copyPrompt": "The Step 1 audit looks good. Please generate Step 2 (the 5-slide outline) and Step 3: a single-file interactive HTML results webpage with top KPI cards (showing exact n), filter buttons for All Staff (n=33), Operations & Facilities (n=13), Customer Support (n=10), and Finance (n=10), clickable comment theme tabs, and a Data Notes & Privacy footer explaining how Facilities (n=3) was rolled up and how the 240-min outlier was handled.",
           "whatYouShouldSee": "A clean clickable results page where every card shows its exact n, Facilities (n = 3) is safely rolled into Operations & Facilities, and theme counts hold up on your 10-row spot-check.",
           "showAnswerKeys": true,
           "showWorkedExample": true,
@@ -1414,7 +1415,7 @@
               "why": "Checking against known totals proves whether text-formatted cells and one-time lines were handled accurately."
             },
             {
-              "action": "In Excel, fix cell D13 from '4,200 USD' to plain 4200, then enter: =SUMIFS(D2:D17, F2:F17, \"Recurring\") for FY26 recurring ($102,500), =SUMIFS(E2:E17, F2:F17, \"Recurring\") for known changes ($2,560), =COUNTIF(E2:E17, \"TBD\") to flag open quotes (1), and =(B20 - $B$19) / $B$19 for variance %.",
+              "action": "In Excel, fix cell D13 from '4,200 USD' to plain 4200, then enter =SUMIFS(D2:D17, F2:F17, \"Recurring\") for FY26 recurring ($102,500), =SUMIFS(E2:E17, F2:F17, \"Recurring\") for known changes ($2,560), and =COUNTIF(E2:E17, \"TBD\") to flag open quotes (1). Put your FY26 recurring formula ($102,500) in cell B19 and a Scenario Total in B20, then enter =(B20 - $B$19) / $B$19 formatted as Percentage.",
               "why": "Live formulas recalculate automatically the moment Friday's real scheduling quote arrives."
             },
             {
@@ -1470,7 +1471,7 @@
         {
           "problem": "Excel rejected my percentage variance formula (or AI assumed 0% for the TBD renewal).",
           "likelyCause": "Putting a $ sign in front of a raw number like $102500 is invalid Excel syntax, and AI often treats text 'TBD' as zero.",
-          "fix": "Reference your baseline cell using =(B20 - $B$19) / $B$19 (formatted as Percentage), and track open quotes with =COUNTIF(E2:E17, \"TBD\") plus a dedicated Assumptions cell."
+          "fix": "Put your FY26 recurring formula ($102,500) in cell B19 and a Scenario Total in B20, then enter =(B20 - $B$19) / $B$19 formatted as Percentage, and track open quotes with =COUNTIF(E2:E17, \"TBD\") plus a dedicated Assumptions cell."
         }
       ],
       "practiceFileIds": [
@@ -2078,7 +2079,7 @@
       "timeEstimate": "30-45 min",
       "bestFor": "Slow approval chains, purchase requests, onboarding handoffs, or error-prone intake forms.",
       "story": {
-        "scenario": "Everyone complains that office purchase requests take 'forever', and people blame Finance. Instead of guessing, you pull 15 recent weekday requests with actual timestamps and discover Finance finishes in 1 day once paperwork is complete, while inbox approval waits (5.1 calendar days) and missing quotes/codes/W-9s (40% rework, adding 7 extra days) cause almost the entire delay.",
+        "scenario": "Everyone complains that office purchase requests take 'forever', and people blame Finance. Instead of guessing, you pull 15 recent weekday requests with actual timestamps and discover Finance Review to Completion averages 1.0 calendar day once paperwork is complete, while inbox approval waits (5.1 calendar days) and missing quotes/codes/W-9s (40% rework, adding 7 extra days) cause almost the entire delay.",
         "whyThisBeatsPlainChat": "Asking plain chat 'how do we speed up purchasing?' produces generic textbook advice. Grounding the conversation in 15 real timestamps reveals the exact handoff and intake fix that actually moves the needle.",
         "whyPolishMatters": "Running AI Council (End-User Advocate) checks whether your new intake checklist is quick enough for busy staff to follow instead of creating new red tape."
       },
@@ -2218,7 +2219,7 @@
       ],
       "selfCheck": [
         {
-          "question": "Your 15-request timestamp audit shows Finance completes clean paperwork in 1.0 calendar day, while 40% of requests bounce back for missing quotes or budget codes (+7.0 extra days). Where should your first low-cost fix go?",
+          "question": "Your 15-request timestamp audit shows Finance Review to Completion averages 1.0 calendar day, while 40% of requests bounce back for missing quotes or budget codes (+7.0 extra days). Where should your first low-cost fix go?",
           "options": [
             "Ask Finance to work faster on approvals.",
             "Add a 5-item front-door intake form with required Budget Code dropdown, 2-quote check over $1,000, and new-vendor W-9 check, plus a 2-business-day manager nudge.",
@@ -4387,7 +4388,7 @@
             }
           ],
           "copyPromptLabel": "Copy print-friendly PDF layout prompt",
-          "copyPrompt": "Add a clean @media print style section to my single-file HTML onboarding hub so that if someone chooses Print -> Save as PDF, all 4 tabs display neatly in order with clear headings and the Source & Last Verified footer stays visible.",
+          "copyPrompt": "Add a clean @media print style section (print-friendly CSS rules) to my single-file HTML onboarding hub so that if someone chooses Print -> Save as PDF, all 4 tabs display neatly in order with clear headings and the Source & Last Verified footer stays visible.",
           "whatYouShouldSee": "A welcoming, source-locked onboarding hub with a clear owner, verified facts, and a built-in review cycle.",
           "showCompanionSkills": true,
           "showSafetyAndFixes": true

@@ -8,7 +8,11 @@ export type LearningHubTrackId =
   | "it-leadership";
 
 export type LearningHubRoleId = "staff" | "manager" | "executive" | "builder";
-export type LearningHubCostTier = "free" | "freemium" | "paid";
+export type LearningHubCostTier =
+  | "free"
+  | "freemium"
+  | "preview-paywall"
+  | "paid";
 export type LearningHubDeliveryBadge =
   | "Direct University"
   | "First-Party Lab"
@@ -53,6 +57,7 @@ export interface LearningHubProgram {
   bestFor: string;
   startLabel?: string;
   startUrl?: string;
+  hubLabel?: string;
   url: string;
   internalHref?: string;
   verified: boolean;
@@ -83,6 +88,7 @@ export interface LearningHubPlaybookItem {
   summary: string;
   startLabel: string;
   startUrl: string;
+  hubLabel?: string;
   url: string;
   verified: boolean;
 }
@@ -112,6 +118,7 @@ export interface LearningHubVoice {
   whyFollow: string;
   startLabel?: string;
   startUrl?: string;
+  hubLabel?: string;
   url: string;
   verified: boolean;
 }
@@ -123,6 +130,7 @@ export interface LearningHubCodeResource {
   summary: string;
   startLabel: string;
   startUrl: string;
+  hubLabel?: string;
   url: string;
   verified: boolean;
 }

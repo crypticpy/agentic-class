@@ -21,7 +21,10 @@ import {
   countCourseLessonsDone,
 } from "@data/course-outline";
 import { PLAYBOOK_STAGES } from "@data/portal-content";
+import learningPathsJson from "@data/learning-paths.json";
 import recipesJson from "@data/recipes.json";
+import resourcesJson from "@data/resources.json";
+import { STATIC_SKILL_REFS } from "@data/skill-titles";
 import { WORK_SCREEN_TOTAL, WORK_SECTION } from "@data/put-ai-to-work";
 import { BRIDGE_SCREEN_TOTAL, BRIDGE_SECTION } from "@data/build-bigger-projects";
 import { GUIDE_ENTRIES, GUIDE_ENTRY_TOTAL, guideProgressKey } from "@data/field-guide";
@@ -36,7 +39,7 @@ import {
   buildReadinessBriefText,
   type ProgressSummary,
 } from "@/lib/progressSummary";
-import type { RecipeItem } from "@/lib/types";
+import type { LearningPath, RecipeItem, ResourceItem } from "@/lib/types";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 
 const SAFETY_GATE_STEP_KEY = "course-setup-safety";
@@ -75,9 +78,9 @@ export function ProgressModal({
     () =>
       buildProgressSummary({
         progress: state,
-        paths: [],
-        resources: [],
-        skills: [],
+        paths: learningPathsJson.paths as unknown as LearningPath[],
+        resources: resourcesJson.resources as unknown as ResourceItem[],
+        skills: STATIC_SKILL_REFS,
         recipes: recipesJson.recipes as unknown as RecipeItem[],
         stageTitles: PLAYBOOK_STAGES.map((s) => ({
           stage: s.stage,
@@ -169,16 +172,26 @@ export function ProgressModal({
   const startedRecipesCount = recipeMetrics.started;
 
   const hasAny =
-    courseDone > 0 ||
-    workDone > 0 ||
-    appDone > 0 ||
-    bridgeDone > 0 ||
-    leadDone > 0 ||
-    guideDone > 0 ||
-    startedRecipesCount > 0 ||
-    Object.keys(state.lessonNotes).length > 0 ||
-    topWorkflow.trim().length > 0 ||
-    weeklyTimeReclaimed.trim().length > 0;
+    hydrated &&
+    (courseDone > 0 ||
+      workDone > 0 ||
+      appDone > 0 ||
+      bridgeDone > 0 ||
+      leadDone > 0 ||
+      guideDone > 0 ||
+      startedRecipesCount > 0 ||
+      state.completedLessonIds.length > 0 ||
+      state.completedAppSteps.length > 0 ||
+      state.completedStages.length > 0 ||
+      state.watchedResourceIds.length > 0 ||
+      Object.keys(state.selfCheckAnswers).length > 0 ||
+      Object.keys(state.lessonNotes).length > 0 ||
+      state.selectedTierId !== "base-chat" ||
+      state.platform !== null ||
+      state.agentTool !== null ||
+      state.lastUpdatedAt !== null ||
+      topWorkflow.trim().length > 0 ||
+      weeklyTimeReclaimed.trim().length > 0);
 
   function handlePrintReadinessBrief() {
     const brief: ReadinessBriefPayload = {

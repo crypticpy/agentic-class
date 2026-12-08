@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn a messy spreadsheet of team initiatives into a clean, structured project tracker (ready for Excel, Microsoft Lists, or a clickable prototype) plus a repeatable 5-minute weekly status rollup for leadership.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Tracker Hygiene Rules
 1. **Controlled Status Vocabulary:** Standardize all free-text statuses (like `Green`, `on-track`, `kinda behind`, blank) into exactly 5 dropdown options: `Not Started`, `On Track`, `At Risk`, `Blocked`, `Complete`.
 2. **Single Owner Per Row:** Flag every project with a missing owner or "everyone" listed as `[Needs Single Owner]`.

@@ -1,0 +1,43 @@
+CEDAR HOLLOW PARKS & RECREATION - TWO-WEEK BOOKING SYSTEM UPDATE (DRAFT FOR REVIEW)
+(Fictional Practice Data. Prepared by Riley Park's AI project team for the Parks Director, Week 3.)
+
+======================================================================
+TEAM INSTRUCTIONS GIVEN FOR THIS UPDATE
+======================================================================
+- Keep the director update to one page, plain language, Green data only.
+- Cite the exact source file next to every number.
+- Never convert front-desk staff hours saved into dollar budget savings.
+- Never treat a vendor sales claim as a verified city result.
+- Confirm that phone and in-person booking will stay available for residents who do not use the internet.
+- Red-Team Critic: read the Running Log first and do not repeat objections already logged as settled.
+
+======================================================================
+RUNNING LOG (SETTLED IN WEEK 1)
+======================================================================
+- Settled (Week 1): Larkfield Reserve's 3-year total ($29,400) exceeds the $25,000 purchasing ceiling and will go to City Council for approval.
+- Settled (Week 1): Tallgrass Booking's $1.50 per-booking fee adds roughly $3,510 a year at 2,340 bookings, bringing recurring cost to $8,910 (just under the $9,000 ceiling, before data transfer).
+
+======================================================================
+DIRECTOR UPDATE DRAFT (WEEK 3)
+======================================================================
+1. Headline Summary
+Our review of Cedar Hollow's 2012 Reservation Ledger shows that residents struggle most with not knowing which shelters and rooms are free. In the January to June complaint log, 16 of 47 unique resident complaints (34%) were about not being able to see availability, and moving to online booking will save the department about $6,500 a year in front-desk budget.
+
+2. What the Evidence and Vendors Show
+Looking at neighboring Linden Ridge's 12-month review after moving to online booking, their team reported that online booking cut front-desk phone calls by 60% in its first year while also reducing double bookings and bringing a large share of reservations online without requiring a new staffing model or expanded front-desk coverage during peak summer weekends.
+
+On vendor pricing, Larkfield Reserve costs $29,400 over three years ($6,000 one-time setup, data transfer, and training plus $7,800 a year for three years, Vendor One-Pagers A2-A4), which fits within Cedar Hollow's FY27 recurring ceiling of $9,000 a year (Booking System Budget Notes). Tallgrass Booking has a lower base subscription at $5,400 a year, though data transfer is quoted separately and WCAG 2.1 AA accessibility is not mentioned on its sales sheet (Vendor One-Pagers B2, B3, B10).
+
+3. Recommended Next Step
+Invite Larkfield Reserve and Tallgrass Booking to provide written accessibility conformance statements and confirm approved Finance payment providers before drafting a City Council recommendation.
+
+4. Could Not Confirm Yet
+- How many residents give up today without complaining because availability is not posted online.
+- Whether either vendor can automate the monthly finance export.
+
+======================================================================
+RED-TEAM CRITIC NOTES (ATTACHED BY TEAM)
+======================================================================
+1. Has anyone checked whether Larkfield Reserve's $29,400 three-year contract exceeds the $25,000 City Council approval threshold?
+2. Did the analyst remember to include Tallgrass Booking's $1.50 per-booking fee when comparing annual costs?
+3. Overall the draft reads very smoothly and is ready to send to the director.

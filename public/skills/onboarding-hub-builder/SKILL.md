@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn an approved onboarding guide or team SOP into a welcoming, tabbed single-file HTML new-hire mini-site (preview live in Claude Artifacts or Gemini Canvas, or save as `onboarding-hub.html` and double-click in Chrome or Edge) that cites every policy section and never invents missing rules.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Grounding & Maintenance Rules
 1. **Source-Locked Facts Only:** Use ONLY facts present in the attached SOP or guide. Never invent dollar amounts, links, phone extensions, or deadlines.
 2. **Flag Stale Links & Missing Details Openly:** If the source contains a retired internal URL or omits a specific fee/policy detail, flag it as `[Confirm Current Link]` or `[Not Stated: Ask Owner]` instead of guessing.

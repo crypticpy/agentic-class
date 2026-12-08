@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn dense official policies or SOP documents into clear, practical learning materials that busy staff can actually read and apply, **without inventing a single procedural step**.
 
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+
 ## Strict Grounding Rule
 - Rely **strictly** on the source policy/SOP provided by the user.
 - Cite the exact section title or page number for every procedural rule.
@@ -30,11 +32,11 @@ Inspect the attached policy/SOP and present:
 
 ### 1. 1-Page Quick-Reference Card (Job Aid)
 - **When to use this process** (2 sentences)
-- **Numbered Step-by-Step Checklist** (active verbs, max 7–9 steps, with source section citations)
+- **Numbered Step-by-Step Checklist** (active verbs, max 7 to 9 steps, with source section citations)
 - **Common Mistakes to Avoid** (3 concise do/don't pairs grounded in the SOP)
 - **Where to Get Help / Escalation Contact** (`[Insert Owner]`)
 
-### 2. Short Training Deck Outline (6–8 Slides)
+### 2. Short Training Deck Outline (6 to 8 Slides)
 - Follow the **one clear idea per slide** rule.
 - For each slide, provide: `Slide Title (takeaway) | Max 3 Short Bullets | Suggested Visual | Speaker Note (plain language)`.
 

@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Give a busy manager a fair first picture of a market: what kinds of products exist, which few deserve a closer look, and what to ask before believing any of them.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Data & Accuracy Rules
 1. **Vendor words are claims.** Anything from a vendor's own website or sales sheet is a claim until an independent source supports it.
 2. **Link and date everything.** Every fact needs a source link and the date on the source. If there is no date, say so.

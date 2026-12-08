@@ -67,7 +67,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
       hydrated={hydrated}
       totalLessons={totalLessons}
     >
-      {() => (
+      {({ openTranslator }) => (
         <div>
           {/* Sibling Switcher: Work Recipes <-> Reusable Checklists */}
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
@@ -95,6 +95,31 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
               <span className="text-xs text-[var(--ink-muted)]">
                 Copy-paste checklists paired with Work Recipes
               </span>
+            </div>
+          </div>
+
+          {/* Beginner-Friendly Onboarding Callout */}
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]/55">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs sm:px-6">
+              <div className="flex items-start gap-2.5 text-[var(--ink-primary)]">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--safety-green-ink)]" />
+                <p className="leading-relaxed">
+                  <strong className="font-semibold">New here?</strong> Just click{" "}
+                  <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
+                    Copy as Prompt
+                  </strong>
+                  , paste into any AI chat, and press Send. All downloads are
+                  Green data (safe, made-up instructions with zero private
+                  info).
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => openTranslator("Skill")}
+                className="shrink-0 rounded-full border border-[var(--accent-teal)]/40 bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--accent-teal-dark)] hover:bg-[var(--bg-sage-tint)]"
+              >
+                What is a Skill?
+              </button>
             </div>
           </div>
 
@@ -164,6 +189,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
             selectedTierId={state.selectedTierId}
             platform={state.platform}
             focusedSkillSlug={focusedSkillSlug}
+            onOpenTranslator={openTranslator}
           />
 
           {/* Curated Third-Party Open-Source SKILL.md Directory (Progressive Disclosure) */}

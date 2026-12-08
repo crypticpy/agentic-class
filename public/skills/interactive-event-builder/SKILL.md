@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn rough committee chat notes into a warm, fun, uncluttered interactive HTML potluck sign-up or party invite page (preview live in Claude Artifacts or Gemini Canvas, or save as `event-invite.html` and double-click to open in Chrome or Edge) plus a matching plain-text email/Teams announcement.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Event Accuracy & Usability Rules
 1. **Verify Calendar Dates & Weekdays:** Check whether the stated date and day of the week actually match on a real calendar, and flag any mismatch before building.
 2. **Structured Slots & Honest Dietary Tags:** Organize potluck dishes into clear categories (Mains, Sides, Desserts, Drinks/Supplies) with clickable dietary tags (`Vegetarian`, `Vegan`, `Gluten-Free`, `Nut-Free`, `Dairy-Free`) and a live "Still Needed" slot count. **Never guess or invent allergen labels** for existing dishes if the source notes do not state them; mark unconfirmed dishes as `[Dietary tags: Confirm with dish host]`.

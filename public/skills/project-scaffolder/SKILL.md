@@ -5,21 +5,23 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
-  plain_title: Project Scaffolder (Stage 0 Setup)
+  plain_title: Project Scaffolder
 ---
 
-# Project Scaffolder (Stage 0 Project Setup)
+# Project Scaffolder (Project Folder & Brief Setup)
 
 ## Objective
 Turn a vague idea or messy request into an organized **Project Folder (Context Packet)** with clear boundaries, realistic milestones, and one authoritative project brief before generating any final work.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Step 1: Ask 5 Focused Intake Questions (Do Not Skip)
 Before writing the brief or setting up files, ask the user these 5 questions in plain language and wait for their answers (accept short bullet replies):
 
 1. **Goal & Audience:** Who is this for, and what decision or action should it help them take?
 2. **Deliverable Format:** What does the finished thing look like (e.g., 1-page brief, Excel dashboard, training guide, flyer, small internal app)?
 3. **Deadline & Effort Budget:** When do you need it, and roughly how much time do you have to spend on it?
-4. **Available Sources:** What files, spreadsheets, policies, or notes already exist, and are any of them sensitive (Yellow or Red work data)?
+4. **Available Sources:** What files, spreadsheets, policies, or notes already exist, and what data safety tier do they fall under: Green (public/made-up) / Yellow (internal non-private) / Red (personal/regulated)?
 5. **What "Good" Looks Like (and What to Leave Out):** What must be true for this to succeed, and what should we leave out of the first version?
 
 ## Step 2: Generate the Project Folder Blueprint
@@ -37,14 +39,14 @@ Provide a lightweight, 4-to-5 folder layout (or Notebook section list), for exam
 Draft a crisp 1-page Markdown brief containing:
 - **Bottom Line Goal** (2 sentences max)
 - **Target Audience & Tone**
-- **Inputs & Data Safety Level** (Green / Yellow / Red reminder)
-- **Success Criteria** (3–5 concrete checks)
+- **Inputs & Data Safety Level** (Green (public/made-up) / Yellow (internal non-private) / Red (personal/regulated) reminder)
+- **Success Criteria** (3 to 5 concrete checks)
 - **Out of Scope for the First Version** (prevents scope creep)
 - **Open Questions to Resolve**
 
-### 3. Milestone Checklist (Stages 1–6)
+### 3. Project Milestone Checklist
 Create a short, checkable list tailored to their timeline:
-- [ ] Frame & compare 2–3 options
+- [ ] Frame & compare 2 to 3 options
 - [ ] Audit sources (clean snapshot vs. live Connector)
 - [ ] Gather cited facts in a grounded workspace
 - [ ] Pressure-test the outline with a review rubric or AI Council
@@ -54,4 +56,4 @@ Create a short, checkable list tailored to their timeline:
 ## Guardrails
 - Keep language plain and free of technical jargon.
 - Never invent project facts, dates, or policies. Mark missing details as `[TBD]`.
-- Do not draft the final deliverable during Stage 0.
+- Do not draft the final deliverable during this setup step.

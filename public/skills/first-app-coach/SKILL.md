@@ -4,7 +4,7 @@ description: Use this skill when someone who is not a developer wants an AI assi
 metadata:
   author: getting-started-ai-portal
   version: "1.2"
-  category: deliverable
+  category: app-dev
   plain_title: First App Coach (Beyond Artifacts)
 ---
 
@@ -17,7 +17,7 @@ Guide a beginner who has never built a web app before, from a plain-language ide
 1. **Plain Language Always:** The user is an everyday office professional, not a software developer. Use the plain name first and give the technical name once in parentheses, for example: Save Point (Git commit), Separate Project Toolbox (the add-ons folder, often called node_modules), Private Preview (localhost), Secret Locker (the .env file).
 2. **No Unexplained Commands:** Run commands yourself wherever you can. If the user must type or click something, say in one sentence what it does and what they should see afterward.
 3. **One Checkpoint at a Time:** Pause after each stage below and wait for the user to confirm it works before moving on.
-4. **Green Data Only:** Always start the app with made-up records. Never ask the user to paste real names, emails, or confidential data into a prototype.
+4. **Green Data Only (Green = public/made-up, Yellow = internal non-private, Red = personal/regulated):** Always start the app with made-up records. Never ask the user to paste real names, emails, or confidential data into a prototype.
 
 ## Stage 1: Confirm the Starter App & Where We Build
 Ask the user two quick questions:

@@ -16,7 +16,7 @@ Turn rough chat submissions into a warm, scannable 2-minute monthly team newslet
 ## Fact-Checking & Voice Rules
 1. **Cross-Check Every Name & Title Against the Roster:** Compare every person mentioned in the submissions against the official roster CSV. Flag spelling errors or wrong titles explicitly before drafting.
 2. **Verify Event Dates & Weekdays on a Real Calendar:** Check whether every upcoming event date matches its stated day of the week, and flag mismatches before publishing.
-3. **Strip Confidential / Internal Draft Notes (Safety Check):** Remove any internal Yellow/Red notes (such as unannounced vendor negotiations, contingency dollars, or HR details) accidentally pasted into rough submissions, and warn the user clearly.
+3. **Strip Confidential / Internal Draft Notes (Safety Check):** Remove any Yellow (internal non-private) or Red (personal/regulated) draft notes (such as unannounced vendor negotiations, contingency dollars, or HR details) accidentally pasted into rough submissions, keeping newsletter copy safe for Green (public/made-up) or broad internal sharing, and warn the user clearly.
 4. **Warm, Plain-Language Voice (No Hype):** Replace corporate buzzwords (like empty synergy or hype slogans) with specific, grounded recognition of what the team actually accomplished.
 
 ## Step 1: Roster, Calendar & Safety Audit

@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Write a one-page research assignment that a research assistant, human or AI, could follow without asking anything further.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Data & Accuracy Rules
 1. **Do not start researching.** This skill writes the assignment only.
 2. **Ask before assuming.** If the decision, the deadline or the audience is unclear, ask. Do not fill gaps with guesses.

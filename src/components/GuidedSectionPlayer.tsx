@@ -45,11 +45,11 @@ interface GuidedSectionPlayerProps {
 }
 
 const PROJECT_LOOP_STEPS = [
-  { id: "house-rules", label: "1. Rules" },
-  { id: "plan-first", label: "2. Plan" },
-  { id: "build-small", label: "3. Build" },
-  { id: "check-the-build", label: "4. Check" },
-  { id: "undo-save", label: "5. Save" },
+  { id: "house-rules", label: "1. Rules (1.1)" },
+  { id: "plan-first", label: "2. Plan (1.2)" },
+  { id: "build-small", label: "3. Build (1.3)" },
+  { id: "undo-save", label: "4. Save (1.4)" },
+  { id: "check-the-build", label: "5. Check (2.3)" },
 ] as const;
 
 /** Shared page for Put AI to Work and Build Bigger Projects. */
@@ -178,19 +178,42 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
   );
   const coachPrompt = section.buildCoachPrompt(screen);
   const isFirstScreen = activeIndex === 0;
+  const isFolderToolsSection = section.route === "/build-bigger-projects";
   const isProjectLoopScreen =
-    section.route === "/build-bigger-projects" &&
+    isFolderToolsSection &&
     PROJECT_LOOP_STEPS.some((step) => step.id === screen.id);
+  const workedPromptLabel =
+    section.route === "/put-ai-to-work"
+      ? practiceFiles.length > 0
+        ? "Example prompt (run with the Cedar Hollow practice files)"
+        : "Example prompt"
+      : isFolderToolsSection
+        ? screen.id === "empirical-feedback-loops" ||
+          (screen.kind !== "capstone" &&
+            (screen.toolTopics ?? []).length === 0 &&
+            practiceFiles.length === 0)
+          ? "Example prompt"
+          : "Example prompt (for the practice folder)"
+        : section.workedPromptLabel;
+  const breadcrumbs =
+    section.route === "/put-ai-to-work"
+      ? [
+          { label: "Home", href: "/" },
+          { label: section.title, href: section.route },
+          { label: unit.shortLabel },
+          { label: screen.shortLabel },
+        ]
+      : [
+          { label: "Home", href: "/" },
+          { label: "Build & Automate", href: "/put-ai-to-work" },
+          { label: section.title, href: section.route },
+          { label: unit.shortLabel },
+          { label: screen.shortLabel },
+        ];
 
   return (
     <SiteFrame
-      breadcrumbs={[
-        { label: "Home", href: "/" },
-        { label: "Build & Automate", href: "/put-ai-to-work" },
-        { label: section.title, href: section.route },
-        { label: unit.shortLabel },
-        { label: screen.shortLabel },
-      ]}
+      breadcrumbs={breadcrumbs}
       progressState={state}
       hydrated={hydrated}
       hideProgressBar
@@ -214,20 +237,23 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                     aria-label="Build and Automate tracks"
                     className="inline-flex flex-wrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold print:hidden"
                   >
-                    <Link
-                      href="/put-ai-to-work"
-                      aria-current={
-                        section.route === "/put-ai-to-work" ? "page" : undefined
-                      }
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 transition-colors ${
-                        section.route === "/put-ai-to-work"
-                          ? "bg-[var(--accent-teal)] text-white"
-                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                      }`}
-                    >
-                      <BriefcaseBusiness className="h-3.5 w-3.5" />
-                      <span>Advanced Workflows</span>
-                    </Link>
+                    {section.route === "/put-ai-to-work" ? (
+                      <span
+                        aria-current="page"
+                        className="inline-flex cursor-default items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-white"
+                      >
+                        <BriefcaseBusiness className="h-3.5 w-3.5" />
+                        <span>Advanced Workflows</span>
+                      </span>
+                    ) : (
+                      <Link
+                        href="/put-ai-to-work"
+                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+                      >
+                        <BriefcaseBusiness className="h-3.5 w-3.5" />
+                        <span>Advanced Workflows</span>
+                      </Link>
+                    )}
                     <Link
                       href="/build-an-app"
                       className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
@@ -235,22 +261,23 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                       <Code2 className="h-3.5 w-3.5" />
                       <span>Build a Starter App</span>
                     </Link>
-                    <Link
-                      href="/build-bigger-projects"
-                      aria-current={
-                        section.route === "/build-bigger-projects"
-                          ? "page"
-                          : undefined
-                      }
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 transition-colors ${
-                        section.route === "/build-bigger-projects"
-                          ? "bg-[var(--accent-teal)] text-white"
-                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                      }`}
-                    >
-                      <FolderCog className="h-3.5 w-3.5" />
-                      <span>Folder-Based AI Tools</span>
-                    </Link>
+                    {isFolderToolsSection ? (
+                      <span
+                        aria-current="page"
+                        className="inline-flex cursor-default items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-white"
+                      >
+                        <FolderCog className="h-3.5 w-3.5" />
+                        <span>Folder-Based AI Tools</span>
+                      </span>
+                    ) : (
+                      <Link
+                        href="/build-bigger-projects"
+                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+                      >
+                        <FolderCog className="h-3.5 w-3.5" />
+                        <span>Folder-Based AI Tools</span>
+                      </Link>
+                    )}
                   </nav>
                   <p className="text-xs font-semibold text-[var(--ink-secondary)]">
                     {hydrated ? doneCount : 0} of {section.screenTotal} screens
@@ -336,6 +363,18 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
           </div>
 
           <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+            {isFolderToolsSection && (
+              <p
+                role="note"
+                className="mb-5 flex items-center gap-2 rounded-xl border border-[var(--accent-ochre)]/45 bg-[var(--bg-amber-tint)]/75 px-3.5 py-2 text-xs font-medium text-[var(--ink-primary)]"
+              >
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-terracotta)]" />
+                <span>
+                  Personal computer + Green (made-up) data only · Never install
+                  folder tools on a work laptop without IT approval.
+                </span>
+              </p>
+            )}
             {isFirstScreen && (
               <Welcome section={section} onOpenTranslator={openTranslator} />
             )}
@@ -433,7 +472,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                 )}
                 <PromptBox
                   className="mt-4"
-                  label={section.workedPromptLabel}
+                  label={workedPromptLabel}
                   text={screen.worked.prompt}
                   copied={copiedKey === "worked"}
                   onCopy={() => copy("worked", screen.worked!.prompt)}
@@ -516,7 +555,12 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
               </p>
               <PromptBox
                 className="mt-3"
-                label="Coach prompt"
+                label={
+                  isFolderToolsSection
+                    ? "Coach prompt (paste in ordinary chat, NOT your folder tool)"
+                    : "Coach prompt"
+                }
+                variant={isFolderToolsSection ? "coach-separate" : "default"}
                 text={coachPrompt}
                 copied={copiedKey === "coach"}
                 onCopy={() => copy("coach", coachPrompt)}
@@ -750,26 +794,45 @@ function PromptBox({
   text,
   copied,
   onCopy,
+  variant = "default",
   className = "",
 }: {
   label: string;
   text: string;
   copied: boolean;
   onCopy: () => void;
+  variant?: "default" | "coach-separate";
   className?: string;
 }) {
+  const isSeparateCoach = variant === "coach-separate";
   return (
     <div
-      className={`rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] ${className}`}
+      className={`rounded-xl border ${
+        isSeparateCoach
+          ? "border-[var(--accent-ochre)]/60 bg-[var(--bg-sage-tint)]/55"
+          : "border-[var(--border-strong)] bg-[var(--bg-canvas)]"
+      } ${className}`}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-3.5 py-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+      <div
+        className={`flex items-center justify-between gap-2 border-b px-3.5 py-2 ${
+          isSeparateCoach
+            ? "rounded-t-xl border-[var(--accent-ochre)]/35 bg-[var(--bg-amber-tint)]/75"
+            : "border-[var(--border-subtle)]"
+        }`}
+      >
+        <p
+          className={`text-xs font-semibold uppercase tracking-wide ${
+            isSeparateCoach
+              ? "text-[var(--ink-primary)]"
+              : "text-[var(--ink-muted)]"
+          }`}
+        >
           {label}
         </p>
         <button
           type="button"
           onClick={onCopy}
-          className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)] print:hidden"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--accent-teal)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)] print:hidden"
         >
           {copied ? (
             <Check className="h-3 w-3" />

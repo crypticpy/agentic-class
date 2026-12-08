@@ -40,6 +40,7 @@ import {
 import type { SkillAsset } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
 import { assetUrl } from "@/lib/assetUrl";
+import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { LeadGovernPlaybook } from "./LeadGovernPlaybook";
 import { EditorialFigure } from "./EditorialDiagrams";
@@ -163,24 +164,42 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
   }, []);
 
   useEffect(() => {
-    const targetId = focusSectionDomId(routeState.focusSection);
-    if (!didMountRef.current) {
-      didMountRef.current = true;
+    function scrollToTargetOrHash(delayMs: number) {
+      const targetId = focusSectionDomId(routeState.focusSection);
       if (targetId) {
         window.setTimeout(() => {
           document
             .getElementById(targetId)
             ?.scrollIntoView({ behavior: "smooth" });
-        }, 60);
+        }, delayMs);
+        return true;
       }
+      const rawHash = window.location.hash.replace(/^#/, "");
+      if (rawHash) {
+        window.setTimeout(() => {
+          const el = document.getElementById(rawHash);
+          if (el) {
+            const detailsEl =
+              el.tagName === "DETAILS"
+                ? (el as HTMLDetailsElement)
+                : el.querySelector<HTMLDetailsElement>("details");
+            if (detailsEl && rawHash === "compliance-crosswalk") {
+              detailsEl.open = true;
+            }
+            el.scrollIntoView({ behavior: "smooth" });
+          }
+        }, delayMs);
+        return true;
+      }
+      return false;
+    }
+
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      scrollToTargetOrHash(60);
       return;
     }
-    if (targetId) {
-      window.setTimeout(() => {
-        document
-          .getElementById(targetId)
-          ?.scrollIntoView({ behavior: "smooth" });
-      }, 40);
+    if (scrollToTargetOrHash(40)) {
       return;
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
@@ -191,6 +210,41 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
     routeState.focusSection,
   ]);
 
+  // Re-scroll when clicking a link to the currently active ?view=cohort/templates/spanish
+  useEffect(() => {
+    function onDocumentClick(event: MouseEvent) {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>("a[href]");
+      if (!anchor) return;
+      try {
+        const clickedUrl = new URL(anchor.href, window.location.href);
+        if (clickedUrl.pathname !== window.location.pathname) return;
+        const clickedView = clickedUrl.searchParams.get(
+          "view"
+        ) as PlaybookFocusSection;
+        if (
+          clickedView &&
+          clickedView === routeState.focusSection &&
+          routeState.tab === "playbook" &&
+          !routeState.moduleId
+        ) {
+          const domId = focusSectionDomId(clickedView);
+          if (domId) {
+            window.setTimeout(() => {
+              document
+                .getElementById(domId)
+                ?.scrollIntoView({ behavior: "smooth" });
+            }, 20);
+          }
+        }
+      } catch {
+        // Ignore malformed URLs
+      }
+    }
+    document.addEventListener("click", onDocumentClick);
+    return () => document.removeEventListener("click", onDocumentClick);
+  }, [routeState.focusSection, routeState.tab, routeState.moduleId]);
+
   function pushRoute(next: ParsedRouteState) {
     setRouteState(next);
     setCopied(false);
@@ -198,6 +252,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
     url.searchParams.delete("module");
     url.searchParams.delete("topic");
     url.searchParams.delete("view");
+    url.hash = "";
 
     if (next.tab === "playbook") {
       if (next.moduleId) {
@@ -313,12 +368,16 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
           <div
             role="tablist"
             aria-label="Lead & Govern and AI Concepts sections"
+            onKeyDown={onTabListKeyDown}
             className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-4 print:hidden"
           >
             <button
+              id="fg-tab-playbook"
               type="button"
               role="tab"
               aria-selected={routeState.tab === "playbook"}
+              aria-controls="fg-panel-playbook"
+              tabIndex={routeState.tab === "playbook" ? 0 : -1}
               onClick={() => openModule(null)}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                 routeState.tab === "playbook"
@@ -341,9 +400,12 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
             </button>
 
             <button
+              id="fg-tab-concepts"
               type="button"
               role="tab"
               aria-selected={routeState.tab === "concepts"}
+              aria-controls="fg-panel-concepts"
+              tabIndex={routeState.tab === "concepts" ? 0 : -1}
               onClick={() => openConcept(null)}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                 routeState.tab === "concepts"
@@ -367,24 +429,35 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
 
           {/* TAB 1: Lead & Govern Playbook */}
           {routeState.tab === "playbook" && (
-            <LeadGovernPlaybook
-              activeModuleId={routeState.moduleId}
-              templatesFocused={routeState.focusSection === "templates"}
-              focusedSection={routeState.focusSection}
-              onSelectModule={openModule}
-              onFocusTemplates={focusTemplates}
-              completedAppSteps={state.completedAppSteps}
-              hydrated={hydrated}
-              onToggleDone={toggleAppStep}
-              openTranslator={openTranslator}
-              templates={templates}
-              skills={skills}
-            />
+            <div
+              id="fg-panel-playbook"
+              role="tabpanel"
+              aria-labelledby="fg-tab-playbook"
+            >
+              <LeadGovernPlaybook
+                activeModuleId={routeState.moduleId}
+                templatesFocused={routeState.focusSection === "templates"}
+                focusedSection={routeState.focusSection}
+                onSelectModule={openModule}
+                onFocusTemplates={focusTemplates}
+                completedAppSteps={state.completedAppSteps}
+                hydrated={hydrated}
+                onToggleDone={toggleAppStep}
+                openTranslator={openTranslator}
+                templates={templates}
+                skills={skills}
+              />
+            </div>
           )}
 
           {/* TAB 2: AI Concepts Field Guide (Index) */}
           {routeState.tab === "concepts" && !conceptEntry && (
-            <div className="mt-6">
+            <div
+              id="fg-panel-concepts"
+              role="tabpanel"
+              aria-labelledby="fg-tab-concepts"
+              className="mt-6"
+            >
               <div className="grid items-center gap-6 md:grid-cols-12">
                 <div className="md:col-span-7">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
@@ -509,7 +582,12 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
 
           {/* TAB 2: AI Concepts Field Guide (Single Entry) */}
           {routeState.tab === "concepts" && conceptEntry && conceptChapter && (
-            <article className="mt-6">
+            <article
+              id="fg-panel-concepts"
+              role="tabpanel"
+              aria-labelledby="fg-tab-concepts"
+              className="mt-6"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
@@ -801,10 +879,10 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                     toggleAppStep(guideProgressKey(conceptEntry.id))
                   }
                   aria-pressed={isConceptRead(conceptEntry.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
                     isConceptRead(conceptEntry.id)
-                      ? "border border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--ink-primary)]"
-                      : "bg-[var(--accent-teal)] text-white hover:bg-[var(--accent-teal-dark)]"
+                      ? "border-[var(--safety-green-ink)]/35 bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                      : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                   }`}
                 >
                   <Check className="h-4 w-4" />
@@ -819,7 +897,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                   onClick={() =>
                     openConcept(nextConcept ? nextConcept.id : null)
                   }
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
                 >
                   <span>
                     {nextConcept

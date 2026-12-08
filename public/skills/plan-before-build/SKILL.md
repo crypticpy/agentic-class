@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Stop AI from rushing into a 10-page draft, messy prototype, or unwanted file edits based on guesses. Enforce a clear human sign-off checkpoint before execution starts.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Hard Rule (Do Not Violate)
 **Do NOT generate the final deliverable, code, slides, or create/change any files yet.** Complete only the three steps below and wait for the user's approval.
 

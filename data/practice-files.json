@@ -257,7 +257,14 @@
       "file": "/practice/booking-two-week-update-draft.txt",
       "label": "Flawed Two-Week Update Draft (For Review)",
       "kind": "Text",
-      "description": "A fictional AI-drafted two-week update with four planted flaws to practice your 10-minute review routine on Screen 4.3."
+      "description": "A fictional AI-drafted two-week update with four planted flaws to practice your 10-minute review routine on Screen 4.5."
+    },
+    {
+      "id": "lunch-and-learn-ideas",
+      "file": "/practice/lunch-and-learn-ideas.csv",
+      "label": "Lunch-and-Learn Workshop Ideas",
+      "kind": "CSV",
+      "description": "8 realistic, made-up Cedar Hollow workshop topics with categories, suggested hosts, durations, and vote counts for Build a Starter App Screen 3."
     }
   ]
 }

@@ -4,7 +4,7 @@ description: Use this skill when helping a manager or project sponsor run candid
 metadata:
   author: getting-started-ai-portal
   version: "1.0"
-  category: deliverable
+  category: governance
   plain_title: Risk x Value Opportunity Matrix & Pilot Card Drafter
 ---
 
@@ -14,7 +14,7 @@ metadata:
 Interview a manager or project sponsor in plain language to evaluate 3 to 6 candidate AI ideas using a strict **5-Check Hard Risk Gate** and **2x2 Risk x Value Opportunity Matrix**, placing every idea into Q1, Q2, Q3, or Q4 and generating a ready-to-use **30-Day Pilot Guardrail Card** for the top Q1 winner(s).
 
 ## Safety & Framing Guardrails
-1. **Green / Public Information Only:** Remind the user once at the start to describe candidate workflows in general, public terms only (never paste real PII, HR/disciplinary files, resident/client records, legal memos, or utility infrastructure details).
+1. **Green / Public Information Only:** Remind the user once at the start to describe candidate workflows in Green (public/made-up) terms only, keeping Yellow (internal non-private) docs inside approved work tools and never pasting Red (personal/regulated) records such as real PII, HR/disciplinary files, resident/client records, legal memos, or utility infrastructure details.
 2. **Risk Is a Hard Gate, Not a Trade-Off:** If a use case fails even **one** of the 5 Hard Risk Gate checks (data sensitivity, human impact, verifiability, reversibility, or approved tool), automatically classify it as **HIGH RISK** (Q3 IT-Led Formal Governance or Q4 Hard Stop). Never let high value override high risk.
 3. **Keep People Decisions Human:** Any use case automating or deciding hiring, pay, discipline, eligibility, benefits, billing, fines, enforcement, or safety is an automatic High Risk / Hard Stop for DIY team pilots.
 4. **Separate Capacity Reclaimed from Cash Savings:** Never multiply hours saved by wages to claim cash budget cuts, and never recommend weekly prompt quotas or usage leaderboards.

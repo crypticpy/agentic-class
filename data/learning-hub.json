@@ -6,7 +6,7 @@
   },
   "vettingNote": {
     "heading": "How we vet courses: Direct university faculty and first-party labs only",
-    "body": "Every course here is taught directly by university faculty (via campus programs, open courseware, or Coursera and edX university catalogs) or by official first-party AI labs and standards bodies. We intentionally leave out white-labeled third-party bootcamp operators (such as Emeritus, Great Learning, or Simplilearn), even when they license a university brand. Note that Coursera replaced full free auditing with Module 1 Free Preview in August 2025, so Coursera-hosted university courses are labeled Free Preview / Paid Cert, while 100% open courses (such as Harvard CS50, Python for Everybody, Hugging Face, Claude Academy, OpenAI Academy, and Google Skills) are labeled Free."
+    "body": "Every course here is taught directly by university faculty (via campus programs, open courseware, or Coursera and edX university catalogs) or by official first-party AI labs and standards bodies. We intentionally leave out white-labeled third-party bootcamp operators (such as Emeritus, Great Learning, or Simplilearn), even when they license a university brand. Note that Coursera replaced full free auditing with Module 1 Free Preview in August 2025, so Coursera-hosted university courses are labeled Module 1 Free · Paid Full Course, while 100% open courses (such as Harvard CS50, Python for Everybody, Hugging Face, Claude Academy, OpenAI Academy, and Google Skills) are labeled Free."
   },
   "roles": [
     {
@@ -85,7 +85,7 @@
           "step": 6,
           "title": "Prompt Engineering for ChatGPT (or Elements of AI)",
           "provider": "Vanderbilt University / University of Helsinki",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "why": "Build tool-neutral prompting habits with Dr. Jules White (or take Elements of AI for free).",
           "href": "https://www.coursera.org/learn/prompt-engineering",
           "internal": false
@@ -119,7 +119,7 @@
           "step": 3,
           "title": "Managing Machine Learning Projects (AI Product Management)",
           "provider": "Duke University (Pratt School of Engineering)",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "why": "Practical university guide to framing business problems, checking data readiness, and measuring AI outcomes.",
           "href": "https://www.coursera.org/learn/managing-machine-learning-projects",
           "internal": false
@@ -128,7 +128,7 @@
           "step": 4,
           "title": "Digital Product Management: Modern Fundamentals",
           "provider": "University of Virginia (Darden School of Business)",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "why": "Turn fuzzy team ideas into testable hypotheses and clear user requirements before automating.",
           "href": "https://www.coursera.org/learn/uva-darden-digital-product-management",
           "internal": false
@@ -286,7 +286,7 @@
       "outcomeSummary": "You will move from one-off chat prompts to verified document summaries, reusable saved checklists, and repeatable weekly desk routines you can defend to a supervisor.",
       "estimatedTime": "4 to 6 weeks (2 to 3 hrs/week)",
       "zeroBudgetOption": "Complete all four stages for $0 using this portal, Claude Academy, Google Skills, and either OpenAI Academy or University of Helsinki Elements of AI.",
-      "employerFundedUpgrade": "If funded, add Microsoft Certified: AI Business Professional (AB-730, ~$99 exam) for M365 teams or Vanderbilt's Prompt Engineering Specialization on Coursera (~$49/mo).",
+      "employerFundedUpgrade": "If funded, add Microsoft Certified: AI Business Professional (AB-730, ~$99 exam) for M365 teams or Vanderbilt's Prompt Engineering Specialization on Coursera (~$59/mo).",
       "portfolioProof": "Build a 2-page Green-data SOP packet combining a Project Folder briefing, one reusable Saved Checklist, and a verified before-and-after time log from a recurring weekly task.",
       "stages": [
         {
@@ -372,7 +372,7 @@
             {
               "title": "Prompt Engineering for ChatGPT (and Specialization)",
               "provider": "Vanderbilt University (Dr. Jules White)",
-              "costTier": "freemium",
+              "costTier": "preview-paywall",
               "effort": "~18 to 19 hrs",
               "whyHere": "Teaches repeatable persona, template, and critique patterns that transfer across every major assistant (or substitute free Elements of AI or Microsoft AB-730 prep).",
               "href": "https://www.coursera.org/learn/prompt-engineering",
@@ -390,8 +390,8 @@
       "whoItsFor": "Business analysts, operations leads, and continuous-improvement staff who map workflows, measure bottlenecks, and prove whether an AI pilot saves real time or money.",
       "outcomeSummary": "You will fix broken handoffs with Lean methods, build clear before-and-after baselines with statistics and data tools, and back up AI business cases with real numbers.",
       "estimatedTime": "8 to 12 weeks (4 to 5 hrs/week)",
-      "zeroBudgetOption": "Complete the full chain for $0 by pairing ASQ's free Lean Six Sigma guide, auditing TUMx Lean Production on edX, previewing Stanford Statistics and Duke AI Project Management, and running this portal's Opportunity Matrix and budget modules.",
-      "employerFundedUpgrade": "If funded, earn Kennesaw State's Six Sigma Yellow Belt Specialization, Stanford's Introduction to Statistics certificate, or the Google Data Analytics Professional Certificate on Coursera (~$49/mo).",
+      "zeroBudgetOption": "For $0, pair ASQ's free Lean Six Sigma guide, TUMx Lean Production (free audit on edX), this portal's Opportunity Matrix and budget modules, and 100% free university YouTube series on our Video Directory (/videos). Note: Coursera's Stanford Statistics, Google Data Analytics, and Duke AI Product Management courses only unlock Module 1 free unless you apply for Coursera Financial Aid or subscribe to Coursera Plus (~$59/mo).",
+      "employerFundedUpgrade": "If funded, earn Kennesaw State's Six Sigma Yellow Belt Specialization, Stanford's Introduction to Statistics certificate, or the Google Data Analytics Professional Certificate on Coursera (~$59/mo).",
       "portfolioProof": "Deliver a 3-page Green-data Process Baseline & AI ROI Brief mapping a sample 5-step intake workflow, showing simulated cycle-time variance, and scoring the pilot on the Risk x Value Opportunity Matrix.",
       "stages": [
         {
@@ -427,7 +427,7 @@
             {
               "title": "Introduction to Statistics",
               "provider": "Stanford University (Prof. Guenther Walther)",
-              "costTier": "freemium",
+              "costTier": "preview-paywall",
               "effort": "~14 hrs",
               "whyHere": "Gives you plain-language sampling, confidence intervals, and hypothesis testing (without calculus) to verify whether a pilot truly changed outcomes.",
               "href": "https://www.coursera.org/learn/stanford-statistics",
@@ -436,7 +436,7 @@
             {
               "title": "Google Data Analytics Professional Certificate",
               "provider": "Google (Grow with Google)",
-              "costTier": "freemium",
+              "costTier": "preview-paywall",
               "effort": "~15 to 25 hrs (Course 1)",
               "whyHere": "Sharpens data cleaning, SQL queries, and baseline dashboards so your before-and-after measurements stand up to finance review.",
               "href": "https://www.coursera.org/learn/foundations-data",
@@ -452,7 +452,7 @@
             {
               "title": "AI Product Management Specialization (incl. Managing Machine Learning Projects)",
               "provider": "Duke University (Pratt School of Engineering)",
-              "costTier": "freemium",
+              "costTier": "preview-paywall",
               "effort": "~15 to 18 hrs",
               "whyHere": "Connects your Stage 1 and Stage 2 metrics to practical AI scoping, data-readiness checks, and clear model evaluation criteria.",
               "href": "https://www.coursera.org/learn/managing-machine-learning-projects",
@@ -495,8 +495,8 @@
       "whoItsFor": "Project managers, product owners, and internal tool leads who turn messy stakeholder requests into scoped, human-reviewed AI workflows and starter apps.",
       "outcomeSummary": "You will write testable user requirements, design human-in-the-loop workflows, prototype safe internal tools, and walk pilots through IT review.",
       "estimatedTime": "8 to 10 weeks (4 to 5 hrs/week)",
-      "zeroBudgetOption": "Complete Stages 1 through 3 for $0 using Scrum.org's free assessments, OpenAI Academy's Agents and Workflows course, Coursera Module 1 previews for UVA Darden and Duke, and this portal's app and folder-tool walkthroughs.",
-      "employerFundedUpgrade": "If funded, add PMI-CPMAI (~$699 member / ~$899 non-member) for a formal AI delivery credential or complete the full Duke AI Product Management Specialization on Coursera (~$49/mo).",
+      "zeroBudgetOption": "For $0, pair Scrum.org's free assessments, OpenAI Academy's Agents and Workflows course, this portal's app and folder-tool walkthroughs, and 100% free university YouTube series on our Video Directory (/videos). Note: Coursera's UVA Darden and Duke courses only unlock Module 1 free unless you apply for Coursera Financial Aid or subscribe to Coursera Plus (~$59/mo).",
+      "employerFundedUpgrade": "If funded, add PMI-CPMAI (~$699 member / ~$899 non-member) for a formal AI delivery credential or complete the full Duke AI Product Management Specialization on Coursera (~$59/mo).",
       "portfolioProof": "Ship a Green-data internal tool packet containing a 1-page Problem Brief with acceptance criteria, a clickable starter prototype from Build a Starter App, and a completed 6-Question IT Intake review.",
       "stages": [
         {
@@ -516,7 +516,7 @@
             {
               "title": "Digital Product Management: Modern Fundamentals (& Agile Meets Design Thinking)",
               "provider": "University of Virginia (Darden School of Business · Alex Cowan)",
-              "costTier": "freemium",
+              "costTier": "preview-paywall",
               "effort": "~11 hrs",
               "whyHere": "Teaches you to turn fuzzy department ideas into concrete user personas, problem scenarios, and testable hypotheses before funding builds.",
               "href": "https://www.coursera.org/learn/uva-darden-digital-product-management",
@@ -532,7 +532,7 @@
             {
               "title": "AI Product Management Specialization (incl. Managing Machine Learning Projects)",
               "provider": "Duke University (Pratt School of Engineering)",
-              "costTier": "freemium",
+              "costTier": "preview-paywall",
               "effort": "~15 to 18 hrs",
               "whyHere": "Extends your product scoping with AI data-readiness reviews, privacy safeguards, and clear output quality thresholds.",
               "href": "https://www.coursera.org/learn/managing-machine-learning-projects",
@@ -600,8 +600,8 @@
       "whoItsFor": "Frontline managers, L&D enablement leads, and department AI champions who help teams adopt AI safely without fear, burnout, or vanity prompt quotas.",
       "outcomeSummary": "You will run safe team workshops, set clear human-agent review rules, redesign recurring department bottlenecks, and track hours saved instead of usage counts.",
       "estimatedTime": "6 to 8 weeks (3 to 4 hrs/week)",
-      "zeroBudgetOption": "Complete the full team-leadership chain for $0 using this portal's Lead & Govern modules, Claude Academy, OpenAI Academy, Wharton's Module 1 preview, and Microsoft's free AB-731 study path.",
-      "employerFundedUpgrade": "If funded, earn Microsoft Certified: AI Transformation Leader (AB-731, ~$99 exam) for M365 teams or complete Wharton's AI For Business Specialization on Coursera (~$49/mo).",
+      "zeroBudgetOption": "For $0, pair this portal's Lead & Govern modules, Claude Academy, OpenAI Academy, Microsoft's free AB-731 study path, and 100% free university YouTube series on our Video Directory (/videos). Note: Coursera's Vanderbilt and Wharton courses only unlock Module 1 free unless you apply for Coursera Financial Aid or subscribe to Coursera Plus (~$59/mo).",
+      "employerFundedUpgrade": "If funded, earn Microsoft Certified: AI Transformation Leader (AB-731, ~$99 exam) for M365 teams or complete Wharton's AI For Business Specialization on Coursera (~$59/mo).",
       "portfolioProof": "Create a 1-page Team AI Operating Plan and a 30-minute Green-data workshop deck highlighting one real time-saver, one real AI mistake, and clear human sign-off rules.",
       "stages": [
         {
@@ -637,7 +637,7 @@
             {
               "title": "Agentic AI and AI Agents: A Primer for Leaders",
               "provider": "Vanderbilt University (Dr. Jules White)",
-              "costTier": "freemium",
+              "costTier": "preview-paywall",
               "effort": "~6 hrs",
               "whyHere": "Builds plain-language manager fluency in goal-directed agents and tool workflows without requiring a coding background.",
               "href": "https://www.coursera.org/learn/agentic-ai",
@@ -678,7 +678,7 @@
             {
               "title": "AI For Business Specialization",
               "provider": "Wharton (University of Pennsylvania)",
-              "costTier": "freemium",
+              "costTier": "preview-paywall",
               "effort": "~44 hrs (4 courses)",
               "whyHere": "Adds faculty-taught frameworks for people impacts, ROI, bias checks, and governance across non-technical departments.",
               "href": "https://www.coursera.org/specializations/ai-for-business-wharton",
@@ -811,7 +811,7 @@
       "outcomeSummary": "You will write and test dependable Python scripts, build multi-step agents with Model Context Protocol (MCP) boundaries, run trace evaluations, and deploy monitored cloud LLM services.",
       "estimatedTime": "12 to 16 weeks (5 to 7 hrs/week)",
       "zeroBudgetOption": "Complete the full technical build chain for $0 using Harvard CS50P (or Michigan PY4E), Hugging Face AI Agents, Google & Kaggle's 5-Day Agents Guide, Hugging Face's MCP Course, CMU 11-768 Open Courseware, and free Microsoft Applied Skills labs.",
-      "employerFundedUpgrade": "If funded, earn Duke's LLMOps Specialization or Stanford's Machine Learning Specialization on Coursera (~$49/mo), AWS Certified AI Practitioner (AIF-C01, ~$100 exam), Microsoft AI-103 (~$165 exam), or Stanford Online's AI Professional Program.",
+      "employerFundedUpgrade": "If funded, earn Duke's LLMOps Specialization or Stanford's Machine Learning Specialization on Coursera (~$59/mo), AWS Certified AI Practitioner (AIF-C01, ~$100 exam), Microsoft AI-103 (~$165 exam), or Stanford Online's AI Professional Program.",
       "portfolioProof": "Ship a sandboxed Green-data agent repository with automated pytest unit tests, a read-only MCP tool server, an OWASP threat review, and a 20-case evaluation scorecard.",
       "stages": [
         {
@@ -888,7 +888,7 @@
             {
               "title": "Large Language Model Operations (LLMOps) Specialization",
               "provider": "Duke University",
-              "costTier": "freemium",
+              "costTier": "preview-paywall",
               "effort": "~38+ hrs",
               "whyHere": "Builds directly on Python and MCP foundations to ship RAG and monitored LLM pipelines (or pair with free CS50 AI, Stanford ML, or CMU 11-768 open courseware).",
               "href": "https://www.coursera.org/specializations/large-language-model-operations",
@@ -918,7 +918,7 @@
         "manager",
         "executive"
       ],
-      "summary": "Plain-Language mental models of how modern AI works, where it helps, where it hallucinates, and how to evaluate claims without needing a computer science degree.",
+      "summary": "Plain-language mental models of how modern AI works, where it helps, where it hallucinates, and how to evaluate claims without needing a computer science degree.",
       "practiceNote": "Pair this track with Part 1 of the Core Course and a guided Work Recipe so concepts turn into real desk habits.",
       "practiceLinks": [
         {
@@ -950,7 +950,8 @@
           "startLabel": "Start Course",
           "startUrl": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
           "url": "https://academy.claude.com/collections/ai-fluency",
-          "verified": true
+          "verified": true,
+          "hubLabel": "All AI Fluency Courses"
         },
         {
           "title": "Claude 101",
@@ -1011,7 +1012,8 @@
           "startLabel": "Start AI Foundations",
           "startUrl": "https://academy.openai.com/home/courses/ai-foundations-juzjs",
           "url": "https://academy.openai.com/home/courses",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Browse OpenAI Academy"
         },
         {
           "title": "Elements of AI",
@@ -1028,7 +1030,7 @@
           ],
           "effort": "~30 hrs (self-paced)",
           "prereq": "None",
-          "bestFor": "Plain-Language university grounding in what AI can and cannot do, built to stay useful even as individual tools change.",
+          "bestFor": "Plain-language university grounding in what AI can and cannot do, built to stay useful even as individual tools change.",
           "startLabel": "Start Free Course",
           "startUrl": "https://www.elementsofai.com/",
           "url": "https://www.elementsofai.com/",
@@ -1061,7 +1063,7 @@
           "kind": "University Course & Specialization",
           "level": "Foundational",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "staff",
             "manager"
@@ -1072,7 +1074,8 @@
           "startLabel": "Preview Flagship Course",
           "startUrl": "https://www.coursera.org/learn/prompt-engineering",
           "url": "https://www.coursera.org/specializations/prompt-engineering",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Full Specialization"
         },
         {
           "title": "Google AI Essentials (and Prompting Essentials)",
@@ -1081,7 +1084,7 @@
           "kind": "Certificate Course",
           "level": "Foundational",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "paid",
+          "costTier": "preview-paywall",
           "roles": [
             "staff",
             "manager"
@@ -1092,7 +1095,8 @@
           "startLabel": "View on Coursera",
           "startUrl": "https://www.coursera.org/specializations/ai-essentials-google",
           "url": "https://grow.google/ai-essentials/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Grow with Google Overview"
         },
         {
           "title": "AI for Everyone",
@@ -1100,7 +1104,7 @@
           "deliveryBadge": "First-Party Lab",
           "kind": "Foundational Course",
           "level": "Foundational",
-          "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
+          "cost": "Free video lessons on DeepLearning.AI; optional ~$30/mo Pro for graded labs & certificate",
           "costTier": "freemium",
           "roles": [
             "staff",
@@ -1127,7 +1131,7 @@
         "builder"
       ],
       "summary": "Practical courses and academies for designing multi-step workflows, human-agent team rituals, reusable checklists, and governed internal agents.",
-      "practiceNote": "Put these concepts straight to work in Advanced Workflows, Build a Starter App, and our 41 Reusable Checklists.",
+      "practiceNote": "Put these concepts straight to work in Advanced Workflows, Build a Starter App, and our 52 Reusable Checklists.",
       "practiceLinks": [
         {
           "label": "Advanced Workflows (Levels 1 to 5)",
@@ -1138,7 +1142,7 @@
           "href": "/build-an-app"
         },
         {
-          "label": "41 Reusable Checklists",
+          "label": "52 Reusable Checklists",
           "href": "/skills"
         }
       ],
@@ -1183,7 +1187,8 @@
           "startLabel": "Start 45-Min Course",
           "startUrl": "https://academy.claude.com/courses/building-effective-human-agent-teams",
           "url": "https://academy.claude.com/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Browse Claude Academy"
         },
         {
           "title": "OpenAI Academy: Agents and Workflows",
@@ -1204,7 +1209,8 @@
           "startLabel": "Start Course",
           "startUrl": "https://academy.openai.com/home/courses/agents-and-workflows-bieml",
           "url": "https://academy.openai.com/home/courses",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Browse OpenAI Academy"
         },
         {
           "title": "Agentic AI and AI Agents: A Primer for Leaders",
@@ -1213,7 +1219,7 @@
           "kind": "University Course",
           "level": "Managers & Team Leads",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "manager",
             "executive",
@@ -1283,7 +1289,8 @@
           "startLabel": "Open Agentic AI",
           "startUrl": "https://www.deeplearning.ai/courses/agentic-ai/",
           "url": "https://www.deeplearning.ai/short-courses/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Browse Free Short Courses"
         },
         {
           "title": "AI Agents for Beginners (18-Lesson Curriculum)",
@@ -1302,7 +1309,8 @@
           "startLabel": "Open Curriculum",
           "startUrl": "https://microsoft.github.io/ai-agents-for-beginners/",
           "url": "https://github.com/microsoft/ai-agents-for-beginners",
-          "verified": true
+          "verified": true,
+          "hubLabel": "View GitHub Repo"
         }
       ]
     },
@@ -1399,7 +1407,7 @@
           "kind": "University Specialization",
           "level": "Managers & Executives",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "manager",
             "executive"
@@ -1430,7 +1438,8 @@
           "startLabel": "Start Free Plan",
           "startUrl": "https://explore.skillbuilder.aws/learn/public/learning_plan/view/1909/generative-ai-learning-plan-for-decision-makers",
           "url": "https://aws.amazon.com/training/learn-about/generative-ai/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "AWS GenAI Training Hub"
         },
         {
           "title": "OpenAI Academy: Lead AI Adoption",
@@ -1450,7 +1459,8 @@
           "startLabel": "Start Leadership Track",
           "startUrl": "https://academy.openai.com/home/courses/ai-leadership-fcwe8",
           "url": "https://academy.openai.com/home/courses",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Browse OpenAI Academy"
         },
         {
           "title": "Microsoft Certified: AI Transformation Leader (AB-731)",
@@ -1491,7 +1501,8 @@
           "startLabel": "Start Responsible AI Course",
           "startUrl": "https://innovate-us.org/course/responsible-ai-for-public-organizations",
           "url": "https://innovate-us.org/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Browse InnovateUS"
         },
         {
           "title": "NIST AI Risk Management Framework (AI RMF 1.0 & GenAI Profile)",
@@ -1531,7 +1542,8 @@
           "startLabel": "Read 2026 Agentic Top 10",
           "startUrl": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
           "url": "https://genai.owasp.org/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "OWASP GenAI Project"
         },
         {
           "title": "Artificial Intelligence Governance Professional (AIGP)",
@@ -1623,7 +1635,7 @@
           "kind": "University Specialization",
           "level": "Process Improvement",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "staff",
             "manager",
@@ -1635,7 +1647,8 @@
           "startLabel": "Preview Course 1",
           "startUrl": "https://www.coursera.org/learn/six-sigma-principles",
           "url": "https://www.coursera.org/specializations/six-sigma-yellow-belt",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Full Specialization"
         },
         {
           "title": "Lean Production",
@@ -1686,7 +1699,7 @@
           "kind": "University Specialization",
           "level": "Business Analysis & Product",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "manager",
             "builder"
@@ -1697,7 +1710,8 @@
           "startLabel": "Preview Projects Course",
           "startUrl": "https://www.coursera.org/learn/managing-machine-learning-projects",
           "url": "https://www.coursera.org/specializations/ai-product-management-duke",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Full Specialization"
         },
         {
           "title": "Digital Product Management: Modern Fundamentals (& Agile Meets Design Thinking)",
@@ -1706,7 +1720,7 @@
           "kind": "University Course & Specialization",
           "level": "Business Analysis & Product",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "staff",
             "manager",
@@ -1719,7 +1733,8 @@
           "startLabel": "Preview Course 1",
           "startUrl": "https://www.coursera.org/learn/uva-darden-digital-product-management",
           "url": "https://www.coursera.org/specializations/digital-product-management",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Full Specialization"
         },
         {
           "title": "Software Product Management (Client Needs & Requirements)",
@@ -1728,7 +1743,7 @@
           "kind": "University Specialization",
           "level": "Business Analysis & Product",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "manager",
             "builder"
@@ -1739,7 +1754,8 @@
           "startLabel": "Preview Requirements Course",
           "startUrl": "https://www.coursera.org/learn/client-needs-and-software-requirements",
           "url": "https://www.coursera.org/specializations/product-management",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Full Specialization"
         },
         {
           "title": "The Scrum Guide & Official Open Assessments",
@@ -1760,7 +1776,8 @@
           "startLabel": "Take Free Assessments",
           "startUrl": "https://www.scrum.org/courses/open-assessments",
           "url": "https://scrumguides.org/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Read Official Scrum Guide"
         },
         {
           "title": "Introduction to Statistics",
@@ -1769,7 +1786,7 @@
           "kind": "University Course",
           "level": "Data & Measurement",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "staff",
             "manager",
@@ -1778,7 +1795,7 @@
           ],
           "effort": "~14 hrs",
           "prereq": "None (no calculus required)",
-          "bestFor": "Plain-Language fluency in sampling, confidence intervals, regression, and hypothesis testing so teams can prove scientifically whether an AI workflow moved the needle or produced noise.",
+          "bestFor": "Plain-language fluency in sampling, confidence intervals, regression, and hypothesis testing so teams can prove scientifically whether an AI workflow moved the needle or produced noise.",
           "startLabel": "Preview Course",
           "startUrl": "https://www.coursera.org/learn/stanford-statistics",
           "url": "https://www.coursera.org/learn/stanford-statistics",
@@ -1791,7 +1808,7 @@
           "kind": "Career Certificate Program",
           "level": "Data & Analytics",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "staff",
             "manager",
@@ -1803,7 +1820,8 @@
           "startLabel": "Preview Course 1",
           "startUrl": "https://www.coursera.org/learn/foundations-data",
           "url": "https://www.coursera.org/professional-certificates/google-data-analytics",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Full Certificate Program"
         },
         {
           "title": "Python for Everybody (PY4E)",
@@ -1811,7 +1829,7 @@
           "deliveryBadge": "Direct University",
           "kind": "Free University Open Course",
           "level": "Practical Python (Zero-Start)",
-          "cost": "Free at py4e.com (optional ~$49/mo Coursera cert)",
+          "cost": "Free at py4e.com (optional ~$59/mo Coursera cert)",
           "costTier": "free",
           "roles": [
             "staff",
@@ -1876,7 +1894,7 @@
           "kind": "University Specialization",
           "level": "Foundational to Intermediate ML",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "builder"
           ],
@@ -1933,7 +1951,7 @@
           "kind": "University Specialization",
           "level": "Cloud & ML Engineering",
           "cost": "Coursera Preview Mode unlocks Module 1 free; full course requires Coursera Plus or Financial Aid.",
-          "costTier": "freemium",
+          "costTier": "preview-paywall",
           "roles": [
             "builder"
           ],
@@ -1983,7 +2001,8 @@
           "startLabel": "Open Free Skill Builder",
           "startUrl": "https://skillbuilder.aws/",
           "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "View Exam Details"
         },
         {
           "title": "Microsoft Applied Skills (Free Labs) & Azure AI Apps & Agents (AI-103)",
@@ -2002,7 +2021,8 @@
           "startLabel": "Browse Free Applied Skills",
           "startUrl": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills",
           "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "View AI-103 Exam Details"
         },
         {
           "title": "PMI-CPMAI (Certified Professional in Managing AI)",
@@ -2047,7 +2067,8 @@
           "startLabel": "Open 7-Step Roadmap",
           "startUrl": "https://governmentaiplaybook.org/#roadmap",
           "url": "https://governmentaiplaybook.org/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Full Playbook & 16 Templates"
         },
         {
           "name": "GovAI Coalition & San José AI Governance Handbook",
@@ -2063,7 +2084,8 @@
           "startLabel": "Read San José Handbook",
           "startUrl": "https://digitalgovernmenthub.org/library/san-jose-ai-governance-handbook/",
           "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/govai-coalition",
-          "verified": true
+          "verified": true,
+          "hubLabel": "GovAI Coalition Templates"
         },
         {
           "name": "NASCIO State CIO & 2026 Agentic AI Resource Center",
@@ -2078,7 +2100,8 @@
           "startLabel": "Read 2026 Agentic AI Report",
           "startUrl": "https://www.nascio.org/wp-content/uploads/2026/03/NASCIO_Agentic-AI-Report_2026_.a11y.pdf",
           "url": "https://www.nascio.org/resources/resource-center/artificial-intelligence/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "NASCIO AI Resource Center"
         },
         {
           "name": "NACo AI County Compass & Local Use-Case Library",
@@ -2093,7 +2116,8 @@
           "startLabel": "Browse Local Use Cases",
           "startUrl": "https://www.naco.org/resource/artificial-intelligence-and-genai-motion-county-innovations-and-use-cases",
           "url": "https://www.naco.org/resource/ai-county-compass-comprehensive-toolkit-local-governance-and-implementation-artificial",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Open AI County Compass"
         },
         {
           "name": "City AI Connect",
@@ -2109,7 +2133,8 @@
           "startLabel": "Read 2025 Municipal Report",
           "startUrl": "https://bloombergcities.jhu.edu/news/advancing-mayoral-ambition-and-public-innovation-2025",
           "url": "https://cityaiconnect.jhu.edu/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Visit City AI Connect"
         },
         {
           "name": "Generative AI Policy for Your Jurisdiction (Santi Garcés)",
@@ -2124,7 +2149,8 @@
           "startLabel": "Watch Workshop",
           "startUrl": "https://innovate-us.org/generative-ai-policy-for-your-jurisdiction",
           "url": "https://innovate-us.org/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Browse InnovateUS"
         },
         {
           "name": "AI Center for Government & Data-Smart City Solutions",
@@ -2139,7 +2165,8 @@
           "startLabel": "View Sample AI Use Policy",
           "startUrl": "https://aicenterforgovernment.org/2025/08/28/partnership-for-public-service-ai-use-policy-and-guidelines/",
           "url": "https://datasmart.hks.harvard.edu/ai-ready-civic-infra",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Data-Smart City Solutions"
         },
         {
           "name": "Beeck Center Digital Government Hub & M365 GCC Guide",
@@ -2154,7 +2181,8 @@
           "startLabel": "Open M365 GCC Copilot Docs",
           "startUrl": "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/microsoft-365-copilot",
           "url": "https://digitalgovernmenthub.org/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Digital Government Hub"
         }
       ]
     },
@@ -2176,7 +2204,8 @@
           "startLabel": "Read Governance Note",
           "startUrl": "https://labs.cloudsecurityalliance.org/research/csa-research-note-owasp-agentic-ai-governance-maturity-v2-20/",
           "url": "https://labs.cloudsecurityalliance.org/agentic/agentic-nist-ai-rmf-profile-v1/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "CSA Agentic NIST Profile"
         },
         {
           "name": "Partnership on AI: Six AI Governance Priorities",
@@ -2190,7 +2219,8 @@
           "startLabel": "Read Six Priorities",
           "startUrl": "https://partnershiponai.org/resource/six-ai-governance-priorities/",
           "url": "https://partnershiponai.org/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Partnership on AI Site"
         },
         {
           "name": "Model AI Governance Framework for Agentic AI",
@@ -2205,7 +2235,8 @@
           "startLabel": "Open Framework PDF",
           "startUrl": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf",
           "url": "https://www.imda.gov.sg/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "IMDA Singapore Site"
         },
         {
           "name": "Bruce Schneier on Public-Interest & Trustworthy AI",
@@ -2220,7 +2251,8 @@
           "startLabel": "Read Essay",
           "startUrl": "https://www.schneier.com/blog/archives/2026/11/reclaiming-ai-for-the-public-good.html",
           "url": "https://www.schneier.com/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Schneier on Security Blog"
         }
       ]
     },
@@ -2242,7 +2274,8 @@
           "startLabel": "Read 2026 Report",
           "startUrl": "https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization",
           "url": "https://www.microsoft.com/en-us/worklab/work-trend-index",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Work Trend Index Hub"
         },
         {
           "name": "One Useful Thing (Ethan Mollick)",
@@ -2274,7 +2307,8 @@
           "startLabel": "Read DORA Report",
           "startUrl": "https://dora.dev/dora-report-2025/",
           "url": "https://dora.dev/ai/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "DORA AI Research Hub"
         },
         {
           "name": "Karim R. Lakhani (Harvard Business School AI Institute)",
@@ -2289,7 +2323,8 @@
           "startLabel": "Watch HBS Talk",
           "startUrl": "https://www.youtube.com/watch?v=Umopg_AxR_Y",
           "url": "https://aiinstitute.hbs.edu/our-team/karim-r-lakhani/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "HBS AI Institute Profile"
         },
         {
           "name": "Marty Cagan (SVPG) & Teresa Torres (Product Talk)",
@@ -2304,7 +2339,8 @@
           "startLabel": "Read AI Opportunity Trees",
           "startUrl": "https://www.producttalk.org/ai-opportunity-solution-trees/",
           "url": "https://www.svpg.com/ai-and-the-future-of-the-product-role/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Read Marty Cagan (SVPG)"
         },
         {
           "name": "Gergely Orosz (The Pragmatic Engineer)",
@@ -2319,7 +2355,8 @@
           "startLabel": "Watch Practitioner Talk",
           "startUrl": "https://www.youtube.com/watch?v=kuiXa1YmJME",
           "url": "https://blog.pragmaticengineer.com/author/gergely/",
-          "verified": true
+          "verified": true,
+          "hubLabel": "Read Pragmatic Engineer"
         }
       ]
     }
@@ -2377,7 +2414,8 @@
       "startLabel": "Watch Episodes",
       "startUrl": "https://www.youtube.com/@howiaipodcast/videos",
       "url": "https://www.chatprd.ai/how-i-ai",
-      "verified": true
+      "verified": true,
+      "hubLabel": "Show Notes & Episodes"
     },
     {
       "name": "Anthropic Research & Engineering Blog",
@@ -2452,17 +2490,19 @@
       "startLabel": "Open Claude Code Course",
       "startUrl": "https://academy.claude.com/courses/claude-code-in-action",
       "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
-      "verified": true
+      "verified": true,
+      "hubLabel": "Open MCP Course"
     },
     {
       "name": "OpenAI: A Practical Guide to Building Agents & OpenAI Cookbook",
       "affiliation": "OpenAI",
       "costTier": "free",
-      "summary": "Plain-Language official manual on when not to build an agent, single-agent vs. manager-worker orchestration, and guardrails, paired with OpenAI's open-source Cookbook of eval and agent notebooks.",
+      "summary": "Plain-language official manual on when not to build an agent, single-agent vs. manager-worker orchestration, and guardrails, paired with OpenAI's open-source Cookbook of eval and agent notebooks.",
       "startLabel": "Read Agents PDF Guide",
       "startUrl": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
       "url": "https://cookbook.openai.com/",
-      "verified": true
+      "verified": true,
+      "hubLabel": "OpenAI Cookbook"
     },
     {
       "name": "Google Cloud: Agent Development Kit (ADK) & GEAR Paths",
@@ -2472,7 +2512,8 @@
       "startLabel": "Open ADK Docs",
       "startUrl": "https://google.github.io/adk-docs/",
       "url": "https://www.skills.google/catalog?keywords=GEAR",
-      "verified": true
+      "verified": true,
+      "hubLabel": "Google Skills GEAR Paths"
     },
     {
       "name": "Stanford CS229 & CS224N Open Courseware",
@@ -2482,7 +2523,8 @@
       "startLabel": "Open CS229 Materials",
       "startUrl": "https://cs229.stanford.edu/",
       "url": "https://web.stanford.edu/class/cs224n/",
-      "verified": true
+      "verified": true,
+      "hubLabel": "Open CS224N"
     },
     {
       "name": "Model Context Protocol (MCP) & Agentic AI Foundation",
@@ -2522,7 +2564,8 @@
       "startLabel": "Read Harness Engineering",
       "startUrl": "https://martinfowler.com/articles/harness-engineering.html",
       "url": "https://www.anthropic.com/research/code-execution-with-mcp",
-      "verified": true
+      "verified": true,
+      "hubLabel": "Read Anthropic MCP Essay"
     },
     {
       "name": "AI Engineering Companion Repo (Chip Huyen)",

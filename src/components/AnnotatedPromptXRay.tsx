@@ -553,19 +553,96 @@ export function AnnotatedPromptXRay({
 
   return (
     <div ref={containerRef} className="mt-6 space-y-4">
-      {/* Main Interactive Annotated Orchestrator Prompt */}
-      <div className="rounded-2xl border border-[var(--accent-terracotta)]/35 bg-[var(--bg-canvas)] p-4 sm:p-5">
+      {/* Primary Action Card: Full Reusable Checklist (Matches Step 2 CTA verbatim) */}
+      {matchingSkill && (
+        <div className="rounded-2xl border border-[var(--accent-terracotta)]/35 bg-[var(--bg-canvas)] p-4 sm:p-5">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                <Wrench className="h-3.5 w-3.5" />
+                <span>
+                  Step 2 Prompt: Full Reusable Checklist ({matchingSkill.plainTitle})
+                </span>
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <strong className="font-semibold text-[var(--ink-primary)]">
+                  Why a Skill goes beyond a short prompt:
+                </strong>{" "}
+                {annotatedPrompt.whySkillGoesFurther}
+              </p>
+            </div>
+            {onOpenTranslator && (
+              <button
+                type="button"
+                onClick={() => onOpenTranslator("Skill")}
+                className="text-[11px] font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
+              >
+                What is a Skill?
+              </button>
+            )}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-[var(--border-subtle)] pt-4">
+            <button
+              type="button"
+              onClick={handleCopySkill}
+              className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
+                copiedMode === "skill"
+                  ? "bg-[var(--safety-green-ink)] text-white"
+                  : "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
+              }`}
+            >
+              {copiedMode === "skill" ? (
+                <>
+                  <Check className="h-3.5 w-3.5" />
+                  <span>Copied! Paste into your AI chat and press Send</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>Copy {matchingSkill.plainTitle} Prompt</span>
+                </>
+              )}
+            </button>
+
+            <a
+              href={matchingSkill.downloadUrl}
+              download={`${matchingSkill.slug}-SKILL.md`}
+              title="Download reusable checklist instructions (.md)"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+            >
+              <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+              <span>Checklist (.md)</span>
+            </a>
+
+            <a
+              href={matchingSkill.zipUrl}
+              download={`${matchingSkill.slug}.zip`}
+              title="Download ready-to-upload ZIP bundle for Claude or Copilot Cowork"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+            >
+              <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+              <span>ZIP Bundle</span>
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Secondary Optional Card: Interactive Prompt X-Ray (Short Starter Version) */}
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Interactive Prompt X-Ray</span>
+              <span>
+                Peek inside: Why a good prompt works (optional short version)
+              </span>
             </p>
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                 allExplored
                   ? "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
-                  : "bg-[var(--bg-surface)] text-[var(--ink-muted)] border border-[var(--border-subtle)]"
+                  : "bg-[var(--bg-canvas)] text-[var(--ink-muted)] border border-[var(--border-subtle)]"
               }`}
             >
               {allExplored && <Check className="h-3 w-3" />}
@@ -580,7 +657,7 @@ export function AnnotatedPromptXRay({
               type="button"
               data-xray-trigger="true"
               onClick={() => openHighlight(activeIdx === null ? 0 : activeIdx)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)]/40 bg-[var(--bg-surface)] px-3 py-1 text-[11px] font-semibold text-[var(--accent-teal-dark)] shadow-2xs transition-colors hover:bg-[var(--bg-sage-tint)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)]/40 bg-[var(--bg-canvas)] px-3 py-1 text-[11px] font-semibold text-[var(--accent-teal-dark)] shadow-2xs transition-colors hover:bg-[var(--bg-sage-tint)]"
             >
               <Lightbulb className="h-3 w-3" />
               <span>
@@ -597,7 +674,7 @@ export function AnnotatedPromptXRay({
         </p>
 
         {/* Annotated Prompt Manuscript Card */}
-        <div className="mt-3.5 rounded-xl border border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-terracotta)] bg-[var(--bg-surface)] px-4 py-4 shadow-2xs sm:px-5 sm:py-5">
+        <div className="mt-3.5 rounded-xl border border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-teal)] bg-[var(--bg-canvas)] px-4 py-4 shadow-2xs sm:px-5 sm:py-5">
           <p className="whitespace-pre-wrap text-[14.5px] leading-[2.05] text-[var(--ink-primary)] sm:text-[15px]">
             {segments.map((seg, i) => {
               if (seg.type === "text" || !seg.highlight) {
@@ -692,26 +769,32 @@ export function AnnotatedPromptXRay({
           })}
         </div>
 
-        {/* Primary Action: Copy Starter Prompt */}
+        {/* Secondary Action: Copy Short Starter Prompt */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
           <button
             type="button"
             onClick={handleCopyStarter}
-            className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
               copiedMode === "starter"
                 ? "bg-[var(--safety-green-ink)] text-white"
-                : "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
+                : matchingSkill
+                  ? "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+                  : "bg-[var(--accent-terracotta)] text-white hover:bg-[var(--accent-terracotta-dark)]"
             }`}
           >
             {copiedMode === "starter" ? (
               <>
                 <Check className="h-3.5 w-3.5" />
-                <span>Copied starter prompt! Paste and make it yours</span>
+                <span>Copied short starter prompt!</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" />
-                <span>Copy this starter prompt (tweak to fit your desk)</span>
+                <Copy
+                  className={`h-3.5 w-3.5 ${
+                    matchingSkill ? "text-[var(--accent-terracotta)]" : ""
+                  }`}
+                />
+                <span>Copy short starter prompt instead (optional)</span>
               </>
             )}
           </button>
@@ -721,79 +804,6 @@ export function AnnotatedPromptXRay({
           </span>
         </div>
       </div>
-
-      {/* Secondary Bridge: Why a SKILL.md Goes Further (Methodologies + Tool Rules) */}
-      {matchingSkill && (
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                <Wrench className="h-3.5 w-3.5" />
-                <span>
-                  Want the full saved checklist? ({matchingSkill.plainTitle})
-                </span>
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                <strong className="font-semibold text-[var(--ink-primary)]">
-                  Why a Skill goes beyond a prompt:
-                </strong>{" "}
-                {annotatedPrompt.whySkillGoesFurther}
-              </p>
-            </div>
-            {onOpenTranslator && (
-              <button
-                type="button"
-                onClick={() => onOpenTranslator("Skill")}
-                className="text-[11px] font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
-              >
-                What is a Skill?
-              </button>
-            )}
-          </div>
-
-          <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={handleCopySkill}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                copiedMode === "skill"
-                  ? "bg-[var(--safety-green-ink)] text-white"
-                  : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
-              }`}
-            >
-              {copiedMode === "skill" ? (
-                <>
-                  <Check className="h-3.5 w-3.5" />
-                  <span>Copied full checklist!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
-                  <span>Copy {matchingSkill.plainTitle} Prompt</span>
-                </>
-              )}
-            </button>
-
-            <a
-              href={matchingSkill.downloadUrl}
-              download={`${matchingSkill.slug}-SKILL.md`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-            >
-              <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-              <span>Download SKILL.md</span>
-            </a>
-
-            <a
-              href={matchingSkill.zipUrl}
-              download={`${matchingSkill.slug}.zip`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-            >
-              <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-              <span>Download .zip (Claude)</span>
-            </a>
-          </div>
-        </div>
-      )}
 
       {/* DESKTOP (>= 768px): Floating Contextual Popover Anchored Right at Clicked Phrase (1-Click Switching!) */}
       {activeHighlight && activeIdx !== null && layout?.mode === "anchored" && (

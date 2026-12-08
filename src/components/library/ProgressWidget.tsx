@@ -73,7 +73,7 @@ export function ProgressWidget({
         />
       </div>
       <p className="mt-2 text-xs text-[var(--ink-muted)]">
-        {doneInPath} of {totalInPath} lessons done
+        {doneInPath} of {totalInPath} screens done
       </p>
 
       <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[var(--border-subtle)] pt-2.5 text-xs">

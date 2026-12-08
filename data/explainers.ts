@@ -150,7 +150,7 @@ export const CHAT_VS_CODING_PROJECT = {
       },
     },
     {
-      text: "Microsoft's Copilot Cowork includes a built-in App skill that creates lightweight apps from a plain description without coding, and accepts custom SKILL.md files in the same format as our Starter Skills.",
+      text: "Microsoft's Copilot Cowork includes a built-in App skill that creates lightweight apps from a plain description without coding, and accepts custom SKILL.md files in the same format as our Reusable Checklists.",
       source: {
         label: "Microsoft: Use Copilot Cowork",
         url: "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork",
@@ -179,7 +179,7 @@ export const CHAT_VS_CODING_PROJECT = {
   meaning: [
     "You do not need to become a programmer. Writing code is becoming something the assistant handles in the background while helping with your project.",
     "The habits you practiced earlier in the course and in Work Recipes carry right over: a clear Project Folder, a plan you approve before anything is built, Saved Checklists, review checkpoints, and safe Green data.",
-    "The safety habits in the upcoming screens (starting with Save Points and folders on Screen 4.4) matter even more here, because the assistant is editing real files instead of only replying in chat.",
+    "The safety habits in the upcoming screens (starting with Save Points and folders on Screen 4 (Git & Save Gear) in Build a Starter App) matter even more here, because the assistant is editing real files instead of only replying in chat.",
   ],
   caveat:
     "A fair caution: this is still settling. Separate developer tools remain, not everyone welcomed the merged apps, and names and menus will keep changing. The habits above will outlast them.",

@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Help a non-specialist read a report the way a careful analyst would, and come away knowing what it proves, what it only suggests, and what it leaves out.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Data & Accuracy Rules
 1. **This document only.** Use only the document the user provides. Do not add outside facts.
 2. **Point to the place.** Every statement needs the section or page number it came from.

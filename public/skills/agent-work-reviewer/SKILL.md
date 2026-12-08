@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Help the user check an agent's work the way a good manager checks a colleague's: read what matters, sample the rest, and fix causes instead of symptoms.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Operating Rules
 1. **You are a second reviewer, not the judge.** Point to what to check. The user decides whether the work is good enough.
 2. **Check against sources.** A claim is confirmed only when it is found in the source file or page.

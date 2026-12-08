@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn a monthly operational ticket export into an honest trend diagnosis that separates real sustained workload growth from normal seasonal spikes and export errors (missing months or duplicate rows).
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Data & Trend Rules
 1. **Audit Completeness & Duplicates First:** Count how many months appear per category (`=COUNTIF(...)`). Flag any missing month as `[Missing Month: Confirm with Owner]` instead of treating it as `0`, and remove exact duplicate export rows before summing.
 2. **Distinguish Seasonal Spikes from Sustained Growth:** Compare early-year vs. late-year averages (for example, Q1 vs. Q4) AND check median vs. mean so a single busy month does not masquerade as a permanent upward trend.

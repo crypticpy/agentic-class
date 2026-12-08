@@ -1,7 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Lightbulb, LifeBuoy, ListChecks, Target } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  FileText,
+  Lightbulb,
+  LifeBuoy,
+  ListChecks,
+  Target,
+} from "lucide-react";
 import type {
   LessonGuide as LessonGuideData,
   PlatformId,
@@ -28,7 +38,7 @@ interface LessonGuideProps {
   example?: WorkedExample;
   platform: PlatformId | null;
   onSelectPlatform: (platform: PlatformId) => void;
-  /** When true (single-lesson screen mode), show worked examples open by default. */
+  /** When true, show worked examples expanded by default (collapsed by default to keep screens scannable). */
   defaultOpenExample?: boolean;
 }
 
@@ -198,17 +208,35 @@ export function LessonGuide({
                   )}
 
                   {step.show === "example" && example && (
-                    <div className="mt-2">
+                    <div className="mt-2.5 overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]">
                       <button
                         type="button"
                         aria-expanded={exampleOpen}
                         onClick={() => setExampleOpen((open) => !open)}
-                        className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                        className="flex w-full items-center justify-between gap-3 bg-[var(--bg-warm-tint)]/65 px-4 py-2.5 text-left text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-warm-tint)]"
                       >
-                        {exampleOpen ? "Hide the example" : "Compare with our example"}
+                        <span className="flex items-center gap-2">
+                          <FileText
+                            className="h-3.5 w-3.5 shrink-0 text-[var(--accent-terracotta)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            {/^Worked Example\b/i.test(example.title)
+                              ? example.title
+                              : `Worked Example: ${example.title}`}
+                          </span>
+                        </span>
+                        <span className="inline-flex shrink-0 items-center gap-1 text-[var(--accent-teal-dark)]">
+                          <span>{exampleOpen ? "Hide" : "Show"}</span>
+                          {exampleOpen ? (
+                            <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                          )}
+                        </span>
                       </button>
                       {exampleOpen && (
-                        <div className="mt-2">
+                        <div className="border-t border-[var(--border-subtle)] p-3.5">
                           <ExamplePanel example={example} />
                         </div>
                       )}

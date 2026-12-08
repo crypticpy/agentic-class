@@ -2,6 +2,7 @@
 
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   Check,
   ChevronDown,
@@ -14,27 +15,38 @@ import {
 import { EditorialFigure } from "./EditorialDiagrams";
 import { ResourceRowMedia } from "./video";
 import { PLAYBOOK_STAGES } from "@data/portal-content";
-import type { ResourceItem } from "@/lib/types";
+import type { ResourceItem, SkillAsset } from "@/lib/types";
+
+const PLAYBOOK_SKILL_FALLBACK_TITLES: Record<string, string> = {
+  "project-scaffolder": "Project Folder & Brief Scaffolder",
+  "source-connector-auditor": "Source & Connector Auditor",
+  "ai-council-validator": "4-Role AI Council Review",
+  "plan-before-build": "Plan-Before-Build Gate",
+  "skill-packager": "Reusable Checklist Packager",
+};
 
 interface PlaybookSectionProps {
   resources: ResourceItem[];
+  skills?: SkillAsset[];
   completedStages: number[];
   watchedResourceIds: string[];
   onToggleStage: (stageNumber: number) => void;
   onToggleWatched: (resourceId: string) => void;
   onOpenTranslator: (term?: string) => void;
-  onJumpToSkill: (slug: string) => void;
+  onJumpToSkill?: (slug: string) => void;
+  onCompletePlaybook?: () => void;
   embeddedInCourse?: boolean;
 }
 
 export function PlaybookSection({
   resources,
+  skills = [],
   completedStages,
   watchedResourceIds,
   onToggleStage,
   onToggleWatched,
   onOpenTranslator,
-  onJumpToSkill,
+  onCompletePlaybook,
   embeddedInCourse = false,
 }: PlaybookSectionProps) {
   const [activeStage, setActiveStage] = useState<number>(0);
@@ -242,7 +254,13 @@ export function PlaybookSection({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => onToggleStage(stage.stage)}
+                onClick={() => {
+                  const willMarkDone = !isStageDone;
+                  onToggleStage(stage.stage);
+                  if (embeddedInCourse && stage.stage === 6 && willMarkDone) {
+                    onCompletePlaybook?.();
+                  }
+                }}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                   isStageDone
                     ? "bg-[var(--safety-green-ink)] text-white"
@@ -254,14 +272,25 @@ export function PlaybookSection({
               </button>
 
               {stage.relatedSkillSlug && (
-                <button
-                  type="button"
-                  onClick={() => onJumpToSkill(stage.relatedSkillSlug!)}
+                <Link
+                  href={`/skills?skill=${encodeURIComponent(stage.relatedSkillSlug)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-terracotta)] hover:text-[var(--accent-terracotta-dark)]"
                 >
                   <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
-                  <span>Use skill: {stage.relatedSkillSlug}</span>
-                </button>
+                  <span>
+                    Open checklist:{" "}
+                    {skills.find((s) => s.slug === stage.relatedSkillSlug)
+                      ?.plainTitle ??
+                      PLAYBOOK_SKILL_FALLBACK_TITLES[stage.relatedSkillSlug] ??
+                      stage.relatedSkillSlug}
+                  </span>
+                  <ExternalLink
+                    className="h-3 w-3 text-[var(--ink-muted)]"
+                    aria-hidden="true"
+                  />
+                </Link>
               )}
             </div>
           </div>
@@ -423,7 +452,7 @@ export function PlaybookSection({
                 );
                 setShowDeepDive(false);
               }}
-              className="rounded-full bg-[var(--accent-terracotta)] px-4 py-2 font-semibold text-white hover:bg-[var(--accent-terracotta-dark)] disabled:opacity-35"
+              className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)] disabled:opacity-35"
             >
               Next stage →
             </button>

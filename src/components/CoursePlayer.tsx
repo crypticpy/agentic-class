@@ -68,6 +68,8 @@ interface CoursePlayerProps {
   practiceFiles: PracticeFile[];
   examples: WorkedExample[];
   activeScreenId: string;
+  initialHostingChoice?: "replit" | "lovable";
+  onHostingChoiceChange?: (choice: "replit" | "lovable") => void;
   courseResetKey?: number;
   selectedTierId: AccessTierId;
   platform: PlatformId | null;
@@ -106,6 +108,8 @@ export function CoursePlayer({
   practiceFiles,
   examples,
   activeScreenId,
+  initialHostingChoice,
+  onHostingChoiceChange,
   selectedTierId,
   platform,
   completedLessonIds,
@@ -134,8 +138,19 @@ export function CoursePlayer({
   onJumpToRecipe,
 }: CoursePlayerProps) {
   const [hostingChoice, setHostingChoice] = useState<"replit" | "lovable">(
-    "replit"
+    initialHostingChoice ?? "replit"
   );
+
+  useEffect(() => {
+    if (initialHostingChoice) {
+      setHostingChoice(initialHostingChoice);
+    }
+  }, [initialHostingChoice]);
+
+  function selectHostingChoice(choice: "replit" | "lovable") {
+    setHostingChoice(choice);
+    onHostingChoiceChange?.(choice);
+  }
   const didMountRef = useRef(false);
   const isAppBuilder = mode === "app-builder";
   const screenPool = isAppBuilder ? APP_BUILDER_SCREENS : ALL_COURSE_SCREENS;
@@ -241,6 +256,10 @@ export function CoursePlayer({
 
   useEffect(() => {
     if (activeScreen.kind !== "app-hosting-choice") return;
+    if (initialHostingChoice) {
+      setHostingChoice(initialHostingChoice);
+      return;
+    }
     const replitDone = Boolean(
       activeScreen.lessonId && completedLessonIds.includes(activeScreen.lessonId)
     );
@@ -252,7 +271,7 @@ export function CoursePlayer({
       setHostingChoice("lovable");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeScreen.id]);
+  }, [activeScreen.id, initialHostingChoice]);
 
   const capstoneRecipe = activePath.capstone
     ? recipes.find((r) => r.id === activePath.capstone?.recipeId)
@@ -399,7 +418,7 @@ export function CoursePlayer({
               )}
               {isAppBuilder && (
                 <p className="text-xs font-semibold text-[var(--ink-secondary)]">
-                  {totalDoneScreens} of {totalScreens} screens marked done
+                  {totalDoneScreens} of {totalScreens} screens done
                 </p>
               )}
             </div>
@@ -472,7 +491,7 @@ export function CoursePlayer({
               role="tablist"
               onKeyDown={onTabListKeyDown}
               aria-label={`Screens in ${activePart.title}`}
-              className="flex flex-wrap gap-1.5"
+              className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
             >
               {activePart.screens.map((screen) => {
                 const active = screen.id === activeScreen.id;
@@ -485,7 +504,7 @@ export function CoursePlayer({
                     aria-selected={active}
                     tabIndex={active ? 0 : -1}
                     onClick={() => onSelectScreen(screen)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
                       active
                         ? "border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white shadow-xs"
                         : done
@@ -580,12 +599,18 @@ export function CoursePlayer({
         {activeScreen.kind === "playbook-only" && (
           <PlaybookSection
             resources={resources}
+            skills={skills}
             completedStages={completedStages}
             watchedResourceIds={watchedResourceIds}
             onToggleStage={onToggleStage}
             onToggleWatched={onToggleWatched}
             onOpenTranslator={onOpenTranslator}
             onJumpToSkill={onJumpToSkill}
+            onCompletePlaybook={() => {
+              if (!completedAppSteps.includes("course-playbook-overview")) {
+                onToggleAppStep("course-playbook-overview");
+              }
+            }}
             embeddedInCourse
           />
         )}
@@ -618,7 +643,10 @@ export function CoursePlayer({
         )}
 
         {activeScreen.kind === "app-starter-lab" && (
-          <StarterAppLabScreen coachSkill={coachSkill} />
+          <StarterAppLabScreen
+            coachSkill={coachSkill}
+            samplePlanExample={exampleMap.get("mini-app-spec")}
+          />
         )}
 
         {activeScreen.kind === "app-hosting-choice" && (
@@ -635,15 +663,32 @@ export function CoursePlayer({
                   </h2>
                   <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
                     If you only want to prototype inside Gemini Canvas, Claude
-                    Artifacts, or ChatGPT for now, you can skip straight to{" "}
-                    <strong>9. Save Points &amp; Undo</strong>. Otherwise, pick
-                    whichever hosted browser builder you want to try below.
+                    Artifacts, or ChatGPT (single-file HTML preview) for now,
+                    skip straight to <strong>9. Save Points &amp; Undo</strong>{" "}
+                    (we will mark this optional screen skipped so you can still
+                    reach 14 of 14). Otherwise, pick whichever hosted browser
+                    builder you want to try below.
+                  </p>
+                  <p className="mt-2 rounded-xl border border-[#ead4a6] bg-[var(--safety-yellow-bg)] px-3 py-2 text-xs leading-relaxed text-[var(--safety-yellow-ink)]">
+                    <strong>Free-tier &amp; visibility heads-up:</strong> Replit
+                    Starter (free) projects are public by default and live{" "}
+                    <strong>Publish</strong> requires paid Core/credits. Lovable
+                    Free projects are also public by default (private/invite-only
+                    requires a paid plan). Stick to made-up Green data only.
                   </p>
                 </div>
                 {nextScreen && (
                   <button
                     type="button"
-                    onClick={() => onSelectScreen(nextScreen)}
+                    onClick={() => {
+                      if (!activeScreenDone && activeScreen.lessonId) {
+                        onToggleLesson(
+                          activeScreen.lessonId,
+                          lessonMap.get(activeScreen.lessonId)?.resourceId
+                        );
+                      }
+                      onSelectScreen(nextScreen);
+                    }}
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                   >
                     <span>Skip optional hosting →</span>
@@ -662,7 +707,7 @@ export function CoursePlayer({
                   role="tab"
                   aria-selected={hostingChoice === "replit"}
                   tabIndex={hostingChoice === "replit" ? 0 : -1}
-                  onClick={() => setHostingChoice("replit")}
+                  onClick={() => selectHostingChoice("replit")}
                   className={`rounded-full px-4 py-2 transition-colors ${
                     hostingChoice === "replit"
                       ? "bg-[var(--accent-teal)] text-white"
@@ -676,7 +721,7 @@ export function CoursePlayer({
                   role="tab"
                   aria-selected={hostingChoice === "lovable"}
                   tabIndex={hostingChoice === "lovable" ? 0 : -1}
-                  onClick={() => setHostingChoice("lovable")}
+                  onClick={() => selectHostingChoice("lovable")}
                   className={`rounded-full px-4 py-2 transition-colors ${
                     hostingChoice === "lovable"
                       ? "bg-[var(--accent-teal)] text-white"
@@ -760,29 +805,44 @@ export function CoursePlayer({
             {!isAppBuilder && (
               <EditorialFigure
                 src="/images/four-stage-journey.webp"
-                alt="Warm editorial roadmap showing all four stages of the learning journey: Stage 1 Learn AI Basics Safely (Core Course), Stage 2 Put AI to Work and Build a Starter App, Stage 3 Folder-Based AI Tools, and Stage 4 Lead and Govern AI."
+                alt="Warm editorial roadmap showing all four stages of the learning journey: Stage 1 Learn AI Basics Safely (Core Course), Stage 2 Advanced Workflows and Build a Starter App, Stage 3 Folder-Based AI Tools, and Stage 4 Lead and Govern AI."
                 className="mt-5 bg-[var(--bg-surface)] shadow-xs"
                 caption="Your 4-stage roadmap from everyday chat habits to multi-step workflows, folder-based agents, and team governance."
               />
             )}
             <div className="mt-4 flex flex-wrap gap-2.5">
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
-              >
-                <Hammer className="h-3.5 w-3.5" />
-                <span>Try a Work Recipe</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
               {isAppBuilder ? (
-                <Link
-                  href="/build-bigger-projects"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
-                >
-                  <FolderCog className="h-3.5 w-3.5" />
-                  <span>Explore Folder-Based AI Tools</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                <>
+                  <Link
+                    href="/build-bigger-projects"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
+                  >
+                    <FolderCog className="h-3.5 w-3.5" />
+                    <span>Explore Folder-Based AI Tools</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    href="/projects"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <Hammer className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                    <span>Try a Work Recipe</span>
+                  </Link>
+                  <Link
+                    href="/skills"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+                    <span>Browse {skills.length} Reusable Checklists</span>
+                  </Link>
+                  <Link
+                    href="/videos?domain=app-building"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] transition-colors hover:border-[var(--accent-teal)]"
+                  >
+                    <PlayCircle className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                    <span>Watch App Building Videos →</span>
+                  </Link>
+                </>
               ) : (
                 <>
                   <Link
@@ -792,6 +852,13 @@ export function CoursePlayer({
                     <BriefcaseBusiness className="h-3.5 w-3.5" />
                     <span>Continue to Advanced Workflows</span>
                     <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    href="/projects"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  >
+                    <Hammer className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                    <span>Try a Work Recipe</span>
                   </Link>
                   <Link
                     href="/build-an-app"
@@ -809,28 +876,6 @@ export function CoursePlayer({
                   </Link>
                 </>
               )}
-              <Link
-                href="/skills"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-              >
-                <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
-                <span>Browse {skills.length} Reusable Checklists</span>
-              </Link>
-              <Link
-                href={
-                  isAppBuilder
-                    ? "/videos?domain=app-building"
-                    : "/videos?domain=office-productivity"
-                }
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] transition-colors hover:border-[var(--accent-teal)]"
-              >
-                <PlayCircle className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                <span>
-                  {isAppBuilder
-                    ? "Watch App Building & Vibe Coding Videos →"
-                    : "Watch Office & Everyday AI Videos →"}
-                </span>
-              </Link>
               <button
                 type="button"
                 onClick={onPrintSummary}
@@ -906,19 +951,21 @@ export function CoursePlayer({
           </div>
         </div>
 
-        <div className="mt-8 flex justify-end">
-          <ProgressWidget
-            percent={overallPct}
-            doneInPath={totalDoneScreens}
-            totalInPath={totalScreens}
-            hasAnyProgress={hasAnyProgress}
-            onCopySummary={onCopySummary}
-            onPrintSummary={onPrintSummary}
-            onExport={onExportProgress}
-            onImport={onImportProgress}
-            onReset={onResetProgress}
-          />
-        </div>
+        {nextScreen && (
+          <div className="mt-8 flex justify-end">
+            <ProgressWidget
+              percent={overallPct}
+              doneInPath={totalDoneScreens}
+              totalInPath={totalScreens}
+              hasAnyProgress={hasAnyProgress}
+              onCopySummary={onCopySummary}
+              onPrintSummary={onPrintSummary}
+              onExport={onExportProgress}
+              onImport={onImportProgress}
+              onReset={onResetProgress}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

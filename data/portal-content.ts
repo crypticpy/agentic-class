@@ -128,8 +128,8 @@ export const ACCESS_TIERS: AccessTier[] = [
     examples: "Free ChatGPT, Claude, Gemini, or unlicensed Microsoft 365 Copilot Chat at work",
     plainEnglish: "A free chat account where you paste context and copy answers out. Every part of this course works here.",
     whatWorksHere: [
-      "Every lesson in Parts 1 to 4 works using 1-click Copy as Prompt and clean exported files.",
-      "Starter Skills automatically highlight Copy as Prompt first. Some exercises upload a practice file; if your tool blocks uploads, paste the file's text instead.",
+      "Every lesson in Parts 1 to 3 (and Build a Starter App) works using 1-click Copy as Prompt and clean exported files.",
+      "Reusable Checklists automatically highlight Copy as Prompt first. Some exercises upload a practice file; if your tool blocks uploads, paste the file's text instead.",
       "Stick to Green (public or made-up) sample data whenever using a personal free account."
     ],
     recommendedStart: "You are in the right place. Check the Data Safety cards below, then click Next to start Screen 1.2 (Chat vs. Workflow vs. Agent).",
@@ -147,7 +147,7 @@ export const ACCESS_TIERS: AccessTier[] = [
     plainEnglish: "Your everyday paid plan with Projects/Workspaces, higher upload limits, and Office or Docs helpers, built on the same core habits.",
     whatWorksHere: [
       "Use Projects, Workspaces, or Gemini Notebook to keep policies and drafts grounded in one folder.",
-      "Starter Skills highlight Copy as Prompt first, with 1-click SKILL.md downloads ready whenever your tool supports uploads.",
+      "Reusable Checklists highlight Copy as Prompt first, with 1-click SKILL.md downloads ready whenever your tool supports uploads.",
       "Work-provided Microsoft 365 Copilot covers internal Yellow work documents inside your organization's security boundary."
     ],
     recommendedStart: "A paid plan gives you handy workspaces, and it works best on top of the Part 1 habits. Check Data Safety below, then click Next.",
@@ -164,7 +164,7 @@ export const ACCESS_TIERS: AccessTier[] = [
     examples: "Claude Max, ChatGPT Pro, Google AI Ultra, or Enterprise Team seats with Cowork & reusable Skills",
     plainEnglish: "High-capacity subscriptions with reusable SKILL.md uploads, Cowork modes, and bigger context windows for multi-step projects.",
     whatWorksHere: [
-      "Starter Skills automatically highlight Download SKILL.md first so you can install checklists once and reuse them.",
+      "Reusable Checklists automatically highlight Download SKILL.md first so you can install checklists once and reuse them.",
       "Work Recipes default to the Cowork / Agent view alongside the Quick Base Chat option.",
       "Always pair higher-power modes with Manual / Checkpoint approval and our Parts 1 to 3 folder habits."
     ],
@@ -182,11 +182,11 @@ export const ACCESS_TIERS: AccessTier[] = [
     examples: "Claude Code, Copilot Cowork / Studio, OpenAI Codex, Cursor, Replit, or Lovable",
     plainEnglish: "You are already experimenting with coding agents or browser app builders. This course gives you the structure, safety checks, and IT habits to use them well.",
     whatWorksHere: [
-      "Starter Skills highlight Download SKILL.md first so you can drop checklists straight into your workspace.",
+      "Reusable Checklists highlight Download SKILL.md first so you can drop checklists straight into your workspace.",
       "Parts 1 to 3 build the exact Project Brief, Plan-Before-Build, and AI Council habits that keep coding tools on track.",
-      "Part 4 covers Version Control (Git, GitHub, Azure DevOps), centralized IT realities, and starter app previews."
+      "Build -> Build a Starter App (/build-an-app) covers Version Control (Git, GitHub, Azure DevOps), centralized IT realities, and starter app previews."
     ],
-    recommendedStart: "Review Data Safety below and move through Parts 1 to 4 in order, or jump straight to Part 4 anytime using the Part bar at the top.",
+    recommendedStart: "Review Data Safety below and move through Parts 1 to 3 in order, or open Build -> Build a Starter App (/build-an-app) anytime from the top menu.",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "cowork",
@@ -422,8 +422,8 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   },
   {
     term: "Orchestrator",
-    plainEnglish: "Project Manager (Level 3)",
-    example: "A lead agent that splits a larger assignment into clear subtasks for specialist helpers and checks the handoffs."
+    plainEnglish: "Project Manager (Level 4)",
+    example: "On the 5 Levels of AI Delegation, a primary lead agent that plans a larger assignment, delegates subtasks to specialist sub-agents like a small team, and checks the handoffs before bringing results back to you."
   },
   {
     term: "Sub-agent",
@@ -442,8 +442,8 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   },
   {
     term: "Agent Fleet",
-    plainEnglish: "Several Teams at Once (Level 5: Director)",
-    example: "Running several agent teams at once on separate multi-step projects, with finished drafts landing in one inbox for your review."
+    plainEnglish: "Several Teams at Once (Level 5: Fleet)",
+    example: "On the 5 Levels of AI Delegation, running multiple orchestrators across parallel lanes of specialist teams at once, with finished drafts and decision requests landing in one Morning Desk for your review."
   },
   {
     term: "Multi-Model Workflow",
@@ -709,5 +709,105 @@ export const BUZZWORDS: BuzzwordEntry[] = [
     term: "A2A (Agent-to-Agent)",
     plainEnglish: "Open Standard for Agent Handoffs",
     example: "An open standard that lets separate specialized AI assistants hand tasks and status updates directly to one another."
+  },
+  {
+    term: "Vibe Coding",
+    plainEnglish: "Building Apps by Describing What You Want in Plain English",
+    example: "Prompting an AI tool to write and adjust an app's code through conversation instead of typing code by hand. It works best for small prototypes when you still plan first, test by hand, and use safe Green sample data."
+  },
+  {
+    term: "n8n",
+    plainEnglish: "Visual Workflow Builder (Connects Apps Step by Step)",
+    example: "A drag-and-drop automation tool that links forms, spreadsheets, email, and AI steps in a fixed order without writing full software from scratch. Ask IT before connecting it to work accounts."
+  },
+  {
+    term: "DuckDB",
+    plainEnglish: "Fast Local Spreadsheet & Data Engine",
+    example: "A lightweight data tool that lets AI or analysts query and summarize large CSV files right on one computer without setting up a heavy database server."
+  },
+  {
+    term: "CSV",
+    plainEnglish: "Plain-Text Spreadsheet File (Comma-Separated Values)",
+    example: "A simple table file where each row is a line of text and commas separate the columns. Because it strips away hidden Excel formatting and macros, CSV is the cleanest format for uploading safe sample data to AI."
+  },
+  {
+    term: "JSON",
+    plainEnglish: "Structured Label-and-Value Text File",
+    example: "A clean plain-text format that stores settings, lists, or backup files (like your saved progress backup) using curly braces and labeled pairs so both humans and apps can read it reliably."
+  },
+  {
+    term: "YAML",
+    plainEnglish: "Indented Settings Header (Used in SKILL.md Files)",
+    example: "A human-friendly plain-text format using simple label: value lines. Every Reusable Checklist starts with a short YAML header between --- lines telling AI the checklist's name and when to use it."
+  },
+  {
+    term: "Markdown",
+    plainEnglish: "Simple Formatted Plain Text (.md)",
+    example: "Everyday plain text that uses tiny symbols like # for headings, **bold** for emphasis, and - for bullet lists. Because any computer or AI tool can read it cleanly, our Project Briefs and SKILL.md checklists use Markdown."
+  },
+  {
+    term: "API Key / Secret",
+    plainEnglish: "Private App Password (Red-Zone Data)",
+    example: "A long private code that lets one software tool sign in to another service and charge your account. Treat it like a bank PIN: never paste an API key into chat prompts, screenshots, or shared code."
+  },
+  {
+    term: "Environment Variable (.env)",
+    plainEnglish: "Hidden Settings File Kept Outside Shared Code",
+    example: "A private local settings file (often named .env) where an app stores passwords, API keys, or organization links separately from the code you save to GitHub."
+  },
+  {
+    term: "Browser Local Storage (localStorage)",
+    plainEnglish: "Private Notebook Inside This One Browser",
+    example: "A built-in browser pocket that saves small items (like your course checkmarks or a solo prototype's entries) only on your current device and browser, with no server or login needed."
+  },
+  {
+    term: "Browser Console (DevTools)",
+    plainEnglish: "Under-the-Hood Error Log in Chrome, Edge, or Safari",
+    example: "A built-in inspection panel (opened with F12 or right-click -> Inspect) that shows plain error messages when a browser app button stops working so you can paste the error back to AI to fix."
+  },
+  {
+    term: "Repository (Repo)",
+    plainEnglish: "Tracked Project Folder With Full Undo History",
+    example: "A project folder managed by Git (on your computer or hosted on GitHub or Azure DevOps) that holds all the project's files plus a dated log of every saved change."
+  },
+  {
+    term: "Deployment / Hosting",
+    plainEnglish: "Publishing a Working App to a Live Web Link",
+    example: "Moving a finished starter app from your own laptop or sandbox onto a web server (such as Vercel, GitHub Pages, or an internal IT server) so teammates can open it through a normal URL."
+  },
+  {
+    term: "RAG (Retrieval-Augmented Generation)",
+    plainEnglish: "Look Up Your Files First, Then Answer",
+    example: "The behind-the-scenes technique that searches your uploaded policies or knowledge base for matching passages before the AI writes its reply, reducing made-up facts and enabling clickable citations."
+  },
+  {
+    term: "LLM (Large Language Model)",
+    plainEnglish: "The Core Text-Prediction Engine Inside an AI Tool",
+    example: "The underlying AI model (such as Claude, GPT, or Gemini) trained to read instructions and draft text, tables, or code. On its own it is just a brain; apps wrap tools, files, and memory around it."
+  },
+  {
+    term: "Terminal / Command Line",
+    plainEnglish: "Text Box for Typing Direct Computer Commands",
+    example: "A plain text window (Terminal on Mac, PowerShell on Windows) where you or a coding agent run short commands inside a project folder, such as starting a local app preview or saving a Git snapshot."
+  },
+  {
+    term: "Cowork",
+    plainEnglish: "Hands-On Multi-Step Workspace Mode",
+    example: "An assistant mode (such as Claude Cowork or Copilot Cowork) that can read a folder of files, plan several steps, and draft finished documents or spreadsheets while pausing at your checkpoints."
+  },
+  {
+    term: "Power Automate",
+    plainEnglish: "Microsoft's Built-In Office Workflow Connector",
+    example: "Microsoft 365's automation tool for linking Outlook, Teams, SharePoint, Excel, and Forms in fixed repeatable steps inside your organization's existing security boundary."
+  },
+  {
+    term: "Supabase",
+    plainEnglish: "Hosted Shared Database & Login Service for Apps",
+    example: "A popular cloud database platform used when a starter app outgrows one-browser storage and needs shared team records, user logins, and Row-Level Security (always check with IT first)."
+  },
+  {
+    term: "Vercel",
+    plainEnglish: "One-Click Web Host Connected to GitHub",
+    example: "A web hosting platform that watches a GitHub repository and automatically publishes an updated live website link whenever you save approved changes."
   }
 ];

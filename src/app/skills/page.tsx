@@ -6,7 +6,7 @@ import { SkillsPageClient } from "@/components/SkillsPageClient";
 export const metadata: Metadata = {
   title: "Reusable Checklists | Getting Started with AI at Work",
   description:
-    "41 copy-paste prompts and downloadable reusable checklists for everyday office workshops, multi-step workflows, and starter apps.",
+    "52 copy-paste prompts and downloadable reusable checklists for everyday office workshops, multi-step workflows, and starter apps.",
 };
 
 export default function SkillsPage() {

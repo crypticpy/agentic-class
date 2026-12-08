@@ -99,7 +99,7 @@ export function AccessSelfCheck({
             These are <strong>not skill levels or tracks to skip</strong>.
             Everyone starts right here and moves through Parts 1, 2, and 3 in
             order, with an optional Starter App lab waiting when you finish.
-            Picking your setup simply tunes whether Starter Skills highlight{" "}
+            Picking your setup simply tunes whether Reusable Checklists highlight{" "}
             <strong>Copy as Prompt</strong> or{" "}
             <strong>Download SKILL.md</strong> first.
           </p>
@@ -272,8 +272,8 @@ export function AccessSelfCheck({
               it&apos;s a normal usage limit, not an outage
             </span>
             . The message shows when it will be available again. Keep your
-            Project Brief saved locally (and use the Mark Complete button on
-            each lesson screen) so you can pick right back up.{" "}
+            Project Brief saved locally (and use the Mark this screen done button at the
+            bottom of each screen) so you can pick right back up.{" "}
             <a
               href="https://support.microsoft.com/en-us/microsoft-365-copilot/standard-versus-priority-access-to-features-in-microsoft-365-copilot-chat"
               target="_blank"

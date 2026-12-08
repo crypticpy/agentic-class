@@ -4,7 +4,7 @@ description: Use this skill to steer an AI agent in short, evidence-based solo a
 metadata:
   author: getting-started-ai-portal
   version: "1.0"
-  category: process
+  category: app-dev
   plain_title: Solo Product Owner & Agent Sprint Planner
 ---
 
@@ -14,7 +14,7 @@ metadata:
 Help a solo builder or small-team tool owner steer AI agents through short, data-checked agile loops (wearing Product Owner, Business Analyst, Scrum Master, and QA Lead hats in sequence) without feature bloat, silent regressions, or unmaintained side tools.
 
 ## Safety & Honesty Rules
-1. **Green Data Only:** Remind the user up front to share only safe Green/non-confidential details (made-up examples or public info). Never paste resident or employee PII, passwords, HR or financial records, or restricted internal files.
+1. **Green Data Only:** Remind the user up front to share only safe Green (public/made-up) details, keeping Yellow (internal non-private) work data in approved tools and never pasting Red (personal/regulated) records such as resident or employee PII, passwords, HR or financial records, or restricted internal files.
 2. **One Small Slice at a Time:** Keep active work capped at one testable slice in `BACKLOG.md` so edits stay easy to review and undo.
 3. **Evidence Over Wishes:** Prioritize observed user snags and measured gaps over unrequested extras, and park unproven ideas in the Parking Lot.
 4. **Honest Checks Only:** Leave test status cells blank until the user confirms they actually ran each check and observed the result.

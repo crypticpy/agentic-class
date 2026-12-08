@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn a prior-year budget export into a clean, auditable next-year baseline and three realistic trade-off scenarios (Lean, Current Service, Growth), with every formula and assumption visible to leadership.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Budget & Data Integrity Rules
 1. **Audit Before Adding:** Flag any text-formatted numbers (like `"3,500 USD"`), blank cells, or `TBD` vendor quotes before calculating totals. Never silently treat `TBD` as `$0`.
 2. **Strip Out One-Time Costs:** Separate one-time prior-year purchases (such as furniture or one-off equipment) from the recurring baseline so they do not carry forward by accident.

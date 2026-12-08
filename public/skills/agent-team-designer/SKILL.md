@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Design a small team of AI helpers that can do the same kind of work week after week, with the user as its manager.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Operating Rules
 1. **Small on purpose.** Recommend three or four roles. Add a role only when the user can name work it would own.
 2. **One owner per job.** No two roles own the same output.

@@ -338,8 +338,19 @@ const practiceJson = JSON.parse(
 const practiceIds = new Set();
 for (const file of practiceJson.files) {
   practiceIds.add(file.id);
-  if (!fs.existsSync(path.join(root, "public", file.file))) {
+  const fullPath = path.join(root, "public", file.file);
+  if (!fs.existsSync(fullPath)) {
     errors.push(`Practice file ${file.id} is missing: public${file.file}`);
+  } else if (fs.statSync(fullPath).size === 0) {
+    errors.push(`Practice file ${file.id} is empty (0 bytes): public${file.file}`);
+  }
+}
+const practiceDir = path.join(root, "public", "practice");
+for (const entry of fs.readdirSync(practiceDir, { withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+  const fullPath = path.join(practiceDir, entry.name);
+  if (fs.statSync(fullPath).size === 0) {
+    errors.push(`Practice directory file is empty (0 bytes): public/practice/${entry.name}`);
   }
 }
 const exampleExists = (id) =>
@@ -622,11 +633,16 @@ for (const unit of workJson.units) {
         continue;
       }
       const courseScreen = link.href.match(/^\/learn\?part=\d&screen=([a-z0-9-]+)$/);
+      const appBuilderScreen = link.href.match(/^\/build-an-app\?screen=([a-z0-9-]+)$/);
       const recipeLink = link.href.match(/^\/projects\?recipe=([a-z0-9-]+)$/);
       const leadModuleLink = link.href.match(/^\/field-guide\?module=([a-z0-9-]+)$/);
       if (courseScreen) {
         if (!courseOutlineSrc.includes(`id: "${courseScreen[1]}"`)) {
           errors.push(`${where}: "builds on" link points to missing course screen ${courseScreen[1]}`);
+        }
+      } else if (appBuilderScreen) {
+        if (!courseOutlineSrc.includes(`id: "${appBuilderScreen[1]}"`)) {
+          errors.push(`${where}: "builds on" link points to missing Build a Starter App screen ${appBuilderScreen[1]}`);
         }
       } else if (recipeLink) {
         if (!recipeIds.has(recipeLink[1])) {

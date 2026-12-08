@@ -130,12 +130,21 @@ export function HomeHub({ data }: HomeHubProps) {
           ? { href: BRIDGE_ROUTE, label: "Resume Folder Tools" }
           : { href: WORK_ROUTE, label: "Open Advanced Workflows" };
 
-  const builderSecondaryLink =
+  const builderSecondaryLinks =
     builderResume.href === APP_BUILDER_ROUTE
-      ? { href: BRIDGE_ROUTE, label: "Folder-Based AI Tools →" }
+      ? [
+          { href: WORK_ROUTE, label: "Advanced Workflows →" },
+          { href: BRIDGE_ROUTE, label: "Folder Tools →" },
+        ]
       : builderResume.href === BRIDGE_ROUTE
-        ? { href: APP_BUILDER_ROUTE, label: "Build a Starter App →" }
-        : { href: APP_BUILDER_ROUTE, label: "Starter Apps & Folder Tools →" };
+        ? [
+            { href: WORK_ROUTE, label: "Advanced Workflows →" },
+            { href: APP_BUILDER_ROUTE, label: "Starter Apps →" },
+          ]
+        : [
+            { href: APP_BUILDER_ROUTE, label: "Starter Apps →" },
+            { href: BRIDGE_ROUTE, label: "Folder Tools →" },
+          ];
 
   const progressSummary = useMemo(
     () =>
@@ -290,7 +299,7 @@ export function HomeHub({ data }: HomeHubProps) {
                         href="/learn?part=2"
                         className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
                       >
-                        Jump to Part 2 or 3 →
+                        Jump to Part 2: Office Work →
                       </Link>
                     </div>
                   </article>
@@ -365,12 +374,15 @@ export function HomeHub({ data }: HomeHubProps) {
                         <span>{builderResume.label}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
-                      <Link
-                        href={builderSecondaryLink.href}
-                        className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
-                      >
-                        {builderSecondaryLink.label}
-                      </Link>
+                      {builderSecondaryLinks.map((link) => (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
+                        >
+                          {link.label}
+                        </Link>
+                      ))}
                     </div>
                   </article>
 

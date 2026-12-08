@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn messy kickoff brainstorm notes into a clean, 1-page Project Charter and single-owner RACI table so everyone knows the goal, what is out of scope for version 1, and exactly who owns each milestone.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Charter & Accountability Rules
 1. **One Accountable (`A`) Owner Per Row:** In a RACI table (**R**esponsible = does the work, **A**ccountable = single final owner, **C**onsulted = gives input, **I**nformed = kept updated), every single task must have **exactly one named `A`**. Never accept `"Everyone"` or `"Team"` as an owner; flag it as `[Assign Single Owner]`.
 2. **Verify Target Dates on a Real Calendar:** Check whether any target launch date and weekday match a real calendar, and flag mismatches before locking the charter.

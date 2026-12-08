@@ -107,11 +107,11 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     label: "Inside the AI Chat Tool You Already Use",
     plainTag: "Easiest First Prototype · No Installs Needed",
     tools:
-      "Gemini Canvas (builds right in the main panel), Claude Artifacts, ChatGPT writing blocks, or Microsoft Copilot Studio if IT provides it",
+      "Gemini Canvas (builds right in the main panel), Claude Artifacts, ChatGPT (single-file HTML preview), or Microsoft Copilot Studio if IT provides it",
     bestWhen:
       "You are building your first small prototype and want to focus on the idea, screens, and user flow without learning a developer platform first.",
     pros: [
-      "No new builder accounts or software installs. Gemini Canvas builds a clickable app right inside its main panel, Claude Artifacts previews it beside the chat, and ChatGPT writing blocks do the same.",
+      "No new builder accounts or software installs. Gemini Canvas builds a clickable app right inside its main panel, Claude Artifacts previews it beside the chat, and ChatGPT builds a single-file HTML prototype you can save as a .html file and double-click to preview in your browser.",
       "Fastest way to turn a plain-language plan into something clickable you can test and show your supervisor.",
       "Great starting point before deciding whether you even want to explore multi-file coding tools later.",
     ],
@@ -133,7 +133,7 @@ export const ENVIRONMENT_OPTIONS: EnvironmentOption[] = [
     pros: [
       "Gives you a complete online workspace with files, preview, checkpoints, and a practice publish link with nothing to install.",
       "Runs in an isolated browser sandbox, making it a practical place to practice multi-file apps without touching your laptop settings.",
-      "Dedicated Replit and Lovable setup guides on Screen 4.7 walk you through setting up either tool.",
+      "Dedicated Replit and Lovable setup guides on Screen 8 walk you through setting up either tool.",
     ],
     tradeoffs: [
       "Can feel overwhelming if you jump here before trying a simple prototype in Gemini, Claude, or ChatGPT first.",
@@ -414,8 +414,8 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
     },
     timeEstimate: "35-50 min with an AI coach",
     replaces: "Scattered Teams chat suggestions and forgotten email reply-alls.",
-    practiceFileUrl: "/practice/lunch-and-learn-event-details.txt",
-    practiceFileLabel: "Download practice notes (.txt)",
+    practiceFileUrl: "/practice/lunch-and-learn-ideas.csv",
+    practiceFileLabel: "Download practice ideas (.csv)",
     storageRecommendation:
       "Great as a practice board saved in one browser. For real use, move to Microsoft Lists or Forms + Power Automate, or a secured database IT supports.",
     files: [

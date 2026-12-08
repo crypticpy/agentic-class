@@ -625,7 +625,7 @@ const STRUCTURED_DIAGRAMS: Record<string, ComponentType> = {
 export const VISUAL_TEXT_SUMMARIES: Record<string, string[]> = {
   "/images/four-stage-journey.webp": [
     "Stage 1 (Learn AI Basics Safely): Build core habits in any chat or notebook tool using Project Folders, grounded citations, verified numbers, and reusable checklists.",
-    "Stage 2 (Put AI to Work & Build a Starter App): Apply multi-step workflows, critic passes, and scoped 3-screen prototypes to real recurring office work.",
+    "Stage 2 (Advanced Workflows & Build a Starter App): Apply multi-step workflows, critic passes, and scoped 3-screen prototypes to real recurring office work.",
     "Stage 3 (Folder-Based AI Tools): Work directly inside local project folders with coding and cowork agents, using Save Points and clean file boundaries.",
     "Stage 4 (Lead & Govern AI): Guide team rollouts with low-risk quick wins, right-sized seat budgets, clear governance lanes, and ongoing upkeep.",
   ],
@@ -707,10 +707,17 @@ export function EditorialFigure({
   if (DiagramComponent) {
     return (
       <figure
+        aria-label={caption ? alt : undefined}
         className={`overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-xs ${className}`.trim()}
       >
         <DiagramComponent />
-        <figcaption className="sr-only">{alt}</figcaption>
+        {caption ? (
+          <figcaption className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs text-[var(--ink-muted)]">
+            {caption}
+          </figcaption>
+        ) : (
+          <figcaption className="sr-only">{alt}</figcaption>
+        )}
       </figure>
     );
   }

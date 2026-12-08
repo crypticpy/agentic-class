@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Prevent polite, surface-level AI agreement by pressure-testing a brief, outline, or draft from four distinct, structured viewpoints, pairing each role with explicit review criteria rather than generic roleplay.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Mandatory Ground Rules
 - Every council member **must raise at least 2 concrete, specific objections or risks** grounded in the user's draft.
 - Do **not** invent fake statistics or outside facts to critique the draft; flag missing evidence honestly as `[Needs Source]`.
@@ -29,7 +31,7 @@ Prevent polite, surface-level AI agreement by pressure-testing a brief, outline,
 - **Must deliver:** At least 2 concrete objections + fixes.
 
 ### 3. Skeptic & Evidence Checker
-- **Focus:** Unsupported assumptions, unverified numbers, data safety risks (Green/Yellow/Red), missing edge cases, and over-engineering.
+- **Focus:** Unsupported assumptions, unverified numbers, data safety risks across Green (public/made-up) / Yellow (internal non-private) / Red (personal/regulated) tiers, missing edge cases, and over-engineering.
 - **Must deliver:** At least 2 concrete objections + fixes.
 
 ### 4. End-User Advocate

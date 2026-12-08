@@ -1,6 +1,16 @@
 "use client";
 
-import { Check, Download, FileSpreadsheet, FileText, RefreshCw, X } from "lucide-react";
+import { useState } from "react";
+import {
+  Check,
+  Copy,
+  Download,
+  Eye,
+  FileSpreadsheet,
+  FileText,
+  RefreshCw,
+  X,
+} from "lucide-react";
 import { TOOL_RENAMES } from "@data/portal-content";
 import type {
   PracticeFile,
@@ -10,6 +20,7 @@ import type {
 } from "@/lib/types";
 import { SimpleMarkdown } from "./SimpleMarkdown";
 import { assetUrl } from "@/lib/assetUrl";
+import { copyText } from "@/lib/clipboard";
 
 /** Returns the renamed tools mentioned anywhere in the given pieces of copy. */
 export function findRenames(...texts: (string | undefined)[]) {
@@ -55,7 +66,7 @@ export function RenameLabels({
   );
 }
 
-/** Download links for the fictional practice files an exercise can use. */
+/** Download links (plus on-demand text preview/copy for CSV & Text) for fictional practice files. */
 export function PracticeFileLinks({
   files,
   className = "",
@@ -65,17 +76,69 @@ export function PracticeFileLinks({
   className?: string;
   label?: string;
 }) {
+  const [openFileId, setOpenFileId] = useState<string | null>(null);
+  const [contentById, setContentById] = useState<Record<string, string>>({});
+  const [loadingId, setLoadingId] = useState<string | null>(null);
+  const [errorById, setErrorById] = useState<Record<string, string>>({});
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
   if (files.length === 0) return null;
+
+  async function handleTogglePreview(file: PracticeFile) {
+    if (openFileId === file.id) {
+      setOpenFileId(null);
+      return;
+    }
+    setOpenFileId(file.id);
+    if (contentById[file.id] !== undefined) return;
+    setLoadingId(file.id);
+    setErrorById((prev) => {
+      const next = { ...prev };
+      delete next[file.id];
+      return next;
+    });
+    try {
+      const res = await fetch(assetUrl(file.file));
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      setContentById((prev) => ({ ...prev, [file.id]: text }));
+    } catch {
+      setErrorById((prev) => ({
+        ...prev,
+        [file.id]:
+          "Could not load inline preview. Use the Download button instead.",
+      }));
+    } finally {
+      setLoadingId((prev) => (prev === file.id ? null : prev));
+    }
+  }
+
+  async function handleCopySample(fileId: string) {
+    const text = contentById[fileId];
+    if (!text) return;
+    const ok = await copyText(text);
+    if (ok) {
+      setCopiedId(fileId);
+      setTimeout(() => {
+        setCopiedId((prev) => (prev === fileId ? null : prev));
+      }, 2200);
+    }
+  }
+
+  const activeFile = openFileId
+    ? files.find((f) => f.id === openFileId)
+    : undefined;
+
   return (
     <div className={`text-xs ${className}`}>
-      <p className="font-semibold text-[var(--ink-secondary)]">
-        {label}
-      </p>
+      <p className="font-semibold text-[var(--ink-secondary)]">{label}</p>
       <ul className="mt-1.5 flex flex-wrap gap-2">
         {files.map((file) => {
           const Icon = file.kind === "CSV" ? FileSpreadsheet : FileText;
+          const isPreviewable = /\.(txt|csv)$/i.test(file.file);
+          const isOpen = openFileId === file.id;
           return (
-            <li key={file.id}>
+            <li key={file.id} className="inline-flex flex-wrap items-center gap-1.5">
               <a
                 href={assetUrl(file.file)}
                 download
@@ -89,10 +152,82 @@ export function PracticeFileLinks({
                 </span>
                 <Download className="h-3 w-3 text-[var(--ink-muted)]" />
               </a>
+              {isPreviewable && (
+                <button
+                  type="button"
+                  onClick={() => handleTogglePreview(file)}
+                  aria-expanded={isOpen}
+                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                    isOpen
+                      ? "border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  <Eye className="h-3 w-3" />
+                  <span>{isOpen ? "Hide text" : "Preview / Copy text"}</span>
+                </button>
+              )}
             </li>
           );
         })}
       </ul>
+
+      {activeFile && (
+        <div className="mt-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+            <span className="font-semibold text-[var(--ink-primary)]">
+              {activeFile.label} ({activeFile.kind})
+            </span>
+            <div className="flex items-center gap-2">
+              {contentById[activeFile.id] && (
+                <button
+                  type="button"
+                  onClick={() => handleCopySample(activeFile.id)}
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                    copiedId === activeFile.id
+                      ? "bg-[var(--safety-green-ink)] text-white"
+                      : "bg-[var(--accent-teal)] text-white hover:bg-[var(--accent-teal-dark)]"
+                  }`}
+                >
+                  {copiedId === activeFile.id ? (
+                    <>
+                      <Check className="h-3 w-3" />
+                      <span>Copied sample text!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" />
+                      <span>Copy sample text</span>
+                    </>
+                  )}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setOpenFileId(null)}
+                aria-label="Close file preview"
+                className="rounded-full p-1 text-[var(--ink-muted)] hover:bg-[var(--bg-warm-tint)] hover:text-[var(--ink-primary)]"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {loadingId === activeFile.id ? (
+            <p className="mt-2 text-xs text-[var(--ink-muted)]">
+              Loading sample text...
+            </p>
+          ) : errorById[activeFile.id] ? (
+            <p className="mt-2 text-xs text-[var(--safety-red-ink)]">
+              {errorById[activeFile.id]}
+            </p>
+          ) : (
+            <pre className="mt-2 max-h-56 overflow-auto rounded-lg bg-[var(--bg-canvas)] p-2.5 font-mono text-[11px] leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap">
+              {contentById[activeFile.id]}
+            </pre>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -169,11 +169,11 @@
         "verified": true
       },
       "chatgpt": {
-        "name": "Skills (work plans); custom instructions (personal)",
-        "whereToFind": "Work: Sidebar → Plugins → Skills → Add → Upload. Personal: Settings → Personalization",
+        "name": "Skills (work plans); Projects instructions (personal)",
+        "whereToFind": "Work: Sidebar → Plugins → Skills → Add → Upload. Personal: Sidebar → Projects → + New project → Project instructions",
         "freeTier": "limited",
-        "planNote": "Skills: Business, Enterprise, Healthcare, Edu only; personal gets custom instructions",
-        "caveat": "Personal plans cannot upload SKILL.md or create new GPTs. Paste the checklist into Project instructions instead.",
+        "planNote": "Skills: Business, Enterprise, Healthcare, Edu only; personal accounts use Projects (Free allows 5 files per project)",
+        "caveat": "Avoid pasting task-specific checklists into global Personalization (it affects every chat). Paste the checklist into a Project's instructions instead, or use Custom GPTs on paid plans where available.",
         "sourceUrl": "https://help.openai.com/articles/20001066-skills-in-chatgpt",
         "verified": true
       },
@@ -344,7 +344,7 @@
       },
       "gemini": {
         "name": "Canvas apps; Opal",
-        "whereToFind": "gemini.google.com → Add files → Canvas → describe the app",
+        "whereToFind": "gemini.google.com → Tools (or Add files) under the prompt box → Canvas → describe the app",
         "freeTier": "yes",
         "planNote": "Canvas free for all Gemini users; adding AI to apps needs age 18+",
         "caveat": "Anyone with a public app link can view and edit its data. Opal (Google Labs) handles step-by-step AI apps.",

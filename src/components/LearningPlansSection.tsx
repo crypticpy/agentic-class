@@ -48,7 +48,14 @@ function tierChip(tier: LearningHubCostTier) {
   if (tier === "freemium") {
     return (
       <span className="rounded-full bg-[var(--bg-sage-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-teal-dark)]">
-        Free Preview / Audit
+        Free Course · Paid Cert
+      </span>
+    );
+  }
+  if (tier === "preview-paywall") {
+    return (
+      <span className="rounded-full bg-[var(--safety-yellow-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--safety-yellow-ink)]">
+        Module 1 Free · Paid Full Course
       </span>
     );
   }
@@ -155,7 +162,11 @@ export function LearningPlansSection({
     plans[0];
 
   const visiblePlaylistSteps = activePlaylist
-    ? activePlaylist.steps.filter((s) => !freeOnly || s.costTier !== "paid")
+    ? activePlaylist.steps.filter(
+        (s) =>
+          !freeOnly ||
+          (s.costTier !== "paid" && s.costTier !== "preview-paywall")
+      )
     : [];
   const hiddenPaidSteps = activePlaylist
     ? activePlaylist.steps.length - visiblePlaylistSteps.length
@@ -427,6 +438,12 @@ export function LearningPlansSection({
                       <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
                         {step.why}
                       </p>
+                      {step.costTier === "preview-paywall" && (
+                        <p className="mt-2 rounded-lg bg-[var(--safety-yellow-bg)]/75 px-2.5 py-1.5 text-[11px] leading-snug text-[var(--safety-yellow-ink)]">
+                          Module 1 preview is free on Coursera; full course
+                          requires Coursera Plus (~$59/mo) or Financial Aid.
+                        </p>
+                      )}
                     </div>
                     <div className="mt-3">
                       {step.internal ? (
@@ -435,7 +452,7 @@ export function LearningPlansSection({
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                         >
                           <span>Open in this portal</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>
                       ) : (
                         <a
@@ -445,7 +462,8 @@ export function LearningPlansSection({
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                         >
                           <span>Start resource</span>
-                          <ExternalLink className="h-3 w-3" />
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       )}
                     </div>
@@ -455,7 +473,7 @@ export function LearningPlansSection({
 
               {hiddenPaidSteps > 0 && (
                 <p className="mt-3 text-xs text-[var(--ink-muted)]">
-                  {hiddenPaidSteps} optional paid{" "}
+                  {hiddenPaidSteps} optional paid or Module-1-preview{" "}
                   {hiddenPaidSteps === 1 ? "step" : "steps"} hidden while
                   Free-Only filter is on.
                 </p>
@@ -655,7 +673,11 @@ export function LearningPlansSection({
             <ol className="mt-5 grid gap-4 md:grid-cols-2">
               {activePlan.stages.map((stage) => {
                 const visibleCourses = freeOnly
-                  ? stage.courses.filter((c) => c.costTier !== "paid")
+                  ? stage.courses.filter(
+                      (c) =>
+                        c.costTier !== "paid" &&
+                        c.costTier !== "preview-paywall"
+                    )
                   : stage.courses;
 
                 return (
@@ -678,8 +700,9 @@ export function LearningPlansSection({
 
                       {visibleCourses.length === 0 ? (
                         <p className="mt-3 rounded-lg bg-[var(--bg-warm-tint)]/55 px-3 py-2 text-xs text-[var(--ink-muted)]">
-                          Optional paid credential stage (hidden while Free-Only
-                          filter is on; see the Zero-Budget option below).
+                          Optional paid or Module-1-preview stage (hidden while
+                          Free-Only filter is on; see the $0 / Zero-Budget Path
+                          below).
                         </p>
                       ) : (
                         <ul className="mt-3 space-y-2.5">
@@ -699,9 +722,9 @@ export function LearningPlansSection({
                                   href={course.href}
                                   className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
                                 >
-                                  <GraduationCap className="h-3.5 w-3.5 shrink-0" />
+                                  <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                                   <span>{course.title}</span>
-                                  <ArrowRight className="h-3 w-3 shrink-0" />
+                                  <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
                                 </Link>
                               ) : (
                                 <a
@@ -711,12 +734,20 @@ export function LearningPlansSection({
                                   className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
                                 >
                                   <span>{course.title}</span>
-                                  <ExternalLink className="h-3 w-3 shrink-0" />
+                                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                  <span className="sr-only"> (opens in a new tab)</span>
                                 </a>
                               )}
                               <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
                                 {course.whyHere}
                               </p>
+                              {course.costTier === "preview-paywall" && (
+                                <p className="mt-1.5 rounded-md bg-[var(--safety-yellow-bg)]/75 px-2 py-1 text-[11px] leading-snug text-[var(--safety-yellow-ink)]">
+                                  Module 1 preview is free on Coursera; full
+                                  course requires Coursera Plus (~$59/mo) or
+                                  Financial Aid.
+                                </p>
+                              )}
                             </li>
                           ))}
                         </ul>

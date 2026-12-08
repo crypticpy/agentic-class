@@ -4,7 +4,7 @@ description: Use this skill when turning an operational spreadsheet, email chain
 metadata:
   author: getting-started-ai-portal
   version: "1.1"
-  category: deliverable
+  category: app-dev
   plain_title: Small Internal App Spec
 ---
 
@@ -50,8 +50,8 @@ Include a concise copy-paste build prompt that works in whichever tool the user 
 
 ## Step 3: Mandatory Security & Privacy Checklist
 Always close with these 5 checks:
-- [ ] **No Red Data in External Prototypes:** Never store personal details (names, emails, SSNs, HR records) or passwords in public/external app builders.
+- [ ] **No Red (personal/regulated) Data in External Prototypes:** Use Green (public/made-up) sample rows only, keep Yellow (internal non-private) data inside approved work tools, and never store personal details (names, emails, SSNs, HR records) or passwords in public/external app builders.
 - [ ] **Access Scope Verified:** Confirm exactly who can view, add, edit, or delete rows.
-- [ ] **Test With Sample Data First:** Verify all forms and filters using 5–10 made-up rows before inviting teammates.
+- [ ] **Test With Sample Data First:** Verify all forms and filters using 5 to 10 made-up rows before inviting teammates.
 - [ ] **Backup / Export Path:** Confirm records export without errors to CSV or Excel.
 - [ ] **Owner Assigned:** Name one person responsible for maintaining or retiring the app.

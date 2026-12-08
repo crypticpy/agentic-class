@@ -34,6 +34,7 @@ import {
   type LearningHubTrackId,
 } from "@data/learning-hub";
 import { COURSE_LESSON_TOTAL } from "@data/course-outline";
+import { VIDEO_HUB_TOTAL } from "@data/video-library";
 import type { PortalData } from "@/lib/portalData";
 import { copyText } from "@/lib/clipboard";
 import { assetUrl } from "@/lib/assetUrl";
@@ -106,7 +107,14 @@ function costBadge(tier: LearningHubCostTier) {
   if (tier === "freemium") {
     return (
       <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
-        Free Preview / Audit
+        Free Course · Paid Cert
+      </span>
+    );
+  }
+  if (tier === "preview-paywall") {
+    return (
+      <span className="rounded-full bg-[var(--safety-yellow-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--safety-yellow-ink)]">
+        Module 1 Free · Paid Full Course
       </span>
     );
   }
@@ -190,7 +198,12 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
     if (!free) url.searchParams.delete("free");
     else url.searchParams.set("free", "1");
 
-    window.history.pushState(null, "", url.toString());
+    const isTabSwitch = next.tab !== undefined && next.tab !== activeTab;
+    if (isTabSwitch) {
+      window.history.pushState(null, "", url.toString());
+    } else {
+      window.history.replaceState(null, "", url.toString());
+    }
   }
 
   const checkedLabel = new Date(
@@ -201,7 +214,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
     roles: LearningHubRoleId[],
     tier: LearningHubCostTier
   ) => {
-    if (freeOnly && tier === "paid") return false;
+    if (freeOnly && (tier === "paid" || tier === "preview-paywall")) return false;
     if (selectedRole !== "all" && !roles.includes(selectedRole)) return false;
     return true;
   };
@@ -255,15 +268,14 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
   const visibleCodeResources = useMemo(
     () =>
       LEARNING_HUB.codeLevelResources.filter(
-        (c) => !freeOnly || c.costTier !== "paid"
+        (c) =>
+          !freeOnly ||
+          (c.costTier !== "paid" && c.costTier !== "preview-paywall")
       ),
     [freeOnly]
   );
 
-  const mainDirectoryTracks = useMemo(
-    () => data.tracks.filter((t) => t.id !== "public-sector"),
-    [data.tracks]
-  );
+  const mainDirectoryTracks = data.tracks;
 
   const filteredDirectoryResources = useMemo(() => {
     const q = directoryQuery.trim().toLowerCase();
@@ -292,6 +304,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
       progressState={state}
       hydrated={hydrated}
       totalLessons={COURSE_LESSON_TOTAL}
+      hideProgressBar
     >
       {() => (
         <div>
@@ -319,7 +332,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                 </Link>
               </nav>
               <span className="text-xs text-[var(--ink-muted)]">
-                Structured programs paired with 69 vetted video channels
+                Structured programs paired with {VIDEO_HUB_TOTAL} vetted video channels
               </span>
             </div>
           </div>
@@ -704,7 +717,8 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                                     className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                                   >
                                     <span>{primaryLabel}</span>
-                                    <ExternalLink className="h-3.5 w-3.5" />
+                                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <span className="sr-only"> (opens in a new tab)</span>
                                   </a>
                                   {hasDistinctHub && (
                                     <a
@@ -713,8 +727,9 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                                       rel="noopener noreferrer"
                                       className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                                     >
-                                      <span>Explore Hub</span>
-                                      <ExternalLink className="h-3 w-3" />
+                                      <span>{item.hubLabel ?? "Explore Hub"}</span>
+                                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                      <span className="sr-only"> (opens in a new tab)</span>
                                     </a>
                                   )}
                                 </>
@@ -876,7 +891,8 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                               className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                             >
                               <span>{item.startLabel}</span>
-                              <ExternalLink className="h-3.5 w-3.5" />
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span className="sr-only"> (opens in a new tab)</span>
                             </a>
                             {hasDistinctHub && (
                               <a
@@ -885,8 +901,9 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                               >
-                                <span>Explore Hub</span>
-                                <ExternalLink className="h-3 w-3" />
+                                <span>{item.hubLabel ?? "Explore Hub"}</span>
+                                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                <span className="sr-only"> (opens in a new tab)</span>
                               </a>
                             )}
                           </div>
@@ -937,7 +954,8 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                           className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                         >
                           <span>Publisher page</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       </article>
                     ))}
@@ -991,7 +1009,8 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                               className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                             >
                               <span>{primaryLabel}</span>
-                              <ExternalLink className="h-3.5 w-3.5" />
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span className="sr-only"> (opens in a new tab)</span>
                             </a>
                             {hasDistinctHub && (
                               <a
@@ -1000,8 +1019,9 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                               >
-                                <span>Explore Hub</span>
-                                <ExternalLink className="h-3 w-3" />
+                                <span>{v.hubLabel ?? "Explore Hub"}</span>
+                                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                <span className="sr-only"> (opens in a new tab)</span>
                               </a>
                             )}
                           </div>
@@ -1060,7 +1080,8 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                               className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                             >
                               <span>{c.startLabel}</span>
-                              <ExternalLink className="h-3 w-3" />
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                              <span className="sr-only"> (opens in a new tab)</span>
                             </a>
                             {hasDistinctHub && (
                               <a
@@ -1069,8 +1090,9 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--ink-primary)]"
                               >
-                                <span>Explore Hub</span>
-                                <ExternalLink className="h-3 w-3" />
+                                <span>{c.hubLabel ?? "Explore Hub"}</span>
+                                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                <span className="sr-only"> (opens in a new tab)</span>
                               </a>
                             )}
                           </div>
@@ -1095,7 +1117,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                 <span className="inline-flex items-start gap-2.5 text-[var(--ink-primary)] sm:items-center">
                   <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)] sm:mt-0" />
                   <span>
-                    Looking for the full 69-channel AI YouTube &amp; Open
+                    Looking for the full {VIDEO_HUB_TOTAL}-channel AI YouTube &amp; Open
                     University directory with 30-day watch packs and ratings?
                   </span>
                 </span>
@@ -1194,7 +1216,8 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                         className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                       >
                         <span>Open resource</span>
-                        <ExternalLink className="h-3 w-3" />
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     </article>
                   ))}

@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn multi-rule office policies (purchasing, travel, IT access, facilities) into a clean, clickable 3-question single-file HTML helper (preview live in Claude Artifacts or Gemini Canvas, or save as `form-helper.html` and double-click in Chrome or Edge) after proving every edge case in a Truth Table first.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Logic & Truth-Table Rules
 1. **Build a Complete Truth Table Before Writing Code:** Map every combination of user choices (`Category x Condition / Dollar Tier x Special Rule -> Exact Form, Approver(s), and Turnaround`) in a plain table first.
 2. **Catch Boundary & Edge-Case Gaps:** Explicitly test exact tier cutoff numbers (such as an exact dollar threshold where two rules meet) and combined conditions (such as an add-on form that applies across every tier, or a non-urgent request submitted after business hours). Flag any ambiguous policy boundary as `[Confirm Boundary with Policy Owner]`.

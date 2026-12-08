@@ -439,19 +439,19 @@
       "frameworkTitle": "Four guardrails for accountable, blameless AI quality",
       "frameworkParts": [
         {
-          "name": "1. Three Human Sign-Off Tiers",
+          "name": "Three Human Sign-Off Tiers",
           "text": "Match review effort to risk: Tier 1 internal drafts get an author skim, Tier 2 external flyers and web copy get fact and accessibility checks plus peer sign-off, and Tier 3 high-impact decisions require primary-source verification and a human override log."
         },
         {
-          "name": "2. Primary-Source Fact Verification",
+          "name": "Primary-Source Fact Verification",
           "text": "Never rely on an AI-generated citation, statute number, fee, or policy quote without opening the official source document. Treat every AI draft like notes from a fast junior helper who sometimes guesses."
         },
         {
-          "name": "3. Mandatory WCAG 2.1 AA Gate",
-          "text": "Before publishing any AI-assisted flyer, PDF, infographic, or web helper, run a 3-minute accessibility check for live selectable text, alt text, color contrast (4.5:1 for normal text), heading structure, and tagged PDF reading order."
+          "name": "Mandatory WCAG 2.1 AA Gate",
+          "text": "Before publishing any AI-assisted flyer, PDF, infographic, or web helper, run a 60-second accessibility check for live selectable text, alt text, color contrast (4.5:1 for normal text), heading structure, and tagged PDF reading order."
         },
         {
-          "name": "4. Blameless 4-Step Incident Card",
+          "name": "Blameless 4-Step Incident Card",
           "text": "Follow Contain, Report, Fix and Verify, and Update Checklist. Fast, stigma-free reporting lets IT contain a data spill or public error in minutes rather than discovering it months later."
         }
       ],
@@ -464,7 +464,7 @@
       },
       "doThis": [
         "Assign a named human reviewer for every Tier 2 external document and Tier 3 high-impact decision, and keep an override log for high-stakes reviews.",
-        "Run a 3-minute WCAG 2.1 AA check (selectable text, alt text, contrast, heading tags, and built-in Accessibility Checker) on every public AI-assisted file.",
+        "Run a 60-second WCAG 2.1 AA check (selectable text, alt text, contrast, heading tags, and built-in Accessibility Checker) on every public AI-assisted file.",
         "Post the 4-step blameless Mistake and Data Spill Response Card in your team workspace so staff know exactly who to call in the first 15 minutes.",
         "Verify current ADA Title II compliance dates, public-records rules, and sector-specific review duties with your Legal, Privacy, and ADA teams."
       ],
@@ -541,7 +541,7 @@
       "coachQuestions": [
         "How should my team divide everyday AI work into Tier 1, Tier 2, and Tier 3 sign-off levels without slowing down low-risk drafts?",
         "What does the 4-step blameless Mistake and Data Spill Response Protocol look like in practice during the first 15 minutes?",
-        "Why do AI-generated flyers, graphics, and PDFs often fail WCAG 2.1 Level AA accessibility checks, and what 3-minute check catches those issues?",
+        "Why do AI-generated flyers, graphics, and PDFs often fail WCAG 2.1 Level AA accessibility checks, and what 60-second check catches those issues?",
         "How can I answer an anxious manager or staff member who worries they will be blamed if an AI tool hallucinates a fact?"
       ],
       "askYourself": [
@@ -570,19 +570,19 @@
       "frameworkTitle": "The 3-tier right-sizing framework for AI budgets",
       "frameworkParts": [
         {
-          "name": "1. Tier 1 Baseline ($0 Included Chat)",
+          "name": "Tier 1 Baseline ($0 Included Chat)",
           "text": "Give every employee safe access to your included work chat (such as M365 Copilot Chat) first. Track real demand for 60 days so paid license requests come from proven workflows instead of guesswork."
         },
         {
-          "name": "2. Tier 2 Targeted Seats + 90-Day Reclamation",
+          "name": "Tier 2 Targeted Seats + 90-Day Reclamation",
           "text": "Assign $20 to $30 per month paid seats only to roles with daily high-volume drafting, synthesis, or workspace tasks. Review usage at 90 days and move dormant seats (under 5 active days per month) to waitlisted staff."
         },
         {
-          "name": "3. Tier 3 Hard Caps & Smart Model Routing",
+          "name": "Tier 3 Hard Caps & Smart Model Routing",
           "text": "Treat metered APIs and Copilot Studio credit packs like a utility meter with a shutoff valve: enforce hard monthly spend caps, 50% / 80% / 100% alerts, retry limits, prompt caching, and small-model routing for routine steps."
         },
         {
-          "name": "4. Simple Breakeven & Workflow Outcomes",
+          "name": "Simple Breakeven & Workflow Outcomes",
           "text": "Check license math honestly (at $50/hour loaded staff cost, a $30/month seat breaks even at 36 minutes of real rework saved per month) and pair it with service outcomes like backlog cleared or faster turnaround."
         }
       ],
@@ -701,19 +701,19 @@
       "frameworkTitle": "Four controls for safe AI procurement and embedded vendor tools",
       "frameworkParts": [
         {
-          "name": "1. Embedded-AI Admin Toggle Sweep",
+          "name": "Embedded-AI Admin Toggle Sweep",
           "text": "Audit your top 10 existing SaaS, ERP, CRM, and HR systems within 30 days. Set unreviewed AI modules to Default-Off, turn off auto-enabled preview features, and clean up stale 'All Staff' folder permissions."
         },
         {
-          "name": "2. Compliance Boundary Reality Check",
+          "name": "Compliance Boundary Reality Check",
           "text": "Confirm that the AI module itself sits inside your required security boundary (M365 GCC, FedRAMP, GovRAMP, or state RAMP), and never equate SOC 2 Type II or GovCloud hosting with full authorization or no-training protection."
         },
         {
-          "name": "3. 5-Point Vendor Smell Test",
+          "name": "5-Point Vendor Smell Test",
           "text": "Screen every pitch in 15 minutes on five pass-or-pause checks: written no-training terms, named AI sub-processors, admin kill-switch and pilot scoping, compliance boundary match, and audit-log export plus clean exit purge."
         },
         {
-          "name": "4. 5-Clause AI Contract Addendum",
+          "name": "5-Clause AI Contract Addendum",
           "text": "Hand Legal and Procurement five standard clauses covering data ownership and no-training, 30-to-60-day sub-processor change notice, exportable FOIA/audit logs, admin kill-switch and human overrides, and portable data export plus certified deletion on exit."
         }
       ],

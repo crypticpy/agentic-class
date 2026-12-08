@@ -193,7 +193,7 @@
           "how": "Choose Undo on an earlier message and check the Revert file changes box.",
           "sourceUrl": "https://antigravity.google/docs/review-changes/",
           "verified": false,
-          "caveat": "We could not confirm this on an official App page. In the review pane, \"Discard unstaged changes\" immediately wipes unsaved edits and also deletes new files."
+          "caveat": "Menus vary by version. In the review pane, choosing Undo unsaved file edits immediately wipes unsaved edits and also deletes new files."
         }
       }
     },
@@ -202,21 +202,24 @@
       "tools": {
         "claude-code": {
           "name": ".claude/skills/<skill-name>/SKILL.md",
-          "how": "Inside your project folder. Ask the agent to create the folder and move your downloaded SKILL.md into it.",
+          "how": "Inside your project folder. Ask the agent to create the folder and move and rename your downloaded skill file to SKILL.md inside it.",
           "sourceUrl": "https://code.claude.com/docs/en/skills",
-          "verified": true
+          "verified": true,
+          "caveat": "Folders starting with a dot (.claude/) are hidden by default in Finder and File Explorer. Ask the agent to confirm the exact file path is in place."
         },
         "codex": {
           "name": ".agents/skills/<skill-name>/SKILL.md",
           "how": "Inside your project folder. Call a skill with $ and its name, or type /skills.",
           "sourceUrl": "https://developers.openai.com/codex",
-          "verified": true
+          "verified": true,
+          "caveat": "Folders starting with a dot (.agents/) are hidden by default in Finder and File Explorer. Ask the agent to confirm the exact file path is in place."
         },
         "antigravity": {
           "name": ".agents/skills/<skill-name>/SKILL.md",
           "how": "Inside your project folder. Call a skill with / and its name.",
           "sourceUrl": "https://antigravity.google/docs/skills/",
-          "verified": true
+          "verified": true,
+          "caveat": "Folders starting with a dot (.agents/) are hidden by default in Finder and File Explorer. Ask the agent to confirm the exact file path is in place."
         }
       }
     },

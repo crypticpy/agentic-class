@@ -45,7 +45,7 @@
           "example": {
             "title": "Five past complaint logs",
             "text": [
-              "Before trusting the monthly complaint summary, Riley gathered five past exports of the made-up booking log and counted each by hand, including the January-to-June export with 47 unique complaints and one duplicate row. Riley ran the agent on each file twice.",
+              "At Cedar Hollow (the sample town used across our practice exercises), front-desk lead Riley gathered five past exports of the made-up booking log before trusting the monthly complaint summary and counted each by hand, including the January-to-June export with 47 unique complaints and one duplicate row. Riley ran the agent on each file twice.",
               "Nine runs out of ten matched the hand counts. The tenth reported 48 on the export with the duplicate. Riley added one line to the instructions, \"remove exact duplicate rows before counting, and say how many you removed,\" and ran all five files again. All ten runs matched. Riley saved the five files and the hand counts in a folder named test-set, ready for the next time the tool changed."
             ]
           },
@@ -72,11 +72,11 @@
           ],
           "related": [
             {
-              "label": "Advanced Workflows 4.3: Reviewing Instead of Doing",
+              "label": "Advanced Workflows 4.5: Reviewing Instead of Doing (10-Minute Check)",
               "href": "/put-ai-to-work?screen=review-not-do"
             },
             {
-              "label": "Advanced Workflows 4.4: When It Goes Wrong",
+              "label": "Advanced Workflows 4.6: When the Team Gets It Wrong",
               "href": "/put-ai-to-work?screen=team-wrong"
             },
             {
@@ -94,7 +94,7 @@
           "title": "Cost, Speed, and When Simple Wins",
           "plain": "Right-sizing = Using the smallest thing that works",
           "minutes": 5,
-          "oneLine": "Every step up, from chat to workflow to orchestrator to team to fleet (and beyond to swarms), costs more, takes longer, and can fail in more ways. Take the step only when the simpler thing has failed.",
+          "oneLine": "Every step up, from Level 1 (1-to-1 Chat) to Level 2 (Multi-Step Workflow) to Level 3 (Single Agent) to Level 4 (Orchestrator & Sub-Agents) to Level 5 (Fleet) and beyond to swarms, costs more, takes longer, and can fail in more ways. Take the step only when the simpler thing has failed.",
           "explain": [
             "Treat this guide as a toolbox, where you pick the smallest tool that does the job. Most office work is done best with the smaller tools.",
             "Three things grow as you add agents. Cost: each agent, each helper and each step uses allowance, and a team can use many times what a single chat does. Time: a job that waits on five agents waits on the slowest. Ways to fail: every handoff is a place for a misunderstanding.",
@@ -104,7 +104,7 @@
           "partsTitle": "The order to try things in",
           "parts": [
             {
-              "name": "A better prompt",
+              "name": "A better 1-to-1 prompt (Level 1: 1-to-1 Chat)",
               "text": "Most problems are solved here."
             },
             {
@@ -112,19 +112,19 @@
               "text": "When you do it more than twice."
             },
             {
-              "name": "A chain",
+              "name": "A multi-step workflow (Level 2: Multi-Step Workflow)",
               "text": "When fixed steps repeat."
             },
             {
-              "name": "One agent",
+              "name": "A single agent (Level 3: Single Agent)",
               "text": "When the steps cannot be known in advance."
             },
             {
-              "name": "A small team",
+              "name": "An orchestrator & sub-agents (Level 4: Orchestrator & Sub-Agents)",
               "text": "When one agent's desk is too full, or you need an independent check."
             },
             {
-              "name": "A fleet",
+              "name": "A fleet (Level 5: Fleet)",
               "text": "When several independent jobs recur and you can review them all."
             },
             {
@@ -191,23 +191,23 @@
           "partsTitle": "The five-step solo agile loop",
           "parts": [
             {
-              "name": "1. Spec One Slice",
+              "name": "Spec One Slice",
               "text": "Write a one-page SPEC.md naming the user problem, three pass/fail checks, explicit out-of-scope limits, and Always, Ask-First, and Never boundaries."
             },
             {
-              "name": "2. Build Small",
+              "name": "Build Small",
               "text": "Cap BACKLOG.md at one active item in Now, save a backup copy, approve the agent's plan first, and build only that single slice."
             },
             {
-              "name": "3. Test and Validate",
+              "name": "Test and Validate",
               "text": "Run your three pass/fail checks plus one awkward input (such as a blank field or duplicate row), and re-check one older feature to confirm nothing broke."
             },
             {
-              "name": "4. Release and Log",
+              "name": "Release and Log",
               "text": "Save a dated version and record plain-language bullets under Added, Changed, and Fixed in CHANGELOG.md so you never have to dig through old chats."
             },
             {
-              "name": "5. Measure Next",
+              "name": "Measure Next",
               "text": "Watch real users try one routine task, note every snag or hesitation, and let that evidence pick the next single slice instead of guessing."
             }
           ],
@@ -285,7 +285,7 @@
             },
             {
               "label": "Reusable Checklist: Solo Product Owner & Agent Sprint Planner",
-              "href": "/skills"
+              "href": "/skills?skill=solo-agile-product-loop"
             }
           ],
           "image": {
@@ -450,11 +450,11 @@
           ],
           "related": [
             {
-              "label": "Advanced Workflows 0.2: Workload Audit",
+              "label": "Advanced Workflows 0.2: Your Workload Audit",
               "href": "/put-ai-to-work?screen=workload-audit"
             },
             {
-              "label": "Bigger Projects: Finish & Hand Over",
+              "label": "Folder-Based AI Tools: Finish & Hand Over",
               "href": "/build-bigger-projects?screen=finish-hand-over"
             },
             {
@@ -477,7 +477,7 @@
             "Names, menus and prices in this field change constantly. Several product names on this site changed while it was being written. Chasing every announcement is exhausting and unnecessary.",
             "The ideas underneath move far more slowly. A brief, a plan, a gate, a check, a small team, a human review: these have been the same through several generations of tools. If you understand them, a new product is mostly a new arrangement of familiar parts.",
             "So when something new appears, ask the questions this guide has given you. Is it a chat, a workflow, an agent or a fleet? What can it reach and change? Who checks its work? What does it cost, and what is the simplest thing that would do the same job?",
-            "And use the first page of this guide. Your own AI tool, asked to search and to cite its sources, is the fastest way to find out what a new thing is. Then check one source yourself."
+            "And use \"Use AI as Your Teacher\" in this guide. Your own AI tool, asked to search and to cite its sources, is the fastest way to find out what a new thing is. Then check one source yourself."
           ],
           "partsTitle": "A routine that takes twenty minutes a month",
           "parts": [
@@ -532,7 +532,7 @@
               "href": "/field-guide?topic=ai-as-teacher"
             },
             {
-              "label": "Advanced Workflows: Your Operating Plan",
+              "label": "Advanced Workflows: Your 5-Level Operating Plan",
               "href": "/put-ai-to-work?screen=operating-plan"
             },
             {
@@ -554,7 +554,7 @@
     {
       "id": "ideas",
       "title": "Core AI & Agent Concepts",
-      "summary": "Plain-Language mental models for what agents are, how context and connectors work, and how multi-step workflows are coordinated.",
+      "summary": "Plain-language mental models for what agents are, how context and connectors work, and how multi-step workflows are coordinated.",
       "entries": [
         {
           "id": "what-makes-an-agent",
@@ -627,7 +627,7 @@
               "href": "/learn?part=1&screen=a-1-agents-explained"
             },
             {
-              "label": "Advanced Workflows 2.3: Let the Tool Run the Chain",
+              "label": "Advanced Workflows 3.2: Let a Single Agent Run a Multi-Step Plan",
               "href": "/put-ai-to-work?screen=tool-runs-chain"
             }
           ],
@@ -704,7 +704,7 @@
           ],
           "related": [
             {
-              "label": "Advanced Workflows 4.2: Give the Team a Memory",
+              "label": "Advanced Workflows 4.4: Give Your Team Shared Memory",
               "href": "/put-ai-to-work?screen=team-memory"
             },
             {
@@ -787,7 +787,7 @@
               "href": "/build-bigger-projects?screen=pick-and-setup"
             },
             {
-              "label": "Field Guide: Before Any of This Touches Real Work",
+              "label": "Lead & Govern Module 9: Governing Agentic Platforms and the Pilot-to-Production Gate",
               "href": "/field-guide?module=pilot-to-production-gate"
             }
           ],
@@ -861,7 +861,7 @@
               "href": "/build-bigger-projects?screen=helpers"
             },
             {
-              "label": "Advanced Workflows 4.1: Design Your Team",
+              "label": "Advanced Workflows 4.3: Design a Standing Sub-Agent Team",
               "href": "/put-ai-to-work?screen=design-team"
             }
           ],
@@ -877,9 +877,9 @@
           "minutes": 6,
           "oneLine": "Orchestration is the arrangement that decides which agent does what, in what order, and who checks the result.",
           "explain": [
-            "Once more than one agent is involved, something has to coordinate them. That role is called an orchestrator, which is the skill you practiced at Level 3 of Advanced Workflows. It may be a lead agent whose job is to split up work and gather results, a fixed set of rules, or you.",
+            "Once more than one agent is involved, something has to coordinate them. That role is called an orchestrator, which is the skill you practice at Level 4 (Orchestrator & Sub-Agents) of Advanced Workflows. It may be a lead agent whose job is to split up work and gather results, a fixed set of rules, or you.",
             "There are only a few arrangements, and you have already used most of them. A chain passes work down a line. A split sends separate pieces out at once and gathers them. A router reads a request and sends it to the right specialist. A maker and checker has one agent produce and another review, repeating until the checker is satisfied.",
-            "Fancier diagrams are combinations of those four patterns. As you step up to Level 4 (Manager) and Level 5 (Director), you simply stack clean orchestrators side by side rather than jumping into unpredictable agent swarms. When someone shows you an impressive picture of an agent system, look for which of the four patterns each part uses, and where a person sits in it.",
+            "Fancier diagrams are combinations of those four patterns. As you step up from Level 4 (Orchestrator & Sub-Agents) to Level 5 (Fleet), you simply run clean orchestrators side by side rather than jumping into unpredictable agent swarms. When someone shows you an impressive picture of an agent system, look for which of the four patterns each part uses, and where a person sits in it.",
             "The orchestrator is where things most often go wrong, in the same way a project fails at the handoffs between people and not inside any one person's work. Typical failures: two agents get the same job, a piece falls between two briefs, or a checker approves something it was never shown."
           ],
           "partsTitle": "Four arrangements",
@@ -904,7 +904,7 @@
           "example": {
             "title": "The booking engagement, redrawn",
             "text": [
-              "The Cedar Hollow consulting engagement used three of the four. Scope, diagnose, options and recommend ran as a chain. Inside the diagnosis, three pieces of research went out as a split and came back together. The Engagement Manager and the Critic worked as a maker and checker.",
+              "In Cedar Hollow (the sample town used across our practice exercises), front-desk lead Riley's booking-complaint engagement used three of the four arrangements. Scope, diagnose, options and recommend ran as a chain. Inside the diagnosis, three pieces of research went out as a split and came back together. The Engagement Manager and the Critic worked as a maker and checker.",
               "Riley was the orchestrator. Later, an agent did the coordinating and Riley approved each phase. The arrangement stayed the same, with an agent doing the coordinating in place of Riley."
             ]
           },
@@ -931,11 +931,11 @@
           ],
           "related": [
             {
-              "label": "Advanced Workflows 3.1: How a Consulting Engagement Works",
+              "label": "Advanced Workflows 4.1: How an Orchestrator Directs Specialist Sub-Agents",
               "href": "/put-ai-to-work?screen=engagement-phases"
             },
             {
-              "label": "Advanced Workflows 2.1: From a Task to a Chain",
+              "label": "Advanced Workflows 2.1: From One Task to a Multi-Step Workflow",
               "href": "/put-ai-to-work?screen=task-to-chain"
             },
             {
@@ -943,7 +943,7 @@
               "href": "/learn?part=3&screen=c-4-claude-cowork"
             },
             {
-              "label": "Advanced Workflows 3.5: Hand the Engagement to a Project Manager",
+              "label": "Advanced Workflows 4.2: Delegate a Large Goal to a Primary Orchestrator",
               "href": "/put-ai-to-work?screen=hand-over"
             }
           ],
@@ -959,7 +959,7 @@
           "minutes": 5,
           "oneLine": "A fleet is several orchestrators or agent teams running side by side and on a schedule, with a human Director supervising all of them.",
           "explain": [
-            "A standing team (Level 4: Standing Routines) works on one recurring job together. A fleet (Level 5: Multi-Model Portfolios) means directing several orchestrators and teams across long-horizon work at once: three research assignments, a weekly briefing that runs itself, and an agent updating a project folder. What makes it a fleet is that you are no longer watching any one of them.",
+            "An orchestrator with specialist sub-agents (Level 4: Orchestrator & Sub-Agents) coordinates one recurring job together. A fleet (Level 5: Fleet) means directing several parallel orchestrators and multi-tier teams across long-horizon work at once: three research assignments, a weekly briefing that runs itself, and an agent updating a project folder. What makes it a fleet is that you are no longer watching any one of them.",
             "A practical fleet often uses more than one model or tool. Platforms such as Microsoft Copilot, Antigravity, Replit, and Lovable let you pick different models for different jobs, such as one model for plain-language writing, another for tables or code, and a separate model to review the draft.",
             "You will also hear people talk about agent swarms: large groups of agents messaging one another and self-organizing without tight human checkpoints. Right now, full swarm behavior is too expensive, noisy, and unpredictable for everyday office work. Knowing the word helps you separate practical fleets from hype.",
             "Because the hard part is supervision, a fleet needs what any operations desk needs: one place where everything reports in, a clear split between items that need a decision and items for information, a rule that nothing leaves without human review, and a monthly cleanup of anything that saved nothing."
@@ -1027,7 +1027,7 @@
               "href": "/put-ai-to-work?screen=right-size-fleet"
             },
             {
-              "label": "Advanced Workflows 5.2: Running Work Side by Side",
+              "label": "Advanced Workflows 5.1: Directing a Fleet: Parallel Orchestrators & Multi-Tier Teams",
               "href": "/put-ai-to-work?screen=side-by-side"
             },
             {
@@ -1050,7 +1050,7 @@
             "Until recently you went to the AI: you opened its app and typed. The newer arrangement brings it to where the team already talks. Someone types its name in a channel, asks for something, and it replies in the thread like a colleague. People call these bots. The companies themselves mostly say agent or app.",
             "There are two kinds and they are often combined. One lives in a team chat tool and answers when called. The other runs in the provider's cloud: you hand it a task, close your laptop, and it keeps running.",
             "What makes these different from everything else in this guide is that they are shared. A bot in a channel acts for the organization, not for one person. What it can read and do is set by an administrator. Its replies are seen by everyone in the channel and may be records.",
-            "That is why nearly all of them are sold only on business plans and must be turned on by an administrator. It is also why this is the one page where your part is mostly to understand and to ask. Whether your team gets one is a decision for IT and management, and the questions on the \"Before Any of This Touches Real Work\" page are the ones they will need answered."
+            "That is why nearly all of them are sold only on business plans and must be turned on by an administrator. It is also why this is the one page where your part is mostly to understand and to ask. Whether your team gets one is a decision for IT and management, and the questions in Lead & Govern Module 9: Governing Agentic Platforms and the Pilot-to-Production Gate are the ones they will need answered."
           ],
           "partsTitle": "Four shapes you will see",
           "parts": [
@@ -1144,11 +1144,11 @@
           ],
           "related": [
             {
-              "label": "Before Any of This Touches Real Work",
+              "label": "Lead & Govern Module 9: Governing Agentic Platforms and the Pilot-to-Production Gate",
               "href": "/field-guide?module=pilot-to-production-gate"
             },
             {
-              "label": "Advanced Workflows 5.1: Ready When You Arrive",
+              "label": "Advanced Workflows 5.2: Scheduled Standing Orders (Ready When You Arrive)",
               "href": "/put-ai-to-work?screen=ready-when-you-arrive"
             }
           ],
@@ -1285,7 +1285,7 @@
             "Once people became comfortable with one agent in a workbench, they wanted to run several at once: one fixing a problem, one writing a new page, one checking the first two. Two agents changing the same files at the same moment will overwrite each other.",
             "The answer programmers use is to give each agent its own copy of the project to work in, called a worktree, and to merge the copies afterward. Doing that by hand is tedious. A new kind of app does it for you and shows every agent's progress on one screen.",
             "These apps work like control rooms and have no single model locked inside. They let you run the agents and models you already pay for side by side, matching each model to the job it handles best, while keeping their copies apart and showing you every change to accept or reject. Some also start agents on a timer or from a message in a team chat tool.",
-            "This is Level 5 (Multi-Model Portfolios and Fleets) from Advanced Workflows, built as a product for power builders and programmers. Today these tools assume you know Git, the system programmers use to track versions, and are at ease in a terminal (a text-command window). For now, learn how they work and hold off on installing one."
+            "This is Level 5 (Fleet) from Advanced Workflows, built as a product for power builders and programmers. Today these tools assume you know Git, the system programmers use to track versions, and are at ease in a terminal (a text-command window). For now, learn how they work and hold off on installing one."
           ],
           "partsTitle": "What a control room does",
           "parts": [
@@ -1359,7 +1359,7 @@
           ],
           "related": [
             {
-              "label": "Advanced Workflows 5.2: Running Work Side by Side",
+              "label": "Advanced Workflows 5.1: Directing a Fleet: Parallel Orchestrators & Multi-Tier Teams",
               "href": "/put-ai-to-work?screen=side-by-side"
             },
             {
@@ -1411,7 +1411,7 @@
             "title": "Why a curious colleague might care",
             "text": [
               "A colleague of Riley's in IT ran one of these at home. The assistant kept its memory between sessions, wrote itself new checklists after long jobs, and could be messaged from a phone to start a task on the home computer.",
-              "Riley's question was the one from the Judgment chapter: what can it reach, and who answers for it? At home, on personal files, the answer was simple. At work it was a different conversation, which is why it stayed at home."
+              "Riley's question came straight from Lead & Govern Module 9's 6 pre-flight questions: what can it reach, and who answers for it? At home, on personal files, the answer was simple. At work it was a different conversation, which is why it stayed at home."
             ]
           },
           "reachFor": [
@@ -1465,7 +1465,7 @@
               "href": "/build-bigger-projects?screen=bring-skills"
             },
             {
-              "label": "Field Guide: Before Any of This Touches Real Work",
+              "label": "Lead & Govern Module 9: Governing Agentic Platforms and the Pilot-to-Production Gate",
               "href": "/field-guide?module=pilot-to-production-gate"
             }
           ],

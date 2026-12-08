@@ -56,7 +56,7 @@ Metered AI bills jump 5x to 15x faster than expected for four common reasons:
 3. **Autonomous loops and retries compound silently:** Uncapped coding or workflow agents retrying failures can spike spend 10x to 15x in weeks.
 4. **Enterprise grounding multipliers add up:** For example, in Microsoft Copilot Studio, a classic answer uses **1 credit**, a generative answer uses **2 credits**, and a tenant-graph-grounded message uses **10 credits** (a 5x jump from toggling on SharePoint/Graph grounding).
 
-**Mandatory IT Billing Controls Checklist (Check All 4 Before Go-Live):**
+**Mandatory IT Billing Controls Checklist (Check All 5 Before Go-Live):**
 - [ ] **Hard monthly spending cap set** at the provider or cloud billing level (not just an email warning): `$[___] / month`.
 - [ ] **Automated billing alerts configured** at **50%**, **80%**, and **100%** routed to `[IT Lead]` and `[Finance Lead]`.
 - [ ] **Maximum step and retry cap enforced** on every automated workflow or agent (`[e.g., max 5 steps / 2 retries]`).

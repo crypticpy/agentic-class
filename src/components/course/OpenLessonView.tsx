@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpen,
@@ -49,8 +50,8 @@ interface OpenLessonViewProps {
   platform: PlatformId | null;
   prerequisiteTitle?: string;
   onSelectPlatform: (platform: PlatformId) => void;
-  onToggleLesson: (lessonId: string, resourceId?: string) => void;
-  onJumpToSkill: (slug: string) => void;
+  onToggleLesson?: (lessonId: string, resourceId?: string) => void;
+  onJumpToSkill?: (slug: string) => void;
   onNoteChange: (lessonId: string, note: string) => void;
   onSelfCheckAnswer: (
     lessonId: string,
@@ -77,8 +78,6 @@ export function OpenLessonView({
   platform,
   prerequisiteTitle,
   onSelectPlatform,
-  onToggleLesson,
-  onJumpToSkill,
   onNoteChange,
   onSelfCheckAnswer,
 }: OpenLessonViewProps) {
@@ -92,6 +91,25 @@ export function OpenLessonView({
   const watchFor = lesson.watchFor ?? [];
   const timestamps = lesson.timestamps ?? [];
   const selfCheck = lesson.selfCheck ?? [];
+  const isReadingFirst =
+    !isVideo &&
+    /read|skim|not optional/i.test(
+      `${lesson.guide?.steps[0]?.title ?? ""} ${lesson.guide?.steps[0]?.detail ?? ""}`
+    );
+  const isLongClippedVideo = Boolean(
+    videoId &&
+      timestamps.length > 0 &&
+      resource.duration &&
+      /\d+\s*h/i.test(resource.duration)
+  );
+  const defaultPlayStartSeconds = isLongClippedVideo
+    ? timestampToSeconds(timestamps[0].start)
+    : 0;
+  const videoBadge = isLongClippedVideo
+    ? lesson.id === "d-3-cursor-noncoders"
+      ? "Watch 23:59 to 34:00 (10m clip)"
+      : `Starts at ${timestamps[0].start} (~${lesson.watchMinutes}m clip)`
+    : resource.duration ?? `~${lesson.watchMinutes} min`;
 
   const guideHasInlinePracticeFiles = Boolean(
     lesson.guide?.steps.some((s) => s.show === "practiceFiles")
@@ -144,7 +162,9 @@ export function OpenLessonView({
                 {lesson.watchMinutes > 0
                   ? isVideo
                     ? ` (+ ~${lesson.watchMinutes}m optional video below)`
-                    : ` (+ ~${lesson.watchMinutes}m reading below)`
+                    : isReadingFirst
+                      ? ` (+ ~${lesson.watchMinutes}m required reading)`
+                      : ` (+ ~${lesson.watchMinutes}m reading below)`
                   : ""}
               </span>
               <span
@@ -186,20 +206,6 @@ export function OpenLessonView({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => onToggleLesson(lesson.id, resource.id)}
-              aria-pressed={completed}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                completed
-                  ? "bg-[var(--safety-green-ink)] text-white"
-                  : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-              }`}
-            >
-              <Check className="h-3.5 w-3.5" />
-              <span>{completed ? "Completed" : "Mark Complete"}</span>
-            </button>
-
-            <button
-              type="button"
               onClick={() => handleCopy("link")}
               className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-medium text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
@@ -231,6 +237,34 @@ export function OpenLessonView({
             </strong>{" "}
             {lesson.bridgingLine}
           </p>
+        )}
+
+        {isReadingFirst && (
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--accent-terracotta)]/35 bg-[var(--bg-warm-tint)]/75 px-4 py-3">
+            <div className="min-w-0">
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>Required Short Reading (Used in Step 1)</span>
+              </p>
+              <p className="mt-0.5 text-sm font-semibold text-[var(--ink-primary)]">
+                {resource.title}{" "}
+                <span className="font-normal text-[var(--ink-muted)]">
+                  ({resource.creator}
+                  {lesson.watchMinutes > 0 ? ` · ~${lesson.watchMinutes}m` : ""})
+                </span>
+              </p>
+            </div>
+            <a
+              href={resource.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>Open Official Guide</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
         )}
 
         {lesson.guide ? (
@@ -282,14 +316,16 @@ export function OpenLessonView({
                       : `Copy prompt: ${linkedSkill.plainTitle}`}
                   </span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onJumpToSkill(linkedSkill.slug)}
+                <Link
+                  href={`/skills?skill=${encodeURIComponent(linkedSkill.slug)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 >
                   <Wrench className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                  <span>View skill</span>
-                </button>
+                  <span>View checklist</span>
+                  <ExternalLink className="h-3 w-3 text-[var(--ink-muted)]" />
+                </Link>
               </div>
             )}
           </div>
@@ -309,20 +345,22 @@ export function OpenLessonView({
         {linkedSkill && (
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-xs">
             <span className="text-[var(--ink-secondary)]">
-              Paired Starter Skill:{" "}
+              Paired Reusable Checklist:{" "}
               <strong className="font-semibold text-[var(--ink-primary)]">
                 {linkedSkill.plainTitle}
               </strong>{" "}
               (<code className="font-mono">{linkedSkill.slug}/SKILL.md</code>)
             </span>
-            <button
-              type="button"
-              onClick={() => onJumpToSkill(linkedSkill.slug)}
+            <Link
+              href={`/skills?skill=${encodeURIComponent(linkedSkill.slug)}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-teal-dark)] hover:underline"
             >
               <Wrench className="h-3.5 w-3.5" />
-              <span>Open in Starter Skills →</span>
-            </button>
+              <span>Open in Reusable Checklists</span>
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </Link>
           </div>
         )}
       </div>
@@ -346,57 +384,50 @@ export function OpenLessonView({
       )}
 
       {/* 4. Supporting Video or Official Guide */}
-      {(() => {
-        const isReadingFirst =
-          !isVideo &&
-          /read|skim|not optional/i.test(
-            `${lesson.guide?.steps[0]?.title ?? ""} ${lesson.guide?.steps[0]?.detail ?? ""}`
-          );
-        return (
-          <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/45 p-5 sm:p-6">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-                  {isVideo ? (
-                    <PlayCircle className="h-4 w-4" />
-                  ) : (
-                    <BookOpen className="h-4 w-4" />
-                  )}
-                  <span>
-                    {isVideo
-                      ? "Want to see this in action? Supporting Video"
-                      : isReadingFirst
-                        ? "Required Short Reading (Used in Step 1)"
-                        : "Want to dig deeper? Supporting Guide"}
-                  </span>
-                </p>
-                <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
-                  {resource.title}
-                </h3>
-                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-                  {isReadingFirst ? (
-                    <>
-                      Read this short guide from{" "}
-                      <strong className="font-semibold text-[var(--ink-secondary)]">
-                        {resource.creator}
-                      </strong>
-                      {resource.duration ? ` (${resource.duration})` : ""}{" "}
-                      for Step 1 above before finishing the exercise.
-                    </>
-                  ) : (
-                    <>
-                      Now that you&apos;ve walked through the steps above,{" "}
-                      {isVideo ? "watch" : "skim"}{" "}
-                      <strong className="font-semibold text-[var(--ink-secondary)]">
-                        {resource.creator}
-                      </strong>
-                      {resource.duration ? ` (${resource.duration})` : ""} for a
-                      real walkthrough and extra tips.
-                    </>
-                  )}
-                </p>
-              </div>
-            </div>
+      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/45 p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+              {isVideo ? (
+                <PlayCircle className="h-4 w-4" />
+              ) : (
+                <BookOpen className="h-4 w-4" />
+              )}
+              <span>
+                {isVideo
+                  ? "Want to see this in action? Supporting Video"
+                  : isReadingFirst
+                    ? "Required Short Reading (Used in Step 1)"
+                    : "Want to dig deeper? Supporting Guide"}
+              </span>
+            </p>
+            <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
+              {resource.title}
+            </h3>
+            <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+              {isReadingFirst ? (
+                <>
+                  Read this short guide from{" "}
+                  <strong className="font-semibold text-[var(--ink-secondary)]">
+                    {resource.creator}
+                  </strong>
+                  {resource.duration ? ` (${resource.duration})` : ""} for Step
+                  1 above before finishing the exercise.
+                </>
+              ) : (
+                <>
+                  Now that you&apos;ve walked through the steps above,{" "}
+                  {isVideo ? "watch" : "skim"}{" "}
+                  <strong className="font-semibold text-[var(--ink-secondary)]">
+                    {resource.creator}
+                  </strong>
+                  {resource.duration ? ` (${resource.duration})` : ""} for a
+                  real walkthrough and extra tips.
+                </>
+              )}
+            </p>
+          </div>
+        </div>
 
         <div
           className={`mt-4 grid gap-4 ${
@@ -408,10 +439,10 @@ export function OpenLessonView({
               videoId={videoId}
               title={resource.title}
               url={resource.url}
-              badge={resource.duration ?? `~${lesson.watchMinutes} min`}
+              badge={videoBadge}
               playing={playing}
               startSeconds={startSeconds}
-              onPlay={() => playFrom(0)}
+              onPlay={() => playFrom(defaultPlayStartSeconds)}
               onClose={() => setPlaying(false)}
             />
           ) : (
@@ -500,8 +531,6 @@ export function OpenLessonView({
           </div>
         </div>
       </div>
-        );
-      })()}
 
       {/* 5. My Notes (always open, compact) */}
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">

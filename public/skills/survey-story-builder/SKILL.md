@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn raw survey responses into an honest leadership slide outline and a clean, clickable single-file HTML results page, without exposing small groups or letting outliers distort the findings.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Data & Privacy Rules (Follow Strictly)
 1. **Audit Before Summarizing:** Report total raw rows, duplicate IDs removed, blank ratings, and inconsistent text labels before computing any summary numbers.
 2. **Suppress Small Groups (`n < 5`) & Prevent Back-Calculation:** Never report a separate average, chart bar, or attributed quote for any subgroup with fewer than 5 respondents. If only one group has `n < 5`, combine it with a related larger group (or suppress a second small group) so readers cannot subtract the visible groups from the overall total to back-calculate the hidden group.

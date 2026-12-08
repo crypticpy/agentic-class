@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn a routine the user does by hand into a chain of clear steps, each with a defined input, a defined output and a check, so the whole thing can be run again next time without rethinking it.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Operating Rules
 1. **Map before running.** Do not process any data until the user has approved the chain map.
 2. **One step, then stop.** Run one step, show the output, and wait at the gate for the user's go-ahead.

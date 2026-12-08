@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Summarize open-ended staff or customer comments accurately so leadership sees what people actually mention most often, rather than reacting to the two loudest or angriest remarks.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Qualitative Coding Rules
 1. **Deduplicate & State Denominator (`n`):** Remove exact duplicate comment IDs first and state both raw rows and clean unique count (`n`).
 2. **Code Row by Row Before Summarizing:** Assign 1 to 2 plain-language theme tags to every single unique comment ID before counting themes. Note openly when multi-label comments make percentages sum above 100%.

@@ -32,8 +32,28 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
   const [activeScreenId, setActiveScreenId] = useState<string>(
     APP_BUILDER_SCREENS[0].id
   );
+  const [hostingChoice, setHostingChoice] = useState<
+    "replit" | "lovable" | undefined
+  >(undefined);
   const landingScreenIdRef = useRef<string>(APP_BUILDER_SCREENS[0].id);
   const didResumeRef = useRef(false);
+
+  function resolveHostingChoiceFromParams(
+    params: URLSearchParams,
+    hash: string
+  ): "replit" | "lovable" | undefined {
+    const tool = params.get("tool")?.toLowerCase();
+    if (tool === "lovable") return "lovable";
+    if (tool === "replit") return "replit";
+    const candidate =
+      params.get("screen") ||
+      params.get("step") ||
+      params.get("lesson") ||
+      (hash.startsWith("lesson-") ? hash.slice("lesson-".length) : null);
+    if (candidate === "d-2-lovable-build") return "lovable";
+    if (candidate === "d-10-replit-setup") return "replit";
+    return undefined;
+  }
 
   const {
     state,
@@ -79,13 +99,20 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
       params.get("screen") ||
         params.get("step") ||
         params.get("lesson") ||
+        params.get("tool") ||
         hash.startsWith("lesson-")
     );
 
     if (hasExplicitTarget) {
       didResumeRef.current = true;
+      const explicitChoice = resolveHostingChoiceFromParams(params, hash);
+      if (explicitChoice) {
+        setHostingChoice(explicitChoice);
+      }
       const resolved = resolveAppBuilderScreen({
-        screen: params.get("screen"),
+        screen:
+          params.get("screen") ||
+          (explicitChoice ? "hosting-practice" : null),
         step: params.get("step"),
         lesson: params.get("lesson"),
         hash,
@@ -123,10 +150,17 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
         params.get("screen") ||
         params.get("step") ||
         params.get("lesson") ||
+        params.get("tool") ||
         hash.startsWith("lesson-")
       ) {
+        const explicitChoice = resolveHostingChoiceFromParams(params, hash);
+        if (explicitChoice) {
+          setHostingChoice(explicitChoice);
+        }
         const resolved = resolveAppBuilderScreen({
-          screen: params.get("screen"),
+          screen:
+            params.get("screen") ||
+            (explicitChoice ? "hosting-practice" : null),
           step: params.get("step"),
           lesson: params.get("lesson"),
           hash,
@@ -147,8 +181,23 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
     url.searchParams.set("screen", screen.id);
     url.searchParams.delete("step");
     url.searchParams.delete("lesson");
+    url.searchParams.delete("tool");
     url.hash = "";
     window.history.pushState({}, "", url.toString());
+  }
+
+  function handleHostingChoiceChange(choice: "replit" | "lovable") {
+    setHostingChoice(choice);
+    const url = new URL(window.location.href);
+    url.searchParams.set(
+      "screen",
+      choice === "lovable" ? "d-2-lovable-build" : "hosting-practice"
+    );
+    url.searchParams.delete("tool");
+    url.searchParams.delete("step");
+    url.searchParams.delete("lesson");
+    url.hash = "";
+    window.history.replaceState({}, "", url.toString());
   }
 
   function handlePrintSummary() {
@@ -242,6 +291,8 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
           practiceFiles={data.practiceFiles}
           examples={data.examples}
           activeScreenId={activeScreen.id}
+          initialHostingChoice={hostingChoice}
+          onHostingChoiceChange={handleHostingChoiceChange}
           selectedTierId={state.selectedTierId}
           platform={state.platform}
           completedLessonIds={state.completedLessonIds}

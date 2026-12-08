@@ -12,6 +12,7 @@ import {
   ChevronUp,
   Compass,
   ExternalLink,
+  FileText,
   Filter,
   GraduationCap,
   Info,
@@ -74,7 +75,11 @@ const TIER_OPTIONS: { id: TierFilter; label: string; shortLabel: string }[] = [
   { id: 1, label: "Tier 1: Zero-Code", shortLabel: "Tier 1: Zero-Code" },
   { id: 2, label: "Tier 2: Builder", shortLabel: "Tier 2: Builder" },
   { id: 3, label: "Tier 3: Technical", shortLabel: "Tier 3: Technical" },
-  { id: 4, label: "Tier 4: Frontier", shortLabel: "Tier 4: Frontier" },
+  {
+    id: 4,
+    label: "Tier 4: Research / Grad",
+    shortLabel: "Tier 4: Research / Grad",
+  },
 ];
 
 const WALKTHROUGH_TRACK_TIERS: Record<string, VideoSkillTier[]> = {
@@ -106,9 +111,20 @@ function parseDirectoryParams(params: URLSearchParams): {
   const query = params.get("q") ?? "";
   const freeOnly = params.get("free") === "1";
   const rawPack = params.get("pack");
-  const pack = rawPack && VALID_PACK_IDS.has(rawPack) ? rawPack : null;
+  const pack =
+    domain !== "portal-walkthroughs" && rawPack && VALID_PACK_IDS.has(rawPack)
+      ? rawPack
+      : null;
 
   return { domain, tier, query, freeOnly, pack };
+}
+
+function primaryCtaLabel(hub: VideoHubEntry): string {
+  if (isYouTubeUrl(hub.url)) return "Open on YouTube";
+  if (hub.url.includes("github.com")) return "Open on GitHub";
+  if (hub.kind === "official") return "Visit Official Academy";
+  if (hub.kind === "university") return "Visit Open Course";
+  return "Visit Website";
 }
 
 function formatTierRange(tiers: VideoSkillTier[]): string {
@@ -307,16 +323,21 @@ function HubCard({
             href={hub.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-[var(--accent-teal-dark)] hover:underline underline-offset-4"
+            className="inline-flex items-baseline gap-1.5 transition-colors hover:text-[var(--accent-teal-dark)] hover:underline underline-offset-4"
           >
-            {hub.name}
+            <span>{hub.name}</span>
+            <ExternalLink
+              className="h-3.5 w-3.5 shrink-0 translate-y-[1px] text-[var(--ink-muted)]"
+              aria-hidden="true"
+            />
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </h3>
         <div className="mt-1.5 flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${access.className}`}
           >
-            {access.label}
+            {hub.accessLabel}
           </span>
           <span className="text-xs text-[var(--ink-muted)]">{hub.scale}</span>
         </div>
@@ -356,7 +377,7 @@ function HubCard({
                     {videoIsYT ? (
                       <YouTubeLogo className="h-3.5 w-5 shrink-0" />
                     ) : (
-                      <PlayCircle
+                      <FileText
                         className="h-3.5 w-3.5 shrink-0 text-[var(--accent-teal)]"
                         aria-hidden="true"
                       />
@@ -368,6 +389,7 @@ function HubCard({
                       className="h-3 w-3 shrink-0 text-[var(--ink-muted)]"
                       aria-hidden="true"
                     />
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 );
               })}
@@ -385,8 +407,9 @@ function HubCard({
           className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
         >
           {isYT && <YouTubeLogo className="h-3 w-[1.05rem]" />}
-          <span>{isYT ? "Open on YouTube" : "Visit Academy"}</span>
-          <span aria-hidden="true">↗</span>
+          <span>{primaryCtaLabel(hub)}</span>
+          <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
 
         {hub.secondaryUrl && hub.secondaryLabel && (
@@ -398,6 +421,7 @@ function HubCard({
           >
             <span>{hub.secondaryLabel}</span>
             <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         )}
       </div>
@@ -449,6 +473,7 @@ function WalkthroughCard({
             {isYouTubeUrl(video.url) ? "Watch on YouTube" : "Open video"}
           </span>
           <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          <span className="sr-only"> (opens in a new tab)</span>
         </span>
       </div>
     </a>
@@ -470,16 +495,34 @@ export function VideoLibraryClient({
   const [sortMode, setSortMode] = useState<SortMode>("rating");
   const [packFilter, setPackFilter] = useState<string | null>(null);
   const [expandedPackId, setExpandedPackId] = useState<string | null>(null);
+  const [expandedDomains, setExpandedDomains] = useState<
+    Record<string, boolean>
+  >({});
   const [showAllWalkthroughs, setShowAllWalkthroughs] = useState(false);
 
-  // Sync filter state from URL query params
+  // Sync filter state from URL query params and auto-scroll on deep-link filters
   useEffect(() => {
     const parsed = parseDirectoryParams(new URLSearchParams(searchKey));
     setDomainFilter(parsed.domain);
     setTierFilter(parsed.tier);
-    setSearchQuery(parsed.query);
+    setSearchQuery((prev) =>
+      parsed.query !== prev.trim() ? parsed.query : prev
+    );
     setFreeOnly(parsed.freeOnly);
     setPackFilter(parsed.pack);
+
+    if (
+      parsed.domain !== "all" ||
+      parsed.tier !== "all" ||
+      Boolean(parsed.query) ||
+      Boolean(parsed.pack)
+    ) {
+      window.setTimeout(() => {
+        document
+          .getElementById("video-directory")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
   }, [searchKey]);
 
   useEffect(() => {
@@ -582,7 +625,9 @@ export function VideoLibraryClient({
   );
 
   const walkthroughVideos = useMemo(() => {
-    const vids = resources.filter((r) => r.mediaType === "video");
+    const vids = resources.filter(
+      (r) => r.mediaType === "video" && r.resourceKind !== "channel"
+    );
     return [...vids].sort((a, b) => {
       if (a.featured !== b.featured) return a.featured ? -1 : 1;
       return a.title.localeCompare(b.title);
@@ -652,7 +697,7 @@ export function VideoLibraryClient({
       counts[hub.domain] = (counts[hub.domain] ?? 0) + 1;
     }
     counts["portal-walkthroughs"] = baseFilteredWalkthroughs.length;
-    counts.all = baseFilteredHubs.length + baseFilteredWalkthroughs.length;
+    counts.all = baseFilteredHubs.length;
     return counts;
   }, [baseFilteredHubs, baseFilteredWalkthroughs]);
 
@@ -730,6 +775,7 @@ export function VideoLibraryClient({
       progressState={state}
       hydrated={hydrated}
       totalLessons={COURSE_LESSON_TOTAL}
+      hideProgressBar
     >
       {() => (
         <div>
@@ -778,8 +824,9 @@ export function VideoLibraryClient({
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--ink-secondary)]">
                 {VIDEO_HUB_TOTAL} vetted YouTube channels, official academies,
                 and open university lecture series, plus{" "}
-                {walkthroughVideos.length} course walkthrough videos. Every
-                video and channel opens directly on YouTube in a new tab.
+                {walkthroughVideos.length} course walkthrough videos. Opens
+                directly on YouTube, official academies, or open course sites in
+                a new tab.
               </p>
 
               {/* Clean Stat Pills */}
@@ -804,7 +851,7 @@ export function VideoLibraryClient({
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--safety-green-ink)]/15 bg-[var(--safety-green-bg)] px-3 py-1 text-xs font-semibold text-[var(--safety-green-ink)]">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>All Tiers Open</span>
+                  <span>Beginner to Advanced · Zero Login</span>
                 </span>
               </div>
             </div>
@@ -1006,15 +1053,15 @@ export function VideoLibraryClient({
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                               >
-                                {isYT ? (
+                                {isYT && (
                                   <YouTubeLogo className="h-3 w-[1.05rem] shrink-0" />
-                                ) : (
-                                  <ExternalLink
-                                    className="h-3 w-3 shrink-0 text-[var(--accent-teal)]"
-                                    aria-hidden="true"
-                                  />
                                 )}
                                 <span>{hub.name}</span>
+                                <ExternalLink
+                                  className="h-3 w-3 shrink-0 text-[var(--ink-muted)]"
+                                  aria-hidden="true"
+                                />
+                                <span className="sr-only"> (opens in a new tab)</span>
                               </a>
                             );
                           })}
@@ -1024,6 +1071,104 @@ export function VideoLibraryClient({
                   </div>
                 </div>
               )}
+            </section>
+
+            {/* Section 1b: Collapsible Transparency, Rating Rubric & Paywall Guide (above directory filters) */}
+            <section aria-label="Rating methodology and paywall transparency">
+              <details className="editorial-card group overflow-hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 sm:px-6">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                      Editorial Standards &amp; Transparency
+                    </p>
+                    <h2 className="mt-0.5 font-editorial text-lg font-semibold text-[var(--ink-primary)] sm:text-xl">
+                      How We Rate Channels, Paywall Notes &amp; Late-2026 Shifts
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                      See our 4-part rating rubric, Coursera Preview Mode
+                      paywall note, free YouTube vs. paid community guidance,
+                      and recent Microsoft/Google updates.
+                    </p>
+                  </div>
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-[var(--ink-muted)] transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+
+                <div className="space-y-6 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/55 px-5 py-5 sm:px-6 sm:py-6">
+                  {/* Rating Rubric */}
+                  <div>
+                    <h3 className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
+                      4-Part Channel Rating Rubric (Out of 5.0)
+                    </h3>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                      {VIDEO_LIBRARY.ratingRubric.map((criterion) => (
+                        <div
+                          key={criterion.name}
+                          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-semibold text-[var(--ink-primary)]">
+                              {criterion.name}
+                            </span>
+                            <span className="rounded-full bg-[var(--bg-sage-tint)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-teal-dark)]">
+                              {criterion.weight}
+                            </span>
+                          </div>
+                          <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                            {criterion.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Paywall & Ecosystem Advisories */}
+                  <div>
+                    <h3 className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
+                      Paywall &amp; Ecosystem Notes
+                    </h3>
+                    <div className="mt-3 grid gap-3 md:grid-cols-2">
+                      {VIDEO_LIBRARY.advisories.map((advisory) => {
+                        const isWarning = advisory.tone === "warning";
+                        return (
+                          <div
+                            key={advisory.id}
+                            className={`rounded-xl border p-4 ${
+                              isWarning
+                                ? "border-[var(--safety-yellow-ink)]/20 bg-[var(--bg-amber-tint)]/75"
+                                : "border-[var(--accent-teal)]/20 bg-[var(--bg-sage-tint)]/65"
+                            }`}
+                          >
+                            <div className="flex items-start gap-2.5">
+                              {isWarning ? (
+                                <AlertTriangle
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--safety-yellow-ink)]"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <Info
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal-dark)]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <div>
+                                <h4 className="text-sm font-semibold text-[var(--ink-primary)]">
+                                  {advisory.title}
+                                </h4>
+                                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                                  {advisory.detail}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </details>
             </section>
 
             {/* Section 2: Searchable, Subject-Matter Parsed Video Directory */}
@@ -1091,7 +1236,7 @@ export function VideoLibraryClient({
                         : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
                     }`}
                   >
-                    <span>All Subjects</span>
+                    <span>All Channels</span>
                     <span
                       className={`rounded-full px-1.5 py-0.5 text-[11px] ${
                         domainFilter === "all"
@@ -1099,7 +1244,7 @@ export function VideoLibraryClient({
                           : "bg-[var(--bg-warm-tint)] text-[var(--ink-muted)]"
                       }`}
                     >
-                      {subjectCounts.all ?? 0}
+                      {baseFilteredHubs.length}
                     </span>
                   </button>
 
@@ -1161,76 +1306,83 @@ export function VideoLibraryClient({
                 </div>
 
                 {/* Compact Secondary Filter Row: Skill Tiers + 100% Free Toggle + Sort */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3.5">
-                  <div
-                    role="group"
-                    aria-label="Filter by skill tier"
-                    className="flex flex-wrap items-center gap-1.5"
-                  >
-                    {TIER_OPTIONS.map((opt) => {
-                      const isSelected = tierFilter === opt.id;
-                      return (
-                        <button
-                          key={String(opt.id)}
-                          type="button"
-                          onClick={() => syncUrl({ tier: opt.id })}
-                          aria-pressed={isSelected}
-                          className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                            isSelected
-                              ? "bg-[var(--ink-primary)] text-white"
-                              : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => syncUrl({ freeOnly: !freeOnly })}
-                      aria-pressed={freeOnly}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
-                        freeOnly
-                          ? "border-[var(--safety-green-ink)]/30 bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
-                          : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                      }`}
+                <div className="space-y-2 border-t border-[var(--border-subtle)] pt-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div
+                      role="group"
+                      aria-label="Filter by skill tier"
+                      className="flex flex-wrap items-center gap-1.5"
                     >
-                      <span
-                        className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                          freeOnly
-                            ? "border-[var(--safety-green-ink)] bg-[var(--safety-green-ink)] text-white"
-                            : "border-[var(--border-strong)] bg-white"
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {freeOnly && <Check className="h-2.5 w-2.5" />}
-                      </span>
-                      <span>100% Free Only</span>
-                    </button>
+                      {TIER_OPTIONS.map((opt) => {
+                        const isSelected = tierFilter === opt.id;
+                        return (
+                          <button
+                            key={String(opt.id)}
+                            type="button"
+                            onClick={() => syncUrl({ tier: opt.id })}
+                            aria-pressed={isSelected}
+                            className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                              isSelected
+                                ? "bg-[var(--ink-primary)] text-white"
+                                : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
 
-                    <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
-                      <ArrowDownWideNarrow
-                        className="h-3.5 w-3.5 text-[var(--ink-muted)]"
-                        aria-hidden="true"
-                      />
-                      <span className="sr-only">Sort directory</span>
-                      <select
-                        value={sortMode}
-                        onChange={(e) =>
-                          setSortMode(e.target.value as SortMode)
-                        }
-                        aria-label="Sort directory"
-                        className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] focus:border-[var(--accent-teal)] focus:outline-none"
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => syncUrl({ freeOnly: !freeOnly })}
+                        aria-pressed={freeOnly}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                          freeOnly
+                            ? "border-[var(--safety-green-ink)]/30 bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                            : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                        }`}
                       >
-                        <option value="rating">Highest Rated</option>
-                        <option value="beginner">Beginner First</option>
-                        <option value="alpha">A to Z</option>
-                      </select>
-                    </label>
+                        <span
+                          className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
+                            freeOnly
+                              ? "border-[var(--safety-green-ink)] bg-[var(--safety-green-ink)] text-white"
+                              : "border-[var(--border-strong)] bg-white"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          {freeOnly && <Check className="h-2.5 w-2.5" />}
+                        </span>
+                        <span>100% Free Only</span>
+                      </button>
+
+                      <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
+                        <ArrowDownWideNarrow
+                          className="h-3.5 w-3.5 text-[var(--ink-muted)]"
+                          aria-hidden="true"
+                        />
+                        <span className="sr-only">Sort directory</span>
+                        <select
+                          value={sortMode}
+                          onChange={(e) =>
+                            setSortMode(e.target.value as SortMode)
+                          }
+                          aria-label="Sort directory"
+                          className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] focus:border-[var(--accent-teal)] focus:outline-none"
+                        >
+                          <option value="rating">Highest Rated</option>
+                          <option value="beginner">Beginner First</option>
+                          <option value="alpha">A to Z</option>
+                        </select>
+                      </label>
+                    </div>
                   </div>
+                  <p className="text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                    Tier 1 Zero-Code = everyday office tools · Tier 2 Builder =
+                    no-code apps &amp; workflows · Tier 3 Technical = Python
+                    &amp; code · Tier 4 Research / Grad = university lectures
+                  </p>
                 </div>
               </div>
 
@@ -1290,6 +1442,14 @@ export function VideoLibraryClient({
                 <div className="space-y-10">
                   {groupedDomains.map(({ domain, hubs }) => {
                     if (hubs.length === 0) return null;
+                    const isDomainExpanded = Boolean(
+                      expandedDomains[domain.id]
+                    );
+                    const displayedHubs = isDomainExpanded
+                      ? hubs
+                      : hubs.slice(0, 4);
+                    const domainShort = DOMAIN_PILL_LABELS[domain.id];
+
                     return (
                       <section
                         key={domain.id}
@@ -1316,15 +1476,48 @@ export function VideoLibraryClient({
                         </div>
 
                         <div className="grid gap-4 md:grid-cols-2">
-                          {hubs.map((hub) => (
+                          {displayedHubs.map((hub) => (
                             <HubCard
                               key={hub.id}
                               hub={hub}
-                              domainLabel={DOMAIN_PILL_LABELS[hub.domain]}
+                              domainLabel={domainShort}
                               showDomainPill={false}
                             />
                           ))}
                         </div>
+
+                        {hubs.length > 4 && (
+                          <div className="pt-1 text-center">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedDomains((prev) => ({
+                                  ...prev,
+                                  [domain.id]: !prev[domain.id],
+                                }))
+                              }
+                              aria-expanded={isDomainExpanded}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:bg-[var(--bg-sage-tint)]/50"
+                            >
+                              <span>
+                                {isDomainExpanded
+                                  ? `Show top 4 in ${domainShort}`
+                                  : `Show all ${hubs.length} in ${domainShort}`}
+                              </span>
+                              {isDomainExpanded ? (
+                                <ChevronUp
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <ChevronDown
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </button>
+                          </div>
+                        )}
                       </section>
                     );
                   })}
@@ -1497,104 +1690,6 @@ export function VideoLibraryClient({
                   )}
                 </div>
               )}
-            </section>
-
-            {/* Section 3: Collapsible Transparency, Rating Rubric & Paywall Guide */}
-            <section aria-label="Rating methodology and paywall transparency">
-              <details className="editorial-card group overflow-hidden">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 sm:px-6">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                      Editorial Standards &amp; Transparency
-                    </p>
-                    <h2 className="mt-0.5 font-editorial text-lg font-semibold text-[var(--ink-primary)] sm:text-xl">
-                      How We Rate Channels, Paywall Notes &amp; Late-2026 Shifts
-                    </h2>
-                    <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                      See our 4-part rating rubric, Coursera Preview Mode
-                      paywall note, free YouTube vs. paid community guidance,
-                      and recent Microsoft/Google updates.
-                    </p>
-                  </div>
-                  <ChevronDown
-                    className="h-5 w-5 shrink-0 text-[var(--ink-muted)] transition-transform duration-200 group-open:rotate-180"
-                    aria-hidden="true"
-                  />
-                </summary>
-
-                <div className="space-y-6 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/55 px-5 py-5 sm:px-6 sm:py-6">
-                  {/* Rating Rubric */}
-                  <div>
-                    <h3 className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
-                      4-Part Channel Rating Rubric (Out of 5.0)
-                    </h3>
-                    <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                      {VIDEO_LIBRARY.ratingRubric.map((criterion) => (
-                        <div
-                          key={criterion.name}
-                          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-semibold text-[var(--ink-primary)]">
-                              {criterion.name}
-                            </span>
-                            <span className="rounded-full bg-[var(--bg-sage-tint)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent-teal-dark)]">
-                              {criterion.weight}
-                            </span>
-                          </div>
-                          <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                            {criterion.detail}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Paywall & Ecosystem Advisories */}
-                  <div>
-                    <h3 className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
-                      Paywall &amp; Ecosystem Notes
-                    </h3>
-                    <div className="mt-3 grid gap-3 md:grid-cols-2">
-                      {VIDEO_LIBRARY.advisories.map((advisory) => {
-                        const isWarning = advisory.tone === "warning";
-                        return (
-                          <div
-                            key={advisory.id}
-                            className={`rounded-xl border p-4 ${
-                              isWarning
-                                ? "border-[var(--safety-yellow-ink)]/20 bg-[var(--bg-amber-tint)]/75"
-                                : "border-[var(--accent-teal)]/20 bg-[var(--bg-sage-tint)]/65"
-                            }`}
-                          >
-                            <div className="flex items-start gap-2.5">
-                              {isWarning ? (
-                                <AlertTriangle
-                                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--safety-yellow-ink)]"
-                                  aria-hidden="true"
-                                />
-                              ) : (
-                                <Info
-                                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal-dark)]"
-                                  aria-hidden="true"
-                                />
-                              )}
-                              <div>
-                                <h4 className="text-sm font-semibold text-[var(--ink-primary)]">
-                                  {advisory.title}
-                                </h4>
-                                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                                  {advisory.detail}
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </details>
             </section>
           </div>
         </div>

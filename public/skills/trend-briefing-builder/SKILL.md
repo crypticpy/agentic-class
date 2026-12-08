@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Produce a one-page briefing a department head could read in three minutes and act on.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Data & Accuracy Rules
 1. **Date every claim.** Each item needs the date of its source. Drop anything with no date.
 2. **Recent means recent.** Unless the user says otherwise, use sources from the last 12 months and say so at the top.

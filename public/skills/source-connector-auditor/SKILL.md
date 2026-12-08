@@ -8,7 +8,7 @@ metadata:
   plain_title: Source & Connector Auditor
 ---
 
-# Source & Connector Auditor (Stage 2)
+# Source & Connector Auditor
 
 ## Objective
 Help the user gather the exact inputs their project needs while choosing the **safest, simplest access method**, defaulting to clean exported file snapshots unless a live Connector (App Keycard) is truly justified.

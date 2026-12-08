@@ -32,7 +32,7 @@ interface SummaryInput {
   progress: LearningProgressState;
   paths: LearningPath[];
   resources: ResourceItem[];
-  skills: SkillAsset[];
+  skills: Pick<SkillAsset, "slug" | "plainTitle">[];
   recipes: RecipeItem[];
   stageTitles: { stage: number; title: string }[];
 }

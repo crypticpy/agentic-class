@@ -37,15 +37,15 @@
 ## 3. Exact Data Scope & Oversharing Hygiene (Answers IT Q1 & Q2)
 
 - **Highest Data Tier Touched:**
-  - `[ ] Green (Public / Low Risk)`
-  - `[ ] Yellow (Internal Non-Sensitive, enterprise workspace only)`
-  - `[ ] Red (STOP: PII, HIPAA, CJIS, legal privilege, or OT/SCADA requires formal CISO + Legal exception)`
+  - [ ] Green (Public / Low Risk)
+  - [ ] Yellow (Internal Non-Sensitive, enterprise workspace only)
+  - [ ] Red (STOP: PII, HIPAA, CJIS, legal privilege, or OT/SCADA requires formal CISO + Legal exception)
 - **Exact Source Location(s) (Single Site, Single Library, Single Table Only):**
   - `[Insert exact SharePoint site URL, single document library name, or database view. Do not request "all of SharePoint" or "entire department drive."]`
 - **Oversharing Hygiene Checklist (Complete Before IT Review):**
-  - `[ ]` Business Owner audited folder permissions and removed legacy "Everyone" or "Everyone except external users" links.
-  - `[ ]` Confirmed zero Red-tier PII, HR, HIPAA, CJIS, legal privilege, or OT/SCADA files exist inside the target library.
-  - `[ ]` Identified any sensitive sister SharePoint sites that IT should protect with site-level **Restricted Content Discovery (RCD)** or Purview sensitivity labels.
+  - [ ] Business Owner audited folder permissions and removed legacy "Everyone" or "Everyone except external users" links.
+  - [ ] Confirmed zero Red-tier PII, HR, HIPAA, CJIS, legal privilege, or OT/SCADA files exist inside the target library.
+  - [ ] Identified any sensitive sister SharePoint sites that IT should protect with site-level **Restricted Content Discovery (RCD)** or Purview sensitivity labels.
 
 ---
 
@@ -53,16 +53,16 @@
 
 - **Requested Platform, Connector, or MCP Server:** `[Exact tool/vendor name and version]`
 - **Permission Mode:**
-  - `[ ] Phase 1 Read-Only (Recommended)`
-  - `[ ] Draft-Only (AI stages drafts; human saves/sends)`
-  - `[ ] Write / Send Action (Attach workflow diagram showing mandatory human click-to-approve before execution)`
+  - [ ] Phase 1 Read-Only (Recommended)
+  - [ ] Draft-Only (AI stages drafts; human saves/sends)
+  - [ ] Write / Send Action (Attach workflow diagram showing mandatory human click-to-approve before execution)
 - **Authentication & Identity Model:**
-  - `[ ]` Confirmed per-user **SSO / Entra ID / OAuth 2.1 delegated permissions** (agent only sees what the signed-in user is authorized to see).
-  - `[ ]` Confirmed **no shared admin keys, no hardcoded service accounts, and no raw token passthrough**.
-  - `[ ]` If requesting an MCP server: confirmed vendor/internal source only (no unvetted community servers) and subject to IT sandbox and manifest review.
+  - [ ] Confirmed per-user **SSO / Entra ID / OAuth 2.1 delegated permissions** (agent only sees what the signed-in user is authorized to see).
+  - [ ] Confirmed **no shared admin keys, no hardcoded service accounts, and no raw token passthrough**.
+  - [ ] If requesting an MCP server: confirmed vendor/internal source only (no unvetted community servers) and subject to IT sandbox and manifest review.
 - **Vendor Data & Contract Terms:**
-  - `[ ] Existing enterprise contract with contractual zero-training guarantee`
-  - `[ ] Needs Procurement / Legal addendum check before enabling`
+  - [ ] Existing enterprise contract with contractual zero-training guarantee
+  - [ ] Needs Procurement / Legal addendum check before enabling
 - **Power Platform / Data-Loss Guardrail (DLP) Compatibility:** `[Confirm whether all requested connectors stay inside IT's approved Business connector group with no external webhooks.]`
 
 ---

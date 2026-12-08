@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Turn competing vendor PDFs or quote notes into an apples-to-apples multi-year cost comparison, a transparent weighted scoring matrix, and a vendor follow-up question list with section citations for every claim.
 
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+
 ## Procurement & Honesty Rules
 1. **Normalize Every Quote to the Same Horizon & User Count:** Convert monthly per-seat quotes, annual licenses, mandatory onboarding fees, and multi-year bundles into the exact same multi-year total (for example, 3 years for 25 users) showing the math step by step.
 2. **Cite Section or Page Numbers Per Cell:** Attach the exact quote section (for example, `Sec 2.1`) to every dollar figure, feature claim, and contract term.
@@ -41,4 +43,4 @@ Write:
 ## Step 4: Manual Verification Checklist
 - [ ] Re-calculate every vendor's multi-year total by hand (`Upfront + Annual x Years` or `Users x Monthly x 36`)
 - [ ] Spot-check at least 4 cited section numbers against the original vendor quotes
-- [ ] Keep active sealed bids strictly inside approved Yellow/Red workplace tools only
+- [ ] Keep active sealed bids strictly inside approved workplace tools only (never paste Yellow internal non-private or Red personal/regulated procurement bids into free consumer tools; use Green public/made-up samples when practicing)

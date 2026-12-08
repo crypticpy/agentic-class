@@ -13,11 +13,13 @@ metadata:
 ## Objective
 Produce a clean, uncluttered creative brief and ready-to-paste copy before opening PowerPoint, Copilot Create, Canva, Adobe Express, or Microsoft Designer (personal practice only; not licensed for commercial/work use) so the finished flyer grabs attention in 3 seconds and leaves no confusion about how to attend.
 
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+
 ## Step 1: Confirm Essential Event Details
 Verify the user has supplied (or flag as `[TBD]`):
 - **Event Name & Purpose** (what attendees get out of coming)
 - **Target Audience** (staff, customers, students, leadership, partners)
-- **Date, Day of Week, Start–End Time & Time Zone** (check that the calendar date matches the stated day of the week)
+- **Date, Day of Week, Start to End Time & Time Zone** (check that the calendar date matches the stated day of the week)
 - **Location / Virtual Link**
 - **Single Call to Action (CTA)** (RSVP link, QR code destination, or walk-in note)
 - **Format Needed** (8.5×11 printable PDF, Teams/Slack banner, email header, or social square)
@@ -43,6 +45,6 @@ Include a concise prompt tailored for PowerPoint, Copilot Create, Canva Magic De
 ## Step 3: Mandatory Accuracy & Accessibility Checklist
 - [ ] **Date vs. Day-of-Week Match:** Confirmed on a real calendar (e.g., Tuesday, October 12, 2027 is actually a Tuesday).
 - [ ] **QR Code & Short URL Tested:** Scanned with a phone camera before printing or sending.
-- [ ] **High Contrast & Legible Print Size:** Dark text on light background (or vice versa), body text at least 12–14pt for 8.5×11 print.
+- [ ] **High Contrast & Legible Print Size:** Dark text on light background (or vice versa), body text at least 12 to 14pt for 8.5×11 print.
 - [ ] **AI Image Inspection:** Checked for garbled AI-generated text, awkward artifacts, or cropped faces.
 - [ ] **Alt Text Included:** Provide a 2-sentence plain-language alt-text description for email, intranet, or social sharing.

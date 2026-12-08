@@ -4,19 +4,84 @@ import { assetUrl } from "./assetUrl";
 import type { SkillAsset, SkillCategory } from "./types";
 
 const SKILL_ORDER = [
+  // Everyday Day-1 Office Checklists (most approachable first)
+  "meeting-action-extractor",
+  "spreadsheet-reconciler",
+  "team-newsletter-builder",
+  "event-flyer-brief",
+  "put-ai-to-work-coach",
+  "dashboard-kpi-builder",
+  "training-sop-packager",
+  "budget-scenario-planner",
+  "charter-raci-builder",
+  "comment-theme-coder",
+  "vendor-quote-evaluator",
+  "ticket-anomaly-analyzer",
+  "interactive-event-builder",
+  "survey-story-builder",
+  "onboarding-hub-builder",
+  "decision-router-builder",
+  "business-case-builder",
+  "process-mapper",
+  "pmo-tracker-builder",
+  // Everyday Research, Benchmarking & Workshops
+  "peer-city-benchmarker",
+  "trend-briefing-builder",
+  "vendor-market-scanner",
+  "workshop-and-vendor-training-kit",
+  // Process, Critique & Multi-Step Workflows
+  "workload-auditor",
   "project-scaffolder",
-  "source-connector-auditor",
+  "plan-before-build",
   "strategy-critic",
   "design-story-critic",
   "ai-council-validator",
-  "plan-before-build",
+  "red-team-critic",
+  "evidence-reader",
+  "research-brief-writer",
+  "workflow-chainer",
+  "consulting-engagement-lead",
+  "agent-team-designer",
+  "agent-work-reviewer",
+  "source-connector-auditor",
   "skill-packager",
+  // Governance, Budgets & Risk
+  "team-ai-guidelines-sheet",
+  "risk-value-opportunity-matrix",
+  "governance-lanes-and-shadow-ai-plan",
+  "leadership-risk-qa-kit",
+  "ai-cost-seat-budget-estimator",
+  "it-business-justification-request",
+  "vendor-embedded-ai-scorecard",
+  "pilot-to-production-gate-kit",
+  "ai-tool-maintenance-registry",
+  // Apps & Folder Builders (Advanced)
   "first-app-coach",
   "mini-app-spec",
-  "dashboard-kpi-builder",
-  "training-sop-packager",
-  "event-flyer-brief",
+  "solo-agile-product-loop",
+  "project-instructions-writer",
+  "agent-build-reviewer",
 ];
+
+function isInterviewFirstSkill(body: string): boolean {
+  const step1Match = body.match(
+    /(?:^|\n)(#{2,3}\s*(?:Step|Stage)\s*1[^\n]*\n[\s\S]*?)(?=\n#{2,3}\s|$)/i
+  );
+  if (!step1Match) return false;
+  const block = step1Match[1];
+  const inspectsPastedDataFirst =
+    /\b(audit|inspect|read|review)\s+(?:both\s+|the\s+|their\s+|my\s+|every\s+)?(?:pasted|uploaded|attached|raw|provided|draft|csv|spreadsheet|table|file|source)/i.test(
+      block
+    );
+  if (inspectsPastedDataFirst) return false;
+  return (
+    (/\bask\b/i.test(block) &&
+      /\b(first|questions?)\b/i.test(block) &&
+      /\b(stop|wait)\b/i.test(block)) ||
+    /\bstop and wait\b/i.test(block) ||
+    /\bstop after step 1\b/i.test(block)
+  );
+}
 
 function parseFrontmatter(raw: string): {
   frontmatter: Record<string, string>;
@@ -78,15 +143,24 @@ export function loadAllSkills(): SkillAsset[] {
         ? rawCategory
         : "process";
 
-    const copyPromptText = [
-      "Follow the instructions below carefully. Keep your response clear, practical, and in plain language.",
-      "",
-      body,
-      "",
-      "---",
-      "My project context / draft:",
-      "[Paste your notes, brief, data sample, or draft here]",
-    ].join("\n");
+    const copyPromptText = isInterviewFirstSkill(body)
+      ? [
+          "Follow the instructions below carefully. Keep your response clear, practical, and in plain language.",
+          "",
+          body,
+          "",
+          "---",
+          "Ready when you are. Ask me your Step 1 questions first.",
+        ].join("\n")
+      : [
+          "Follow the instructions below carefully. Keep your response clear, practical, and in plain language.",
+          "",
+          body,
+          "",
+          "---",
+          "My project context / draft:",
+          "[Paste your notes, brief, data sample, or draft here]",
+        ].join("\n");
 
     return {
       slug,

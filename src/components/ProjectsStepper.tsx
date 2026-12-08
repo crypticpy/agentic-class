@@ -33,6 +33,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
     setPlatform,
     toggleWatchedResource,
     toggleRecipeStep,
+    setSelfCheckAnswer,
   } = useLearningProgress();
 
   const totalLessons = COURSE_LESSON_TOTAL;
@@ -69,37 +70,40 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
       progressState={state}
       hydrated={hydrated}
       totalLessons={totalLessons}
+      hideProgressBar={Boolean(activeRecipe)}
     >
       {({ openTranslator }) => (
         <div>
-          {/* Sibling Switcher: Work Recipes <-> Reusable Checklists */}
-          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
-              <nav
-                aria-label="Practical Toolkit sections"
-                className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold"
-              >
-                <Link
-                  href="/projects"
-                  aria-current="page"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3.5 py-1.5 text-white"
+          {/* Sibling Switcher: Work Recipes <-> Reusable Checklists (hidden inside walkthroughs to reduce chrome stacking) */}
+          {!activeRecipe && (
+            <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
+              <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+                <nav
+                  aria-label="Practical Toolkit sections"
+                  className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold"
                 >
-                  <Hammer className="h-3.5 w-3.5" />
-                  <span>Work Recipes ({data.recipes.length})</span>
-                </Link>
-                <Link
-                  href="/skills"
-                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
-                >
-                  <Wrench className="h-3.5 w-3.5" />
-                  <span>Reusable Checklists ({data.skills.length})</span>
-                </Link>
-              </nav>
-              <span className="text-xs text-[var(--ink-muted)]">
-                4-step office workshops paired with reusable checklists
-              </span>
+                  <Link
+                    href="/projects"
+                    aria-current="page"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-3.5 py-1.5 text-white"
+                  >
+                    <Hammer className="h-3.5 w-3.5" />
+                    <span>Work Recipes ({data.recipes.length})</span>
+                  </Link>
+                  <Link
+                    href="/skills"
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+                  >
+                    <Wrench className="h-3.5 w-3.5" />
+                    <span>Reusable Checklists ({data.skills.length})</span>
+                  </Link>
+                </nav>
+                <span className="text-xs text-[var(--ink-muted)]">
+                  4-step office workshops paired with reusable checklists
+                </span>
+              </div>
             </div>
-          </div>
+          )}
 
           <WorkRecipes
             categories={data.workshopCategories}
@@ -116,6 +120,8 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
             examples={data.examples}
             recipeStepChecks={state.recipeStepChecks}
             onToggleRecipeStep={toggleRecipeStep}
+            selfCheckAnswers={state.selfCheckAnswers}
+            onSelfCheckAnswer={setSelfCheckAnswer}
             platform={state.platform}
             onSelectPlatform={setPlatform}
           />

@@ -90,7 +90,7 @@ export function AgentToolHelp({
                   <strong className="font-semibold">{entry.name}</strong>
                   {!entry.verified && (
                     <span className="ml-2 rounded-full bg-[var(--bg-amber-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--ink-secondary)]">
-                      Not confirmed
+                      Menus vary by version
                     </span>
                   )}
                 </p>

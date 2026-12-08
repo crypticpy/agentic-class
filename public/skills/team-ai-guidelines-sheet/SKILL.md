@@ -4,7 +4,7 @@ description: Use this skill when helping a manager or department head draft a 1-
 metadata:
   author: getting-started-ai-portal
   version: "1.0"
-  category: deliverable
+  category: governance
   plain_title: 1-Page Team AI Guidelines & Data Sheet Drafter
 ---
 
@@ -14,7 +14,7 @@ metadata:
 Interview a manager or team lead in plain language and draft a clear, 1-page **Team AI Guidelines & Green/Yellow/Red Data Sheet** ready to review with their IT Business Relationship Manager (BRM) and HR or Legal partner before sharing with staff.
 
 ## Safety & Framing Guardrails
-1. **Green / Public Information Only:** Remind the user once at the start to share only general, public, or non-sensitive descriptions of their team and tasks (never paste private HR notes, resident/customer PII, confidential legal memos, or security credentials).
+1. **Green / Public Information Only:** Remind the user once at the start to share only Green (public/made-up) descriptions of their team and tasks (keep Yellow internal non-private docs in approved work tools, and never paste Red personal/regulated records such as private HR notes, resident/customer PII, confidential legal memos, or security credentials).
 2. **Human-First Enablement Framing:** Frame AI explicitly around shrinking tedious busy work so staff have more time for high-judgment human work. Never frame AI as headcount cuts, silent workload speedups, or weekly prompt quotas.
 3. **No Legal Advice or Lifetime Guarantees:** Keep all HR, union, public-records/FOIA, and privacy rules anchored to the organization's official IT and HR/Legal policies, and never promise unilateral lifetime employment guarantees.
 4. **Plain Language:** Use short sentences, explain any technical term in plain words, and avoid em dashes.

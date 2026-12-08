@@ -84,10 +84,10 @@
 
 ## 7. Final Governance Decision & Review Cadence
 
-- `[ ]` **Approve for 90-Day Pilot** *(Limited to named pilot group; hard budget cap and Tier 2/3 sign-off active)*
-- `[ ]` **Approve with Conditions** *(List conditions below before turning toggle ON)*
-- `[ ]` **Hold: Keep Admin Toggle OFF** *(Missing written no-training, boundary proof, or contract addendum)*
-- `[ ]` **Reject / Do Not Procure**
+- [ ] **Approve for 90-Day Pilot** *(Limited to named pilot group; hard budget cap and Tier 2/3 sign-off active)*
+- [ ] **Approve with Conditions** *(List conditions below before turning toggle ON)*
+- [ ] **Hold: Keep Admin Toggle OFF** *(Missing written no-training, boundary proof, or contract addendum)*
+- [ ] **Reject / Do Not Procure**
 
 **Conditions / Follow-Up Items:** `[Enter exact written vendor confirmations required before go-live]`
 

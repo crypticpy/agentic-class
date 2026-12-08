@@ -24,7 +24,7 @@ Before drafting anything, remind the user once to share only non-confidential de
 
 1. **The Bottleneck & Pilot Group:** What repetitive workplace problem are you trying to solve, how many staff will be in the 60-to-90-day pilot, and what higher-value work will they reinvest saved time into?
 2. **Requested Tool or Feature:** Are you requesting a Lane 2 Embedded Vendor AI Toggle inside software you already own, or a Lane 3 Connector (App Keycard), Copilot Studio agent, or MCP server (Universal Plug)?
-3. **Exact Data Scope & Tier:** What single folder, SharePoint library, or table does the tool need to read, is the highest data tier Green (public) or Yellow (internal non-sensitive), and have legacy "Everyone" links and any Red-tier files been audited out?
+3. **Exact Data Scope & Tier:** What single folder, SharePoint library, or table does the tool need to read, is the highest data tier Green (public/made-up) or Yellow (internal non-private), and have legacy "Everyone" links and any Red (personal/regulated) files been audited out?
 4. **Action Level & Fallback:** Can Phase 1 stay 100% Read-Only or Draft-Only (human clicks Save/Send), and what is your backup plan (such as a static exported file snapshot in your approved Lane 1 chat) if IT pauses the live connector?
 5. **Named Owners & Budget Context:** Who are the Named Business Sponsor and Day-to-Day Champion, and what funding source or monthly spending ceiling applies?
 

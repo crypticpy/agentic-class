@@ -80,6 +80,12 @@ interface WorkRecipesProps {
   practiceFiles: PracticeFile[];
   examples: WorkedExample[];
   recipeStepChecks: Record<string, number[]>;
+  selfCheckAnswers?: Record<string, number>;
+  onSelfCheckAnswer?: (
+    lessonId: string,
+    questionIndex: number,
+    optionIndex: number
+  ) => void;
   platform: PlatformId | null;
   onSelectPlatform: (platform: PlatformId) => void;
   onToggleRecipeStep: (
@@ -159,11 +165,27 @@ const SECTOR_PRESETS: { id: SectorPresetId; label: string }[] = [
   { id: "healthcare", label: "Healthcare Admin" },
 ];
 
+const GENERIC_COMPANION_SKILLS = new Set([
+  "strategy-critic",
+  "design-story-critic",
+  "ai-council-validator",
+  "skill-packager",
+  "plan-before-build",
+]);
+
+const PRACTICE_EXAMPLE_PROMPT_RECIPES = new Set([
+  "survey-explainer",
+  "service-ticket-trends",
+  "open-ended-feedback",
+  "vendor-quote-comparison",
+  "meeting-action-log",
+]);
+
 function getSectorAdaptationPrefix(preset: SectorPresetId): string {
   if (preset === "default") return "";
   const match = SECTOR_PRESETS.find((item) => item.id === preset);
   if (!match) return "";
-  return `Context adaptation: Apply this workflow to my ${match.label} team instead of Cedar Hollow Parks & Recreation, keeping all safety rules, verification checks, and output structure intact.\n\n`;
+  return `Context adaptation: Apply this workflow to my ${match.label} team using my own non-sensitive notes or data, keeping all safety rules, verification checks, and output structure intact.\n\n`;
 }
 
 function adaptPromptForSector(text: string, preset: SectorPresetId): string {
@@ -190,9 +212,14 @@ function SectorPresetSwitcher({
           <span>Adapt prompt to my sector</span>
         </p>
         {sectorPreset !== "default" && activePreset && (
-          <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
-            Adapted for {activePreset.label}
-          </span>
+          <button
+            type="button"
+            onClick={() => onSelectSector("default")}
+            className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)] hover:opacity-85"
+          >
+            <span>Adapted for {activePreset.label}</span>
+            <span className="underline underline-offset-2">(Reset)</span>
+          </button>
         )}
       </div>
 
@@ -221,6 +248,22 @@ function SectorPresetSwitcher({
         })}
       </div>
 
+      {sectorPreset === "healthcare" && (
+        <div
+          role="alert"
+          className="mt-2.5 flex items-start gap-2 rounded-xl border border-[var(--safety-red-ink)]/30 bg-[var(--safety-red-bg)] px-3 py-2 text-xs leading-relaxed text-[var(--safety-red-ink)]"
+        >
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+          <p>
+            <strong className="font-semibold">
+              Healthcare Admin safety rule:
+            </strong>{" "}
+            Never paste patient names, medical record numbers, visit notes, or
+            any protected health information (PHI) into an unapproved AI tool.
+          </p>
+        </div>
+      )}
+
       <p className="mt-2 text-[11px] leading-relaxed text-[var(--ink-muted)]">
         Practice files use Cedar Hollow sample data; switching sector adapts the
         copied prompt for your own non-sensitive work.
@@ -241,6 +284,8 @@ export function WorkRecipes({
   practiceFiles,
   examples,
   recipeStepChecks,
+  selfCheckAnswers: persistedSelfCheckAnswers,
+  onSelfCheckAnswer,
   platform,
   onSelectPlatform,
   onToggleRecipeStep,
@@ -255,6 +300,7 @@ export function WorkRecipes({
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showDataRules, setShowDataRules] = useState<boolean>(false);
   const [showQuickSummary, setShowQuickSummary] = useState<boolean>(false);
+  const [showStep2Files, setShowStep2Files] = useState<boolean>(false);
   const [quickSummaryMode, setQuickSummaryMode] = useState<"base" | "cowork">(
     defaultMode
   );
@@ -265,10 +311,29 @@ export function WorkRecipes({
   const [showStoryReminder, setShowStoryReminder] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [sectorPreset, setSectorPreset] = useState<SectorPresetId>("default");
-  const [selfCheckAnswers, setSelfCheckAnswers] = useState<
-    Record<string, Record<number, number>>
+  const [localSelfCheckAnswers, setLocalSelfCheckAnswers] = useState<
+    Record<string, number>
   >({});
   const didMountRef = useRef(false);
+  const recipeStepChecksRef = useRef(recipeStepChecks);
+  recipeStepChecksRef.current = recipeStepChecks;
+  const activeWalkthroughIdRef = useRef(activeWalkthroughId);
+  activeWalkthroughIdRef.current = activeWalkthroughId;
+
+  const effectiveSelfCheckAnswers =
+    persistedSelfCheckAnswers ?? localSelfCheckAnswers;
+
+  function getFirstUncheckedStepIdx(recipeId: string): number {
+    const target = recipes.find((r) => r.id === recipeId);
+    if (!target) return 0;
+    const checked = recipeStepChecksRef.current[`${recipeId}:walkthrough`] ?? [];
+    const total = target.walkthroughSteps.length;
+    if (checked.length === 0 || checked.length >= total) return 0;
+    for (let i = 0; i < total; i += 1) {
+      if (!checked.includes(i)) return i;
+    }
+    return 0;
+  }
 
   const categoryMap = useMemo(
     () => new Map(categories.map((c) => [c.id, c])),
@@ -374,36 +439,46 @@ export function WorkRecipes({
 
   // Sync bookmarkable ?recipe=<id> URL parameter (covers top nav clicks, links, and browser Back/Forward)
   useEffect(() => {
-    setSectorPreset("default");
     if (recipeParam && recipes.some((r) => r.id === recipeParam)) {
-      setActiveWalkthroughId(recipeParam);
-      setWalkthroughStepIdx(0);
+      if (activeWalkthroughIdRef.current !== recipeParam) {
+        setSectorPreset("default");
+        setShowStep2Files(false);
+        setActiveWalkthroughId(recipeParam);
+        setWalkthroughStepIdx(getFirstUncheckedStepIdx(recipeParam));
+      }
     } else {
+      setSectorPreset("default");
+      setShowStep2Files(false);
       setActiveWalkthroughId(null);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recipeParam, recipes]);
 
   useEffect(() => {
     function onPopState() {
       setSectorPreset("default");
+      setShowStep2Files(false);
       const requested = new URLSearchParams(window.location.search).get("recipe");
       if (requested && recipes.some((r) => r.id === requested)) {
         setActiveWalkthroughId(requested);
-        setWalkthroughStepIdx(0);
+        setWalkthroughStepIdx(getFirstUncheckedStepIdx(requested));
       } else {
         setActiveWalkthroughId(null);
       }
     }
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recipes]);
 
   function startWalkthrough(recipeId: string) {
+    const resumeIdx = getFirstUncheckedStepIdx(recipeId);
     setSectorPreset("default");
     setActiveWalkthroughId(recipeId);
-    setWalkthroughStepIdx(0);
+    setWalkthroughStepIdx(resumeIdx);
     setShowStoryReminder(false);
     setShowQuickSummary(false);
+    setShowStep2Files(false);
     setQuickSummaryMode(defaultMode);
     const url = new URL(window.location.href);
     url.searchParams.delete("step");
@@ -413,6 +488,7 @@ export function WorkRecipes({
 
   function closeWalkthrough() {
     setSectorPreset("default");
+    setShowStep2Files(false);
     setActiveWalkthroughId(null);
     const url = new URL(window.location.href);
     url.searchParams.delete("recipe");
@@ -515,13 +591,15 @@ export function WorkRecipes({
                   <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <div>
                     <p className="font-semibold">
-                      Yellow tier · Redact real names in real work (sample CSV is safe)
+                      Yellow tier · Redact real names in real work (practice files are safe)
                     </p>
                     <p className="mt-0.5">
-                      The included Cedar Hollow practice file is 100% synthetic
-                      and safe to use anywhere. When running an equivalent
-                      internal workflow at work, use an approved work account
-                      and redact personal names, emails, and IDs first.
+                      {recipePracticeFiles.length === 1
+                        ? "The included Cedar Hollow practice file is 100% synthetic and safe to use anywhere."
+                        : "The included Cedar Hollow practice files are 100% synthetic and safe to use anywhere."}{" "}
+                      When running an equivalent internal workflow at work, use
+                      an approved work account and redact personal names,
+                      emails, and IDs first.
                     </p>
                   </div>
                 </div>
@@ -801,6 +879,40 @@ export function WorkRecipes({
                 </div>
               )}
 
+              {/* Compact collapsible practice files strip on Step 2 so files stay handy when pasting/attaching */}
+              {currentStep.showSkillPrompt &&
+                !currentStep.showPracticeFiles &&
+                recipePracticeFiles.length > 0 && (
+                  <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+                    <button
+                      type="button"
+                      onClick={() => setShowStep2Files((prev) => !prev)}
+                      aria-expanded={showStep2Files}
+                      className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-[var(--ink-primary)] hover:text-[var(--accent-teal-dark)]"
+                    >
+                      <span>
+                        Workshop practice{" "}
+                        {recipePracticeFiles.length === 1 ? "file" : "files"} (
+                        {recipePracticeFiles.length}) · Quick download or copy
+                        text
+                      </span>
+                      {showStep2Files ? (
+                        <ChevronUp className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
+                      ) : (
+                        <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
+                      )}
+                    </button>
+                    {showStep2Files && (
+                      <div className="border-t border-[var(--border-subtle)] px-3.5 py-3">
+                        <PracticeFileLinks
+                          files={recipePracticeFiles}
+                          label="Attach or copy text from your practice files (fictional, Green data):"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
+
               {currentStep.showAnswerKeys && recipeAnswerKeys.length > 0 && (
                 <div className="mt-6 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/45 p-4">
                   <PracticeFileLinks
@@ -897,19 +1009,21 @@ export function WorkRecipes({
                         <a
                           href={matchingSkill.downloadUrl}
                           download={`${matchingSkill.slug}-SKILL.md`}
+                          title="Download reusable checklist instructions (.md)"
                           className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                         >
                           <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                          <span>Download SKILL.md</span>
+                          <span>Checklist (.md)</span>
                         </a>
 
                         <a
                           href={matchingSkill.zipUrl}
                           download={`${matchingSkill.slug}.zip`}
+                          title="Download ready-to-upload ZIP bundle for Claude or Copilot Cowork"
                           className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                         >
                           <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                          <span>Download .zip (Claude)</span>
+                          <span>ZIP Bundle</span>
                         </a>
                       </div>
                     </div>
@@ -926,9 +1040,25 @@ export function WorkRecipes({
               {currentStep.copyPrompt && (
                 <div className="mt-4 rounded-2xl border border-[var(--accent-teal)]/35 bg-[var(--bg-canvas)] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                      {currentStep.copyPromptLabel ?? "Copyable follow-up prompt"}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                        {currentStep.copyPromptLabel ?? "Copyable follow-up prompt"}
+                      </p>
+                      {sectorPreset !== "default" && (
+                        <button
+                          type="button"
+                          onClick={() => setSectorPreset("default")}
+                          className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)] hover:opacity-85"
+                        >
+                          Adapted for{" "}
+                          {
+                            SECTOR_PRESETS.find((p) => p.id === sectorPreset)
+                              ?.label
+                          }{" "}
+                          (Reset)
+                        </button>
+                      )}
+                    </div>
                     <button
                       type="button"
                       onClick={() =>
@@ -961,6 +1091,14 @@ export function WorkRecipes({
                       )}
                     </button>
                   </div>
+                  {sectorPreset !== "default" &&
+                    PRACTICE_EXAMPLE_PROMPT_RECIPES.has(recipe.id) && (
+                      <p className="mt-2 rounded-lg border border-[var(--accent-ochre)]/30 bg-[var(--safety-yellow-bg)] px-3 py-2 text-[11px] leading-relaxed text-[var(--safety-yellow-ink)]">
+                        This follow-up prompt uses Cedar Hollow practice-file
+                        examples. Replace the bracketed/example numbers with
+                        your own findings when adapting.
+                      </p>
+                    )}
                   <div className="mt-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-relaxed text-[var(--ink-primary)]">
                     {sectorPreset !== "default" && (
                       <p className="mb-2 border-b border-[var(--border-subtle)] pb-2 font-medium text-[var(--accent-teal-dark)]">
@@ -981,9 +1119,28 @@ export function WorkRecipes({
               {currentStep.showCompanionSkills &&
                 recipe.companionSkillSlugs.length > 0 && (
                   <div className="mt-6 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/55 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                      Polish &amp; Review (Repeat Anytime to Strengthen Your Draft)
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                        Polish &amp; Review (Repeat Anytime to Strengthen Your Draft)
+                      </p>
+                      {sectorPreset !== "default" &&
+                        recipe.companionSkillSlugs.some(
+                          (slug) => !GENERIC_COMPANION_SKILLS.has(slug)
+                        ) && (
+                          <button
+                            type="button"
+                            onClick={() => setSectorPreset("default")}
+                            className="rounded-full bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)] border border-[var(--accent-teal)]/30 hover:opacity-85"
+                          >
+                            Adapted for{" "}
+                            {
+                              SECTOR_PRESETS.find((p) => p.id === sectorPreset)
+                                ?.label
+                            }{" "}
+                            (Reset)
+                          </button>
+                        )}
+                    </div>
                     <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
                       {recipeStory?.whyPolishMatters ??
                         "Paste your draft into one of these review checklists to catch blind spots from another perspective before sharing."}
@@ -993,11 +1150,16 @@ export function WorkRecipes({
                         const compSkill = skillMap.get(slug);
                         if (!compSkill) return null;
                         const copied = copiedKey === `comp-${slug}`;
+                        const effectivePreset = GENERIC_COMPANION_SKILLS.has(slug)
+                          ? "default"
+                          : sectorPreset;
                         return (
                           <button
                             key={slug}
                             type="button"
-                            onClick={() => copySkill(`comp-${slug}`, compSkill)}
+                            onClick={() =>
+                              copySkill(`comp-${slug}`, compSkill, effectivePreset)
+                            }
                             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
                           >
                             {copied ? (
@@ -1095,16 +1257,24 @@ export function WorkRecipes({
                       <SelfCheck
                         idPrefix={`recipe-${recipe.id}`}
                         questions={recipe.selfCheck}
-                        answers={selfCheckAnswers[recipe.id] ?? {}}
-                        onAnswer={(qIdx, oIdx) =>
-                          setSelfCheckAnswers((prev) => ({
-                            ...prev,
-                            [recipe.id]: {
-                              ...(prev[recipe.id] ?? {}),
-                              [qIdx]: oIdx,
-                            },
-                          }))
-                        }
+                        answers={Object.fromEntries(
+                          recipe.selfCheck
+                            .map((_, idx) => [
+                              idx,
+                              effectiveSelfCheckAnswers[`recipe-${recipe.id}:${idx}`],
+                            ])
+                            .filter(([, val]) => val !== undefined)
+                        )}
+                        onAnswer={(qIdx, oIdx) => {
+                          if (onSelfCheckAnswer) {
+                            onSelfCheckAnswer(`recipe-${recipe.id}`, qIdx, oIdx);
+                          } else {
+                            setLocalSelfCheckAnswers((prev) => ({
+                              ...prev,
+                              [`recipe-${recipe.id}:${qIdx}`]: oIdx,
+                            }));
+                          }
+                        }}
                       />
                     </div>
                   )}
@@ -1183,7 +1353,7 @@ export function WorkRecipes({
                 {currentStep.whatYouShouldSee}
               </div>
 
-              {/* Walkthrough Prev / Next / Finish Bar */}
+              {/* Walkthrough Prev / Mark Done / Next / Finish Bar */}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
                 <button
                   type="button"
@@ -1197,47 +1367,77 @@ export function WorkRecipes({
                   <span>Previous step</span>
                 </button>
 
-                {!isFinalStep ? (
+                <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => {
-                      setWalkthroughStepIdx((i) => i + 1);
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
-                  >
-                    <span>
-                      Next: Step {walkthroughStepIdx + 2} (
-                      {guidedSteps[walkthroughStepIdx + 1].title.slice(0, 32)}
-                      {guidedSteps[walkthroughStepIdx + 1].title.length > 32
-                        ? "…"
-                        : ""}
+                    onClick={() =>
+                      onToggleRecipeStep(
+                        recipe.id,
+                        "walkthrough",
+                        walkthroughStepIdx
                       )
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                      isStepChecked
+                        ? "bg-[var(--safety-green-ink)] text-white"
+                        : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                    }`}
+                  >
+                    <Check className="h-3.5 w-3.5" />
+                    <span>
+                      {isStepChecked ? "Step Complete" : "Mark Step Done"}
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5" />
                   </button>
-                ) : (
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    {recipe.relatedCoursePart && (
-                      <Link
-                        href={recipe.relatedCoursePart.href}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] hover:bg-[var(--accent-teal)] hover:text-white"
-                      >
-                        <span>{recipe.relatedCoursePart.label}</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    )}
+
+                  {!isFinalStep ? (
                     <button
                       type="button"
                       onClick={() => {
-                        closeWalkthrough();
+                        setWalkthroughStepIdx((i) => i + 1);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
                     >
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Return to all workshops</span>
+                      <span>
+                        Next: Step {walkthroughStepIdx + 2} (
+                        {guidedSteps[walkthroughStepIdx + 1].title.slice(0, 32)}
+                        {guidedSteps[walkthroughStepIdx + 1].title.length > 32
+                          ? "…"
+                          : ""}
+                        )
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </button>
-                  </div>
-                )}
+                  ) : (
+                    <>
+                      {recipe.relatedCoursePart && (
+                        <Link
+                          href={recipe.relatedCoursePart.href}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)] bg-[var(--bg-sage-tint)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] hover:bg-[var(--accent-teal)] hover:text-white"
+                        >
+                          <span>{recipe.relatedCoursePart.label}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!isStepChecked) {
+                            onToggleRecipeStep(
+                              recipe.id,
+                              "walkthrough",
+                              walkthroughStepIdx
+                            );
+                          }
+                          closeWalkthrough();
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Complete &amp; Return to Workshops</span>
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -1333,16 +1533,68 @@ export function WorkRecipes({
             role="tablist"
             onKeyDown={onTabListKeyDown}
             aria-label="Filter workshops by category"
-            className="flex flex-wrap gap-1.5"
+            className={`flex flex-wrap gap-1.5 transition-opacity ${
+              searchQuery.trim() ? "opacity-55" : ""
+            }`}
           >
             <button
               type="button"
               role="tab"
-              aria-selected={selectedCategory === "all"}
-              tabIndex={selectedCategory === "all" ? 0 : -1}
-              onClick={() => setSelectedCategory("all")}
+              aria-selected={
+                !searchQuery.trim() &&
+                selectedCategory === "all" &&
+                selectedLevel === "all" &&
+                !showAllWorkshops
+              }
+              tabIndex={
+                !searchQuery.trim() &&
+                selectedCategory === "all" &&
+                selectedLevel === "all" &&
+                !showAllWorkshops
+                  ? 0
+                  : -1
+              }
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedCategory("all");
+                setSelectedLevel("all");
+                setShowAllWorkshops(false);
+              }}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                selectedCategory === "all"
+                !searchQuery.trim() &&
+                selectedCategory === "all" &&
+                selectedLevel === "all" &&
+                !showAllWorkshops
+                  ? "bg-[var(--ink-primary)] text-white"
+                  : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              Starter Favorites ({RECOMMENDED_STARTER_IDS.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={
+                !searchQuery.trim() &&
+                selectedCategory === "all" &&
+                (showAllWorkshops || selectedLevel !== "all")
+              }
+              tabIndex={
+                !searchQuery.trim() &&
+                selectedCategory === "all" &&
+                (showAllWorkshops || selectedLevel !== "all")
+                  ? 0
+                  : -1
+              }
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedCategory("all");
+                setShowAllWorkshops(true);
+              }}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                !searchQuery.trim() &&
+                selectedCategory === "all" &&
+                (showAllWorkshops || selectedLevel !== "all")
                   ? "bg-[var(--ink-primary)] text-white"
                   : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
@@ -1351,7 +1603,7 @@ export function WorkRecipes({
             </button>
             {populatedCategories.map((cat) => {
               const count = recipes.filter((r) => r.category === cat.id).length;
-              const active = selectedCategory === cat.id;
+              const active = !searchQuery.trim() && selectedCategory === cat.id;
               return (
                 <button
                   key={cat.id}
@@ -1359,7 +1611,11 @@ export function WorkRecipes({
                   role="tab"
                   aria-selected={active}
                   tabIndex={active ? 0 : -1}
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => {
+                    setSearchQuery("");
+                    setSelectedCategory(cat.id);
+                    setShowAllWorkshops(true);
+                  }}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
                       ? "bg-[var(--accent-teal)] text-white"
@@ -1396,7 +1652,11 @@ export function WorkRecipes({
         </div>
 
         {/* Complexity Level Filter Strip (Lego Blocks Ladder) */}
-        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+        <div
+          className={`mt-3 flex flex-wrap items-center gap-1.5 text-xs transition-opacity ${
+            searchQuery.trim() ? "opacity-55" : ""
+          }`}
+        >
           <span className="mr-1 inline-flex items-center gap-1 font-semibold text-[var(--ink-muted)]">
             <Layers className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
             <span>Skill ladder:</span>
@@ -1409,7 +1669,7 @@ export function WorkRecipes({
               { id: 3 as const, label: LEVEL_META[3].label },
             ] as const
           ).map((lvl) => {
-            const active = selectedLevel === lvl.id;
+            const active = !searchQuery.trim() && selectedLevel === lvl.id;
             const count =
               lvl.id === "all"
                 ? recipes.length
@@ -1418,7 +1678,11 @@ export function WorkRecipes({
               <button
                 key={String(lvl.id)}
                 type="button"
-                onClick={() => setSelectedLevel(lvl.id)}
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedLevel(lvl.id);
+                  if (lvl.id !== "all") setShowAllWorkshops(true);
+                }}
                 className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
                   active
                     ? "bg-[var(--accent-terracotta)] text-white"
@@ -1436,11 +1700,13 @@ export function WorkRecipes({
           searchQuery.trim()) && (
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
             <span>
-              {selectedCategory !== "all" && categoryMap.get(selectedCategory)
-                ? categoryMap.get(selectedCategory)?.summary
-                : selectedLevel !== "all"
-                  ? `Showing ${LEVEL_META[selectedLevel].label} workshops`
-                  : `Search results for "${searchQuery.trim()}"`}
+              {searchQuery.trim()
+                ? `Searching all ${recipes.length} workshops for "${searchQuery.trim()}" (category and level filters paused)`
+                : selectedCategory !== "all" && categoryMap.get(selectedCategory)
+                  ? categoryMap.get(selectedCategory)?.summary
+                  : selectedLevel !== "all"
+                    ? `Showing ${LEVEL_META[selectedLevel].label} workshops`
+                    : ""}
             </span>
             <span className="font-semibold text-[var(--ink-secondary)]">
               Showing {filteredRecipes.length} of {recipes.length} workshops
@@ -1644,19 +1910,21 @@ export function WorkRecipes({
                           <a
                             href={matchingSkill.downloadUrl}
                             download={`${matchingSkill.slug}-SKILL.md`}
+                            title="Download reusable checklist instructions (.md)"
                             className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                           >
                             <Download className="h-3 w-3 text-[var(--accent-teal)]" />
-                            <span>SKILL.md</span>
+                            <span>Checklist (.md)</span>
                           </a>
 
                           <a
                             href={matchingSkill.zipUrl}
                             download={`${matchingSkill.slug}.zip`}
+                            title="Download ready-to-upload ZIP bundle for Claude or Copilot Cowork"
                             className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                           >
                             <Download className="h-3 w-3 text-[var(--accent-teal)]" />
-                            <span>.zip</span>
+                            <span>ZIP</span>
                           </a>
                         </div>
                       ) : (

@@ -206,7 +206,7 @@ export function FiveLevelsDiagram() {
     {
       num: 1 as const,
       label: "1-to-1 Chat",
-      summary: "Ask for one thing, get one result back",
+      summary: "One request, one reply",
       cardClass:
         "border-[var(--accent-teal)]/40 bg-[var(--safety-green-bg)]/80",
       badgeClass: "bg-[var(--accent-teal)] text-white",
@@ -214,28 +214,28 @@ export function FiveLevelsDiagram() {
     {
       num: 2 as const,
       label: "Multi-Step Workflow",
-      summary: "Files run through a fixed order of steps",
+      summary: "Fixed steps with gates",
       cardClass: "border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/80",
       badgeClass: "bg-[var(--accent-teal-dark)] text-white",
     },
     {
       num: 3 as const,
       label: "Single Agent",
-      summary: "One agent plans a goal and runs its steps",
+      summary: "Plans, runs, checks",
       cardClass: "border-[var(--border-strong)] bg-[var(--bg-surface)]",
       badgeClass: "bg-[var(--ink-primary)] text-white",
     },
     {
       num: 4 as const,
       label: "Orchestrator & Sub-Agents",
-      summary: "One lead plans and directs a specialist team",
+      summary: "Lead directs specialists",
       cardClass: "border-[var(--accent-ochre)]/45 bg-[var(--bg-amber-tint)]/80",
       badgeClass: "bg-[var(--accent-ochre)] text-white",
     },
     {
       num: 5 as const,
       label: "Fleet",
-      summary: "Parallel orchestrators running multi-tier teams",
+      summary: "Parallel agent teams",
       cardClass:
         "border-[var(--accent-terracotta)]/45 bg-[var(--bg-warm-tint)]/85",
       badgeClass: "bg-[var(--accent-terracotta)] text-white",
@@ -422,10 +422,10 @@ export function ChainWithGatesDiagram() {
 /** 9. Five Phases, Separate Roles (/images/engagement-phases.webp) */
 export function EngagementPhasesDiagram() {
   const buildPhases = [
-    { num: "1", phase: "Scope", role: "Lead" },
-    { num: "2", phase: "Count", role: "Analyst" },
+    { num: "1", phase: "Scope", role: "Orchestrator" },
+    { num: "2", phase: "Diagnose", role: "Analyst" },
     { num: "3", phase: "Options", role: "Strategist" },
-    { num: "4", phase: "Recommend", role: "Lead" },
+    { num: "4", phase: "Recommend", role: "Drafter" },
   ];
 
   return (
@@ -460,7 +460,7 @@ export function EngagementPhasesDiagram() {
             </ol>
           </div>
 
-          {/* Center Fresh Chat Divider */}
+          {/* Center Isolated Sub-Agent Divider */}
           <div className="flex items-center justify-center gap-2 md:flex-col">
             <div
               aria-hidden="true"
@@ -471,7 +471,7 @@ export function EngagementPhasesDiagram() {
                 aria-hidden="true"
                 className="h-3.5 w-3.5 text-[var(--accent-terracotta)]"
               />
-              <span>Fresh Chat</span>
+              <span>Isolated Sub-Agent</span>
             </span>
             <div
               aria-hidden="true"
@@ -495,7 +495,7 @@ export function EngagementPhasesDiagram() {
                   </span>
                 </div>
                 <span className="text-xs font-medium text-[var(--accent-terracotta-dark)]">
-                  Critic
+                  Red-Team Critic
                 </span>
               </div>
 

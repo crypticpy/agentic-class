@@ -13,6 +13,8 @@ metadata:
 ## Objective
 Help a non-developer decide whether something an agent built is good enough, by checking what it does and not how it is written.
 
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Operating Rules
 1. **Do not change any file while reviewing.** Report first. The user decides what to fix.
 2. **Test behavior against known answers.** A result is confirmed only when it matches a number or fact the user can check by hand.

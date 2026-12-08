@@ -88,8 +88,19 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
       hash,
     });
     if (legacyAppScreen) {
+      const requestedScreen = params.get("screen") || params.get("lesson");
+      const requestedTool = params.get("tool");
+      const targetScreen =
+        requestedScreen === "d-2-lovable-build" ||
+        requestedScreen === "d-10-replit-setup"
+          ? requestedScreen
+          : legacyAppScreen.id;
+      const toolParam =
+        requestedTool === "lovable" || requestedTool === "replit"
+          ? `&tool=${encodeURIComponent(requestedTool)}`
+          : "";
       router.replace(
-        `/build-an-app?screen=${encodeURIComponent(legacyAppScreen.id)}`
+        `/build-an-app?screen=${encodeURIComponent(targetScreen)}${toolParam}`
       );
       return;
     }
