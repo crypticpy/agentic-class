@@ -37,6 +37,7 @@ import {
   type VideoSkillTier,
   type WatchTrack,
   formatEntryMix,
+  watchListVideos,
 } from "@data/video-library";
 import { COURSE_LESSON_TOTAL } from "@data/course-outline";
 import type { ResourceItem, ResourceTrack } from "@/lib/types";
@@ -973,6 +974,10 @@ export function VideoLibraryClient({
                       .map((id) => hubById.get(id))
                       .filter((hub): hub is VideoHubEntry => Boolean(hub))
                   );
+                  const packVideoCount = track.weeks.reduce(
+                    (sum, week) => sum + watchListVideos(week.watchList).length,
+                    0
+                  );
 
                   return (
                     <article
@@ -999,7 +1004,8 @@ export function VideoLibraryClient({
                           {track.audience}
                         </p>
                         <p className="mt-2.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                          4-week sequence · {packMix}
+                          4-week sequence · {packVideoCount}{" "}
+                          {packVideoCount === 1 ? "video" : "videos"} · {packMix}
                         </p>
                       </div>
 
