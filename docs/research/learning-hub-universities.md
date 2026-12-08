@@ -39,7 +39,7 @@
 - **Exact Title:** Leading Enterprise Agentic AI Development (LEAAID) Certificate Program
 - **School / Faculty / Instructor(s):** Carnegie Mellon University, Heinz College of Information Systems and Public Policy (CMU interdisciplinary faculty and senior practitioners, including Dr. Anand Rao and Heinz leadership tied to CMU's Chief Data and AI Officer framework, with institutional framing from Prof. Ramayya Krishnan)
 - **Delivery Verification:** Direct university faculty and executive education team at CMU Heinz College (`heinz.cmu.edu`), NOT a third-party OPM.
-- **Verified Live URL:** `https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-ai-development-certificate-program`
+- **Verified Live URL:** `https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-artificial-intelligence-development-certificate-program`
 - **Cost Tier:** `paid` ($4,250 tuition for the live virtual cohort certificate program)
 - **Effort Estimate & Best For:** Five live 4-hour virtual modules (~20 hours of live sessions across roughly 5 weeks, plus optional prototyping labs). Best for CIOs, Chief Data and AI Officers, and senior public-sector or enterprise tech leaders who need a governance, risk, red-teaming, and multi-agent rollout blueprint.
 - **Suggested Learning Hub Track:** `strategy-governance` (secondary: `it-leadership`)

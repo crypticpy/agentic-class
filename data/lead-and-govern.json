@@ -110,15 +110,15 @@
         {
           "title": "Using AI More Does Not Reassure Workers, Managers Do",
           "publisher": "Gallup",
-          "year": "2025",
-          "url": "https://www.gallup.com/workplace/654829/using-ai-more-does-not-reassure-workers-managers-do.aspx",
-          "why": "Shows that frequent AI users report higher job-obsolescence anxiety than infrequent users unless managers provide visible, supportive guidance."
+          "year": "2026",
+          "url": "https://www.gallup.com/workplace/713231/ai-not-reassure-workers-managers-do.aspx",
+          "why": "Shows that workers who use AI daily or several times a week are more than twice as likely to fear their jobs will be eliminated within five years, and that strong, supportive managers do the most to ease that fear."
         },
         {
           "title": "U.S. Workers Are More Worried Than Hopeful About Future AI Use in the Workplace",
           "publisher": "Pew Research Center",
           "year": "2025",
-          "url": "https://www.pewresearch.org/short-reads/2025/02/25/u-s-workers-are-more-worried-than-hopeful-about-future-ai-use-in-the-workplace/",
+          "url": "https://www.pewresearch.org/social-trends/2025/02/25/u-s-workers-are-more-worried-than-hopeful-about-future-ai-use-in-the-workplace/",
           "why": "Provides a non-vendor baseline of 5,273 U.S. workers showing that worry (52%) and overwhelm (33%) are the default starting emotions in most workplaces."
         },
         {
@@ -371,10 +371,10 @@
         },
         {
           "title": "A Framework for Determining When AI Can Make Decisions",
-          "publisher": "MIT CISR / MIT Sloan Management Review",
+          "publisher": "MIT Sloan School of Management (Ideas Made to Matter), on MIT CISR research",
           "year": "2026",
-          "url": "https://sloanreview.mit.edu/article/a-framework-for-determining-when-ai-can-make-decisions",
-          "why": "Introduces the 2x2 AI Decision Matrix explaining why consequential and strategic decisions require strict human decision authority and formal governance."
+          "url": "https://mitsloan.mit.edu/ideas-made-to-matter/a-framework-determining-when-ai-can-make-decisions",
+          "why": "Introduces the 2x2 AI Decision Matrix (risk vs. ambiguity), showing that high-risk decisions need humans monitoring and handling exceptions, and that strategic decisions need humans in the lead."
         },
         {
           "title": "GovAI Coalition Templates & San Jose AI Governance Handbook",
@@ -625,18 +625,18 @@
       ],
       "citations": [
         {
-          "title": "FinOps for AI: Framework Capability",
+          "title": "FinOps for AI: Framework Technology Category",
           "publisher": "FinOps Foundation",
           "year": "2026",
-          "url": "https://www.finops.org/framework/capabilities/finops-for-ai/",
-          "why": "Sets the industry standard for governing both metered token workloads and SaaS seat reclamation with unit-cost discipline."
+          "url": "https://www.finops.org/framework/technology-categories/ai/",
+          "why": "Applies the FinOps Framework to AI spend, treating tokens as a core cost meter and setting unit-cost measures such as cost per token and cost per inference, plus governance for approving and tracking AI projects."
         },
         {
           "title": "The Pulse: Token Spend Breaks Budgets - What Next?",
           "publisher": "Gergely Orosz (The Pragmatic Engineer)",
           "year": "2026",
-          "url": "https://blog.pragmaticengineer.com/the-pulse-token-spend-breaks-budgets/",
-          "why": "Documents real-world 10x to 15x token spend spikes across 15 organizations when agentic tools ran without caps or routing."
+          "url": "https://blog.pragmaticengineer.com/the-pulse-token-spend-breaks-budgets-what-next/",
+          "why": "Gathers reports from developers at 15 companies, including token spend that grew about 10x to 15x in six months as teams defaulted to the most expensive models."
         },
         {
           "title": "You Are Not a Model. Don't Price Per Token.",
@@ -649,21 +649,21 @@
           "title": "The State of AI in 2026: On the Road to ROI",
           "publisher": "McKinsey & Company (QuantumBlack)",
           "year": "2026",
-          "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-in-2026-on-the-road-to-roi",
-          "why": "Shows why 80% individual productivity gains only convert into enterprise value when organizations redesign workflows instead of just buying seats."
+          "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+          "why": "Finds that 80% of respondents say AI improved their individual productivity, yet only 37% report any enterprise profit impact, and that the top performers redesign workflows around AI instead of adding it to existing ones."
         },
         {
-          "title": "Microsoft Copilot Pricing and Plans",
+          "title": "Microsoft Copilot Plans and Pricing (Enterprise)",
           "publisher": "Microsoft",
           "year": "2026",
-          "url": "https://www.microsoft.com/en-us/copilot/copilot-pricing-and-plans",
-          "why": "Verifies $0 incremental Copilot Chat eligibility alongside paid Copilot Business ($21/user/mo) and Enterprise ($30/user/mo) plans."
+          "url": "https://www.microsoft.com/en-us/copilot/pricing/enterprise",
+          "why": "Confirms Copilot Chat is included at no added cost with eligible Microsoft 365 plans and lists Microsoft 365 Copilot at $30/user/mo paid yearly. The Business plans tab lists Copilot Business from $21/user/mo before promotional discounts."
         },
         {
           "title": "Microsoft Copilot Studio Billing Rates and Management",
           "publisher": "Microsoft Learn",
           "year": "2026",
-          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-rates-management",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management",
           "why": "Details exact credit multipliers (1 credit classic, 2 credits generative, 10 credits tenant graph grounding) that drive real agent costs."
         }
       ],
@@ -925,8 +925,8 @@
           "title": "Water and Wastewater Sector Cybersecurity Hub",
           "publisher": "Cybersecurity and Infrastructure Security Agency (CISA)",
           "year": "2026",
-          "url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/water-and-wastewater-cybersecurity",
-          "why": "Provides authoritative federal guidance for keeping utility OT/SCADA networks, PLCs, and HMIs strictly segmented from general cloud tools."
+          "url": "https://www.cisa.gov/water",
+          "why": "Gathers official CISA and EPA cybersecurity help for water and wastewater utilities, including free vulnerability scanning, baseline security goals, and incident response guides for the systems that run treatment plants."
         }
       ],
       "templateSlug": "governance-lanes-and-shadow-ai-plan",
@@ -1018,11 +1018,11 @@
       ],
       "citations": [
         {
-          "title": "Mitigate Microsoft 365 Copilot Oversharing",
+          "title": "Secure & Governed Data Foundation for Microsoft Copilot (Deployment Blueprint)",
           "publisher": "Microsoft Learn",
           "year": "2026",
-          "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-oversharing",
-          "why": "Provides Microsoft's official blueprint for discovering oversharing with Purview DSPM for AI, containing exposure, and applying sensitivity labels."
+          "url": "https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance",
+          "why": "Provides Microsoft's official blueprint for fixing oversharing before and during a Copilot rollout, using Microsoft Purview and SharePoint Advanced Management to find high-risk sites, apply interim access limits, and set lasting guardrails."
         },
         {
           "title": "Restricted Content Discovery for SharePoint Sites",
@@ -1287,10 +1287,10 @@
           "why": "Establishes the federal shared governance benchmark combining Chief AI Officers and enterprise governance boards with annual AI use case inventories and continuous post-deployment monitoring."
         },
         {
-          "title": "Artificial Intelligence Inventory & GovAI Coalition",
+          "title": "Artificial Intelligence & Inventory (with GovAI Coalition)",
           "publisher": "City of San Jose Information Technology Department",
           "year": "2024 to 2026",
-          "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory",
+          "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/digital-privacy/ai-reviews-algorithm-register",
           "why": "Demonstrates a real-world municipal AI registry pairing plain-language tool summaries with standardized vendor AI FactSheets and open-source civic governance handbooks."
         },
         {
@@ -1304,7 +1304,7 @@
           "title": "The State of AI: How Organizations Are Rewiring to Capture Value",
           "publisher": "McKinsey & Company",
           "year": "2025",
-          "url": "https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value",
+          "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value",
           "why": "Provides global empirical backing for federated hub-and-spoke governance, showing top organizations centralize risk and data governance while distributing AI adoption across business units."
         },
         {

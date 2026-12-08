@@ -209,7 +209,7 @@
           "provider": "Carnegie Mellon University / Harvard Business School Online",
           "costTier": "paid",
           "why": "Direct university executive programs for enterprise agentic governance (CMU) or operating-model redesign (HBS).",
-          "href": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-ai-development-certificate-program",
+          "href": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-artificial-intelligence-development-certificate-program",
           "internal": false
         }
       ]
@@ -411,7 +411,7 @@
               "costTier": "free",
               "effort": "~30 to 60 min",
               "whyHere": "Sets shared definitions for process mapping, root-cause analysis, and defect rates before you gather operational metrics.",
-              "href": "https://asq.org/quality-resources/lean-six-sigma",
+              "href": "https://asq.org/quality-resources/six-sigma",
               "internal": false,
               "core": true
             },
@@ -521,7 +521,7 @@
               "costTier": "free",
               "effort": "~1 to 2 hrs",
               "whyHere": "Grounds you in short inspect-and-adapt cycles so internal AI pilots ship in testable increments instead of risky year-long projects.",
-              "href": "https://www.scrum.org/courses/open-assessments",
+              "href": "https://www.scrum.org/open-assessments",
               "internal": false,
               "core": true
             },
@@ -809,7 +809,7 @@
               "costTier": "paid",
               "effort": "~20 hrs (5 live virtual modules)",
               "whyHere": "Culminates your executive path with CMU faculty blueprints on agentic governance and red-teaming (or choose HBS Online AI Essentials or CMU Tepper).",
-              "href": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-ai-development-certificate-program",
+              "href": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-artificial-intelligence-development-certificate-program",
               "internal": false
             },
             {
@@ -1386,8 +1386,8 @@
           "prereq": "Leadership or tech-strategy role",
           "bestFor": "CIOs, Chief Data and AI Officers, and senior enterprise or public-sector leaders building a governance, red-teaming, and multi-agent rollout blueprint directly with CMU faculty.",
           "startLabel": "View CMU Heinz Program",
-          "startUrl": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-ai-development-certificate-program",
-          "url": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-ai-development-certificate-program",
+          "startUrl": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-artificial-intelligence-development-certificate-program",
+          "url": "https://www.heinz.cmu.edu/programs/executive-education/leading-enterprise-agentic-artificial-intelligence-development-certificate-program",
           "verified": true
         },
         {
@@ -1630,8 +1630,8 @@
           "prereq": "ISO 27001 / management-system familiarity helpful",
           "bestFor": "Organizations formalizing an auditable AI management system alongside ISO 27001 information security practices.",
           "startLabel": "View ISO 42001",
-          "startUrl": "https://www.iso.org/standard/81230.html",
-          "url": "https://www.iso.org/standard/81230.html",
+          "startUrl": "https://www.iso.org/standard/42001",
+          "url": "https://www.iso.org/standard/42001",
           "verified": true
         }
       ]
@@ -1676,8 +1676,8 @@
           "prereq": "None",
           "bestFor": "Learning the DMAIC framework (Define, Measure, Analyze, Improve, Control) so teams fix broken handoffs first and measure before-and-after AI results accurately.",
           "startLabel": "Preview Course 1",
-          "startUrl": "https://www.coursera.org/learn/six-sigma-principles",
-          "url": "https://www.coursera.org/specializations/six-sigma-yellow-belt",
+          "startUrl": "https://www.coursera.org/learn/six-sigma-principles2",
+          "url": "https://www.coursera.org/specializations/six-sigma-fundamentals",
           "verified": true,
           "hubLabel": "Full Specialization"
         },
@@ -1720,8 +1720,8 @@
           "prereq": "None",
           "bestFor": "Fast, vendor-neutral orientation to process mapping, root-cause analysis, and defect measurement so teams agree on shared baseline definitions before proposing an AI pilot.",
           "startLabel": "Read ASQ Guide",
-          "startUrl": "https://asq.org/quality-resources/lean-six-sigma",
-          "url": "https://asq.org/quality-resources/lean-six-sigma",
+          "startUrl": "https://asq.org/quality-resources/six-sigma",
+          "url": "https://asq.org/quality-resources/six-sigma",
           "verified": true
         },
         {
@@ -1764,7 +1764,7 @@
           "bestFor": "Turning fuzzy workplace ideas into concrete user personas, problem scenarios, and testable hypotheses so teams require real proof of user value before funding builds.",
           "startLabel": "Preview Course 1",
           "startUrl": "https://www.coursera.org/learn/uva-darden-digital-product-management",
-          "url": "https://www.coursera.org/specializations/digital-product-management",
+          "url": "https://www.coursera.org/specializations/uva-darden-digital-product-management",
           "verified": true,
           "hubLabel": "Full Specialization"
         },
@@ -1806,7 +1806,7 @@
           "prereq": "None",
           "bestFor": "Learning empirical process control (transparency, inspection, and adaptation in short increments) so teams run small, time-boxed AI pilots instead of risky year-long projects.",
           "startLabel": "Take Free Assessments",
-          "startUrl": "https://www.scrum.org/courses/open-assessments",
+          "startUrl": "https://www.scrum.org/open-assessments",
           "url": "https://scrumguides.org/",
           "verified": true,
           "hubLabel": "Read Official Scrum Guide"
@@ -2117,7 +2117,7 @@
           "summary": "Free NIST-aligned municipal AI policies, Vendor FactSheets, Algorithmic Impact Assessments, and incident-response templates built by government for government.",
           "startLabel": "Read San José Handbook",
           "startUrl": "https://digitalgovernmenthub.org/library/san-jose-ai-governance-handbook/",
-          "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/govai-coalition",
+          "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory/govai-coalition/templates-resources",
           "verified": true,
           "hubLabel": "GovAI Coalition Templates"
         },
@@ -2213,7 +2213,7 @@
           ],
           "summary": "Curated library of state/local digital policies alongside official Microsoft 365 Government Community Cloud (GCC) compliance documentation.",
           "startLabel": "Open M365 GCC Copilot Docs",
-          "startUrl": "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/microsoft-365-copilot",
+          "startUrl": "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
           "url": "https://digitalgovernmenthub.org/",
           "verified": true,
           "hubLabel": "Digital Government Hub"
@@ -2419,7 +2419,7 @@
         "manager"
       ],
       "bestFor": "Managers and executives learning to move from point solutions to system-level workflow redesign while separating AI prediction from human judgment.",
-      "url": "https://store.hbr.org/product/power-and-prediction-the-disruptive-economics-of-artificial-intelligence/10557",
+      "url": "https://store.hbr.org/product/power-and-prediction-the-disruptive-economics-of-artificial-intelligence/10580",
       "verified": true
     },
     {

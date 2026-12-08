@@ -41,8 +41,8 @@ Automating a broken workflow only makes mistakes happen faster. This track equip
 ### 1. Six Sigma Yellow Belt Specialization
 - **Exact Title:** Six Sigma Yellow Belt Specialization (Course 1: *Six Sigma Principles*)
 - **School / Faculty / Organization:** University System of Georgia, developed and taught directly by faculty from Kennesaw State University's Southern Polytechnic College of Engineering and Engineering Technology: Dr. Gregory Wiles, Dr. Bill Bailey, Dr. David Cook, and Dr. Christina Scherrer. Direct university delivery (no OPM white-label). Rated ~4.7/5 on Coursera across thousands of reviews.
-- **URL:** `https://www.coursera.org/specializations/six-sigma-yellow-belt`
-- **startUrl:** `https://www.coursera.org/learn/six-sigma-principles`
+- **URL:** `https://www.coursera.org/specializations/six-sigma-fundamentals`
+- **startUrl:** `https://www.coursera.org/learn/six-sigma-principles2`
 - **Cost Tier:** `freemium`
 - **Cost Note:** Free Module 1 preview on Coursera. Full access across all 4 courses and the completion certificate require a Coursera subscription (~$49/month or Coursera Plus), with Financial Aid available for eligible learners.
 - **Effort Estimate:** ~10 to 15 hours for Course 1 (*Six Sigma Principles*); ~3 to 6 months at 3 to 5 hours per week for the full 4-course specialization (Define, Measure, Analyze, Improve, Control).
@@ -63,8 +63,8 @@ Automating a broken workflow only makes mistakes happen faster. This track equip
 ### 3. What Is Lean Six Sigma? (ASQ Official Quality Resources)
 - **Exact Title:** What Is Lean Six Sigma? (ASQ Official Quality Resources & Overview)
 - **School / Faculty / Organization:** American Society for Quality (ASQ), the official first-party professional standards and quality management organization. Direct first-party delivery (no OPM white-label).
-- **URL:** `https://asq.org/quality-resources/lean-six-sigma`
-- **startUrl:** `https://asq.org/quality-resources/lean-six-sigma`
+- **URL:** `https://asq.org/quality-resources/six-sigma`
+- **startUrl:** `https://asq.org/quality-resources/six-sigma`
 - **Cost Tier:** `free`
 - **Cost Note:** 100% free open-access reference guide, glossary, and quality tool overviews from ASQ with no account required.
 - **Effort Estimate:** ~30 to 60 minutes for a practical executive and staff orientation.
@@ -78,7 +78,7 @@ Automating a broken workflow only makes mistakes happen faster. This track equip
 ### 4. Digital Product Management: Modern Fundamentals (with Agile Meets Design Thinking)
 - **Exact Title:** Digital Product Management: Modern Fundamentals *(and Course 2 companion: Agile Meets Design Thinking, inside the Digital Product Management Specialization)*
 - **School / Faculty / Organization:** University of Virginia, Darden School of Business (supported by the Batten Institute). Taught directly by Alex Cowan, Faculty Fellow at UVA Darden. Direct university delivery (no OPM white-label). Rated 4.7/5 across 5,400+ reviews for *Modern Fundamentals* and 4.7/5 across 3,500+ reviews for *Agile Meets Design Thinking*.
-- **URL:** `https://www.coursera.org/specializations/digital-product-management`
+- **URL:** `https://www.coursera.org/specializations/uva-darden-digital-product-management`
 - **startUrl:** `https://www.coursera.org/learn/uva-darden-digital-product-management` *(Direct link to Course 2, Agile Meets Design Thinking: `https://www.coursera.org/learn/uva-darden-getting-started-agile`)*
 - **Cost Tier:** `freemium`
 - **Cost Note:** Free Module 1 preview on Coursera. Full course access and completion certificates require a Coursera subscription (~$49/month or Coursera Plus), with Financial Aid available for eligible learners.
@@ -101,7 +101,7 @@ Automating a broken workflow only makes mistakes happen faster. This track equip
 - **Exact Title:** The Scrum Guide & Scrum.org Open Assessments
 - **School / Faculty / Organization:** Scrum.org and ScrumGuides.org, maintained directly by Scrum co-creators Ken Schwaber and Jeff Sutherland. Official first-party standard (no OPM white-label).
 - **URL:** `https://scrumguides.org/`
-- **startUrl:** `https://www.scrum.org/courses/open-assessments`
+- **startUrl:** `https://www.scrum.org/open-assessments`
 - **Cost Tier:** `free`
 - **Cost Note:** 100% free official guide (read online or download PDF) and unlimited free practice assessments (Scrum Open, Product Owner Open, Developer Open, and Scrum with Kanban Open).
 - **Effort Estimate:** ~1 to 2 hours to read the official guide and test your understanding with the Scrum Open and Product Owner Open assessments.
