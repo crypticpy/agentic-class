@@ -69,4 +69,4 @@
 ## Guardrail Reminder Card (Keep Visible)
 * **Measure:** Reclaimed capacity, errors caught by human review, quality improvement, and team confidence.
 * **Never Measure:** Weekly prompt counts, login streaks, or fake "headcount equivalents" from saved minutes.
-* **Portal Reference:** Full leadership briefings and templates live at `/field-guide`.
+* **Playbook Reference:** Full leadership briefings and templates live on the **Leadership Playbook** page, under **Lead & Govern** in the top menu (https://agentic-class-coral.vercel.app/field-guide; swap in your agency's own link if you run a copy).

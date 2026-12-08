@@ -34,7 +34,6 @@ interface PlaybookSectionProps {
   onToggleWatched: (resourceId: string) => void;
   onOpenTranslator: (term?: string) => void;
   onJumpToSkill?: (slug: string) => void;
-  onCompletePlaybook?: () => void;
   embeddedInCourse?: boolean;
 }
 
@@ -46,7 +45,6 @@ export function PlaybookSection({
   onToggleStage,
   onToggleWatched,
   onOpenTranslator,
-  onCompletePlaybook,
   embeddedInCourse = false,
 }: PlaybookSectionProps) {
   const [activeStage, setActiveStage] = useState<number>(0);
@@ -127,15 +125,19 @@ export function PlaybookSection({
                 Skim Stages 1 to 6 as your roadmap for Parts 1 to 3. Next, on{" "}
                 <strong>Screen 1.4</strong>, you will practice{" "}
                 <strong>Stage 0 (Project Folder &amp; Brief)</strong> hands-on.
+                When you have skimmed the stages, use{" "}
+                <strong>Mark this screen done</strong> at the bottom.
               </p>
             )}
           </div>
 
-          <div className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
-            {completedStages.includes(0) ? "Setup done" : "Setup to do"} ·{" "}
-            {completedStages.filter((n) => n > 0).length} of {mainStages.length}{" "}
-            stages checked
-          </div>
+          {!embeddedInCourse && (
+            <div className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
+              {completedStages.includes(0) ? "Setup done" : "Setup to do"} ·{" "}
+              {completedStages.filter((n) => n > 0).length} of{" "}
+              {mainStages.length} stages checked
+            </div>
+          )}
         </div>
 
         {/* Warm Editorial Visual Journey Map */}
@@ -252,30 +254,27 @@ export function PlaybookSection({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  const willMarkDone = !isStageDone;
-                  onToggleStage(stage.stage);
-                  if (embeddedInCourse && stage.stage === 6 && willMarkDone) {
-                    onCompletePlaybook?.();
-                  }
-                }}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
-                  isStageDone
-                    ? "bg-[var(--safety-green-ink)] text-white"
-                    : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                }`}
-              >
-                <Check className="h-3.5 w-3.5" />
-                <span>{isStageDone ? "Stage Checked Off" : "Mark Stage Done"}</span>
-              </button>
+              {!embeddedInCourse && (
+                <button
+                  type="button"
+                  onClick={() => onToggleStage(stage.stage)}
+                  aria-pressed={isStageDone}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+                    isStageDone
+                      ? "bg-[var(--safety-green-ink)] text-white"
+                      : "border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                  }`}
+                >
+                  <Check className="h-3.5 w-3.5" />
+                  <span>
+                    {isStageDone ? "Stage Checked Off" : "Mark Stage Done"}
+                  </span>
+                </button>
+              )}
 
               {stage.relatedSkillSlug && (
                 <Link
                   href={`/skills?skill=${encodeURIComponent(stage.relatedSkillSlug)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-terracotta)] hover:text-[var(--accent-terracotta-dark)]"
                 >
                   <Wrench className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
@@ -286,10 +285,6 @@ export function PlaybookSection({
                       PLAYBOOK_SKILL_FALLBACK_TITLES[stage.relatedSkillSlug] ??
                       stage.relatedSkillSlug}
                   </span>
-                  <ExternalLink
-                    className="h-3 w-3 text-[var(--ink-muted)]"
-                    aria-hidden="true"
-                  />
                 </Link>
               )}
             </div>

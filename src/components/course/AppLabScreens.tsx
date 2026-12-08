@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { assetUrl } from "@/lib/assetUrl";
 import {
   Building2,
@@ -18,6 +19,7 @@ import {
   Laptop,
   Layers,
   MessageSquare,
+  RotateCcw,
   ShieldAlert,
   ShieldCheck,
   ShieldQuestion,
@@ -59,10 +61,13 @@ const INITIAL_EQUIPMENT = [
   },
 ];
 
+// Same topics and categories as public/practice/lunch-and-learn-ideas.csv,
+// listed most-voted first. Cards keep this order when upvoted so they never
+// jump out from under the cursor.
 const INITIAL_IDEAS = [
-  { id: "L-1", topic: "Excel Copilot in 15 Minutes", tag: "Data", votes: 14 },
-  { id: "L-2", topic: "Accessible Flyers Fast", tag: "Design", votes: 9 },
-  { id: "L-3", topic: "Turning SOPs into Job Aids", tag: "Training", votes: 11 },
+  { id: "L-1", topic: "Excel Copilot in 15 Minutes", tag: "Data & Excel", votes: 14 },
+  { id: "L-3", topic: "Turning SOPs into Job Aids", tag: "Everyday AI", votes: 11 },
+  { id: "L-2", topic: "Accessible Flyers Fast", tag: "Design & Comms", votes: 9 },
 ];
 
 export function ArtifactVsAppScreen() {
@@ -76,12 +81,24 @@ export function ArtifactVsAppScreen() {
           Going from an AI Artifact to a real app
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-          If you have ever built a quick tool inside a{" "}
-          <strong>Claude Artifact</strong> or <strong>Gemini Canvas</strong>,
-          you already know how it feels to direct AI. Moving from a single
-          preview inside a chat to a real app adds four straightforward pieces
-          so teammates can bookmark it, save real updates, and rely on it next
-          week.
+          Some AI chat tools can build a small working tool, like a calculator
+          or a checklist, and show it in a preview panel next to the chat.
+          Claude calls that panel an <strong>Artifact</strong>; Gemini calls it{" "}
+          <strong>Canvas</strong>. If you have tried one, you already know how
+          it feels to direct AI. If you have not, that is fine: Screen 2 shows
+          you how to start. Moving from a single preview inside a chat to a
+          real app adds four straightforward pieces so teammates can bookmark
+          it, save real updates, and rely on it next week.
+        </p>
+        <p className="mt-2.5 flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/60 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-primary)]">
+          <Laptop className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal)]" />
+          <span>
+            <strong className="font-semibold">Phone or computer?</strong> On a
+            phone you can read every screen, watch the videos, and draft your
+            1-page app plan. The hands-on building screens need a laptop or
+            desktop computer, because saving files and checking for errors
+            need a full web browser.
+          </span>
         </p>
       </div>
 
@@ -209,10 +226,20 @@ export function ArtifactVsAppScreen() {
         <strong className="font-semibold text-[var(--accent-teal-dark)]">
           You still don&apos;t have to write code by hand.
         </strong>{" "}
-        The same habits from Parts 1 to 3 (a short{" "}
-        <code className="font-mono text-xs">Project_Brief.md</code>, made-up
-        sample rows, and checking the plan before building) are what keep AI
-        coding tools on track.
+        Three simple habits keep AI building tools on track: a short project
+        brief (a one-page note on what you are building, who it is for, and
+        what to leave out; some tools save it as a file called{" "}
+        <code className="font-mono text-xs">Project_Brief.md</code>), made-up
+        sample rows, and checking the AI&apos;s plan before it builds. Parts 1
+        to 3 of the{" "}
+        <Link
+          href="/learn"
+          className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+        >
+          Core Course
+        </Link>{" "}
+        practice these habits. Skipped them? You can still start here: each
+        screen explains what you need as you go.
       </div>
     </div>
   );
@@ -240,6 +267,61 @@ export function WhereYouBuildScreen() {
           own, and save local coding tools like Claude Code or Codex for a
           personal computer.
         </p>
+
+        <details className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+          <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
+            Using ChatGPT? Trouble saving the .html file?
+          </summary>
+          <div className="mt-2 space-y-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <p>
+              <strong className="font-semibold text-[var(--ink-primary)]">
+                You need a computer for this step.
+              </strong>{" "}
+              Phones and tablets usually cannot open a saved file as a working
+              page. Use a Windows PC or a Mac.
+            </p>
+            <p>
+              <strong className="font-semibold text-[var(--ink-primary)]">
+                1. Show file extensions
+              </strong>{" "}
+              (the letters after the dot, like .html) so you can check the
+              name. Windows 11: in File Explorer, click View, then Show, then
+              File name extensions. Windows 10: View tab, tick File name
+              extensions. Mac: in Finder, open Finder, then Settings, then
+              Advanced, and tick Show all filename extensions.
+            </p>
+            <p>
+              <strong className="font-semibold text-[var(--ink-primary)]">
+                2. Save it on Windows (Notepad):
+              </strong>{" "}
+              paste the code, choose File, then Save as. Set{" "}
+              <strong className="font-semibold">Save as type</strong> to{" "}
+              <strong className="font-semibold">All files</strong>, type the
+              name <code className="font-mono">tracker.html</code>, and click
+              Save.
+            </p>
+            <p>
+              <strong className="font-semibold text-[var(--ink-primary)]">
+                2. Save it on a Mac (TextEdit):
+              </strong>{" "}
+              open a new document and choose Format, then{" "}
+              <strong className="font-semibold">Make Plain Text</strong>{" "}
+              before you paste. Then choose File, then Save, name it{" "}
+              <code className="font-mono">tracker.html</code>, and click{" "}
+              <strong className="font-semibold">Use .html</strong> when asked.
+            </p>
+            <p>
+              <strong className="font-semibold text-[var(--ink-primary)]">
+                3. Open it:
+              </strong>{" "}
+              double-click the file. If you see code instead of buttons, the
+              name probably ends in .txt; rename it to end in .html. On a Mac
+              it may open in Safari. If buttons do not respond or your entries
+              vanish, right-click the file, choose Open With, and pick Chrome
+              or Edge.
+            </p>
+          </div>
+        </details>
       </div>
 
       {/* Plain-Language progression banner */}
@@ -380,7 +462,7 @@ export function WhereYouBuildScreen() {
                   tool: "ChatGPT (.html file)",
                   tier: "Free on all plans",
                   catch:
-                    "Runs locally in Chrome or Edge on your own computer; save as tracker.html and double-click.",
+                    "Needs a computer, not a phone. Save as tracker.html and double-click to open it in Chrome or Edge (see the saving tips above).",
                 },
                 {
                   tool: "Replit Starter",
@@ -483,10 +565,10 @@ export function VersionControlGearScreen({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-            Build a Starter App · Screen 4 · Key Terms &amp; Safety Gear
+            Build a Starter App · Screen 4 · Git &amp; Save Gear
           </p>
           <h2 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
-            Version Control, GitHub, Azure DevOps &amp; Safety Gear
+            Version Control, GitHub &amp; Azure DevOps Explained
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
             As soon as you move past a single chat preview, a handful of terms
@@ -647,9 +729,10 @@ export function StarterAppLabScreen({
           Preview two starter apps &amp; the files behind them
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-          Before you plan and build your own prototype in Screens 6 to 11, try
-          a finished Cedar Hollow mini-app below and skim the plain-language list
-          of the files that make it work.
+          Screens 5 to 11 walk you through planning and building your own
+          prototype. Before you start, try a finished Cedar Hollow mini-app
+          below and skim the plain-language list of the files that make it
+          work.
         </p>
       </div>
 
@@ -782,9 +865,23 @@ export function StarterAppLabScreen({
                 browser.
               </p>
             </div>
-            <span className="rounded-full bg-[var(--safety-green-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--safety-green-ink)]">
-              Made-up sample data
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[var(--safety-green-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--safety-green-ink)]">
+                Made-up sample data
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  activeExample.id === "equipment-signout"
+                    ? setDemoEquipment(INITIAL_EQUIPMENT)
+                    : setDemoIdeas(INITIAL_IDEAS)
+                }
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+              >
+                <RotateCcw className="h-3 w-3 text-[var(--accent-teal)]" aria-hidden="true" />
+                <span>Reset preview</span>
+              </button>
+            </div>
           </div>
 
           {activeExample.id === "equipment-signout" ? (
@@ -855,39 +952,37 @@ export function StarterAppLabScreen({
             </div>
           ) : (
             <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
-              {[...demoIdeas]
-                .sort((a, b) => b.votes - a.votes)
-                .map((idea) => (
-                  <div
-                    key={idea.id}
-                    className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5"
-                  >
-                    <div>
-                      <span className="rounded-full bg-[var(--bg-warm-tint)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
-                        {idea.tag}
-                      </span>
-                      <p className="mt-2 text-sm font-semibold text-[var(--ink-primary)]">
-                        {idea.topic}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setDemoIdeas((prev) =>
-                          prev.map((item) =>
-                            item.id === idea.id
-                              ? { ...item, votes: item.votes + 1 }
-                              : item
-                          )
-                        )
-                      }
-                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
-                    >
-                      <ThumbsUp className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                      <span>Upvote ({idea.votes})</span>
-                    </button>
+              {demoIdeas.map((idea) => (
+                <div
+                  key={idea.id}
+                  className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5"
+                >
+                  <div>
+                    <span className="rounded-full bg-[var(--bg-warm-tint)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
+                      {idea.tag}
+                    </span>
+                    <p className="mt-2 text-sm font-semibold text-[var(--ink-primary)]">
+                      {idea.topic}
+                    </p>
                   </div>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDemoIdeas((prev) =>
+                        prev.map((item) =>
+                          item.id === idea.id
+                            ? { ...item, votes: item.votes + 1 }
+                            : item
+                        )
+                      )
+                    }
+                    className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                  >
+                    <ThumbsUp className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                    <span>Upvote ({idea.votes})</span>
+                  </button>
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -971,9 +1066,10 @@ export function StarterAppLabScreen({
               </p>
               <p className="mt-1 text-xs leading-relaxed text-[var(--ink-primary)]">
                 Click <strong>Next</strong> below to keep moving in order. Screens{" "}
-                <strong>5 through 11</strong> walk you step by step through
-                folders, your 1-page app plan, building your first prototype, save
-                points, data storage, and the safety check.{" "}
+                <strong>5 to 11</strong> walk you step by step through
+                folders, your 1-page app plan, building your first prototype,
+                optional hosting practice, save points, data storage, and the
+                safety check.{" "}
                 <span className="text-[var(--ink-secondary)]">
                   ({activeExample.storageRecommendation})
                 </span>
@@ -994,7 +1090,7 @@ export function StarterAppLabScreen({
                 {copiedKey === `starter-${activeExample.id}` ? (
                   <>
                     <Check className="h-3.5 w-3.5" />
-                    <span>Copied Coach Prompt!</span>
+                    <span>Copied Starter Prompt!</span>
                   </>
                 ) : (
                   <>

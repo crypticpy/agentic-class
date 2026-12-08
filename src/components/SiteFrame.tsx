@@ -46,8 +46,80 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
+export interface ResumeTarget {
+  href: string;
+  label: string;
+}
+
+/**
+ * The one "where should I pick up?" rule for the whole site. The home hero and
+ * the saved-progress bar both use it, so they never point a learner two ways.
+ */
+export function getResumeTarget(
+  progress: LearningProgressState | undefined,
+  totalLessons: number = COURSE_LESSON_TOTAL
+): ResumeTarget {
+  const completedLessonIds = progress?.completedLessonIds ?? [];
+  const completedAppSteps = progress?.completedAppSteps ?? [];
+  const recipeStepChecks = progress?.recipeStepChecks ?? {};
+  const completedLessons = countCourseLessonsDone(
+    completedLessonIds,
+    completedAppSteps
+  );
+  const appBuilderDone = countAppBuilderDone(
+    completedLessonIds,
+    completedAppSteps
+  );
+  const workDone = WORK_SECTION.countDone(completedAppSteps);
+  const bridgeDone = BRIDGE_SECTION.countDone(completedAppSteps);
+  const leadDone = LEAD_GOVERN_MODULES.filter((mod) =>
+    completedAppSteps.includes(leadProgressKey(mod.id))
+  ).length;
+  const guideDone = GUIDE_ENTRIES.filter((entry) =>
+    completedAppSteps.includes(guideProgressKey(entry.id))
+  ).length;
+  const hasActiveRecipe = Object.values(recipeStepChecks).some(
+    (steps) => steps.length > 0
+  );
+
+  if (completedLessons > 0 && completedLessons < totalLessons) {
+    return { href: "/learn", label: "Resume Core Course" };
+  }
+  if (workDone > 0 && workDone < WORK_SCREEN_TOTAL) {
+    return { href: WORK_ROUTE, label: "Resume Advanced Workflows" };
+  }
+  if (appBuilderDone > 0 && appBuilderDone < APP_BUILDER_SCREEN_TOTAL) {
+    return { href: APP_BUILDER_ROUTE, label: "Resume Build a Starter App" };
+  }
+  if (bridgeDone > 0 && bridgeDone < BRIDGE_SCREEN_TOTAL) {
+    return { href: BRIDGE_ROUTE, label: "Resume Folder-Based AI Tools" };
+  }
+  if (hasActiveRecipe) {
+    return { href: "/projects", label: "Continue Work Recipes" };
+  }
+  if (completedLessons >= totalLessons && workDone < WORK_SCREEN_TOTAL) {
+    return { href: WORK_ROUTE, label: "Start Advanced Workflows" };
+  }
+  if (leadDone > 0 && leadDone < LEAD_GOVERN_MODULE_TOTAL) {
+    return { href: GUIDE_ROUTE, label: "Continue Leadership Playbook" };
+  }
+  if (guideDone > 0 && guideDone < GUIDE_ENTRY_TOTAL) {
+    return {
+      href: `${GUIDE_ROUTE}?view=concepts`,
+      label: "Continue AI Concepts Field Guide",
+    };
+  }
+  if (completedLessons >= totalLessons) {
+    return { href: "/learn", label: "Review Core Course" };
+  }
+  return { href: "/learn", label: "Start Core Course (Part 1)" };
+}
+
 interface SiteFrameProps {
-  children: (controls: { openTranslator: (term?: string) => void }) => ReactNode;
+  children: (controls: {
+    openTranslator: (term?: string) => void;
+    openProgress: () => void;
+  }) => ReactNode;
   breadcrumbs?: BreadcrumbItem[];
   progressState?: LearningProgressState;
   progressSummary?: ProgressSummary;
@@ -182,33 +254,7 @@ export function SiteFrame({
       completedAppSteps.length > 0 ||
       activeRecipesCount > 0);
 
-  const resumeTarget = (() => {
-    if (completedLessons > 0 && completedLessons < totalLessons) {
-      return { href: "/learn", label: "Resume Core Course" };
-    }
-    if (workDone > 0 && workDone < WORK_SCREEN_TOTAL) {
-      return { href: WORK_ROUTE, label: "Resume Advanced Workflows" };
-    }
-    if (appBuilderDone > 0 && appBuilderDone < APP_BUILDER_SCREEN_TOTAL) {
-      return { href: APP_BUILDER_ROUTE, label: "Resume Build a Starter App" };
-    }
-    if (bridgeDone > 0 && bridgeDone < BRIDGE_SCREEN_TOTAL) {
-      return { href: BRIDGE_ROUTE, label: "Resume Folder-Based AI Tools" };
-    }
-    if (activeRecipesCount > 0) {
-      return { href: "/projects", label: "Continue Work Recipes" };
-    }
-    if (completedLessons >= totalLessons && workDone < WORK_SCREEN_TOTAL) {
-      return { href: WORK_ROUTE, label: "Start Advanced Workflows" };
-    }
-    if (leadDone > 0 && leadDone < LEAD_GOVERN_MODULE_TOTAL) {
-      return { href: GUIDE_ROUTE, label: "Continue Lead & Govern" };
-    }
-    if (guideDone > 0 && guideDone < GUIDE_ENTRY_TOTAL) {
-      return { href: `${GUIDE_ROUTE}?view=concepts`, label: "Continue AI Concepts" };
-    }
-    return { href: "/learn", label: "Open Core Course" };
-  })();
+  const resumeTarget = getResumeTarget(progressState, totalLessons);
 
   const progressSummaryParts: string[] = [];
   if (completedLessons > 0) {
@@ -217,7 +263,11 @@ export function SiteFrame({
     );
   }
   if (activeRecipesCount > 0) {
-    progressSummaryParts.push(`${activeRecipesCount} Work Recipes`);
+    progressSummaryParts.push(
+      `${activeRecipesCount} Work ${
+        activeRecipesCount === 1 ? "Recipe" : "Recipes"
+      } started`
+    );
   }
   if (workDone > 0) {
     progressSummaryParts.push(
@@ -226,21 +276,23 @@ export function SiteFrame({
   }
   if (appBuilderDone > 0) {
     progressSummaryParts.push(
-      `${appBuilderDone}/${APP_BUILDER_SCREEN_TOTAL} Starter App`
+      `${appBuilderDone}/${APP_BUILDER_SCREEN_TOTAL} Build a Starter App`
     );
   }
   if (bridgeDone > 0) {
     progressSummaryParts.push(
-      `${bridgeDone}/${BRIDGE_SCREEN_TOTAL} Folder Tools`
+      `${bridgeDone}/${BRIDGE_SCREEN_TOTAL} Folder-Based AI Tools`
     );
   }
   if (leadDone > 0) {
     progressSummaryParts.push(
-      `${leadDone}/${LEAD_GOVERN_MODULE_TOTAL} Lead & Govern`
+      `${leadDone}/${LEAD_GOVERN_MODULE_TOTAL} Leadership Playbook`
     );
   }
   if (guideDone > 0) {
-    progressSummaryParts.push(`${guideDone}/${GUIDE_ENTRY_TOTAL} AI Concepts`);
+    progressSummaryParts.push(
+      `${guideDone}/${GUIDE_ENTRY_TOTAL} AI Concepts Field Guide`
+    );
   }
 
   return (
@@ -409,7 +461,12 @@ export function SiteFrame({
           </div>
         )}
 
-        <main className="flex-1">{children({ openTranslator })}</main>
+        <main className="flex-1">
+          {children({
+            openTranslator,
+            openProgress: () => setProgressModalOpen(true),
+          })}
+        </main>
 
         <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-10 print:hidden">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:px-6">
@@ -451,25 +508,25 @@ export function SiteFrame({
                 href="/build-an-app"
                 className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
-                Starter Apps
+                Build a Starter App
               </Link>
               <Link
                 href="/build-bigger-projects"
                 className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
-                Folder Tools
+                Folder-Based AI Tools
               </Link>
               <Link
                 href="/field-guide"
                 className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
-                Lead &amp; Govern
+                Leadership Playbook
               </Link>
               <Link
                 href="/resources"
                 className="font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
-                Learning Hub
+                Courses &amp; Career Plans
               </Link>
               <Link
                 href="/videos"
@@ -607,7 +664,7 @@ export function SiteFrame({
               Self-Attested AI Readiness &amp; Impact Brief
             </h1>
             <p style={{ marginTop: "0.25rem", fontSize: "10.5pt" }}>
-              {`Getting Started with AI at Work · Generated on ${activePrintSummary.generatedOn} · ${activePrintSummary.totalDone} of ${activePrintSummary.totalLessons} Core Course screens completed`}
+              {`Getting Started with AI at Work · Generated on ${activePrintSummary.generatedOn} · Self-attested from progress saved in this browser`}
             </p>
             <pre
               style={{

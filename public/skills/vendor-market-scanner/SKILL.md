@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Vendor & Market Scan
 ---
 
@@ -15,6 +16,9 @@ Give a busy manager a fair first picture of a market: what kinds of products exi
 
 
 **Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+
+**Before you start:** This checklist needs live web search (sometimes called Search, Browse, or Research). If you cannot search the web in this chat, say so at the start and ask the user to paste the pages or links to work from. Never fill in facts from memory.
+
 ## Data & Accuracy Rules
 1. **Vendor words are claims.** Anything from a vendor's own website or sales sheet is a claim until an independent source supports it.
 2. **Link and date everything.** Every fact needs a source link and the date on the source. If there is no date, say so.

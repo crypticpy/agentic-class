@@ -1,6 +1,10 @@
 # SCORM 1.2 LMS Launch Kit (1-Page Admin Guide)
 
 > **What This Kit Does:** Keeps **Getting Started with AI at Work** completely zero-login while still letting staff launch it from your Learning Management System (LMS) and log a standard **Completed** record. No database, SSO integration, or learner PII leaves your LMS. Works **out of the box** against the live public portal (`https://agentic-class-coral.vercel.app/learn`) or can be pointed at your own agency fork in one line.
+>
+> **Who Does What:** Your LMS administrator uploads this package once. Learners never touch these files; they just open the course in your LMS.
+>
+> **Completion Is Self-Reported:** The LMS records **Completed** when a learner clicks **Confirm Completion & Record in LMS**. The launcher cannot see which lessons someone finished on the playbook site, so treat the record as an honor-system attendance mark, not a test score.
 
 ---
 
@@ -30,7 +34,7 @@
    ```
 3. Replace that URL with your hosted fork address (for example, `https://ai-playbook.youragency.gov/learn` or a specific route such as `/projects` or `/field-guide`).
 4. Save `index.html`.
-5. Rebuild the ZIP cleanly by running `node scripts/build-template-bundles.mjs` from the repository root, or manually zip **only** `imsmanifest.xml`, `index.html`, and `README.md` directly at the root of `scorm-launch-wrapper.zip` (do not wrap them inside an extra nested subfolder, or most LMS uploaders will report "missing imsmanifest.xml").
+5. Rebuild the ZIP: select **only** `imsmanifest.xml`, `index.html`, and `README.md` and zip those three files together (in Windows, right-click > **Send to > Compressed (zipped) folder**; on a Mac, right-click > **Compress 3 Items**). Keep them at the top of the ZIP, not inside an extra folder, or most LMS uploaders will report "missing imsmanifest.xml". *(If you maintain your own copy of the playbook's project files, `node scripts/build-template-bundles.mjs` from the project folder does the same thing.)*
 
 ---
 
@@ -51,7 +55,7 @@
 ### Moodle
 1. Open your course, turn **Edit mode** on, and select **Add an activity or resource > SCORM package**.
 2. Drag `scorm-launch-wrapper.zip` into the **Package file** box.
-3. Under **Appearance**, choose **Current window** or **New window**; under **Activity completion**, set **Require status: Completed**.
+3. Under **Appearance**, set **Display package** to **New window** (so learners can switch back to the launcher and confirm completion); under **Activity completion**, set **Require status: Completed**.
 4. Save and test with a non-admin Student role (Moodle does not always store completion for Admin preview clicks).
 
 ### Canvas LMS
@@ -63,6 +67,6 @@
 ---
 
 ## Quick Troubleshooting
-* **"Missing imsmanifest.xml" on upload:** Make sure you selected both files (`imsmanifest.xml` and `index.html`) directly and zipped them, rather than zipping the parent folder.
+* **"Missing imsmanifest.xml" on upload:** Make sure you selected all three files (`imsmanifest.xml`, `index.html`, and `README.md`) directly and zipped them, rather than zipping the parent folder.
 * **Portal tab blocked by browser:** Instruct learners to click the teal **Open Learning Portal (New Tab)** button directly (user-initiated clicks bypass pop-up blockers).
 * **Status stuck on In Progress:** Confirm the learner returned to the LMS launcher tab and clicked **Confirm Completion & Record in LMS** before closing the LMS window.

@@ -91,20 +91,20 @@ function RiskValueMatrixDiagram() {
       <div className="p-4 sm:p-5">
         {/* Column axis + Hard Risk Gate header */}
         <div className="mb-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
-          <p className="text-center text-[11px] font-bold uppercase tracking-wider text-[var(--safety-green-ink)]">
+          <p className="text-center text-xs font-bold uppercase tracking-wider text-[var(--safety-green-ink)]">
             Low Risk
           </p>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-terracotta)] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-terracotta)] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
             <ShieldAlert aria-hidden="true" className="h-3 w-3 shrink-0" />
             <span>Hard Risk Gate</span>
           </span>
-          <p className="text-center text-[11px] font-bold uppercase tracking-wider text-[var(--safety-red-ink)]">
+          <p className="text-center text-xs font-bold uppercase tracking-wider text-[var(--safety-red-ink)]">
             High Risk
           </p>
         </div>
 
         {/* Row 1: High Value */}
-        <div className="mb-1.5 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-teal-dark)]">
+        <div className="mb-1.5 flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[var(--accent-teal-dark)]">
           <ArrowUp aria-hidden="true" className="h-3 w-3" />
           <span>High Value</span>
         </div>
@@ -140,7 +140,7 @@ function RiskValueMatrixDiagram() {
         </div>
 
         {/* Row 2: Low Value */}
-        <div className="mb-1.5 mt-3 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+        <div className="mb-1.5 mt-3 flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
           <ArrowDown aria-hidden="true" className="h-3 w-3" />
           <span>Low</span>
         </div>
@@ -183,7 +183,7 @@ function RiskValueMatrixDiagram() {
 function CostDecisionTreeDiagram() {
   const tiers = [
     {
-      title: "Tier 3: Metered Credits",
+      title: "Plan C: Metered Credits & API",
       meta: "Shared bots · Hard cap",
       widthClass: "w-[84%] sm:w-[52%]",
       cardClass:
@@ -193,7 +193,7 @@ function CostDecisionTreeDiagram() {
       Icon: Gauge,
     },
     {
-      title: "Tier 2: Paid Seat",
+      title: "Plan B: Paid Work Seat",
       meta: "15-30% daily · 90-day check",
       widthClass: "w-[92%] sm:w-[74%]",
       cardClass:
@@ -203,7 +203,7 @@ function CostDecisionTreeDiagram() {
       Icon: Users,
     },
     {
-      title: "Tier 1: Included Chat",
+      title: "Plan A: Included Chat",
       meta: "60-75% staff · $0 extra",
       widthClass: "w-full",
       cardClass:
@@ -248,7 +248,7 @@ function CostDecisionTreeDiagram() {
 function GovernanceLanesDiagram() {
   const lanes = [
     {
-      title: "Everyday Safe",
+      title: "Lane 1: Everyday Safe",
       chips: ["Approved chat", "Green data", "Instant"],
       laneClass:
         "border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-teal)] bg-[var(--safety-green-bg)]/70",
@@ -258,7 +258,7 @@ function GovernanceLanesDiagram() {
       Icon: Zap,
     },
     {
-      title: "Vendor AI",
+      title: "Lane 2: Embedded Vendor",
       chips: ["Built-in", "Yellow data", "Quick check"],
       laneClass:
         "border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-ochre)] bg-[var(--bg-amber-tint)]/75",
@@ -268,7 +268,7 @@ function GovernanceLanesDiagram() {
       Icon: Clock,
     },
     {
-      title: "Connected",
+      title: "Lane 3: Connected & Shared",
       chips: ["Live systems", "IT gate", "Off-switch"],
       laneClass:
         "border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-terracotta)] bg-[var(--bg-warm-tint)]/85",
@@ -327,7 +327,7 @@ function GovernanceLanesDiagram() {
   );
 }
 
-/** 4. Two-Level Maintenance (/images/lead-ongoing-maintenance.webp) */
+/** 4. Shared Maintenance (/images/lead-ongoing-maintenance.webp) */
 function OngoingMaintenanceDiagram() {
   const ownerItems = [
     "Owner + backup",
@@ -341,13 +341,16 @@ function OngoingMaintenanceDiagram() {
   ];
 
   return (
-    <div role="region" aria-label="Two-Level Maintenance">
-      <DiagramTitleBar title="Two-Level Maintenance" />
+    <div role="region" aria-label="Shared Maintenance">
+      <DiagramTitleBar title="Shared Maintenance" />
       <div className="p-4 sm:p-5">
         <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr]">
-          {/* Left Panel: Department Owner */}
+          {/* Left Panel: First Line, Department Owner */}
           <div className="rounded-xl border border-[var(--accent-teal)]/45 bg-[var(--bg-sage-tint)]/70 p-4">
-            <p className="font-editorial text-sm font-semibold text-[var(--accent-teal-dark)] sm:text-base">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-teal-dark)]">
+              First line
+            </p>
+            <p className="mt-0.5 font-editorial text-sm font-semibold text-[var(--accent-teal-dark)] sm:text-base">
               Department Owner
             </p>
             <ul className="mt-2.5 flex flex-col gap-1.5">
@@ -391,9 +394,12 @@ function OngoingMaintenanceDiagram() {
             />
           </div>
 
-          {/* Right Panel: Central IT */}
+          {/* Right Panel: Second Line, Central IT */}
           <div className="rounded-xl border border-[var(--accent-terracotta)]/45 bg-[var(--bg-warm-tint)]/80 p-4">
-            <p className="font-editorial text-sm font-semibold text-[var(--accent-terracotta-dark)] sm:text-base">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-terracotta-dark)]">
+              Second line
+            </p>
+            <p className="mt-0.5 font-editorial text-sm font-semibold text-[var(--accent-terracotta-dark)] sm:text-base">
               Central IT
             </p>
             <ul className="mt-2.5 flex flex-col gap-1.5">
@@ -575,19 +581,19 @@ const STRUCTURED_DIAGRAMS: Record<string, ComponentType> = {
   "/images/chain-with-gates.webp": ChainWithGatesDiagram,
   "/images/engagement-phases.webp": EngagementPhasesDiagram,
   "/images/project-loop.webp": ProjectLoopDiagram,
-  // Wave 2 — Core Course & Starter App (4 diagrams)
+  // Wave 2: Core Course & Starter App (4 diagrams)
   "/images/four-stage-journey.webp": FourStageJourneyDiagram,
   "/images/playbook-journey.webp": PlaybookJourneyDiagram,
   "/images/building-blocks-visual.webp": BuildingBlocksDiagram,
   "/images/app-safety-gear.webp": AppSafetyGearDiagram,
-  // Wave 2 — Lead & Govern + Team Memory (6 diagrams)
+  // Wave 2: Lead & Govern + Team Memory (6 diagrams)
   "/images/guide-leading-governance.webp": LeadHeroPillarsDiagram,
   "lead-signoff-tiers": LeadSignOffTiersDiagram,
   "/images/lead-learning-ecosystem.webp": LeadLearningEcosystemDiagram,
   "/images/lead-it-connector-gate.webp": LeadItKeycardScopeDiagram,
   "/images/guide-leading-teams.webp": LeadLeadingTeamsDiagram,
   "/images/standing-team-memory.webp": StandingTeamMemoryDiagram,
-  // Wave 2 — AI Concepts Field Guide (7 diagrams)
+  // Wave 2: AI Concepts Field Guide (7 diagrams)
   "/images/guide-ai-as-teacher.webp": AiAsTeacherDiagram,
   "/images/guide-project-ideas.webp": ProjectIdeasFilterDiagram,
   "/images/guide-connectors.webp": ConnectorsKeycardDiagram,
@@ -595,14 +601,14 @@ const STRUCTURED_DIAGRAMS: Record<string, ComponentType> = {
   "/images/guide-agent-workbench.webp": AgentWorkbenchDiagram,
   "/images/guide-run-your-own.webp": RunYourOwnAgentDiagram,
   "/images/guide-agent-loop.webp": AgentLoopDiagram,
-  // Wave 3 — Core Course & Starter App (6 diagrams)
+  // Wave 3: Core Course & Starter App (6 diagrams)
   "/images/grounded-vs-open-chat.webp": GroundedVsOpenChatDiagram,
   "/images/five-csv-traps.webp": FiveCsvTrapsDiagram,
   "/images/who-decides-diagram.webp": WhoDecidesDiagram,
   "/images/project-folder-anatomy.webp": ProjectFolderAnatomyDiagram,
   "/images/ai-council-roles.webp": AiCouncilRolesDiagram,
   "/images/where-app-data-lives.webp": WhereAppDataLivesDiagram,
-  // Wave 3 — Workflows, Folder Tools & Lead & Govern (8 diagrams)
+  // Wave 3: Workflows, Folder Tools & Lead & Govern (8 diagrams)
   "/images/ten-minute-review.webp": TenMinuteReviewDiagram,
   "/images/ready-when-you-arrive.webp": ReadyWhenYouArriveDiagram,
   "/images/morning-desk.webp": MorningDeskDiagram,
@@ -611,7 +617,7 @@ const STRUCTURED_DIAGRAMS: Record<string, ComponentType> = {
   "/images/three-tests.webp": ThreeTestsDiagram,
   "/images/lead-embedded-ai-sweep.webp": LeadEmbeddedAiDiagram,
   "/images/guide-six-questions.webp": LeadSixChecksDiagram,
-  // Wave 3 — AI Concepts Field Guide (8 diagrams)
+  // Wave 3: AI Concepts Field Guide (8 diagrams)
   "/images/guide-good-enough.webp": GoodEnoughEvalDiagram,
   "/images/guide-simple-wins.webp": SimpleWinsRampDiagram,
   "/images/guide-keeping-up.webp": KeepingUpMonthlyDiagram,
@@ -620,77 +626,6 @@ const STRUCTURED_DIAGRAMS: Record<string, ComponentType> = {
   "/images/guide-orchestration-patterns.webp": OrchestrationPatternsDiagram,
   "/images/guide-fleet.webp": FleetDeskDiagram,
   "/images/guide-control-room.webp": ControlRoomDiagram,
-};
-
-export const VISUAL_TEXT_SUMMARIES: Record<string, string[]> = {
-  "/images/four-stage-journey.webp": [
-    "Stage 1 (Learn AI Basics Safely): Build core habits in any chat or notebook tool using Project Folders, grounded citations, verified numbers, and reusable checklists.",
-    "Stage 2 (Advanced Workflows & Build a Starter App): Apply multi-step workflows, critic passes, and scoped 3-screen prototypes to real recurring office work.",
-    "Stage 3 (Folder-Based AI Tools): Work directly inside local project folders with coding and cowork agents, using Save Points and clean file boundaries.",
-    "Stage 4 (Lead & Govern AI): Guide team rollouts with low-risk quick wins, right-sized seat budgets, clear governance lanes, and ongoing upkeep.",
-  ],
-  "/images/playbook-journey.webp": [
-    "Stage 0 (Set Up Your Project Folder): Save a 1-page Project Brief and organize official sources before asking AI to draft anything.",
-    "Stages 1 and 2 (Grounded Research & Brainstorming): Lock AI to trusted source documents with citations, then explore 2 to 3 framing angles.",
-    "Stages 3 and 4 (Plan-Before-Build & AI Council): Approve a numbered blueprint first and stress-test drafts with four reviewer roles while you keep the final call.",
-    "Stages 5 and 6 (Verified Deliverable & Saved Checklist): Fact-check numbers and citations by hand, then package winning steps into a reusable SKILL.md checklist.",
-  ],
-  "/images/building-blocks-visual.webp": [
-    "Skill (Saved Checklist): A plain-text set of repeatable instructions you can read line by line and reuse across tools.",
-    "Connector (App Keycard): Scoped, IT-approved access that lets an AI tool read or act in another workplace app.",
-    "MCP (Universal Plug): The open standard interface behind modern Connectors so AI hosts talk to external tools consistently.",
-    "Orchestrator + Human Review: A project-manager setup that coordinates multi-step work while keeping a person in charge of approvals and final checks.",
-  ],
-  "/images/app-safety-gear.webp": [
-    "Git (Save Points & Undo): Named snapshots of your working files so you can rewind in seconds if an AI edit breaks a screen.",
-    "Virtual Environment (Separate Toolboxes): Keeps each project's add-ons in its own isolated box so one experiment never breaks another.",
-    "Sandbox (Safe Practice Space): A fenced workspace running strictly on synthetic Green sample data with zero live workplace records or secrets.",
-  ],
-  "/images/guide-leading-governance.webp": [
-    "Prioritize low-risk, high-value wins: Start with recurring public or non-sensitive tasks that staff can verify in minutes.",
-    "Right-size licenses and budgets: Begin on workplace-included chat, review paid seats every 90 days, and set hard monthly caps on metered agents.",
-    "Publish three visible governance lanes: Match approval speed to actual data and system risk so staff use supported paths instead of shadow accounts.",
-    "Share Day 2 maintenance: Pair named department tool owners with a lightweight Central IT registry so active helpers stay accurate.",
-  ],
-  "/images/who-decides-diagram.webp": [
-    "1. One-Time Chat Prompt: You decide on the spot for a quick, one-off request.",
-    "2. Saved Checklist (Workflow): You write the fixed steps once, and AI follows the exact same routine every week or month.",
-    "3. Multi-Step Agent: You set the goal and guardrails, and AI chooses its own steps and tools when the path cannot be planned ahead.",
-    "Takeaway: Most recurring office routines belong in the middle option (Saved Checklist) because you already know the steps.",
-  ],
-  "/images/project-folder-anatomy.webp": [
-    "Project_Brief (Top level): A 1-page anchor stating the bottom-line goal, audience, deadline, and what is out of scope.",
-    "01_Sources: Official policy PDFs and clean, non-sensitive sample spreadsheets kept untouched.",
-    "02_Research_and_Notes: Verified summaries, section citations, and Restart Notes saved outside scrolling chat.",
-    "03_Drafts_and_Critique: Working outlines, editable page drafts, and 4-Role AI Council review decisions.",
-    "04_Final_Deliverable: The human-checked final document alongside any reusable SKILL.md checklist.",
-  ],
-  "/images/grounded-vs-open-chat.webp": [
-    "Open Chat: Pulls from general internet memory and can blend your local rules with plausible-sounding guesses.",
-    "Grounded Notebook: Answers strictly from the specific PDFs or notes you uploaded and attaches clickable [1] and [2] source citations.",
-    "Honest boundaries: When a detail is not in your uploaded files, a grounded setup states that it is not found instead of inventing an answer.",
-    "Verification habit: Always click 2 to 3 citation markers yourself and ask one 'missing-fact' test question before relying on policy answers.",
-  ],
-  "/images/five-csv-traps.webp": [
-    "1. Mixed date formats: Inconsistent month labels (such as '2026-07' mixed with 'Aug 2026') can scramble monthly groupings.",
-    "2. Duplicate rows: Identical entries (such as a September program row listed twice) quietly inflate automated totals.",
-    "3. Blank cells: Missing revenue or attendance cells may be skipped, treated as zero, or guessed unless flagged first.",
-    "4. Numbers stored as text: Quoted figures like '\"2,072\"' can be ignored by spreadsheet =SUM() formulas.",
-    "5. Missing months: Omitted program rows need a human check rather than invented numbers, paired with one manual grand-total check in Excel.",
-  ],
-  "/images/ai-council-roles.webp": [
-    "Strategy Lead: Tests whether the bottom-line goal, scope, and executive takeaway are clear.",
-    "Design & Clarity Critic: Flags dense paragraphs, visual clutter, and confusing hierarchy.",
-    "Skeptic & Evidence Checker: Hunts for unsupported claims, missing citations, privacy risks, and edge cases.",
-    "End-User Advocate: Checks whether busy frontline staff or residents can understand and act on the draft immediately.",
-    "You in the Decision Chair: Require at least 2 concrete objections per reviewer, then choose which fixes to accept or reject and why.",
-  ],
-  "/images/where-app-data-lives.webp": [
-    "1. This Browser Only (Local Storage): Saves practice entries on one device with zero account setup, ideal for solo Green-data prototypes.",
-    "2. Shared Microsoft List or Google Sheet: Gives a small team one shared table inside tools your workplace IT already supports.",
-    "3. Shared Database (such as Supabase): Powers larger multi-user apps, and requires sign-ins, Row-Level Security rules, and IT review.",
-    "Rule of thumb: Pick the simplest storage that matches who needs access, and consult IT before storing any real workplace records.",
-  ],
 };
 
 export function EditorialFigure({
@@ -722,8 +657,6 @@ export function EditorialFigure({
     );
   }
 
-  const bulletSummary = VISUAL_TEXT_SUMMARIES[src];
-
   return (
     <figure
       className={`overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 ${className}`.trim()}
@@ -744,17 +677,9 @@ export function EditorialFigure({
         <summary className="cursor-pointer rounded-md px-1.5 py-1 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">
           Plain-language text version (screen-reader &amp; translation friendly)
         </summary>
-        {bulletSummary ? (
-          <ul className="mt-1.5 list-disc space-y-1 border-t border-[var(--border-subtle)] pt-2 pl-5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-            {bulletSummary.map((bullet) => (
-              <li key={bullet}>{bullet}</li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-1.5 border-t border-[var(--border-subtle)] pt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-            {alt}
-          </p>
-        )}
+        <p className="mt-1.5 border-t border-[var(--border-subtle)] pt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          {alt}
+        </p>
       </details>
     </figure>
   );

@@ -88,7 +88,7 @@ export function LeadHeroPillarsDiagram() {
     {
       num: "3",
       title: "Lanes & IT Gates",
-      summary: "Clear tiers, shared upkeep",
+      summary: "Clear lanes, shared upkeep",
       rowClass:
         "border-[var(--accent-terracotta)]/45 border-l-4 border-l-[var(--accent-terracotta)] bg-[var(--bg-warm-tint)]/85",
       badgeClass: "bg-[var(--accent-terracotta)] text-white",
@@ -485,7 +485,7 @@ export function StandingTeamMemoryDiagram() {
                     key={item.num}
                     className="flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] sm:text-[13px]"
                   >
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-ochre)] text-[11px] font-bold text-white">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-ochre)] text-xs font-bold text-white">
                       {item.num}
                     </span>
                     <span>{item.label}</span>

@@ -12,10 +12,10 @@ skill: put-ai-to-work-coach
 | Work | Level | How it runs | What I still do | How I check it |
 | --- | --- | --- | --- | --- |
 | Compare vendor sales sheets and check reports | **Level 1: 1-to-1 Chat** | One focused request sorting claims, checking evidence, and showing cost math | Choose demo questions and decide what to ask Purchasing | Redo yearly totals on a calculator and confirm two numbers in the source |
-| Monthly complaint summary | **Level 2: Multi-Step Workflow** (and **Level 3: Single Agent** run) | Four-step chain card with human gates after each step | Decide what to recommend to the director | Check Gate 1 row count (47 unique) and recount one category at Gate 2 |
+| Monthly complaint summary | **Level 2: Multi-Step Workflows** (and **Level 3: Single Agent** run) | Four-step chain card with human gates after each step | Decide what to recommend to the director | Check Gate 1 row count (47 unique) and recount one category at Gate 2 |
 | Peer-city online booking research | **Level 3: Single Agent** | One-page goal brief handed to a research agent on public city pages | Choose the peer cities and the decision questions | Open three links and confirm the exact quote and date on each page |
 | Two-week update on the booking decision | **Level 4: Orchestrator & Sub-Agents** | Primary orchestrator directs standing Analyst, Researcher, Drafter, and isolated Critic with shared memory | Read, edit, approve, and send it personally | Ten-minute review routine, three random facts traced to source files |
-| Morning booking watch and parallel desk lanes | **Level 5: Fleet** | Monday 7:00 AM public standing order plus up to 3 bounded parallel lanes landing on one Morning Desk | Clear blocked decisions first, then review finished packets | Read every item before sharing; check live links on the Monday briefing |
+| Morning booking watch and parallel desk lanes | **Level 5: Fleets** | Monday 7:00 AM public standing order plus up to 3 bounded parallel lanes landing on one Morning Desk | Clear blocked decisions first, then review finished packets | Read every item before sharing; check live links on the Monday briefing |
 
 ## 2. My standing sub-agent team (Level 4)
 | Role | Owns | May not do | Tool / model |

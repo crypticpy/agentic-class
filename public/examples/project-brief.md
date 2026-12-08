@@ -60,7 +60,7 @@ Plain, calm, scannable. No policy jargon without a short explanation.
 
 ## 3. Milestone checklist
 
-- [ ] Frame & compare 2–3 options (one card vs. card plus cheat-sheet vs. FAQ page)
+- [ ] Frame & compare 2 to 3 options (one card vs. card plus cheat-sheet vs. FAQ page)
 - [ ] Audit sources (clean policy snapshot vs. live booking system)
 - [ ] Gather cited facts from FR-01 in an AI notebook that only answers from the policy
 - [ ] Test the card outline with the AI Council (four critics)

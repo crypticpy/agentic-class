@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Mini Training Website & New-Hire Hub Builder
 ---
 
@@ -45,6 +46,7 @@ Generate one clean, self-contained HTML file featuring:
 Give a 3-bullet note explaining how to share the finished mini-site safely inside the workplace (approved SharePoint/intranet folder, or Print-to-PDF if IT blocks `.html` files) and set a calendar reminder for the Next Scheduled Review Date.
 
 ## Optional Tool & Connector Handoff (Agent / Cowork Mode)
+_This section needs a paid plan with an agent tool such as Claude Cowork or Copilot Cowork, plus a connector your IT team has approved. In a regular chat, skip it._
 - If running inside an approved agent workspace with a SharePoint or Confluence Connector (App Keycard), check the official SOP folder on the Next Scheduled Review Date, compare the new revision against the published HTML facts, and propose exact line-by-line edits for the Document Owner to approve.
 - If the department builds multiple SOP mini-sites, offer to pair with `skill-packager` to save the 4-tab layout and freshness footer into a custom team `SKILL.md`.
 

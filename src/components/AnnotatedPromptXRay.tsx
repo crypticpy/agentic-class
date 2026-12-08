@@ -13,6 +13,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronDown,
   Copy,
   Download,
   Lightbulb,
@@ -625,6 +626,25 @@ export function AnnotatedPromptXRay({
               <span>ZIP Bundle</span>
             </a>
           </div>
+
+          <p className="mt-3 text-[11px] leading-relaxed text-[var(--ink-secondary)]">
+            The orange button copies the full checklist, which is longer than
+            the short example further down. Paste it into your AI chat, then
+            follow what the AI asks for.
+          </p>
+
+          <details className="group mt-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:text-[var(--accent-teal-dark)] [&::-webkit-details-marker]:hidden">
+              <span>See exactly what you will paste</span>
+              <ChevronDown
+                className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <pre className="max-h-72 overflow-y-auto whitespace-pre-wrap border-t border-[var(--border-subtle)] px-3.5 py-3 font-sans text-[11.5px] leading-relaxed text-[var(--ink-primary)]">
+              {matchingSkill.copyPromptText}
+            </pre>
+          </details>
         </div>
       )}
 
@@ -635,7 +655,9 @@ export function AnnotatedPromptXRay({
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>
-                Peek inside: Why a good prompt works (optional short version)
+                {matchingSkill
+                  ? "Optional: Why a good prompt works (short example)"
+                  : "Your prompt: Why each part works"}
               </span>
             </p>
             <span
@@ -800,7 +822,7 @@ export function AnnotatedPromptXRay({
           </button>
 
           <span className="text-[11px] text-[var(--ink-muted)]">
-            Desktop: click any highlight directly to switch · Keys: ← / → / Esc
+            Tap or click any numbered phrase to see why it is there.
           </span>
         </div>
       </div>

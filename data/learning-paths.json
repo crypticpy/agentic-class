@@ -200,7 +200,7 @@
                 "steps": [
                   {
                     "title": "Copy the prompt and add your project",
-                    "detail": "Click Copy prompt below. Open your AI chat and paste it into the message box. Delete the last line in square brackets and type the project line below in its place, then press Enter.",
+                    "detail": "Click Copy prompt below. Open your AI chat and paste it into the message box. Click at the very end of the pasted text and press Shift+Enter to start a new line (plain Enter sends the message too early). Type the project line below, then press Enter to send.",
                     "prompt": "My project: a one-page quick-reference card that helps new front-desk staff answer room and equipment booking questions, based on the practice Facility Booking Policy (a fictional document).",
                     "expect": "The AI asks you 5 numbered questions and waits for your answers instead of writing the brief right away.",
                     "show": "skillPrompt",
@@ -1063,7 +1063,6 @@
               "safetyLevel": "green",
               "tryExercise": "Save your recurring monthly data-cleaning checks as a reusable Saved Checklist (Skill) you can run in Excel or any AI chat.",
               "takeawayCheck": "Your team checks missing rows and mixed date formats the same way every month.",
-              "linkedSkillSlug": "dashboard-kpi-builder",
               "watchFor": [
                 "A Skill here is a Saved Checklist: a name, when to use it, and the steps to follow.",
                 "Watch her messy-data example: mixed status labels and dates are exactly the checks you'll save.",
@@ -1259,7 +1258,7 @@
                   },
                   {
                     "title": "Run the flyer brief prompt",
-                    "detail": "Click Copy prompt and paste it into your chat. Replace the bracketed last line with all of Riley's notes (in the text file press Ctrl+A, then Ctrl+C, then paste). Press Enter. This Saved Checklist stops after Step 1 to verify the event fast facts and confirm the calendar day of the week matches the date. Reply \"Confirmed, go ahead with Step 2\" to get the 3 headlines and 3-tier layout brief.",
+                    "detail": "Click Copy prompt and paste it into your chat. Click at the very end of the pasted prompt and press Shift+Enter to start a new line (plain Enter sends the message too early). Then paste all of Riley's notes (in the text file press Ctrl+A, then Ctrl+C, then come back and paste). Press Enter to send. This Saved Checklist stops after Step 1 to verify the event fast facts and confirm the calendar day of the week matches the date. Reply \"Confirmed, go ahead with Step 2\" to get the 3 headlines and 3-tier layout brief.",
                     "expect": "First turn: verified event fast facts + calendar day check waiting for your confirmation. Second turn: 3 headline options, a 3-tier layout brief, and a ready-to-paste design prompt.",
                     "show": "skillPrompt",
                     "why": "Running the Event Flyer Brief prompt settles your wording and layout hierarchy before you ever fight with fonts or templates."
@@ -1720,7 +1719,7 @@
               "lessonTitle": "Package What Worked Into a Reusable SKILL.md Checklist",
               "scenarioHook": "You have a weekly Cedar Hollow update prompt that consistently gives you good results, and your teammates keep asking you to email it to them. Here you package those steps into a single plain-text SKILL.md file that anyone can read and reuse across Claude, Copilot, ChatGPT, and Gemini.",
               "whyBetterThanPlainChat": "Instead of hunting through old chat threads to copy-paste your favorite prompt, a saved SKILL.md checklist applies your exact standards automatically whenever you need it.",
-              "nextBridge": "Now you can plan and package repeatable workflows. On Screen 3.5, you learn the secret to high-quality final deliverables: running a Polish pass with the 4-role AI Council."
+              "nextBridge": "Now you can plan and package repeatable workflows. On Screen 3.5, you run a Polish pass with the 4-role AI Council to catch problems before a draft goes out."
             }
           ]
         },
@@ -1943,7 +1942,7 @@
                     "why": "Writing a one-line 'red flag' reminder gives you a quick gut-check whenever a future AI setup starts feeling overly complicated."
                   }
                 ],
-                "whyItMatters": "Matching the simplest setup to each job (one-time prompt, Saved Checklist, or multi-step workflow) saves time and keeps you out of fragile, over-complicated setups.",
+                "whyItMatters": "Matching the simplest setup to each job (one-time prompt, Saved Checklist, or agent) saves time and keeps you out of fragile, over-complicated setups.",
                 "stuck": [
                   {
                     "problem": "The article uses words like LLM and orchestrator.",
@@ -1957,9 +1956,9 @@
                 "capabilities": []
               },
               "lessonTitle": "Right-Size Your Setup: When Simple Beats Complex",
-              "scenarioHook": "On Screen 1.2 you sorted one task before trying any of this. Now that you have seen what multi-step workflows can do, it is tempting to over-engineer every task. Here you take three real tasks from your own desk (or Cedar Hollow) and apply Anthropic's and Microsoft's golden rule: start with the simplest setup that reliably gets the job done.",
-              "whyBetterThanPlainChat": "Matching the right level of setup to each task (a prompt for one-offs, a Skill for routines, and a multi-step workflow only when needed) saves time and keeps you out of brittle automation loops.",
-              "nextBridge": "Keep this 3-task list! Congratulations on finishing the 3-Part Core Course. If you continue into Advanced Workflows, Screen 0.2 uses these exact recurring tasks to grow across five levels of AI delegation from 1-to-1 Chat and Multi-Step Workflows to Single Agents, Orchestrator & Sub-Agents, and Fleets, or jump into Work Recipes or Build a Starter App anytime."
+              "scenarioHook": "On Screen 1.2 you sorted one task before trying any of this. Now that you have seen what multi-step workflows can do, it is tempting to over-engineer every task. Here you take three real tasks from your own desk (or Cedar Hollow) and apply the golden rule from Anthropic's agent guide: start with the simplest setup that reliably gets the job done.",
+              "whyBetterThanPlainChat": "Matching the right level of setup to each task (a prompt for one-offs, a Saved Checklist for routines, and an agent only when the steps cannot be planned ahead) saves time and keeps you out of brittle automation loops.",
+              "nextBridge": "Keep this 3-task list! Congratulations on finishing the 3-Part Core Course. If you continue into Advanced Workflows, Screen 0.2 uses these exact recurring tasks to grow across the five levels of AI delegation (1-to-1 Chat, Multi-Step Workflows, Single Agent, Orchestrator & Sub-Agents, and Fleets), or jump into Work Recipes or Build a Starter App anytime."
             }
           ]
         }
@@ -1968,7 +1967,7 @@
         "recipeId": "training",
         "brief": "Finish Part 3 by running the Training Material recipe in any chat tool (Cowork or Agent mode is optional), then save your winning steps with the Skill Packager."
       },
-      "storyTitle": "Running a Real Multi-Step Workflow (and Polishing Like a Pro)",
+      "storyTitle": "Running a Real Multi-Step Workflow (and Polishing the Final Draft)",
       "whyStartHere": "Now that you have built individual deliverables, what if you did not have to guide AI through every single step? Before running a multi-step workflow on Cedar Hollow documents, we first introduce the building blocks that keep complex work reliable: Saved Checklists (SKILL.md), Grounded Sources, and App Keycards (Connectors, linked through MCP, the Universal Plug). Then you practice the conversational loop (Set the scene, Brainstorm, Plan, Build, and Polish) so you can catch blind spots early and keep strengthening a finished draft.",
       "whyThisBeatsPlainChat": "In a plain chat, you manually copy, prompt, fix, and re-explain on every turn. Combining a Project Folder with a Saved Checklist and a Plan-Before-Build check lets AI plan, draft, and review across multiple steps while you stay in charge of every decision.",
       "comparisonCallout": {
@@ -2082,7 +2081,7 @@
                   },
                   {
                     "title": "Run the Mini-App Spec prompt",
-                    "detail": "Click Copy prompt below and paste it into a new chat. Replace the line in square brackets with your six rows, then add the lines below. Press Enter. This Saved Checklist stops after Step 1 so you can confirm Version 1 scope and fields before it writes the full spec. Reply \"Confirmed, build Step 2\" to get the full spec, starter build prompt, and 5-point safety checklist.",
+                    "detail": "Click Copy prompt below and paste it into a new chat. Click at the very end of the pasted prompt and press Shift+Enter to start a new line (plain Enter sends the message too early). Click Copy on the details box below and paste them there, then press Shift+Enter again. Copying replaced your six rows on the clipboard, so go back to the practice file, copy the six rows again, and paste them on the new line. Press Enter to send. This Saved Checklist stops after Step 1 so you can confirm Version 1 scope and fields before it writes the full spec. Reply \"Confirmed, build Step 2\" to get the full spec, starter build prompt, and 5-point safety checklist.",
                     "prompt": "Front desk staff record loans and returns; the facilities lead reviews overdue items. This is a practice prototype outside Microsoft 365, using made-up data only. Version 1 must have no more than 3 screens.",
                     "expect": "First turn: Version 1 scope and data fields waiting for your approval. Second turn: a 1-page spec, copyable starter build prompt, and 5-point safety checklist.",
                     "show": "skillPrompt",
@@ -2097,7 +2096,7 @@
                   },
                   {
                     "title": "Save the plan for Screen 7",
-                    "detail": "Compare your plan with the worked example below. Then copy the whole plan into a Word document or note called 'Equipment app spec v1' and save it next to your 'App notes' file from Screen 5. Screen 7 pastes its starter build prompt straight into Gemini Canvas, Claude Artifacts, or ChatGPT (single-file HTML preview) (or Copilot Studio if IT provides it). The example also uses a 7-day loan rule (from the Facility Booking Policy in Parts 1 and 2; optional here); your plan won't include it, and that is fine.",
+                    "detail": "Compare your plan with the worked example below. Then copy the whole plan into a Word document or note called 'Equipment app spec v1' and save it next to your 'App notes' file from Screen 5. On Screen 7 you will paste the starter build prompt at the bottom of your plan into Gemini Canvas, Claude Artifacts, or ChatGPT (or Copilot Studio, if IT provides it). The example also uses a 7-day loan rule (from the Facility Booking Policy in Parts 1 and 2; optional here); your plan won't include it, and that is fine.",
                     "expect": "A saved document whose last section is a starter build prompt ready to paste.",
                     "show": "example",
                     "why": "Saving the plan with its starter build prompt at the bottom hands you a clean, ready-to-paste blueprint for Screen 7."
@@ -2178,20 +2177,20 @@
                 "steps": [
                   {
                     "title": "Open your primary AI tool and turn on its app panel",
-                    "detail": "In Gemini, open Tools (or Add files) under the prompt box and select Canvas (it builds working apps right inside the main panel). In Claude, start a normal chat with Artifacts enabled. In ChatGPT (single-file HTML preview, free on all plans), ask for one self-contained HTML file, then use the 3-step preview: (1) copy the code, (2) paste into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format > Make Plain Text) and save as tracker.html, (3) double-click tracker.html to open it in Chrome or Edge.",
+                    "detail": "In Gemini, open Tools (or Add files) under the prompt box and select Canvas (it builds working apps right inside the main panel). In Claude, start a normal chat with Artifacts enabled. In ChatGPT (single-file HTML preview, free on all plans), ask for one self-contained HTML file, then use the 3-step preview: (1) copy the code, (2) paste into Notepad (Windows) or TextEdit in Plain Text mode (Mac: Format > Make Plain Text) and save as tracker.html, (3) double-click tracker.html to open it in Chrome or Edge. The ChatGPT route needs a computer, not a phone. In Notepad, set Save as type to All files so the file doesn't end up as tracker.html.txt; in TextEdit, choose Use .html if asked. Stuck saving? Screen 2 has a step-by-step saving guide.",
                     "expect": "A clean workspace ready for your starter build prompt, with no new builder account needed.",
                     "why": "Turning on your chat tool's built-in preview panel lets you build a clickable prototype right where you already work, with no new accounts or installs."
                   },
                   {
                     "title": "Paste your starter build prompt with strict boundaries",
-                    "detail": "Copy only the starter build prompt from your Screen 6 plan, paste it in, add the guardrails below, and press Enter.",
+                    "detail": "Copy only the starter build prompt from your Screen 6 plan and paste it in. Click at the very end of the pasted prompt and press Shift+Enter to start a new line (plain Enter sends the message too early). Then copy the guardrails below, paste them, and press Enter to send.",
                     "prompt": "Build this as a single interactive web prototype using ONLY made-up sample data. Save entries in browser local storage so they stay on this device. No logins, no backend database, and no email alerts. Stick strictly to the 3 screens in my plan.",
-                    "expect": "A live, clickable preview appears right beside your chat showing your equipment list and buttons.",
+                    "expect": "In Gemini Canvas or Claude Artifacts, a live, clickable preview appears beside your chat showing your equipment list and buttons. In ChatGPT, you get one block of code: save it as tracker.html (Step 1) and double-click it to open.",
                     "why": "Pasting your scoped Screen 6 prompt with strict 'no logins, no database' guardrails keeps the preview clean and faithful to your 3 screens."
                   },
                   {
                     "title": "Test the three everyday actions",
-                    "detail": "Click through the preview like a front-desk colleague: sign out one made-up item (for example, 'Projector Kit A, Alex M.'), filter the list to show only checked-out items, and mark one item returned. Ask for one small fix at a time if anything looks off.",
+                    "detail": "Click through the preview like a front-desk colleague: sign out one made-up item (for example, 'Projector Kit A, Alex M.'), filter the list to show only checked-out items, and mark one item returned. Ask for one small fix at a time if anything looks off. In ChatGPT, save each new version over tracker.html and reload the browser tab.",
                     "expect": "Each click updates the screen right away, without extra tabs or login walls you didn't ask for.",
                     "why": "Clicking through sign-out, filter, and return like a real front-desk colleague shows right away whether the workflow feels smooth."
                   },
@@ -2300,7 +2299,7 @@
                 "steps": [
                   {
                     "title": "Inspect a real project folder layout",
-                    "detail": "Go back to Screen 3: Starter App Preview and click through the 6 files in Team Equipment Sign-Out to preview what each file holds.",
+                    "detail": "Use the 6-file list you previewed on Screen 3 (Team Equipment Sign-Out). If you want another look, click 3. Starter App Preview in the screen strip at the top, or just read the file names in Step 2's prompt.",
                     "expect": "Familiar top-level items such as Project_Brief.md, package.json, node_modules/, .gitignore, data/, and src/.",
                     "why": "Clicking around a real 6-file app folder demystifies how multi-file apps separate your brief, add-ons list, sample data, and screens."
                   },
@@ -2422,7 +2421,7 @@
                   },
                   {
                     "title": "Paste your Screen 6 starter prompt with strict guardrails",
-                    "detail": "Copy only the starter build prompt from your Screen 6 plan, paste it into the box, add the lines below, and send.",
+                    "detail": "Copy only the starter build prompt from your Screen 6 plan and paste it into the box. Click at the very end of the pasted prompt and press Shift+Enter to start a new line (plain Enter sends the message too early). Then copy the lines below, paste them, and press Enter to send.",
                     "prompt": "Use only made-up data. Store records in this browser for the practice version: no logins, no database, no emails. Keep strictly to the 3 screens in my plan.",
                     "expect": "After a minute or two, a live preview of your 3-screen app appears beside the chat.",
                     "why": "Pasting your Screen 6 prompt with clear guardrails prevents Lovable from adding extra login screens or databases you didn't ask for."
@@ -2531,7 +2530,7 @@
                   },
                   {
                     "title": "Paste your Screen 6 prompt and review the Agent's plan",
-                    "detail": "Paste only the starter build prompt from Screen 6, add the guardrails below, and send. When Replit Agent replies with a proposed plan, read it closely. Uncheck or ask it to remove logins, email alerts, or extra databases before clicking Approve & Start.",
+                    "detail": "Paste only the starter build prompt from Screen 6. Click at the very end of the pasted prompt and press Shift+Enter to start a new line (plain Enter sends the message too early). Then copy the guardrails below, paste them, and press Enter to send. When Replit Agent replies with a proposed plan, read it closely. Uncheck or ask it to remove logins, email alerts, or extra databases before clicking Approve & Start.",
                     "prompt": "Build this as a simple practice web app using ONLY made-up sample data. Save entries in browser local storage so they stay after reload. No logins, no backend database, no secrets. Keep strictly to the 3 screens in my plan.",
                     "expect": "Replit Agent builds the files, installs packages in its own sandbox, and opens a live Preview tab.",
                     "why": "Reviewing Replit Agent's proposed plan before clicking Approve keeps version 1 lean and stops unwanted features from creeping in."
@@ -2867,7 +2866,7 @@
                 "goal": "By the end you will have checked your prototype for exposed secrets, real personal data, and open data access, with a clear written result for each.",
                 "youNeed": [
                   "Your prototype from Screen 7 (Gemini Canvas, Claude Artifacts, or ChatGPT (single-file HTML preview)) or Screen 8 (Replit or Lovable), plus your storage decision from Screen 10",
-                  "Any free AI chat for the final Skeptic review",
+                  "Any free AI chat for the final four-reviewer AI Council check",
                   "About 15 minutes"
                 ],
                 "steps": [
@@ -2898,12 +2897,12 @@
                     "why": "Checking your Screen 10 storage note against database access rules ensures records cannot be read by people who shouldn't see them."
                   },
                   {
-                    "title": "Get a skeptic's second opinion",
-                    "detail": "Click Copy prompt below and paste it into a new chat. Replace the bracketed placeholder at the bottom with your app's 3-line summary from Steps 1 to 4 (see the paste template below as an example), then read the Skeptic's points closely.",
+                    "title": "Get a four-reviewer second opinion",
+                    "detail": "Click Copy prompt below and paste it into a new chat. Click at the very end of the pasted prompt and press Shift+Enter to start a new line (plain Enter sends the message too early). Then copy your app's 3-line summary from Steps 1 to 4 (the box below is an example you can copy and edit), paste it, and press Enter to send. Read what all four reviewers say.",
                     "prompt": "Prototype: 3-screen Equipment Sign-Out Tracker for front-desk staff.\nData & storage: Made-up Green sample data only; browser local storage (no shared database yet).\nSteps 1 to 4 check: No API keys or passwords in code; no real names; planning Microsoft Lists with IT for any real version.",
                     "expect": "Eight or more concrete objections from four reviewers. Anything about real data, secrets, or who can see records must be fixed before Screen 13 (or before sharing any link); cosmetic ideas can wait.",
                     "show": "skillPrompt",
-                    "why": "Running the AI Council Skeptic pass surfaces blind spots you might miss when you are close to the prototype, before anyone else opens a link."
+                    "why": "Running the four-reviewer AI Council pass surfaces blind spots you might miss when you are close to the prototype, before anyone else opens a link."
                   }
                 ],
                 "whyItMatters": "You ran the three checks that catch almost every beginner app leak: no exposed secrets, no real personal data, and records restricted to the right people.",
@@ -2927,8 +2926,8 @@
                 "prerequisiteLessonId": "d-5-supabase-data"
               },
               "lessonTitle": "Safety & Security Check: Catch Leaks Before Sharing Any Link",
-              "scenarioHook": "Prototypes look finished long before they are safe to share. Before letting anyone else open a link to your Cedar Hollow prototype, run this 3-point Safety & Security Check (no exposed keys, no real personal data, and clear data access rules), plus a skeptic's second opinion to catch blind spots.",
-              "whyBetterThanPlainChat": "Asking AI 'is this secure?' rarely catches subtle gaps; running a structured security check plus our Skeptic review lens surfaces hidden risks before a link gets forwarded.",
+              "scenarioHook": "Prototypes look finished long before they are safe to share. Before letting anyone else open a link to your Cedar Hollow prototype, run this 3-point Safety & Security Check (no exposed keys, no real personal data, and clear data access rules), plus a four-reviewer second opinion to catch blind spots.",
+              "whyBetterThanPlainChat": "Asking AI 'is this secure?' rarely catches subtle gaps; running a structured security check plus our four-reviewer AI Council surfaces hidden risks before a link gets forwarded.",
               "nextBridge": "Your prototype passed its Safety & Security Check. On Screen 12, you learn how to troubleshoot errors step by step whenever an AI edit breaks a screen."
             },
             {
@@ -2996,14 +2995,14 @@
                 "steps": [
                   {
                     "title": "Add a harmless practice error",
-                    "detail": "You need a safe error to practice on. In your prototype chat (Gemini Canvas, Claude Artifacts, ChatGPT, Replit, or Lovable), send the prompt below.",
+                    "detail": "You need a safe error to practice on. In your prototype chat (Gemini Canvas, Claude Artifacts, ChatGPT, Replit, or Lovable), send the prompt below. In ChatGPT, save the new code as tracker_test.html (leave tracker_v1.html untouched) and double-click it to open it in Chrome or Edge.",
                     "prompt": "For practice only, add a small button labeled 'Test error'. When clicked, it should throw a harmless error saying 'Practice error: test button clicked'. Change nothing else.",
                     "expect": "A 'Test error' button appears on your prototype screen.",
                     "why": "Creating a harmless, controlled practice error lets you practice a steady, step-by-step troubleshooting routine before a real bug hits."
                   },
                   {
                     "title": "Open the browser's error log (Console)",
-                    "detail": "Every web browser has a built-in error log called the Console that records exact behind-the-scenes error messages whenever a button fails, giving AI real evidence instead of guesswork. Click on your prototype preview, press Ctrl+Shift+J on Windows (Cmd+Option+J on a Mac) to open the Console, and click your Test error button. If nothing opens (many managed work laptops switch the Console off), that is fine: copy the red error message your AI tool shows on screen instead and carry on with Step 3.",
+                    "detail": "Every web browser has a built-in error log called the Console that records exact behind-the-scenes error messages whenever a button fails, giving AI real evidence instead of guesswork. Click on your prototype preview, press Ctrl+Shift+J on Windows (Cmd+Option+J on a Mac) to open the Console, and click your Test error button. In Safari on a Mac, first turn on Safari > Settings > Advanced > Show features for web developers, then press Cmd+Option+C. If nothing opens (many managed work laptops switch the Console off), that is fine: copy the red error message your AI tool shows on screen instead and carry on with Step 3. No error shown anywhere? Use the words from the Step 1 prompt, 'Practice error: test button clicked', as your error text.",
                     "expect": "A red line appears in the Console (or an error message in your AI tool's preview) containing 'Practice error: test button clicked'.",
                     "why": "Opening the browser's Console shows you the exact red clue the browser sees, instead of guessing why a screen went blank."
                   },
@@ -3015,14 +3014,14 @@
                   },
                   {
                     "title": "Ask AI to investigate before changing anything",
-                    "detail": "Switch your builder to Chat/Q&A mode so nothing changes yet (or open any AI chat) and send the prompt below with your error pasted in.",
+                    "detail": "Switch your builder to Chat/Q&A mode so nothing changes yet (or open any AI chat). Copy the prompt below and paste it into the chat. Copying it replaced the error on your clipboard, so go back and copy the error text again, then select [paste] in your message and paste over it. Replace [what you clicked] with what you clicked, then press Enter to send.",
                     "prompt": "Here is the exact error from my browser Console: [paste]. It happens when I [what you clicked]. Investigate first: explain the root cause in plain language and propose the smallest fix. Do not change anything yet.",
                     "expect": "A short plain-language explanation pointing to the Test error button, plus a one-step fix such as removing it.",
                     "why": "Asking AI to investigate and propose the smallest fix before editing stops it from rewriting working screens by mistake."
                   },
                   {
                     "title": "Restore your Screen 9 Save Point",
-                    "detail": "Restore the clean version you saved on Screen 9 (pasting your saved signout_working_v1.txt back into Gemini Canvas, Claude, or ChatGPT; Lovable History > Bookmarks > Revert; or Replit Rollback). Reload with the Console open and click around.",
+                    "detail": "Restore the clean version you saved on Screen 9 (pasting your saved signout_working_v1 copy back into Gemini Canvas or Claude; in ChatGPT, opening tracker_v1.html in Chrome or Edge; Lovable History > Bookmarks > Revert; or Replit Rollback). Reload with the Console open and click around.",
                     "expect": "The Test error button is gone and no new red lines appear.",
                     "why": "Reverting to your Screen 9 Save Point reinforces that you are always one click away from a working version."
                   }
@@ -3146,7 +3145,7 @@
                   },
                   {
                     "title": "Take the practice link down when finished",
-                    "detail": "Treat this as a solo personal learning test and delete, unpublish, or stop sharing any link when you finish. Do not share a personal chat, Vercel Hobby, Replit, or Lovable link for team use at work. Show a live demo on your screen or talk with your IT team about approved hosting instead. Even if your work laptop blocks hosted links, use the prompt below to draft a clean 5-line IT Handoff Note you can share with your supervisor or IT team.",
+                    "detail": "Treat this as a solo personal learning test and delete, unpublish, or stop sharing any link when you finish. Chat share link: open the shared chat or artifact and look for Unpublish or Delete link (ChatGPT also lists them under Settings > Data controls > Shared links). Lovable: open Publish at the top right and look for Unpublish. Replit: open the Publishing tab and look for Shut down. Vercel: open your project's Settings and look for Delete Project near the bottom. Do not share a personal chat, Vercel Hobby, Replit, or Lovable link for team use at work. Show a live demo on your screen or talk with your IT team about approved hosting instead. Even if your work laptop blocks hosted links, use the prompt below to draft a clean 5-line IT Handoff Note you can share with your supervisor or IT team.",
                     "expect": "The temporary practice link is taken offline.",
                     "why": "Taking down the temporary practice link honors personal Hobby terms and keeps test links from floating around unattended.",
                     "prompt": "Draft a concise 5-line IT Handoff Note for a small practice prototype I built (Cedar Hollow Equipment Sign-Out Tracker). Include: (1) the 1-sentence workplace problem it solves, (2) the 3 screens in Version 1, (3) that it currently runs on made-up Green data only with no real user records, (4) my recommended workplace storage option from our comparison (e.g., Microsoft Lists / SharePoint or IT-approved database), and (5) two clear questions for IT before building a real version. Plain language, under 120 words."
@@ -3296,7 +3295,7 @@
               "lessonTitle": "Know When a 3-Step Automation Beats a Custom App",
               "scenarioHook": "Sometimes the smartest decision at work is realizing you don't need a custom web app at all. Here you compare your Cedar Hollow sign-out workflow against a simple Microsoft Form + Power Automate flow so you know when a lightweight trigger-and-action setup is faster, safer, and easier for IT to support.",
               "whyBetterThanPlainChat": "Comparing both routes in a quick conversation with AI saves weeks of unnecessary building when a 3-step form-to-email automation already solves the real problem.",
-              "nextBridge": "Congratulations on finishing Build a Starter App! Ready to take these habits further? Try a guided workshop in Work Recipes, design multi-step workflows in Advanced Workflows, or test Folder-Based AI Tools on a personal computer."
+              "nextBridge": "This is the last screen of Build a Starter App. Once you mark it done (and check off any earlier screens you skipped), you have finished the track. Ready to take these habits further? Try a guided workshop in Work Recipes, design multi-step workflows in Advanced Workflows, or test Folder-Based AI Tools on a personal computer."
             }
           ]
         }

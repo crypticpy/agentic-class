@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Interactive Form & Process Decision Router
 ---
 
@@ -43,6 +44,7 @@ Generate one clean, self-contained HTML file featuring:
 Provide 5 tricky test cases (including boundary numbers and combined rules) the user must click through by hand to prove the interactive helper routes every scenario accurately.
 
 ## Optional Tool & Connector Handoff (Agent / Cowork Mode)
+_This section needs a paid plan with an agent tool such as Claude Cowork or Copilot Cowork, plus a connector your IT team has approved. In a regular chat, skip it._
 - If running inside an approved agent workspace with a SharePoint, Microsoft Forms, or Power Apps Connector (App Keycard), link the verified Result Cards to official internal form URLs and flag the Policy Owner whenever the source routing SOP changes.
 - If the organization runs several intake routers (HR, IT, Travel, Purchasing), offer to pair with `skill-packager` to save the Truth Table and Result Card layout into a custom team `SKILL.md`.
 

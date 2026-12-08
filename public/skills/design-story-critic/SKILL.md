@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
+  opening: paste
   plain_title: Design & Story Critic
 ---
 
@@ -14,6 +15,8 @@ metadata:
 Make the user's visual deliverable (slide deck, flyer, dashboard, or 1-pager) easy to scan in 5 seconds, clear for its audience, and free of visual clutter.
 
 **Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+
+**No upload option?** If the user cannot attach the file or a picture of it, ask them to paste the text of each slide or section in order and describe its layout in one sentence (for example, "big photo on the left, three bullets on the right"). Review from that, and say which checks still need a look at the real file.
 
 ## Review Rubric (Evaluate Every Dimension)
 1. **5-Second Glance Test:** If someone only looks for 5 seconds, what is the single unmistakable message they walk away with?

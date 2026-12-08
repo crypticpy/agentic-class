@@ -106,7 +106,10 @@ export function ResourceDirectory({
                       {vid.format}
                       {vid.duration ? ` · ${vid.duration}` : ""}
                     </span>
-                    <ExternalLink className="h-3 w-3 text-[var(--ink-muted)]" />
+                    <ExternalLink
+                      className="h-3 w-3 text-[var(--ink-muted)]"
+                      aria-hidden="true"
+                    />
                   </div>
                   <p className="mt-2 font-editorial text-base font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-terracotta-dark)]">
                     {vid.title}
@@ -118,6 +121,7 @@ export function ResourceDirectory({
                 <p className="mt-3 border-t border-[var(--border-subtle)] pt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
                   {vid.why}
                 </p>
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ))}
           </div>
@@ -150,7 +154,11 @@ export function ResourceDirectory({
                       {art.why}
                     </p>
                   </div>
-                  <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+                  <ExternalLink
+                    className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)]"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ))}
             </div>
@@ -223,7 +231,11 @@ export function ResourceDirectory({
                           {item.why}
                         </p>
                       </div>
-                      <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
+                      <ExternalLink
+                        className="mt-1 h-4 w-4 shrink-0 text-[var(--ink-muted)]"
+                        aria-hidden="true"
+                      />
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </li>
                 ))}

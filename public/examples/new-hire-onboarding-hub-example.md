@@ -7,7 +7,7 @@ skill: onboarding-hub-builder
 # New-Hire First-Week Hub (Grounded in Approved SOP #ONB-04)
 
 ## 1. SOP Grounding & Freshness Audit (Step 1)
-- **Approved Source:** Standard Operating Procedure (SOP) `#ONB-04` | **Owner:** Samira Chen (HR & Onboarding Partner) | **Effective Date:** January 1, 2027 | **Next Scheduled Review:** July 1, 2027.
+- **Approved Source:** Standard Operating Procedure (SOP) `#ONB-04` | **Owner:** Samira Chen (HR & Onboarding Partner) | **Effective Date:** February 1, 2027 | **Next Scheduled Review:** July 1, 2027.
 - **Two Items Flagged Before Publishing:**
   1. **Stale Link (`Sec 3.2`):** The SOP still prints legacy URL `http://old-intranet-2019.local/docs`. Flagged as **`[Confirm Current SharePoint Link with IT]`** rather than linking to a dead address.
   2. **Missing Dollar Amount (`Sec 3.4`):** Mentions a refundable garage keycard deposit without stating the dollar figure. Marked **`[Deposit Amount: Confirm with HR / Security]`** instead of guessing.
@@ -21,7 +21,7 @@ skill: onboarding-hub-builder
 - **Tab 2 (`Week 1 Checklist`):** Interactive browser-only checkboxes (with a clear banner: *"Progress checks save in this browser only"*) for the 20-minute Safety & Privacy module (due Friday 4:00 PM, `Sec 2.1`), recurring standups (`Mon 9:15 AM` & `Thu 2:00 PM`, `Sec 2.2`), and Manager 1-on-1 (`Sec 2.3`).
 - **Tab 3 (`Everyday Tools`):** Teams channels (`#ops-general`, `#front-desk-help`, `Sec 3.1`), SharePoint SOP path (`Operations -> 01_Current_SOPs` + `[Confirm Current SharePoint Link with IT]`, `Sec 3.2`), biweekly Friday 2:00 PM timecards (`Sec 3.3`), and garage badge note (`[Deposit Amount: Confirm with HR / Security]`, `Sec 3.4`).
 - **Tab 4 (`Who to Ask`):** Clean contact cards for IT Helpdesk (`ext. 4100`, `helpdesk@example.org`), Samira Chen (HR & Onboarding), Maya Patel (Operations), and Marcus Bell (Procurement) (`Sec 4`).
-- **Mandatory Footer Stamp:** `"Source: Approved SOP #ONB-04 | Owner: Samira Chen | Last Verified: Jan 1, 2027 | Next Review: Jul 1, 2027"`.
+- **Mandatory Footer Stamp:** `"Source: Approved SOP #ONB-04 | Owner: Samira Chen | Last Verified: Feb 1, 2027 | Next Review: Jul 1, 2027"`.
 
 ## 3. Safe Sharing & Maintenance Plan
 1. **Confirm the 2 flagged items first:** Replace `[Confirm Current SharePoint Link with IT]` with the live SharePoint URL and confirm the garage deposit amount with HR / Security before sending to new hires.

@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
+  opening: paste
   plain_title: Red Team Critic
 ---
 
@@ -16,7 +17,7 @@ Find what is weak, missing, or overstated in a recommendation before anyone else
 
 **Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 ## Operating Rules
-1. **Fresh-chat isolation.** Run this skill in a brand-new chat (or a **different AI model** than the one that wrote the draft) with ONLY the recommendation, its assumptions, and the source files attached. Do not ask for the author's step-by-step reasoning.
+1. **Fresh-chat isolation.** Run this skill in a brand-new chat (or a **different AI model** than the one that wrote the draft) with ONLY the recommendation, its assumptions, and the source files attached. Do not ask for the author's step-by-step reasoning. If the user has only one AI tool, a brand-new chat in that same tool works: they paste only the recommendation and its assumptions.
 2. **No opening praise.** Do not start with strengths, compliments, or softening language. If the recommendation is sound, say so only after you have tried to break it.
 3. **Every objection needs a target.** Tie every objection to a specific number, assumption, rule, or missing cost in the recommendation or source files.
 4. **Never confuse staff time with budget cash.** Flag any place where saved staff hours are presented as dollar budget savings unless an actual budget line drops.

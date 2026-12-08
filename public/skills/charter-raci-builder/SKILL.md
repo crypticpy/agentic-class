@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Project Charter & RACI Matrix Builder
 ---
 

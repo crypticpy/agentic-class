@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Warm Editorial Palette — Single Source of Truth (WCAG AA >= 4.5:1 verified) */
+  /* Warm Editorial Palette: Single Source of Truth (WCAG AA >= 4.5:1 verified) */
   --bg-canvas: #faf7f2;
   --bg-surface: #ffffff;
   --bg-warm-tint: #f3ede2;

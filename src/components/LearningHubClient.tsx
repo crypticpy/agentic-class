@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -29,12 +29,14 @@ import {
   LEARNING_HUB,
   LEARNING_HUB_PLAYBOOK_TOTAL,
   LEARNING_HUB_PROGRAM_TOTAL,
+  costLabelFor,
+  isZeroBudget,
   type LearningHubCostTier,
   type LearningHubRoleId,
   type LearningHubTrackId,
 } from "@data/learning-hub";
 import { COURSE_LESSON_TOTAL } from "@data/course-outline";
-import { VIDEO_HUB_TOTAL } from "@data/video-library";
+import { VIDEO_ENTRY_MIX } from "@data/video-library";
 import type { PortalData } from "@/lib/portalData";
 import { copyText } from "@/lib/clipboard";
 import { assetUrl } from "@/lib/assetUrl";
@@ -65,12 +67,21 @@ const VALID_ROLES: LearningHubRoleId[] = [
   "builder",
 ];
 
+const TAB_NAMES: Record<HubTab, string> = {
+  certifications: "Role Playlists & Certifications",
+  playbooks: "Playbooks & Voices",
+  directory: "Walkthrough Videos & Guides",
+};
+
 function parseHubLocation(params: URLSearchParams): {
   tab: HubTab;
   track: "all" | LearningHubTrackId;
   role: "all" | LearningHubRoleId;
   freeOnly: boolean;
+  /** What we fell back to for link values we no longer recognize. */
+  fallbacks: string[];
 } {
+  const fallbacks: string[] = [];
   const rawTab = params.get("tab");
   const tab: HubTab =
     rawTab === "playbooks" || rawTab === "voices"
@@ -78,13 +89,21 @@ function parseHubLocation(params: URLSearchParams): {
       : rawTab === "directory"
         ? "directory"
         : "certifications";
+  if (rawTab && rawTab !== "voices" && rawTab !== tab) {
+    fallbacks.push(TAB_NAMES[tab]);
+  }
 
-  const rawTrack = params.get("track") as LearningHubTrackId | null;
-  const track =
-    rawTrack && VALID_TRACKS.includes(rawTrack) ? rawTrack : "all";
+  const rawTrack = params.get("track");
+  const track = VALID_TRACKS.find((t) => t === rawTrack) ?? "all";
+  if (rawTrack && rawTrack !== "all" && track === "all") {
+    fallbacks.push("all tracks");
+  }
 
-  const rawRole = params.get("role") as LearningHubRoleId | null;
-  const role = rawRole && VALID_ROLES.includes(rawRole) ? rawRole : "all";
+  const rawRole = params.get("role");
+  const role = VALID_ROLES.find((r) => r === rawRole) ?? "all";
+  if (rawRole && rawRole !== "all" && role === "all") {
+    fallbacks.push("all roles");
+  }
 
   const freeOnly = params.get("free") === "1";
 
@@ -93,34 +112,24 @@ function parseHubLocation(params: URLSearchParams): {
     track: tab === "certifications" ? track : "all",
     role,
     freeOnly,
+    fallbacks,
   };
 }
 
-function costBadge(tier: LearningHubCostTier) {
-  if (tier === "free") {
-    return (
-      <span className="rounded-full bg-[var(--safety-green-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--safety-green-ink)]">
-        Free
-      </span>
-    );
-  }
-  if (tier === "freemium") {
-    return (
-      <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
-        Free Course · Paid Cert
-      </span>
-    );
-  }
-  if (tier === "preview-paywall") {
-    return (
-      <span className="rounded-full bg-[var(--safety-yellow-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--safety-yellow-ink)]">
-        Module 1 Free · Paid Full Course
-      </span>
-    );
-  }
+const COST_BADGE_CLASS: Record<LearningHubCostTier, string> = {
+  free: "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]",
+  freemium: "bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]",
+  "preview-paywall":
+    "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)]",
+  paid: "bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta-dark)]",
+};
+
+function costBadge(item: { costTier: LearningHubCostTier; costLabel?: string }) {
   return (
-    <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
-      Paid
+    <span
+      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${COST_BADGE_CLASS[item.costTier]}`}
+    >
+      {costLabelFor(item)}
     </span>
   );
 }
@@ -142,6 +151,10 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
     "idle"
   );
+  // Deep-link arrival: collapse the hero so the visitor lands on the content.
+  const [heroCollapsed, setHeroCollapsed] = useState(false);
+  const [linkFallbackNote, setLinkFallbackNote] = useState("");
+  const arrivalHandled = useRef(false);
 
   useEffect(() => {
     const parsed = parseHubLocation(new URLSearchParams(searchKey));
@@ -151,6 +164,27 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
     setFreeOnly(parsed.freeOnly);
     if (!searchKey) {
       setDirectoryQuery("");
+    }
+
+    // Everything below runs once, for the URL the visitor arrived with.
+    // Later URL changes come from our own filter clicks or Back/Forward.
+    if (arrivalHandled.current) return;
+    arrivalHandled.current = true;
+    if (parsed.fallbacks.length > 0) {
+      setLinkFallbackNote(
+        `That link has moved. Showing ${parsed.fallbacks.join(" and ")} instead.`
+      );
+    }
+    if (searchKey) {
+      setHeroCollapsed(true);
+      if (parsed.track !== "all") {
+        const targetId = `track-${parsed.track}`;
+        window.requestAnimationFrame(() => {
+          document
+            .getElementById(targetId)
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
     }
   }, [searchKey]);
 
@@ -198,12 +232,14 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
     if (!free) url.searchParams.delete("free");
     else url.searchParams.set("free", "1");
 
-    const isTabSwitch = next.tab !== undefined && next.tab !== activeTab;
-    if (isTabSwitch) {
+    // Each filter click is one Back step. Skip clicks that change nothing.
+    if (url.toString() !== window.location.href) {
       window.history.pushState(null, "", url.toString());
-    } else {
-      window.history.replaceState(null, "", url.toString());
     }
+  }
+
+  function resetFilters() {
+    syncUrl({ track: "all", role: "all", freeOnly: false });
   }
 
   const checkedLabel = new Date(
@@ -214,7 +250,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
     roles: LearningHubRoleId[],
     tier: LearningHubCostTier
   ) => {
-    if (freeOnly && (tier === "paid" || tier === "preview-paywall")) return false;
+    if (freeOnly && !isZeroBudget(tier)) return false;
     if (selectedRole !== "all" && !roles.includes(selectedRole)) return false;
     return true;
   };
@@ -268,12 +304,39 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
   const visibleCodeResources = useMemo(
     () =>
       LEARNING_HUB.codeLevelResources.filter(
-        (c) =>
-          !freeOnly ||
-          (c.costTier !== "paid" && c.costTier !== "preview-paywall")
+        (c) => !freeOnly || isZeroBudget(c.costTier)
       ),
     [freeOnly]
   );
+
+  const playbooksTabEmpty =
+    visiblePlaybookPillars.length === 0 &&
+    visibleBooks.length === 0 &&
+    visibleVoices.length === 0 &&
+    visibleCodeResources.length === 0;
+
+  const selectedRoleLabel =
+    LEARNING_HUB.roles.find((r) => r.id === selectedRole)?.label ?? "";
+  const selectedTrackLabel =
+    LEARNING_HUB.tracks.find((t) => t.id === selectedTrack)?.label ?? "";
+  const activeFilterSummary = [
+    selectedTrackLabel && `the ${selectedTrackLabel} track`,
+    selectedRoleLabel && `the ${selectedRoleLabel} role`,
+    freeOnly && "free items only",
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  // Count resources by what they are, so "64" and "44" never get mixed up.
+  const walkthroughVideoCount = data.resources.filter(
+    (r) => r.mediaType === "video" && r.resourceKind !== "channel"
+  ).length;
+  const writtenGuideCount = data.resources.filter(
+    (r) => r.mediaType === "article"
+  ).length;
+  const channelPageCount = data.resources.filter(
+    (r) => r.resourceKind === "channel"
+  ).length;
 
   const mainDirectoryTracks = data.tracks;
 
@@ -299,7 +362,8 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
     <SiteFrame
       breadcrumbs={[
         { label: "Home", href: "/" },
-        { label: "Learning Hub" },
+        { label: "Library", href: "/resources" },
+        { label: "Courses & Career Plans" },
       ]}
       progressState={state}
       hydrated={hydrated}
@@ -332,169 +396,221 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                 </Link>
               </nav>
               <span className="text-xs text-[var(--ink-muted)]">
-                Structured programs paired with {VIDEO_HUB_TOTAL} vetted video channels
+                Courses and career plans here. {VIDEO_ENTRY_MIX} in the Video
+                Directory.
               </span>
             </div>
           </div>
 
-          {/* Editorial Hero */}
-          <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-8 sm:py-10">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="grid items-center gap-6 md:grid-cols-12">
-                <div className="md:col-span-7">
-                  <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-sage-tint)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                    <Library className="h-3.5 w-3.5" />
-                    <span>
-                      Role Playlists · Certifications · Public-Sector Playbooks
-                    </span>
-                  </p>
-                  <h1 className="mt-3 font-editorial text-3xl font-semibold leading-tight text-[var(--ink-primary)] sm:text-4xl">
-                    Learning Hub
-                  </h1>
-                  <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-                    Vetted courses, certifications, books, and public-sector
-                    playbooks, with no sponsored bootcamps. Pick your role below
-                    for a 6-step starting list, or search all{" "}
-                    {data.resources.length} walkthroughs.
-                  </p>
-                  <p className="mt-2.5 text-xs text-[var(--ink-muted)]">
-                    {LEARNING_HUB_PROGRAM_TOTAL} structured programs ·{" "}
-                    {LEARNING_HUB_PLAYBOOK_TOTAL} playbooks, books &amp; voices ·{" "}
-                    {data.resources.length} walkthroughs · Checked {checkedLabel}
-                  </p>
-                </div>
-
-                <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5 shadow-sm md:col-span-5">
-                  <Image
-                    src={assetUrl("/images/learning-hub-hero.webp")}
-                    alt="Warm editorial illustration of a calm study desk with stacked handbooks, a framed certificate, a compass, and a mug."
-                    width={1376}
-                    height={768}
-                    priority
-                    className="h-auto w-full rounded-xl"
-                  />
-                </figure>
-              </div>
-
-              {/* Primary 3-Tab Switcher */}
-              <div
-                role="tablist"
-                aria-label="Learning Hub sections"
-                onKeyDown={onTabListKeyDown}
-                className="mt-6 flex flex-wrap gap-2 print:hidden"
+          {/* Primary 3-Tab Switcher (above the hero so it is the first thing you can use) */}
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
+            <div
+              role="tablist"
+              aria-label="Courses & Career Plans sections"
+              onKeyDown={onTabListKeyDown}
+              className="mx-auto flex max-w-6xl flex-wrap gap-2 px-4 py-3 sm:px-6"
+            >
+              <button
+                id="hub-tab-certifications"
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "certifications"}
+                aria-controls="hub-panel-certifications"
+                tabIndex={activeTab === "certifications" ? 0 : -1}
+                onClick={() => syncUrl({ tab: "certifications", track: "all" })}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  activeTab === "certifications"
+                    ? "border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white"
+                    : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+                }`}
               >
+                <Award className="h-4 w-4" />
+                <span>
+                  {TAB_NAMES.certifications} ({LEARNING_HUB_PROGRAM_TOTAL}{" "}
+                  programs)
+                </span>
+              </button>
+              <button
+                id="hub-tab-playbooks"
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "playbooks"}
+                aria-controls="hub-panel-playbooks"
+                tabIndex={activeTab === "playbooks" ? 0 : -1}
+                onClick={() => syncUrl({ tab: "playbooks" })}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  activeTab === "playbooks"
+                    ? "border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white"
+                    : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                <Building2 className="h-4 w-4" />
+                <span>
+                  {TAB_NAMES.playbooks} ({LEARNING_HUB_PLAYBOOK_TOTAL} items)
+                </span>
+              </button>
+              <button
+                id="hub-tab-directory"
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "directory"}
+                aria-controls="hub-panel-directory"
+                tabIndex={activeTab === "directory" ? 0 : -1}
+                onClick={() => syncUrl({ tab: "directory" })}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  activeTab === "directory"
+                    ? "border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white"
+                    : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                <Compass className="h-4 w-4" />
+                <span>
+                  {TAB_NAMES.directory} ({data.resources.length} resources)
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {linkFallbackNote && (
+            <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+              <p
+                role="status"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-amber-tint)]/60 px-4 py-2.5 text-xs text-[var(--ink-primary)]"
+              >
+                <span>{linkFallbackNote}</span>
                 <button
-                  id="hub-tab-certifications"
                   type="button"
-                  role="tab"
-                  aria-selected={activeTab === "certifications"}
-                  aria-controls="hub-panel-certifications"
-                  tabIndex={activeTab === "certifications" ? 0 : -1}
-                  onClick={() => syncUrl({ tab: "certifications", track: "all" })}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                    activeTab === "certifications"
-                      ? "border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white"
-                      : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
-                  }`}
+                  onClick={() => setLinkFallbackNote("")}
+                  className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
                 >
-                  <Award className="h-4 w-4" />
-                  <span>
-                    Role Playlists &amp; Certifications (
-                    {LEARNING_HUB_PROGRAM_TOTAL})
-                  </span>
+                  Dismiss
                 </button>
+              </p>
+            </div>
+          )}
+
+          {/* Editorial Hero (collapsed to a title bar when you arrive from a deep link) */}
+          {heroCollapsed ? (
+            <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-4">
+              <div className="mx-auto flex max-w-6xl flex-wrap items-baseline justify-between gap-2 px-4 sm:px-6">
+                <h1 className="font-editorial text-2xl font-semibold leading-tight text-[var(--ink-primary)]">
+                  Courses &amp; Career Plans
+                </h1>
                 <button
-                  id="hub-tab-playbooks"
                   type="button"
-                  role="tab"
-                  aria-selected={activeTab === "playbooks"}
-                  aria-controls="hub-panel-playbooks"
-                  tabIndex={activeTab === "playbooks" ? 0 : -1}
-                  onClick={() => syncUrl({ tab: "playbooks" })}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                    activeTab === "playbooks"
-                      ? "border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white"
-                      : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
-                  }`}
+                  onClick={() => setHeroCollapsed(false)}
+                  className="text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80 print:hidden"
                 >
-                  <Building2 className="h-4 w-4" />
-                  <span>
-                    Playbooks, Public Sector &amp; Voices (
-                    {LEARNING_HUB_PLAYBOOK_TOTAL})
-                  </span>
-                </button>
-                <button
-                  id="hub-tab-directory"
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === "directory"}
-                  aria-controls="hub-panel-directory"
-                  tabIndex={activeTab === "directory" ? 0 : -1}
-                  onClick={() => syncUrl({ tab: "directory" })}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                    activeTab === "directory"
-                      ? "border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white"
-                      : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
-                  }`}
-                >
-                  <Compass className="h-4 w-4" />
-                  <span>Course Videos &amp; Walkthroughs ({data.resources.length})</span>
+                  Show page introduction
                 </button>
               </div>
-
-              {/* Persistent Role & Zero-Budget Filter Bar (Tabs 1 & 2) */}
-              {activeTab !== "directory" && (
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 print:hidden">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="mr-1 text-xs font-semibold text-[var(--ink-muted)]">
-                      Filter by role:
-                    </span>
-                    <button
-                      type="button"
-                      aria-pressed={selectedRole === "all"}
-                      onClick={() => syncUrl({ role: "all" })}
-                      className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                        selectedRole === "all"
-                          ? "bg-[var(--ink-primary)] text-white"
-                          : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)]"
-                      }`}
-                    >
-                      All Roles
-                    </button>
-                    {LEARNING_HUB.roles.map((r) => (
-                      <button
-                        key={r.id}
-                        type="button"
-                        aria-pressed={selectedRole === r.id}
-                        onClick={() => syncUrl({ role: r.id })}
-                        className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                          selectedRole === r.id
-                            ? "bg-[var(--accent-terracotta)] text-white"
-                            : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)]"
-                        }`}
-                      >
-                        {r.label}
-                      </button>
-                    ))}
+            </section>
+          ) : (
+            <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-8 sm:py-10">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                <div className="grid items-center gap-6 md:grid-cols-12">
+                  <div className="md:col-span-7">
+                    <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-sage-tint)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                      <Library className="h-3.5 w-3.5" />
+                      <span>
+                        Role Playlists · Certifications · Public-Sector Playbooks
+                      </span>
+                    </p>
+                    <h1 className="mt-3 font-editorial text-3xl font-semibold leading-tight text-[var(--ink-primary)] sm:text-4xl">
+                      Courses &amp; Career Plans
+                    </h1>
+                    <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
+                      Vetted courses, certifications, books, and public-sector
+                      playbooks, with no sponsored bootcamps. Pick your role
+                      below for a 6-step starting list, or search{" "}
+                      {walkthroughVideoCount} walkthrough videos and{" "}
+                      {writtenGuideCount} written guides.
+                    </p>
+                    <p className="mt-2.5 text-xs text-[var(--ink-muted)]">
+                      {LEARNING_HUB_PROGRAM_TOTAL} structured programs ·{" "}
+                      {LEARNING_HUB_PLAYBOOK_TOTAL} playbooks, books &amp;
+                      voices · {walkthroughVideoCount} walkthrough videos ·{" "}
+                      {writtenGuideCount} written guides · Checked{" "}
+                      {checkedLabel}
+                    </p>
                   </div>
 
+                  <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5 shadow-sm md:col-span-5">
+                    <Image
+                      src={assetUrl("/images/learning-hub-hero.webp")}
+                      alt="Warm editorial illustration of a calm study desk with stacked handbooks, a framed certificate, a compass, and a mug."
+                      width={1376}
+                      height={768}
+                      priority
+                      className="h-auto w-full rounded-xl"
+                    />
+                  </figure>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Your Role & Zero-Budget Filter Bar (Tabs 1 & 2). The only role control on the page. */}
+          {activeTab !== "directory" && (
+            <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 print:hidden">
+              <div
+                id="learning-role-filter"
+                tabIndex={-1}
+                className="flex scroll-mt-24 flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 focus:outline-2 focus:outline-[var(--accent-teal)]"
+              >
+                <div
+                  role="group"
+                  aria-label="Your role"
+                  className="flex flex-wrap items-center gap-1.5"
+                >
+                  <span className="mr-1 text-xs font-semibold text-[var(--ink-muted)]">
+                    Your role:
+                  </span>
                   <button
                     type="button"
-                    aria-pressed={freeOnly}
-                    onClick={() => syncUrl({ freeOnly: !freeOnly })}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
-                      freeOnly
-                        ? "border-[var(--safety-green-ink)] bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
-                        : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)]"
+                    aria-pressed={selectedRole === "all"}
+                    onClick={() => syncUrl({ role: "all" })}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                      selectedRole === "all"
+                        ? "bg-[var(--ink-primary)] text-white"
+                        : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)]"
                     }`}
                   >
-                    {freeOnly && <Check className="h-3.5 w-3.5" />}
-                    <span>Free / Zero-Budget Path Only</span>
+                    All Roles
                   </button>
+                  {LEARNING_HUB.roles.map((r) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      aria-pressed={selectedRole === r.id}
+                      onClick={() => syncUrl({ role: r.id })}
+                      className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                        selectedRole === r.id
+                          ? "bg-[var(--accent-terracotta)] text-white"
+                          : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)]"
+                      }`}
+                    >
+                      {r.label}
+                    </button>
+                  ))}
                 </div>
-              )}
+
+                <button
+                  type="button"
+                  aria-pressed={freeOnly}
+                  onClick={() => syncUrl({ freeOnly: !freeOnly })}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                    freeOnly
+                      ? "border-[var(--safety-green-ink)] bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                      : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)]"
+                  }`}
+                >
+                  {freeOnly && <Check className="h-3.5 w-3.5" />}
+                  <span>Free / Zero-Budget Path Only</span>
+                </button>
+              </div>
             </div>
-          </section>
+          )}
 
           {/* TAB 1: ROLE PLAYLISTS & CERTIFICATIONS */}
           {activeTab === "certifications" && (
@@ -537,18 +653,21 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                           <strong className="font-semibold text-[var(--ink-primary)]">
                             Paywall heads-up:
                           </strong>{" "}
-                          Coursera now uses Module-1 Preview Mode on most
-                          specializations rather than free full-course auditing.
-                          Our{" "}
+                          Many Coursera courses now open only Module 1 for
+                          free (preview mode) instead of a free full-course
+                          audit. Our{" "}
                           <Link
                             href="/videos"
                             className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
                           >
                             Video Directory
                           </Link>{" "}
-                          links directly to 100% free faculty YouTube channels
-                          (Stanford Online, CMU, MIT, UC Berkeley RDI, and Duke
-                          faculty) alongside official academies.
+                          lists free university lecture channels such as
+                          Stanford Online, CMU, MIT, and UC Berkeley RDI
+                          alongside official academies. A few entries mix free
+                          and paid, like Noah Gift&apos;s Pragmatic AI Labs (free
+                          YouTube lectures, paid Duke track on Coursera), and
+                          each card says which part costs money.
                         </p>
                       </details>
                     )}
@@ -592,6 +711,24 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
 
               {/* Structured Certification & Course Tracks */}
               <div className="space-y-10">
+                {visibleTracks.length === 0 && (
+                  <div
+                    role="status"
+                    className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 text-center"
+                  >
+                    <p className="text-sm text-[var(--ink-secondary)]">
+                      No courses match these filters yet:{" "}
+                      {activeFilterSummary}.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={resetFilters}
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                    >
+                      Clear filters and show all courses
+                    </button>
+                  </div>
+                )}
                 {visibleTracks.map((track) => (
                   <section key={track.id} id={`track-${track.id}`}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
@@ -664,7 +801,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                                     </span>
                                   )}
                                 </div>
-                                {costBadge(item.costTier)}
+                                {costBadge(item)}
                               </div>
 
                               <h3 className="mt-2.5 font-editorial text-lg font-semibold leading-snug text-[var(--ink-primary)]">
@@ -727,7 +864,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                                       rel="noopener noreferrer"
                                       className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                                     >
-                                      <span>{item.hubLabel ?? "Explore Hub"}</span>
+                                      <span>{item.hubLabel ?? "More from this provider"}</span>
                                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
                                       <span className="sr-only"> (opens in a new tab)</span>
                                     </a>
@@ -763,7 +900,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                     </h2>
                     <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       Copy and paste this into Copilot, ChatGPT, Claude, or
-                      Gemini. It includes the tracks and playbooks from this hub
+                      Gemini. It includes the tracks and playbooks from this page
                       and asks five quick questions before designing a realistic
                       schedule.
                     </p>
@@ -840,6 +977,25 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
               aria-labelledby="hub-tab-playbooks"
               className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10"
             >
+              {playbooksTabEmpty && (
+                <div
+                  role="status"
+                  className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 text-center"
+                >
+                  <p className="text-sm text-[var(--ink-secondary)]">
+                    No playbooks, books, or voices match these filters yet:{" "}
+                    {activeFilterSummary}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                  >
+                    Clear filters and show everything
+                  </button>
+                </div>
+              )}
+
               {/* Playbook Pillars (Municipal/Public Sector, Governance/Security, Team Leadership) */}
               {visiblePlaybookPillars.map((pillar) => (
                 <section key={pillar.id} id={`pillar-${pillar.id}`}>
@@ -870,7 +1026,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                               <span className="rounded-full bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)]">
                                 {item.kind}
                               </span>
-                              {costBadge(item.costTier)}
+                              {costBadge(item)}
                             </div>
                             <h3 className="mt-2.5 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
                               {item.name}
@@ -901,7 +1057,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                               >
-                                <span>{item.hubLabel ?? "Explore Hub"}</span>
+                                <span>{item.hubLabel ?? "More from this provider"}</span>
                                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
                                 <span className="sr-only"> (opens in a new tab)</span>
                               </a>
@@ -923,7 +1079,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                       <span>Books to Keep</span>
                     </p>
                     <h2 className="mt-0.5 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
-                      Three books worth your time
+                      Books worth your time
                     </h2>
                   </div>
 
@@ -938,7 +1094,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                             <span className="text-xs font-medium text-[var(--accent-teal-dark)]">
                               {book.author}
                             </span>
-                            {costBadge(book.costTier)}
+                            {costBadge(book)}
                           </div>
                           <h3 className="mt-1.5 font-editorial text-lg font-semibold leading-snug text-[var(--ink-primary)]">
                             {book.title}
@@ -992,7 +1148,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                               <span className="rounded-full bg-[var(--bg-sage-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-teal-dark)]">
                                 {v.kind}
                               </span>
-                              {costBadge(v.costTier)}
+                              {costBadge(v)}
                             </div>
                             <h3 className="mt-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
                               {v.name}
@@ -1019,7 +1175,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80"
                               >
-                                <span>{v.hubLabel ?? "Explore Hub"}</span>
+                                <span>{v.hubLabel ?? "More from this provider"}</span>
                                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
                                 <span className="sr-only"> (opens in a new tab)</span>
                               </a>
@@ -1064,7 +1220,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                             <span className="text-xs font-medium text-[var(--ink-muted)]">
                               {c.affiliation}
                             </span>
-                            {costBadge(c.costTier)}
+                            {costBadge(c)}
                           </div>
                           <h3 className="mt-1 font-editorial text-base font-semibold text-[var(--ink-primary)]">
                             {c.name}
@@ -1090,7 +1246,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--ink-primary)]"
                               >
-                                <span>{c.hubLabel ?? "Explore Hub"}</span>
+                                <span>{c.hubLabel ?? "More from this provider"}</span>
                                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
                                 <span className="sr-only"> (opens in a new tab)</span>
                               </a>
@@ -1105,7 +1261,7 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
             </div>
           )}
 
-          {/* TAB 3: FULL 64-RESOURCE VIDEO & WALKTHROUGH DIRECTORY */}
+          {/* TAB 3: WALKTHROUGH VIDEOS & GUIDES DIRECTORY */}
           {activeTab === "directory" && (
             <div
               id="hub-panel-directory"
@@ -1117,8 +1273,9 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                 <span className="inline-flex items-start gap-2.5 text-[var(--ink-primary)] sm:items-center">
                   <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)] sm:mt-0" />
                   <span>
-                    Looking for the full {VIDEO_HUB_TOTAL}-channel AI YouTube &amp; Open
-                    University directory with 30-day watch packs and ratings?
+                    Looking for whole channels instead of single videos? The
+                    Video Directory lists {VIDEO_ENTRY_MIX}, with 30-day watch
+                    packs and ratings.
                   </span>
                 </span>
                 <Link
@@ -1139,9 +1296,14 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                 </span>
                 <button
                   type="button"
-                  onClick={() =>
-                    syncUrl({ tab: "playbooks", role: "executive" })
-                  }
+                  onClick={() => {
+                    syncUrl({ tab: "playbooks" });
+                    window.requestAnimationFrame(() => {
+                      document
+                        .getElementById("pillar-public-sector")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    });
+                  }}
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
                 >
                   <ShieldCheck className="h-3.5 w-3.5" />
@@ -1155,8 +1317,10 @@ export function LearningHubClient({ data }: LearningHubClientProps) {
                   htmlFor="hub-resource-search"
                   className="block text-xs font-semibold uppercase tracking-wide text-[var(--ink-secondary)]"
                 >
-                  Search all {data.resources.length} verified walkthrough videos
-                  &amp; tool guides
+                  Search all {data.resources.length} resources:{" "}
+                  {walkthroughVideoCount} walkthrough videos,{" "}
+                  {writtenGuideCount} written guides, and {channelPageCount}{" "}
+                  channel pages
                 </label>
                 <div className="relative mt-2">
                   <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]" />

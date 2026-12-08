@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Training & SOP Packager
 ---
 
@@ -21,7 +22,7 @@ Turn dense official policies or SOP documents into clear, practical learning mat
 - If a step is ambiguous, outdated, or missing in the source text, do **not** guess. Flag it clearly as `[Needs Subject-Matter Owner Clarification]`.
 
 ## Step 1: Confirm Audience, Output Mix & Source Map
-Inspect the attached policy/SOP and present:
+Inspect the attached policy/SOP (if the user cannot attach a file, ask them to paste the policy text with its section headings and page numbers) and present:
 - A quick confirmation of who is taking this training (new hires, managers, frontline staff, all-hands) and which formats they want (default: all 3 lightweight formats)
 - A short **Source-Section Outline** listing the exact policy sections you plan to cover
 - Any ambiguous, outdated, or missing rules flagged as `[Needs Subject-Matter Owner Clarification]`

@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: interview
   plain_title: Trend Briefing
 ---
 
@@ -15,6 +16,9 @@ Produce a one-page briefing a department head could read in three minutes and ac
 
 
 **Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+
+**Before you start:** This checklist needs live web search (sometimes called Search, Browse, or Research). If you cannot search the web in this chat, say so at the start and ask the user to paste the pages or links to work from. Never fill in facts from memory.
+
 ## Data & Accuracy Rules
 1. **Date every claim.** Each item needs the date of its source. Drop anything with no date.
 2. **Recent means recent.** Unless the user says otherwise, use sources from the last 12 months and say so at the top.

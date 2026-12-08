@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
+  opening: paste
   plain_title: Consulting Engagement Lead
 ---
 
@@ -34,10 +35,10 @@ Give three real options. One must be "change nothing", costed honestly, includin
 Recommend one option, or a sequence. Put the recommendation in the first sentence. Follow with the three strongest reasons and the three assumptions it depends on.
 
 ## Phase 5: Red Team (role: Critic)
-Run the Critic isolated from the earlier reasoning: either tell the user to open a **fresh chat (or a second AI model)** with only the recommendation and source files, or spawn a read-only critic sub-agent that receives only the recommendation and source files. Attack the recommendation as a skeptical finance director with no opening praise, giving the five or six strongest objections tied to numbers or assumptions, flagging any fake cash-vs-staff-time savings, and saying which objections should change the recommendation.
+Run the Critic isolated from the earlier reasoning: either tell the user to open a **fresh chat (or a second AI model)** with only the recommendation and source files, or spawn a read-only critic sub-agent that receives only the recommendation and source files. If the user has only one AI tool and no sub-agents, a brand-new chat in that same tool works: they paste only the recommendation and source files. Attack the recommendation as a skeptical finance director with no opening praise, giving the five or six strongest objections tied to numbers or assumptions, flagging any fake cash-vs-staff-time savings, and saying which objections should change the recommendation.
 
 ## Lead Orchestrator Mode (Optional, End-to-End Run)
-If the user asks you to run all five phases as a lead orchestrator with sub-agents:
+If the user asks you to run all five phases as a lead orchestrator with sub-agents (this needs an agent tool that can start helpers; in a regular chat, run the phases one at a time instead):
 1. Show your numbered plan first and **STOP** for approval before starting.
 2. Keep the Phase 5 Critic isolated so it sees only the recommendation and source files.
 3. End with an **Account of Work** listing which helper did what, which files were read, every data cleanup change, and any open questions.

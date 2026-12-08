@@ -18,7 +18,7 @@ skill: team-newsletter-builder
 **Subject:** January 2027 Team Update: Faster Monday Mornings & Q1 Town Hall
 
 ### Team Wins & Milestones
-- **35% Shorter Monday Morning Wait Times:** Thank you to **Maya Patel (Operations Lead)** and **Noah Alvarez (Intake Systems Specialist)** for cutting Monday morning wait times at the front desk by 35% after shifting our team standup to 9:15 AM.
+- **35% Shorter Monday Morning Wait Times:** Thank you to **Maya Patel (Operations Lead)** and **Noah Alvarez (Intake Systems Specialist)** for cutting Monday morning wait times at the front desk by 35% after launching our new online check-in form.
 - **FY26 Books Closed Early:** Kudos to **Priya Nair (Senior Budget Analyst)** for closing the FY26 books two days ahead of schedule with zero audit adjustments.
 
 ### Save the Date: Q1 All-Staff Town Hall & Coffee Social

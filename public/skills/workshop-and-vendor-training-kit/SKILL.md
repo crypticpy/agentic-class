@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: interview
   plain_title: Workshop, Show-and-Tell & IT Partner Kit Drafter
 ---
 

@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Event Flyer & Poster Brief
 ---
 
@@ -34,10 +35,10 @@ Provide 3 distinct headline + subheadline pairs (max 8 words for the headline):
 - **Option B: Direct & Clear** (classic informational tone)
 - **Option C: Warm & Inviting** (community / team-focused)
 
-### 2. Three-Tier Visual Hierarchy (For Your Layout Tool)
-- **Tier 1: Primary Focal Point (Top 35%):** Headline + 1 warm, clean focal visual (no cluttered collages)
-- **Tier 2: Fast Facts Block (Middle 40%):** Date/Day, Time, Location, and max 3 scannable bullets on what to expect
-- **Tier 3: Clear Action Strip (Bottom 25%):** Single CTA button/box, QR code placeholder with short readable URL underneath, and host contact/logo
+### 2. Three-Zone Visual Hierarchy (For Your Layout Tool)
+- **Zone 1: Primary Focal Point (Top 35%):** Headline + 1 warm, clean focal visual (no cluttered collages)
+- **Zone 2: Fast Facts Block (Middle 40%):** Date/Day, Time, Location, and max 3 scannable bullets on what to expect
+- **Zone 3: Clear Action Strip (Bottom 25%):** Single CTA button/box, QR code placeholder with short readable URL underneath, and host contact/logo
 
 ### 3. Ready-to-Paste Design Tool Prompt
 Include a concise prompt tailored for PowerPoint, Copilot Create, Canva Magic Design, Adobe Express, or Microsoft Designer (personal practice only) specifying uncluttered composition, generous margins, and open space for text.

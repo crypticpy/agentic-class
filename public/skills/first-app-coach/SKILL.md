@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.2"
   category: app-dev
+  opening: interview
   plain_title: First App Coach (Beyond Artifacts)
 ---
 

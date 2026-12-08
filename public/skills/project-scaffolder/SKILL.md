@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
+  opening: interview
   plain_title: Project Scaffolder
 ---
 
@@ -57,3 +58,9 @@ Create a short, checkable list tailored to their timeline:
 - Keep language plain and free of technical jargon.
 - Never invent project facts, dates, or policies. Mark missing details as `[TBD]`.
 - Do not draft the final deliverable during this setup step.
+
+## Manual Verification Checklist
+Tell the user to do these by hand before saving the brief:
+- [ ] Read `Project_Brief.md` and correct any goal, date, name, or rule that is not right.
+- [ ] Find every `[TBD]` and either fill it in from a real source or leave it marked.
+- [ ] Confirm the data safety level against your organization's own rules before adding any files.

@@ -33,7 +33,7 @@ Here's what I read in your Project Folder (Context Packet):
 3. **Draft the back.** Who can book, all the "Exception:" rules (nonprofit discount, weather), the four alcohol conditions, the equipment loan basics, and the version line "Based on Policy FR-01, effective January 1, 2027".
 4. **Check every number.** I'll list each fee, deposit and day count beside the policy wording it came from, so you can tick them off against the PDF in a few minutes.
 5. **Leave out on purpose:** food, decorations, set-up and clean-up, insurance detail beyond the alcohol rule, and the quiz. The card's last line points to the full policy and the Facility Bookings Office (11.1).
-6. **Your review.** I'll stop after steps 2–4 and show you the draft and the check list. No formatting polish before you've seen it.
+6. **Your review.** I'll stop after steps 2 to 4 and show you the draft and the check list. No formatting polish before you've seen it.
 7. **Owner check and save.** After your edits, you send it to the Facility Bookings Office. Once they're happy, the final goes in `04_Final_Deliverable/`.
 
 > Nothing has been drafted yet. This plan is waiting for your go-ahead.

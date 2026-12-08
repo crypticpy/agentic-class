@@ -173,7 +173,7 @@
         "whereToFind": "Work: Sidebar → Plugins → Skills → Add → Upload. Personal: Sidebar → Projects → + New project → Project instructions",
         "freeTier": "limited",
         "planNote": "Skills: Business, Enterprise, Healthcare, Edu only; personal accounts use Projects (Free allows 5 files per project)",
-        "caveat": "Avoid pasting task-specific checklists into global Personalization (it affects every chat). Paste the checklist into a Project's instructions instead, or use Custom GPTs on paid plans where available.",
+        "caveat": "Avoid pasting task-specific checklists into global Personalization (it affects every chat). Paste the checklist into a Project's instructions instead. Do not start new Custom GPTs: they retire on December 11, 2026.",
         "sourceUrl": "https://help.openai.com/articles/20001066-skills-in-chatgpt",
         "verified": true
       },
@@ -190,7 +190,7 @@
         "name": "Skills",
         "whereToFind": "gemini.google.com → Customize → Skills → Create → Upload → pick SKILL.md",
         "freeTier": "yes",
-        "planNote": "Signed-in adults; help page does not list plan limits",
+        "planNote": "Signed-in adults 18 and over; the help page does not list plan limits",
         "caveat": "Accepts a single SKILL.md directly. Upload only on web or Mac. Gems become Skills from November 2026.",
         "sourceUrl": "https://support.google.com/gemini/answer/17094296?hl=en",
         "verified": true
@@ -445,7 +445,7 @@
         "name": "Plugins and Skills",
         "whereToFind": "Sidebar → Plugins → Plugin Creator; call one with @ in a chat",
         "freeTier": "limited",
-        "planNote": "Plugin list on all plans; making your own skills is confirmed for Business, Enterprise and Edu",
+        "planNote": "Plugin list on all plans; making your own skills is confirmed for Business, Enterprise, Healthcare and Edu",
         "caveat": "Custom GPTs retire on December 11, 2026. On a personal plan, paste the role into a Project's instructions.",
         "sourceUrl": "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt",
         "verified": true
@@ -463,7 +463,7 @@
         "name": "Skills",
         "whereToFind": "Sidebar → Customize → Skills → Create; call one with / or @ in a chat",
         "freeTier": "yes",
-        "planNote": "All personal plans and Google Workspace editions",
+        "planNote": "Signed-in adults 18 and over; the help page does not list plan limits",
         "caveat": "Gems are being replaced by Skills. Moved Gems arrive switched off, so turn them back on.",
         "sourceUrl": "https://support.google.com/gemini/answer/17094296",
         "verified": true

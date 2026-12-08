@@ -110,12 +110,12 @@
               "why": "Writing the plan in a normal chat keeps things focused and fast before any code gets written."
             },
             {
-              "action": "At the bottom where it says '[Paste your notes...]', paste your 5 to 10 sample rows and add one sentence about who enters data vs. who reviews it.",
+              "action": "Right below the pasted prompt, in the same message, add your 5 to 10 sample rows (replace the bracketed placeholder if you see one), plus one sentence about who enters data vs. who reviews it.",
               "why": "Naming the real people using the tool stops AI from designing a generic screen that misses how your front desk actually works."
             },
             {
-              "action": "Confirm the Step 1 scope checkpoint before Step 2 builds the spec",
-              "why": "This checklist stops after Step 1 so you can verify Version 1 screens and fields first; reply \"Confirmed, build Step 2\" to generate the full spec and starter prompt."
+              "action": "Confirm the AI's Step 1 scope checkpoint before its Step 2 builds the spec",
+              "why": "This checklist stops after its Step 1 so you can verify Version 1 screens and fields first; reply \"Confirmed, build Step 2\" to generate the full spec and starter prompt."
             }
           ],
           "whatYouShouldSee": "A short spec listing 3 simple screens, your exact form fields, an 'Out of Scope for Version 1' list, and a ready-to-paste starter prompt at the bottom.",
@@ -150,7 +150,7 @@
         {
           "stepNumber": 4,
           "title": "Test with sample rows and run the safety check",
-          "whatThisMeans": "Prototypes often look finished before real storage or permissions are hooked up, and centralized IT teams usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm no real employee or customer data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Build a Starter App of The Course.",
+          "whatThisMeans": "Prototypes often look finished before real storage or permissions are hooked up, and centralized IT teams usually cannot adopt an outside prototype as-is. Take two minutes to test refreshing the page, confirm no real employee or customer data appears, and decide whether to use this as a visual spec for IT or explore hosting on your own in Build a Starter App (course module).",
           "howToDoIt": [
             {
               "action": "Add one made-up item, refresh the browser tab, and check whether your entry stayed saved.",
@@ -165,7 +165,7 @@
               "why": "Knowing common prototype snags saves frustration, and bringing a working visual mock-up to IT starts a much smoother conversation."
             }
           ],
-          "whatYouShouldSee": "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT, or to take further on your own in Build a Starter App (Build an App).",
+          "whatYouShouldSee": "A working practice prototype you understand end-to-end, ready to demonstrate your idea to leadership or IT, or to take further on your own in Build a Starter App (course module).",
           "showSafetyAndFixes": true
         }
       ],
@@ -211,10 +211,10 @@
       "level": 3,
       "legoBlocks": {
         "level": 3,
-        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "levelLabel": "System · Interwoven Systems & Skills",
         "buildsOn": [
-          "Single-Owner & Version 1 Scope Lock (Level 1)",
-          "Clean Data Fields & Validation Rules (Level 2)"
+          "Single-Owner & Version 1 Scope Lock (Basic)",
+          "Clean Data Fields & Validation Rules (Method)"
         ],
         "newBlocks": [
           "1-Page App Spec Before Building",
@@ -272,7 +272,7 @@
             "reuseAnywhere": "Before previewing any generated app prototype, instruct AI to self-check screen count, field validation rules, and sample-data safety."
           }
         ],
-        "whySkillGoesFurther": "A Level 3 SKILL.md (mini-app-spec) encodes the full Plan-Before-Build app architecture: Version 1 boundary discipline, field list & validation rules, max-3-screen layout rules, a built-in self-check loop, optional Connector (App Keycard) handoffs, and a mandatory 5-point Security & Privacy checklist."
+        "whySkillGoesFurther": "A System-depth SKILL.md (mini-app-spec) encodes the full Plan-Before-Build app architecture: Version 1 boundary discipline, field list & validation rules, max-3-screen layout rules, a built-in self-check loop, optional Connector (App Keycard) handoffs, and a mandatory 5-point Security & Privacy checklist."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -373,8 +373,8 @@
               "why": "Naming the reader keeps the metrics tied to real decisions instead of decorative vanity numbers."
             },
             {
-              "action": "Approve the Step 1 Data Readiness Audit and answer its 2 questions",
-              "why": "This checklist pauses after Step 1 to catch duplicates, mixed dates, and blank cells before calculating KPIs; reply \"Confirmed, build Step 2\" once the cleanup looks right."
+              "action": "Approve the AI's Step 1 Data Readiness Audit and answer its 2 questions",
+              "why": "This checklist pauses after its Step 1 to catch duplicates, mixed dates, and blank cells before calculating KPIs; reply \"Confirmed, build Step 2\" once the cleanup looks right."
             }
           ],
           "whatYouShouldSee": "A short data-cleanup list, 3 to 5 focused KPIs with exact Excel formulas, and a simple 3-row layout plan.",
@@ -471,10 +471,10 @@
       "level": 2,
       "legoBlocks": {
         "level": 2,
-        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "levelLabel": "Method · Methodologies & Tool Rules",
         "buildsOn": [
-          "Advise & Interview First (Level 1)",
-          "Audit Pause Gate (Level 1)"
+          "Advise & Interview First (Basic)",
+          "Audit Pause Gate (Basic)"
         ],
         "newBlocks": [
           "3-to-5 Decision KPI Methodology",
@@ -532,7 +532,7 @@
             "reuseAnywhere": "Never let AI draft executive commentary until you have confirmed at least one grand total by hand."
           }
         ],
-        "whySkillGoesFurther": "A Level 2 SKILL.md (dashboard-kpi-builder) embeds the full 5-step dashboard methodology: raw-table hygiene rules, KPI card templates, 3-tier layout blueprint, mandatory Excel formula verification gate, and a fill-in-the-blank executive narrative."
+        "whySkillGoesFurther": "A Method-depth SKILL.md (dashboard-kpi-builder) embeds the full 5-step dashboard methodology: raw-table hygiene rules, KPI card templates, 3-tier layout blueprint, mandatory Excel formula verification gate, and a fill-in-the-blank executive narrative."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -636,8 +636,8 @@
               "why": "Building one asset at a time produces tighter, cleaner formatting than asking for everything in one giant reply."
             },
             {
-              "action": "Approve the Step 1 Source-Section Outline before Step 2 drafts the card",
-              "why": "This checklist stops after Step 1 so you can verify every topic maps to an actual policy section before writing; reply \"Confirmed, go ahead with Step 2\" to generate the Quick-Reference Card."
+              "action": "Approve the AI's Step 1 Source-Section Outline before its Step 2 drafts the card",
+              "why": "This checklist stops after its Step 1 so you can verify every topic maps to an actual policy section before writing; reply \"Confirmed, go ahead with Step 2\" to generate the Quick-Reference Card."
             }
           ],
           "whatYouShouldSee": "A scannable numbered checklist citing real section numbers, plus realistic workplace scenario questions and an answer key.",
@@ -729,10 +729,10 @@
       "level": 2,
       "legoBlocks": {
         "level": 2,
-        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "levelLabel": "Method · Methodologies & Tool Rules",
         "buildsOn": [
-          "Advise & Interview First (Level 1)",
-          "Audit Pause Gate (Level 1)"
+          "Advise & Interview First (Basic)",
+          "Audit Pause Gate (Basic)"
         ],
         "newBlocks": [
           "Strict Source-Locked Grounding",
@@ -790,7 +790,7 @@
             "reuseAnywhere": "Ask for '1-page job aid (7-9 steps) + one-idea-per-slide outline + 5 scenario questions with cited answers' for any SOP."
           }
         ],
-        "whySkillGoesFurther": "A Level 2 SKILL.md (training-sop-packager) locks in strict source grounding (ideal for Gemini Notebook (formerly NotebookLM) or grounded workspaces), the 3-format training pack structure, Do/Don't mistake tables, and a Subject-Matter Sign-Off Box."
+        "whySkillGoesFurther": "A Method-depth SKILL.md (training-sop-packager) locks in strict source grounding (ideal for Gemini Notebook (formerly NotebookLM) or grounded workspaces), the 3-format training pack structure, Do/Don't mistake tables, and a Subject-Matter Sign-Off Box."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -813,7 +813,7 @@
         }
       ],
       "relatedCoursePart": {
-        "label": "Paired with Core Course 2.1 (Job Aid)",
+        "label": "Paired with Core Course 2.1 (Front-Desk Job Aid)",
         "href": "/learn?part=2&screen=b-1-notebooklm"
       }
     },
@@ -892,8 +892,8 @@
               "why": "A clear, benefit-first headline is what makes someone actually pause at a break-room bulletin board."
             },
             {
-              "action": "Confirm the Step 1 fast facts and calendar weekday before Step 2 drafts headlines",
-              "why": "This checklist pauses after Step 1 so you can verify the exact date, weekday, time, and location first; reply \"Confirmed, go ahead with Step 2\" to get the 3 headline options and layout brief."
+              "action": "Confirm the AI's Step 1 fast facts and calendar weekday before its Step 2 drafts headlines",
+              "why": "This checklist pauses after its Step 1 so you can verify the exact date, weekday, time, and location first; reply \"Confirmed, go ahead with Step 2\" to get the 3 headline options and layout brief."
             }
           ],
           "whatYouShouldSee": "Three short headline options, a clean Top / Middle / Bottom layout plan, a ready-to-paste design prompt, and alt-text for email sharing.",
@@ -983,7 +983,7 @@
       "level": 1,
       "legoBlocks": {
         "level": 1,
-        "levelLabel": "Level 1 · Core Orchestrator Habits",
+        "levelLabel": "Basic · Core Orchestrator Habits",
         "buildsOn": [],
         "newBlocks": [
           "Advise & Interview First",
@@ -1130,7 +1130,7 @@
         {
           "stepNumber": 2,
           "title": "Run the Survey Story Builder checklist to audit and outline",
-          "whatThisMeans": "Instead of letting AI jump straight to slides, the Survey Results & Interactive Explainer prompt pauses after Step 1 for a data-hygiene audit, shows both median (typical middle number) and mean (simple average), and labels every metric with its exact sample size (n).",
+          "whatThisMeans": "Instead of letting AI jump straight to slides, the Survey Results & Interactive Explainer prompt pauses after its Step 1 for a data-hygiene audit, shows both median (typical middle number) and mean (simple average), and labels every metric with its exact sample size (n).",
           "howToDoIt": [
             {
               "action": "Click 'Copy Survey Results & Interactive Explainer Builder Prompt' below.",
@@ -1167,7 +1167,7 @@
               "why": "A 2-minute 10-row spot-check catches AI over-counting or cherry-picking dramatic quotes."
             }
           ],
-          "copyPromptLabel": "Copy Step 2 & Step 3 follow-up prompt",
+          "copyPromptLabel": "Copy the follow-up prompt (the AI's Steps 2 and 3)",
           "copyPrompt": "The Step 1 audit looks good. Please generate Step 2 (the 5-slide outline) and Step 3: a single-file interactive HTML results webpage with top KPI cards (showing exact n), filter buttons for All Staff (n=33), Operations & Facilities (n=13), Customer Support (n=10), and Finance (n=10), clickable comment theme tabs, and a Data Notes & Privacy footer explaining how Facilities (n=3) was rolled up and how the 240-min outlier was handled.",
           "whatYouShouldSee": "A clean clickable results page where every card shows its exact n, Facilities (n = 3) is safely rolled into Operations & Facilities, and theme counts hold up on your 10-row spot-check.",
           "showAnswerKeys": true,
@@ -1248,10 +1248,10 @@
       "level": 3,
       "legoBlocks": {
         "level": 3,
-        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "levelLabel": "System · Interwoven Systems & Skills",
         "buildsOn": [
-          "Audit Pause Gate (Level 1)",
-          "Codebook Counting & Median vs. Mean (Level 2)"
+          "Audit Pause Gate (Basic)",
+          "Codebook Counting & Median vs. Mean (Method)"
         ],
         "newBlocks": [
           "Small-Group Privacy & Roll-Up Suppression (n < 5)",
@@ -1309,7 +1309,7 @@
             "reuseAnywhere": "Include a final self-check loop specifically auditing privacy tags, webpage filter menus, and exact sample-size denominators before sharing results."
           }
         ],
-        "whySkillGoesFurther": "A Level 3 SKILL.md (survey-story-builder) encodes anti-back-calculation privacy rules, median/mean outlier math, the 5-slide leadership arc, single-file HTML widget instructions, an internal self-check loop, and optional Connector (App Keycard) handoffs."
+        "whySkillGoesFurther": "A System-depth SKILL.md (survey-story-builder) encodes anti-back-calculation privacy rules, median/mean outlier math, the 5-slide leadership arc, single-file HTML widget instructions, an internal self-check loop, and optional Connector (App Keycard) handoffs."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -1320,7 +1320,7 @@
         "connectToolsNext": "In an approved workspace with Microsoft Forms or SharePoint Connectors (App Keycards), an agent can read closed survey exports from a locked folder, execute the hygiene and privacy check, pause for your approval, and save the draft HTML page and slide outline for leadership sign-off."
       },
       "relatedCoursePart": {
-        "label": "Go deeper in Advanced Workflows (Chained Checklists)",
+        "label": "Go deeper in Advanced Workflows (Level 2: Multi-Step Workflows)",
         "href": "/put-ai-to-work?screen=first-chain"
       }
     },
@@ -1386,7 +1386,7 @@
         {
           "stepNumber": 2,
           "title": "Separate facts from assumptions and build 3 scenarios",
-          "whatThisMeans": "Good budget models never bury guesses inside hard-coded totals. The Budget Scenario Planner checklist pauses after Step 1 so you verify the baseline first, then splits verified lines from editable assumptions (+5% vs. +8% renewal) across Lean, Current, and Growth options.",
+          "whatThisMeans": "Good budget models never bury guesses inside hard-coded totals. The Budget Scenario Planner checklist pauses after its Step 1 so you verify the baseline first, then splits verified lines from editable assumptions (+5% vs. +8% renewal) across Lean, Current, and Growth options.",
           "howToDoIt": [
             {
               "action": "Click 'Copy Department Budget & Scenario Planner Prompt' below.",
@@ -1398,7 +1398,7 @@
             },
             {
               "action": "Confirm Step 1 of the AI's reply: did it fix BUD-12 ('4,200 USD' -> $4,200), remove the $14,500 one-time furniture purchase (leaving a $102,500 FY26 recurring baseline), and add +$2,560 in known changes ($105,060 FY27 adjusted baseline before BUD-04)?",
-              "why": "Verifying the baseline before Step 2 guarantees all three scenarios start from the exact right dollar figure."
+              "why": "Verifying the baseline before the AI's Step 2 guarantees all three scenarios start from the exact right dollar figure."
             }
           ],
           "whatYouShouldSee": "A verified FY26 recurring baseline ($102,500), an FY27 adjusted baseline before the TBD renewal ($105,060), a 3-scenario table, inspectable Excel formulas, and a short leadership memo.",
@@ -1499,10 +1499,10 @@
       "level": 2,
       "legoBlocks": {
         "level": 2,
-        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "levelLabel": "Method · Methodologies & Tool Rules",
         "buildsOn": [
-          "Advise & Interview First (Level 1)",
-          "Audit Pause Gate (Level 1)"
+          "Advise & Interview First (Basic)",
+          "Audit Pause Gate (Basic)"
         ],
         "newBlocks": [
           "Fixed Actuals vs. Editable Assumptions",
@@ -1559,7 +1559,7 @@
             "reuseAnywhere": "Tell AI WHICH office tool you will finish in (Excel, PowerPoint, Microsoft Lists) and ask for native formulas or setup steps for that tool."
           }
         ],
-        "whySkillGoesFurther": "A Level 2 SKILL.md (budget-scenario-planner) embeds the full domain methodology AND exact Excel tool instructions: Lean / Current / Growth scenario rules, text-to-number checks, valid SUMIFS / COUNTIF / cell-reference variance syntax (blocking broken $50000 syntax), and an under-250-word Finance memo rubric."
+        "whySkillGoesFurther": "A Method-depth SKILL.md (budget-scenario-planner) embeds the full domain methodology AND exact Excel tool instructions: Lean / Current / Growth scenario rules, text-to-number checks, valid SUMIFS / COUNTIF / cell-reference variance syntax (blocking broken $50000 syntax), and an under-250-word Finance memo rubric."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -1570,7 +1570,7 @@
         "connectToolsNext": "In Excel Copilot Skills or Claude Cowork with IT-approved SharePoint or Excel Connectors (App Keycards), the AI can open your read-only prior-year budget workbook directly, run the audit, and populate a draft Scenarios tab for your hand verification."
       },
       "relatedCoursePart": {
-        "label": "Paired with Core Course 1.7 (Verify Spreadsheets)",
+        "label": "Paired with Core Course 1.7 (Verify & Restart)",
         "href": "/learn?part=1&screen=a-5-free-copilot"
       }
     },
@@ -1636,7 +1636,7 @@
         {
           "stepNumber": 2,
           "title": "Draft the 3-option business case and 6-slide pitch",
-          "whatThisMeans": "The Executive Business Case Builder checklist pauses after Step 1 for your evidence audit, builds an apples-to-apples 3-year cost table (with 5-year lifecycle context), and marks missing vendor fees as [Not Stated: Ask Vendor].",
+          "whatThisMeans": "The Executive Business Case Builder checklist pauses after its Step 1 for your evidence audit, builds an apples-to-apples 3-year cost table (with 5-year lifecycle context), and marks missing vendor fees as [Not Stated: Ask Vendor].",
           "howToDoIt": [
             {
               "action": "Click 'Copy Executive Business Case Builder Prompt' below.",
@@ -1647,7 +1647,7 @@
               "why": "Naming the exact reviewers and time limit keeps the memo sharp and decision-focused."
             },
             {
-              "action": "Review Step 1 (Evidence & Gap Audit) before letting AI draft the memo, confirming every soft estimate is labeled clearly and every omitted vendor fee is flagged as [Not Stated].",
+              "action": "Review the AI's Step 1 (Evidence & Gap Audit) before letting AI draft the memo, confirming every soft estimate is labeled clearly and every omitted vendor fee is flagged as [Not Stated].",
               "why": "Verifying the evidence split before building slides keeps the whole pitch grounded."
             }
           ],
@@ -1744,10 +1744,10 @@
       "level": 2,
       "legoBlocks": {
         "level": 2,
-        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "levelLabel": "Method · Methodologies & Tool Rules",
         "buildsOn": [
-          "Advise & Interview First (Level 1)",
-          "Audit Pause Gate (Level 1)"
+          "Advise & Interview First (Basic)",
+          "Audit Pause Gate (Basic)"
         ],
         "newBlocks": [
           "Hard Evidence vs. Soft Estimates",
@@ -1805,7 +1805,7 @@
             "reuseAnywhere": "Request '1-to-2-page pre-read memo + matching 6-slide outline' so your handout and presentation share one single truth."
           }
         ],
-        "whySkillGoesFurther": "A Level 2 SKILL.md (business-case-builder) locks in the hard-vs-soft evidence separation, 3-year + lifecycle cost table structure, explicit [Not Stated: Ask Vendor] callouts, and a 6-slide leadership pitch sequence designed to pair with AI Council stress-testing."
+        "whySkillGoesFurther": "A Method-depth SKILL.md (business-case-builder) locks in the hard-vs-soft evidence separation, 3-year + lifecycle cost table structure, explicit [Not Stated: Ask Vendor] callouts, and a 6-slide leadership pitch sequence designed to pair with AI Council stress-testing."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -1813,10 +1813,10 @@
           "Proposing a shared service contract or workspace remodel? Keep the 3-option Do Nothing baseline and swap '3-year cost table' for '5-year ownership vs. lease comparison with maintenance cap checks.'"
         ],
         "authorYourOwnSkill": "If your department submits recurring capital or budget requests, embed your organization's standard approval thresholds, fiscal-year window, and required memo headings into a custom business-case SKILL.md.",
-        "connectToolsNext": "In an approved agent workspace with SharePoint or Excel Connectors (App Keycards), an agent can pull historical repair or spend totals from your approved ledger, flag missing vendor quote lines, and draft the cost table into Excel for your hand verification. Ready to go further? Advanced Workflows · Level 3 (Project Orchestration, Screens 3.1 to 3.5) runs this as a full five-phase consulting engagement with an isolated Red Team Critic."
+        "connectToolsNext": "In an approved agent workspace with SharePoint or Excel Connectors (App Keycards), an agent can pull historical repair or spend totals from your approved ledger, flag missing vendor quote lines, and draft the cost table into Excel for your hand verification. Ready to go further? Advanced Workflows · Level 4 (Orchestrator & Sub-Agents, Screens 4.1 to 4.6) runs this as a full five-phase consulting engagement with an independent Red Team Critic."
       },
       "relatedCoursePart": {
-        "label": "Go deeper in Advanced Workflows (Level 3 Orchestration)",
+        "label": "Go deeper in Advanced Workflows (Level 4: Orchestrator & Sub-Agents)",
         "href": "/put-ai-to-work?screen=engagement-phases"
       }
     },
@@ -1882,7 +1882,7 @@
         {
           "stepNumber": 2,
           "title": "Standardize the tracker and generate a 1-page weekly rollup",
-          "whatThisMeans": "The Lightweight PMO Tracker Builder checklist pauses after Step 1 for your hygiene audit, maps messy statuses into 5 locked dropdowns, and drafts a decision-first Friday rollup.",
+          "whatThisMeans": "The Lightweight PMO Tracker Builder checklist pauses after its Step 1 for your hygiene audit, maps messy statuses into 5 locked dropdowns, and drafts a decision-first Friday rollup.",
           "howToDoIt": [
             {
               "action": "Click 'Copy Lightweight PMO & Project Tracker Builder Prompt' below.",
@@ -1893,7 +1893,7 @@
               "why": "Pinning the exact reference date lets AI calculate stale updates and past-due milestones accurately."
             },
             {
-              "action": "Review Step 1 (Hygiene Audit) before telling AI to generate the tracker setup and Friday rollup.",
+              "action": "Review the AI's Step 1 (Hygiene Audit) before telling AI to generate the tracker setup and Friday rollup.",
               "why": "Confirming stale rows and missing owners first guarantees the summary reflects reality."
             }
           ],
@@ -1986,10 +1986,10 @@
       "level": 3,
       "legoBlocks": {
         "level": 3,
-        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "levelLabel": "System · Interwoven Systems & Skills",
         "buildsOn": [
-          "Advise & Interview First (Level 1)",
-          "Audit Before Counting & Excel Rules (Level 2)"
+          "Advise & Interview First (Basic)",
+          "Audit Before Counting & Excel Rules (Method)"
         ],
         "newBlocks": [
           "Executable Plan + Build & Self-Check Loop",
@@ -2044,21 +2044,21 @@
             "tone": "teal",
             "whyItIsHere": "Telling AI to run a structured self-check pass before presenting means you come back to a polished, verified draft instead of debugging basic mistakes.",
             "ifYouSkipIt": "Counts silently miss blank rows, and Excel date subtraction displays '1/15/1900' instead of days.",
-            "reuseAnywhere": "End every Level 3 prompt with 'Before presenting your final draft, self-check [3 exact pass/fail criteria] and fix any gaps yourself.'"
+            "reuseAnywhere": "End every System-depth prompt with 'Before presenting your final draft, self-check [3 exact pass/fail criteria] and fix any gaps yourself.'"
           }
         ],
-        "whySkillGoesFurther": "A Level 3 Skill weaves together multiple building blocks: pmo-tracker-builder/SKILL.md encodes the full 8-column tracker layout, controlled dropdown rules, live Excel/Lists formulas, an internal self-check loop, and optional Connector (App Keycard) guidance so an agent can stage a draft Friday rollup for your quick sign-off."
+        "whySkillGoesFurther": "A System-depth Skill weaves together multiple building blocks: pmo-tracker-builder/SKILL.md encodes the full 8-column tracker layout, controlled dropdown rules, live Excel/Lists formulas, an internal self-check loop, and optional Connector (App Keycard) guidance so an agent can stage a draft Friday rollup for your quick sign-off."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
           "Event launch or hiring pipeline? Swap the 5 statuses to your real stages (e.g., Screening, Interviewing, Offer, Hired, Paused) and tighten the stale-update flag from 14 days to 5 days.",
           "Want a visual web prototype to show IT? Add 'Also draft a single-file HTML mock-up using 5 made-up rows so we can review the layout with IT before building a Microsoft List.'"
         ],
-        "authorYourOwnSkill": "At Level 3, you are ready to author your own SKILL.md! Run Skill Packager on your approved tracker layout + Friday rollup format so your skill embeds your team's exact column names, tool rules, and self-check rubric.",
-        "connectToolsNext": "When your organization approves Microsoft Lists / SharePoint Connectors (App Keycards) in Copilot Cowork or an agent, the AI can read your live List every Friday morning, run the hygiene & self-check loop automatically, and place a polished draft rollup in your inbox for your 2-minute sign-off. Ready to go further? Advanced Workflows · Level 5 (Multi-Model Portfolios, Screens 5.1 to 5.3) pairs recurring status tracking with scheduled Monday briefings and a two-bucket Morning Desk."
+        "authorYourOwnSkill": "At System depth, you are ready to author your own SKILL.md! Run Skill Packager on your approved tracker layout + Friday rollup format so your skill embeds your team's exact column names, tool rules, and self-check rubric.",
+        "connectToolsNext": "When your organization approves Microsoft Lists / SharePoint Connectors (App Keycards) in Copilot Cowork or an agent, the AI can read your live List every Friday morning, run the hygiene & self-check loop automatically, and place a polished draft rollup in your inbox for your 2-minute sign-off. Ready to go further? Advanced Workflows · Level 5 (Fleets, Screens 5.2 and 5.3) pairs recurring status tracking with scheduled Monday briefings and a two-bucket Morning Desk."
       },
       "relatedCoursePart": {
-        "label": "Go deeper in Advanced Workflows (Level 4 Routines)",
+        "label": "Go deeper in Advanced Workflows (Level 4: Orchestrator & Sub-Agents)",
         "href": "/put-ai-to-work?screen=design-team"
       }
     },
@@ -2124,7 +2124,7 @@
         {
           "stepNumber": 2,
           "title": "Run the Process Mapper checklist to pinpoint bottlenecks",
-          "whatThisMeans": "The Operations Process Mapper prompt pauses after Step 1 for your baseline audit, calculates average and median calendar days, compares clean vs. reworked requests, draws Current vs. Future State maps (plain text or a Mermaid text-to-flowchart diagram), and drafts a 5-item intake checklist.",
+          "whatThisMeans": "The Operations Process Mapper prompt pauses after its Step 1 for your baseline audit, calculates average and median calendar days, compares clean vs. reworked requests, draws Current vs. Future State maps (plain text or a Mermaid text-to-flowchart diagram), and drafts a 5-item intake checklist.",
           "howToDoIt": [
             {
               "action": "Click 'Copy Operations Process Mapper & Improver Prompt' below.",
@@ -2232,10 +2232,10 @@
       "level": 3,
       "legoBlocks": {
         "level": 3,
-        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "levelLabel": "System · Interwoven Systems & Skills",
         "buildsOn": [
-          "Advise & Interview First (Level 1)",
-          "Audit Before Counting & Calendar-Day Math (Level 2)"
+          "Advise & Interview First (Basic)",
+          "Audit Before Counting & Calendar-Day Math (Method)"
         ],
         "newBlocks": [
           "Executable Plan + Multi-Deliverable Chain",
@@ -2270,7 +2270,7 @@
             "label": "Executable plan + STOP gate",
             "exactText": "Next, propose a plain-language executable plan covering our bottleneck audit, Current vs. Future State maps (plain text plus a Mermaid text-to-flowchart diagram), a 5-item intake checklist, and a 2-week pilot plan, and STOP for my approval.",
             "tone": "terracotta",
-            "whyItIsHere": "On a 4-deliverable Level 3 build, approving one unified executable plan first keeps the audit, maps, intake checklist, and pilot aligned from the start.",
+            "whyItIsHere": "On a 4-deliverable System-depth build, approving one unified executable plan first keeps the audit, maps, intake checklist, and pilot aligned from the start.",
             "ifYouSkipIt": "AI jumps straight into redesigning steps that policy or leadership will not allow.",
             "reuseAnywhere": "When chaining 3+ outputs (audit + map + checklist + pilot), require one plain-language executable plan and STOP before building."
           },
@@ -2290,18 +2290,18 @@
             "tone": "teal",
             "whyItIsHere": "Instructs AI to inspect and fix its own math and recommendations before handing the package back to you.",
             "ifYouSkipIt": "Stage averages fail to sum to total turnaround, or AI pitches an expensive software purchase instead of fixing a 5-field intake form.",
-            "reuseAnywhere": "End Level 3 builds with a 3-point self-check list that AI must verify and fix before presenting the final draft."
+            "reuseAnywhere": "End System-depth builds with a 3-point self-check list that AI must verify and fix before presenting the final draft."
           }
         ],
-        "whySkillGoesFurther": "A Level 3 SKILL.md (process-mapper) combines cycle-time methodology, Clean vs. Reworked math, Mermaid text-to-flowchart diagram instructions, an automated self-check loop, and optional Connector (App Keycard) guidance to refresh pilot metrics after 2 weeks."
+        "whySkillGoesFurther": "A System-depth SKILL.md (process-mapper) combines cycle-time methodology, Clean vs. Reworked math, Mermaid text-to-flowchart diagram instructions, an automated self-check loop, and optional Connector (App Keycard) guidance to refresh pilot metrics after 2 weeks."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
           "Improving hiring approvals, facility work orders, or contract reviews? Keep the exact stage-wait + Clean vs. Reworked comparison and swap the stage names to match your real handoffs.",
           "Untangling slow vendor onboarding or travel reimbursements? Keep the Clean vs. Reworked split and swap '5-item intake checklist' for a 'pre-submission required-attachment gate' before requests enter approval."
         ],
-        "authorYourOwnSkill": "At Level 3, turn your approved stage definitions, text-to-flowchart (Mermaid) diagram style, and 2-week pilot metrics into your own continuous-improvement SKILL.md using Skill Packager so every team process review follows the same playbook.",
-        "connectToolsNext": "With an approved Microsoft Lists, SharePoint, or Power Automate Connector (App Keycard), an agent can read new pilot request timestamps after 14 days, re-run the Clean vs. Reworked comparison automatically, and draft your before-and-after results brief. Ready to go further? Advanced Workflows · Level 2 (Chained Workflows, Screens 2.1 to 2.3) turns your process map into a gated, repeatable multi-step chain."
+        "authorYourOwnSkill": "At System depth, turn your approved stage definitions, text-to-flowchart (Mermaid) diagram style, and 2-week pilot metrics into your own continuous-improvement SKILL.md using Skill Packager so every team process review follows the same playbook.",
+        "connectToolsNext": "With an approved Microsoft Lists, SharePoint, or Power Automate Connector (App Keycard), an agent can read new pilot request timestamps after 14 days, re-run the Clean vs. Reworked comparison automatically, and draft your before-and-after results brief. Ready to go further? Advanced Workflows · Level 2 (Multi-Step Workflows, Screens 2.1 and 2.2) turns your process map into a gated, repeatable multi-step chain."
       },
       "relatedCoursePart": {
         "label": "Paired with Lead & Govern (Leading an AI-Ready Team)",
@@ -2374,15 +2374,15 @@
           "howToDoIt": [
             {
               "action": "Click 'Copy Interactive Potluck & Party Invite Builder Prompt' below.",
-              "why": "The checklist pauses after Step 1 for your calendar and allergen check, then builds the live 'Slots Still Needed' counter, dietary filters, and honest storage note automatically."
+              "why": "The checklist pauses after its Step 1 for your calendar and allergen check, then builds the live 'Slots Still Needed' counter, dietary filters, and honest storage note automatically."
             },
             {
               "action": "Paste the prompt and Riley's notes into Claude (Artifacts), Gemini (Canvas), ChatGPT, or Copilot Chat and press Enter.",
-              "why": "Reviewing the Step 1 audit first lets you confirm the corrected calendar date and slot math before any HTML is generated."
+              "why": "Reviewing the AI's Step 1 audit first lets you confirm the corrected calendar date and slot math before any HTML is generated."
             },
             {
-              "action": "Confirm Step 1 caught any calendar weekday mismatch and did NOT invent unconfirmed allergen tags for dishes without stated dietary notes before approving Step 2.",
-              "why": "Fixing dates and food-safety labels in Step 1 keeps the page, alt text, and Teams blurb 100% consistent."
+              "action": "Confirm the AI's Step 1 caught any calendar weekday mismatch and did NOT invent unconfirmed allergen tags for dishes without stated dietary notes before approving its Step 2.",
+              "why": "Fixing dates and food-safety labels in the AI's Step 1 keeps the page, alt text, and Teams blurb 100% consistent."
             }
           ],
           "whatYouShouldSee": "A warm, high-contrast clickable party page with live dish counts, dietary filter buttons, honest '[Confirm with dish host]' labels, White Elephant rules, alt text, and a companion Teams announcement.",
@@ -2451,7 +2451,7 @@
         {
           "problem": "The invite still shows 'Wednesday, December 18' from the rough committee notes.",
           "likelyCause": "AI trusted the pasted chat text without checking a calendar.",
-          "fix": "Always verify dates against a real calendar in Step 1 and tell AI explicitly: 'December 18, 2026 is a Friday; update every mention.'"
+          "fix": "Always verify dates against a real calendar in the AI's Step 1 and tell AI explicitly: 'December 18, 2026 is a Friday; update every mention.'"
         }
       ],
       "practiceFileIds": [
@@ -2481,7 +2481,7 @@
       "level": 1,
       "legoBlocks": {
         "level": 1,
-        "levelLabel": "Level 1 · Core Orchestrator Habits",
+        "levelLabel": "Basic · Core Orchestrator Habits",
         "buildsOn": [],
         "newBlocks": [
           "Advise & Interview First",
@@ -2581,7 +2581,7 @@
       ],
       "startInBaseChat": [
         "Inspect both CSV headers and ID formats first (watch for leading zeros, lowercase letters, extra spaces, and duplicates).",
-        "Paste the Two-Sheet Spreadsheet Reconciler prompt with both exports, approve the Step 1 key-cleaning audit, and generate both Exception Tables.",
+        "Paste the Two-Sheet Spreadsheet Reconciler prompt with both exports, approve the AI's Step 1 key-cleaning audit, and generate both Exception Tables.",
         "Run the XLOOKUP and COUNTIF formulas in Excel and prove Rows In = Rows Matched + Exceptions."
       ],
       "upgradeToCowork": [
@@ -2614,8 +2614,8 @@
         },
         {
           "stepNumber": 2,
-          "title": "Run the Spreadsheet Reconciler checklist and approve Step 1",
-          "whatThisMeans": "The Two-Sheet Spreadsheet Reconciler prompt pauses after Step 1 so you confirm how messy IDs are cleaned and which row to keep on duplicates before building the final exception lists.",
+          "title": "Run the Spreadsheet Reconciler checklist and approve the AI's Step 1",
+          "whatThisMeans": "The Two-Sheet Spreadsheet Reconciler prompt pauses after its Step 1 so you confirm how messy IDs are cleaned and which row to keep on duplicates before building the final exception lists.",
           "howToDoIt": [
             {
               "action": "Click 'Copy Two-Sheet Spreadsheet Reconciler Prompt' below.",
@@ -2626,11 +2626,11 @@
               "why": "Running both tables through one structured prompt catches both 'Missing from Training' and 'Only in Training' exceptions."
             },
             {
-              "action": "Review Step 1 of the AI's reply: confirm it caught every ID formatting mismatch, any repeat completion row, and any non-roster record before telling it to generate Step 2.",
-              "why": "Approving Step 1 first keeps first-try lookup errors out of your final compliance report."
+              "action": "Review Step 1 of the AI's reply: confirm it caught every ID formatting mismatch, any repeat completion row, and any non-roster record before telling it to generate its Step 2.",
+              "why": "Approving the AI's Step 1 first keeps first-try lookup errors out of your final compliance report."
             }
           ],
-          "whatYouShouldSee": "A Step 1 audit comparing first-try vs. cleaned match counts, followed by a balanced summary and two clean exception tables.",
+          "whatYouShouldSee": "The AI's Step 1 audit comparing first-try vs. cleaned match counts, followed by a balanced summary and two clean exception tables.",
           "showSkillPrompt": true,
           "showPlatformHelp": true
         },
@@ -2644,7 +2644,7 @@
               "why": "Checking both sides of the balance proves every row is accounted for."
             },
             {
-              "action": "In Excel, clean Staff_ID in two simple helper columns: =TRIM(UPPER(A2)) (strips extra spaces and makes letters uppercase) and 3-digit zero-padding (or use Flash Fill with Ctrl+E), then pull the latest date with =XLOOKUP(..., \"Missing\", 0, -1).",
+              "action": "In Excel, clean Staff_ID in two simple helper columns: =TRIM(UPPER(A2)) (strips extra spaces and makes letters uppercase) and 3-digit zero-padding (or use Flash Fill with Ctrl+E), then pull the latest date with =XLOOKUP(A2, Training!$F$2:$F$18, Training!$C$2:$C$18, \"Missing\", 0, -1).",
               "why": "Default top-to-bottom XLOOKUP grabs Taylor Kim's older Oct 20 score (84); setting search_mode = -1 (or removing row 11 first) returns the latest Oct 22 completion (92)."
             },
             {
@@ -2730,10 +2730,10 @@
       "level": 2,
       "legoBlocks": {
         "level": 2,
-        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "levelLabel": "Method · Methodologies & Tool Rules",
         "buildsOn": [
-          "Advise & Interview First (Level 1)",
-          "Audit Pause Gate (Level 1)"
+          "Advise & Interview First (Basic)",
+          "Audit Pause Gate (Basic)"
         ],
         "newBlocks": [
           "2-Step Key Cleanup (TRIM / UPPER / TEXT)",
@@ -2791,7 +2791,7 @@
             "reuseAnywhere": "Ask AI to write the helper-column and MAXIFS/XLOOKUP/COUNTIF formulas alongside the summary so Excel does the real math."
           }
         ],
-        "whySkillGoesFurther": "A Level 2 SKILL.md (spreadsheet-reconciler) locks in the 2-step TRIM/UPPER/TEXT cleanup rules, order-safe MAXIFS (or chronologically sorted XLOOKUP) duplicate checks, the balance-check equation, and a manual verification checklist."
+        "whySkillGoesFurther": "A Method-depth SKILL.md (spreadsheet-reconciler) locks in the 2-step TRIM/UPPER/TEXT cleanup rules, order-safe MAXIFS (or chronologically sorted XLOOKUP) duplicate checks, the balance-check equation, and a manual verification checklist."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -2867,7 +2867,7 @@
         {
           "stepNumber": 2,
           "title": "Run the Ticket Anomaly Analyzer to separate spikes from trends",
-          "whatThisMeans": "The Service Ticket Trend & Anomaly Analyzer prompt pauses after Step 1 for your hygiene check, then distinguishes 1-month seasonal peaks from sustained multi-month climbs (structural trends).",
+          "whatThisMeans": "The Service Ticket Trend & Anomaly Analyzer prompt pauses after its Step 1 for your hygiene check, then distinguishes 1-month seasonal peaks from sustained multi-month climbs (structural trends).",
           "howToDoIt": [
             {
               "action": "Click 'Copy Service Ticket Trend & Anomaly Analyzer Prompt' below.",
@@ -2879,7 +2879,7 @@
             },
             {
               "action": "Review Step 1 of the AI's reply to confirm it caught every missing month and duplicate export row before telling it to write the trend table and leadership brief.",
-              "why": "Locking clean totals first guarantees accurate percentages in Step 2."
+              "why": "Locking clean totals first guarantees accurate percentages in the AI's Step 2."
             }
           ],
           "whatYouShouldSee": "A clean 3-category summary table, a root-cause investigation list, and a short leadership update.",
@@ -2918,7 +2918,7 @@
               "why": "Pairing clean data with real operational context turns a chart into an actionable fix."
             },
             {
-              "action": "Optional: use the Strategy Critic button below (or the follow-up prompt) to make sure your under-200-word brief puts the #1 sustained trend and next step in the first three sentences.",
+              "action": "Optional: use the Strategy Critic button below (or the follow-up prompt) to make sure your under-200-word brief puts the #1 sustained trend and next step in the first two sentences.",
               "why": "Busy leaders want the action item upfront rather than wading through raw monthly tables."
             },
             {
@@ -2927,7 +2927,7 @@
             }
           ],
           "copyPromptLabel": "Copy brief tightening prompt",
-          "copyPrompt": "Trim my 2026 ticket trend update to under 180 words for a busy Operations Director. Put the #1 sustained workload trend (Password & Login +117.6% Q1 to Q4) and recommended next step in the first two sentences, explain briefly why August's Facilities spike is seasonal, and list the missing July row clearly.",
+          "copyPrompt": "Trim my 2026 ticket trend update to under 200 words for a busy Operations Director. Put the #1 sustained workload trend (Password & Login +117.6% Q1 to Q4) and recommended next step in the first two sentences, explain briefly why August's Facilities spike is seasonal, and list the missing July row clearly.",
           "whatYouShouldSee": "A verified, under-200-word leadership trend brief that directs attention to the real bottleneck.",
           "showCompanionSkills": true,
           "showSafetyAndFixes": true
@@ -2977,10 +2977,10 @@
       "level": 2,
       "legoBlocks": {
         "level": 2,
-        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "levelLabel": "Method · Methodologies & Tool Rules",
         "buildsOn": [
-          "Advise & Interview First (Level 1)",
-          "Audit Pause Gate (Level 1)"
+          "Advise & Interview First (Basic)",
+          "Audit Pause Gate (Basic)"
         ],
         "newBlocks": [
           "Export Hygiene (Duplicate vs. Missing Month)",
@@ -3038,7 +3038,7 @@
             "reuseAnywhere": "Ask for an 'Investigation Questions for Leads' list so numbers start a smart human conversation instead of premature blame."
           }
         ],
-        "whySkillGoesFurther": "A Level 2 SKILL.md (ticket-anomaly-analyzer) packages the duplicate and missing-month audit rules, early-year vs. late-year (Q1 vs. Q4) trend comparison, exact Excel COUNTIF / SUMIF / AVERAGE / conditional MEDIAN checks, and a no-guessing root-cause rubric."
+        "whySkillGoesFurther": "A Method-depth SKILL.md (ticket-anomaly-analyzer) packages the duplicate and missing-month audit rules, early-year vs. late-year (Q1 vs. Q4) trend comparison, exact Excel COUNTIF / SUMIF / AVERAGE / conditional MEDIAN checks, and a no-guessing root-cause rubric."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -3080,7 +3080,7 @@
       ],
       "startInBaseChat": [
         "Check for duplicate Comment IDs and scrub any customer names or private details first.",
-        "Run the Fair Open-Ended Comment Coder prompt to propose a theme codebook in Step 1, then code every row and output exact counts plus verbatim quotes.",
+        "Run the Fair Open-Ended Comment Coder prompt to propose a theme codebook in its Step 1, then code every row and output exact counts plus verbatim quotes.",
         "Spot-check 10 random rows against the raw CSV to verify coding accuracy before sharing."
       ],
       "upgradeToCowork": [
@@ -3114,7 +3114,7 @@
         {
           "stepNumber": 2,
           "title": "Approve the theme list (codebook), then code every comment",
-          "whatThisMeans": "The Fair Open-Ended Comment Coder pauses after Step 1 so you approve 4 to 6 plain-language topic labels (your codebook) first, then tallies exact counts divided by your clean unique total, keeps verbatim quotes word-for-word, and puts loud outliers in proportion.",
+          "whatThisMeans": "The Fair Open-Ended Comment Coder pauses after its Step 1 so you approve 4 to 6 plain-language topic labels (your codebook) first, then tallies exact counts divided by your clean unique total, keeps verbatim quotes word-for-word, and puts loud outliers in proportion.",
           "howToDoIt": [
             {
               "action": "Click 'Copy Fair Open-Ended Comment Coder Prompt' below.",
@@ -3122,14 +3122,14 @@
             },
             {
               "action": "Paste it into Copilot Chat, ChatGPT, Claude, or Gemini along with the practice CSV.",
-              "why": "Reviewing the proposed theme list in Step 1 lets you merge overlapping labels before counting."
+              "why": "Reviewing the proposed theme list in the AI's Step 1 lets you merge overlapping labels before counting."
             },
             {
-              "action": "Confirm Step 1 caught any duplicate Comment_ID and flagged loud low-count remarks separately before telling AI to proceed to Steps 2 and 3.",
+              "action": "Confirm the AI's Step 1 caught any duplicate Comment_ID and flagged loud low-count remarks separately before telling AI to proceed to its Steps 2 and 3.",
               "why": "Locking the unique comment total and theme list first prevents double-counting or inflated outlier themes."
             }
           ],
-          "whatYouShouldSee": "A Step 1 theme list and hygiene check, followed by a ranked theme table, verbatim quotes with IDs, and a 10-row audit sheet.",
+          "whatYouShouldSee": "The AI's Step 1 theme list and hygiene check, followed by a ranked theme table, verbatim quotes with IDs, and a 10-row audit sheet.",
           "showSkillPrompt": true,
           "showPlatformHelp": true
         },
@@ -3224,10 +3224,10 @@
       "level": 2,
       "legoBlocks": {
         "level": 2,
-        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "levelLabel": "Method · Methodologies & Tool Rules",
         "buildsOn": [
-          "Advise & Interview First (Level 1)",
-          "Audit Pause Gate (Level 1)"
+          "Advise & Interview First (Basic)",
+          "Audit Pause Gate (Basic)"
         ],
         "newBlocks": [
           "Codebook Approval Before Tagging",
@@ -3285,7 +3285,7 @@
             "reuseAnywhere": "Add 'Include a 10-row random spot-check table showing Row ID, exact quote, and assigned tag' to any large text-classification job."
           }
         ],
-        "whySkillGoesFurther": "A Level 2 SKILL.md (comment-theme-coder) saves this entire qualitative coding workflow: duplicate hygiene checks, 1-to-2 tag codebook discipline, verbatim quote rules with row IDs, loud-outlier proportioning, and the 10-row spot-check audit sheet."
+        "whySkillGoesFurther": "A Method-depth SKILL.md (comment-theme-coder) saves this entire qualitative coding workflow: duplicate hygiene checks, 1-to-2 tag codebook discipline, verbatim quote rules with row IDs, loud-outlier proportioning, and the 10-row spot-check audit sheet."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -3327,7 +3327,7 @@
       ],
       "startInBaseChat": [
         "Confirm your evaluation horizon (3 years) and user count (40 users) before pasting the quotes.",
-        "Run the Vendor Quote & Proposal Comparator prompt, approve the Step 1 normalized totals and weights, and generate the cited comparison table and weighted matrix.",
+        "Run the Vendor Quote & Proposal Comparator prompt, approve the AI's Step 1 normalized totals and weights, and generate the cited comparison table and weighted matrix.",
         "Hand-check each vendor's 3-year total and 4 section citations, then send the [Not Stated] questions to vendors."
       ],
       "upgradeToCowork": [
@@ -3361,7 +3361,7 @@
         {
           "stepNumber": 2,
           "title": "Normalize 3-year costs and approve scoring weights",
-          "whatThisMeans": "A weighted scoring matrix (scoring each vendor 1-5 across weighted criteria that sum to 100%) keeps selection transparent. The comparator prompt pauses after Step 1 so you confirm the normalized math, missing terms, and weights before ranking.",
+          "whatThisMeans": "A weighted scoring matrix (scoring each vendor 1-5 across weighted criteria that sum to 100%) keeps selection transparent. The comparator prompt pauses after its Step 1 so you confirm the normalized math, missing terms, and weights before ranking.",
           "howToDoIt": [
             {
               "action": "Click 'Copy Vendor Quote & Proposal Comparator Prompt' below.",
@@ -3372,11 +3372,11 @@
               "why": "Agreeing on weights BEFORE seeing scores stops anyone from tweaking weights after the fact to favor a pet vendor."
             },
             {
-              "action": "Review Step 1 to verify every mandatory setup fee, per-seat multiplier, and missing [Not Stated] feature or contract term was caught before telling AI to build the weighted matrix.",
+              "action": "Review the AI's Step 1 to verify every mandatory setup fee, per-seat multiplier, and missing [Not Stated] feature or contract term was caught before telling AI to build the weighted matrix.",
               "why": "Verifying normalized costs and gaps first keeps weighted rankings honest."
             }
           ],
-          "whatYouShouldSee": "A Step 1 cost normalization and gap audit, followed by a section-cited comparison table, weighted matrix out of 5.00, and written vendor questions.",
+          "whatYouShouldSee": "The AI's Step 1 cost normalization and gap audit, followed by a section-cited comparison table, weighted matrix out of 5.00, and written vendor questions.",
           "showSkillPrompt": true,
           "showPlatformHelp": true
         },
@@ -3471,10 +3471,10 @@
       "level": 2,
       "legoBlocks": {
         "level": 2,
-        "levelLabel": "Level 2 · Methodologies & Tool Rules",
+        "levelLabel": "Method · Methodologies & Tool Rules",
         "buildsOn": [
-          "Advise & Interview First (Level 1)",
-          "Audit Pause Gate (Level 1)"
+          "Advise & Interview First (Basic)",
+          "Audit Pause Gate (Basic)"
         ],
         "newBlocks": [
           "3-Year Apples-to-Apples Cost Normalization",
@@ -3532,7 +3532,7 @@
             "reuseAnywhere": "Always pair a vendor comparison with an Excel SUMPRODUCT check formula and a 'Ready-to-send clarification email listing every [Not Stated] question by vendor.'"
           }
         ],
-        "whySkillGoesFurther": "A Level 2 SKILL.md (vendor-quote-evaluator) saves the 3-year total cost normalization rules, copy-paste Excel SUMPRODUCT weighted scoring formula (out of 5.00, using decimal weights summing to 100% or dividing by SUM of weights), mandatory section citations, and vendor follow-up email structure."
+        "whySkillGoesFurther": "A Method-depth SKILL.md (vendor-quote-evaluator) saves the 3-year total cost normalization rules, copy-paste Excel SUMPRODUCT weighted scoring formula (out of 5.00, using decimal weights summing to 100% or dividing by SUM of weights), mandatory section citations, and vendor follow-up email structure."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -3540,11 +3540,11 @@
           "Want Excel to adjust weights live during the committee meeting? Enter weights as percentages summing to 100% and use =SUMPRODUCT(weights, scores) (or =SUMPRODUCT(weights, scores)/SUM(weights) if entered as whole numbers)."
         ],
         "authorYourOwnSkill": "Add your organization's mandatory procurement checks (such as security review, accessibility compliance, insurance minimums, or renewal-cap limits) into your own vendor-comparison SKILL.md.",
-        "connectToolsNext": "With an approved SharePoint or OneDrive Connector (App Keycard), an agent can read all competing vendor PDFs from a shared vendor bid folder, populate an Excel weighted scorecard template with live SUMPRODUCT formulas, and draft the vendor Q&A emails for your review. Ready to go further? Advanced Workflows · Level 1 (Scoped Research, Screen 1.2) expands this into a full market scan and 8-question vendor demo guide."
+        "connectToolsNext": "With an approved SharePoint or OneDrive Connector (App Keycard), an agent can read all competing vendor PDFs from a shared vendor bid folder, populate an Excel weighted scorecard template with live SUMPRODUCT formulas, and draft the vendor Q&A emails for your review. Ready to go further? Advanced Workflows · Level 1 (1-to-1 Chat, Screen 1.1) expands this into a full market scan and 8-question vendor demo guide."
       },
       "relatedCoursePart": {
-        "label": "Paired with Lead & Govern (Vendor Checks)",
-        "href": "/field-guide?module=governance-lanes-and-shadow-ai"
+        "label": "Paired with Lead & Govern (Vendor & Embedded AI Checks)",
+        "href": "/field-guide?module=procurement-and-embedded-ai"
       }
     },
     {
@@ -3607,8 +3607,8 @@
         },
         {
           "stepNumber": 2,
-          "title": "Run the Charter & RACI Builder and confirm Step 1",
-          "whatThisMeans": "The Project Charter & RACI Matrix Builder pauses after Step 1 so you confirm the real launch date, single owners, budget [TBD]s, and Parking Lot items before generating the full 1-page charter.",
+          "title": "Run the Charter & RACI Builder and confirm the AI's Step 1",
+          "whatThisMeans": "The Project Charter & RACI Matrix Builder pauses after its Step 1 so you confirm the real launch date, single owners, budget [TBD]s, and Parking Lot items before generating the full 1-page charter.",
           "howToDoIt": [
             {
               "action": "Click 'Copy Project Charter & RACI Matrix Builder Prompt' below.",
@@ -3619,7 +3619,7 @@
               "why": "Letting the prompt flag '[Assign Single Owner]' blanks prevents AI from silently inventing owners or dollar budgets."
             },
             {
-              "action": "Review Step 1 of the AI's reply to confirm it verified the launch date against a real calendar, flagged shared-owner rows, and marked unconfirmed budget items [TBD] before approving Step 2.",
+              "action": "Review Step 1 of the AI's reply to confirm it verified the launch date against a real calendar, flagged shared-owner rows, and marked unconfirmed budget items [TBD] before approving its Step 2.",
               "why": "Locking dates, budgets, and ownership first keeps the charter and kickoff email consistent."
             }
           ],
@@ -3682,7 +3682,7 @@
         {
           "problem": "The charter kept 'Monday, March 12, 2027' without noticing the mismatch.",
           "likelyCause": "AI often repeats dates verbatim from pasted notes.",
-          "fix": "Verify every launch date on a real calendar in Step 1 (March 12, 2027 is Friday; Monday is March 15, 2027)."
+          "fix": "Verify every launch date on a real calendar in the AI's Step 1 (March 12, 2027 is Friday; Monday is March 15, 2027)."
         },
         {
           "problem": "Digital wall tablets snuck into the In-Scope deliverables list.",
@@ -3712,7 +3712,7 @@
       "level": 1,
       "legoBlocks": {
         "level": 1,
-        "levelLabel": "Level 1 · Core Orchestrator Habits",
+        "levelLabel": "Basic · Core Orchestrator Habits",
         "buildsOn": [],
         "newBlocks": [
           "Advise & Interview First",
@@ -3778,7 +3778,7 @@
           "Need leadership budget sign-off first? Add 'Flag any unbudgeted cost item as [Needs Budget Approval] before moving to the kickoff email.'"
         ],
         "authorYourOwnSkill": "If your team kicks off recurring projects (like seasonal events, hiring waves, or software rollouts), save your approved charter headings and standard approver roles into a short team SKILL.md using Skill Packager.",
-        "connectToolsNext": "In an approved workspace with Microsoft Planner, SharePoint, or Teams Connectors (App Keycards), an agent can read your approved charter and draft the initial Planner tasks or SharePoint project page for your review. Ready to go further? Advanced Workflows · Level 4 (Standing Routines, Screen 4.1) uses this exact single-owner RACI thinking to design a standing AI agent team."
+        "connectToolsNext": "In an approved workspace with Microsoft Planner, SharePoint, or Teams Connectors (App Keycards), an agent can read your approved charter and draft the initial Planner tasks or SharePoint project page for your review. Ready to go further? Advanced Workflows · Level 4 (Orchestrator & Sub-Agents, Screen 4.3) uses this exact single-owner RACI thinking to design a standing AI agent team."
       },
       "relatedCoursePart": {
         "label": "Paired with Core Course 3.3 (Plan-Before-Build)",
@@ -3812,7 +3812,7 @@
       ],
       "startInBaseChat": [
         "Include the exact Meeting Date, Attendees, and Absent list at the top of your raw notes.",
-        "Run the Meeting Notes to Action & Decision Log prompt, review the Step 1 commitment audit, and generate the clean Decisions / Actions / Parking Lot recap.",
+        "Run the Meeting Notes to Action & Decision Log prompt, review the AI's Step 1 commitment audit, and generate the clean Decisions / Actions / Parking Lot recap.",
         "Check in privately with any absent teammate before locking their due date, then post the recap."
       ],
       "upgradeToCowork": [
@@ -3845,8 +3845,8 @@
         },
         {
           "stepNumber": 2,
-          "title": "Run the Action & Decision Extractor and check Step 1",
-          "whatThisMeans": "The Meeting Notes to Action & Decision Log prompt pauses after Step 1 so you verify confirmed decisions, ownerless tasks, and absent-teammate flags before drafting the recap.",
+          "title": "Run the Action & Decision Extractor and check the AI's Step 1",
+          "whatThisMeans": "The Meeting Notes to Action & Decision Log prompt pauses after its Step 1 so you verify confirmed decisions, ownerless tasks, and absent-teammate flags before drafting the recap.",
           "howToDoIt": [
             {
               "action": "Click 'Copy Meeting Notes to Action & Decision Log Prompt' below.",
@@ -3857,8 +3857,8 @@
               "why": "Explicit rules stop AI from guessing owners for 'someone should...' bullets."
             },
             {
-              "action": "Review Step 1 of the AI's reply: confirm it kept unapproved ideas OUT of Decisions, marked ownerless tasks as [Needs Owner], and flagged any absent teammate before telling it to write Step 2.",
-              "why": "Catching over-confident AI commitments in Step 1 protects team trust."
+              "action": "Review Step 1 of the AI's reply: confirm it kept unapproved ideas OUT of Decisions, marked ownerless tasks as [Needs Owner], and flagged any absent teammate before telling it to write its Step 2.",
+              "why": "Catching over-confident AI commitments in its Step 1 protects team trust."
             }
           ],
           "whatYouShouldSee": "A clean 3-part recap (Decisions Made, Action Table with honest status flags, and Parking Lot) plus a 5-line Teams post.",
@@ -3952,7 +3952,7 @@
       "level": 1,
       "legoBlocks": {
         "level": 1,
-        "levelLabel": "Level 1 · Core Orchestrator Habits",
+        "levelLabel": "Basic · Core Orchestrator Habits",
         "buildsOn": [],
         "newBlocks": [
           "Advise & Interview First",
@@ -4052,7 +4052,7 @@
       ],
       "startInBaseChat": [
         "Grab your official team roster CSV alongside the rough chat submissions before opening AI.",
-        "Run the Monthly Team Newsletter & Win Spotlight prompt, confirm the Step 1 roster/calendar/safety audit, and generate the under-300-word newsletter.",
+        "Run the Monthly Team Newsletter & Win Spotlight prompt, confirm the AI's Step 1 roster/calendar/safety audit, and generate the under-300-word newsletter.",
         "Double-check every coworker's name, title, and event date one last time before hitting Send."
       ],
       "upgradeToCowork": [
@@ -4085,8 +4085,8 @@
         },
         {
           "stepNumber": 2,
-          "title": "Run the Newsletter Builder and approve Step 1 audit",
-          "whatThisMeans": "The Monthly Team Newsletter & Win Spotlight prompt pauses after Step 1 so you see every spelling fix, calendar conflict, and stripped confidential line before any draft is written.",
+          "title": "Run the Newsletter Builder and approve the AI's Step 1 audit",
+          "whatThisMeans": "The Monthly Team Newsletter & Win Spotlight prompt pauses after its Step 1 so you see every spelling fix, calendar conflict, and stripped confidential line before any draft is written.",
           "howToDoIt": [
             {
               "action": "Click 'Copy Monthly Team Newsletter & Win Spotlight Builder Prompt' below.",
@@ -4097,11 +4097,11 @@
               "why": "Giving AI both the rough blurbs and the official roster CSV lets it verify every coworker's name and title automatically."
             },
             {
-              "action": "Review Step 1 of the AI's reply: confirm it caught every roster mismatch, flagged any date or weekday conflict for host confirmation, and removed any internal-only line before approving Step 2.",
+              "action": "Review Step 1 of the AI's reply: confirm it caught every roster mismatch, flagged any date or weekday conflict for host confirmation, and removed any internal-only line before approving its Step 2.",
               "why": "Verifying the audit first ensures no sensitive lines or typos leak into the finished newsletter."
             }
           ],
-          "whatYouShouldSee": "A clean Step 1 audit followed by a warm, under-300-word newsletter and a 3-line Teams teaser.",
+          "whatYouShouldSee": "A clean Step 1 audit from the AI followed by a warm, under-300-word newsletter and a 3-line Teams teaser.",
           "showSkillPrompt": true,
           "showPlatformHelp": true
         },
@@ -4165,7 +4165,7 @@
         {
           "problem": "The internal budget contingency note stayed in the draft.",
           "likelyCause": "Without an explicit safety check, AI tries to include every detail you pasted.",
-          "fix": "Always strip or ask AI to flag any confidential, draft-negotiation, or HR note in Step 1 before drafting."
+          "fix": "Always strip or ask AI to flag any confidential, draft-negotiation, or HR note in the AI's Step 1 before drafting."
         }
       ],
       "practiceFileIds": [
@@ -4182,7 +4182,7 @@
           "options": [
             "Soften the wording of the vendor negotiation so it sounds upbeat and keep it in the Finance blurb.",
             "Leave the note in the newsletter but add '(Internal: Do Not Forward)' at the top of the email.",
-            "Strip the confidential side note completely during Step 1 audit, alert the sender, and publish only the approved milestone."
+            "Strip the confidential side note completely during the AI's Step 1 audit, alert the sender, and publish only the approved milestone."
           ],
           "correctIndex": 2,
           "explanation": "Never publish confidential or Yellow draft negotiations in an all-staff newsletter, even with a 'Do Not Forward' label."
@@ -4195,7 +4195,7 @@
       "level": 1,
       "legoBlocks": {
         "level": 1,
-        "levelLabel": "Level 1 · Core Orchestrator Habits",
+        "levelLabel": "Basic · Core Orchestrator Habits",
         "buildsOn": [],
         "newBlocks": [
           "Advise & Interview First",
@@ -4295,7 +4295,7 @@
       ],
       "startInBaseChat": [
         "Audit your approved SOP first: confirm Owner, Effective Date, Next Review Date, dead links, and missing figures.",
-        "Run the Mini Training Website & New-Hire Hub prompt in Claude Artifacts or Gemini Canvas (or save the HTML locally and open in Chrome/Edge) after approving Step 1.",
+        "Run the Mini Training Website & New-Hire Hub prompt in Claude Artifacts or Gemini Canvas (or save the HTML locally and open in Chrome/Edge) after approving the AI's Step 1.",
         "Test all 4 tabs against the SOP, confirm the Owner/Review stamp is visible, and share inside approved workplace channels."
       ],
       "upgradeToCowork": [
@@ -4333,14 +4333,14 @@
           "howToDoIt": [
             {
               "action": "Click 'Copy Mini Training Website & New-Hire Hub Builder Prompt' below.",
-              "why": "The checklist pauses after Step 1 for your grounding audit, blocks invented policies, and builds the mandatory Freshness Stamp automatically."
+              "why": "The checklist pauses after its Step 1 for your grounding audit, blocks invented policies, and builds the mandatory Freshness Stamp automatically."
             },
             {
               "action": "Paste it into Claude (Artifacts), Gemini (Canvas), ChatGPT, or Copilot Chat along with SOP #ONB-04.",
-              "why": "Approving the Step 1 audit first guarantees legacy links and missing fees stay flagged instead of guessed."
+              "why": "Approving the AI's Step 1 audit first guarantees legacy links and missing fees stay flagged instead of guessed."
             },
             {
-              "action": "Confirm Step 1 cited every section accurately and flagged any stale link or missing fee before telling AI to generate the single-file HTML mini-site.",
+              "action": "Confirm the AI's Step 1 cited every section accurately and flagged any stale link or missing fee before telling AI to generate the single-file HTML mini-site.",
               "why": "Grounding every tab in the SOP prevents misleading a new employee on their first morning."
             }
           ],
@@ -4443,10 +4443,10 @@
       "level": 3,
       "legoBlocks": {
         "level": 3,
-        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "levelLabel": "System · Interwoven Systems & Skills",
         "buildsOn": [
-          "Calendar & Local-Storage Honesty (Level 1)",
-          "Strict Source-Locked Citations (Level 2)"
+          "Calendar & Local-Storage Honesty (Basic)",
+          "Strict Source-Locked Citations (Method)"
         ],
         "newBlocks": [
           "Freshness Stamp & Maintenance Ownership",
@@ -4504,7 +4504,7 @@
             "reuseAnywhere": "Always include an HTML self-check loop verifying no invented links, working tabs/buttons, and visible ownership stamps."
           }
         ],
-        "whySkillGoesFurther": "A Level 3 SKILL.md (onboarding-hub-builder) weaves together strict source-locked grounding, accessible 4-tab HTML layout instructions, local-checklist honesty, an internal self-check loop, and optional SharePoint Connector (App Keycard) maintenance notes."
+        "whySkillGoesFurther": "A System-depth SKILL.md (onboarding-hub-builder) weaves together strict source-locked grounding, accessible 4-tab HTML layout instructions, local-checklist honesty, an internal self-check loop, and optional SharePoint Connector (App Keycard) maintenance notes."
       },
       "scaleUp": {
         "adaptPromptSwaps": [
@@ -4547,7 +4547,7 @@
       ],
       "startInBaseChat": [
         "Read the routing policy and list every dollar threshold, urgency rule, and stacked attachment rule (like New Vendor W-9).",
-        "Run the Interactive Form & Process Decision Router prompt, audit the Step 1 Truth Table and boundary cases first, then generate the 3-click single-file HTML helper.",
+        "Run the Interactive Form & Process Decision Router prompt, audit the AI's Step 1 Truth Table and boundary cases first, then generate the 3-click single-file HTML helper.",
         "Click through all 5 boundary test cases in your browser before sharing with teammates."
       ],
       "upgradeToCowork": [
@@ -4581,7 +4581,7 @@
         {
           "stepNumber": 2,
           "title": "Approve the Truth Table, then generate the 3-click HTML helper",
-          "whatThisMeans": "The Interactive Form & Process Decision Router pauses after Step 1 so you verify every path, timeline, and boundary in the Truth Table, then generates a clean single-file HTML page (live in Claude Artifacts or Gemini Canvas, or save as form-helper.html and double-click in Chrome or Edge).",
+          "whatThisMeans": "The Interactive Form & Process Decision Router pauses after its Step 1 so you verify every path, timeline, and boundary in the Truth Table, then generates a clean single-file HTML page (live in Claude Artifacts or Gemini Canvas, or save as form-helper.html and double-click in Chrome or Edge).",
           "howToDoIt": [
             {
               "action": "Click 'Copy Interactive Form & Process Decision Router Prompt' below.",
@@ -4589,10 +4589,10 @@
             },
             {
               "action": "Paste it into Claude (Artifacts), Gemini (Canvas), ChatGPT, or Copilot Chat along with Policy #OPS-12.",
-              "why": "Reviewing the Truth Table in Step 1 ensures exact cutoffs and stacked rules are explicitly agreed before generating code."
+              "why": "Reviewing the Truth Table in the AI's Step 1 ensures exact cutoffs and stacked rules are explicitly agreed before generating code."
             },
             {
-              "action": "Confirm Step 1 caught every exact dollar cutoff, stacked add-on rule, turnaround timeline, and timing/after-hours boundary gap before approving Step 2.",
+              "action": "Confirm the AI's Step 1 caught every exact dollar cutoff, stacked add-on rule, turnaround timeline, and timing/after-hours boundary gap before approving its Step 2.",
               "why": "A verified Truth Table makes the generated interactive HTML helper almost bug-free on the first try."
             }
           ],
@@ -4679,7 +4679,7 @@
       },
       "selfCheck": [
         {
-          "question": "Why should you audit a complete Truth Table in Step 1 BEFORE generating an interactive 'Which Form?' HTML helper?",
+          "question": "Why should you audit a complete Truth Table in the AI's Step 1 BEFORE generating an interactive 'Which Form?' HTML helper?",
           "options": [
             "Because once you approve a Truth Table, you no longer need to click-test the finished HTML helper.",
             "Because a Truth Table exposes fuzzy cutoff numbers ($500, $1,000) and stacked rules (like New Vendor W-9) in 10 seconds before they get buried inside HTML code.",
@@ -4692,10 +4692,10 @@
       "level": 3,
       "legoBlocks": {
         "level": 3,
-        "levelLabel": "Level 3 · Interwoven Systems & Skills",
+        "levelLabel": "System · Interwoven Systems & Skills",
         "buildsOn": [
-          "Audit Pause Gate (Level 1)",
-          "Strict Source-Locked Citations (Level 2)"
+          "Audit Pause Gate (Basic)",
+          "Strict Source-Locked Citations (Method)"
         ],
         "newBlocks": [
           "Complete Truth Table Before Code",
@@ -4753,7 +4753,7 @@
             "reuseAnywhere": "For any rules-based HTML tool, tell AI to self-check every conditional branch against the approved Truth Table before replying."
           }
         ],
-        "whySkillGoesFurther": "A Level 3 SKILL.md (decision-router-builder) packages the Truth-Table-first methodology, boundary and stacked-rule checks, accessible 3-click HTML instructions, an internal branch-verification loop, optional Connector (App Keycard) links, and a 5-scenario test script."
+        "whySkillGoesFurther": "A System-depth SKILL.md (decision-router-builder) packages the Truth-Table-first methodology, boundary and stacked-rule checks, accessible 3-click HTML instructions, an internal branch-verification loop, optional Connector (App Keycard) links, and a 5-scenario test script."
       },
       "scaleUp": {
         "adaptPromptSwaps": [

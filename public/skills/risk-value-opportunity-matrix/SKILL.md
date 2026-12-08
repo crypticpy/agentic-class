@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: governance
+  opening: interview
   plain_title: Risk x Value Opportunity Matrix & Pilot Card Drafter
 ---
 

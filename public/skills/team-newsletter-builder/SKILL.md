@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Monthly Team Newsletter & Win Spotlight Builder
 ---
 
@@ -12,6 +13,8 @@ metadata:
 
 ## Objective
 Turn rough chat submissions into a warm, scannable 2-minute monthly team newsletter where every coworker's name, job title, and upcoming event date is verified against official sources and no internal confidential notes slip through.
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 
 ## Fact-Checking & Voice Rules
 1. **Cross-Check Every Name & Title Against the Roster:** Compare every person mentioned in the submissions against the official roster CSV. Flag spelling errors or wrong titles explicitly before drafting.

@@ -24,7 +24,7 @@ skill: process-mapper
 - **Current State:** `Staff emails request` -> `Sits in manager inbox (~5.1 calendar days)` -> `Forwarded to Finance` -> `40% bounced back for missing quote, code, or W-9 (+7.0 days rework)` -> `Completed (9.5 calendar days avg)`.
 - **Future State (3 Low-Cost Fixes):**
   1. **Front-Door Intake Form (Required Fields):** A simple Microsoft Form or shared intake sheet that requires a dropdown Budget Code, blocks submission over `$1,000` unless 2 vendor quotes are attached, and prompts for a W-9 if the vendor is new.
-  2. **48-Hour Approval Nudge (2 Business Days Target):** Automated reminder (or shared approval view) if a manager has not clicked Approve within 2 business days of submission.
+  2. **2-Business-Day Approval Nudge:** Automated reminder (or shared approval view) if a manager has not clicked Approve within 2 business days of submission.
   3. **Fast-Track Under $500:** Pre-approved standard office supplies under `$500` skip multi-step email chains.
 
 ## 3. Before-You-Submit Intake Checklist (5-Item Front-Door Gate)

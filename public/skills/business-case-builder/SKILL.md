@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Executive Business Case Builder
 ---
 
@@ -14,7 +15,7 @@ metadata:
 Turn rough notes, invoices, and competing vendor quotes into a concise, trustworthy business case that helps leadership make a clear yes/no investment decision in under 10 minutes.
 
 
-**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+**Data Safety Rule:** Never paste personal or confidential records (names, employee IDs, account or bank numbers, bids that are still sealed) into an unapproved AI tool; remove names and IDs first. Ordinary work figures such as invoice totals and quotes you are allowed to share are fine to paste into the AI tool your organization has approved, or practice with made-up numbers.
 ## Evidence & Honesty Rules
 1. **Verified Facts vs. Estimates:** Clearly label every figure as either **Verified** (backed by an invoice, signed quote, or official log) or **Estimate** (extrapolated pace or staff time estimate). Never blend them silently.
 2. **Show Denominators & Timeframes:** State exact counts and timeframes (for example, `9 repairs over 12 months = $4,500`), never vague claims like "frequent breakdowns."

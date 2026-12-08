@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Survey Results & Interactive Explainer Builder
 ---
 
@@ -52,6 +53,7 @@ When the user confirms the audited numbers, generate a clean, self-contained HTM
 - A visible "Data Notes & Privacy" footer stating how duplicates, outliers, and small groups were handled
 
 ## Optional Tool & Connector Handoff (Agent / Cowork Mode)
+_This section needs a paid plan with an agent tool such as Claude Cowork or Copilot Cowork, plus a connector your IT team has approved. In a regular chat, skip it._
 - If running inside an approved agent workspace with a Microsoft Forms or SharePoint Connector (App Keycard), read closed survey exports from an approved folder in read-only mode, execute Step 1's Hygiene & Privacy Audit, pause for human approval, and stage the draft deck outline and HTML page for leadership review rather than publishing automatically.
 - If the team runs recurring pulse surveys, offer to pair with `skill-packager` to lock their `n < 5` privacy roll-up rules and brand HTML styles into a reusable team `SKILL.md`.
 

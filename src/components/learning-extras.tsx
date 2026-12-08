@@ -70,7 +70,7 @@ export function RenameLabels({
 export function PracticeFileLinks({
   files,
   className = "",
-  label = "No file handy? Use our practice files (fictional, Green data):",
+  label = "No file handy? Use our practice files (fictional, safe to use):",
 }: {
   files: PracticeFile[];
   className?: string;

@@ -1,6 +1,6 @@
-# AI Seat-Tier, Token Cost & Pilot Budget Estimator
+# AI Seat Plan, Token Cost & Pilot Budget Estimator
 
-> **Verify Live Vendor Pricing Notice:** AI seat prices, Copilot Credit multipliers, and per-million-token API rates change frequently (often quarterly). All dollar figures below are **verified 2026 ballpark reference ranges** for planning only. Always confirm current contract, government, or enterprise pricing with Finance, Procurement, and your vendor rep before submitting a final budget.
+> **Verify Live Vendor Pricing Notice:** AI seat prices, Copilot Credit multipliers, and per-million-token API rates change frequently (often quarterly). All dollar figures below are **ballpark ranges, checked November 2026; confirm current pricing** before you rely on them. Use them for planning only. Always confirm current contract, government, or enterprise pricing with Finance, Procurement, and your vendor rep before submitting a final budget.
 >
 > **Human-First Budget Principle:** Frame AI budgeting around eliminating software waste (unused "shelfware" seats and runaway automated loops) so funds support practical training, service quality, and backlog relief, never headcount reduction.
 
@@ -19,16 +19,16 @@
 
 ---
 
-## 2. Three-Tier Seat & Usage Sizing Table
+## 2. Three-Plan Seat & Usage Sizing Table
 
-*Match staff to the lowest tier that fits their weekly work. Avoid buying paid seats for 100% of staff on day one.*
+*Match staff to the lowest plan that fits their weekly work. Avoid buying paid seats for 100% of staff on day one.*
 
-| Tier & Billing Model | Plain-Language Translation | 2026 Ballpark Reference *(Verify Live)* | Recommended Share of Staff | Your Headcount / Units | Est. Monthly Cost ($) | Est. 12-Month Cost ($) | Target Role Criteria |
+| Plan & Billing Model | Plain-Language Translation | Ballpark, Checked Nov 2026 *(Confirm Current Pricing)* | Recommended Share of Staff | Your Headcount / Units | Est. Monthly Cost ($) | Est. 12-Month Cost ($) | Target Role Criteria |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: Included Work Chat** | Secure enterprise chat already bundled in your existing office plan (e.g., M365 Copilot Chat with Entra work login on eligible E3/E5/Business plans) | **$0 incremental** | **60% to 75%** | `[___]` | `$0` | `$0` | Occasional drafting, summarizing uploaded drafts, brainstorming, policy Q&A |
-| **Tier 2: Paid Workplace Seats (Standard)** | Fixed monthly license per person with deeper app integration and shared workspaces (e.g., ChatGPT Business / Claude Team ~$20 to $25/mo; M365 Copilot Business ~$21/mo; M365 Copilot Enterprise ~$30/mo annual) | **~$20 to $30 / user / mo** | **15% to 30%** | `[___]` | `$[___]` | `$[___]` | Daily writers, policy analysts, project managers, heavy Office/meeting roles |
-| **Tier 2B: Premium Heavy-Usage Seats (Optional)** | High-limit paid seats (e.g., ChatGPT Business / Claude Team Premium tiers) | **~$100 to $125 / user / mo** | **0% to 5%** | `[___]` | `$[___]` | `$[___]` | Specialized technical builders, heavy data synthesis leads |
-| **Tier 3: Metered Credits / API Tokens** | Utility-style billing ("pay per word-piece or agent action"): Copilot Studio packs (~$200/mo per 25,000 credits) or API tokens (~$0.10 to $20 per million tokens on OpenAI / Anthropic / Azure OpenAI) | **Capped monthly pool** | **Shared team workflows** | `[___] workflows` | `$[___]` *(Hard Cap)* | `$[___]` | Shared intake triage, document pipelines, approved team agents |
+| **Plan A: Included Work Chat** | Secure enterprise chat already bundled in your existing office plan (e.g., M365 Copilot Chat with Entra work login on eligible E3/E5/Business plans) | **$0 incremental** | **60% to 75%** | `[___]` | `$0` | `$0` | Occasional drafting, summarizing uploaded drafts, brainstorming, policy Q&A |
+| **Plan B: Paid Workplace Seats (Standard)** | Fixed monthly license per person with deeper app integration and shared workspaces (e.g., ChatGPT Business / Claude Team ~$20 to $25/mo; M365 Copilot Business ~$21/mo; M365 Copilot Enterprise ~$30/mo annual) | **~$20 to $30 / user / mo** | **15% to 30%** | `[___]` | `$[___]` | `$[___]` | Daily writers, policy analysts, project managers, heavy Office/meeting roles |
+| **Plan B Premium: Heavy-Usage Seats (Optional)** | High-limit paid seats (e.g., ChatGPT Business / Claude Team premium seats) | **~$100 to $125 / user / mo** | **0% to 5%** | `[___]` | `$[___]` | `$[___]` | Specialized technical builders, heavy data synthesis leads |
+| **Plan C: Metered Credits / API Tokens** | Utility-style billing ("pay per word-piece or agent action"): Copilot Studio packs (~$200/mo per 25,000 credits) or API tokens (~$0.10 to $20 per million tokens on OpenAI / Anthropic / Azure OpenAI) | **Capped monthly pool** | **Shared team workflows** | `[___] workflows` | `$[___]` *(Hard Cap)* | `$[___]` | Shared intake triage, document pipelines, approved team agents |
 | **TOTAL** | | | **100%** | `[___]` | **`$[___]`** | **`$[___]`** | |
 
 ---
@@ -39,16 +39,16 @@
 
 | Cost Category | 90-Day Pilot Plan (3 Months) | Year 1 Scale Plan (12 Months) | Notes & Assumptions |
 | :--- | :--- | :--- | :--- |
-| **Tier 1 Included Work Chat Rollout** | `$0` *(All `[___]` staff)* | `$0` *(All `[___]` staff)* | Confirm Entra/SSO work-account protection is active |
-| **Tier 2 Paid Workplace Seats** | `[___]` seats x `$[___]` x 3 mos = `$[___]` | `[___]` seats x `$[___]` x 12 mos = `$[___]` | Apply 90-day reclamation before expanding seats |
-| **Tier 3 Metered Agent / API Hard Cap** | `$[___]`/mo cap x 3 mos = `$[___]` | `$[___]`/mo cap x 12 mos = `$[___]` | Hard billing shutoff configured by IT before launch |
+| **Plan A Included Work Chat Rollout** | `$0` *(All `[___]` staff)* | `$0` *(All `[___]` staff)* | Confirm Entra/SSO work-account protection is active |
+| **Plan B Paid Workplace Seats** | `[___]` seats x `$[___]` x 3 mos = `$[___]` | `[___]` seats x `$[___]` x 12 mos = `$[___]` | Apply 90-day reclamation before expanding seats |
+| **Plan C Metered Agent / API Hard Cap** | `$[___]`/mo cap x 3 mos = `$[___]` | `$[___]`/mo cap x 12 mos = `$[___]` | Hard billing shutoff configured by IT before launch |
 | **Enablement, Training & Checklist Setup** | `[___]` staff hours *(non-cash estimate)* / `$[___]` vendor training | `[___]` staff hours / `$[___]` | Keep staff hours separate from cash budget |
 | **IT Security, Governance & Admin Setup** | `[___]` IT hours / `$[___]` | `[___]` IT hours / `$[___]` | Includes admin toggle audit and billing alerts |
 | **Total Cash Budget Required** | **`$[___]`** | **`$[___]`** | Verify live vendor quotes and taxes |
 
 ---
 
-## 4. Token & Credit Multiplier Guardrails (Required Before Tier 3 Launch)
+## 4. Token & Credit Multiplier Guardrails (Required Before Plan C Launch)
 
 Metered AI bills jump 5x to 15x faster than expected for four common reasons:
 1. **Long conversations re-send full history:** On Turn 10, the model bills input tokens to re-read Turns 1 through 9 plus attached files. *Habit: start fresh threads for new tasks.*
@@ -60,8 +60,8 @@ Metered AI bills jump 5x to 15x faster than expected for four common reasons:
 - [ ] **Hard monthly spending cap set** at the provider or cloud billing level (not just an email warning): `$[___] / month`.
 - [ ] **Automated billing alerts configured** at **50%**, **80%**, and **100%** routed to `[IT Lead]` and `[Finance Lead]`.
 - [ ] **Maximum step and retry cap enforced** on every automated workflow or agent (`[e.g., max 5 steps / 2 retries]`).
-- [ ] **Smart model routing and prompt caching enabled:** Fast, low-cost models (such as Haiku or mini tiers) handle routing and classification; flagship models run only on complex synthesis; repeated instructions use prompt caching where available.
-- [ ] **Overage behavior confirmed in writing:** Vendor confirmed what happens at 100% of a monthly credit pack (`[ ] Graceful pause` vs. `[ ] Auto-billed overage rate: $[___]`).
+- [ ] **Smart model routing and prompt caching enabled:** Fast, low-cost models (such as Haiku or mini models) handle routing and classification; flagship models run only on complex synthesis; repeated instructions use prompt caching where available.
+- [ ] **Overage behavior confirmed in writing:** Vendor confirmed what happens at 100% of a monthly credit pack. Circle one: Graceful pause / Auto-billed overage rate of `$[___]`.
 
 ---
 
@@ -96,14 +96,14 @@ Metered AI bills jump 5x to 15x faster than expected for four common reasons:
 
 *Review paid seat telemetry and metered credit reports on Day 90 before approving any expansion.*
 
-- **Reclamation Rule:** Any Tier 2 paid seat with fewer than **`[5]` active workdays per month** (or no documented weekly workflow use) is gently returned to Tier 1 Included Work Chat and reassigned to the next waitlisted colleague.
+- **Reclamation Rule:** Any Plan B paid seat with fewer than **`[5]` active workdays per month** (or no documented weekly workflow use) is gently returned to Plan A Included Work Chat and reassigned to the next waitlisted colleague.
 - **Waitlist & Reallocation Owner:** `[Name, Title]`
 
-| Decision Option | Criteria Met? | Action & Sign-Off |
+| Decision Option (Check One) | Criteria Met? | Action & Sign-Off |
 | :--- | :--- | :--- |
-| `[ ]` **Keep Current Tier Mix** | Active usage >= 80% of paid seats; caps held | Renew current allocation; next check in 90 days |
-| `[ ]` **Reclaim & Reassign Dormant Seats** | `[___]` seats below 5 active days/month | Move dormant seats to waitlisted staff before buying new licenses |
-| `[ ]` **Expand Targeted Paid Seats** | Waitlist > `[___]` verified daily workflows + proven outcomes | Submit Phase 2 budget for `[___]` additional seats |
-| `[ ]` **Pause / Redesign Pilot** | Low adoption, high error rework, or overage pressure | Pause paid expansion; simplify workflow or return to Tier 1 |
+| ☐ **Keep Current Plan Mix** | Active usage >= 80% of paid seats; caps held | Renew current allocation; next check in 90 days |
+| ☐ **Reclaim & Reassign Dormant Seats** | `[___]` seats below 5 active days/month | Move dormant seats to waitlisted staff before buying new licenses |
+| ☐ **Expand Targeted Paid Seats** | Waitlist > `[___]` verified daily workflows + proven outcomes | Submit Phase 2 budget for `[___]` additional seats |
+| ☐ **Pause / Redesign Pilot** | Low adoption, high error rework, or overage pressure | Pause paid expansion; simplify workflow or return to Plan A |
 
 **Finance Sign-Off:** `[Name / Date]` | **IT Sign-Off:** `[Name / Date]` | **Department Sponsor:** `[Name / Date]`

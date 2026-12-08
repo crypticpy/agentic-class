@@ -305,6 +305,10 @@ export function CoursePlayer({
     if (nextScreen) onSelectScreen(nextScreen);
   }
 
+  // On the last screen of either course the done toggle moves into the finish
+  // panel, so learners mark the screen before following the Continue link.
+  const finishToggleInPanel = !nextScreen;
+
   function renderLesson(lessonId: string, labelPrefix: string) {
     const lesson = lessonMap.get(lessonId);
     if (!lesson) return null;
@@ -342,6 +346,7 @@ export function CoursePlayer({
         )}
         platform={platform}
         prerequisiteTitle={prerequisiteTitle}
+        readingFirst={activeScreen.readingFirst}
         onSelectPlatform={onSelectPlatform}
         onToggleLesson={onToggleLesson}
         onJumpToSkill={onJumpToSkill}
@@ -360,7 +365,7 @@ export function CoursePlayer({
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
                 {isAppBuilder
-                  ? "Build & Automate · Browser Prototypes & Safety Gear"
+                  ? "Build · Browser Prototypes & Safety Gear"
                   : "Self-Paced 3-Part Core Course · Cedar Hollow Parks & Recreation"}
               </p>
               <h1 className="mt-0.5 font-editorial text-xl font-semibold text-[var(--ink-primary)] sm:text-2xl">
@@ -373,7 +378,7 @@ export function CoursePlayer({
             <div className="flex flex-col items-start gap-2 sm:items-end">
               {isAppBuilder ? (
                 <nav
-                  aria-label="Build and Automate tracks"
+                  aria-label="Build tracks"
                   className="inline-flex flex-wrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold print:hidden"
                 >
                   <Link
@@ -418,19 +423,46 @@ export function CoursePlayer({
               )}
               {isAppBuilder && (
                 <p className="text-xs font-semibold text-[var(--ink-secondary)]">
-                  {totalDoneScreens} of {totalScreens} screens done
+                  {totalDoneScreens} of {totalScreens} required screens done
                 </p>
               )}
             </div>
           </div>
 
-          {/* 3-Part Switcher (Core Course only) */}
+          {/* Compact part picker on phones (Core Course only) */}
+          {!isAppBuilder && (
+            <div className="mt-3 sm:hidden">
+              <label htmlFor="course-part-picker" className="sr-only">
+                Choose a part of the Core Course
+              </label>
+              <select
+                id="course-part-picker"
+                value={activePart.id}
+                onChange={(e) => {
+                  const part = COURSE_PARTS.find((p) => p.id === e.target.value);
+                  if (part) onSelectScreen(part.screens[0]);
+                }}
+                className="w-full rounded-xl border border-[var(--accent-terracotta)] bg-[var(--bg-warm-tint)]/75 px-3 py-2 text-xs font-semibold text-[var(--accent-terracotta-dark)]"
+              >
+                {COURSE_PARTS.map((part) => {
+                  const { done, total } = partProgress(part);
+                  return (
+                    <option key={part.id} value={part.id}>
+                      {part.shortLabel} ({done}/{total} done)
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          )}
+
+          {/* 3-Part Switcher (Core Course only, tablet and up) */}
           {!isAppBuilder && (
             <div
               role="tablist"
               onKeyDown={onTabListKeyDown}
               aria-label="Core Course parts 1 through 3"
-              className="mt-3 grid gap-2 sm:grid-cols-3"
+              className="mt-3 hidden gap-2 sm:grid sm:grid-cols-3"
             >
               {COURSE_PARTS.map((part) => {
                 const isActive = part.id === activePart.id;
@@ -484,7 +516,9 @@ export function CoursePlayer({
                 {activePart.title}
               </span>
               <span className="text-[var(--ink-muted)]">
-                Screen {activeScreenIndex + 1} of {screenPool.length}
+                {isAppBuilder
+                  ? `Screen ${activeScreenIndex + 1} of ${screenPool.length}`
+                  : `Screen ${activeScreen.shortLabel.split(" ")[0]} · ${activeScreenIndex + 1} of ${screenPool.length} overall`}
               </span>
             </div>
             <div
@@ -593,6 +627,8 @@ export function CoursePlayer({
             watchedResourceIds={watchedResourceIds}
             onToggleWatched={onToggleWatched}
             embeddedInCourse
+            selfCheckAnswers={selfCheckAnswers}
+            onSelfCheckAnswer={onSelfCheckAnswer}
           />
         )}
 
@@ -606,11 +642,6 @@ export function CoursePlayer({
             onToggleWatched={onToggleWatched}
             onOpenTranslator={onOpenTranslator}
             onJumpToSkill={onJumpToSkill}
-            onCompletePlaybook={() => {
-              if (!completedAppSteps.includes("course-playbook-overview")) {
-                onToggleAppStep("course-playbook-overview");
-              }
-            }}
             embeddedInCourse
           />
         )}
@@ -664,10 +695,11 @@ export function CoursePlayer({
                   <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
                     If you only want to prototype inside Gemini Canvas, Claude
                     Artifacts, or ChatGPT (single-file HTML preview) for now,
-                    skip straight to <strong>9. Save Points &amp; Undo</strong>{" "}
-                    (we will mark this optional screen skipped so you can still
-                    reach 14 of 14). Otherwise, pick whichever hosted browser
-                    builder you want to try below.
+                    skip straight to <strong>9. Save Points &amp; Undo</strong>.
+                    This screen is optional and does not count toward your
+                    total, so skipping it never stops you from finishing.
+                    Otherwise, pick whichever hosted browser builder you want to
+                    try below.
                   </p>
                   <p className="mt-2 rounded-xl border border-[#ead4a6] bg-[var(--safety-yellow-bg)] px-3 py-2 text-xs leading-relaxed text-[var(--safety-yellow-ink)]">
                     <strong>Free-tier &amp; visibility heads-up:</strong> Replit
@@ -680,15 +712,7 @@ export function CoursePlayer({
                 {nextScreen && (
                   <button
                     type="button"
-                    onClick={() => {
-                      if (!activeScreenDone && activeScreen.lessonId) {
-                        onToggleLesson(
-                          activeScreen.lessonId,
-                          lessonMap.get(activeScreen.lessonId)?.resourceId
-                        );
-                      }
-                      onSelectScreen(nextScreen);
-                    }}
+                    onClick={() => onSelectScreen(nextScreen)}
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                   >
                     <span>Skip optional hosting →</span>
@@ -770,7 +794,11 @@ export function CoursePlayer({
             <button
               type="button"
               onClick={() => onJumpToRecipe(capstoneRecipe.id)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+              className={
+                isAppBuilder
+                  ? "inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                  : "inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-teal)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-teal-dark)] hover:bg-[var(--bg-canvas)]"
+              }
             >
               <span>Open in Work Recipes</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -794,7 +822,8 @@ export function CoursePlayer({
               </span>
             </p>
             <p className="mt-1.5 max-w-2xl text-sm text-[var(--ink-secondary)]">
-              You have marked {totalDoneScreens} of {totalScreens} screens done
+              You have marked {totalDoneScreens} of {totalScreens}
+              {isAppBuilder ? " required" : ""} screens done
               {totalDoneScreens >= totalScreens
                 ? "."
                 : "; revisit any screen whenever you like."}{" "}
@@ -810,12 +839,40 @@ export function CoursePlayer({
                 caption="Your 4-stage roadmap from everyday chat habits to multi-step workflows, folder-based agents, and team governance."
               />
             )}
+            {finishToggleInPanel && (
+              <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-[#b9d6be] bg-[var(--bg-surface)] px-4 py-3">
+                <button
+                  type="button"
+                  onClick={toggleCurrentScreenDone}
+                  aria-pressed={activeButtonDone}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
+                    activeButtonDone
+                      ? "bg-[var(--safety-green-ink)] text-white"
+                      : "bg-[var(--accent-terracotta)] text-white shadow-sm hover:bg-[var(--accent-terracotta-dark)]"
+                  }`}
+                >
+                  <Check className="h-3.5 w-3.5" />
+                  <span>
+                    {activeButtonDone ? "Done" : "Mark this screen done"}
+                  </span>
+                </button>
+                <span className="text-xs text-[var(--ink-secondary)]">
+                  {activeButtonDone
+                    ? "This screen is checked off. Pick where to go next below."
+                    : "Step 1: check off this last screen. Step 2: pick where to go next below."}
+                </span>
+              </div>
+            )}
             <div className="mt-4 flex flex-wrap gap-2.5">
               {isAppBuilder ? (
                 <>
                   <Link
                     href="/build-bigger-projects"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
+                    className={
+                      activeButtonDone
+                        ? "inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
+                        : "inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-terracotta)] bg-[var(--bg-surface)] px-5 py-2 text-xs font-semibold text-[var(--accent-terracotta-dark)] hover:bg-[var(--bg-warm-tint)]"
+                    }
                   >
                     <FolderCog className="h-3.5 w-3.5" />
                     <span>Explore Folder-Based AI Tools</span>
@@ -847,7 +904,11 @@ export function CoursePlayer({
                 <>
                   <Link
                     href="/put-ai-to-work"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
+                    className={
+                      activeButtonDone
+                        ? "inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
+                        : "inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-terracotta)] bg-[var(--bg-surface)] px-5 py-2 text-xs font-semibold text-[var(--accent-terracotta-dark)] hover:bg-[var(--bg-warm-tint)]"
+                    }
                   >
                     <BriefcaseBusiness className="h-3.5 w-3.5" />
                     <span>Continue to Advanced Workflows</span>
@@ -918,25 +979,27 @@ export function CoursePlayer({
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleCurrentScreenDone}
-              aria-pressed={activeButtonDone}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-colors ${
-                activeButtonDone
-                  ? "bg-[var(--safety-green-ink)] text-white"
-                  : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-              }`}
-            >
-              <Check className="h-3.5 w-3.5" />
-              <span>
-                {activeButtonDone
-                  ? "Done"
-                  : activeScreen.kind === "app-hosting-choice"
-                    ? "I did this optional practice"
-                    : "Mark this screen done"}
-              </span>
-            </button>
+            {!finishToggleInPanel && (
+              <button
+                type="button"
+                onClick={toggleCurrentScreenDone}
+                aria-pressed={activeButtonDone}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-colors ${
+                  activeButtonDone
+                    ? "bg-[var(--safety-green-ink)] text-white"
+                    : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                }`}
+              >
+                <Check className="h-3.5 w-3.5" />
+                <span>
+                  {activeButtonDone
+                    ? "Done"
+                    : activeScreen.kind === "app-hosting-choice"
+                      ? "I did this optional practice"
+                      : "Mark this screen done"}
+                </span>
+              </button>
+            )}
 
             {nextScreen && (
               <button

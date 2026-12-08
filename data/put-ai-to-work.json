@@ -14,80 +14,6 @@
       "label": "Human Resources"
     }
   ],
-  "shifts": [
-    {
-      "number": 1,
-      "name": "1-to-1 Chat",
-      "from": "Vague one-off prompts",
-      "to": "Ask for one clear task (a chart, an Excel cleanup, a vendor sheet or report review) and get one verified result back",
-      "role": "Direct Request & Reply",
-      "unitId": "unit-1"
-    },
-    {
-      "number": 2,
-      "name": "Multi-Step Workflow",
-      "from": "One task at a time",
-      "to": "Multiple inputs or files run through a fixed order of operations you define, stopping at human quality gates",
-      "role": "Fixed Order of Steps",
-      "unitId": "unit-2"
-    },
-    {
-      "number": 3,
-      "name": "Single Agent",
-      "from": "Typing every step by hand",
-      "to": "Hand one agent a clear goal; it builds its own multi-step plan, uses tools or research, checks its work, and loops until done",
-      "role": "Autonomous Plan & Run",
-      "unitId": "unit-3"
-    },
-    {
-      "number": 4,
-      "name": "Orchestrator & Sub-Agents",
-      "from": "One generalist helper",
-      "to": "A primary lead agent plans a large-scale task and directs specialist sub-agents like a small team with shared memory",
-      "role": "Lead Directing a Team",
-      "unitId": "unit-4"
-    },
-    {
-      "number": 5,
-      "name": "Fleet",
-      "from": "One team waiting on you",
-      "to": "Multiple orchestrators drive parallel lanes of work, teams, and nested sub-agents while you direct decisions from above",
-      "role": "Parallel Orchestrators & Lanes",
-      "unitId": "unit-5"
-    }
-  ],
-  "phases": [
-    {
-      "number": 1,
-      "name": "Scope",
-      "role": "Orchestrator",
-      "does": "Sets the decision, the limits, and the rules."
-    },
-    {
-      "number": 2,
-      "name": "Diagnose",
-      "role": "Analyst Sub-Agent",
-      "does": "Counts what is happening today strictly from the files."
-    },
-    {
-      "number": 3,
-      "name": "Options",
-      "role": "Strategist Sub-Agent",
-      "does": "Builds three real choices, including \"change nothing\"."
-    },
-    {
-      "number": 4,
-      "name": "Recommend",
-      "role": "Drafter Sub-Agent",
-      "does": "States one recommendation first and names the assumptions behind it."
-    },
-    {
-      "number": 5,
-      "name": "Challenge",
-      "role": "Red-Team Critic Sub-Agent",
-      "does": "Runs independently and tries to knock the recommendation down."
-    }
-  ],
   "coachPreamble": "Act as my coach for one work habit from my self-paced AI at Work course: {goal}.\n\nContext from my course (use this exact framework and definitions when coaching me):\n{context}\n\nHow to coach me:\n- Start by asking me what I already know about this habit and what real work from my job I want to try it on. Wait for my answer before explaining anything.\n- Remind me once to use Green data only (made-up or public information) and never paste private, personal, or confidential work details.\n- Keep each message short and in plain language.\n- Walk me through one small step at a time and hand each step back to me to try in my own words before we move on.\n- Coaching focus: {focus}\n\nQuality checkpoints to verify with me along the way:\n{checkpoints}\n\nWhen I finish, I should have:\n{done}\n\nStart now by asking only your opening questions, then stop and wait for my reply.",
   "units": [
     {
@@ -97,7 +23,7 @@
       "shortLabel": "Start here",
       "title": "Start Here",
       "shiftNumber": null,
-      "summary": "See the five levels of AI delegation from 1-to-1 Chat up to a multi-team Fleet, place where you work today, and sort your own week across Levels 1 through 5.",
+      "summary": "See the five levels of AI delegation from 1-to-1 Chat up to Fleets, place where you work today, and sort your own week across Levels 1 through 5.",
       "screens": [
         {
           "id": "five-shifts",
@@ -109,9 +35,9 @@
           "leaveWith": "A clear picture of the five levels of AI delegation, and a note of which level you work at today.",
           "idea": [
             "Every AI tool you hear about fits somewhere on one simple five-level ladder of delegation. Understanding these five levels keeps buzzwords from sounding mysterious and helps you pick the simplest level that actually solves your task.",
-            "Level 1 (1-to-1 Chat) is where everyone starts: you ask for one thing ('draw a chart', 'clean up this Excel file', 'review this vendor sheet') and get one result back. Level 2 (Multi-Step Workflow) runs multiple inputs or files through a fixed order of operations you define, stopping at human quality gates between steps. Level 3 (Single Agent) hands one agent a clear goal; it builds its own multi-step plan, uses tools or research, checks its work, and loops until done.",
-            "Level 4 (Orchestrator & Sub-Agents) steps up to a team structure: you give a primary lead agent a large-scale task with a goal, and it plans the work and directs specialist sub-agents like a small team (including standing teams with shared memory). Level 5 (Fleet) runs multiple orchestrators across parallel lanes of work at the same time, where each orchestrator manages its own agents and those agents can even delegate to nested sub-agents beneath them while you direct decisions from above.",
-            "You do not need complex software to build these habits. Each section ahead maps one-to-one onto a single level: sharpening Level 1 (1-to-1 Chat) requests first, building Level 2 (Multi-Step Workflows) next, guiding a Level 3 (Single Agent), directing a Level 4 (Orchestrator & Sub-Agents) team, and running a Level 5 (Fleet) of parallel orchestrators from one Morning Desk."
+            "Level 1 (1-to-1 Chat) is where everyone starts: you ask for one thing ('draw a chart', 'clean up this Excel file', 'review this vendor sheet') and get one result back. Level 2 (Multi-Step Workflows) runs multiple inputs or files through a fixed order of operations you define, stopping at human quality gates between steps. Level 3 (Single Agent) hands one agent a clear goal; it builds its own multi-step plan, uses tools or research, checks its work, and loops until done.",
+            "Level 4 (Orchestrator & Sub-Agents) steps up to a team structure: you give a primary lead agent a large-scale task with a goal, and it plans the work and directs specialist sub-agents like a small team (including standing teams with shared memory). Level 5 (Fleets) runs multiple orchestrators across parallel lanes of work at the same time, where each orchestrator manages its own agents and those agents can even delegate to nested sub-agents beneath them while you direct decisions from above.",
+            "You do not need complex software to build these habits. Each section ahead maps one-to-one onto a single level: sharpening Level 1 (1-to-1 Chat) requests first, building Level 2 (Multi-Step Workflows) next, guiding a Level 3 (Single Agent), directing a Level 4 (Orchestrator & Sub-Agents) team, and running parallel orchestrators at Level 5 (Fleets) from one Morning Desk."
           ],
           "brief": {
             "goal": "Place yourself on the five levels of AI delegation, using one real example from the last month.",
@@ -126,7 +52,7 @@
             ],
             "hints": [
               "If you ask for one thing at a time (a chart, an Excel cleanup, or a report summary) and get one reply back, you are at Level 1 (1-to-1 Chat). That is where most people start.",
-              "If you feed files through a fixed order of operations or linked checklists with human gates, you are working at Level 2 (Multi-Step Workflow).",
+              "If you feed files through a fixed order of operations or linked checklists with human gates, you are working at Level 2 (Multi-Step Workflows).",
               "If you give one AI a goal and let it plan and run multiple steps on its own (such as Deep Research or a single agent mode), you have stepped into Level 3 (Single Agent)."
             ]
           },
@@ -140,9 +66,9 @@
             ]
           },
           "departments": {
-            "public-works": "Level 1 (1-to-1 Chat) might be asking AI to clean one pothole log spreadsheet. Level 2 (Multi-Step Workflow) chains intake, counts, and a draft weekly update in fixed order. Level 4 (Orchestrator & Sub-Agents) runs a standing specialist team over recurring service requests.",
+            "public-works": "Level 1 (1-to-1 Chat) might be asking AI to clean one pothole log spreadsheet. Level 2 (Multi-Step Workflows) chains intake, counts, and a draft weekly update in fixed order. Level 4 (Orchestrator & Sub-Agents) runs a standing specialist team over recurring service requests.",
             "finance": "Level 1 (1-to-1 Chat) might be comparing two vendor sheets. Level 3 (Single Agent) runs a multi-step cited peer comparison on its own. Level 4 (Orchestrator & Sub-Agents) runs a phased options review with an independent Red-Team Critic.",
-            "hr": "Level 1 (1-to-1 Chat) drafts one onboarding email. Level 2 (Multi-Step Workflow) turns policy files into a guide plus checklist in fixed order. Level 4 (Orchestrator & Sub-Agents) prepares recurring new-hire packets with shared team memory."
+            "hr": "Level 1 (1-to-1 Chat) drafts one onboarding email. Level 2 (Multi-Step Workflows) turns policy files into a guide plus checklist in fixed order. Level 4 (Orchestrator & Sub-Agents) prepares recurring new-hire packets with shared team memory."
           },
           "capabilities": [],
           "fallback": "",
@@ -159,10 +85,10 @@
           "images": [
             {
               "src": "/images/five-levels-ladder.webp",
-              "alt": "Five levels of AI delegation: Level 1 1-to-1 Chat (ask for one thing, get one result back), Level 2 Multi-Step Workflow (files run through a fixed order of steps), Level 3 Single Agent (one agent plans a goal and runs its steps), Level 4 Orchestrator and Sub-Agents (one lead plans and directs a specialist team), and Level 5 Fleet (multiple orchestrators running parallel multi-tier teams)."
+              "alt": "Five levels of AI delegation: Level 1 1-to-1 Chat (ask for one thing, get one result back), Level 2 Multi-Step Workflows (files run through a fixed order of steps), Level 3 Single Agent (one agent plans a goal and runs its steps), Level 4 Orchestrator & Sub-Agents (one lead plans and directs a specialist team), and Level 5 Fleets (multiple orchestrators running parallel multi-tier teams)."
             }
           ],
-          "coachContext": "I am placing myself on the five levels of AI delegation: Level 1 is 1-to-1 Chat (you ask for one thing like drawing a chart, cleaning an Excel file, or reviewing a vendor sheet and get one result back); Level 2 is Multi-Step Workflow (multiple inputs or files run through a fixed order of operations you define with human gates); Level 3 is Single Agent (one agent takes a clear goal, builds its own multi-step plan, uses tools or research, checks its work, and loops until done); Level 4 is Orchestrator and Sub-Agents (a primary lead agent plans a large-scale task and directs specialist sub-agents like a small team with shared memory); and Level 5 is Fleet (multiple orchestrators drive parallel lanes of teams and nested sub-agents while you direct decisions from above). At every level, a human still reviews everything before it leaves, and people should pick the simplest level that fits the job."
+          "coachContext": "I am placing myself on the five levels of AI delegation: Level 1 is 1-to-1 Chat (you ask for one thing like drawing a chart, cleaning an Excel file, or reviewing a vendor sheet and get one result back); Level 2 is Multi-Step Workflows (multiple inputs or files run through a fixed order of operations you define with human gates); Level 3 is Single Agent (one agent takes a clear goal, builds its own multi-step plan, uses tools or research, checks its work, and loops until done); Level 4 is Orchestrator & Sub-Agents (a primary lead agent plans a large-scale task and directs specialist sub-agents like a small team with shared memory); and Level 5 is Fleets (multiple orchestrators drive parallel lanes of teams and nested sub-agents while you direct decisions from above). At every level, a human still reviews everything before it leaves, and people should pick the simplest level that fits the job."
         },
         {
           "id": "workload-audit",
@@ -175,12 +101,12 @@
           "idea": [
             "Before you delegate work to AI, you need to see what your week actually holds. Most of us cannot list what we did last week without glancing at our calendar and sent mail.",
             "A workload audit is a plain list of what you do, how often, and how long it takes. You then test each task with the \"Who Decides?\" rule from Course Screen 1.2: who decides the steps, and who decides whether the result is right?",
-            "From there, sort each task onto the simplest rung of the 5-level ladder that fits: Keep (needs your human judgment or relationships), Level 1 1-to-1 Chat (quick one-off tasks like a chart, file cleanup, or single report review), Level 2 Multi-Step Workflow (the same fixed steps every week or month with human gates), Level 3 Single Agent (steps vary, such as deep research or running a multi-step plan, and you can verify the result in ten minutes), Level 4 Orchestrator & Sub-Agents (a larger recurring deliverable that benefits from specialist roles and a critic), or Not yet (touches confidential data or an unapproved system).",
+            "From there, sort each task onto the simplest rung of the 5-level ladder that fits: Keep (needs your human judgment or relationships), Level 1 1-to-1 Chat (quick one-off tasks like a chart, file cleanup, or single report review), Level 2 Multi-Step Workflows (the same fixed steps every week or month with human gates), Level 3 Single Agent (steps vary, such as deep research or running a multi-step plan, and you can verify the result in ten minutes), Level 4 Orchestrator & Sub-Agents (a larger recurring deliverable that benefits from specialist roles and a critic), or Not yet (touches confidential data or an unapproved system).",
             "Do not force everything to Level 4 or Level 5. Good delegation keeps quick tasks at Level 1, fixed routines at Level 2, and reserves agents and teams for work where planning or multiple specialists truly pay off. The three tasks you pick here become your practice material across Levels 1 through 5."
           ],
           "worked": {
             "intro": "Riley Park, Front-Desk Lead at Cedar Hollow, listed ten real weekly and monthly tasks, sorted them by who decides the steps and how fast each can be checked, and picked three safe tasks to delegate first. Open the example to see the full table.",
-            "prompt": "Help me audit my workload and match tasks to the 5 Levels of AI Delegation. I will list 8 to 15 things I do in a normal week or month, with a rough time for each and how often it happens.\n\nWait for my list. Then put each task in a table with these columns: Task, How often, Time each time, Who decides the steps, Who decides if it is right, Best Level / Bucket.\n\nSort each task into the simplest fit:\n- Keep: needs my human judgment, accountability, or relationships.\n- Level 1 (1-to-1 Chat): quick one-off task (clean a file, draw a chart, review one sheet or report).\n- Level 2 (Multi-Step Workflow): repeats the same fixed order of steps every time with human gates.\n- Level 3 (Single Agent) or Level 4 (Orchestrator & Sub-Agents): steps vary or need specialist roles (like a critic), and I can check the result myself in 10 minutes or less.\n- Not yet: touches confidential data or a work system my AI tool is not approved to use.\n\nExplain each choice in one line. Finish by recommending three tasks to practice on first (ideally spanning Level 1, Level 2, and Level 3 or 4). For each, say what I will still do myself and how I will check the result in under 10 minutes. Use only the tasks and times I give you. Do not invent any.",
+            "prompt": "Help me audit my workload and match tasks to the 5 Levels of AI Delegation. I will list 8 to 15 things I do in a normal week or month, with a rough time for each and how often it happens.\n\nWait for my list. Then put each task in a table with these columns: Task, How often, Time each time, Who decides the steps, Who decides if it is right, Best Level / Bucket.\n\nSort each task into the simplest fit:\n- Keep: needs my human judgment, accountability, or relationships.\n- Level 1 (1-to-1 Chat): quick one-off task (clean a file, draw a chart, review one sheet or report).\n- Level 2 (Multi-Step Workflows): repeats the same fixed order of steps every time with human gates.\n- Level 3 (Single Agent) or Level 4 (Orchestrator & Sub-Agents): steps vary or need specialist roles (like a critic), and I can check the result myself in 10 minutes or less.\n- Not yet: touches confidential data or a work system my AI tool is not approved to use.\n\nExplain each choice in one line. Finish by recommending three tasks to practice on first (ideally spanning Level 1, Level 2, and Level 3 or 4). For each, say what I will still do myself and how I will check the result in under 10 minutes. Use only the tasks and times I give you. Do not invent any.",
             "exampleId": "workload-audit-example",
             "practiceFileIds": []
           },
@@ -226,7 +152,7 @@
               "href": "/learn?part=1&screen=a-1-agents-explained"
             }
           ],
-          "coachContext": "We sort 8 to 15 weekly or monthly office tasks using the \"Who Decides?\" test (who decides the steps, and who decides if it is right) onto the simplest rung of the 5 Levels of AI Delegation: Keep (human judgment, accountability, or relationships), Level 1 (1-to-1 Chat for one-off tasks like a chart, Excel cleanup, or report review), Level 2 (Multi-Step Workflow for the exact same fixed steps every time with gates), Level 3 (Single Agent for goal-driven multi-step research or plan execution you can check in 10 minutes), Level 4 (Orchestrator and Sub-Agents for larger recurring deliverables needing specialist roles and a critic), Level 5 (Fleet only when running multiple parallel lanes at once), or Not yet (confidential data or unapproved systems). If I cannot describe a 10-minute check in one sentence, move the task back to Keep."
+          "coachContext": "We sort 8 to 15 weekly or monthly office tasks using the \"Who Decides?\" test (who decides the steps, and who decides if it is right) onto the simplest rung of the 5 Levels of AI Delegation: Keep (human judgment, accountability, or relationships), Level 1 (1-to-1 Chat for one-off tasks like a chart, Excel cleanup, or report review), Level 2 (Multi-Step Workflows for the exact same fixed steps every time with gates), Level 3 (Single Agent for goal-driven multi-step research or plan execution you can check in 10 minutes), Level 4 (Orchestrator & Sub-Agents for larger recurring deliverables needing specialist roles and a critic), Level 5 (Fleets, only when running multiple parallel lanes at once), or Not yet (confidential data or unapproved systems). If I cannot describe a 10-minute check in one sentence, move the task back to Keep."
         }
       ]
     },
@@ -372,7 +298,7 @@
           "skillSlug": "evidence-reader",
           "buildsOn": [
             {
-              "label": "Course 1.4: Lock AI to Official Policies",
+              "label": "Course 1.5: Lock AI to Official Policies",
               "href": "/learn?part=1&screen=a-3-notebooks-setup"
             }
           ],
@@ -436,7 +362,7 @@
           "skillSlug": "peer-city-benchmarker",
           "buildsOn": [
             {
-              "label": "Course 1.4: Lock AI to Official Policies",
+              "label": "Course 1.5: Lock AI to Official Policies",
               "href": "/learn?part=1&screen=a-3-notebooks-setup"
             },
             {
@@ -461,13 +387,13 @@
           "id": "task-to-chain",
           "label": "2.1",
           "shortLabel": "2.1 Map the Workflow",
-          "title": "From One Task to a Multi-Step Workflow",
+          "title": "From One Task to Multi-Step Workflows",
           "kind": "pattern",
           "minutes": 25,
           "leaveWith": "A map of one repeatable Level 2 workflow: what goes in, the fixed order of operations, each handoff gate, and what comes out.",
           "idea": [
             "At Level 1, you asked AI for one thing at a time and got one answer back. Most recurring office work is not one isolated task; it is a string of linked steps. You export files, clean them, count them, draft a summary, and check the numbers before sharing.",
-            "Level 2 (Multi-Step Workflow) joins those links into a fixed order of operations that you define once. One or more inputs go in at the start, pass through predictable steps in order, and come out as a finished draft package at the end.",
+            "Level 2 (Multi-Step Workflows) joins those links into a fixed order of operations that you define once. One or more inputs go in at the start, pass through predictable steps in order, and come out as a finished draft package at the end.",
             "Before you run a workflow, draw it on paper or in a table. For every step, write what goes in, what is done, and what comes out. The output of Step 1 must match the exact input Step 2 needs.",
             "Then inspect every handoff and ask how a silent error could slip downstream without anyone noticing. A duplicate row missed at Step 1 becomes a wrong total at Step 2 and a misleading sentence at Step 3. Putting a quick human check between steps, called a gate, stops errors right where they start."
           ],
@@ -531,7 +457,7 @@
               "alt": "Four steps in a row, data check, count, draft and you decide, with a checkpoint gate between each pair."
             }
           ],
-          "coachContext": "At Level 2 (Multi-Step Workflow), multiple inputs or files run through a fixed order of operations that I define once, stopping at human quality gates between steps. Before building anything, map 3 to 5 steps in a table with: Step, What goes in, What is done, What comes out, and Gate (how to check it). Every step's output must match the next step's input, every handoff must name one silent error the gate catches, and at least one final judgment step must stay labeled \"You decide\"."
+          "coachContext": "At Level 2 (Multi-Step Workflows), multiple inputs or files run through a fixed order of operations that I define once, stopping at human quality gates between steps. Before building anything, map 3 to 5 steps in a table with: Step, What goes in, What is done, What comes out, and Gate (how to check it). Every step's output must match the next step's input, every handoff must name one silent error the gate catches, and at least one final judgment step must stay labeled \"You decide\"."
         },
         {
           "id": "first-chain",
@@ -543,7 +469,7 @@
           "leaveWith": "A tested Level 2 workflow you ran twice by hand with matching numbers, plus a one-page chain card ready for reuse or later handoff to a Level 3 Single Agent.",
           "idea": [
             "Now run your mapped workflow by hand, one step at a time, stopping at every gate. Running a Level 2 workflow by hand first proves that your fixed order of operations actually works before you ever ask an autonomous agent to touch it.",
-            "Each step can plug in a reusable checklist you already have: Step 1 might use the cleanup checklist from Course Screen 2.4, while Step 3 uses a drafting checklist from the Practical Toolkit. A strong workflow joins proven small checklists in exact order.",
+            "Each step can plug in a reusable checklist you already have: Step 1 might use the cleanup checklist from Course Screen 2.4, while Step 3 uses a drafting checklist from the Toolkit. A strong workflow joins proven small checklists in exact order.",
             "At every gate, actually perform the check before saying continue. Never wave an unchecked output forward; spending two minutes at Gate 1 prevents fixing a broken memo twenty minutes later.",
             "Then run the entire chain a second time in a brand-new chat on the exact same input file. The phrasing will vary slightly, and the counted numbers must match. If the numbers change between Run 1 and Run 2, tighten that step's wording until both runs agree. Only a workflow that passes the Run-Twice test is safe to hand over to a Level 3 Single Agent."
           ],
@@ -606,7 +532,7 @@
               "href": "/learn?part=3&screen=c-3-build-skill-md"
             }
           ],
-          "coachContext": "Testing a Level 2 (Multi-Step Workflow) twice by hand is required before ever handing it to a Level 3 Single Agent. Run the mapped fixed order of operations one step at a time, reusing saved checklists where helpful, and check every human quality gate before saying continue. Then open a brand-new chat and run the exact same input a second time: wording may vary, but all counted numbers must match. If numbers split, tighten the vague step wording and save the verified one-page chain card."
+          "coachContext": "Testing a Level 2 (Multi-Step Workflows) twice by hand is required before ever handing it to a Level 3 Single Agent. Run the mapped fixed order of operations one step at a time, reusing saved checklists where helpful, and check every human quality gate before saying continue. Then open a brand-new chat and run the exact same input a second time: wording may vary, but all counted numbers must match. If numbers split, tighten the vague step wording and save the verified one-page chain card."
         }
       ]
     },
@@ -752,7 +678,7 @@
           "capabilities": [
             "agent-mode"
           ],
-          "fallback": "Agent mode needs a paid plan on Copilot and Claude, and a personal account on Gemini. Without it, paste your Screen 2.2 chain card into a normal chat and type \"continue\" at each gate so you keep every check.",
+          "fallback": "No agent mode on your account? Which plans include it changes often, so check the panel above for your tool and the date it was checked. Without it, paste your Screen 2.2 chain card into a normal chat and type \"continue\" at each gate so you keep every check.",
           "skillSlug": "workflow-chainer",
           "buildsOn": [
             {
@@ -849,7 +775,7 @@
       "id": "unit-4",
       "number": 4,
       "status": "live",
-      "shortLabel": "Orchestrator & Team",
+      "shortLabel": "Orchestrator & Sub-Agents",
       "title": "Orchestrator & Sub-Agents",
       "shiftNumber": 4,
       "summary": "Hand a large-scale task to one primary orchestrator agent that plans the work and directs specialist sub-agents like a small team, backed by shared memory and a 10-minute manager review.",
@@ -865,7 +791,7 @@
           "idea": [
             "A Level 3 Single Agent is great for one focused goal, yet it hits a natural ceiling on large, high-stakes projects. Ask one single chat to analyze files, invent options, pick a winner, and criticize its own recommendation in one thread, and it will politely agree with itself.",
             "Level 4 (Orchestrator & Sub-Agents) solves that with a real team structure. You give one primary lead agent (the Orchestrator) a large-scale goal. The Orchestrator breaks the project into phases and delegates each phase to a specialist sub-agent with narrow instructions: an Analyst (counts facts strictly from files), a Strategist (builds three genuine options including 'change nothing', keeping staff hours strictly separate from cash budget), a Drafter (puts the recommendation in sentence one with clear assumptions), and an independent Red-Team Critic.",
-            "Keeping the Red-Team Critic isolated is the secret weapon of Level 4. A Critic sub-agent (or a fresh separate chat or second AI model) sees ONLY the recommendation and source files, never the reasoning that produced it, and is told to skip praise and attack weak numbers or assumptions before you decide.",
+            "Keeping the Red-Team Critic isolated is what makes Level 4 work. A Critic sub-agent (or a fresh separate chat or second AI model) sees ONLY the recommendation and source files, never the reasoning that produced it, and is told to skip praise and attack weak numbers or assumptions before you decide.",
             "In Screen 4.2, you will hand a complete multi-phase project to a primary Orchestrator. Then in Screens 4.3 through 4.6, you will turn that team structure into a standing sub-agent roster with shared memory, a 10-minute review routine, and rule fixes when something goes wrong."
           ],
           "brief": {
@@ -933,7 +859,7 @@
           ],
           "worked": {
             "intro": "This worked example shows Cedar Hollow's entire booking decision handed to a primary Level 4 Orchestrator: the prompt, the plan it proposed, the sub-agent memo it returned, and four mistakes Riley caught. If your account lacks agent or sub-agent mode, read the example carefully and test the Critic step in a fresh chat.",
-            "prompt": "Run this engagement from start to finish: scope, diagnose, options, recommend, red team. The files are attached.\n\nWork like this:\n1. Show me your plan first and wait for my go-ahead.\n2. Use separate helpers for the diagnosis, the options and the red team. The red-team helper sees only the recommendation, not the reasoning.\n3. Before counting anything, remove exact duplicate rows and merge categories spelled more than one way. Tell me what you found.\n4. Stop and ask me before you assume any number that is not in the files.\n5. Keep staff time separate from cash. Never describe hours saved as money saved.\n\nFinish with a two-page memo and an account of your work: which helper did what, which files each one read, and anything you were unsure about. Do not send or share anything.",
+            "prompt": "Decision I need help with: should Cedar Hollow replace Reservation Ledger, the desktop booking system it has used since 2012? The practice files are attached.\n\nRun this decision from start to finish in five phases: scope, diagnose, options, recommend, red team.\n\nWork like this:\n1. Show me your plan first and wait for my go-ahead.\n2. Use separate helpers for the diagnosis, the options and the red team. The red-team helper sees only the recommendation, not the reasoning.\n3. Before counting anything, remove exact duplicate rows and merge categories spelled more than one way. Tell me what you found.\n4. Stop and ask me before you assume any number that is not in the files.\n5. Keep staff time separate from cash. Never describe hours saved as money saved.\n\nFinish with a two-page memo and an account of your work: which helper did what, which files each one read, and anything you were unsure about. Do not send or share anything.",
             "exampleId": "engagement-agent-run-example",
             "practiceFileIds": [
               "booking-system-current-notes",
@@ -981,7 +907,7 @@
             "agent-mode",
             "custom-agents"
           ],
-          "fallback": "Agent mode and sub-agents need a paid plan on Copilot and Claude, and a personal account on Gemini. Without them, run the phases yourself across separate fresh chats (keeping the Red-Team Critic in its own fresh chat with only the recommendation), and read the worked example to see what a lead orchestrator can skip.",
+          "fallback": "No agent mode or sub-agents on your account? Which plans include them changes often, so check the panel above for your tool. Without them, run the phases yourself across separate fresh chats (keeping the Red-Team Critic in its own fresh chat with only the recommendation), and read the worked example to see what a lead orchestrator can skip.",
           "skillSlug": "consulting-engagement-lead",
           "buildsOn": [
             {
@@ -1002,7 +928,7 @@
           "idea": [
             "The project in Screen 4.2 had a single start and finish. Much of your real work comes back every week or every month, and setting up the same specialist roles from scratch each time wastes effort.",
             "A standing sub-agent team is a small Level 4 roster you design once and reuse over time. Each sub-agent has one clear job, explicit boundaries, and a defined handoff to the next role. Depending on your tool, these may be called custom agents, sub-agents, Gems, or reusable skills.",
-            "You also do not have to run every specialist on the same AI model. Tools like Microsoft Copilot, Antigravity, Replit, and Lovable let you pair different models by strength, or you can use two approved tools side by side: draft in the model whose writing is clearest, analyze tables in the model that handles structured data best, and run your Red-Team Critic in a different model so it does not share the Drafter's blind spots.",
+            "You also do not have to run every specialist on the same AI model. Some AI tools let you pick a different model for each job, or you can use two approved chat tools side by side: draft in the model whose writing is clearest, analyze tables in the model that handles structured data best, and run your Red-Team Critic in a different model so it does not share the Drafter's blind spots.",
             "Keep the team lean. Three or four sub-agents is plenty. Give every output exactly one owner, give every sub-agent at least one explicit \"may not do\" boundary, and add a new role only when you can name the concrete deliverable it owns."
           ],
           "worked": {
@@ -1103,7 +1029,7 @@
             "hints": [
               "Keep standing instructions short (under 200 words). Bloated rules get ignored.",
               "Remove outdated reference files right away; an old policy treated as truth poisons every sub-agent's work.",
-              "If your tool lacks a shared project space, keep the three parts in one plain document and paste it at the start of each session like the Restart Note from Course Screen 1.6."
+              "If your tool lacks a shared project space, keep the three parts in one plain document and paste it at the start of each session like the Restart Note from Course Screen 1.7."
             ]
           },
           "coachGoal": "set up shared project memory (standing instructions, reference files, and running log) for my Level 4 orchestrator and sub-agent team",
@@ -1124,15 +1050,15 @@
           "capabilities": [
             "project-space"
           ],
-          "fallback": "No shared Project space on your account, or hit a 5-file free-plan cap? Keep your standing instructions, reference files, and running log in one regular folder on your computer and attach only the files needed for today's run.",
+          "fallback": "No shared Project space on your account, or hit a file limit on your plan (the panel above shows what your tool offers)? Keep your standing instructions, reference files, and running log in one regular folder on your computer and attach only the files needed for today's run.",
           "skillSlug": "agent-team-designer",
           "buildsOn": [
             {
-              "label": "Course 1.3: Your Project Folder",
+              "label": "Course 1.4: Your Project Folder",
               "href": "/learn?part=1&screen=a-2-copilot-notebooks"
             },
             {
-              "label": "Course 1.6: Save a Restart Note",
+              "label": "Course 1.7: Save a Restart Note",
               "href": "/learn?part=1&screen=a-5-free-copilot"
             }
           ],
@@ -1209,7 +1135,7 @@
           "skillSlug": "agent-work-reviewer",
           "buildsOn": [
             {
-              "label": "Course 1.6: Verify Uploaded Spreadsheets",
+              "label": "Course 1.7: Verify Uploaded Spreadsheets",
               "href": "/learn?part=1&screen=a-5-free-copilot"
             }
           ],
@@ -1305,7 +1231,7 @@
           "minutes": 30,
           "leaveWith": "Two or three parallel workstreams running at the same time under strict lane boundaries, each with its own brief and escalation rule.",
           "idea": [
-            "At Level 4, you directed one primary orchestrator leading one team of specialist sub-agents. At Level 5 (Fleet), you step up to directing multiple orchestrators driving parallel lanes of work at the same time.",
+            "At Level 4, you directed one primary orchestrator leading one team of specialist sub-agents. At Level 5 (Fleets), you step up to directing multiple orchestrators driving parallel lanes of work at the same time.",
             "In a true Level 5 Fleet, each orchestrator manages its own specialist agents, and on larger initiatives those agents can even delegate to nested sub-agents beneath them (multi-tier teams). Instead of waiting on one long job to finish before starting the next, you set clear lane boundaries, launch independent lanes in parallel, and direct key decisions from above.",
             "On an everyday desk, running two or three parallel lanes in separate tabs is a \"Starter Fleet\" that builds the exact same boundary habits that scale up to parallel orchestrators managing full specialist teams. The golden rule of any Fleet is strict lane boundaries: no two orchestrators or teams get the same job. Whenever two lanes touch the same subject, write one explicit boundary sentence in both briefs stating where Lane A stops and Lane B starts so teams never collide or produce conflicting numbers.",
             "Decide up front what each lane should do when it hits an unknown: stop at a gate and wait for your decision, or leave a blank, log the open question, and keep going. If a lane pauses while you are in a meeting, it waits cleanly for your return."
@@ -1356,7 +1282,7 @@
             "parallel-tasks",
             "long-research"
           ],
-          "fallback": "Running multiple agent lanes at once needs a paid plan on most tools, and a personal account on Gemini. Without it, open two or three ordinary chat tabs, paste one lane brief into each, and switch between them; the briefs and boundaries matter most.",
+          "fallback": "Cannot run several agent lanes at once on your plan? Check the panel above for what your tool offers. Without it, open two or three ordinary chat tabs, paste one lane brief into each, and switch between them; the briefs and boundaries matter most.",
           "skillSlug": "research-brief-writer",
           "buildsOn": [
             {
@@ -1364,7 +1290,7 @@
               "href": "/learn?part=3&screen=c-5-effective-agents"
             }
           ],
-          "coachContext": "At Level 5 (Fleet), multiple orchestrators drive parallel lanes of work at the same time, where each orchestrator manages its own specialist agents and those agents can even delegate to nested sub-agents beneath them while a human directs decisions from above. On an everyday desk, we practice Fleet discipline with 2 or 3 parallel workstreams launched side by side (longest first), often matching tools or models to each lane. Every lane needs a short brief (job, allowed sources, must-not-do limits, done criteria, and a \"when unsure\" rule: stop and ask vs. leave a blank and continue). Golden rule: strict lane boundaries so no two teams touch the same job or collide on shared subjects."
+          "coachContext": "At Level 5 (Fleets), multiple orchestrators drive parallel lanes of work at the same time, where each orchestrator manages its own specialist agents and those agents can even delegate to nested sub-agents beneath them while a human directs decisions from above. On an everyday desk, we practice Fleet discipline with 2 or 3 parallel workstreams launched side by side (longest first), often matching tools or models to each lane. Every lane needs a short brief (job, allowed sources, must-not-do limits, done criteria, and a \"when unsure\" rule: stop and ask vs. leave a blank and continue). Golden rule: strict lane boundaries so no two teams touch the same job or collide on shared subjects."
         },
         {
           "id": "ready-when-you-arrive",
@@ -1381,8 +1307,8 @@
             "Connecting any scheduled agent to an internal work system is a formal IT decision involving records rules, access controls, and unattended permissions. Bring your written standing order to IT first, and on work accounts without scheduling, practice safely with public sources on a personal account or by pasting the order in each Monday morning."
           ],
           "worked": {
-            "intro": "Riley's Monday standing order checks three real public city pages for policy changes and scans the last seven days for relevant municipal news. The sample output is a template because live pages change every week.",
-            "prompt": "Set up a recurring task. Every Monday at 7:00 AM, prepare a briefing called \"Booking watch\".\n\nCheck these three public pages and tell me whether anything about reservations, refunds or fees has changed since last week:\n- https://bouldercolorado.gov/services/park-shelter-reservations\n- https://www.cityofmadison.com/parks/reserve/shelters/policies.cfm\n- https://www.cityofkyle.gov/rentals\n\nFor each page, say \"No change found\" or quote the new wording in under 25 words, and give the link.\n\nThen look for anything published in the last 7 days by a city government about online facility booking. Give at most three items, each with a source, a date and a link. If you find nothing, say \"Nothing new this week\".\n\nKeep it under 200 words. Do not send it to anyone. Do not use my files or my email.",
+            "intro": "Riley's Monday standing order quotes what three real public city pages say about reservations, refunds and fees, and scans the last seven days for relevant municipal news. The AI cannot see what a page said last week, so Riley compares each briefing's quotes with the week before. The sample output is a template because live pages change every week.",
+            "prompt": "Set up a recurring task. Every Monday at 7:00 AM, prepare a briefing called \"Booking watch\".\n\nCheck these three public pages:\n- https://bouldercolorado.gov/services/park-shelter-reservations\n- https://www.cityofmadison.com/parks/reserve/shelters/policies.cfm\n- https://www.cityofkyle.gov/rentals\n\nFor each page, quote what it says now about reservations, refunds and fees, in under 20 words for each, and give the link. If the page says nothing about one of them, write \"Not on this page\". Do not tell me whether anything changed: you cannot see last week's page, so I will compare your quotes with last week's briefing myself.\n\nThen look for anything published in the last 7 days by a city government about online facility booking. Give at most three items, each with a source, a date and a link. If you find nothing, say \"Nothing new this week\".\n\nKeep it under 300 words. Do not send it to anyone. Do not use my files or my email.",
             "exampleId": "standing-order-example",
             "practiceFileIds": []
           },
@@ -1401,7 +1327,8 @@
             "hints": [
               "Strong subjects: peer organizations' official policy pages, grant or funding notices, and published agency guidance.",
               "List exact URLs whenever possible. \"Search the web for news\" invites filler.",
-              "If your account cannot schedule tasks, pin the prompt in a note and paste it in on Monday morning; it takes sixty seconds."
+              "If your account cannot schedule tasks, pin the prompt in a note and paste it in on Monday morning; it takes sixty seconds.",
+              "An AI run cannot see what a page said last week. Ask for quotes of the current wording and compare them with last week's briefing yourself, instead of asking \"what changed?\""
             ]
           },
           "coachGoal": "write a safe Level 5 Fleet standing order using public sources only so a dated, linked briefing is ready when my workday starts",
@@ -1422,7 +1349,7 @@
           "capabilities": [
             "scheduled-tasks"
           ],
-          "fallback": "No scheduled tasks on your account? Save the standing order in a pinned note, skip the first scheduling sentence, and paste it into chat by hand each Monday morning (starting with \"Prepare a briefing...\").",
+          "fallback": "No scheduled tasks on your account? Save the standing order in a pinned note. Each Monday morning, paste it into chat by hand, leaving out the first two sentences about the schedule (start at \"Check these three public pages\"). Keep each week's briefing so you can compare its quotes with the week before.",
           "skillSlug": "trend-briefing-builder",
           "buildsOn": [
             {
@@ -1440,7 +1367,7 @@
               "alt": "A written standing order leads to public web pages being checked on a schedule, and a short briefing waiting on a desk in the morning."
             }
           ],
-          "coachContext": "Inside a Level 5 (Fleet), a scheduled standing order runs automatically on a set schedule so preparation is waiting when work starts, never creating off-hours work. Start strictly with PUBLIC sources only (named peer web pages, funding notices, published guidance) so no internal system connection is needed; connecting any work system requires IT approval and the written standing order. Every standing order must specify: schedule/timing, exact topic, allowed public URLs/sources, length cap, must-not-do rules, date+link proof on every item, permission to say \"Nothing new\", and a review/stop date."
+          "coachContext": "Inside Level 5 (Fleets), a scheduled standing order runs automatically on a set schedule so preparation is waiting when work starts, never creating off-hours work. Start strictly with PUBLIC sources only (named peer web pages, funding notices, published guidance) so no internal system connection is needed; connecting any work system requires IT approval and the written standing order. Every standing order must specify: schedule/timing, exact topic, allowed public URLs/sources, length cap, must-not-do rules, date+link proof on every item, permission to say \"Nothing new\", and a review/stop date."
         },
         {
           "id": "morning-desk",
@@ -1524,7 +1451,7 @@
           "leaveWith": "A monthly Fleet audit rule for when to keep a lane, when to step back down to Level 1 or Level 2, and when to turn something off.",
           "idea": [
             "Once parallel lanes and standing orders feel easy, it is tempting to keep adding more watchers, teams, and orchestrators because each one feels free. Every active lane carries three real costs: plan usage allowance, your own review attention, and the drift risk of one more process running in the background.",
-            "Mastery of the five levels includes knowing when to step BACK down. If a Level 5 parallel lane or Level 4 team is producing a quick weekly check that you barely skim, demote it back to a simple Level 2 Multi-Step Workflow or even a quick Level 1 (1-to-1 Chat) prompt whenever you actually need it.",
+            "Mastery of the five levels includes knowing when to step BACK down. If a Level 5 parallel lane or Level 4 team is producing a quick weekly check that you barely skim, demote it back to a simple Level 2 (Multi-Step Workflows) chain or even a quick Level 1 (1-to-1 Chat) prompt whenever you actually need it.",
             "This is also why we stop at bounded, human-directed Fleets and skip autonomous Swarms. Fully autonomous swarms (large groups of agents messaging one another and acting without human checkpoints) are costly, noisy, and hard to audit in everyday work. Two or three clearly bounded lanes with human gates capture the real payoff safely.",
             "Put a 15-minute Fleet audit on your calendar once a month. For every recurring workflow, team, or standing order, name one concrete thing it saved or caught last month. If you cannot name one, step it down a level or turn it off."
           ],
@@ -1576,7 +1503,7 @@
               "href": "/learn?part=3&screen=c-5-effective-agents"
             }
           ],
-          "coachContext": "Every active Level 2 workflow, Level 4 team, or Level 5 Fleet lane carries three real costs: plan usage allowance, my review attention, and drift risk. Right-sizing means keeping a small, bounded Fleet (with human gates, never an unchecked autonomous swarm) and actively stepping BACK down to Level 1 (1-to-1 Chat) or Level 2 (Multi-Step Workflow) whenever a lane does not justify fleet overhead. In a monthly 15-minute audit, list every recurring job, name one concrete thing it saved or caught last month, total my actual weekly review minutes, assign a verdict (Keep, Step down to Level 1 or 2, Change, or Remove), and write a one-sentence rule for adding anything new."
+          "coachContext": "Every active Level 2 workflow, Level 4 team, or Level 5 (Fleets) lane carries three real costs: plan usage allowance, my review attention, and drift risk. Right-sizing means keeping a small, bounded Fleet (with human gates, never an unchecked autonomous swarm) and actively stepping BACK down to Level 1 (1-to-1 Chat) or Level 2 (Multi-Step Workflows) whenever a lane does not justify fleet overhead. In a monthly 15-minute audit, list every recurring job, name one concrete thing it saved or caught last month, total my actual weekly review minutes, assign a verdict (Keep, Step down to Level 1 or 2, Change, or Remove), and write a one-sentence rule for adding anything new."
         }
       ]
     },
@@ -1587,7 +1514,7 @@
       "shortLabel": "Your Plan",
       "title": "Your 5-Level Operating Plan",
       "shiftNumber": null,
-      "summary": "Put your 5-level AI setup on one page: which tasks stay at Level 1 Chat or Level 2 Workflows, which run with a Level 3 Single Agent, Level 4 Orchestrator & Sub-Agents, or Level 5 Fleet, plus your review routine and safety gates.",
+      "summary": "Put your 5-level AI setup on one page: which tasks stay at Level 1 Chat or Level 2 Workflows, which run with a Level 3 Single Agent, Level 4 Orchestrator & Sub-Agents, or Level 5 Fleets, plus your review routine and safety gates.",
       "screens": [
         {
           "id": "operating-plan",
@@ -1605,7 +1532,7 @@
           ],
           "worked": {
             "intro": "Here is Riley Park's 5-Level Operating Plan at the end of the section. Everything fits cleanly on one page.",
-            "prompt": "Help me write a one-page 5-Level Operating Plan for how I use AI at work. Ask me for each section one at a time and wait for my answer:\n\n1. The work I delegate today, tagged by Level (Level 1 1-to-1 Chat, Level 2 Multi-Step Workflows, Level 3 Single Agent, Level 4 Orchestrator & Sub-Agents, or Level 5 Fleet). For each: what I still do myself, and how I check it.\n2. My standing sub-agent team (if I use Level 4): each role, what it owns, what it may not do, and any tool or model pairings.\n3. My scheduled standing orders or parallel lanes (if I use Level 5): timing, boundaries, and public sources used.\n4. My 10-minute review routine, in three lines.\n5. My safety gates: what data I use (Green/approved only), what I read before anything is shared, and what work systems are NOT connected.\n6. My limits: max parallel lanes at once, and my monthly rule for stepping a task down or turning it off.\n7. What I want to practice next.\n\nUse my words. Keep it to one page. Do not add tasks, tools, or claims I did not give you.",
+            "prompt": "Help me write a one-page 5-Level Operating Plan for how I use AI at work. Ask me for each section one at a time and wait for my answer:\n\n1. The work I delegate today, tagged by Level (Level 1 1-to-1 Chat, Level 2 Multi-Step Workflows, Level 3 Single Agent, Level 4 Orchestrator & Sub-Agents, or Level 5 Fleets). For each: what I still do myself, and how I check it.\n2. My standing sub-agent team (if I use Level 4): each role, what it owns, what it may not do, and any tool or model pairings.\n3. My scheduled standing orders or parallel lanes (if I use Level 5): timing, boundaries, and public sources used.\n4. My 10-minute review routine, in three lines.\n5. My safety gates: what data I use (Green/approved only), what I read before anything is shared, and what work systems are NOT connected.\n6. My limits: max parallel lanes at once, and my monthly rule for stepping a task down or turning it off.\n7. What I want to practice next.\n\nUse my words. Keep it to one page. Do not add tasks, tools, or claims I did not give you.",
             "exampleId": "operating-plan-example",
             "practiceFileIds": []
           },

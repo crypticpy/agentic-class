@@ -75,6 +75,6 @@
 | --- | --- | --- |
 | **Q1. Calm vs. Worry** | Rises by +0.5 or more (or holds >= 3.8) | Revisit your human-first purpose and team reinvestment rule openly; invite HR/union transparency if role concerns persist. |
 | **Q2. Data Rule Clarity** | >= 4.2 average | Re-run a 5-minute Green/Yellow/Red quiz using 3 gray-area files from your team's real folder with your IT Partner. |
-| **Q3. Checking Outputs** | >= 4.0 average | Pair staff on one grounded `/learn` or `/projects` exercise and require a 2-minute verification box on every saved checklist. |
+| **Q3. Checking Outputs** | >= 4.0 average | Pair staff on one grounded exercise from the **Core Course** page (https://agentic-class-coral.vercel.app/learn) or the **Work Recipes** page (https://agentic-class-coral.vercel.app/projects) and require a 2-minute verification box on every saved checklist. |
 | **Q4. Avoiding Workslop** | >= 4.0 average | Re-state the No Workslop norm (never pass an unedited AI draft to a teammate) and spotlight verification catches in weekly meetings. |
 | **Q5. Manager Support** | >= 4.2 average | Commit to the 5-minute weekly Manager Micro-Habits (`manager-4-week-micro-habits.md`): demo one win and one AI mistake live on screen. |

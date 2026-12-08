@@ -1,6 +1,6 @@
 # 1-Page Business Justification & IT Feature/Connector Request
 
-> **Purpose:** Use this 1-page intake form when requesting a **Lane 2 Embedded Vendor AI Toggle** or a **Lane 3 Enterprise Connector (App Keycard), Copilot Studio agent, MCP server (Universal Plug), or API integration**. Answering IT Security's core questions up front turns vague wishes into fast, safe pilots.
+> **Purpose:** Use this 1-page intake form when requesting a **Lane 2 Embedded Vendor** AI toggle or a **Lane 3 Connected & Shared** tool such as a Connector (App Keycard), Copilot Studio agent, MCP server (Universal Plug), or API integration. Answering IT Security's core questions up front turns vague wishes into fast, safe pilots.
 >
 > **Legal & Compliance Note:** Confirm local open-records, disclosure, and statutory rules with legal counsel and IT security before connecting internal data or launching external workflows.
 
@@ -18,8 +18,8 @@
 | **Day-to-Day Business Champion** | `[Name, Title, Email]` |
 | **Assigned IT BRM / Security Contact** | `[Name, Title]` |
 
-- **Governance Lane:** `[ ] Lane 2: Embedded Vendor AI Toggle` | `[ ] Lane 3: Enterprise Connector / Copilot Studio / MCP / API`
-- **Autonomy Tier:** `[ ] Tier 1: Read-Only Assistant` | `[ ] Tier 2: Draft-and-Approve Workflow` | `[ ] Tier 3: High-Impact / Resident-Facing (requires Legal + CISO + ADA review)`
+- **Governance Lane (check one):** ☐ Lane 2: Embedded Vendor (AI toggle in software we already own) | ☐ Lane 3: Connected & Shared (Connector / Copilot Studio / MCP / API)
+- **Autonomy Band (check one):** ☐ Read-Only Assistant | ☐ Draft-and-Approve Workflow | ☐ High-Impact / Resident-Facing (requires Legal + CISO + ADA review)
 
 ---
 

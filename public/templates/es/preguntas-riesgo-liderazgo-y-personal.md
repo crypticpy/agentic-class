@@ -55,31 +55,37 @@ Bajo la norma federal del Departamento de Justicia (DOJ) para la Ley ADA Título
 
 ---
 
-## 5. Ocho Preguntas Difíciles de Liderazgo, RR. HH. y Personal
+## 5. Diez Preguntas Difíciles de Liderazgo, RR. HH. y Personal
 
-### P1. "¿Estamos adoptando la IA para recortar puestos o duplicar la carga de trabajo?"
-**Respuesta clara:** No. Usamos la IA para quitar fricción en tareas repetitivas de redacción y formato, de modo que el equipo dedique más tiempo al criterio profesional, al alivio de pendientes y al trato directo con la gente. El tiempo que se ahorra se queda en el equipo para trabajar con más calidad y atender la demanda existente, involucrando desde el principio al personal y a RR. HH. ante cualquier cambio de flujo.
+### P1. "Si un empleado usa la IA para redactar un aviso y contiene un error, ¿quién responde legalmente: el proveedor de IA, el empleado o la organización?"
+**Respuesta clara:** La organización responde, y la persona que revisó y envió el documento es responsable de su exactitud, igual que con cualquier otro documento oficial. No podemos escudarnos en una herramienta ni trasladar la responsabilidad al proveedor de software. Por eso todo material externo requiere una persona revisora con nombre que verifique los datos contra fuentes oficiales antes de salir.
 
-### P2. "¿Qué pasa si la IA comete un error en un aviso o documento? ¿Quién responde: el proveedor, el empleado o la organización?"
-**Respuesta clara:** La organización responde, y la persona que revisó y envió el documento es responsable de su exactitud, igual que con cualquier otro documento oficial. No podemos escudarnos en una herramienta ni trasladar la responsabilidad al proveedor de software. Por eso todo material externo requiere revisión humana contra fuentes oficiales antes de salir.
+### P2. "¿Una política de reporte sin culpa no hará que la gente se descuide o baje el estándar de calidad?"
+**Respuesta clara:** No. Reportar sin culpa no significa ignorar las reglas; significa no castigar a quien levanta la mano rápido cuando la IA falla o ocurre un descuido. Cuando hay miedo a hablar, los errores pequeños se esconden hasta que los descubre un residente o una auditoría. Cuando existe confianza para avisar pronto, el equipo detecta fallos antes y revisa con más cuidado.
 
-### P3. "¿No basta con poner una nota que diga 'Generado con IA, puede contener errores' para cubrirnos?"
+### P3. "¿No basta con poner una nota que diga 'Generado con IA, puede contener errores' en volantes o asistentes públicos para cubrirnos?"
 **Respuesta clara:** No. Un aviso de transparencia sirve para explicar cómo trabajamos, pero nunca excusa dar información equivocada ni publicar un volante inaccesible. La comunidad espera orientación confiable de nuestra parte, diga "beta" o no. Nuestra protección real es la verificación humana y la revisión de accesibilidad, no una advertencia al pie.
 
 ### P4. "¿Qué hago si pego por accidente el nombre de un residente, una nota de RR. HH. o una hoja privada en una herramienta gratuita de IA?"
 **Respuesta clara:** Deténgase de inmediato, cierre la pestaña, no vuelva a pegar los datos en otra IA para intentar arreglarlo y envíe el mismo día una nota breve a **[Contacto de TI]** y a su supervisor. Nadie recibirá regaños ni vergüenza por reportar a tiempo un error honesto. Avisar pronto permite a TI evaluar la retención de datos, pedir su eliminación cuando sea posible y ajustar el proceso de forma segura.
 
-### P5. "¿Una política de reporte sin culpa no hará que la gente se descuide o baje el estándar de calidad?"
-**Respuesta clara:** Al contrario. Reportar sin culpa no significa ignorar las reglas; significa no castigar a quien levanta la mano rápido cuando la IA falla o ocurre un descuido. Cuando hay miedo a hablar, los errores pequeños se esconden hasta que los descubre un residente o una auditoría. Cuando existe confianza para avisar pronto, el equipo detecta fallos antes y revisa con más cuidado.
+### P5. "¿Por qué los materiales hechos con IA crean riesgo de accesibilidad (ADA y WCAG 2.1 AA) si nuestro sitio web ya usa una plantilla accesible?"
+**Respuesta clara:** Porque la IA facilita crear volantes, infografías, presentaciones y PDFs sueltos que pasan por fuera de la plantilla del sitio web. Los generadores de imágenes dejan el texto atrapado dentro de una foto que los lectores de pantalla no pueden leer, y muchos PDFs generados salen sin etiquetas ni orden de lectura. Por eso todo archivo público pasa la verificación de 60 segundos de WCAG 2.1 AA antes de publicarse.
 
-### P6. "¿Por qué los materiales hechos con IA crean riesgo de accesibilidad (WCAG 2.1 AA) si nuestro sitio web ya cumple las normas?"
-**Respuesta clara:** Porque la IA facilita crear volantes, infografías, presentaciones y PDFs sueltos que pasan por fuera de la plantilla del sitio web. Los generadores de imágenes dejan el texto atrapado dentro de una foto que los lectores de pantalla no pueden leer, y muchos PDFs generados salen sin etiquetas ni orden de lectura. Por eso aplicamos la verificación de 60 segundos de WCAG 2.1 AA antes de publicar.
+### P6. "¿Estamos adoptando la IA para recortar puestos o duplicar la carga de trabajo?"
+**Respuesta clara:** No. Usamos la IA para quitar fricción en tareas repetitivas de redacción y formato, de modo que el equipo dedique más tiempo al criterio profesional, al alivio de pendientes y al trato directo con la gente. El tiempo que se ahorra se queda en el equipo para trabajar con más calidad y atender la demanda existente, involucrando desde el principio al personal y a RR. HH. ante cualquier cambio de flujo.
 
-### P7. "¿Cómo sé cuánta revisión humana necesita una tarea y cuándo conviene no usar la IA en absoluto?"
-**Respuesta clara:** Use nuestra matriz de tres niveles: revisión rápida del autor en borradores internos (Nivel 1), verificación completa con fuentes y accesibilidad más visto bueno de un par o supervisor en materiales públicos (Nivel 2), y verificación independiente más decisión humana firmada en casos de alto impacto (Nivel 3). Omita la IA por completo si la tarea involucra datos Rojos sin herramienta aprobada, si revisar el borrador toma más tiempo que escribirlo usted mismo, si un caso sensible exige trato humano directo o si una política o convenio laboral restringe su uso.
+### P7. "¿Cuándo debo dejar de lado la IA por completo y hacer la tarea a mano?"
+**Respuesta clara:** Omita la IA cuando la tarea involucre datos Rojos restringidos en una herramienta no aprobada, cuando revisar el borrador tome más tiempo que escribir usted mismo una nota breve, cuando un caso sensible de RR. HH., legal o con un residente exija trato humano directo, o cuando una política oficial o un convenio laboral restrinja el procesamiento automatizado.
 
-### P8. "¿Qué hago si la IA da una sugerencia equivocada en un caso importante, y mis consultas cuentan como registros públicos?"
-**Respuesta clara:** Confíe siempre en los expedientes verificados y en su criterio profesional, rechace o corrija la sugerencia de la IA y anote una línea en el registro de correcciones del equipo para dejar respaldo y mejorar el proceso. En cuanto a registros públicos, en el sector público y áreas reguladas las consultas y borradores creados por trabajo oficial pueden considerarse registros institucionales según las normas locales: siga `[Enlace a la Política de Retención de Registros]` y confirme cualquier duda con Secretaría, Archivo o Asesoría Legal.
+### P8. "¿Cómo verifico citas, números de política o estadísticas generadas por la IA sin pasar una hora en ello?"
+**Respuesta clara:** Tenga la fuente original abierta junto a su borrador. Pida a la IA que indique la sección o página exacta que usó de los documentos que usted subió, y nunca publique una ley, tarifa, fecha límite o cita legal que no haya abierto y verificado usted mismo. Si la herramienta inventa una fuente, tómelo como señal de alerta y revise todo el borrador línea por línea.
+
+### P9. "¿Mis instrucciones y borradores de IA pueden considerarse registros públicos o estar sujetos a solicitudes de información o auditorías?"
+**Respuesta clara:** En el sector público y en áreas reguladas, las instrucciones y respuestas de IA creadas por trabajo oficial pueden considerarse registros institucionales según su jurisdicción y su calendario de retención. Siga `[Enlace a la Política de Retención de Registros]` y confirme las reglas específicas con Secretaría, Archivo o Asesoría Legal.
+
+### P10. "¿Qué hago si una herramienta de IA da una recomendación en una revisión de Nivel 3 que mi criterio profesional considera equivocada?"
+**Respuesta clara:** Confíe en los expedientes verificados y en su criterio profesional, rechace la sugerencia de la IA y anote una línea en el **Registro Breve de Correcciones Humanas** (sección 7). Registrar estas correcciones protege su decisión y muestra al equipo del piloto dónde la herramienta necesita mejores instrucciones o límites más estrictos.
 
 ---
 

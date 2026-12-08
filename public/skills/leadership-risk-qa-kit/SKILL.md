@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: governance
+  opening: interview
   plain_title: Leadership & Staff Risk Q&A Kit Drafter
 ---
 

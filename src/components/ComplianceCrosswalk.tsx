@@ -29,7 +29,7 @@ const CROSSWALK_ROWS: CrosswalkRow[] = [
     laneBadge: "Lane 1 → Minimal/Limited · Lane 3 → High-Risk",
     tierTone: "yellow",
     mapping:
-      "Lane 1: Everyday Safe maps to Minimal and Limited Risk uses (with transparency disclosures). Lane 2: Embedded Vendor requires vendor transparency checks, while Lane 3: Connected & Shared and the Hard Risk Gate map to High-Risk systems requiring formal conformity and human oversight.",
+      "Lane 1: Everyday Safe generally lines up with Minimal and Limited Risk uses (with transparency disclosures). Lane 2: Embedded Vendor usually calls for vendor transparency checks, while Lane 3: Connected & Shared and the Hard Risk Gate can fall under High-Risk systems, which typically require formal conformity checks and human oversight.",
     guardrail:
       "Explicitly exclude Prohibited AI practices; never deploy biometric categorization, social scoring, or manipulative uses.",
   },
@@ -40,7 +40,7 @@ const CROSSWALK_ROWS: CrosswalkRow[] = [
     laneBadge: "Red / Restricted · Lane 3: Connected & Shared",
     tierTone: "red",
     mapping:
-      "Student education records belong in the Red/restricted data tier and stay outside Lane 1: Everyday Safe chat tools; any institutional tool handling records requires Lane 2: Embedded Vendor or Lane 3: Connected & Shared contract clearance.",
+      "Student education records belong in the Red/restricted data tier and stay outside Lane 1: Everyday Safe chat tools; any institutional tool handling records typically needs Lane 2: Embedded Vendor or Lane 3: Connected & Shared contract clearance.",
     guardrail:
       "Never paste identifiable student names, IDs, grades, or counseling notes into unapproved chat tools.",
   },
@@ -51,7 +51,7 @@ const CROSSWALK_ROWS: CrosswalkRow[] = [
     laneBadge: "Red / Restricted · Lane 3: Connected & Shared only",
     tierTone: "red",
     mapping:
-      "Protected Health Information (PHI) requires a signed Business Associate Agreement (BAA) and an IT-cleared Lane 3: Connected & Shared environment, never Lane 1: Everyday Safe.",
+      "Protected Health Information (PHI) typically requires a signed Business Associate Agreement (BAA) and an IT-cleared Lane 3: Connected & Shared environment, and generally does not belong in Lane 1: Everyday Safe.",
     guardrail:
       "De-identify data completely before any Lane 1: Everyday Safe or Lane 2: Embedded Vendor drafting, or stay inside a signed BAA workspace.",
   },
@@ -62,7 +62,7 @@ const CROSSWALK_ROWS: CrosswalkRow[] = [
     laneBadge: "Yellow / Red · Lane 2: Embedded Vendor or Lane 3: Connected & Shared",
     tierTone: "yellow",
     mapping:
-      "Client confidential files, proprietary source code, and M&A or financial data require Lane 2: Embedded Vendor contract review or Lane 3: Connected & Shared controls with NDA limits and zero-training enterprise rules.",
+      "Client confidential files, proprietary source code, and M&A or financial data usually call for Lane 2: Embedded Vendor contract review or Lane 3: Connected & Shared controls with NDA limits and zero-training enterprise rules.",
     guardrail:
       "Verify vendor SOC 2 Type II status and confirm model training is turned off before uploading customer or financial records.",
   },
@@ -73,7 +73,7 @@ const CROSSWALK_ROWS: CrosswalkRow[] = [
     laneBadge: "Lanes 1 to 3 · Public transparency",
     tierTone: "green",
     mapping:
-      "Across Lane 1: Everyday Safe, Lane 2: Embedded Vendor, and Lane 3: Connected & Shared, prompts and AI outputs may count as public records depending on state law, and public-facing web outputs must meet WCAG 2.1 Level AA.",
+      "Across Lane 1: Everyday Safe, Lane 2: Embedded Vendor, and Lane 3: Connected & Shared, prompts and AI outputs may count as public records depending on state law, and public-facing web outputs are generally expected to meet WCAG 2.1 Level AA.",
     guardrail:
       "Treat work prompts as potentially disclosable and run an accessibility check before publishing AI-drafted web content or notices.",
   },
@@ -121,6 +121,16 @@ export function ComplianceCrosswalk({
               Cross-Sector &amp; International Compliance Crosswalk (ISO 42001,
               EU AI Act, FERPA, HIPAA, SOC 2, Public Sector)
             </h2>
+            <p className="mt-1.5 inline-flex items-start gap-1.5 text-xs font-medium leading-relaxed text-[var(--ink-secondary)]">
+              <Scale
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-terracotta)]"
+                aria-hidden="true"
+              />
+              <span>
+                General orientation, not legal advice. Confirm how any rule
+                applies to your work with your counsel.
+              </span>
+            </p>
           </div>
 
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-teal-dark)] transition-colors group-hover:border-[var(--accent-teal)]">

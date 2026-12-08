@@ -27,7 +27,7 @@ Check every box honestly. **All 5 must be YES** to qualify as **LOW RISK**. If *
 
 - [ ] **1. Data Sensitivity Check:** Does this use **only Green (already-public or non-sensitive)** data, or explicitly IT-cleared Yellow data? *(Any PII, SSNs, health/HIPAA, student/FERPA, HR/disciplinary, financial/tax, legal privilege, or utility OT/SCADA data = automatic HIGH RISK.)*
 - [ ] **2. Human Impact Check:** Does this stay strictly away from making or automating decisions that affect a person's **hiring, pay, discipline, eligibility, benefits, billing, fines, enforcement, or safety**? *(If it touches any of these = automatic HIGH RISK / Hard Stop.)*
-- [ ] **3. Output Verifiability Check:** Can a knowledgeable staff member check accuracy against a trusted source in **5 to 10 minutes or less**? *(If errors are hard to spot = HIGH RISK.)*
+- [ ] **3. Output Verifiability Check:** Can a knowledgeable staff member check accuracy against a trusted source in **10 minutes or less**? *(If errors are hard to spot = HIGH RISK.)*
 - [ ] **4. Reversibility Check:** If a mistake slipped past review, could we fix it easily with minimal public, legal, or financial harm? *(If harm is hard to undo = HIGH RISK.)*
 - [ ] **5. Approved Tool Check:** Can this run inside our **existing IT-approved enterprise AI tool** with no custom integrations, external plug-ins, or unapproved data exports? *(If new software or live system connections are needed = escalate to IT.)*
 
@@ -61,7 +61,7 @@ Check every box honestly. **All 5 must be YES** to qualify as **LOW RISK**. If *
 | **Q3: Formal Governance Zone** | **High Risk / High Value** | **IT-LED ONLY** (Submit formal intake to IT BRM, Legal, Security & Procurement) | Permit/grant pre-screening with applicant records; public advice chatbots; restricted case-file search; utility predictive analytics (must stay isolated from live OT/SCADA). |
 | **Q4: Hard Stop** | **High Risk / Low Value** *(or Unacceptable Impact)* | **DO NOT DO** (Document and park immediately) | Automated hiring/discipline scoring; automated benefit/utility cutoffs or fines; pasting PII into free consumer tools; connecting unvetted AI to live OT/SCADA or payments. |
 
-**Selected Disposition for This Use Case:** `[ ] Q1 Pilot` | `[ ] Q2 Practice` | `[ ] Q3 Escalate to IT BRM` | `[ ] Q4 Hard Stop`
+**Selected Disposition for This Use Case (check one):** ☐ Q1 Pilot | ☐ Q2 Practice | ☐ Q3 Escalate to IT BRM | ☐ Q4 Hard Stop
 
 ---
 

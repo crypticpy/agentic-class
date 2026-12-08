@@ -57,6 +57,6 @@ Make a second version as a wide banner for a Teams channel with the same words.
 ## Check these by hand before printing or posting
 - [ ] March 11, 2027 is a Thursday and March 5, 2027 is a Friday (I checked; please look at a calendar too). Keep "Thursday" next to the date, as Sam asked.
 - [ ] Scan the QR code with your phone and type the short web address to be sure both reach the RSVP form.
-- [ ] Dark text on a light background, body text at least 12–14 pt on the printed page.
+- [ ] Dark text on a light background, body text at least 12 to 14 pt on the printed page.
 - [ ] Zoom in on any AI-made picture for garbled lettering, odd hands or cropped faces.
 - [ ] Every date, time, room, phone number and web address matches Riley's notes word for word.

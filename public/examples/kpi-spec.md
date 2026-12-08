@@ -8,7 +8,7 @@ skill: dashboard-kpi-builder
 
 I found 31 rows of data (spreadsheet rows 2 to 32), July to December 2026. I haven't changed anything yet. Here is what I spotted and what I need from you:
 
-1. **Three different month styles.** July–August say `Jul 2026`, September–October say `2026-09`, November–December say `11/2026`. Excel will sort and group these wrongly. **Fix:** add a new Month column and type the first day of each month as a real date (for example 7/1/2026), formatted as "mmm yyyy". OK to go ahead?
+1. **Three different month styles.** July to August say `Jul 2026`, September to October say `2026-09`, November to December say `11/2026`. Excel will sort and group these wrongly. **Fix:** add a new Month column and type the first day of each month as a real date (for example 7/1/2026), formatted as "mmm yyyy". OK to go ahead?
 2. **A repeated row.** Swim Lessons, September 2026 appears twice (rows 16 and 17), with identical numbers. Was there really one entry, or were there two separate groups? If it's a copy, delete row 17.
 3. **A blank revenue cell.** Adult Pickleball, October 2026 (row 24) has no revenue. Every other Adult Pickleball month works out to exactly $25 per registration, so $1,725 (69 x $25) looks likely, but please confirm it from the receipts before typing it in. I won't treat it as zero.
 4. **A number stored as text.** Summer Day Camp, August 2026 attendance (row 11) is typed as `"2,072"` with a comma, so a SUM may skip it. **Fix:** retype it as 2072, then check `=ISNUMBER(D11)` shows TRUE.
@@ -25,7 +25,7 @@ These formulas assume a tab called **Clean** with the cleaned data in rows 2 to 
 | **Total registrations:** how many sign-ups? | `=SUM(Clean!C2:C31)`; one program: `=SUMIFS(Clean!C2:C31,Clean!B2:B31,"Youth Soccer")` | `[TBD by owner]` | KPI card with month-over-month change |
 | **Average satisfaction:** how happy are participants? | `=AVERAGE(Clean!G2:G31)`; one program: `=AVERAGEIFS(Clean!G2:G31,Clean!B2:B31,"Senior Fitness")` | `[TBD by owner]` | Horizontal bar by program |
 
-**If you confirm fixes 1–4 and leave November's Senior Fitness row out for now, you should see:**
+**If you confirm fixes 1 to 4 and leave November's Senior Fitness row out for now, you should see:**
 
 | Check | Expected result |
 |---|---|

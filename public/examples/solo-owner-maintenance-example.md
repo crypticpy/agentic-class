@@ -7,15 +7,19 @@ skill: ai-tool-maintenance-registry
 # 5-Line Snag Log (Screen 3.3: Watch 1 User)
 *Observed silently while a front-desk colleague opened `report.html` to find March's busiest category (zero hints, zero real names).*
 
-1. Task time dropped from 12 minutes in the raw spreadsheet to 4 minutes, with 2 moments of confusion.
-2. Clicked the summary card title twice expecting it to filter by category.
-3. Missed the small "Reset Filter" link in the top right corner and reloaded the whole page.
-4. Asked whether "Double booking" included the hyphenated spelling "double-booking".
+1. Task time dropped from 12 minutes in the raw spreadsheet to 4 minutes, with 3 moments of confusion.
+2. Clicked a category bar twice expecting it to filter by that category.
+3. Left the month filter on March, switched category, and read the March-only count as the full total.
+4. Asked whether "double booking" included the spelling "double-booking"; the cleanup note at the bottom says so, but they did not see it.
 5. Mentioned a dark-mode switcher at the end as a nice-to-have.
 
 **Sorted next round:**
-- **Top Round-2 Fix (from evidence):** Replace the tiny link with a clear "Reset Filter" button beside the dropdown and add a 1-line note confirming both "Double booking" spellings are merged.
-- **Plain prediction to test:** We believe placing a clear "Reset Filter" button beside the dropdown for front-desk staff will cut filter confusion to zero, and we will know it worked when two colleagues clear and reapply a filter in under 15 seconds without reloading the page.
+- **Bugs:** None. Every count on the page was right.
+- **Confusing labels or layout:** Lines 2, 3, and 4.
+- **Unverified wish:** Line 5.
+- **Top Round-2 fix (from evidence):** Add a "Filters on: [month], [category]" line right above the counts, so nobody mistakes a filtered count for the full total (line 3). Move the cleanup note above the table (line 4).
+- **Plain prediction to test:** We believe a "Filters on" line above the counts will stop front-desk staff from reading a filtered count as the total, and we will know it worked when two colleagues each report the March-only and full totals correctly on the first try.
+- **Kept in Next:** Click a category bar to filter by it (line 2). It is the next item once this fix ships.
 - **Parked in Parking Lot:** Dark-mode color switcher (unverified wish, no observed snag).
 
 ---
@@ -24,19 +28,21 @@ skill: ai-tool-maintenance-registry
 
 ## v1.2 - 2026-11-18
 ### Added
-- Clear "Reset Filter" button right beside the category dropdown.
-- One-line cleanup note above the table confirming `CMP-130` duplicate removal and merged "Double booking" spellings.
+- A "Filters on: [month], [category]" line above the counts.
 
-### Fixed
-- Category filter now displays "No matching complaints for this filter" on zero-match combinations instead of leaving the table blank.
+### Changed
+- Moved the cleanup note (duplicate `CMP-130` removed, both "Double booking" spellings merged) from the bottom of the page to above the table.
 
 ## v1.1 - 2026-11-12
 ### Added
-- Category filter dropdown showing "Showing X of 47 unique complaints" and category share.
+- A "Reset filters" button beside the two filter dropdowns. One click sets both back to All and shows all `47` complaints.
 
 ## v1.0 - 2026-11-05
 ### Added
-- First working `report.html` built from made-up `data/booking-complaint-log.csv` with total count (`47`), category bars, and monthly bars.
+- First working `report.html` built from made-up `data/booking-complaint-log.csv`: total count (`47`), category bars, month bars, month and category filters, and a cleanup note.
+
+### Fixed
+- After the Screen 2.3 check: double booking now counts both spellings (`9`, not `7`), a filter with no results shows "No complaints match", and the unrequested PDF button is gone.
 
 ---
 
@@ -46,10 +52,10 @@ skill: ai-tool-maintenance-registry
 | Check | What to click or open | Expected result (verified by hand) | Pass? |
 | --- | --- | --- | --- |
 | 1. Fresh start | Double-click `report.html` directly from the folder | Opens cleanly with no login, error, or internet needed | [ ] |
-| 2. Total count | Leave filter on "All categories" | Shows `47` unique complaints (exact duplicate `CMP-130` removed) | [ ] |
-| 3. Category check | Select "Could not see availability" | Shows `16 of 47 unique complaints (34%)` | [ ] |
-| 4. Spelling merge | Select "Double booking" | Shows `9 of 47 unique complaints (19%)` and shows cleanup note | [ ] |
-| 5. Awkward input & reset | Pick a zero-match month/category pair, then click "Reset Filter" | Shows "No matching complaints for this filter", then resets cleanly to `47` | [ ] |
+| 2. Total count | Leave both filters on All | Shows `47` unique complaints (exact duplicate `CMP-130` removed) | [ ] |
+| 3. Category check | Choose "Could not see availability" | Shows `16 of 47` and "Filters on: All months, Could not see availability" | [ ] |
+| 4. Spelling merge | Choose "Double booking" | Shows `9 of 47`, with the cleanup note above the table | [ ] |
+| 5. Awkward input & reset | Pick a zero-match month/category pair, then click "Reset filters" | Shows "No complaints match", then both filters go back to All and the page shows `47` | [ ] |
 
 **Graduation Check (for README.md):**
 - [ ] Do 2+ coworkers rely on this weekly? (No, practice prototype only.)

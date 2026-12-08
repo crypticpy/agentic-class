@@ -55,9 +55,26 @@ interface GuideRaw {
 
 const guide = raw as unknown as GuideRaw;
 
+/**
+ * Reading order: foundations first, then judgment and learning habits,
+ * then the optional developer tools chapter last. Chapters not listed
+ * here keep their JSON order after the listed ones.
+ */
+const CHAPTER_ORDER = ["ideas", "judgment", "learning", "tools"];
+
+/** The chapter learners may skip (developer and multi-agent tools). */
+export const OPTIONAL_CHAPTER_ID = "tools";
+
+function chapterRank(id: string): number {
+  const rank = CHAPTER_ORDER.indexOf(id);
+  return rank === -1 ? CHAPTER_ORDER.length : rank;
+}
+
 export const GUIDE_CHECKED_ON = guide.checkedOn;
-export const GUIDE_CHAPTERS = guide.chapters;
-export const GUIDE_ENTRIES = guide.chapters.flatMap((c) => c.entries);
+export const GUIDE_CHAPTERS = [...guide.chapters].sort(
+  (a, b) => chapterRank(a.id) - chapterRank(b.id)
+);
+export const GUIDE_ENTRIES = GUIDE_CHAPTERS.flatMap((c) => c.entries);
 export const GUIDE_ENTRY_TOTAL = GUIDE_ENTRIES.length;
 
 export function guideProgressKey(entryId: string): string {

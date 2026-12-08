@@ -49,6 +49,8 @@ interface OpenLessonViewProps {
   selfCheckAnswers: Record<number, number>;
   platform: PlatformId | null;
   prerequisiteTitle?: string;
+  /** Step 1 needs the linked article, so it is labeled as required reading. */
+  readingFirst?: boolean;
   onSelectPlatform: (platform: PlatformId) => void;
   onToggleLesson?: (lessonId: string, resourceId?: string) => void;
   onJumpToSkill?: (slug: string) => void;
@@ -77,6 +79,7 @@ export function OpenLessonView({
   selfCheckAnswers,
   platform,
   prerequisiteTitle,
+  readingFirst = false,
   onSelectPlatform,
   onNoteChange,
   onSelfCheckAnswer,
@@ -91,11 +94,7 @@ export function OpenLessonView({
   const watchFor = lesson.watchFor ?? [];
   const timestamps = lesson.timestamps ?? [];
   const selfCheck = lesson.selfCheck ?? [];
-  const isReadingFirst =
-    !isVideo &&
-    /read|skim|not optional/i.test(
-      `${lesson.guide?.steps[0]?.title ?? ""} ${lesson.guide?.steps[0]?.detail ?? ""}`
-    );
+  const isReadingFirst = !isVideo && readingFirst;
   const isLongClippedVideo = Boolean(
     videoId &&
       timestamps.length > 0 &&
@@ -187,20 +186,6 @@ export function OpenLessonView({
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
               {lesson.scenarioHook ?? resource.why}
             </p>
-
-            {lesson.whyBetterThanPlainChat && (
-              <p className="mt-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/60 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-primary)]">
-                <strong className="font-semibold text-[var(--accent-teal-dark)]">
-                  Why this beats plain chat:
-                </strong>{" "}
-                {lesson.whyBetterThanPlainChat}
-              </p>
-            )}
-
-            <RenameLabels
-              texts={[resource.title, lesson.tryExercise, lesson.bridgingLine]}
-              className="mt-2"
-            />
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -278,7 +263,6 @@ export function OpenLessonView({
             example={example}
             platform={platform}
             onSelectPlatform={onSelectPlatform}
-            defaultOpenExample={false}
           />
         ) : (
           <div className="space-y-3 text-sm leading-relaxed">
@@ -318,17 +302,23 @@ export function OpenLessonView({
                 </button>
                 <Link
                   href={`/skills?skill=${encodeURIComponent(linkedSkill.slug)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 >
                   <Wrench className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
                   <span>View checklist</span>
-                  <ExternalLink className="h-3 w-3 text-[var(--ink-muted)]" />
                 </Link>
               </div>
             )}
           </div>
+        )}
+
+        {lesson.whyBetterThanPlainChat && (
+          <p className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/60 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-primary)]">
+            <strong className="font-semibold text-[var(--accent-teal-dark)]">
+              Why this beats plain chat:
+            </strong>{" "}
+            {lesson.whyBetterThanPlainChat}
+          </p>
         )}
 
         {/* Practice files & worked example shown openly if not already inline inside a step */}
@@ -353,13 +343,10 @@ export function OpenLessonView({
             </span>
             <Link
               href={`/skills?skill=${encodeURIComponent(linkedSkill.slug)}`}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-teal-dark)] hover:underline"
             >
               <Wrench className="h-3.5 w-3.5" />
               <span>Open in Reusable Checklists</span>
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </Link>
           </div>
         )}
@@ -404,6 +391,10 @@ export function OpenLessonView({
             <h3 className="mt-1 font-editorial text-xl font-semibold text-[var(--ink-primary)]">
               {resource.title}
             </h3>
+            <RenameLabels
+              texts={[resource.title, lesson.tryExercise, lesson.bridgingLine]}
+              className="mt-1.5"
+            />
             <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
               {isReadingFirst ? (
                 <>

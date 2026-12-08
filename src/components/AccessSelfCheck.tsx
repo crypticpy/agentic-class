@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { ORG_PROFILE } from "@/lib/orgProfile";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 import {
@@ -54,7 +53,16 @@ interface AccessSelfCheckProps {
   onToggleWatched: (resourceId: string) => void;
   onJumpToPath?: (pathId: string) => void;
   embeddedInCourse?: boolean;
+  /** Saved quiz answers, keyed by `${quizId}:${questionIndex}`. */
+  selfCheckAnswers: Record<string, number>;
+  onSelfCheckAnswer: (
+    quizId: string,
+    questionIndex: number,
+    optionIndex: number
+  ) => void;
 }
+
+const TRIAGE_QUIZ_ID = "safety-triage";
 
 export function AccessSelfCheck({
   selectedTierId,
@@ -64,9 +72,14 @@ export function AccessSelfCheck({
   onToggleWatched,
   onJumpToPath,
   embeddedInCourse = false,
+  selfCheckAnswers,
+  onSelfCheckAnswer,
 }: AccessSelfCheckProps) {
-  const [triageAnswers, setTriageAnswers] = useState<Record<number, number>>(
-    {}
+  const triageAnswers: Record<number, number> = Object.fromEntries(
+    SAFETY_TRIAGE_QUESTIONS.map((_, q) => [
+      q,
+      selfCheckAnswers[`${TRIAGE_QUIZ_ID}:${q}`],
+    ]).filter(([, v]) => v !== undefined)
   );
   const activeTier =
     ACCESS_TIERS.find((t) => t.id === selectedTierId) ?? ACCESS_TIERS[0];
@@ -439,12 +452,10 @@ export function AccessSelfCheck({
             </p>
             <div className="mt-3">
               <SelfCheck
-                idPrefix="safety-triage"
+                idPrefix={TRIAGE_QUIZ_ID}
                 questions={SAFETY_TRIAGE_QUESTIONS}
                 answers={triageAnswers}
-                onAnswer={(q, o) =>
-                  setTriageAnswers((prev) => ({ ...prev, [q]: o }))
-                }
+                onAnswer={(q, o) => onSelfCheckAnswer(TRIAGE_QUIZ_ID, q, o)}
               />
             </div>
           </div>

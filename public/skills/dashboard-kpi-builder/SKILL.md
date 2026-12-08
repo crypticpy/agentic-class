@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Dashboard & KPI Builder
 ---
 
@@ -12,6 +13,8 @@ metadata:
 
 ## Objective
 Guide the user from a raw CSV or Excel export to a clear, trustworthy dashboard anchored on **3 to 5 decision-ready KPIs**, enforcing formula verification before any summary text is written.
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 
 ## Step 1: Data Readiness Audit (Do Before Calculating)
 Inspect the provided headers and sample rows (never ask for unredacted personal details like names, emails, or IDs) and flag:

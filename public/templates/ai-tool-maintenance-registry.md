@@ -6,14 +6,14 @@
 
 ---
 
-## Part 1: Two-Level Ownership Charter (Team Owner vs. Central IT Steward)
+## Part 1: Shared Ownership Charter (Team Owner and Central IT Steward)
 
 - **Organization / Department:** `[Organization / Department Name]`
 - **Central IT Catalog URL (shared wins library):** `[Insert Intranet / SharePoint List URL]`
 - **Charter Effective Date:** `[YYYY-MM-DD]` | **Annual Review Date:** `[YYYY-MM-DD]`
 - **Protected Workload Rule:** Managers budget **1 to 2 protected hours per month per active shared tool** in the Primary Owner's regular work plan so ongoing maintenance is recognized work, not unpaid extra chores.
 
-| Responsibility Area | Level 1: Team / Department Owner (Local Accuracy) | Level 2: Central IT / CIO / CISO Steward (Shared Rails & Catalog) |
+| Responsibility Area | First Line: Team / Department Owner (Local Accuracy) | Second Line: Central IT / CIO / CISO Steward (Shared Rails & Catalog) |
 |---|---|---|
 | **Accuracy & Policy Freshness** | Owns prompt checklists, linked source documents, and the 15-minute quarterly known-answer smoke test. | Publishes lightweight testing standards and alerts owners when platform models update or retire. |
 | **Inventory & Reuse** | Registers every shared Lane 2 or Lane 3 tool and names a Primary Owner + Backup Owner (never a shared inbox). | Operates the searchable enterprise AI catalog as a shared wins library so teams borrow vetted helpers before building duplicates. |
@@ -26,11 +26,11 @@
 
 Copy one row per shared Lane 2 (embedded vendor AI toggle) or Lane 3 (custom bot, shared app, or connected workflow) tool.
 
-| 1. Registry ID & Tool Name | 2. Plain-Language Purpose & Reuse Tag | 3. Governance Lane & Autonomy Tier | 4. Primary Owner & Backup Owner | 5. Data Tier & Exact Source Location | 6. Underlying Platform, Model & Connectors | 7. Last Verified & Next Review Date | 8. Kill-Switch Owner & Annual Sunset Date | 9. Current Lifecycle Status |
+| 1. Registry ID & Tool Name | 2. Plain-Language Purpose & Reuse Tag | 3. Governance Lane & Autonomy Band | 4. Primary Owner & Backup Owner | 5. Data Tier & Exact Source Location | 6. Underlying Platform, Model & Connectors | 7. Last Verified & Next Review Date | 8. Kill-Switch Owner & Annual Sunset Date | 9. Current Lifecycle Status |
 |---|---|---|---|---|---|---|---|---|
-| `[e.g., FIN-04: City Procurement & Travel Helper]` | `[1 sentence on job helped + reuse tags: Policy FAQ, Drafting]` | `[Lane 2 / 3; Tier 1 / 2 / 3]` | `Primary: [Name, Title, Email]` / `Backup: [Name, Title, Email]` | `[Green / Yellow; exact SharePoint library or folder URL]` | `[Platform e.g., Copilot Studio; Model version; App Keycards]` | `Verified: [YYYY-MM-DD]` / `Next: [YYYY-MM-DD]` | `Switch: [IT Admin Name]` / `Sunset: [YYYY-MM-DD]` | `[Active (Verified) / Needs Smoke Test / Paused (30-Day Orphan Hold) / Merged / Archived]` |
-| `[DEPT-01: Tool Name]` | `[Purpose + Reuse Tag]` | `[Lane __ / Tier __]` | `Primary: [Name]` / `Backup: [Name]` | `[Data Tier + Source URL]` | `[Platform / Model / Connectors]` | `Verified: [YYYY-MM-DD]` / `Next: [YYYY-MM-DD]` | `Switch: [Name]` / `Sunset: [YYYY-MM-DD]` | `[Status]` |
-| `[DEPT-02: Tool Name]` | `[Purpose + Reuse Tag]` | `[Lane __ / Tier __]` | `Primary: [Name]` / `Backup: [Name]` | `[Data Tier + Source URL]` | `[Platform / Model / Connectors]` | `Verified: [YYYY-MM-DD]` / `Next: [YYYY-MM-DD]` | `Switch: [Name]` / `Sunset: [YYYY-MM-DD]` | `[Status]` |
+| `[e.g., FIN-04: City Procurement & Travel Helper]` | `[1 sentence on job helped + reuse tags: Policy FAQ, Drafting]` | `[Lane 2 / 3; Read-Only / Draft-and-Approve / High-Impact]` | `Primary: [Name, Title, Email]` / `Backup: [Name, Title, Email]` | `[Green / Yellow; exact SharePoint library or folder URL]` | `[Platform e.g., Copilot Studio; Model version; App Keycards]` | `Verified: [YYYY-MM-DD]` / `Next: [YYYY-MM-DD]` | `Switch: [IT Admin Name]` / `Sunset: [YYYY-MM-DD]` | `[Active (Verified) / Needs Smoke Test / Paused (30-Day Orphan Hold) / Merged / Archived]` |
+| `[DEPT-01: Tool Name]` | `[Purpose + Reuse Tag]` | `[Lane __ / Autonomy band]` | `Primary: [Name]` / `Backup: [Name]` | `[Data Tier + Source URL]` | `[Platform / Model / Connectors]` | `Verified: [YYYY-MM-DD]` / `Next: [YYYY-MM-DD]` | `Switch: [Name]` / `Sunset: [YYYY-MM-DD]` | `[Status]` |
+| `[DEPT-02: Tool Name]` | `[Purpose + Reuse Tag]` | `[Lane __ / Autonomy band]` | `Primary: [Name]` / `Backup: [Name]` | `[Data Tier + Source URL]` | `[Platform / Model / Connectors]` | `Verified: [YYYY-MM-DD]` / `Next: [YYYY-MM-DD]` | `Switch: [Name]` / `Sunset: [YYYY-MM-DD]` | `[Status]` |
 
 ---
 

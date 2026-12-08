@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "2.0"
   category: process
+  opening: interview
   plain_title: Workload Auditor
 ---
 

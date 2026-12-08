@@ -18,13 +18,13 @@ Use this table to route every AI tool, software feature, or project to the right
 
 | Governance Lane | Plain-Language Meaning | Examples | Required Approval | Permitted Data Tiers |
 |---|---|---|---|---|
-| **Lane 1: Approved Personal Productivity Chat** ("Safe Sandbox") | Organization-approved enterprise chat workspace with contractual zero-data-retention and no-training terms. | Enterprise Microsoft Copilot Chat, ChatGPT Enterprise/Edu/Gov, Claude for Enterprise/Gov (confirm your agency's approved tool). | Standard acceptable-use sign-off + brief annual AI awareness training. | **Green** (public) and approved **Yellow** (internal non-sensitive), per agency contract. **Never Red.** |
-| **Lane 2: Embedded Vendor AI Toggles** ("Existing Software Features") | AI features added inside software the agency already owns and pays for. | CRM case summaries, ERP drafting helpers, meeting transcription, ticketing triage toggles. | Lightweight IT + Privacy + Procurement check before enabling (verify no-training opt-out, records retention, and cost). | Scoped to the software's existing data tier and signed contract addendum. |
-| **Lane 3: Enterprise IT & Custom Delivery** ("Connected & Shared Tools") | Custom bots, Copilot Studio agents, SharePoint/Teams Connectors (App Keycards), MCP servers (Universal Plugs), API workflows, or resident-facing tools. | Department policy Q&A bot, connected intake assistant, automated drafting workflow, public web assistant. | 1-Page Business Justification + IT BRM/Security review + 6-Item Pilot-to-Production Gate. | Explicitly scoped, least-privilege access verified by IT Security. |
+| **Lane 1: Everyday Safe** (approved work chat) | Organization-approved enterprise chat workspace with contractual zero-data-retention and no-training terms. | Enterprise Microsoft Copilot Chat, ChatGPT Enterprise/Edu/Gov, Claude for Enterprise/Gov (confirm your agency's approved tool). | Standard acceptable-use sign-off + brief annual AI awareness training. | **Green** (public) and approved **Yellow** (internal non-sensitive), per agency contract. **Never Red.** |
+| **Lane 2: Embedded Vendor** (AI toggles in software you already own) | AI features added inside software the agency already owns and pays for. | CRM case summaries, ERP drafting helpers, meeting transcription, ticketing triage toggles. | Lightweight IT + Privacy + Procurement check before enabling (verify no-training opt-out, records retention, and cost). | Scoped to the software's existing data tier and signed contract addendum. |
+| **Lane 3: Connected & Shared** (connectors, shared bots, resident-facing tools) | Custom bots, Copilot Studio agents, SharePoint/Teams Connectors (App Keycards), MCP servers (Universal Plugs), API workflows, or resident-facing tools. | Department policy Q&A bot, connected intake assistant, automated drafting workflow, public web assistant. | 1-Page Business Justification + IT BRM/Security review + 6-Item Pilot-to-Production Gate. | Explicitly scoped, least-privilege access verified by IT Security. |
 
 ### Agency Approved Tools Snapshot (Update Quarterly)
 - **Approved Lane 1 Workspace(s):** `[e.g., Enterprise Microsoft Copilot Chat via work SSO]`
-- **Approved Lane 2 Vendor Toggles:** `[List approved software features and scope]`
+- **Approved Lane 2 Embedded Vendor Toggles:** `[List approved software features and scope]`
 - **Prohibited for Work Data:** Free consumer AI accounts, personal Gmail/Apple logins, unvetted browser extensions, and unreviewed community MCP servers.
 
 ---

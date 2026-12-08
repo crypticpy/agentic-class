@@ -4,7 +4,7 @@
     {
       "id": "office-productivity",
       "label": "Office Productivity & Everyday AI",
-      "shortLabel": "Office & M365",
+      "shortLabel": "Office & Everyday AI",
       "description": "Practical everyday workflows across Excel, PowerPoint, Microsoft 365 Copilot, Google Workspace, Gemini Notebook, and Claude Cowork."
     },
     {
@@ -16,13 +16,13 @@
     {
       "id": "app-building",
       "label": "App Building & Vibe Coding",
-      "shortLabel": "App Building",
+      "shortLabel": "App Building & Vibe Coding",
       "description": "Non-engineer prototyping, spec-driven internal tools, UI polish, and security-aware app building with Claude Code, Cursor, Lovable, and Replit."
     },
     {
       "id": "agentic-automation",
       "label": "Agentic Automation & Local AI",
-      "shortLabel": "Automation & Local AI",
+      "shortLabel": "Agentic Workflows & Local AI",
       "description": "Visual workflows in n8n, terminal coding agents, Model Context Protocol (Universal Plug) connectors, and private self-hosted local AI setups."
     },
     {
@@ -40,7 +40,7 @@
     {
       "id": "open-universities",
       "label": "Open University Courseware & Lectures",
-      "shortLabel": "Open Universities",
+      "shortLabel": "Open University Courses",
       "description": "Full-semester free university lectures, visual math explainers, and foundational open courses that stay useful across model generations."
     }
   ],
@@ -50,7 +50,8 @@
       "name": "Leila Gharani",
       "url": "https://www.youtube.com/@LeilaGharani",
       "secondaryUrl": "https://www.xelplus.com/course/copilot/",
-      "secondaryLabel": "XelPlus Copilot Course (Paid)",
+      "secondaryLabel": "XelPlus Copilot Course",
+      "secondaryCostLabel": "Paid",
       "kind": "practitioner",
       "domain": "office-productivity",
       "tiers": [
@@ -240,7 +241,7 @@
       "scale": "685K subs · 176 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Publishes marathon free bootcamps including a 35+ hour Data Analyst Bootcamp (SQL, Excel, Power BI, Python, AI, GitHub) and a 27+ hour Data Engineer Bootcamp (DuckDB local analytics database, Cloud, Bash, AI), plus dbt (data-transformation tool) and Claude Data dashboards.",
+      "summary": "Publishes long, free bootcamps including a 35+ hour Data Analyst Bootcamp (SQL, Excel, Power BI, Python, AI, GitHub) and a 27+ hour Data Engineer Bootcamp (DuckDB local analytics database, Cloud, Bash, AI), plus dbt (data-transformation tool) and Claude Data dashboards.",
       "standoutVideos": [
         {
           "title": "Data Analyst Bootcamp (FREE 35+ Hour Full Course)",
@@ -721,7 +722,7 @@
     },
     {
       "id": "corbin-brown",
-      "name": "Corbin Brown",
+      "name": "Corbin Brown: Featured Beginner Walkthrough",
       "url": "https://www.youtube.com/watch?v=hJm74uOefQc",
       "kind": "practitioner",
       "domain": "app-building",
@@ -732,7 +733,7 @@
       "scale": "~160K to 190K subs",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Startup founder helping non-coders bridge the gap into Cursor, Claude, and GitHub fundamentals through approachable, beginner-friendly app walkthroughs.",
+      "summary": "One beginner-friendly app walkthrough from startup founder Corbin Brown, who helps non-coders get started with Cursor, Claude, and GitHub. The link opens a single video rather than his full channel.",
       "standoutVideos": [],
       "tags": [
         "cursor",
@@ -1234,7 +1235,7 @@
       "scale": "1.16M subs · 641 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Paid Skool Upsell",
-      "caveat": "Stick to his generous free YouTube masterclasses; community reviewers advise weighing high-ticket paid Skool groups and incubators skeptically.",
+      "caveat": "Stick to his free YouTube masterclasses; community reviewers advise weighing high-ticket paid Skool groups and incubators skeptically.",
       "summary": "Maintains one of the largest free n8n and Claude Code YouTube libraries, including an 8+ hour n8n masterclass, a 10+ hour Claude Code course, and step-by-step voice agent builds.",
       "standoutVideos": [
         {
@@ -1328,7 +1329,7 @@
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Paid Skool Upsell",
       "caveat": "Use the free YouTube courses; his paid Maker School ($200/month plus extra outreach tool costs) draws mixed community reviews.",
-      "summary": "Publishes structured, generous free YouTube courses covering Claude Code and n8n automation workflows alongside transparent real-time sales and operations experiments.",
+      "summary": "Publishes structured, free YouTube courses covering Claude Code and n8n automation workflows alongside transparent real-time sales and operations experiments.",
       "standoutVideos": [
         {
           "title": "Full Claude Code Masterclass: Beginner to Expert",
@@ -1359,7 +1360,7 @@
       "scale": "1.05M subs · 1.5K videos",
       "accessModel": "free",
       "accessLabel": "100% Free Conference Archive",
-      "summary": "Premier free conference talk archive from AI Engineer World's Fair 2026, AIE NYC, and AIE Code Summit. Features primary-source talks from practitioners at Stripe, Postman, and IBM on software factories, MCP generative UI, and vertical AI.",
+      "summary": "Free conference talk archive from AI Engineer World's Fair 2026, AIE NYC, and AIE Code Summit. Features primary-source talks from practitioners at Stripe, Postman, and IBM on software factories, MCP generative UI, and vertical AI.",
       "standoutVideos": [
         {
           "title": "Inside the AI Economy: What Stripe's Data Reveals",
@@ -1569,7 +1570,7 @@
       "scale": "213K subs · 728 videos · 16 free credentials",
       "accessModel": "free",
       "accessLabel": "100% Free Academy & YouTube",
-      "summary": "Model-agnostic agent engineering hub with free official courses on LangGraph, LangSmith tracing, and Deep Agents, plus YouTube playlists on evaluating agents and tracing Claude Code, Codex, and Cursor.",
+      "summary": "Model-agnostic agent engineering academy with free official courses on LangGraph, LangSmith tracing, and Deep Agents, plus YouTube playlists on evaluating agents and tracing Claude Code, Codex, and Cursor.",
       "standoutVideos": [],
       "tags": [
         "langchain",
@@ -1727,6 +1728,7 @@
       "scale": "2.13M subs · 1K videos",
       "accessModel": "free",
       "accessLabel": "100% Free Academy & YouTube",
+      "needsFreeAccount": true,
       "summary": "Dedicated workplace playlists for finance, data, and analytics teams paired with free workshops on OpenAI Academy and DevDay 2026 engineering talks.",
       "standoutVideos": [
         {
@@ -1825,10 +1827,10 @@
     },
     {
       "id": "carnegie-mellon-university",
-      "name": "Carnegie Mellon University (CMU)",
+      "name": "CMU AI Agents & NLP Lectures (Graham Neubig)",
       "url": "https://www.youtube.com/@neubig",
       "secondaryUrl": "https://www.cmu-agents.com/",
-      "secondaryLabel": "CMU 11-768 AI Agents",
+      "secondaryLabel": "CMU 11-768 AI Agents Course Site",
       "kind": "university",
       "domain": "open-universities",
       "tiers": [
@@ -1840,7 +1842,7 @@
       "accessModel": "free",
       "accessLabel": "100% Free on YouTube",
       "caveat": "Course grading is CMU-only, but all Fall 2026 lectures, slides, and open repositories are publicly accessible.",
-      "summary": "Premier open-lecture source for production agent and database rigor: all 28 lectures of CMU 11-768 AI Agents (Fall 2026, Graham Neubig and Daniel Fried), 11-711 Advanced NLP, 11-785 Deep Learning, and Andy Pavlo's 15-445 Database Systems.",
+      "summary": "Graham Neubig's YouTube channel, which posts his Carnegie Mellon course lectures, including all 28 lectures of CMU 11-768 AI Agents (Fall 2026, with Daniel Fried) and Advanced NLP. Slides and code live on the linked course site.",
       "standoutVideos": [
         {
           "title": "CMU AI Agents 2026: 1. What Are Agents and How Do They Work?",
@@ -1854,8 +1856,8 @@
       "tags": [
         "cmu",
         "agents",
-        "databases",
         "nlp",
+        "graham-neubig",
         "university"
       ],
       "checkedOn": "2026-12-07"
@@ -1875,7 +1877,7 @@
         4
       ],
       "rating": 5,
-      "scale": "1.80M subs · 17 ultra-dense videos",
+      "scale": "1.80M subs · 17 long-form videos",
       "accessModel": "free",
       "accessLabel": "100% Free on YouTube",
       "summary": "OpenAI founding member and former Tesla AI Director offering high-leverage explainers for both non-technical staff and engineers, led by Deep Dive into LLMs like ChatGPT, How I Use LLMs, and Neural Networks: Zero to Hero.",
@@ -2046,8 +2048,8 @@
       "rating": 4.9,
       "scale": "2M+ students across 170 countries",
       "accessModel": "free",
-      "accessLabel": "100% Free Course · Free Part 1 Cert",
-      "caveat": "Part 1 includes a free certificate; Part 2 coursework is free with an optional 50 EUR certificate, and University of Helsinki ECTS (European university transfer credit) registration follows annual academic windows.",
+      "accessLabel": "100% Free Course",
+      "caveat": "The course is free. Certificate, fee, and university credit (ECTS) options can change, so check the course site before you count on one.",
       "summary": "Global non-technical AI literacy standard: Part 1 (Introduction to AI) requires zero coding or heavy math and aligns with EU AI Act workplace literacy, while Part 2 (Building AI) offers selectable beginner, intermediate, or full-Python exercises.",
       "standoutVideos": [],
       "tags": [
@@ -2093,10 +2095,10 @@
     },
     {
       "id": "wharton-ethan-mollick",
-      "name": "Wharton / Prof. Ethan Mollick",
-      "url": "https://www.youtube.com/watch?v=wbGKfAPlZVA",
-      "secondaryUrl": "https://www.youtube.com/@knowledgewharton",
-      "secondaryLabel": "Knowledge at Wharton",
+      "name": "Knowledge at Wharton & Prof. Ethan Mollick",
+      "url": "https://www.youtube.com/@knowledgewharton",
+      "secondaryUrl": "https://www.youtube.com/watch?v=wbGKfAPlZVA",
+      "secondaryLabel": "Wharton Interactive Crash Course Video",
       "kind": "university",
       "domain": "open-universities",
       "tiers": [
@@ -2104,10 +2106,10 @@
       ],
       "rating": 4.7,
       "scale": "Free Wharton Interactive & briefings",
-      "accessModel": "mixed-paywall",
-      "accessLabel": "Free YouTube Series · Coursera Paywall",
-      "caveat": "The Wharton Interactive YouTube crash course and Knowledge at Wharton briefings are 100% free; separate Wharton Coursera specializations are gated after Module 1 under Coursera Preview Mode.",
-      "summary": "Wharton Interactive Crash Course on Practical AI (with Lilach Mollick) paired with Prof. Ethan Mollick's evidence-based 2026 executive briefings translating workplace AI research into everyday habits.",
+      "accessModel": "free",
+      "accessLabel": "100% Free YouTube",
+      "caveat": "Both links here are free on YouTube. Wharton also sells separate Coursera programs, which open Module 1 free under Coursera Preview Mode and need payment to finish.",
+      "summary": "The Knowledge at Wharton YouTube channel, with Prof. Ethan Mollick's evidence-based executive briefings that turn workplace AI research into everyday habits, plus one Wharton Interactive crash course video on practical AI.",
       "standoutVideos": [
         {
           "title": "Wharton's Ethan Mollick: Don't Let AI Do Your Thinking",
@@ -2165,10 +2167,11 @@
     },
     {
       "id": "duke-university",
-      "name": "Duke University & Free Faculty Affiliates",
+      "name": "Pragmatic AI Labs (Noah Gift, Duke Faculty Affiliate)",
       "url": "https://www.youtube.com/c/PragmaticAILabs",
       "secondaryUrl": "https://www.coursera.org/specializations/mlops-machine-learning-duke",
-      "secondaryLabel": "Duke Coursera (Preview Paywall)",
+      "secondaryLabel": "Duke Programs on Coursera",
+      "secondaryCostLabel": "Module 1 Free · Paid to Finish",
       "kind": "university",
       "domain": "open-universities",
       "tiers": [
@@ -2177,11 +2180,11 @@
         3
       ],
       "rating": 4.4,
-      "scale": "Free faculty YouTube · Paid Coursera tracks",
+      "scale": "Free YouTube channel · Paid Duke Coursera programs",
       "accessModel": "mixed-paywall",
-      "accessLabel": "Free Faculty YouTube · Coursera Paywall",
-      "caveat": "Duke's Coursera specializations (MLOps, Intro to GenAI, AI Product Management) hit Coursera's Module-1 Preview paywall; use Noah Gift's Pragmatic AI Labs and Prof. Cynthia Rudin's lectures on YouTube for zero-paywall access.",
-      "summary": "Applied MLOps and responsible-AI depth from Duke faculty affiliates: Noah Gift's Pragmatic AI Labs (Python, MLOps, AWS, and talks with Jon Reifschneider) plus Prof. Cynthia Rudin's Interpretable Machine Learning lectures for regulated industries.",
+      "accessLabel": "Free YouTube · Duke Coursera Paid",
+      "caveat": "The YouTube channel is free. The separate Duke programs on Coursera (MLOps, Intro to GenAI, AI Product Management) open Module 1 free under Coursera Preview Mode and need payment to finish.",
+      "summary": "Noah Gift, a Duke faculty affiliate, teaches applied MLOps, Python, and AWS on his Pragmatic AI Labs channel, including talks with Duke AI program leaders such as Jon Reifschneider.",
       "standoutVideos": [
         {
           "title": "MLOps with Head of Duke Artificial Intelligence PI MS Program",
@@ -2195,7 +2198,7 @@
       "tags": [
         "duke",
         "mlops",
-        "interpretable-ml",
+        "python",
         "aws",
         "university"
       ],
@@ -2264,7 +2267,8 @@
       "audience": "Business analysts and reporting staff pairing SQL, DuckDB, and Python with privacy-first AI pipelines and enterprise lakehouse patterns.",
       "tiers": [
         2,
-        3
+        3,
+        4
       ],
       "weeks": [
         {
@@ -2296,7 +2300,7 @@
         {
           "week": 4,
           "title": "Enterprise & Academic Depth",
-          "focus": "Review Databricks Genie One and Lakebase demos, CMU 15-445 database lectures for systems grounding, and Duke's free Interpretable ML faculty talks for model explainability.",
+          "focus": "Review Databricks Genie One and Lakebase demos, CMU AI Agents and NLP lectures for systems grounding, and Noah Gift's free Pragmatic AI Labs MLOps talks.",
           "hubIds": [
             "databricks",
             "carnegie-mellon-university",
@@ -2411,7 +2415,7 @@
       "id": "subscriber-count-myth",
       "title": "Subscriber Count Does Not Equal Technical Depth",
       "tone": "info",
-      "detail": "Large channels like 3Blue1Brown, MIT OpenCourseWare, Kevin Stratvert, and Leila Gharani excel at durable foundations and broad office software skills, while smaller specialist channels like IndyDevDan, Brian Casel, Ray Amjad, UC Berkeley RDI, and CMU's Graham Neubig often deliver the sharpest agentic engineering depth."
+      "detail": "Large channels like 3Blue1Brown, MIT OpenCourseWare, Kevin Stratvert, and Leila Gharani excel at durable foundations and broad office software skills, while smaller specialist channels like IndyDevDan, Brian Casel, Ray Amjad, UC Berkeley RDI, and CMU's Graham Neubig often go deeper on agentic engineering."
     }
   ]
 }
