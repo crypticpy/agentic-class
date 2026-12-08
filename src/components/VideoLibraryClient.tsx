@@ -44,6 +44,7 @@ import { isYouTubeUrl } from "@/lib/youtube";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
 import { ResourceIcon, ResourceThumbnail, YouTubeLogo } from "./video";
+import { WatchPackWeek } from "./WatchPackWeek";
 
 type DomainFilter = "all" | VideoDomainId | "portal-walkthroughs";
 type TierFilter = "all" | VideoSkillTier;
@@ -1104,50 +1105,14 @@ export function VideoLibraryClient({
                     </div>
                   </div>
 
-                  <div className="mt-4 grid gap-3.5 md:grid-cols-2">
-                    {expandedPack.weeks.map((week) => (
-                      <div
-                        key={week.week}
-                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="rounded-full bg-[var(--accent-teal)] px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                            Week {week.week}
-                          </span>
-                          <h4 className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
-                            {week.title}
-                          </h4>
-                        </div>
-                        <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                          {week.focus}
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {week.hubIds.map((hubId) => {
-                            const hub = hubById.get(hubId);
-                            if (!hub) return null;
-                            const isYT = isYouTubeUrl(hub.url);
-                            return (
-                              <a
-                                key={`${week.week}-${hub.id}`}
-                                href={hub.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
-                              >
-                                {isYT && (
-                                  <YouTubeLogo className="h-3 w-[1.05rem] shrink-0" />
-                                )}
-                                <span>{hub.name}</span>
-                                <ExternalLink
-                                  className="h-3 w-3 shrink-0 text-[var(--ink-muted)]"
-                                  aria-hidden="true"
-                                />
-                                <span className="sr-only"> (opens in a new tab)</span>
-                              </a>
-                            );
-                          })}
-                        </div>
-                      </div>
+                  <div className="mt-4 space-y-3.5">
+                    {expandedPack.weeks.map((week, index) => (
+                      <WatchPackWeek
+                        key={`${expandedPack.id}-${week.week}`}
+                        week={week}
+                        hubById={hubById}
+                        defaultOpen={index === 0}
+                      />
                     ))}
                   </div>
                 </div>

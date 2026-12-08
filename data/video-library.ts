@@ -53,11 +53,41 @@ export interface VideoHubEntry {
   checkedOn: "2026-12-07";
 }
 
+/** A single YouTube video in a week's watch order. */
+export interface WatchListVideo {
+  kind: "video";
+  title: string;
+  /** Always a direct "https://www.youtube.com/watch?v=ID" link. */
+  url: string;
+  hubId: string;
+  creator: string;
+  minutes: number;
+  /** "YYYY-MM-DD" */
+  published: string;
+  why: string;
+}
+
+/** A course or reading step that lives off YouTube but sits in the watch order. */
+export interface WatchListCourse {
+  kind: "course";
+  title: string;
+  url: string;
+  hubId: string;
+  creator: string;
+  effortLabel: string;
+  costLabel: string;
+  why: string;
+}
+
+export type WatchListItem = WatchListVideo | WatchListCourse;
+
 export interface WatchTrackWeek {
   week: number;
   title: string;
   focus: string;
   hubIds: string[];
+  /** Ordered watch list: the order is the suggested watch order. */
+  watchList: WatchListItem[];
 }
 
 export interface WatchTrack {
@@ -124,3 +154,47 @@ export function formatEntryMix(hubs: Pick<VideoHubEntry, "kind">[]): string {
 }
 
 export const VIDEO_ENTRY_MIX = formatEntryMix(VIDEO_LIBRARY.channels);
+
+/** Video items of a watch list, in watch order. */
+export function watchListVideos(items: WatchListItem[]): WatchListVideo[] {
+  return items.filter((item): item is WatchListVideo => item.kind === "video");
+}
+
+/** Plain-language running time, for example "45 min", "1 hr", or "1 hr 11 min". */
+export function formatWatchTime(totalMinutes: number): string {
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours === 0) return `${minutes} min`;
+  if (minutes === 0) return `${hours} hr`;
+  return `${hours} hr ${minutes} min`;
+}
+
+/**
+ * One-line summary of a week's watch list, for example
+ * "4 videos, about 1 hr 11 min, plus 1 course step".
+ */
+export function formatWatchWeekSummary(items: WatchListItem[]): string {
+  const videos = watchListVideos(items);
+  const courseSteps = items.length - videos.length;
+  const totalMinutes = videos.reduce((sum, video) => sum + video.minutes, 0);
+  let summary = `${videos.length} ${videos.length === 1 ? "video" : "videos"}, about ${formatWatchTime(totalMinutes)}`;
+  if (courseSteps > 0) {
+    summary += `, plus ${courseSteps} course ${courseSteps === 1 ? "step" : "steps"}`;
+  }
+  return summary;
+}
+
+const MONTH_ABBREVIATIONS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/**
+ * "2026-03-23" -> "Mar 2026". Parses the string directly (no Date object) so the
+ * label never shifts with the reader's time zone or differs between server and client.
+ */
+export function formatPublishedMonth(published: string): string {
+  const [year, month] = published.split("-");
+  const label = MONTH_ABBREVIATIONS[Number(month) - 1];
+  return label && year ? `${label} ${year}` : "";
+}

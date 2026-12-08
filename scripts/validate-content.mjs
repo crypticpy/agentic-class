@@ -1009,6 +1009,7 @@ const videoLibJson = JSON.parse(fs.readFileSync(videoLibPath, "utf8"));
 const videoDomainIds = new Set();
 const videoHubIds = new Set();
 let videoStandoutCount = 0;
+let videoWatchListCount = 0;
 
 if (!Array.isArray(videoLibJson.domains) || videoLibJson.domains.length < 7) {
   errors.push(`Video Library: expected >= 7 domains, found ${videoLibJson.domains?.length ?? 0}`);
@@ -1076,11 +1077,81 @@ if (!Array.isArray(videoLibJson.watchTracks) || videoLibJson.watchTracks.length 
       continue;
     }
     for (const wk of tr.weeks) {
+      const wkWhere = `Video Library: watchTrack ${tr.id} week ${wk.week}`;
       for (const hid of wk.hubIds ?? []) {
         if (!videoHubIds.has(hid)) {
-          errors.push(`Video Library: watchTrack ${tr.id} week ${wk.week} references unknown hubId "${hid}"`);
+          errors.push(`${wkWhere} references unknown hubId "${hid}"`);
         }
       }
+      if (/[–—]/.test(wk.focus ?? "")) {
+        errors.push(`${wkWhere}: focus contains an em or en dash`);
+      }
+
+      // Ordered watch list: 3 to 5 YouTube videos plus at most 2 course steps.
+      if (!Array.isArray(wk.watchList) || wk.watchList.length === 0) {
+        errors.push(`${wkWhere}: watchList must be a non-empty array`);
+        continue;
+      }
+      const wkVideoIds = new Set();
+      let wkVideos = 0;
+      let wkCourses = 0;
+      wk.watchList.forEach((item, idx) => {
+        const itemWhere = `${wkWhere} watchList[${idx}]`;
+        if (!item.title?.trim() || !item.creator?.trim()) {
+          errors.push(`${itemWhere}: title and creator are required`);
+        }
+        if (!videoHubIds.has(item.hubId)) {
+          errors.push(`${itemWhere}: unknown hubId "${item.hubId}"`);
+        } else if (!(wk.hubIds ?? []).includes(item.hubId)) {
+          errors.push(`${itemWhere}: hubId "${item.hubId}" is not in this week's hubIds`);
+        }
+        if (!item.why?.trim()) {
+          errors.push(`${itemWhere}: why is required`);
+        } else if (item.why.length > 140) {
+          errors.push(`${itemWhere}: why is ${item.why.length} chars (max 140)`);
+        }
+        const dashFields = ["why"];
+        if (item.kind === "video") {
+          wkVideos += 1;
+          const idMatch = /^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/.exec(item.url ?? "");
+          if (!idMatch) {
+            errors.push(`${itemWhere}: video url must be https://www.youtube.com/watch?v=<11-char id>, got ${item.url}`);
+          } else if (wkVideoIds.has(idMatch[1])) {
+            errors.push(`${itemWhere}: duplicate video id ${idMatch[1]} in this week`);
+          } else {
+            wkVideoIds.add(idMatch[1]);
+          }
+          if (!Number.isInteger(item.minutes) || item.minutes <= 0) {
+            errors.push(`${itemWhere}: minutes must be a positive integer, got ${item.minutes}`);
+          }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(item.published ?? "")) {
+            errors.push(`${itemWhere}: published must be YYYY-MM-DD, got ${item.published}`);
+          }
+        } else if (item.kind === "course") {
+          wkCourses += 1;
+          if (!/^https:\/\//.test(item.url ?? "")) {
+            errors.push(`${itemWhere}: course url must be https, got ${item.url}`);
+          }
+          if (!item.effortLabel?.trim() || !item.costLabel?.trim()) {
+            errors.push(`${itemWhere}: course needs effortLabel and costLabel`);
+          }
+          dashFields.push("effortLabel", "costLabel");
+        } else {
+          errors.push(`${itemWhere}: kind must be "video" or "course", got ${item.kind}`);
+        }
+        for (const field of dashFields) {
+          if (/[–—]/.test(item[field] ?? "")) {
+            errors.push(`${itemWhere}: ${field} contains an em or en dash`);
+          }
+        }
+      });
+      if (wkVideos < 3 || wkVideos > 5) {
+        errors.push(`${wkWhere}: expected 3 to 5 videos in watchList, found ${wkVideos}`);
+      }
+      if (wkCourses > 2) {
+        errors.push(`${wkWhere}: expected at most 2 course steps in watchList, found ${wkCourses}`);
+      }
+      videoWatchListCount += wkVideos;
     }
   }
 }
@@ -1290,5 +1361,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md + ZIP bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Advanced Workflows screens, ${bridgeScreenCount} Folder Tools screens, ${leadModuleIds.size} Lead & Govern modules + ${leadTemplateSlugs.size} templates, ${guideEntryCount} AI Concepts briefings, ${hubProgramCount} Learning Hub programs + ${hubPlaybookCount} playbooks/books/voices, ${videoHubIds.size} Video Directory channels + ${videoStandoutCount} standout videos, and ${editorialImages.length} editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md + ZIP bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Advanced Workflows screens, ${bridgeScreenCount} Folder Tools screens, ${leadModuleIds.size} Lead & Govern modules + ${leadTemplateSlugs.size} templates, ${guideEntryCount} AI Concepts briefings, ${hubProgramCount} Learning Hub programs + ${hubPlaybookCount} playbooks/books/voices, ${videoHubIds.size} Video Directory channels + ${videoStandoutCount} standout videos + ${videoWatchListCount} watch-pack videos, and ${editorialImages.length} editorial visuals.`
 );

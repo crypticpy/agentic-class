@@ -15,6 +15,19 @@ export function getYouTubeId(url: string): string | null {
   return null;
 }
 
+/**
+ * Builds a YouTube link that queues the given videos, in order, as a temporary
+ * playlist (no sign-in needed). Links that are not direct YouTube videos are
+ * skipped. Returns null when no video ids remain.
+ */
+export function youTubePlaylistUrl(videoUrls: string[]): string | null {
+  const ids = videoUrls
+    .map(getYouTubeId)
+    .filter((id): id is string => Boolean(id));
+  if (ids.length === 0) return null;
+  return `https://www.youtube.com/watch_videos?video_ids=${ids.map(encodeURIComponent).join(",")}`;
+}
+
 export function isYouTubeUrl(url: string): boolean {
   try {
     const host = new URL(url).hostname.replace(/^www\./, "");
