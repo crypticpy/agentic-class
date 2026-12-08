@@ -61,7 +61,7 @@ Ask every participant to pick **one recurring, tedious task using only Green (pu
 >
 > Could we spend 15 minutes next week covering two quick questions?
 >
-> 1. **Pre-Approved Guardrails & Kickoff:** Can you confirm which AI tool(s) and experimentation tier are pre-approved for our department right now, review our draft 1-Page Team AI Guidelines Sheet, and join the first 15 minutes of a 90-minute team workshop to walk through data rules?
+> 1. **Pre-Approved Guardrails & Kickoff:** Can you confirm which AI tool(s) and experimentation path are pre-approved for our department right now, review our draft 1-Page Team AI Guidelines Sheet, and join the first 15 minutes of a 90-minute team workshop to walk through data rules?
 > 2. **Existing Vendor Enablement Check:** Do our current enterprise agreements with `[Microsoft / AWS / Google / OpenAI / Anthropic]` already include no-cost or credit-backed customer-success workshops (for example, Microsoft ESI, FastTrack, or Copilot Adoption sessions; AWS Solutions-Focused Immersion Days; Google Cloud Customer Engineer workshops; or OpenAI/Anthropic Customer Success onboarding) that we could tailor around three sanitized `[Department Name]` workflows?
 >
 > **Three Proposed Sanitized (Green-Data) Scenarios:**

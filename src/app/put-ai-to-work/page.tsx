@@ -6,7 +6,7 @@ import { PutAiToWorkClient } from "@/components/PutAiToWorkClient";
 export const metadata: Metadata = {
   title: "Advanced Workflows | Getting Started with AI at Work",
   description:
-    "Grow across five outcome-based workflow levels: Scoped Research, Chained Workflows, Project Orchestration, Standing Routines, and Multi-Model Portfolios.",
+    "Grow across five levels of AI delegation: 1-to-1 Chat, Multi-Step Workflows, Single Agent, Orchestrator & Sub-Agents, and Fleets.",
 };
 
 export default function PutAiToWorkPage() {

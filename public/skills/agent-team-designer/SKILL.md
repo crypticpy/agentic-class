@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
+  opening: interview
   plain_title: Agent Team Designer
 ---
 

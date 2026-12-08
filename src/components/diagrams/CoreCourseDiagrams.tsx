@@ -242,7 +242,7 @@ export function FourStageJourneyDiagram() {
                     {stage.num}
                   </span>
                   {stage.done && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--safety-green-ink)]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--safety-green-ink)]">
                       <CheckCircle2
                         aria-hidden="true"
                         className="h-3 w-3 shrink-0 text-[var(--accent-teal)]"
@@ -611,7 +611,7 @@ export function GroundedVsOpenChatDiagram() {
                 />
                 <span>
                   Clickable{" "}
-                  <span className="inline-flex items-center rounded border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-1 py-0.5 font-mono text-[11px] font-bold leading-none text-[var(--accent-teal-dark)]">
+                  <span className="inline-flex items-center rounded border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-1 py-0.5 font-mono text-xs font-bold leading-none text-[var(--accent-teal-dark)]">
                     [1]
                   </span>{" "}
                   section links
@@ -678,7 +678,7 @@ export function FiveCsvTrapsDiagram() {
       <div className="p-3.5 sm:p-5">
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[1.25fr_1fr] sm:items-center">
           <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <table className="w-full border-collapse text-left text-[11px] sm:text-xs">
+            <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/75 text-[var(--ink-secondary)]">
                   <th scope="col" className="px-2.5 py-2 font-semibold">
@@ -699,7 +699,7 @@ export function FiveCsvTrapsDiagram() {
                 <tr>
                   <td className="bg-[var(--bg-amber-tint)]/85 px-2.5 py-1.5">
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-ochre)] font-sans text-[10px] font-bold text-white">
+                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-ochre)] font-sans text-xs font-bold text-white">
                         1
                       </span>
                       <span className="leading-tight font-semibold text-[var(--safety-yellow-ink)]">
@@ -716,7 +716,7 @@ export function FiveCsvTrapsDiagram() {
                   <td className="px-2.5 py-1.5">Sep</td>
                   <td className="bg-[var(--safety-red-bg)]/85 px-2.5 py-1.5 font-sans">
                     <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--safety-red-ink)]">
-                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-terracotta)] text-[10px] font-bold text-white">
+                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-terracotta)] text-xs font-bold text-white">
                         2
                       </span>
                       <span>Swim (x2)</span>
@@ -729,7 +729,7 @@ export function FiveCsvTrapsDiagram() {
                   <td className="px-2.5 py-1.5 font-sans">Garden</td>
                   <td className="bg-[var(--bg-amber-tint)]/85 px-2.5 py-1.5 text-right">
                     <span className="inline-flex items-center justify-end gap-1 rounded border border-dashed border-[var(--accent-ochre)] px-1.5 py-0.5 font-semibold text-[var(--safety-yellow-ink)]">
-                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-ochre)] font-sans text-[10px] font-bold text-white">
+                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-ochre)] font-sans text-xs font-bold text-white">
                         3
                       </span>
                       <span>[blank]</span>
@@ -741,7 +741,7 @@ export function FiveCsvTrapsDiagram() {
                   <td className="px-2.5 py-1.5 font-sans">Tennis</td>
                   <td className="bg-[var(--safety-red-bg)]/85 px-2.5 py-1.5 text-right">
                     <span className="inline-flex items-center justify-end gap-1 font-semibold text-[var(--safety-red-ink)]">
-                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-terracotta)] font-sans text-[10px] font-bold text-white">
+                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-terracotta)] font-sans text-xs font-bold text-white">
                         4
                       </span>
                       <span>&quot;2,072&quot;</span>
@@ -751,7 +751,7 @@ export function FiveCsvTrapsDiagram() {
                 <tr className="bg-[var(--bg-sage-tint)]/75 text-[var(--accent-teal-dark)]">
                   <td className="border-t border-dashed border-[var(--accent-teal)]/55 px-2.5 py-1.5">
                     <span className="inline-flex items-center gap-1.5 font-semibold">
-                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] font-sans text-[10px] font-bold text-white">
+                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] font-sans text-xs font-bold text-white">
                         5
                       </span>
                       <span>Nov</span>
@@ -775,7 +775,7 @@ export function FiveCsvTrapsDiagram() {
                 className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${trap.pillClass}`}
               >
                 <span
-                  className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${trap.badgeClass}`}
+                  className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${trap.badgeClass}`}
                 >
                   {trap.num}
                 </span>
@@ -849,7 +849,7 @@ export function WhoDecidesDiagram() {
                   {mode.num}
                 </span>
                 {mode.featured ? (
-                  <span className="rounded-full border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--safety-green-ink)]">
+                  <span className="rounded-full border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--safety-green-ink)]">
                     Most Common
                   </span>
                 ) : (

@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   APP_BUILDER_SCREENS,
   COURSE_LESSON_TOTAL,
-  countAppBuilderDone,
   isCourseScreenDone,
   resolveAppBuilderScreen,
   type CourseScreenDef,
@@ -25,6 +24,37 @@ interface BuildAnAppClientProps {
   data: PortalData;
 }
 
+/**
+ * Where a returning learner lands on a plain /build-an-app visit: the last screen
+ * they opened, or the next unfinished screen after it when they already checked it
+ * off. The optional hosting practice is never picked, so it can't hold anyone up.
+ */
+function pickResumeScreenId(
+  lastScreenId: string | undefined,
+  completedLessonIds: string[],
+  completedAppSteps: string[]
+): string {
+  const isUnfinished = (screen: CourseScreenDef) =>
+    !screen.optional &&
+    !isCourseScreenDone(screen, completedLessonIds, completedAppSteps);
+  const lastIndex = APP_BUILDER_SCREENS.findIndex((s) => s.id === lastScreenId);
+  if (lastIndex >= 0) {
+    const last = APP_BUILDER_SCREENS[lastIndex];
+    if (isUnfinished(last)) return last.id;
+    const nextUnfinished = APP_BUILDER_SCREENS.slice(lastIndex + 1).find(
+      isUnfinished
+    );
+    if (nextUnfinished) return nextUnfinished.id;
+    if (!last.optional) return last.id;
+  }
+  return (APP_BUILDER_SCREENS.find(isUnfinished) ?? APP_BUILDER_SCREENS[0]).id;
+}
+
+/** "Screen 3 (Starter App Preview)" from a short label like "3. Starter App Preview". */
+function screenNameFor(screen: CourseScreenDef): string {
+  return screen.shortLabel.replace(/^(\d+)\.\s+(.*)$/, "$1 ($2)");
+}
+
 export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -36,7 +66,7 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
     "replit" | "lovable" | undefined
   >(undefined);
   const landingScreenIdRef = useRef<string>(APP_BUILDER_SCREENS[0].id);
-  const didResumeRef = useRef(false);
+  const [movedNote, setMovedNote] = useState<string | null>(null);
 
   function resolveHostingChoiceFromParams(
     params: URLSearchParams,
@@ -66,6 +96,7 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
     toggleWatchedResource,
     setLessonNote,
     setSelfCheckAnswer,
+    setLastScreen,
     replaceProgress,
     resetProgress,
   } = useLearningProgress();
@@ -104,41 +135,49 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
     );
 
     if (hasExplicitTarget) {
-      didResumeRef.current = true;
       const explicitChoice = resolveHostingChoiceFromParams(params, hash);
       if (explicitChoice) {
         setHostingChoice(explicitChoice);
       }
+      const screenParam =
+        params.get("screen") || (explicitChoice ? "hosting-practice" : null);
       const resolved = resolveAppBuilderScreen({
-        screen:
-          params.get("screen") ||
-          (explicitChoice ? "hosting-practice" : null),
+        screen: screenParam,
         step: params.get("step"),
         lesson: params.get("lesson"),
         hash,
       });
       setActiveScreenId(resolved.id);
+      const requested =
+        screenParam ||
+        params.get("step") ||
+        params.get("lesson") ||
+        (hash.startsWith("lesson-") ? hash.slice("lesson-".length) : null);
+      const matched =
+        !requested ||
+        requested === "videos" ||
+        [resolved.id, resolved.lessonId, resolved.secondaryLessonId].includes(
+          requested
+        );
+      if (matched) {
+        setMovedNote(null);
+        setLastScreen("app", resolved.id);
+      } else {
+        setMovedNote(
+          `That link has moved. Showing Screen ${screenNameFor(resolved)} instead.`
+        );
+      }
       return;
     }
 
-    if (!didResumeRef.current) {
-      didResumeRef.current = true;
-      const done = countAppBuilderDone(
-        state.completedLessonIds,
-        state.completedAppSteps
-      );
-      const firstUnfinished = APP_BUILDER_SCREENS.find(
-        (s) =>
-          !isCourseScreenDone(s, state.completedLessonIds, state.completedAppSteps)
-      );
-      if (done > 0 && firstUnfinished) {
-        landingScreenIdRef.current = firstUnfinished.id;
-        setActiveScreenId(firstUnfinished.id);
-        return;
-      }
-    }
-
-    setActiveScreenId(APP_BUILDER_SCREENS[0].id);
+    const resumeId = pickResumeScreenId(
+      state.lastScreenIds?.app,
+      state.completedLessonIds,
+      state.completedAppSteps
+    );
+    landingScreenIdRef.current = resumeId;
+    setActiveScreenId(resumeId);
+    setMovedNote(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated, searchKey]);
 
@@ -166,9 +205,12 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
           hash,
         });
         setActiveScreenId(resolved.id);
+        setLastScreen("app", resolved.id);
       } else {
         setActiveScreenId(landingScreenIdRef.current);
+        setLastScreen("app", landingScreenIdRef.current);
       }
+      setMovedNote(null);
     }
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -177,6 +219,8 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
   function handleSelectScreen(screen: CourseScreenDef) {
     if (screen.id === activeScreenId) return;
     setActiveScreenId(screen.id);
+    setMovedNote(null);
+    setLastScreen("app", screen.id);
     const url = new URL(window.location.href);
     url.searchParams.set("screen", screen.id);
     url.searchParams.delete("step");
@@ -265,7 +309,7 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
     <SiteFrame
       breadcrumbs={[
         { label: "Home", href: "/" },
-        { label: "Build & Automate", href: "/put-ai-to-work" },
+        { label: "Build" },
         { label: "Build a Starter App", href: "/build-an-app" },
         { label: activeScreen.shortLabel },
       ]}
@@ -282,6 +326,17 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
       }}
     >
       {({ openTranslator }) => (
+        <>
+        {movedNote && (
+          <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+            <p
+              role="status"
+              className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-amber-tint)] px-4 py-2.5 text-xs font-medium text-[var(--ink-primary)]"
+            >
+              {movedNote}
+            </p>
+          </div>
+        )}
         <CoursePlayer
           mode="app-builder"
           paths={data.paths}
@@ -327,6 +382,7 @@ export function BuildAnAppClient({ data }: BuildAnAppClientProps) {
           onJumpToSkill={handleJumpToSkill}
           onJumpToRecipe={handleJumpToRecipe}
         />
+        </>
       )}
     </SiteFrame>
   );

@@ -31,17 +31,10 @@ import {
   BRIDGE_SCREEN_TOTAL,
   BRIDGE_SECTION,
 } from "@data/build-bigger-projects";
+import { GUIDE_ROUTE } from "@data/field-guide";
 import {
-  GUIDE_ENTRIES,
-  GUIDE_ENTRY_TOTAL,
-  GUIDE_ROUTE,
-  guideProgressKey,
-} from "@data/field-guide";
-import {
-  LEAD_GOVERN_MODULES,
   LEAD_GOVERN_MODULE_TOTAL,
   LEAD_GOVERN_TEMPLATE_TOTAL,
-  leadProgressKey,
 } from "@data/lead-and-govern";
 import {
   LEARNING_HUB_PLAYBOOK_TOTAL,
@@ -52,7 +45,7 @@ import { PLAYBOOK_STAGES } from "@data/portal-content";
 import type { PortalData } from "@/lib/portalData";
 import { buildProgressSummary } from "@/lib/progressSummary";
 import { useLearningProgress } from "@/lib/useLearningProgress";
-import { SiteFrame } from "./SiteFrame";
+import { SiteFrame, getResumeTarget } from "./SiteFrame";
 import { assetUrl } from "@/lib/assetUrl";
 
 interface HomeHubProps {
@@ -74,45 +67,16 @@ export function HomeHub({ data }: HomeHubProps) {
   const doneBridge = hydrated
     ? BRIDGE_SECTION.countDone(state.completedAppSteps)
     : 0;
-  const doneLead = hydrated
-    ? LEAD_GOVERN_MODULES.filter((mod) =>
-        state.completedAppSteps.includes(leadProgressKey(mod.id))
-      ).length
-    : 0;
-  const doneGuide = hydrated
-    ? GUIDE_ENTRIES.filter((entry) =>
-        state.completedAppSteps.includes(guideProgressKey(entry.id))
-      ).length
-    : 0;
 
-  // Unified smart resume across all portal tracks
-  const primaryResume = (() => {
-    if (!hydrated) {
-      return { href: "/learn", label: "Start Core Course (Part 1)" };
-    }
-    if (doneLessons > 0 && doneLessons < totalLessons) {
-      return { href: "/learn", label: "Resume Core Course" };
-    }
-    if (doneWork > 0 && doneWork < WORK_SCREEN_TOTAL) {
-      return { href: WORK_ROUTE, label: "Resume Advanced Workflows" };
-    }
-    if (doneApp > 0 && doneApp < APP_BUILDER_SCREEN_TOTAL) {
-      return { href: APP_BUILDER_ROUTE, label: "Resume Build a Starter App" };
-    }
-    if (doneBridge > 0 && doneBridge < BRIDGE_SCREEN_TOTAL) {
-      return { href: BRIDGE_ROUTE, label: "Resume Folder-Based AI Tools" };
-    }
-    if (doneLessons >= totalLessons && doneWork < WORK_SCREEN_TOTAL) {
-      return { href: WORK_ROUTE, label: "Start Advanced Workflows" };
-    }
-    if (doneLead > 0 && doneLead < LEAD_GOVERN_MODULE_TOTAL) {
-      return { href: GUIDE_ROUTE, label: "Continue Lead & Govern" };
-    }
-    if (doneGuide > 0 && doneGuide < GUIDE_ENTRY_TOTAL) {
-      return { href: `${GUIDE_ROUTE}?view=concepts`, label: "Continue AI Concepts" };
-    }
-    return { href: "/learn", label: "Start Core Course (Part 1)" };
-  })();
+  // Same resume rule as the saved-progress bar, so the two never disagree
+  const primaryResume = hydrated
+    ? getResumeTarget(state, totalLessons)
+    : { href: "/learn", label: "Start Core Course (Part 1)" };
+  const hasSavedProgress = hydrated && state.lastUpdatedAt !== null;
+  const starterRecipe = data.recipes.find((r) => r.id === "event-flyer");
+  const starterMinutes = starterRecipe?.timeEstimate
+    ? starterRecipe.timeEstimate.replace(/^(\d+)-(\d+) min$/, "$1 to $2 minutes")
+    : "30 minutes";
 
   const courseButtonLabel =
     doneLessons > 0 && doneLessons < totalLessons
@@ -120,30 +84,33 @@ export function HomeHub({ data }: HomeHubProps) {
       : doneLessons >= totalLessons
         ? "Review Core Course"
         : "Start Core Course (Part 1)";
+  // When the hero button already sends the learner into the course, the card
+  // button steps down to an outline so there is one obvious first click.
+  const courseDuplicatesHero = primaryResume.href === "/learn";
 
   const builderResume =
     doneWork > 0 && doneWork < WORK_SCREEN_TOTAL
       ? { href: WORK_ROUTE, label: "Resume Advanced Workflows" }
       : doneApp > 0 && doneApp < APP_BUILDER_SCREEN_TOTAL
-        ? { href: APP_BUILDER_ROUTE, label: "Resume Starter App" }
+        ? { href: APP_BUILDER_ROUTE, label: "Resume Build a Starter App" }
         : doneBridge > 0 && doneBridge < BRIDGE_SCREEN_TOTAL
-          ? { href: BRIDGE_ROUTE, label: "Resume Folder Tools" }
+          ? { href: BRIDGE_ROUTE, label: "Resume Folder-Based AI Tools" }
           : { href: WORK_ROUTE, label: "Open Advanced Workflows" };
 
   const builderSecondaryLinks =
     builderResume.href === APP_BUILDER_ROUTE
       ? [
           { href: WORK_ROUTE, label: "Advanced Workflows →" },
-          { href: BRIDGE_ROUTE, label: "Folder Tools →" },
+          { href: BRIDGE_ROUTE, label: "Folder-Based AI Tools →" },
         ]
       : builderResume.href === BRIDGE_ROUTE
         ? [
             { href: WORK_ROUTE, label: "Advanced Workflows →" },
-            { href: APP_BUILDER_ROUTE, label: "Starter Apps →" },
+            { href: APP_BUILDER_ROUTE, label: "Build a Starter App →" },
           ]
         : [
-            { href: APP_BUILDER_ROUTE, label: "Starter Apps →" },
-            { href: BRIDGE_ROUTE, label: "Folder Tools →" },
+            { href: APP_BUILDER_ROUTE, label: "Build a Starter App →" },
+            { href: BRIDGE_ROUTE, label: "Folder-Based AI Tools →" },
           ];
 
   const progressSummary = useMemo(
@@ -168,8 +135,9 @@ export function HomeHub({ data }: HomeHubProps) {
       progressSummary={progressSummary}
       hydrated={hydrated}
       totalLessons={totalLessons}
+      hideProgressBar
     >
-      {({ openTranslator }) => (
+      {({ openTranslator, openProgress }) => (
         <>
           {/* Calm Editorial Portal Hero */}
           <section className="animate-editorial-in pt-8 pb-10 sm:pt-12 sm:pb-12">
@@ -202,7 +170,7 @@ export function HomeHub({ data }: HomeHubProps) {
                       href="/projects?recipe=event-flyer"
                       className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                     >
-                      <span>Have 15 to 20 minutes? Try a Starter Task</span>
+                      <span>Have {starterMinutes}? Try a Starter Task</span>
                       <span aria-hidden="true">→</span>
                     </Link>
                   </div>
@@ -217,6 +185,15 @@ export function HomeHub({ data }: HomeHubProps) {
                       <span>Plain-Language Buzzword Translator</span>
                       <ArrowDownRight className="h-3.5 w-3.5" />
                     </button>
+                    {hasSavedProgress && (
+                      <button
+                        type="button"
+                        onClick={openProgress}
+                        className="font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--accent-teal)]"
+                      >
+                        View or back up your saved progress
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -290,7 +267,11 @@ export function HomeHub({ data }: HomeHubProps) {
                     <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <Link
                         href="/learn"
-                        className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-terracotta)] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-terracotta-dark)]"
+                        className={
+                          courseDuplicatesHero
+                            ? "inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--accent-terracotta-dark)]"
+                            : "inline-flex items-center gap-2 rounded-full bg-[var(--accent-terracotta)] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-terracotta-dark)]"
+                        }
                       >
                         <span>{courseButtonLabel}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -299,7 +280,7 @@ export function HomeHub({ data }: HomeHubProps) {
                         href="/learn?part=2"
                         className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
                       >
-                        Jump to Part 2: Office Work →
+                        Already set up and safe with AI chat? Skip to Part 2 →
                       </Link>
                     </div>
                   </article>
@@ -310,7 +291,7 @@ export function HomeHub({ data }: HomeHubProps) {
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-sage-tint)] px-3 py-1 text-xs font-semibold text-[var(--accent-teal-dark)]">
                           <Hammer className="h-3.5 w-3.5" />
-                          <span>Practical Toolkit · Real Deliverables</span>
+                          <span>Toolkit · Real Deliverables</span>
                         </span>
                         <span className="text-xs font-medium text-[var(--ink-muted)]">
                           {data.recipes.length} workshops · {data.skills.length}{" "}
@@ -350,10 +331,10 @@ export function HomeHub({ data }: HomeHubProps) {
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-sage-tint)] px-3 py-1 text-xs font-semibold text-[var(--accent-teal-dark)]">
                           <BriefcaseBusiness className="h-3.5 w-3.5" />
-                          <span>Build &amp; Automate · 3 Tracks</span>
+                          <span>Build · 3 Tracks</span>
                         </span>
                         <span className="text-xs font-medium text-[var(--ink-muted)]">
-                          Workflows · Apps · Folder Tools
+                          Workflows · Starter App · Folder Tools
                         </span>
                       </div>
                       <h3 className="mt-3 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
@@ -414,14 +395,15 @@ export function HomeHub({ data }: HomeHubProps) {
                         href={GUIDE_ROUTE}
                         className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-5 py-2.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
                       >
-                        <span>Open Lead &amp; Govern Playbook</span>
+                        <span>Open Leadership Playbook</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <Link
                         href="/field-guide?view=cohort"
                         className="text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
                       >
-                        30-Day Cohort Kit &amp; 10 Leader Templates →
+                        Cohort Kit &amp; {LEAD_GOVERN_TEMPLATE_TOTAL} Leader
+                        Templates →
                       </Link>
                     </div>
                   </article>
@@ -433,7 +415,7 @@ export function HomeHub({ data }: HomeHubProps) {
                     <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal-dark)]">
                       <Library className="h-3.5 w-3.5" />
                       <span>
-                        Learning Hub · {LEARNING_HUB_PROGRAM_TOTAL} Programs ·{" "}
+                        Library · {LEARNING_HUB_PROGRAM_TOTAL} Programs ·{" "}
                         {LEARNING_HUB_PLAYBOOK_TOTAL} Playbooks &amp; Voices ·{" "}
                         {data.resources.length} Walkthroughs
                       </span>
@@ -449,7 +431,7 @@ export function HomeHub({ data }: HomeHubProps) {
                       className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--accent-teal)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[var(--accent-teal-dark)]"
                     >
                       <Award className="h-3.5 w-3.5" />
-                      <span>Explore Learning Hub</span>
+                      <span>Explore Courses &amp; Career Plans</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     <Link

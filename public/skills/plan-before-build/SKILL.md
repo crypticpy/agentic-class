@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
+  opening: paste
   plain_title: Plan-Before-Build Gate
 ---
 
@@ -15,6 +16,9 @@ Stop AI from rushing into a 10-page draft, messy prototype, or unwanted file edi
 
 
 **Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+
+**Where to run this:** Works best in an agent tool that can open the project folder. In a regular chat, ask the user to paste or attach their notes instead.
+
 ## Hard Rule (Do Not Violate)
 **Do NOT generate the final deliverable, code, slides, or create/change any files yet.** Complete only the three steps below and wait for the user's approval.
 
@@ -34,6 +38,12 @@ Write a short, plain-language plan (4 to 8 numbered steps) where every step name
 
 ## Step 3: Ask Up to 3 High-Impact Clarifying Questions
 Ask **at most 3** concise questions where the answer meaningfully changes the output (e.g., audience depth, format/tool target, visual tone, or trade-offs). Offer a sensible default recommendation for each question so the user can reply quickly.
+
+## Human Check Before Approval
+Tell the user to check these by hand before replying "Approved":
+- [ ] Every step matches what they actually asked for, with nothing extra added.
+- [ ] No step changes or deletes an original file they need to keep.
+- [ ] Each step says how they will check it, in a way they can really do (open a file, recount a number, click a link).
 
 ## Closing Line
 End with: *"Reply with your answers (or 'Approved, go ahead') and I will execute Step 1 only, then stop for your check."*

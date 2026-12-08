@@ -25,6 +25,10 @@ export interface CourseScreenDef {
   secondaryLessonId?: string;
   /** Completion key stored in completedAppSteps for concept/lab screens. */
   progressStepKey?: string;
+  /** Step 1 of this lesson needs its linked article, so the guide is flagged as required reading. */
+  readingFirst?: boolean;
+  /** Optional practice: never counted toward the required total and never picked as the resume screen. */
+  optional?: boolean;
 }
 
 export interface CoursePartDef {
@@ -101,6 +105,7 @@ export const COURSE_PARTS: CoursePartDef[] = [
         title: "Move Out of Scrolling Chat Into an Editable Page",
         kind: "lesson",
         lessonId: "a-4-ms-learn-chat",
+        readingFirst: true,
       },
       {
         id: "a-5-free-copilot",
@@ -219,13 +224,14 @@ export const COURSE_PARTS: CoursePartDef[] = [
         title: "Right-Size Your Setup: When Simple Beats Complex",
         kind: "lesson",
         lessonId: "c-5-effective-agents",
+        readingFirst: true,
       },
     ],
   },
 ];
 
 /**
- * Dedicated Starter App Builder Track (/build-an-app), surfaced under Build & Automate
+ * Dedicated Starter App Builder Track (/build-an-app), surfaced under Build
  * so everyday staff finish the 3-Part Core Course without hitting Git, databases, or hosting first.
  */
 export const APP_BUILDER_PART: CoursePartDef = {
@@ -301,6 +307,7 @@ export const APP_BUILDER_PART: CoursePartDef = {
       kind: "app-hosting-choice",
       lessonId: "d-10-replit-setup",
       secondaryLessonId: "d-2-lovable-build",
+      optional: true,
     },
     {
       id: "d-4-git-checkpoints",
@@ -494,13 +501,16 @@ export function countCourseLessonsDone(
   ).length;
 }
 
-export const APP_BUILDER_SCREEN_TOTAL = APP_BUILDER_SCREENS.length;
+/** Starter App screens that count toward finishing (the optional hosting practice is left out). */
+export const APP_BUILDER_REQUIRED_SCREENS: CourseScreenDef[] =
+  APP_BUILDER_SCREENS.filter((s) => !s.optional);
+export const APP_BUILDER_SCREEN_TOTAL = APP_BUILDER_REQUIRED_SCREENS.length;
 
 export function countAppBuilderDone(
   completedLessonIds: string[],
   completedAppSteps: string[] = []
 ): number {
-  return APP_BUILDER_SCREENS.filter((s) =>
+  return APP_BUILDER_REQUIRED_SCREENS.filter((s) =>
     isCourseScreenDone(s, completedLessonIds, completedAppSteps)
   ).length;
 }

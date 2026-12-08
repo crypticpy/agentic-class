@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Operations Process Mapper & Improver
 ---
 
@@ -46,6 +47,7 @@ Draft:
 - A 2-week pilot plan specifying what timestamps to track to prove whether the fix worked
 
 ## Optional Tool & Connector Handoff (Agent / Cowork Mode)
+_This section needs a paid plan with an agent tool such as Claude Cowork or Copilot Cowork, plus a connector your IT team has approved. In a regular chat, skip it._
 - If running inside an approved agent workspace with a SharePoint, Excel, or Microsoft Lists Connector (App Keycard), read the pilot request log in read-only mode after 14 days, re-run Step 1's Clean vs. Reworked comparison, and save a before-and-after summary for human review.
 - If the team wants to reuse this audit across other office workflows, offer to pair with `skill-packager` to save their custom stage definitions into a team `SKILL.md`.
 

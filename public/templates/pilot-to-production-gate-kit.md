@@ -6,11 +6,11 @@
 
 ---
 
-## Quick Reference: Autonomy Tiers (Match Rigor to Risk)
+## Quick Reference: Autonomy Bands (Match Rigor to Risk)
 
-- **Tier 1: Read-Only Information Assistant (Low Autonomy)** -> Searches a curated Green/Yellow library and drafts answers for internal staff to verify. *Requires:* Pre-Flight Intake + Named Owners + 20-to-30 case Known-Answer Test + 45-minute Gate Review.
-- **Tier 2: Draft-and-Approve Workflow Agent (Bounded Autonomy)** -> Multi-step tool use across internal systems (summarizes inputs, stages a draft email or ticket) with **mandatory human click-to-approve** before any write/send. *Requires:* Full 6-Item Graduation Gate + DLP (Data Guardrail) check + quarterly accuracy check.
-- **Tier 3: High-Impact / Resident-Facing / Action Agent (High Risk)** -> Interacts directly with residents/customers, supports sensitive decisions (benefits, permitting, HR, finance), or executes state-changing API calls. *Requires:* Full 6-Item Gate + Legal & Privacy Impact Assessment + Manual WCAG 2.1 Level AA Accessibility Audit + Formal CISO Sign-Off + Automated Budget/Rate Circuit-Breaker + Continuous Monitoring.
+- **Read-Only Band: Information Assistant (Low Autonomy)** -> Searches a curated Green/Yellow library and drafts answers for internal staff to verify. *Requires:* Pre-Flight Intake + Named Owners + 20-to-30 case Known-Answer Test + 45-minute Gate Review.
+- **Draft-and-Approve Band: Workflow Agent (Bounded Autonomy)** -> Multi-step tool use across internal systems (summarizes inputs, stages a draft email or ticket) with **mandatory human click-to-approve** before any write/send. *Requires:* Full 6-Item Graduation Gate + DLP (Data Guardrail) check + quarterly accuracy check.
+- **High-Impact Band: Resident-Facing or Action Agent (High Risk)** -> Interacts directly with residents/customers, supports sensitive decisions (benefits, permitting, HR, finance), or executes state-changing API calls. *Requires:* Full 6-Item Gate + Legal & Privacy Impact Assessment + Manual WCAG 2.1 Level AA Accessibility Audit + Formal CISO Sign-Off + Automated Budget/Rate Circuit-Breaker + Continuous Monitoring.
 
 ---
 
@@ -20,8 +20,8 @@ Complete these six plain-language questions before investing staff time in a sha
 
 1. **Problem & Measurable Outcome:** What concrete workplace bottleneck are we solving, and what specific metric proves it helped (keeping staff hours saved separate from cash budget savings)?
    - *Answer:* `[Insert bottleneck, baseline metric, and target metric]`
-2. **Governance Lane & Autonomy Tier:** Is this Lane 2 (Embedded Vendor Toggle) or Lane 3 (Enterprise IT / Connected Agent), and is it Tier 1, Tier 2, or Tier 3?
-   - *Answer:* `[Lane __ / Tier __]`
+2. **Governance Lane & Autonomy Band:** Is this Lane 2 Embedded Vendor (AI toggle in software you already own) or Lane 3 Connected & Shared (connected agent, shared bot, or resident-facing tool), and is it Read-Only, Draft-and-Approve, or High-Impact?
+   - *Answer:* `[Lane __ / Autonomy band]`
 3. **Highest Data Tier & Isolation:** What is the highest data classification (Green, Yellow, or Red) involved, and which single audited folder, library, or API view isolates it?
    - *Answer:* `[Data Tier + exact bounded source]`
 4. **Failure Impact & Reversibility:** If the AI gives a wrong answer or gets tricked by hidden text (indirect prompt injection), what is the worst realistic harm, who catches it before impact, and can the action be reversed?
@@ -50,7 +50,7 @@ Every shared tool must pass all six checks before moving from pilot to productio
 - **Business Owner:** `[Name / Date]`
 - **IT Support Owner:** `[Name / Date]`
 - **IT Security Reviewer:** `[Name / Date]`
-- **Legal / Accessibility Reviewer (Required for Tier 3):** `[Name / Date]`
+- **Legal / Accessibility Reviewer (Required for High-Impact Band):** `[Name / Date]`
 
 ---
 
@@ -61,7 +61,7 @@ Every shared tool must pass all six checks before moving from pilot to productio
 ### System Identity
 - **Tool / Agent Name:** `[Insert Name]` | **AI Registry ID:** `[ID]`
 - **Production URL / Environment:** `[URL / Prod Environment]`
-- **Autonomy Tier:** `[Tier 1 / 2 / 3]` | **Go-Live Date:** `[YYYY-MM-DD]`
+- **Autonomy Band:** `[Read-Only / Draft-and-Approve / High-Impact]` | **Go-Live Date:** `[YYYY-MM-DD]`
 - **Named Business Owner:** `[Name, Phone, Email]` | **Backup:** `[Name, Phone]`
 - **Named IT Switch-Puller:** `[Name, Phone, Email]` | **Backup IT On-Call:** `[Name, Phone]`
 

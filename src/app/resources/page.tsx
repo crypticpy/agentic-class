@@ -4,9 +4,9 @@ import { loadPortalData } from "@/lib/portalData";
 import { LearningHubClient } from "@/components/LearningHubClient";
 
 export const metadata: Metadata = {
-  title: "Learning Hub | Getting Started with AI at Work",
+  title: "Courses & Career Plans | Getting Started with AI at Work",
   description:
-    "Role-based starter playlists, verified AI certifications, municipal and public-sector playbooks, team-leadership research, books, and our 64-resource walkthrough directory.",
+    "Role-based starter playlists and career plans, AI certifications, municipal and public-sector playbooks, team-leadership research, books, and a directory of walkthrough videos and written guides.",
 };
 
 export default function ResourcesPage() {

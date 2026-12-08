@@ -294,7 +294,7 @@ export function buildReadinessBriefText(
     "",
     "PROGRESS SUMMARY",
     `- Core Course (3 Parts): ${summary.totalDone} of ${summary.totalLessons} screens completed`,
-    `- Practical Workshops (Work Recipes): ${completedRecipes.length} of ${recipesTotal} completed (${inProgressRecipes.length} in progress)`,
+    `- Work Recipes: ${completedRecipes.length} of ${recipesTotal} completed (${inProgressRecipes.length} in progress)`,
   ];
 
   if (completedRecipes.length > 0) {

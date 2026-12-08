@@ -45,22 +45,83 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
 
   const totalLessons = COURSE_LESSON_TOTAL;
 
+  const unknownSkillParam = Boolean(
+    skillParam && !data.skills.some((skill) => skill.slug === skillParam)
+  );
+
   useEffect(() => {
-    setFocusedSkillSlug(skillParam);
-    if (skillParam) {
-      setTimeout(() => {
-        document
-          .getElementById(`skill-${skillParam}`)
-          ?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 120);
+    if (!skillParam || unknownSkillParam) {
+      setFocusedSkillSlug(null);
+      return;
     }
-  }, [skillParam]);
+    setFocusedSkillSlug(skillParam);
+    setTimeout(() => {
+      document
+        .getElementById(`skill-${skillParam}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 120);
+  }, [skillParam, unknownSkillParam]);
+
+  const practicePack = (
+    <div className="mt-2.5">
+      <button
+        type="button"
+        onClick={() => setShowPracticePack((prev) => !prev)}
+        aria-expanded={showPracticePack}
+        className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-left text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+      >
+        <FolderDown className="h-3.5 w-3.5 shrink-0 text-[var(--accent-teal)]" />
+        <span>
+          Need safe sample files to test these prompts? (
+          {samplePracticeFiles.length} made-up practice files)
+        </span>
+        {showPracticePack ? (
+          <ChevronUp className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
+        ) : (
+          <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
+        )}
+      </button>
+
+      {showPracticePack && (
+        <div className="mt-3 space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+          <PracticeFileLinks files={samplePracticeFiles} />
+          {answerKeyFiles.length > 0 && (
+            <div className="border-t border-[var(--border-subtle)] pt-2.5">
+              <button
+                type="button"
+                onClick={() => setShowAnswerKeys((prev) => !prev)}
+                aria-expanded={showAnswerKeys}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
+              >
+                <span>
+                  {showAnswerKeys
+                    ? "Hide Answer Keys"
+                    : `Show Answer Keys (${answerKeyFiles.length}, try the exercise first!)`}
+                </span>
+                {showAnswerKeys ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                )}
+              </button>
+              {showAnswerKeys && (
+                <PracticeFileLinks
+                  className="mt-2"
+                  files={answerKeyFiles}
+                  label="Verified Answer Keys (check your own audit first):"
+                />
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <SiteFrame
       breadcrumbs={[
         { label: "Home", href: "/" },
-        { label: "Practical Toolkit", href: "/projects" },
         { label: "Reusable Checklists" },
       ]}
       progressState={state}
@@ -73,7 +134,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
           <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
               <nav
-                aria-label="Practical Toolkit sections"
+                aria-label="Toolkit sections"
                 className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold"
               >
                 <Link
@@ -92,95 +153,22 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
                   <span>Reusable Checklists ({data.skills.length})</span>
                 </Link>
               </nav>
-              <span className="text-xs text-[var(--ink-muted)]">
+              <span className="hidden text-xs text-[var(--ink-muted)] sm:inline">
                 Copy-paste checklists paired with Work Recipes
               </span>
             </div>
           </div>
 
-          {/* Beginner-Friendly Onboarding Callout */}
-          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-sage-tint)]/55">
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs sm:px-6">
-              <div className="flex items-start gap-2.5 text-[var(--ink-primary)]">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--safety-green-ink)]" />
-                <p className="leading-relaxed">
-                  <strong className="font-semibold">New here?</strong> Just click{" "}
-                  <strong className="font-semibold text-[var(--accent-terracotta-dark)]">
-                    Copy as Prompt
-                  </strong>
-                  , paste into any AI chat, and press Send. All downloads are
-                  Green data (safe, made-up instructions with zero private
-                  info).
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => openTranslator("Skill")}
-                className="shrink-0 rounded-full border border-[var(--accent-teal)]/40 bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--accent-teal-dark)] hover:bg-[var(--bg-sage-tint)]"
+          {unknownSkillParam && (
+            <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+              <p
+                role="status"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-amber-tint)] px-4 py-2.5 text-sm text-[var(--ink-primary)]"
               >
-                What is a Skill?
-              </button>
+                That link has moved. Showing all checklists instead.
+              </p>
             </div>
-          </div>
-
-          {/* Collapsible Practice Pack Strip right above skills */}
-          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <div className="mx-auto max-w-6xl px-4 py-3.5 sm:px-6">
-              <button
-                type="button"
-                onClick={() => setShowPracticePack((prev) => !prev)}
-                aria-expanded={showPracticePack}
-                className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-left text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <FolderDown className="h-4 w-4 text-[var(--accent-teal)]" />
-                  <span>
-                    Need safe sample files to test these prompts? (
-                    {samplePracticeFiles.length} free Green-data downloads)
-                  </span>
-                </span>
-                {showPracticePack ? (
-                  <ChevronUp className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
-                ) : (
-                  <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
-                )}
-              </button>
-
-              {showPracticePack && (
-                <div className="mt-3 space-y-3">
-                  <PracticeFileLinks files={samplePracticeFiles} />
-                  {answerKeyFiles.length > 0 && (
-                    <div className="border-t border-[var(--border-subtle)] pt-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setShowAnswerKeys((prev) => !prev)}
-                        aria-expanded={showAnswerKeys}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-teal-dark)] hover:underline"
-                      >
-                        <span>
-                          {showAnswerKeys
-                            ? "Hide Answer Keys"
-                            : `Show Answer Keys (${answerKeyFiles.length}, try the exercise first!)`}
-                        </span>
-                        {showAnswerKeys ? (
-                          <ChevronUp className="h-3.5 w-3.5" />
-                        ) : (
-                          <ChevronDown className="h-3.5 w-3.5" />
-                        )}
-                      </button>
-                      {showAnswerKeys && (
-                        <PracticeFileLinks
-                          className="mt-2"
-                          files={answerKeyFiles}
-                          label="Verified Answer Keys (check your own audit first):"
-                        />
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
+          )}
 
           <SkillsInventory
             skills={data.skills}
@@ -190,6 +178,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
             platform={state.platform}
             focusedSkillSlug={focusedSkillSlug}
             onOpenTranslator={openTranslator}
+            practicePack={practicePack}
           />
 
           {/* Curated Third-Party Open-Source SKILL.md Directory (Progressive Disclosure) */}
@@ -232,7 +221,7 @@ export function SkillsPageClient({ data }: SkillsPageClientProps) {
                       </strong>{" "}
                       1) Open and read every line first (it&apos;s plain text).
                       2) Skip any file telling AI to send data to an unfamiliar
-                      URL or run unknown terminal commands. 3) Test with Green
+                      URL or run unknown terminal commands. 3) Test with made-up
                       sample data before using it on work files.
                     </span>
                   </div>

@@ -5,7 +5,7 @@ Use this to check your own totals after you clean monthly-program-metrics.csv.
 Try the exercise first, then compare.
 
 THE 5 PLANTED PROBLEMS
-1. Mixed month formats: July–August are written like "Jul 2026", September–October like "2026-09", and November–December like "11/2026". Sorting or grouping by month goes wrong until they match.
+1. Mixed month formats: July to August are written like "Jul 2026", September to October like "2026-09", and November to December like "11/2026". Sorting or grouping by month goes wrong until they match.
 2. Duplicate row: Swim Lessons, Sep 2026 appears twice (spreadsheet rows 16 and 17). Counting both adds 70 registrations, 280 visits and $4,200 that never happened.
 3. Blank cell: Revenue is empty for Adult Pickleball, Oct 2026 (row 24). The correct figure is $1,725 (69 registrations × $25).
 4. Number stored as text: Attendance for Summer Day Camp, Aug 2026 (row 11) is typed as "2,072" with a comma, so Excel may skip it in a SUM.

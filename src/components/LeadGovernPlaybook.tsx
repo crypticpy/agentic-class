@@ -86,6 +86,9 @@ const COHORT_KIT_TEMPLATES: ShelfTemplateItem[] = [
   },
 ];
 
+/** One name for the all-templates bundle everywhere on this page. */
+const ALL_TEMPLATES_ZIP_LABEL = "Download all templates (.zip)";
+
 interface LeadGovernPlaybookProps {
   activeModuleId: string | null;
   templatesFocused: boolean;
@@ -438,7 +441,7 @@ export function LeadGovernPlaybook({
 
             <div className="mt-4 space-y-2.5 print:hidden">
               <div className="flex flex-wrap items-center gap-2">
-                {pairedTemplateContent && (
+                {pairedTemplateContent ? (
                   <button
                     type="button"
                     onClick={() =>
@@ -460,84 +463,99 @@ export function LeadGovernPlaybook({
                         : "Copy for Word / Docs"}
                     </span>
                   </button>
-                )}
-                {pairedTemplateContent && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleCopy(
-                        `tpl:${activeTemplate.slug}`,
-                        pairedTemplateContent
-                      )
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                ) : (
+                  <a
+                    href={assetUrl(activeTemplate.downloadMdUrl)}
+                    download={`${activeTemplate.slug}.md`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
                   >
-                    {copiedKey === `tpl:${activeTemplate.slug}` ? (
-                      <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                    )}
-                    <span>
-                      {copiedKey === `tpl:${activeTemplate.slug}`
-                        ? "Copied"
-                        : "Copy .md"}
-                    </span>
-                  </button>
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Download .md</span>
+                  </a>
                 )}
-                <a
-                  href={assetUrl(activeTemplate.downloadMdUrl)}
-                  download={`${activeTemplate.slug}.md`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                >
-                  <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                  <span>Download .md</span>
-                </a>
-                <a
-                  href={assetUrl("/templates/leader-templates-bundle.zip")}
-                  download="leader-templates-bundle.zip"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                >
-                  <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
-                  <span>Download All Templates + Printable HTML (.zip)</span>
-                </a>
               </div>
 
-              {pairedSkill && (
-                <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-2.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                    Customize with AI:
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleCopy(
-                        `skill:${pairedSkill.slug}`,
-                        pairedSkill.copyPromptText
-                      )
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
-                  >
-                    {copiedKey === `skill:${pairedSkill.slug}` ? (
-                      <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
-                    ) : (
-                      <Sparkles className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
-                    )}
-                    <span>
-                      {copiedKey === `skill:${pairedSkill.slug}`
-                        ? "AI drafting prompt copied"
-                        : "Copy AI drafting prompt"}
-                    </span>
-                  </button>
+              <details className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
+                <summary className="cursor-pointer text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]">
+                  More formats
+                </summary>
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                  {pairedTemplateContent && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopy(
+                          `tpl:${activeTemplate.slug}`,
+                          pairedTemplateContent
+                        )
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                    >
+                      {copiedKey === `tpl:${activeTemplate.slug}` ? (
+                        <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                      )}
+                      <span>
+                        {copiedKey === `tpl:${activeTemplate.slug}`
+                          ? "Copied"
+                          : "Copy .md"}
+                      </span>
+                    </button>
+                  )}
+                  {pairedTemplateContent && (
+                    <a
+                      href={assetUrl(activeTemplate.downloadMdUrl)}
+                      download={`${activeTemplate.slug}.md`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                    >
+                      <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                      <span>Download .md</span>
+                    </a>
+                  )}
+                  {pairedSkill && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopy(
+                          `skill:${pairedSkill.slug}`,
+                          pairedSkill.copyPromptText
+                        )
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+                    >
+                      {copiedKey === `skill:${pairedSkill.slug}` ? (
+                        <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
+                      ) : (
+                        <Sparkles className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+                      )}
+                      <span>
+                        {copiedKey === `skill:${pairedSkill.slug}`
+                          ? "AI drafting prompt copied"
+                          : "Copy AI drafting prompt"}
+                      </span>
+                    </button>
+                  )}
+                  {pairedSkill && (
+                    <a
+                      href={assetUrl(`/skills/${pairedSkill.slug}/${pairedSkill.slug}.zip`)}
+                      download={`${pairedSkill.slug}.zip`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                    >
+                      <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
+                      <span>Claude Skill (.zip)</span>
+                    </a>
+                  )}
                   <a
-                    href={assetUrl(`/skills/${pairedSkill.slug}/${pairedSkill.slug}.zip`)}
-                    download={`${pairedSkill.slug}.zip`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                    href={assetUrl("/templates/leader-templates-bundle.zip")}
+                    download="leader-templates-bundle.zip"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                   >
                     <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
-                    <span>Claude Skill (.zip)</span>
+                    <span>{ALL_TEMPLATES_ZIP_LABEL}</span>
                   </a>
                 </div>
-              )}
+              </details>
             </div>
 
             {pairedTemplateContent && (
@@ -657,13 +675,16 @@ export function LeadGovernPlaybook({
           <button
             type="button"
             onClick={() => onSelectModule(prevModule ? prevModule.id : null)}
+            aria-label={
+              prevModule
+                ? `Back: Module ${prevModule.order}, ${prevModule.title}`
+                : undefined
+            }
             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
             <span>
-              {prevModule
-                ? `Back: ${prevModule.order}. ${prevModule.title}`
-                : "All Lead & Govern modules"}
+              {prevModule ? `Back: Module ${prevModule.order}` : "All modules"}
             </span>
           </button>
 
@@ -687,20 +708,19 @@ export function LeadGovernPlaybook({
             <button
               type="button"
               onClick={() => onSelectModule(nextModule.id)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
+              aria-label={`Next: Module ${nextModule.order}, ${nextModule.title}`}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-terracotta-dark)]"
             >
-              <span>
-                Next: {nextModule.order}. {nextModule.title}
-              </span>
+              <span>Next: Module {nextModule.order}</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
             </button>
           ) : (
             <button
               type="button"
               onClick={onFocusTemplates}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-terracotta-dark)]"
             >
-              <span>Browse all {LEAD_GOVERN_TEMPLATE_TOTAL} Leader Templates</span>
+              <span>Next: Leader Templates</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
             </button>
           )}
@@ -754,7 +774,7 @@ export function LeadGovernPlaybook({
         </div>
         <EditorialFigure
           src="/images/guide-leading-governance.webp"
-          alt="Four pillars for leading and governing AI at work: Value Check, Data Tiers, Safe Sandbox, and Human Sign-Off."
+          alt="3 Pillars of Safe AI Leadership: People & Safe Wins, Quality & Budgets, and Lanes & IT Gates."
           className="md:col-span-5"
         />
       </div>
@@ -836,210 +856,6 @@ export function LeadGovernPlaybook({
         </div>
       </div>
 
-      {/* Run a 30-Day Team Cohort Launch Kit */}
-      <section
-        id="cohort-launch-kit"
-        aria-label="Run a 30-Day Team Cohort Launch Kit"
-        className={`mt-5 scroll-mt-24 rounded-2xl border p-5 ${
-          focusedSection === "cohort"
-            ? "border-[var(--accent-teal)] bg-[var(--bg-warm-tint)]/80 ring-2 ring-[var(--accent-teal)]/20"
-            : "border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60"
-        }`}
-      >
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-              <Users className="h-5 w-5 text-[var(--accent-terracotta)]" />
-              <span>Run a 30-Day Team Cohort (Launch Kit)</span>
-            </p>
-            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Live weekly manager habits beat solo reading every time. Copy any
-              guide below straight into Word or Google Docs, check what&apos;s
-              inside, or download the complete offline bundle (which includes
-              printable HTML versions of every worksheet).
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={assetUrl("/templates/leader-templates-bundle.zip")}
-              download="leader-templates-bundle.zip"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[var(--accent-teal-dark)]"
-            >
-              <Package className="h-3.5 w-3.5" />
-              <span>Download All Templates + Cohort Kit (.zip)</span>
-            </a>
-            <a
-              href="#leader-templates"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-            >
-              <span>Jump to all {LEAD_GOVERN_TEMPLATE_TOTAL} Leader Templates ↓</span>
-            </a>
-          </div>
-        </div>
-
-        <ul className="mt-4 grid gap-3 md:grid-cols-3">
-          {COHORT_KIT_TEMPLATES.map((doc) => {
-            const rawMd = templates[doc.slug] ?? "";
-            return (
-              <li
-                key={doc.slug}
-                className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
-              >
-                <div>
-                  <h3 className="font-editorial text-base font-semibold leading-snug text-[var(--ink-primary)]">
-                    {doc.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                    {doc.summary}
-                  </p>
-                </div>
-
-                <div className="mt-3 border-t border-[var(--border-subtle)] pt-3">
-                  <div className="flex flex-wrap gap-1.5">
-                    {rawMd && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleCopyForDocs(`cohort-docs:${doc.slug}`, rawMd)
-                        }
-                        className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
-                      >
-                        {copiedKey === `cohort-docs:${doc.slug}` ? (
-                          <Check className="h-3 w-3" />
-                        ) : (
-                          <FileText className="h-3 w-3" />
-                        )}
-                        <span>
-                          {copiedKey === `cohort-docs:${doc.slug}`
-                            ? "Copied for Docs"
-                            : "Copy for Word / Docs"}
-                        </span>
-                      </button>
-                    )}
-                    {rawMd && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleCopy(`cohort-md:${doc.slug}`, rawMd)
-                        }
-                        className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                      >
-                        {copiedKey === `cohort-md:${doc.slug}` ? (
-                          <Check className="h-3 w-3 text-[var(--safety-green-ink)]" />
-                        ) : (
-                          <Copy className="h-3 w-3 text-[var(--accent-teal)]" />
-                        )}
-                        <span>
-                          {copiedKey === `cohort-md:${doc.slug}`
-                            ? "Copied"
-                            : "Copy .md"}
-                        </span>
-                      </button>
-                    )}
-                    <a
-                      href={assetUrl(doc.downloadMdUrl)}
-                      download={`${doc.slug}.md`}
-                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                    >
-                      <Download className="h-3 w-3 text-[var(--accent-teal)]" />
-                      <span>Download .md</span>
-                    </a>
-                  </div>
-
-                  {rawMd && (
-                    <TemplateOutlinePreview
-                      rawMd={rawMd}
-                      compact
-                      className="mt-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5"
-                    />
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="mt-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 py-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <a
-                href={assetUrl("/templates/pilot-value-tracker.csv")}
-                download="pilot-value-tracker.csv"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-              >
-                <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                <span>Before/After Value Tracker (.csv)</span>
-              </a>
-              <a
-                href={assetUrl(
-                  "/templates/scorm-launch-kit/scorm-launch-wrapper.zip"
-                )}
-                download="scorm-launch-wrapper.zip"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-              >
-                <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
-                <span>LMS SCORM 1.2 Launcher (.zip)</span>
-              </a>
-            </div>
-            <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-              Ready for Workday, Cornerstone, Moodle, or Canvas with zero login
-              or database setup.
-            </p>
-          </div>
-
-          <details className="mt-2.5 border-t border-[var(--border-subtle)] pt-2.5">
-            <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
-              How to upload the LMS SCORM 1.2 launcher (3 steps)
-            </summary>
-            <ol className="mt-2 space-y-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-              <li>
-                <strong className="text-[var(--ink-primary)]">
-                  1. Upload the ZIP as SCORM 1.2:
-                </strong>{" "}
-                Upload{" "}
-                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
-                  scorm-launch-wrapper.zip
-                </code>{" "}
-                directly to Workday Learning, Cornerstone, Moodle, or Canvas. It
-                opens this live portal out of the box and records{" "}
-                <strong className="text-[var(--ink-primary)]">Completed</strong>{" "}
-                when learners confirm completion.
-              </li>
-              <li>
-                <strong className="text-[var(--ink-primary)]">
-                  2. Optional custom fork URL:
-                </strong>{" "}
-                If your agency hosts its own copy, pass{" "}
-                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
-                  ?portal=https://your-site.gov/learn
-                </code>{" "}
-                in your LMS launch parameters, or edit the single{" "}
-                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
-                  DEFAULT_PORTAL_URL
-                </code>{" "}
-                line in{" "}
-                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
-                  index.html
-                </code>{" "}
-                inside the ZIP.
-              </li>
-              <li>
-                <strong className="text-[var(--ink-primary)]">
-                  3. Set to open in a new window &amp; test once:
-                </strong>{" "}
-                Choose{" "}
-                <strong className="text-[var(--ink-primary)]">
-                  Open in New Window
-                </strong>{" "}
-                in your LMS settings and run one quick check with a regular
-                learner account to verify status updates from In Progress to
-                Completed.
-              </li>
-            </ol>
-          </details>
-        </div>
-      </section>
-
       {/* 3 Pillars & 10 Modules */}
       {LEAD_GOVERN_PILLARS.map((pillar) => {
         const mods = modulesInPillar(pillar.id);
@@ -1119,6 +935,239 @@ export function LeadGovernPlaybook({
           </section>
         );
       })}
+
+      {/* Run a 30-Day Team Cohort Launch Kit */}
+      <section
+        id="cohort-launch-kit"
+        aria-label="Run a 30-Day Team Cohort Launch Kit"
+        className={`mt-10 scroll-mt-24 rounded-2xl border p-5 ${
+          focusedSection === "cohort"
+            ? "border-[var(--accent-teal)] bg-[var(--bg-warm-tint)]/80 ring-2 ring-[var(--accent-teal)]/20"
+            : "border-[var(--border-strong)] bg-[var(--bg-warm-tint)]/60"
+        }`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 font-editorial text-lg font-semibold text-[var(--ink-primary)]">
+              <Users className="h-5 w-5 text-[var(--accent-terracotta)]" />
+              <span>Run a 30-Day Team Cohort (Launch Kit)</span>
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Short weekly check-ins with a manager help most teams keep a new
+              habit going. Copy any guide below straight into Word or Google
+              Docs, check what&apos;s inside, or download the complete offline
+              bundle (which includes printable HTML versions of every
+              worksheet).
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={assetUrl("/templates/leader-templates-bundle.zip")}
+              download="leader-templates-bundle.zip"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[var(--accent-teal-dark)]"
+            >
+              <Package className="h-3.5 w-3.5" />
+              <span>{ALL_TEMPLATES_ZIP_LABEL}</span>
+            </a>
+            <a
+              href="#leader-templates"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+            >
+              <span>Jump to all {LEAD_GOVERN_TEMPLATE_TOTAL} Leader Templates ↓</span>
+            </a>
+          </div>
+        </div>
+
+        <ul className="mt-4 grid gap-3 md:grid-cols-3">
+          {COHORT_KIT_TEMPLATES.map((doc) => {
+            const rawMd = templates[doc.slug] ?? "";
+            return (
+              <li
+                key={doc.slug}
+                className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+              >
+                <div>
+                  <h3 className="font-editorial text-base font-semibold leading-snug text-[var(--ink-primary)]">
+                    {doc.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    {doc.summary}
+                  </p>
+                </div>
+
+                <div className="mt-3 border-t border-[var(--border-subtle)] pt-3">
+                  <div className="flex flex-wrap items-start gap-1.5">
+                    {rawMd ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCopyForDocs(`cohort-docs:${doc.slug}`, rawMd)
+                        }
+                        className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                      >
+                        {copiedKey === `cohort-docs:${doc.slug}` ? (
+                          <Check className="h-3 w-3" />
+                        ) : (
+                          <FileText className="h-3 w-3" />
+                        )}
+                        <span>
+                          {copiedKey === `cohort-docs:${doc.slug}`
+                            ? "Copied for Docs"
+                            : "Copy for Word / Docs"}
+                        </span>
+                      </button>
+                    ) : (
+                      <a
+                        href={assetUrl(doc.downloadMdUrl)}
+                        download={`${doc.slug}.md`}
+                        className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                      >
+                        <Download className="h-3 w-3" />
+                        <span>Download .md</span>
+                      </a>
+                    )}
+                    {rawMd && (
+                      <details className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2">
+                        <summary className="cursor-pointer text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]">
+                          More formats
+                        </summary>
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleCopy(`cohort-md:${doc.slug}`, rawMd)
+                            }
+                            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                          >
+                            {copiedKey === `cohort-md:${doc.slug}` ? (
+                              <Check className="h-3 w-3 text-[var(--safety-green-ink)]" />
+                            ) : (
+                              <Copy className="h-3 w-3 text-[var(--accent-teal)]" />
+                            )}
+                            <span>
+                              {copiedKey === `cohort-md:${doc.slug}`
+                                ? "Copied"
+                                : "Copy .md"}
+                            </span>
+                          </button>
+                          <a
+                            href={assetUrl(doc.downloadMdUrl)}
+                            download={`${doc.slug}.md`}
+                            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                          >
+                            <Download className="h-3 w-3 text-[var(--accent-teal)]" />
+                            <span>Download .md</span>
+                          </a>
+                        </div>
+                      </details>
+                    )}
+                  </div>
+
+                  {rawMd && (
+                    <TemplateOutlinePreview
+                      rawMd={rawMd}
+                      compact
+                      className="mt-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5"
+                    />
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <a
+                href={assetUrl("/templates/pilot-value-tracker.csv")}
+                download="pilot-value-tracker.csv"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+              >
+                <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                <span>Before/After Value Tracker (.csv)</span>
+              </a>
+              <a
+                href={assetUrl(
+                  "/templates/scorm-launch-kit/scorm-launch-wrapper.zip"
+                )}
+                download="scorm-launch-wrapper.zip"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+              >
+                <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
+                <span>LMS SCORM 1.2 Launcher (.zip)</span>
+              </a>
+            </div>
+            <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+              Your LMS administrator uploads this file once (Workday,
+              Cornerstone, Moodle, or Canvas). Completion is self-reported:
+              learners click Confirm Completion when they finish.
+            </p>
+          </div>
+
+          <details className="mt-2.5 border-t border-[var(--border-subtle)] pt-2.5">
+            <summary className="cursor-pointer text-xs font-semibold text-[var(--accent-teal-dark)]">
+              How your LMS administrator uploads the SCORM 1.2 launcher (3
+              steps)
+            </summary>
+            <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              Forward these steps to your LMS administrator. The LMS records{" "}
+              <strong className="text-[var(--ink-primary)]">Completed</strong>{" "}
+              only when a learner clicks{" "}
+              <strong className="text-[var(--ink-primary)]">
+                Confirm Completion &amp; Record in LMS
+              </strong>
+              . It cannot see which lessons someone finished, so treat it as an
+              honor-system record, not a test score.
+            </p>
+            <ol className="mt-2 space-y-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <li>
+                <strong className="text-[var(--ink-primary)]">
+                  1. Upload the ZIP as SCORM 1.2:
+                </strong>{" "}
+                Upload{" "}
+                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
+                  scorm-launch-wrapper.zip
+                </code>{" "}
+                directly to Workday Learning, Cornerstone, Moodle, or Canvas. It
+                opens this live portal out of the box and records{" "}
+                <strong className="text-[var(--ink-primary)]">Completed</strong>{" "}
+                when learners confirm completion.
+              </li>
+              <li>
+                <strong className="text-[var(--ink-primary)]">
+                  2. Optional custom fork URL:
+                </strong>{" "}
+                If your agency hosts its own copy, pass{" "}
+                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
+                  ?portal=https://your-site.gov/learn
+                </code>{" "}
+                in your LMS launch parameters, or edit the single{" "}
+                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
+                  DEFAULT_PORTAL_URL
+                </code>{" "}
+                line in{" "}
+                <code className="rounded bg-[var(--bg-canvas)] px-1 py-0.5 text-[11px]">
+                  index.html
+                </code>{" "}
+                inside the ZIP.
+              </li>
+              <li>
+                <strong className="text-[var(--ink-primary)]">
+                  3. Set to open in a new window &amp; test once:
+                </strong>{" "}
+                Choose{" "}
+                <strong className="text-[var(--ink-primary)]">
+                  Open in New Window
+                </strong>{" "}
+                in your LMS settings and run one quick check with a regular
+                learner account to verify status updates from In Progress to
+                Completed.
+              </li>
+            </ol>
+          </details>
+        </div>
+      </section>
 
       {/* Leader Templates & Checklists Shelf */}
       <section
@@ -1231,7 +1280,7 @@ export function LeadGovernPlaybook({
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[var(--accent-teal-dark)]"
           >
             <Package className="h-3.5 w-3.5" />
-            <span>Download All Templates + Cohort Kit (.zip)</span>
+            <span>{ALL_TEMPLATES_ZIP_LABEL}</span>
           </a>
         </div>
 
@@ -1430,7 +1479,7 @@ function TemplateCard({
 
       <div className="mt-4 space-y-2.5 border-t border-[var(--border-subtle)] pt-3.5">
         <div className="flex flex-wrap gap-2">
-          {rawMd && (
+          {rawMd ? (
             <button
               type="button"
               onClick={() => onCopyForDocs(`shelf-docs:${tpl.slug}`, rawMd)}
@@ -1447,65 +1496,84 @@ function TemplateCard({
                   : "Copy for Word / Docs"}
               </span>
             </button>
-          )}
-          {rawMd && (
-            <button
-              type="button"
-              onClick={() => onCopy(`shelf-tpl:${tpl.slug}`, rawMd)}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+          ) : (
+            <a
+              href={assetUrl(tpl.downloadMdUrl)}
+              download={`${tpl.slug}.md`}
+              className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-teal)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
             >
-              {copiedKey === `shelf-tpl:${tpl.slug}` ? (
-                <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
-              ) : (
-                <Copy className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-              )}
-              <span>
-                {copiedKey === `shelf-tpl:${tpl.slug}` ? "Copied" : "Copy .md"}
-              </span>
-            </button>
+              <Download className="h-3.5 w-3.5" />
+              <span>Download .md</span>
+            </a>
           )}
-          <a
-            href={assetUrl(tpl.downloadMdUrl)}
-            download={`${tpl.slug}.md`}
-            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-          >
-            <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>Download .md</span>
-          </a>
         </div>
 
-        {skill && (
-          <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)]/70 pt-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-              AI skill:
-            </span>
-            <button
-              type="button"
-              onClick={() =>
-                onCopy(`shelf-skill:${skill.slug}`, skill.copyPromptText)
-              }
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
-            >
-              {copiedKey === `shelf-skill:${skill.slug}` ? (
-                <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
-              ) : (
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+        {(rawMd || skill) && (
+          <details className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
+            <summary className="cursor-pointer text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]">
+              More formats
+            </summary>
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              {rawMd && (
+                <button
+                  type="button"
+                  onClick={() => onCopy(`shelf-tpl:${tpl.slug}`, rawMd)}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  {copiedKey === `shelf-tpl:${tpl.slug}` ? (
+                    <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                  )}
+                  <span>
+                    {copiedKey === `shelf-tpl:${tpl.slug}`
+                      ? "Copied"
+                      : "Copy .md"}
+                  </span>
+                </button>
               )}
-              <span>
-                {copiedKey === `shelf-skill:${skill.slug}`
-                  ? "Prompt copied"
-                  : "AI prompt"}
-              </span>
-            </button>
-            <a
-              href={assetUrl(`/skills/${skill.slug}/${skill.slug}.zip`)}
-              download={`${skill.slug}.zip`}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-            >
-              <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
-              <span>Claude Skill (.zip)</span>
-            </a>
-          </div>
+              {rawMd && (
+                <a
+                  href={assetUrl(tpl.downloadMdUrl)}
+                  download={`${tpl.slug}.md`}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <Download className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
+                  <span>Download .md</span>
+                </a>
+              )}
+              {skill && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onCopy(`shelf-skill:${skill.slug}`, skill.copyPromptText)
+                  }
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-terracotta)]"
+                >
+                  {copiedKey === `shelf-skill:${skill.slug}` ? (
+                    <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
+                  ) : (
+                    <Sparkles className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+                  )}
+                  <span>
+                    {copiedKey === `shelf-skill:${skill.slug}`
+                      ? "Prompt copied"
+                      : "Copy AI drafting prompt"}
+                  </span>
+                </button>
+              )}
+              {skill && (
+                <a
+                  href={assetUrl(`/skills/${skill.slug}/${skill.slug}.zip`)}
+                  download={`${skill.slug}.zip`}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
+                >
+                  <Package className="h-3.5 w-3.5 text-[var(--accent-teal-dark)]" />
+                  <span>Claude Skill (.zip)</span>
+                </a>
+              )}
+            </div>
+          </details>
         )}
 
         {rawMd && (
@@ -1572,13 +1640,13 @@ function TemplateOutlinePreview({
       </ul>
       <p className="mt-2 text-[11px] leading-snug text-[var(--ink-muted)]">
         Use Copy for Word / Docs above to paste formatted tables and checklists,
-        or download{" "}
+        or use{" "}
         <a
           href={assetUrl("/templates/leader-templates-bundle.zip")}
           download="leader-templates-bundle.zip"
           className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
         >
-          All Templates + Cohort Kit (.zip)
+          {ALL_TEMPLATES_ZIP_LABEL}
         </a>{" "}
         for printable HTML.
       </p>

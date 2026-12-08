@@ -4,44 +4,44 @@
     {
       "id": "office-productivity",
       "label": "Office Productivity & Everyday AI",
-      "shortLabel": "Office & M365",
+      "shortLabel": "Office & Everyday AI",
       "description": "Practical everyday workflows across Excel, PowerPoint, Microsoft 365 Copilot, Google Workspace, Gemini Notebook, and Claude Cowork."
     },
     {
       "id": "data-analytics",
       "label": "Data Pipelines, Analytics & Engineering",
       "shortLabel": "Data & Analytics",
-      "description": "SQL, Python, DuckDB (fast local analytics database), dbt (data-transformation tool), modern data stacks, privacy-first analytics, and applied AI data workflows."
+      "description": "SQL, Python, DuckDB (a fast local analytics database), dbt (a data-transformation tool), how company data systems fit together, keeping data private, and using AI with data."
     },
     {
       "id": "app-building",
       "label": "App Building & Vibe Coding",
-      "shortLabel": "App Building",
-      "description": "Non-engineer prototyping, spec-driven internal tools, UI polish, and security-aware app building with Claude Code, Cursor, Lovable, and Replit."
+      "shortLabel": "App Building & Vibe Coding",
+      "description": "Building app prototypes without an engineering background, planning internal tools with a written spec, polishing screens, and building safely with Claude Code, Cursor, Lovable, and Replit."
     },
     {
       "id": "agentic-automation",
       "label": "Agentic Automation & Local AI",
-      "shortLabel": "Automation & Local AI",
-      "description": "Visual workflows in n8n, terminal coding agents, Model Context Protocol (Universal Plug) connectors, and private self-hosted local AI setups."
+      "shortLabel": "Agentic Workflows & Local AI",
+      "description": "Visual workflows in n8n, coding agents that run in a terminal (a text command window), Model Context Protocol (Universal Plug) connections, and private AI you run on your own machines."
     },
     {
       "id": "strategy-leadership",
       "label": "AI Strategy & Executive Leadership",
       "shortLabel": "Strategy & Leadership",
-      "description": "Organizational adoption, unit economics, workplace change management, and frontier engineering conference talks."
+      "description": "Rolling out AI across an organization, what AI really costs and returns, leading people through change, and talks from AI engineering conferences."
     },
     {
       "id": "official-academies",
       "label": "Official Platform & Vendor Academies",
       "shortLabel": "Official Academies",
-      "description": "Primary-source free academies, documentation channels, and hands-on workshops directly from major AI labs and platform makers."
+      "description": "Free courses, how-to channels, and hands-on workshops straight from the major AI labs and software makers."
     },
     {
       "id": "open-universities",
       "label": "Open University Courseware & Lectures",
-      "shortLabel": "Open Universities",
-      "description": "Full-semester free university lectures, visual math explainers, and foundational open courses that stay useful across model generations."
+      "shortLabel": "Open University Courses",
+      "description": "Free full-semester university lectures, visual math explainers, and foundation courses that stay useful as AI models change."
     }
   ],
   "channels": [
@@ -50,7 +50,8 @@
       "name": "Leila Gharani",
       "url": "https://www.youtube.com/@LeilaGharani",
       "secondaryUrl": "https://www.xelplus.com/course/copilot/",
-      "secondaryLabel": "XelPlus Copilot Course (Paid)",
+      "secondaryLabel": "XelPlus Copilot Course",
+      "secondaryCostLabel": "Paid",
       "kind": "practitioner",
       "domain": "office-productivity",
       "tiers": [
@@ -61,8 +62,8 @@
       "scale": "3.10M subs · 659 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "caveat": "Some foundational Excel playlists date back to 2018; pair those basics with her newer M365 Copilot uploads.",
-      "summary": "10-time Microsoft MVP with 15 years of corporate experience teaching deep Excel mechanics, Power Query, slide design, and candid Microsoft 365 Copilot workflows. Includes practical coverage of Microsoft's September 2026 retirement of the standalone Excel COPILOT function.",
+      "caveat": "Some of her Excel basics playlists date back to 2018. Pair them with her newer Microsoft 365 Copilot videos.",
+      "summary": "10-time Microsoft MVP with 15 years of corporate experience, teaching Excel in depth, Power Query (for cleaning and combining data), slide design, and honest Copilot workflows. Covers Microsoft's September 2026 retirement of the standalone Excel COPILOT function.",
       "standoutVideos": [
         {
           "title": "Excel's Most Insane AI Function (Now Retired by Microsoft)",
@@ -94,7 +95,7 @@
       "scale": "1.96M subs · 320 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Former Google educator offering clear, structured frameworks for Google Workspace, Notion paired with ChatGPT or Claude, Gemini 3.0, and personal AI workflows. Also publishes a free Claude Cowork Toolkit for everyday office routines.",
+      "summary": "Ex-Googler with clear, step-by-step systems for Google Workspace, Gemini, Notion paired with ChatGPT or Claude, and personal AI habits. He also offers a free Claude Cowork Toolkit for everyday office routines.",
       "standoutVideos": [
         {
           "title": "6 AI Trends That Actually Matter for Your Work in 2026",
@@ -125,15 +126,15 @@
       "scale": "4.52M subs · 1.3K videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Fast, zero-fluff step-by-step walkthroughs across Excel, PowerPoint, Microsoft 365 Copilot dashboards, Obsidian, Google Flow, and AI spreadsheets. Ideal for busy staff who want concise click-by-click guidance.",
+      "summary": "Short, step-by-step walkthroughs of Excel, PowerPoint, Copilot in Microsoft 365, Power Automate, and AI spreadsheet tools. A good fit for busy staff who want to follow along click by click.",
       "standoutVideos": [
         {
           "title": "How to Create an Excel Dashboard with Copilot",
           "url": "https://www.youtube.com/watch?v=YgcEesCDIkw"
         },
         {
-          "title": "Power Automate Tutorial for Beginners",
-          "url": "https://www.youtube.com/watch?v=dDO4Y4aDYXw"
+          "title": "Make Your Own Agents in Copilot (Complete Tutorial)",
+          "url": "https://www.youtube.com/watch?v=UTRTZMwElWg"
         }
       ],
       "tags": [
@@ -159,8 +160,13 @@
       "scale": "154K subs · 123 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Draws on more than a decade of digital marketing consulting to show practical business-outcome workflows across ChatGPT Work, Claude Cowork, Claude Skills (Reusable Checklists), Gemini Notebook, and Perplexity Comet agents.",
-      "standoutVideos": [],
+      "summary": "Draws on more than ten years of digital marketing consulting to show business workflows in ChatGPT, Claude Cowork, Claude Skills (Reusable Checklists), Gemini Notebook, and Perplexity Comet (an AI web browser).",
+      "standoutVideos": [
+        {
+          "title": "Gemini Notebook (NotebookLM) Is Becoming the Most Essential AI Tool (7 Use Cases to Try)",
+          "url": "https://www.youtube.com/watch?v=8nzt_xzsyq8"
+        }
+      ],
       "tags": [
         "claude-cowork",
         "gemini-notebook",
@@ -184,11 +190,11 @@
       "scale": "Verified M365 specialist",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Widely recommended Microsoft 365 specialist focused on practical Copilot workflows in Excel, Copilot agents, Power Automate, and Dataverse crossovers for business teams.",
+      "summary": "Microsoft 365 specialist who shows business teams how to use Copilot in Excel, build Copilot agents, and automate routine steps with Power Automate.",
       "standoutVideos": [
         {
-          "title": "How to Use Copilot in Excel: Full Tutorial 2026",
-          "url": "https://www.youtube.com/watch?v=gJnMV75Bxhk"
+          "title": "Copilot in Excel: Complete Course for Beginners",
+          "url": "https://www.youtube.com/watch?v=4z4eIaEEH9A"
         }
       ],
       "tags": [
@@ -214,8 +220,17 @@
       "scale": "500K subs · 863 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Optional Paid Community",
-      "summary": "Practical weekly walkthroughs for everyday office leverage covering ChatGPT Work, Claude Sheets and Data tools, presentations, and no-code personal productivity systems.",
-      "standoutVideos": [],
+      "summary": "Weekly hands-on walkthroughs of everyday office tasks in ChatGPT and Claude, including spreadsheets, data, and presentations, plus personal productivity setups that need no coding.",
+      "standoutVideos": [
+        {
+          "title": "Claude's New Whiteboards, Sheets & Data: What You Can Do Now",
+          "url": "https://www.youtube.com/watch?v=SDipcfxxa8s"
+        },
+        {
+          "title": "ChatGPT vs. Claude: Which Should You Use in 2026?",
+          "url": "https://www.youtube.com/watch?v=y1I5VAGF3Qs"
+        }
+      ],
       "tags": [
         "chatgpt",
         "claude",
@@ -240,7 +255,7 @@
       "scale": "685K subs · 176 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Publishes marathon free bootcamps including a 35+ hour Data Analyst Bootcamp (SQL, Excel, Power BI, Python, AI, GitHub) and a 27+ hour Data Engineer Bootcamp (DuckDB local analytics database, Cloud, Bash, AI), plus dbt (data-transformation tool) and Claude Data dashboards.",
+      "summary": "Long, free bootcamps: a 35+ hour Data Analyst Bootcamp (SQL, Excel, Power BI, Python, AI, GitHub) and a 27+ hour Data Engineer Bootcamp (cloud, Bash, AI, and DuckDB, a local analytics database), plus dbt (a data-transformation tool) and Claude dashboards.",
       "standoutVideos": [
         {
           "title": "Data Analyst Bootcamp (FREE 35+ Hour Full Course)",
@@ -270,15 +285,15 @@
       "scale": "313K subs · 134 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Datalumina founder delivering a clear developer-first path from data science to AI engineering, featuring Python for AI, building AI agents in pure Python, uv packaging, and production AI pipelines.",
+      "summary": "Datalumina founder with a clear, developer-focused path from data science to AI engineering: Python for AI, agents written in plain Python, and building and shipping a real AI app.",
       "standoutVideos": [
         {
           "title": "Data Scientist to AI Engineer Roadmap for 2026",
           "url": "https://www.youtube.com/watch?v=yAOzupIW87E"
         },
         {
-          "title": "Build ML Pipelines with Python, uv, DVC, FastAPI, Docker",
-          "url": "https://www.youtube.com/watch?v=a_PuGq8BQHM"
+          "title": "AI Engineering Full Course: Build and Deploy a Real AI App",
+          "url": "https://www.youtube.com/watch?v=XzjSx7u9mGw"
         }
       ],
       "tags": [
@@ -304,11 +319,11 @@
       "scale": "336K subs · 125 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Experienced data analyst and consultant sharing pragmatic data science lessons, GraphRAG (knowledge-graph retrieval) walkthroughs, privacy-first AI guidance, and step-by-step Claude Code project workflows.",
+      "summary": "Data analyst and consultant with practical data science lessons, step-by-step Claude Code projects, advice on keeping private data out of AI tools, and GraphRAG (AI search over linked facts) walkthroughs.",
       "standoutVideos": [
         {
-          "title": "AI Data Analyst 2026: The Automated Reporting Workflow Revolution",
-          "url": "https://www.youtube.com/watch?v=w3WbWpUA7aY"
+          "title": "Don't Give AI Your Data: How I (Actually) Use Claude Code for Data Analysis",
+          "url": "https://www.youtube.com/watch?v=IPKOx66fogE"
         }
       ],
       "tags": [
@@ -334,7 +349,7 @@
       "scale": "1.47M subs · 497 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Structured beginner learning path covering SQL, PostgreSQL, Azure Data Factory, intro statistics, and practical evaluations comparing Claude Dashboards with Power BI and Tableau.",
+      "summary": "A structured beginner path into data analysis: SQL, PostgreSQL, Azure cloud data tools, intro statistics, and side-by-side tests of Claude dashboards against Power BI and Tableau.",
       "standoutVideos": [
         {
           "title": "How to Use Azure SQL Databases (Azure Fundamentals)",
@@ -364,7 +379,7 @@
       "scale": "1.54M subs · 2,186 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "High-volume library of free full-length courses including a 10-hour Complete Agentic AI series (LangGraph, guardrails, evaluations), an 8-hour AI Security and AgentOps (agent operations and monitoring) course, MCP (Universal Plug), and Python.",
+      "summary": "Large library of free full-length courses, including a 10-hour Complete Agentic AI course (LangGraph, safety guardrails, and testing), an 8-hour course on AI security and monitoring agents, plus MCP (Universal Plug) and Python.",
       "standoutVideos": [
         {
           "title": "Complete Agentic AI Course in 10 Hours",
@@ -396,11 +411,11 @@
       "scale": "Established DE consultancy channel",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Enterprise data-stack architecture, pipeline reliability audits, and vendor-skeptical advice to help teams evaluate real needs before committing to Snowflake or costly cloud data platforms.",
+      "summary": "Plain advice on how company data systems fit together, keeping data pipelines reliable, and judging what you really need before paying for Snowflake or other costly cloud platforms.",
       "standoutVideos": [
         {
-          "title": "How to Build Data Pipelines for ML Projects (with Python Code)",
-          "url": "https://www.youtube.com/watch?v=OnIQrDiTtRM"
+          "title": "Why Data Pipelines Exist: Beyond Moving Data From Point A To B",
+          "url": "https://www.youtube.com/watch?v=eDsywVywpM8"
         }
       ],
       "tags": [
@@ -429,11 +444,11 @@
       "scale": "Widely endorsed on r/dataanalyst",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube & Guides",
-      "summary": "Clear visual breakdowns of Python, SQL, and data pipelines alongside candid comparisons of Databricks, Snowflake, and Microsoft Fabric plus data-backed job-market roadmaps.",
+      "summary": "Clear visual lessons on Python, SQL, and data pipelines, honest comparisons of Databricks, Snowflake, and Microsoft Fabric, and career roadmaps built from real job ads.",
       "standoutVideos": [
         {
-          "title": "Complete AI Engineering Roadmap",
-          "url": "https://www.youtube.com/watch?v=BOY65Sw8xL0"
+          "title": "AI Engineer Roadmap: Built From 40,000 Real Job Ads",
+          "url": "https://www.youtube.com/watch?v=qKXUPI06tZo"
         }
       ],
       "tags": [
@@ -458,15 +473,15 @@
       "scale": "48.1K subs · 478 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Clear node-by-node tutorials bridging data processing and n8n automation, including a 17-hour Beginner-to-Pro course, OCR invoice pipelines, binary file handling, and webhooks.",
+      "summary": "Step-by-step n8n (visual automation) tutorials for data work: a 17-hour beginner-to-pro course, reading invoices with OCR (text recognition), handling PDFs and images, and webhooks.",
       "standoutVideos": [
         {
           "title": "Ultimate n8n Course: Beginner to Pro in 17 Hours (2026)",
           "url": "https://www.youtube.com/watch?v=TZ43SRdTMs0"
         },
         {
-          "title": "Automate File Management with n8n: Master Binary Data Handling",
-          "url": "https://www.youtube.com/watch?v=gMeMJUo8TlY"
+          "title": "How to Work With Binary Data in n8n: Images, PDFs, and CSVs",
+          "url": "https://www.youtube.com/watch?v=0Vefm8vXFxE"
         }
       ],
       "tags": [
@@ -492,8 +507,13 @@
       "scale": "245K subs · 650 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Optional Paid Academy",
-      "summary": "Founder of Learn Data Engineering who draws pipeline architectures on a whiteboard from first principles and walks through end-to-end agentic data engineering patterns.",
-      "standoutVideos": [],
+      "summary": "Founder of Learn Data Engineering who sketches data pipeline designs on a whiteboard from the ground up and walks through how AI agents fit into data engineering work, end to end.",
+      "standoutVideos": [
+        {
+          "title": "How You Stay Relevant in 2026 and Beyond as a Data Engineer (Despite AI)",
+          "url": "https://www.youtube.com/watch?v=CiiPs8aMjYE"
+        }
+      ],
       "tags": [
         "data-engineering",
         "architecture",
@@ -517,7 +537,7 @@
       "scale": "1.39M subs · 386 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Former Meta data scientist bridging analytics careers with approachable AI building, covering vibe coding fundamentals, local AI hardware sizing, and Lovable or ChatGPT app projects.",
+      "summary": "Former Meta data scientist linking data careers with approachable AI building: vibe coding basics (building apps by describing them), hardware for running AI at home, and Lovable or ChatGPT app projects.",
       "standoutVideos": [
         {
           "title": "Building AI Apps in 2026",
@@ -551,8 +571,13 @@
       "scale": "121K subs · 328 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Product leader teaching a 5-level AI adoption blueprint alongside focused 16-to-45-minute tutorials on Claude Apps, Claude Design with Figma MCP (Universal Plug), model benchmarks, and executive interviews.",
-      "standoutVideos": [],
+      "summary": "Product leader with focused 16-to-45-minute tutorials on building with Claude, Figma design through MCP (Universal Plug), and model comparisons, plus a 5-level AI adoption guide and executive interviews.",
+      "standoutVideos": [
+        {
+          "title": "Gemini 3.1 + New AI Studio Is Here: Full Prototyping Tutorial in 18 Minutes",
+          "url": "https://www.youtube.com/watch?v=2sLO9NYr8Rc"
+        }
+      ],
       "tags": [
         "product",
         "claude-apps",
@@ -576,7 +601,7 @@
       "scale": "71.7K subs · 194 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube & Open Source",
-      "summary": "Full-stack product builder and creator of free open-source Agent OS v3 and Design OS for spec-driven development, custom internal CRMs, clean UI design workflows, and multi-agent setups.",
+      "summary": "Product builder and creator of Agent OS and Design OS, free open-source kits for spec-driven development (plan first, then let AI code), internal tools such as CRMs, clean screen design, and multi-agent setups.",
       "standoutVideos": [
         {
           "title": "Agent OS v3: Leaner & Smarter for Building in 2026",
@@ -606,7 +631,7 @@
       "scale": "106K subs · 297 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Former startup COO and JPMorgan engineer translating research and engineering habits, such as Stanford's self-improving agent methods and an 80/20 Claude Code setup, for operators and leaders.",
+      "summary": "Former startup COO and JPMorgan engineer turning research and engineering habits into plain advice for leaders, such as an 80/20 Claude setup and Stanford's work on self-improving agents.",
       "standoutVideos": [
         {
           "title": "How to Rebuild Your Claude Setup From Scratch (80/20 Rule)",
@@ -636,7 +661,7 @@
       "scale": "106K subs · 169 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Full-stack engineer covering system-design overviews for AI app builders, anti-slop UI workflows, reusable skill-based software setups, and candid subscription audits comparing Codex, Claude Code, and Cursor.",
+      "summary": "Software engineer explaining how AI apps fit together, how to keep AI-built screens from looking generic, Reusable Checklists (Skills), and which coding plans (Codex, Claude Code, Cursor) are worth paying for.",
       "standoutVideos": [
         {
           "title": "Which AI Subscription Is Worth the Cost? (Codex vs Claude Code vs Cursor)",
@@ -665,15 +690,15 @@
       "scale": "321K subs · 246 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Co-founder of Vibecode publishing rapid, hands-on walkthroughs across Claude Code, Cursor 3.0, Codex, and AI-built mobile apps designed for builders without a traditional coding background.",
+      "summary": "Co-founder of Vibecode with quick, hands-on walkthroughs of Claude Code, Cursor, Codex, and AI-built mobile apps, made for people without a coding background.",
       "standoutVideos": [
         {
           "title": "The 5 Levels of AI App Building",
           "url": "https://www.youtube.com/watch?v=cLhjaHR2YRc"
         },
         {
-          "title": "Cursor Crash Course: Vibe Coding on a Large Codebase",
-          "url": "https://www.youtube.com/watch?v=5tvsM6l7TiU"
+          "title": "Cursor 3.0 Ultimate Guide: Beginner to Pro in 60 Min",
+          "url": "https://www.youtube.com/watch?v=5DnOOa-5dTU"
         }
       ],
       "tags": [
@@ -699,7 +724,7 @@
       "scale": "188K subs · 304 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Engineering channel curating trending open-source repositories, Claude Code terminal setups, token-usage optimizations, anti-slop design skills, and candid failure-mode tests of new agent tools.",
+      "summary": "Technical channel reviewing popular open-source projects, Claude Code setups, ways to cut token use (and cost), checklists for less generic designs, and honest tests of where new agent tools fail.",
       "standoutVideos": [
         {
           "title": "This New Open Source Tool Just Fixed Your Claude Code Workflow",
@@ -721,7 +746,7 @@
     },
     {
       "id": "corbin-brown",
-      "name": "Corbin Brown",
+      "name": "Corbin Brown: Featured Beginner Walkthrough",
       "url": "https://www.youtube.com/watch?v=hJm74uOefQc",
       "kind": "practitioner",
       "domain": "app-building",
@@ -732,7 +757,7 @@
       "scale": "~160K to 190K subs",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Startup founder helping non-coders bridge the gap into Cursor, Claude, and GitHub fundamentals through approachable, beginner-friendly app walkthroughs.",
+      "summary": "One beginner-friendly app walkthrough from startup founder Corbin Brown, who helps non-coders get started with Cursor, Claude, and GitHub. The link opens a single video rather than his full channel.",
       "standoutVideos": [],
       "tags": [
         "cursor",
@@ -757,11 +782,11 @@
       "scale": "751K subs · 856 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Build-not-buy startup strategist sharing side-by-side comparisons of Lovable, Bolt, Replit, and Cursor, guest builder masterclasses, and practical internal-tool ideas.",
+      "summary": "Startup strategist who favors building tools over buying them, with roundups of vibe coding tools (apps built by describing them), guest builder sessions, and internal-tool ideas.",
       "standoutVideos": [
         {
-          "title": "I Ranked Every AI App Builder: Lovable vs. Bolt vs. Replit",
-          "url": "https://www.youtube.com/watch?v=3ktMOb65es8"
+          "title": "The Best Vibe Coding Tools in 2026",
+          "url": "https://www.youtube.com/watch?v=ud0bv2J3xWY"
         }
       ],
       "tags": [
@@ -789,8 +814,17 @@
       "scale": "45.7K subs · 737 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Optional Paid Membership",
-      "summary": "Practical tool comparisons across Bolt, Lovable, Bubble, Codex, and Claude alongside security-focused collaborations with Supabase on shipping safer vibe-coded apps.",
-      "standoutVideos": [],
+      "summary": "Practical comparisons of app builders such as Bolt, Lovable, Bubble, Codex, and Claude, plus videos made with Supabase on making AI-built apps safer to share.",
+      "standoutVideos": [
+        {
+          "title": "Lovable Tutorial for Beginners: Build Your First App in 10 Minutes",
+          "url": "https://www.youtube.com/watch?v=osD1iymGciQ"
+        },
+        {
+          "title": "Lovable vs Codex Explained Simply in 10 Minutes",
+          "url": "https://www.youtube.com/watch?v=Zm94VonH8oE"
+        }
+      ],
       "tags": [
         "no-code",
         "lovable",
@@ -814,12 +848,12 @@
       "scale": "341K subs · 501 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Optional Paid Program",
-      "caveat": "Watch critically for prototype-versus-production gaps; rapid app clones rarely cover authentication, database security, or ongoing maintenance.",
-      "summary": "Experienced startup builder who has trained hundreds of non-technical founders, publishing head-to-head app clones comparing Lovable, Base44, and Bolt.",
+      "caveat": "Treat these quick builds as prototypes. They rarely cover sign-in, database security, or ongoing upkeep.",
+      "summary": "Startup builder who has trained hundreds of non-technical founders. He builds the same app in Lovable, Base44, and Bolt to compare them side by side.",
       "standoutVideos": [
         {
-          "title": "Vibe Coding Platforms Compared for 2026: Lovable, Bolt, Replit, v0",
-          "url": "https://www.youtube.com/watch?v=jkVZYA_zQDU"
+          "title": "I Built the Same App in Lovable vs Base44 vs Bolt: Which Is Better?",
+          "url": "https://www.youtube.com/watch?v=GfnkxLb41ZM"
         }
       ],
       "tags": [
@@ -845,11 +879,11 @@
       "scale": "254K subs · 327 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Optional Paid Group",
-      "summary": "Approachable beginner on-ramps including first-app Claude Code masterclasses, Codex tutorials, and quick one-click local AI installations.",
+      "summary": "Beginner starting points: full tutorials on a first Claude Code app, Codex how-tos, and one-click ways to run AI on your own computer.",
       "standoutVideos": [
         {
-          "title": "Claude Code + Cursor Course: Build a Full App",
-          "url": "https://www.youtube.com/watch?v=w5DcGBv-cqg"
+          "title": "Claude Code for Desktop Is the Best Way to Build Apps with AI Ever (Full Tutorial)",
+          "url": "https://www.youtube.com/watch?v=pHr1O_Af5NA"
         },
         {
           "title": "How to Run Local AI on Any Computer (in 1 Click)",
@@ -879,7 +913,7 @@
       "scale": "155K subs · 225 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Widely praised as one of the most technically honest, anti-hype agentic coding educators. Covers builder-validator subagents, context engineering, Pi Agent, and practical agentic security boundaries.",
+      "summary": "Hype-free, technically honest agentic coding lessons. Covers pairing a builder agent with a checker agent, context engineering (choosing what the AI sees), Pi Agent, and limits that keep agents safe.",
       "standoutVideos": [
         {
           "title": "Elite Context Engineering with Claude Code",
@@ -909,8 +943,13 @@
       "scale": "234K subs · 350 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube & MIT Open Source",
-      "summary": "Creator of open-source Archon and ottomator-agents sharing runnable full-stack builds that combine Claude Code, MCP (Universal Plug) servers, n8n with Supabase RAG, Pydantic AI, and agent security.",
-      "standoutVideos": [],
+      "summary": "Creator of open-source Archon and ottomator-agents. Recent videos are mostly Claude Code, plus MCP (Universal Plug) and agent security. His n8n agent builds with Supabase search are older, from 2025.",
+      "standoutVideos": [
+        {
+          "title": "Your Ultimate n8n RAG AI Agent Template Just Got a Massive Upgrade",
+          "url": "https://www.youtube.com/watch?v=iV5RZ_XKXBc"
+        }
+      ],
       "tags": [
         "mcp",
         "n8n",
@@ -933,8 +972,13 @@
       "scale": "53.9K subs · 80 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Intermediate-to-advanced agentic coding specialist offering concise, high-density breakdowns of Claude Code harness updates including Code Mode, Verifiers, Forked Subagents, Skills 2.0, and Loop Engineering.",
-      "standoutVideos": [],
+      "summary": "Short, dense breakdowns of Claude Code updates for intermediate and advanced users, such as verification steps that check an agent's work, subagents (helper agents), and Skills (Reusable Checklists).",
+      "standoutVideos": [
+        {
+          "title": "Anthropic Says Your Agents Need a Verification Layer",
+          "url": "https://www.youtube.com/watch?v=DNwMbJf5SAI"
+        }
+      ],
       "tags": [
         "claude-code",
         "harnesses",
@@ -958,8 +1002,17 @@
       "scale": "236K subs · 103 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Product designer and former Head of Product at Relevance AI who pairs clear whiteboard diagrams of agent loops and subagents with live coding in Claude Code, RAG, and MCP (Universal Plug).",
-      "standoutVideos": [],
+      "summary": "Product designer and former Head of Product at Relevance AI who sketches how agents work on a whiteboard, then builds them live with Claude Code, RAG (AI search over your files), and MCP (Universal Plug).",
+      "standoutVideos": [
+        {
+          "title": "How to Build Proactive Agents and a Self-Improving Company (Fully Explained)",
+          "url": "https://www.youtube.com/watch?v=ikH1--DSzMs"
+        },
+        {
+          "title": "I Was Giving My Coding Agent Context the Wrong Way",
+          "url": "https://www.youtube.com/watch?v=iWRmtPdFbGw"
+        }
+      ],
       "tags": [
         "agents",
         "whiteboard",
@@ -983,8 +1036,17 @@
       "scale": "135K subs",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Deep learning practitioner since 2014 delivering production-focused deep dives into LangChain, LangGraph, stateful agent memory, Google AI tools, and multi-agent orchestration.",
-      "standoutVideos": [],
+      "summary": "Deep learning practitioner since 2014 with real-world deep dives into LangChain and LangGraph (agent-building toolkits), agent memory, Google AI tools, and getting several agents to work together.",
+      "standoutVideos": [
+        {
+          "title": "Building Single-User vs Multi-User Agents: What Actually Changes",
+          "url": "https://www.youtube.com/watch?v=lLz_Kzy-tSw"
+        },
+        {
+          "title": "Microsoft Just Showed Why Harnesses Matter More Than Models",
+          "url": "https://www.youtube.com/watch?v=iVm3lsgxH64"
+        }
+      ],
       "tags": [
         "langgraph",
         "langchain",
@@ -1008,11 +1070,11 @@
       "scale": "93.6K subs · 243 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "O'Reilly instructor with a Master's in AI teaching practical business agent design patterns and multi-model orchestration across Claude, Gemini, and OpenAI Codex.",
+      "summary": "O'Reilly instructor with a Master's in AI who teaches practical ways to design agents for business and to get Claude, Gemini, and OpenAI Codex working together.",
       "standoutVideos": [
         {
-          "title": "How to Use Your Claude Code Projects in Codex in 5 Mins",
-          "url": "https://www.youtube.com/watch?v=kB9iMD0EjT8"
+          "title": "You Can Run Claude and Codex Together. Here's How.",
+          "url": "https://www.youtube.com/watch?v=Fu5KIG2Jm1g"
         }
       ],
       "tags": [
@@ -1038,11 +1100,11 @@
       "scale": "89.7K subs · 274 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Systems-focused builder covering webhook security, raw model comparisons, and standout Local AI tutorials using LM Studio, consumer Mac hardware, and hybrid cloud-local setups.",
+      "summary": "Tutorials on running AI on your own computer with LM Studio and an everyday Mac, or mixing cloud and local AI, plus webhook security and direct model comparisons.",
       "standoutVideos": [
         {
-          "title": "LM Studio Full Tutorial: The Best Way to Run Local Models",
-          "url": "https://www.youtube.com/watch?v=XpPtfB2pdio"
+          "title": "LM Studio Is Getting Insane: Start Using It Now",
+          "url": "https://www.youtube.com/watch?v=OOCioZC4tk0"
         }
       ],
       "tags": [
@@ -1067,8 +1129,17 @@
       "scale": "5.49M subs · 653 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Energetic IT and infrastructure educator known for a widely watched self-hosted n8n guide, open-source Nod laptop agents, Linux fundamentals, and hands-on Claude Code labs.",
-      "standoutVideos": [],
+      "summary": "High-energy IT and networking educator with a popular guide to running n8n on your own server, plus Linux basics and hands-on Claude Code labs.",
+      "standoutVideos": [
+        {
+          "title": "You Need to Use n8n Right Now (Free, Local, Private)",
+          "url": "https://www.youtube.com/watch?v=ONgECvZNI3o"
+        },
+        {
+          "title": "You Need to Try Nod Right Now (n8n's Open-Source AI Agent)",
+          "url": "https://www.youtube.com/watch?v=_rUMZwo_bY0"
+        }
+      ],
       "tags": [
         "n8n",
         "self-hosting",
@@ -1094,8 +1165,13 @@
       "scale": "~347K to 462K subs",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube & Templates",
-      "summary": "UC Berkeley CS alum and acquired NLP startup co-founder sharing context-rich Claude Cowork and Claude Code playbooks for business owners alongside free automation templates.",
-      "standoutVideos": [],
+      "summary": "UC Berkeley computer science graduate and co-founder of an acquired AI language startup, sharing step-by-step Claude Cowork and Claude Code playbooks for business owners, plus free automation templates.",
+      "standoutVideos": [
+        {
+          "title": "How to Use Claude Cowork 101",
+          "url": "https://www.youtube.com/watch?v=z9snJLVVjdE"
+        }
+      ],
       "tags": [
         "claude-cowork",
         "claude-code",
@@ -1107,7 +1183,7 @@
     },
     {
       "id": "technovangelist",
-      "name": "Technovangelist",
+      "name": "Technovangelist (Matt Williams)",
       "url": "https://www.youtube.com/@technovangelist",
       "kind": "practitioner",
       "domain": "agentic-automation",
@@ -1118,10 +1194,10 @@
       "scale": "Specialist infrastructure channel",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Essential security and self-hosting counterweight teaching zero-trust Ubuntu VPS hardening with Tailscale Grants for Docker and local agent stacks, Ollama updates, and routing n8n to local GPUs.",
+      "summary": "Now shown on YouTube as Matt Williams. Teaches how to hide a rented server (VPS) from scanners with Tailscale, a private network tool, plus Ollama for local AI models and linking n8n to your own GPUs.",
       "standoutVideos": [
         {
-          "title": "Lock Down Your VPS with Tailscale Grants",
+          "title": "Make Your VPS Invisible to Scanners",
           "url": "https://www.youtube.com/watch?v=80RgadVSLLc"
         },
         {
@@ -1152,7 +1228,7 @@
       "scale": "190K subs · 820 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Optional Paid Group",
-      "summary": "Structured long-form agent builds covering Claude Code extensions, GSD 2.0 framework evaluations, and turning n8n workflows into deployed web applications.",
+      "summary": "Long, structured agent builds: add-ons for Claude Code, tests of the GSD framework against plain Claude Code, and turning an n8n workflow into a live web app.",
       "standoutVideos": [
         {
           "title": "Claude Code: n8n Workflow to Deployed SaaS (Complete System)",
@@ -1186,8 +1262,13 @@
       "scale": "67.2K subs · 137 videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Covers software delivery with AI agents, practical app security reviews, the open-source Dify no-code agent builder, and independent METR productivity evaluations.",
-      "standoutVideos": [],
+      "summary": "Shipping software with AI agents, practical app security checks, Dify (a free, open-source no-code agent builder), and independent METR research on AI and productivity.",
+      "standoutVideos": [
+        {
+          "title": "How Hackers Will Get Into Your App (And Tools to Stop Them)",
+          "url": "https://www.youtube.com/watch?v=TpQQXLCioDg"
+        }
+      ],
       "tags": [
         "security",
         "dify",
@@ -1210,8 +1291,13 @@
       "scale": "159K subs · 324 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Optional Paid Group",
-      "summary": "Agency owner publishing a large n8n tutorial playlist, 2-hour n8n and agent masterclasses, and grounded system-scoping teardowns comparing small, mid-tier, and enterprise workflows.",
-      "standoutVideos": [],
+      "summary": "Automation agency owner with a large n8n tutorial playlist, 2-hour n8n and agent classes, and realistic breakdowns of how to size an automation project, from small jobs to large company workflows.",
+      "standoutVideos": [
+        {
+          "title": "Master n8n in 2 Hours: Complete Beginner's Guide for 2026",
+          "url": "https://www.youtube.com/watch?v=AURnISajubk"
+        }
+      ],
       "tags": [
         "n8n",
         "automation",
@@ -1234,12 +1320,12 @@
       "scale": "1.16M subs · 641 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Paid Skool Upsell",
-      "caveat": "Stick to his generous free YouTube masterclasses; community reviewers advise weighing high-ticket paid Skool groups and incubators skeptically.",
-      "summary": "Maintains one of the largest free n8n and Claude Code YouTube libraries, including an 8+ hour n8n masterclass, a 10+ hour Claude Code course, and step-by-step voice agent builds.",
+      "caveat": "Start with his free YouTube courses. Community reviewers advise caution with his expensive paid Skool groups (an online community platform) and incubator programs.",
+      "summary": "Large free library of n8n and Claude Code videos, including an 8+ hour n8n course, a 10+ hour Claude Code course, and step-by-step builds of voice agents (AI that answers calls).",
       "standoutVideos": [
         {
-          "title": "n8n 8 Hour Masterclass: Build & Sell AI Agents",
-          "url": "https://www.youtube.com/watch?v=BWbwwO2JWVE"
+          "title": "Build & Sell n8n AI Agents (8+ Hour Course, No Code)",
+          "url": "https://www.youtube.com/watch?v=Ey18PDiaAYI"
         }
       ],
       "tags": [
@@ -1264,7 +1350,7 @@
       "scale": "Focused developer explainer channel",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Concise, technically precise breakdowns of evolving open protocol standards, including the stateless MCP (Universal Plug) 2026-07-28 core specification for serverless deployments.",
+      "summary": "Short, precise explainers on open technical standards, including the July 2026 MCP (Universal Plug) specification and how it supports serverless (pay-per-use cloud) setups.",
       "standoutVideos": [
         {
           "title": "MCP 2026-07-28 Changes Everything",
@@ -1294,7 +1380,7 @@
       "scale": "Practical developer walkthroughs",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Fast developer demos showing how to connect OpenAI, Claude, and Gemini to team workplace tools alongside candid ROI reviews of high-tier AI subscription plans.",
+      "summary": "Quick developer demos on connecting OpenAI, Claude, and Gemini to the tools your team already uses, plus honest looks at whether pricey AI plans are worth the money.",
       "standoutVideos": [
         {
           "title": "ChatGPT $200 Plan: Worth It?",
@@ -1327,12 +1413,12 @@
       "scale": "660K subs · 374 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Paid Skool Upsell",
-      "caveat": "Use the free YouTube courses; his paid Maker School ($200/month plus extra outreach tool costs) draws mixed community reviews.",
-      "summary": "Publishes structured, generous free YouTube courses covering Claude Code and n8n automation workflows alongside transparent real-time sales and operations experiments.",
+      "caveat": "Use the free YouTube courses. His paid Maker School ($200/month, plus the cost of extra outreach tools) gets mixed community reviews.",
+      "summary": "Structured, free YouTube courses on Claude Code and n8n automation, plus sales and operations experiments he shares openly as they happen.",
       "standoutVideos": [
         {
-          "title": "Full Claude Code Masterclass: Beginner to Expert",
-          "url": "https://www.youtube.com/watch?v=R3mx8XHX8ns"
+          "title": "Claude Code Full Course 4 Hours: Build & Sell (2026)",
+          "url": "https://www.youtube.com/watch?v=QoQBzR1NIqI"
         }
       ],
       "tags": [
@@ -1359,7 +1445,7 @@
       "scale": "1.05M subs · 1.5K videos",
       "accessModel": "free",
       "accessLabel": "100% Free Conference Archive",
-      "summary": "Premier free conference talk archive from AI Engineer World's Fair 2026, AIE NYC, and AIE Code Summit. Features primary-source talks from practitioners at Stripe, Postman, and IBM on software factories, MCP generative UI, and vertical AI.",
+      "summary": "Free talk archive from the AI Engineer conferences (World's Fair 2026, AIE NYC, AIE Code Summit). Builders at Stripe, Postman, IBM, and others explain how they use AI, from MCP (Universal Plug) app screens to AI for specific industries.",
       "standoutVideos": [
         {
           "title": "Inside the AI Economy: What Stripe's Data Reveals",
@@ -1394,11 +1480,11 @@
       "scale": "52K subs · 501 videos",
       "accessModel": "free-with-upsell",
       "accessLabel": "Free YouTube · Paid Newsletter Bundle",
-      "summary": "CEO of an AI-native media and software company sharing candid operational reports, team adoption workshops (Change Agents), Claude Code versus Codex switches, and DSPy context engineering.",
+      "summary": "Dan Shipper is CEO of Every, an AI-first media and software company. Candid reports on how his team uses AI, conference panels on how established companies adopt it, and advice on staying employable.",
       "standoutVideos": [
         {
-          "title": "How to Get Your Team to Use AI",
-          "url": "https://www.youtube.com/watch?v=AgxWVyVhDSI"
+          "title": "Anthropic & Ode Engineers on How Established Companies Win with AI",
+          "url": "https://www.youtube.com/watch?v=7rNz3bheY6k"
         },
         {
           "title": "How to Stay Employable in the Age of Agents",
@@ -1430,7 +1516,7 @@
       "scale": "331K subs · 1.2K videos",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Daily executive briefings unpacking enterprise AI shifts, workplace resilience, and practical changes happening inside organizations where agents now assist with real knowledge work.",
+      "summary": "Daily briefings for leaders on how AI is changing large organizations, how staff can stay resilient, and what actually changes when agents start helping with everyday knowledge work.",
       "standoutVideos": [
         {
           "title": "The Compounding Gap That Makes 2026 the Last Chance to Catch Up",
@@ -1464,7 +1550,7 @@
       "scale": "Boutique strategy channel",
       "accessModel": "free",
       "accessLabel": "100% Free YouTube",
-      "summary": "Low-hype, first-principles breakdowns of what AI-native operations actually look like, anchored in concrete P&L (profit-and-loss) case studies and measurable operational ROI.",
+      "summary": "Calm, ground-up explanations of what it looks like to run a business with AI built into daily operations, backed by real profit-and-loss case studies and measurable returns.",
       "standoutVideos": [
         {
           "title": "What AI-Native ACTUALLY Looks Like",
@@ -1496,8 +1582,8 @@
       "scale": "28 to 29 free official courses",
       "accessModel": "free-videos-paid-labs",
       "accessLabel": "Free Courses & Badges · Paid Plan for Claude Code Labs",
-      "caveat": "All courses and completion badges are free, but running hands-on Claude Code exercises locally requires a paid Claude plan or API key. The older anthropics/courses GitHub repo was archived in September 2026.",
-      "summary": "Full primary-source learning ladder from Anthropic covering AI Fluency, Claude 101, Intro to Claude Cowork, Claude Code 101, Agent Skills (Reusable Checklists), Subagents, Intro to MCP (Universal Plug), and the Claude API.",
+      "caveat": "All courses and completion badges are free. To do the hands-on Claude Code exercises on your own computer, you need a paid Claude plan or an API key (pay-as-you-go developer access). Anthropic's older course collection on GitHub (anthropics/courses) was archived in September 2026.",
+      "summary": "Anthropic's own courses, from beginner to builder: AI Fluency, Claude 101, Intro to Claude Cowork, Claude Code 101, Agent Skills (Reusable Checklists), Subagents (helper agents), Intro to MCP (Universal Plug), and the Claude API.",
       "standoutVideos": [
         {
           "title": "Claude 101 (Free Badged Course)",
@@ -1538,7 +1624,7 @@
       "scale": "153K subs · 427 videos",
       "accessModel": "free",
       "accessLabel": "100% Free Courses & Certificates",
-      "summary": "Completely free, certificate-bearing AI Agents Course, MCP (Universal Plug) Course co-built with Anthropic, and LLM Course, paired with live workshops on reinforcement learning, quantization, and Pi Agent.",
+      "summary": "Free courses with certificates: AI Agents, MCP (Universal Plug, made with Anthropic), and LLMs (how large language models work). Live workshops cover training methods, shrinking models for smaller machines, and Pi Agent.",
       "standoutVideos": [
         {
           "title": "Pi Agent Crash Course: Minimal Coding Agent",
@@ -1569,8 +1655,17 @@
       "scale": "213K subs · 728 videos · 16 free credentials",
       "accessModel": "free",
       "accessLabel": "100% Free Academy & YouTube",
-      "summary": "Model-agnostic agent engineering hub with free official courses on LangGraph, LangSmith tracing, and Deep Agents, plus YouTube playlists on evaluating agents and tracing Claude Code, Codex, and Cursor.",
-      "standoutVideos": [],
+      "summary": "Free official courses on building agents with any AI model: LangGraph, LangSmith tracing (a log of each agent step), and Deep Agents. YouTube playlists cover testing agents and tracing Claude Code, Codex, and Cursor.",
+      "standoutVideos": [
+        {
+          "title": "LangSmith Explained in 5 Minutes",
+          "url": "https://www.youtube.com/watch?v=KPcEhLoh-Wc"
+        },
+        {
+          "title": "Deep Agents Explained",
+          "url": "https://www.youtube.com/watch?v=GbzEDgcuGJU"
+        }
+      ],
       "tags": [
         "langchain",
         "langgraph",
@@ -1594,7 +1689,7 @@
       "scale": "254K subs · 413 videos",
       "accessModel": "free",
       "accessLabel": "100% Free Official YouTube",
-      "summary": "Primary-source channel featuring the official 7-part n8n Agents Course, clear guidance on when to choose a workflow versus an autonomous agent, production reliability guides, and the open-source Nod laptop agent.",
+      "summary": "n8n's own channel: the official 7-part n8n Agents Course, when to use a fixed workflow versus an agent, keeping automations reliable, and Nod, an open-source agent that runs on your laptop.",
       "standoutVideos": [
         {
           "title": "Let's Build an AI Agent (n8n Agents Course 1/7)",
@@ -1631,15 +1726,15 @@
       "scale": "1.5M+ learners on Kaggle",
       "accessModel": "free",
       "accessLabel": "100% Free Guide, Notebooks & Streams",
-      "summary": "Self-paced 5-Day AI Agents Intensive Course with Google and Kaggle covering MCP interoperability, agent tools, and vibe coding, backed by livestreams, Gemini at Work 2026, and Workspace Developer updates.",
+      "summary": "Self-paced 5-Day AI Agents Intensive from Google and Kaggle, with a guide, practice notebooks, and livestreams on agent tools, MCP (Universal Plug), and vibe coding (building apps by describing them).",
       "standoutVideos": [
         {
           "title": "5-Day AI Agents Intensive Course with Google (Playlist)",
           "url": "https://www.youtube.com/playlist?list=PLqFaTIg4myu9r7uRoNfbJhHUbLp-1t1YE"
         },
         {
-          "title": "Google Workspace Developer News: Top 2026 Updates",
-          "url": "https://www.youtube.com/watch?v=XEmzPfhRyJY"
+          "title": "Day 1 Livestream: 5-Day AI Agents Intensive Vibe Coding Course with Google",
+          "url": "https://www.youtube.com/watch?v=7iic3Zj427M"
         }
       ],
       "tags": [
@@ -1665,8 +1760,17 @@
       "scale": "170K subs · 4.6K videos",
       "accessModel": "free",
       "accessLabel": "100% Free Official YouTube",
-      "summary": "Enterprise data and AI demos covering Genie One (including bringing Genie directly into Excel and automating quarterly reviews), Lakebase serverless Postgres, Unity AI Gateway cost control, and Lakeflow Designer.",
-      "standoutVideos": [],
+      "summary": "Demos of Databricks AI tools for large organizations: Genie One (an assistant that answers questions about company data, also in Excel), Lakebase (managed Postgres), AI cost controls, and Lakeflow Designer (visual pipelines).",
+      "standoutVideos": [
+        {
+          "title": "Bring Genie into Microsoft Excel",
+          "url": "https://www.youtube.com/watch?v=OtASycw_6bQ"
+        },
+        {
+          "title": "Introducing Genie One: the AI coworker that understands your data (with demo)",
+          "url": "https://www.youtube.com/watch?v=6W3BnCgoYVA"
+        }
+      ],
       "tags": [
         "databricks",
         "lakehouse",
@@ -1690,7 +1794,7 @@
       "scale": "82.8K subs · 599 videos",
       "accessModel": "free",
       "accessLabel": "100% Free Official YouTube",
-      "summary": "Essential backend and database literacy for AI app builders covering Row Level Security (RLS), authentication, Realtime subscriptions, Postgres fundamentals, and MCP integrations.",
+      "summary": "Database basics for anyone building apps with AI: Row Level Security (who can see which rows), sign-in, live updates, Postgres fundamentals, and MCP (Universal Plug) connections.",
       "standoutVideos": [
         {
           "title": "1,000,000 Databases a Week, Almost All Created by AI",
@@ -1727,7 +1831,8 @@
       "scale": "2.13M subs · 1K videos",
       "accessModel": "free",
       "accessLabel": "100% Free Academy & YouTube",
-      "summary": "Dedicated workplace playlists for finance, data, and analytics teams paired with free workshops on OpenAI Academy and DevDay 2026 engineering talks.",
+      "needsFreeAccount": true,
+      "summary": "Free OpenAI Academy courses, from AI Foundations to agents and leading AI adoption, plus YouTube playlists for finance and data teams and DevDay 2026 developer talks.",
       "standoutVideos": [
         {
           "title": "AI Foundations (Free Course)",
@@ -1768,7 +1873,7 @@
       "scale": "~500K subs · 18-lesson MIT open repo",
       "accessModel": "free",
       "accessLabel": "100% Free Open Repo & YouTube",
-      "summary": "Microsoft Ignite 2026 briefings on multiplayer Copilot Workspaces and Teams Autopilot agents paired with Microsoft's MIT-licensed 18-lesson AI Agents for Beginners curriculum on GitHub.",
+      "summary": "Microsoft's free, openly licensed 18-lesson AI Agents for Beginners course on GitHub, plus Microsoft Ignite 2026 videos on shared Copilot Workspaces for teams and Teams Autopilot agents.",
       "standoutVideos": [
         {
           "title": "Introducing Copilot Workspaces (Microsoft Ignite 2026)",
@@ -1802,16 +1907,16 @@
       "scale": "1.34M subs · 3,143 videos",
       "accessModel": "free",
       "accessLabel": "100% Free on YouTube",
-      "caveat": "All listed YouTube lecture series and public syllabi are 100% free; some internal campus grading portals remain Stanford-only.",
-      "summary": "Unmatched 2026 open lecture slate spanning non-specialist reasoning (CS193T: Thinking with AI), CS329Z: Engineering AI Agents (co-taught by Prof. Diyi Yang), CS329A: Self-Improving AI Agents, CS146S: Modern Software Developer, and CS336: Language Modeling from Scratch.",
+      "caveat": "The YouTube lectures and public course pages listed here are free. Grading and some course tools are for enrolled Stanford students only.",
+      "summary": "Free Stanford lectures, from non-specialist to deeply technical: CS193T: Thinking with AI, CS329Z: Engineering AI Agents (co-taught by Prof. Diyi Yang), CS329A: Self-Improving AI Agents, CS146S: Modern Software Developer, and CS336: Language Modeling from Scratch.",
       "standoutVideos": [
         {
-          "title": "CS329Z Lecture 1: Foundations & Landscape (Engineering AI Agents)",
-          "url": "https://www.youtube.com/watch?v=b4y3rjGpg_g"
+          "title": "Andrew Ng on Building AI Agents (Stanford CS329Z Fireside Chat with Andrew Ng & Diyi Yang)",
+          "url": "https://www.youtube.com/watch?v=aDHf1r6ZZRA"
         },
         {
-          "title": "Stanford CS336: Language Modeling from Scratch (Spring 2026)",
-          "url": "https://www.youtube.com/watch?v=vTfEyOyzV9E"
+          "title": "Stanford CS336: Language Modeling from Scratch, Lecture 1: Overview and Tokenization (Spring 2025)",
+          "url": "https://www.youtube.com/watch?v=SQ3fZ1sAqXI"
         }
       ],
       "tags": [
@@ -1825,10 +1930,10 @@
     },
     {
       "id": "carnegie-mellon-university",
-      "name": "Carnegie Mellon University (CMU)",
+      "name": "CMU AI Agents & NLP Lectures (Graham Neubig)",
       "url": "https://www.youtube.com/@neubig",
       "secondaryUrl": "https://www.cmu-agents.com/",
-      "secondaryLabel": "CMU 11-768 AI Agents",
+      "secondaryLabel": "CMU 11-768 AI Agents Course Site",
       "kind": "university",
       "domain": "open-universities",
       "tiers": [
@@ -1839,8 +1944,8 @@
       "scale": "Full open graduate lectures & code",
       "accessModel": "free",
       "accessLabel": "100% Free on YouTube",
-      "caveat": "Course grading is CMU-only, but all Fall 2026 lectures, slides, and open repositories are publicly accessible.",
-      "summary": "Premier open-lecture source for production agent and database rigor: all 28 lectures of CMU 11-768 AI Agents (Fall 2026, Graham Neubig and Daniel Fried), 11-711 Advanced NLP, 11-785 Deep Learning, and Andy Pavlo's 15-445 Database Systems.",
+      "caveat": "Grading is for enrolled CMU students, but all Fall 2026 lectures, slides, and code are open to everyone.",
+      "summary": "Graham Neubig's YouTube channel, which posts his Carnegie Mellon course lectures, including all 28 lectures of CMU 11-768 AI Agents (Fall 2026, with Daniel Fried) and Advanced NLP. Slides and code live on the linked course site.",
       "standoutVideos": [
         {
           "title": "CMU AI Agents 2026: 1. What Are Agents and How Do They Work?",
@@ -1854,8 +1959,8 @@
       "tags": [
         "cmu",
         "agents",
-        "databases",
         "nlp",
+        "graham-neubig",
         "university"
       ],
       "checkedOn": "2026-12-07"
@@ -1875,11 +1980,20 @@
         4
       ],
       "rating": 5,
-      "scale": "1.80M subs · 17 ultra-dense videos",
+      "scale": "1.80M subs · 17 long-form videos",
       "accessModel": "free",
       "accessLabel": "100% Free on YouTube",
-      "summary": "OpenAI founding member and former Tesla AI Director offering high-leverage explainers for both non-technical staff and engineers, led by Deep Dive into LLMs like ChatGPT, How I Use LLMs, and Neural Networks: Zero to Hero.",
-      "standoutVideos": [],
+      "summary": "OpenAI founding member and former Tesla AI director with clear explainers for both non-technical staff and engineers. Start with Deep Dive into LLMs like ChatGPT or How I Use LLMs; engineers can go on to Neural Networks: Zero to Hero.",
+      "standoutVideos": [
+        {
+          "title": "How I Use LLMs",
+          "url": "https://www.youtube.com/watch?v=EWvNQjAaOHw"
+        },
+        {
+          "title": "Deep Dive into LLMs like ChatGPT",
+          "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI"
+        }
+      ],
       "tags": [
         "llms",
         "mental-models",
@@ -1903,7 +2017,7 @@
       "scale": "8.81M subs · 251 videos",
       "accessModel": "free",
       "accessLabel": "100% Free on YouTube",
-      "summary": "The visual math and intuition benchmark to watch before deeper AI coursework, featuring animated explainers on Neural Networks, Large Language Models explained briefly, and Attention in Transformers.",
+      "summary": "Animated math explainers that build a feel for how AI works before deeper courses, including the Neural Networks series, Large Language Models explained briefly, and Attention in Transformers.",
       "standoutVideos": [
         {
           "title": "Visualizing Transformers (Grant Sanderson, Big Techday)",
@@ -1936,16 +2050,16 @@
       "scale": "681K YT subs · Free video catalog",
       "accessModel": "free-videos-paid-labs",
       "accessLabel": "Free Videos · Paid Pro for Graded Labs",
-      "caveat": "Video lessons remain free to watch on DeepLearning.AI and YouTube, while graded labs and certificates require DeepLearning.AI Pro ($30/month or $25/month billed annually). Coursera-hosted courses follow Coursera's Module-1 Preview paywall.",
-      "summary": "Stanford CS229 educator and DeepLearning.AI founder spanning complete beginners and builders with AI for Everyone, Build with Andrew (zero-code 1-hour app builder), AI Prompting for Everyone, and Agentic AI in plain Python.",
+      "caveat": "Video lessons are free to watch on DeepLearning.AI and YouTube. Graded labs and certificates need DeepLearning.AI Pro ($30/month, or $25/month billed yearly). Courses hosted on Coursera follow its Preview Mode: Module 1 is free, then you pay to continue.",
+      "summary": "DeepLearning.AI founder and Stanford CS229 teacher, with courses for beginners and builders: AI for Everyone, Build with Andrew (a no-code app in under an hour), AI Prompting for Everyone, and Agentic AI in plain Python.",
       "standoutVideos": [
         {
           "title": "AI for Everyone by Andrew Ng",
           "url": "https://www.youtube.com/watch?v=JPcx9qHzzgk"
         },
         {
-          "title": "Stanford CS229 Machine Learning Lecture 1 (Andrew Ng)",
-          "url": "https://www.youtube.com/watch?v=jGwO_UgTS7I"
+          "title": "Build Your Own App in 30 Minutes (Full Course with Andrew Ng)",
+          "url": "https://www.youtube.com/watch?v=ff3j4olCUig"
         }
       ],
       "tags": [
@@ -1974,7 +2088,7 @@
       "scale": "6.60M subs · 8.1K videos",
       "accessModel": "free",
       "accessLabel": "100% Free Open Courseware",
-      "summary": "Accessible annually updated deep learning and multimodal engineering lectures led by MIT 6.S191 (Introduction to Deep Learning, 2026 Edition) and MAS.S60 (How to AI Almost Anything), alongside classic linear algebra and AI fundamentals.",
+      "summary": "Free MIT lectures, led by MIT 6.S191 (Introduction to Deep Learning, updated yearly, 2026 Edition) and MAS.S60 (How to AI Almost Anything, on AI that works with text, images, sound, and more), plus classic courses in linear algebra and AI basics.",
       "standoutVideos": [
         {
           "title": "MIT Introduction to Deep Learning (6.S191)",
@@ -2011,7 +2125,7 @@
       "scale": "2.54M YT subs · 2.4K videos",
       "accessModel": "free",
       "accessLabel": "100% Free + Free CS50 Certificate",
-      "summary": "Renowned open computer science and AI courses taught by David Malan and Brian Yu, including the 7-week CS50AI Python course, the 2025 to 2026 CS50 Fundamentals of AI live lecture series, CS50x, and CS50 for Business.",
+      "summary": "Free Harvard computer science and AI courses taught by David Malan and Brian Yu, including CS50x, the 7-week CS50AI course in Python, the 2025 to 2026 CS50 Fundamentals of AI lecture series, and CS50 for Business.",
       "standoutVideos": [
         {
           "title": "Harvard CS50 (2026): Full Computer Science University Course",
@@ -2046,9 +2160,9 @@
       "rating": 4.9,
       "scale": "2M+ students across 170 countries",
       "accessModel": "free",
-      "accessLabel": "100% Free Course · Free Part 1 Cert",
-      "caveat": "Part 1 includes a free certificate; Part 2 coursework is free with an optional 50 EUR certificate, and University of Helsinki ECTS (European university transfer credit) registration follows annual academic windows.",
-      "summary": "Global non-technical AI literacy standard: Part 1 (Introduction to AI) requires zero coding or heavy math and aligns with EU AI Act workplace literacy, while Part 2 (Building AI) offers selectable beginner, intermediate, or full-Python exercises.",
+      "accessLabel": "100% Free Course",
+      "caveat": "The course is free. Certificate, fee, and university credit (ECTS) options can change, so check the course site before you count on one.",
+      "summary": "A free AI literacy course for non-technical people. Part 1 (Introduction to AI) needs no coding or advanced math and fits the workplace AI literacy the EU AI Act asks for. Part 2 (Building AI) lets you choose beginner, intermediate, or full Python exercises.",
       "standoutVideos": [],
       "tags": [
         "helsinki",
@@ -2093,10 +2207,8 @@
     },
     {
       "id": "wharton-ethan-mollick",
-      "name": "Wharton / Prof. Ethan Mollick",
-      "url": "https://www.youtube.com/watch?v=wbGKfAPlZVA",
-      "secondaryUrl": "https://www.youtube.com/@knowledgewharton",
-      "secondaryLabel": "Knowledge at Wharton",
+      "name": "Knowledge at Wharton & Prof. Ethan Mollick",
+      "url": "https://www.youtube.com/@knowledgewharton",
       "kind": "university",
       "domain": "open-universities",
       "tiers": [
@@ -2104,18 +2216,18 @@
       ],
       "rating": 4.7,
       "scale": "Free Wharton Interactive & briefings",
-      "accessModel": "mixed-paywall",
-      "accessLabel": "Free YouTube Series · Coursera Paywall",
-      "caveat": "The Wharton Interactive YouTube crash course and Knowledge at Wharton briefings are 100% free; separate Wharton Coursera specializations are gated after Module 1 under Coursera Preview Mode.",
-      "summary": "Wharton Interactive Crash Course on Practical AI (with Lilach Mollick) paired with Prof. Ethan Mollick's evidence-based 2026 executive briefings translating workplace AI research into everyday habits.",
+      "accessModel": "free",
+      "accessLabel": "100% Free YouTube",
+      "caveat": "The channel is free on YouTube. Wharton also sells separate Coursera programs, which open Module 1 free under Coursera Preview Mode and need payment to finish.",
+      "summary": "Prof. Ethan Mollick's research-based talks on turning workplace AI findings into daily habits, from Knowledge at Wharton. Start with his short interviews on keeping your own judgment when using AI and on how leaders should rethink their teams.",
       "standoutVideos": [
         {
           "title": "Wharton's Ethan Mollick: Don't Let AI Do Your Thinking",
           "url": "https://www.youtube.com/watch?v=SuuPiuLQvDk"
         },
         {
-          "title": "Preparing for an AI-Driven Future in Business (Wharton in Focus)",
-          "url": "https://www.youtube.com/watch?v=vmNLxEtfG8s"
+          "title": "Ethan Mollick on Embracing AI to Transform Leadership and Business Models",
+          "url": "https://www.youtube.com/watch?v=QhR_3x148iA"
         }
       ],
       "tags": [
@@ -2143,7 +2255,7 @@
       "scale": "100% Free Open Courseware",
       "accessModel": "free",
       "accessLabel": "100% Free Open Course",
-      "summary": "Top-down, code-first counterpoint to theory-heavy academic courses. Practical Deep Learning for Coders gets learners training working models early before unpacking the underlying math.",
+      "summary": "A hands-on alternative to theory-heavy university courses. In Practical Deep Learning for Coders, you train working AI models early and learn the math behind them later.",
       "standoutVideos": [
         {
           "title": "Lesson 0: Practical Deep Learning for Coders (fast.ai)",
@@ -2165,10 +2277,11 @@
     },
     {
       "id": "duke-university",
-      "name": "Duke University & Free Faculty Affiliates",
+      "name": "Pragmatic AI Labs (Noah Gift, Duke Faculty Affiliate)",
       "url": "https://www.youtube.com/c/PragmaticAILabs",
       "secondaryUrl": "https://www.coursera.org/specializations/mlops-machine-learning-duke",
-      "secondaryLabel": "Duke Coursera (Preview Paywall)",
+      "secondaryLabel": "Duke Programs on Coursera",
+      "secondaryCostLabel": "Module 1 Free · Paid to Finish",
       "kind": "university",
       "domain": "open-universities",
       "tiers": [
@@ -2177,25 +2290,21 @@
         3
       ],
       "rating": 4.4,
-      "scale": "Free faculty YouTube · Paid Coursera tracks",
+      "scale": "Free YouTube channel · Paid Duke Coursera programs",
       "accessModel": "mixed-paywall",
-      "accessLabel": "Free Faculty YouTube · Coursera Paywall",
-      "caveat": "Duke's Coursera specializations (MLOps, Intro to GenAI, AI Product Management) hit Coursera's Module-1 Preview paywall; use Noah Gift's Pragmatic AI Labs and Prof. Cynthia Rudin's lectures on YouTube for zero-paywall access.",
-      "summary": "Applied MLOps and responsible-AI depth from Duke faculty affiliates: Noah Gift's Pragmatic AI Labs (Python, MLOps, AWS, and talks with Jon Reifschneider) plus Prof. Cynthia Rudin's Interpretable Machine Learning lectures for regulated industries.",
+      "accessLabel": "Free YouTube · Paid Duke Courses on Coursera",
+      "caveat": "The YouTube channel is free. The separate Duke programs on Coursera (MLOps, Intro to GenAI, AI Product Management) open Module 1 free under Coursera Preview Mode and need payment to finish.",
+      "summary": "Noah Gift, a Duke faculty affiliate, runs Pragmatic AI Labs. It now posts a lot of Rust tutorials and short clips; the MLOps picks (running AI models in production), with Duke leaders like Jon Reifschneider, are older.",
       "standoutVideos": [
         {
           "title": "MLOps with Head of Duke Artificial Intelligence PI MS Program",
           "url": "https://www.youtube.com/watch?v=9Kl2uHggNUQ"
-        },
-        {
-          "title": "Meet Your Instructor: Noah Gift (Pragmatic AI Labs)",
-          "url": "https://www.youtube.com/watch?v=LtWlSz7455w"
         }
       ],
       "tags": [
         "duke",
         "mlops",
-        "interpretable-ml",
+        "python",
         "aws",
         "university"
       ],
@@ -2206,8 +2315,8 @@
     {
       "id": "track-a-zero-code",
       "badge": "Track A · Zero Code",
-      "title": "Non-Technical Staff, Managers & Executives",
-      "audience": "Everyday knowledge workers, team leads, and directors building office fluency, clear mental models, and leadership judgment without writing code.",
+      "title": "Everyday AI for Staff and Leaders",
+      "audience": "For office staff, team leads, and directors who want to use AI with confidence in daily work and guide their teams well. No coding needed.",
       "tiers": [
         1,
         2
@@ -2215,44 +2324,212 @@
       "weeks": [
         {
           "week": 1,
-          "title": "Literacy & Mental Models",
-          "focus": "Complete Elements of AI Part 1 or Andrew Ng's AI for Everyone, then watch 3Blue1Brown on how LLMs work and Andrej Karpathy's How I Use LLMs.",
+          "title": "How AI Works, in Plain Words",
+          "focus": "Get a plain-language picture of what AI is, how chat tools like ChatGPT and Claude produce their answers, and where they slip, so you can use them with confidence and catch their mistakes. No code.",
           "hubIds": [
             "university-of-helsinki-elements-of-ai",
             "andrew-ng-deeplearning-ai",
             "3blue1brown",
             "andrej-karpathy"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "AI for Everyone by Andrew Ng",
+              "url": "https://www.youtube.com/watch?v=JPcx9qHzzgk",
+              "hubId": "andrew-ng-deeplearning-ai",
+              "creator": "DeepLearningAI",
+              "minutes": 8,
+              "published": "2026-03-23",
+              "why": "Andrew Ng's opening lesson for AI for Everyone: where AI adds value, what the term means, and what the full course covers."
+            },
+            {
+              "kind": "course",
+              "title": "AI for Everyone",
+              "url": "https://www.deeplearning.ai/courses/ai-for-everyone",
+              "hubId": "andrew-ng-deeplearning-ai",
+              "creator": "DeepLearning.AI",
+              "effortLabel": "Week 1 lessons this week, about 2 to 3 hours; full course about 7 hours, self-paced",
+              "costLabel": "Free to watch; certificate is paid",
+              "why": "Andrew Ng explains AI terms, limits, and good first projects in business language, with no math or code."
+            },
+            {
+              "kind": "video",
+              "title": "Large Language Models explained briefly",
+              "url": "https://www.youtube.com/watch?v=LPZh9BOjkQs",
+              "hubId": "3blue1brown",
+              "creator": "3Blue1Brown",
+              "minutes": 8,
+              "published": "2024-11-20",
+              "why": "An 8 minute animated picture of how chat tools predict text, which explains why they can sound sure and still be wrong."
+            },
+            {
+              "kind": "video",
+              "title": "How I use LLMs",
+              "url": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
+              "hubId": "andrej-karpathy",
+              "creator": "Andrej Karpathy",
+              "minutes": 131,
+              "published": "2025-02-27",
+              "why": "A long, practical tour of everyday chat tool use: files, search, voice, and when to double check. Watch in two sittings."
+            },
+            {
+              "kind": "course",
+              "title": "Elements of AI: Introduction to AI",
+              "url": "https://course.elementsofai.com/",
+              "hubId": "university-of-helsinki-elements-of-ai",
+              "creator": "University of Helsinki",
+              "effortLabel": "Optional swap for AI for Everyone; start with chapter 1, about 4 to 8 hours",
+              "costLabel": "Free",
+              "why": "Prefer reading to video? This free text course covers the same ground with short exercises."
+            }
           ]
         },
         {
           "week": 2,
-          "title": "Daily Office Execution",
-          "focus": "Focus strictly on your workplace suite: Leila Gharani and Lisa Crosbie for Microsoft 365 and Excel, or Jeff Su and Grace Leung for Google Workspace, Notion, Gemini Notebook, and Claude Cowork.",
+          "title": "AI in Your Office Apps",
+          "focus": "Pick your workplace suite and learn the everyday AI moves inside it: Copilot for Microsoft 365 (items 1 and 2) or Gemini and NotebookLM for Google Workspace (items 3 and 4). Try three prompts on real work.",
           "hubIds": [
             "leila-gharani",
             "lisa-crosbie",
             "jeff-su",
             "grace-leung"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "You've Got a Copilot License at Work: Watch This First",
+              "url": "https://www.youtube.com/watch?v=EhtnFVFOPz4",
+              "hubId": "lisa-crosbie",
+              "creator": "Lisa Crosbie",
+              "minutes": 26,
+              "published": "2026-11-10",
+              "why": "Microsoft 365: where Copilot shows up in Outlook, Word, Excel, and Teams, and what to type in that blank box."
+            },
+            {
+              "kind": "video",
+              "title": "10 Copilot Chat Prompts I Use Every Week",
+              "url": "https://www.youtube.com/watch?v=oAbLb-K8VZo",
+              "hubId": "leila-gharani",
+              "creator": "Leila Gharani",
+              "minutes": 14,
+              "published": "2026-01-08",
+              "why": "Microsoft 365: ten ready-to-copy Copilot Chat prompts for email triage, weekly plans, and finding lost files."
+            },
+            {
+              "kind": "video",
+              "title": "Master Gemini 3.1 for Work in 12 Minutes (2026)",
+              "url": "https://www.youtube.com/watch?v=bTLmt9BKGVc",
+              "hubId": "jeff-su",
+              "creator": "Jeff Su",
+              "minutes": 13,
+              "published": "2025-12-16",
+              "why": "Google Workspace: the Gemini features that matter for office work, including searching across your Workspace files."
+            },
+            {
+              "kind": "video",
+              "title": "Gemini Notebook (NotebookLM) is becoming the Most Essential AI Tool (7 Use Cases to Try!)",
+              "url": "https://www.youtube.com/watch?v=8nzt_xzsyq8",
+              "hubId": "grace-leung",
+              "creator": "Grace Leung",
+              "minutes": 18,
+              "published": "2026-01-16",
+              "why": "Google Workspace: turn your own documents into briefings, slides, and tables with Gemini Notebook (NotebookLM)."
+            }
           ]
         },
         {
           "week": 3,
-          "title": "First Working Mini-App",
-          "focus": "Complete Build with Andrew, then replicate one focused 20-minute build from Peter Yang or Austin Marchese using Claude Artifacts, Lovable, or Google AI Studio.",
+          "title": "Build Your First Small Tool",
+          "focus": "Build a small working tool, such as a tracker, form, or quiz, just by describing it in plain words. Everything runs in your web browser with no installs, using Claude Artifacts or Google AI Studio.",
           "hubIds": [
             "andrew-ng-deeplearning-ai",
             "peter-yang",
             "austin-marchese"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "Build Your Own App In Just 30 Minutes! Full Course with Andrew Ng",
+              "url": "https://www.youtube.com/watch?v=ff3j4olCUig",
+              "hubId": "andrew-ng-deeplearning-ai",
+              "creator": "DeepLearningAI",
+              "minutes": 26,
+              "published": "2026-06-02",
+              "why": "Build with Andrew: describe an app in words, let AI build it in your browser, then fix and adjust it step by step."
+            },
+            {
+              "kind": "video",
+              "title": "Stop Watching Tutorials - Build These 4 Claude Artifacts to 10x Output",
+              "url": "https://www.youtube.com/watch?v=QBClwotyT3Y",
+              "hubId": "austin-marchese",
+              "creator": "Austin Marchese",
+              "minutes": 16,
+              "published": "2026-10-29",
+              "why": "Four small work tools you can make in Claude Artifacts in the browser, starting with a map of where your time goes."
+            },
+            {
+              "kind": "video",
+              "title": "Gemini 3.1 + New AI Studio Is Here: Full Prototyping Tutorial in 18 Minutes",
+              "url": "https://www.youtube.com/watch?v=2sLO9NYr8Rc",
+              "hubId": "peter-yang",
+              "creator": "Peter Yang",
+              "minutes": 18,
+              "published": "2026-02-19",
+              "why": "A five step routine for building and refining a working prototype in free Google AI Studio, right in the browser."
+            }
           ]
         },
         {
           "week": 4,
-          "title": "Strategic Judgment & Team Habits",
-          "focus": "Follow Prof. Ethan Mollick (Wharton), Every / Dan Shipper, and Nate B. Jones to shape team adoption habits, governance, and practical workflow redesign.",
+          "title": "Lead Your Team's AI Habits",
+          "focus": "Lead your team's AI adoption: agree when to trust AI and when to check it, make an honest deal with staff, run one small pilot that proves value, and track what actually changed in the work.",
           "hubIds": [
             "wharton-ethan-mollick",
             "every-dan-shipper",
             "nate-b-jones"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "Wharton's Ethan Mollick: Don’t Let AI Do Your Thinking",
+              "url": "https://www.youtube.com/watch?v=SuuPiuLQvDk",
+              "hubId": "wharton-ethan-mollick",
+              "creator": "Knowledge at Wharton",
+              "minutes": 12,
+              "published": "2026-11-10",
+              "why": "Mollick on the uneven strengths of AI, keeping your team's judgment, and why clear norms work better than bans."
+            },
+            {
+              "kind": "video",
+              "title": "Why Your Best Employees Quit Using AI After 3 Weeks (And the 6 Skills That Would Have Saved Them)",
+              "url": "https://www.youtube.com/watch?v=EZ4EjJ0iDDQ",
+              "hubId": "nate-b-jones",
+              "creator": "AI News & Strategy Daily | Nate B Jones",
+              "minutes": 22,
+              "published": "2026-01-25",
+              "why": "Why tool training alone fades after a few weeks, and the judgment skills to build into your team instead."
+            },
+            {
+              "kind": "video",
+              "title": "29% Of Your Employees Are Sabotaging Your AI Rollout. The Fix Is 3 Things.",
+              "url": "https://www.youtube.com/watch?v=JIGaCPv44QI",
+              "hubId": "nate-b-jones",
+              "creator": "AI News & Strategy Daily | Nate B Jones",
+              "minutes": 18,
+              "published": "2026-08-09",
+              "why": "Why staff quietly resist AI rollouts, and three leader moves: an honest job commitment, a narrow pilot, and protected work."
+            },
+            {
+              "kind": "video",
+              "title": "Anthropic & Ode Engineers on How Established Companies Win with AI",
+              "url": "https://www.youtube.com/watch?v=7rNz3bheY6k",
+              "hubId": "every-dan-shipper",
+              "creator": "Every",
+              "minutes": 31,
+              "published": "2026-11-16",
+              "why": "A panel on finding the workflows worth changing, measuring whether AI helps, and getting teams to actually adopt it."
+            }
           ]
         }
       ]
@@ -2260,56 +2537,8 @@
     {
       "id": "track-b-data-analytics",
       "badge": "Track B · Data & Pipelines",
-      "title": "Data Analyst Moving Into AI Pipelines",
-      "audience": "Business analysts and reporting staff pairing SQL, DuckDB, and Python with privacy-first AI pipelines and enterprise lakehouse patterns.",
-      "tiers": [
-        2,
-        3
-      ],
-      "weeks": [
-        {
-          "week": 1,
-          "title": "Core Modern Data Stack",
-          "focus": "Refresh SQL, DuckDB, Python, and Git fundamentals with Luke Barousse's free Data Engineer Bootcamp.",
-          "hubIds": [
-            "luke-barousse"
-          ]
-        },
-        {
-          "week": 2,
-          "title": "Architecture & Tool Selection",
-          "focus": "Watch Data with Baraa and Seattle Data Guy to compare modern warehouse and lakehouse patterns before committing to enterprise tools.",
-          "hubIds": [
-            "data-with-baraa",
-            "seattle-data-guy"
-          ]
-        },
-        {
-          "week": 3,
-          "title": "Python AI & Data Privacy",
-          "focus": "Build foundational pipelines with Dave Ebbelaar's plain-Python AI agent walkthroughs and Thu Vu's GraphRAG and privacy-first workflows.",
-          "hubIds": [
-            "dave-ebbelaar",
-            "thu-vu"
-          ]
-        },
-        {
-          "week": 4,
-          "title": "Enterprise & Academic Depth",
-          "focus": "Review Databricks Genie One and Lakebase demos, CMU 15-445 database lectures for systems grounding, and Duke's free Interpretable ML faculty talks for model explainability.",
-          "hubIds": [
-            "databricks",
-            "carnegie-mellon-university",
-            "duke-university"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "track-c-agent-builder",
-      "badge": "Track C · Agent Builder",
-      "title": "Builder Shipping Production Agentic Apps & Workflows",
-      "audience": "Low-code builders, IT practitioners, and developers moving from visual automation to spec-driven production agents and zero-trust security.",
+      "title": "AI for Data Analysts",
+      "audience": "For business analysts and reporting staff ready to pair SQL, Python, and DuckDB with AI, keep data private, and understand the large data platforms their organization may use.",
       "tiers": [
         2,
         3,
@@ -2318,43 +2547,477 @@
       "weeks": [
         {
           "week": 1,
-          "title": "Foundational Agent Patterns",
-          "focus": "Study Andrew Ng's Agentic AI plain-Python patterns alongside Anthropic Academy's Claude Code 101, Agent Skills (Reusable Checklists), and Intro to MCP (Universal Plug).",
+          "title": "Set Up Your Data Toolkit",
+          "focus": "Set up a working local data toolkit: see how data moves from source to report, learn what SQL and Python do for an analyst, and have Claude answer questions about a DuckDB data file and build a dashboard.",
           "hubIds": [
-            "andrew-ng-deeplearning-ai",
-            "anthropic-academy"
+            "luke-barousse"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "How I Would Learn to be a Data Engineer",
+              "url": "https://www.youtube.com/watch?v=_-DzZeixu0w",
+              "hubId": "luke-barousse",
+              "creator": "Luke Barousse",
+              "minutes": 39,
+              "published": "2026-05-11",
+              "why": "A plain tour of how data moves from source to report, the main tools, and which skills to learn first."
+            },
+            {
+              "kind": "video",
+              "title": "How I use SQL as a Data Analyst",
+              "url": "https://www.youtube.com/watch?v=GEBzsz8ZSXs",
+              "hubId": "luke-barousse",
+              "creator": "Luke Barousse",
+              "minutes": 16,
+              "published": "2022-01-28",
+              "why": "What SQL is, how an analyst writes a query, and which databases and editors to start with, in about 15 minutes."
+            },
+            {
+              "kind": "video",
+              "title": "How I use Python as a Data Analyst",
+              "url": "https://www.youtube.com/watch?v=iNEwkaYmPqY",
+              "hubId": "luke-barousse",
+              "creator": "Luke Barousse",
+              "minutes": 14,
+              "published": "2022-11-25",
+              "why": "How an analyst uses Python day to day: collecting data, cleaning it, exploring it, and building a simple app."
+            },
+            {
+              "kind": "video",
+              "title": "Claude Data Tutorial: Build a Dashboard Fast",
+              "url": "https://www.youtube.com/watch?v=wO6udNSG_Ic",
+              "hubId": "luke-barousse",
+              "creator": "Luke Barousse",
+              "minutes": 20,
+              "published": "2026-11-18",
+              "why": "A five-step way to ask Claude questions about a DuckDB data file and turn the answers into a dashboard."
+            }
           ]
         },
         {
           "week": 2,
-          "title": "Visual & Hybrid Orchestration",
-          "focus": "Complete n8n Official's 7-part Agents Course (especially when to use a workflow versus an agent), backed by Ryan & Matt Data Science for node basics and Cole Medin for MCP + Supabase RAG.",
+          "title": "How Data Systems Fit Together",
+          "focus": "Learn the difference between a data warehouse, a data lake, and a lakehouse, the pipeline patterns you will meet at work, and how Databricks, Snowflake, and Fabric compare, so you can question vendor pitches before buying.",
           "hubIds": [
-            "n8n-official",
-            "ryan-and-matt-data-science",
-            "cole-medin"
+            "data-with-baraa",
+            "seattle-data-guy"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "What Is a Data Architecture? Vendor Diagrams vs the Real One",
+              "url": "https://www.youtube.com/watch?v=SNVuEZz3bLo",
+              "hubId": "data-with-baraa",
+              "creator": "Data with Baraa",
+              "minutes": 10,
+              "published": "2026-08-27",
+              "why": "Explains what a data architecture really is and why many diagrams you find online are vendor ads."
+            },
+            {
+              "kind": "video",
+              "title": "Data Warehouse vs Data Lake vs Lakehouse: Which One Should You Build?",
+              "url": "https://www.youtube.com/watch?v=Grx95nfsz08",
+              "hubId": "data-with-baraa",
+              "creator": "Data with Baraa",
+              "minutes": 19,
+              "published": "2026-09-16",
+              "why": "Compares warehouse, lake, and lakehouse, shows where each one breaks, and how to choose."
+            },
+            {
+              "kind": "video",
+              "title": "Common Data Pipeline Patterns You’ll See in the Real World - Types Of Data Pipelines You'll Build",
+              "url": "https://www.youtube.com/watch?v=htAipJ6yYFs",
+              "hubId": "seattle-data-guy",
+              "creator": "Seattle Data Guy",
+              "minutes": 13,
+              "published": "2026-01-23",
+              "why": "Walks through the pipeline types you will meet at work, starting from the spreadsheet lookups you already build."
+            },
+            {
+              "kind": "video",
+              "title": "Databricks vs Snowflake vs Fabric: Which One Should You Learn?",
+              "url": "https://www.youtube.com/watch?v=yPGEQ8vtuOw",
+              "hubId": "data-with-baraa",
+              "creator": "Data with Baraa",
+              "minutes": 26,
+              "published": "2026-07-29",
+              "why": "Compares Databricks, Snowflake, and Fabric on storage, compute, pricing, and best fit. Skip the ad at 11:42."
+            },
+            {
+              "kind": "video",
+              "title": "What It Actually Takes to Build a Data Pipeline System From Scratch - And Why You Probably Shouldn't",
+              "url": "https://www.youtube.com/watch?v=x49RvRnjlVc",
+              "hubId": "seattle-data-guy",
+              "creator": "Seattle Data Guy",
+              "minutes": 16,
+              "published": "2026-04-01",
+              "why": "What building your own pipeline system really takes, and why a proven tool is often the better choice."
+            }
           ]
         },
         {
           "week": 3,
-          "title": "Spec-Driven Production & Security",
-          "focus": "Study Brian Casel (Agent OS v3), IndyDevDan (builder-validator subagents and agentic security), Ray Amjad (verifiers and harness engineering), and Technovangelist (Tailscale VPS lockdown).",
+          "title": "Python, AI, and Keeping Data Private",
+          "focus": "Keep confidential data out of cloud AI tools, build a simple AI agent in plain Python, run AI models on your own laptop, and see how GraphRAG (search over a map of connected facts) answers harder questions.",
+          "hubIds": [
+            "dave-ebbelaar",
+            "thu-vu"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "Don't Give AI Your Data: How I (Actually) Use Claude Code for Data Analysis",
+              "url": "https://www.youtube.com/watch?v=IPKOx66fogE",
+              "hubId": "thu-vu",
+              "creator": "Thu Vu",
+              "minutes": 17,
+              "published": "2026-11-05",
+              "why": "Make fake stand-in data on your laptop so Claude Code can write the analysis without seeing real records."
+            },
+            {
+              "kind": "video",
+              "title": "Building AI Agents in Pure Python - Beginner Course",
+              "url": "https://www.youtube.com/watch?v=bZzyPscbtI8",
+              "hubId": "dave-ebbelaar",
+              "creator": "Dave Ebbelaar",
+              "minutes": 47,
+              "published": "2025-02-01",
+              "why": "Builds an AI agent step by step in plain Python: API calls, structured output, tools, memory, and simple workflows."
+            },
+            {
+              "kind": "video",
+              "title": "Learn Local AI in 30 Minutes - Run LLMs locally for FREE",
+              "url": "https://www.youtube.com/watch?v=OSnAd5SuT_k",
+              "hubId": "dave-ebbelaar",
+              "creator": "Dave Ebbelaar",
+              "minutes": 30,
+              "published": "2026-11-11",
+              "why": "Run open AI models on your own laptop with Ollama so data stays put. The first 11 minutes cover the essentials."
+            },
+            {
+              "kind": "video",
+              "title": "GraphRAG: Building a Smarter AI System (full walkthrough)",
+              "url": "https://www.youtube.com/watch?v=JTVx6i6MzVw",
+              "hubId": "thu-vu",
+              "creator": "Thu Vu",
+              "minutes": 36,
+              "published": "2026-04-14",
+              "why": "Builds a GraphRAG system that maps how facts connect, and explains when it beats standard document search."
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "AI on Company Data Platforms",
+          "focus": "See how an enterprise platform puts AI next to company data with access rules in place (Genie in Excel, Genie One, Unity Catalog), then finish with a Carnegie Mellon lecture on what AI agents are and how they work.",
+          "hubIds": [
+            "databricks",
+            "carnegie-mellon-university"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "Bring Genie into Microsoft Excel",
+              "url": "https://www.youtube.com/watch?v=OtASycw_6bQ",
+              "hubId": "databricks",
+              "creator": "Databricks",
+              "minutes": 6,
+              "published": "2026-11-23",
+              "why": "Shows Genie One inside Excel: ask questions about company data, pull the results into a worksheet, and follow up."
+            },
+            {
+              "kind": "video",
+              "title": "Introducing Genie One: the AI coworker that understands your data (with demo)",
+              "url": "https://www.youtube.com/watch?v=6W3BnCgoYVA",
+              "hubId": "databricks",
+              "creator": "Databricks",
+              "minutes": 22,
+              "published": "2026-06-23",
+              "why": "Why AI agents stumble on company data, how Genie One adds business context to fix that, and a 7 minute demo."
+            },
+            {
+              "kind": "video",
+              "title": "Governing AI Agents with Unity Catalog and  Unity Gateway on Databricks | Unity Catalog Demo",
+              "url": "https://www.youtube.com/watch?v=IF0ZHmscRXM",
+              "hubId": "databricks",
+              "creator": "Databricks",
+              "minutes": 6,
+              "published": "2026-10-26",
+              "why": "Shows access rules at work: the same question to the same agent returns different answers based on what each user may see."
+            },
+            {
+              "kind": "video",
+              "title": "CMU AI Agents 2026: 1. What are Agents and How Do They Work?",
+              "url": "https://www.youtube.com/watch?v=UwfjzyLnvMg",
+              "hubId": "carnegie-mellon-university",
+              "creator": "Graham Neubig",
+              "minutes": 68,
+              "published": "2026-09-08",
+              "why": "A standalone Carnegie Mellon lecture on what AI agents are and how they work, from the 2026 AI Agents course."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "track-c-agent-builder",
+      "badge": "Track C · Agent Builder",
+      "title": "Build AI Agents and Workflows You Can Trust",
+      "audience": "For low-code builders, IT staff, and developers moving from drag-and-drop automation to agents that follow a written plan and run securely in real use.",
+      "tiers": [
+        2,
+        3,
+        4
+      ],
+      "weeks": [
+        {
+          "week": 1,
+          "title": "How Agents Work",
+          "focus": "Learn the core agent patterns (reflection, tool use, planning, teamwork), set up Claude Code, and see how MCP (Universal Plug) and written specs keep an agent on track.",
+          "hubIds": [
+            "andrew-ng-deeplearning-ai",
+            "anthropic-academy"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "AI Dev 26 x SF: Andrew Ng: The Future of Software Engineering",
+              "url": "https://www.youtube.com/watch?v=g8um2AEf5ZA",
+              "hubId": "andrew-ng-deeplearning-ai",
+              "creator": "DeepLearningAI",
+              "minutes": 19,
+              "published": "2026-05-20",
+              "why": "A short talk from Andrew Ng on how coding agents are changing who builds software and which skills now matter most."
+            },
+            {
+              "kind": "course",
+              "title": "Agentic AI",
+              "url": "https://www.deeplearning.ai/courses/agentic-ai/",
+              "hubId": "andrew-ng-deeplearning-ai",
+              "creator": "DeepLearning.AI",
+              "effortLabel": "About 10 hours, self-paced (the 31 video lessons alone run about 3 hours)",
+              "costLabel": "Free to watch; graded labs and certificate need DeepLearning.AI Pro",
+              "why": "Andrew Ng teaches the four agent patterns (reflection, tool use, planning, teamwork) plus how to test and improve an agent."
+            },
+            {
+              "kind": "course",
+              "title": "Claude Code 101",
+              "url": "https://academy.claude.com/courses/claude-code-101",
+              "hubId": "anthropic-academy",
+              "creator": "Anthropic Academy",
+              "effortLabel": "About 1.5 hours, 12 lessons, self-paced",
+              "costLabel": "Free course and badge; hands-on parts need a paid Claude plan or API key",
+              "why": "Covers the agent loop, project memory files, subagents, Skills (Reusable Checklists), MCP (Universal Plug), and hooks in one course."
+            },
+            {
+              "kind": "video",
+              "title": "AI Dev 25 x NYC | Scott Yak: Building MCP Servers That Make Agents More Effective",
+              "url": "https://www.youtube.com/watch?v=Xel_mF5CCAo",
+              "hubId": "andrew-ng-deeplearning-ai",
+              "creator": "DeepLearningAI",
+              "minutes": 27,
+              "published": "2025-12-05",
+              "why": "Lessons from Datadog on designing MCP (Universal Plug) tools so an agent can actually finish its task."
+            },
+            {
+              "kind": "video",
+              "title": "Full Course: Spec-Driven Development with Coding Agents",
+              "url": "https://www.youtube.com/watch?v=hy8UstR2NEg",
+              "hubId": "andrew-ng-deeplearning-ai",
+              "creator": "DeepLearningAI",
+              "minutes": 62,
+              "published": "2026-09-22",
+              "why": "Shows how to write a plain markdown spec first, then have a coding agent build and check the work against it."
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Workflows and Agents in n8n",
+          "focus": "Decide when a task needs a fixed workflow versus an agent, learn the core n8n building blocks, then build an n8n agent with tools and a searchable knowledge base.",
+          "hubIds": [
+            "n8n-official",
+            "ryan-and-matt-data-science",
+            "cole-medin"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "When to Use an Agent vs Workflow (n8n Agents Course 2/7)",
+              "url": "https://www.youtube.com/watch?v=xhvt1cfPS68",
+              "hubId": "n8n-official",
+              "creator": "n8n",
+              "minutes": 9,
+              "published": "2026-11-26",
+              "why": "Explains how an agent differs from a fixed workflow and when each one is the better fit for a task."
+            },
+            {
+              "kind": "video",
+              "title": "13 n8n Workflow Concepts For Beginners (2026 Update)",
+              "url": "https://www.youtube.com/watch?v=UvaNXHkH3-s",
+              "hubId": "ryan-and-matt-data-science",
+              "creator": "Ryan & Matt Data Science",
+              "minutes": 42,
+              "published": "2026-01-16",
+              "why": "Walks through triggers, nodes, and how data moves between steps, the basics every n8n build depends on."
+            },
+            {
+              "kind": "video",
+              "title": "Set Up Your Agent (n8n Agents Course 3/7)",
+              "url": "https://www.youtube.com/watch?v=FGGU8nB4Tfw",
+              "hubId": "n8n-official",
+              "creator": "n8n",
+              "minutes": 10,
+              "published": "2026-11-30",
+              "why": "Builds a sales desk agent: instructions, a spending cap, rules against made-up answers, and safe publishing."
+            },
+            {
+              "kind": "video",
+              "title": "Give Your Agent Tools (n8n Agents Course 5/7)",
+              "url": "https://www.youtube.com/watch?v=1OkRZXH7ZAs",
+              "hubId": "n8n-official",
+              "creator": "n8n",
+              "minutes": 16,
+              "published": "2026-12-04",
+              "why": "Connects the agent to real data through tools and MCP (Universal Plug), and shows why clear tool names matter."
+            },
+            {
+              "kind": "video",
+              "title": "Your ULTIMATE n8n RAG AI Agent Template just got a Massive Upgrade",
+              "url": "https://www.youtube.com/watch?v=iV5RZ_XKXBc",
+              "hubId": "cole-medin",
+              "creator": "Cole Medin",
+              "minutes": 19,
+              "published": "2025-09-03",
+              "why": "A free n8n template that lets an agent search your documents and tables, with tips that make its answers more accurate."
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Plan, Check, and Lock Down",
+          "focus": "Plan builds with written specs, pair a builder agent with a checker agent, add a verification step, and lock down both the agent's commands and the server it runs on.",
           "hubIds": [
             "brian-casel",
             "indydevdan",
             "ray-amjad",
             "technovangelist"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "Agent OS v3: Leaner & Smarter for Building in 2026",
+              "url": "https://www.youtube.com/watch?v=mcxgLB5-eZc",
+              "hubId": "brian-casel",
+              "creator": "Brian Casel",
+              "minutes": 24,
+              "published": "2026-01-22",
+              "why": "Shows a free system for writing down your standards and specs so a coding agent follows them on every task."
+            },
+            {
+              "kind": "video",
+              "title": "Claude Code Task System: ANTI-HYPE Agentic Coding (Advanced)",
+              "url": "https://www.youtube.com/watch?v=4_2j5wgt_ds",
+              "hubId": "indydevdan",
+              "creator": "IndyDevDan",
+              "minutes": 28,
+              "published": "2026-02-02",
+              "why": "Pairs builder agents with checker agents that review each other's work through a shared task list."
+            },
+            {
+              "kind": "video",
+              "title": "Anthropic Says Your Agents Need a Verification Layer",
+              "url": "https://www.youtube.com/watch?v=DNwMbJf5SAI",
+              "hubId": "ray-amjad",
+              "creator": "Ray Amjad",
+              "minutes": 25,
+              "published": "2026-11-23",
+              "why": "Explains how to give agents a way to test and prove their own work before a person reviews it."
+            },
+            {
+              "kind": "video",
+              "title": "Engineers, DELETE the BASH Tool: Agentic Security For Pi Agent and Claude Code",
+              "url": "https://www.youtube.com/watch?v=yBcmIoA-vGs",
+              "hubId": "indydevdan",
+              "creator": "IndyDevDan",
+              "minutes": 31,
+              "published": "2026-05-11",
+              "why": "Five levels of limiting what commands an agent can run, from polite requests to removing risky tools entirely."
+            },
+            {
+              "kind": "video",
+              "title": "Make Your VPS Invisible to Scanners",
+              "url": "https://www.youtube.com/watch?v=80RgadVSLLc",
+              "hubId": "technovangelist",
+              "creator": "Matt Williams",
+              "minutes": 17,
+              "published": "2026-05-07",
+              "why": "Closes every public port on a rented server and reaches your agent apps only over a private Tailscale network."
+            }
           ]
         },
         {
           "week": 4,
-          "title": "Frontier Academic Grounding",
-          "focus": "Work selectively through CMU 11-768 AI Agents (Fall 2026), Stanford CS329Z Engineering AI Agents, UC Berkeley RDI's Agentic AI MOOC, and AI Engineer conference talks.",
+          "title": "What Researchers Are Learning",
+          "focus": "Hear how researchers and senior builders think about agents in practice: when an agent is worth it, what goes wrong at scale, and how to keep agents safe in production.",
           "hubIds": [
             "carnegie-mellon-university",
             "stanford-online",
             "uc-berkeley-rdi",
             "ai-engineer"
+          ],
+          "watchList": [
+            {
+              "kind": "video",
+              "title": "How We Build Effective Agents: Barry Zhang, Anthropic",
+              "url": "https://www.youtube.com/watch?v=D7_ipDqhtwk",
+              "hubId": "ai-engineer",
+              "creator": "AI Engineer",
+              "minutes": 15,
+              "published": "2025-04-04",
+              "why": "Anthropic's case for using agents only where they pay off, keeping them simple, and thinking from the agent's point of view."
+            },
+            {
+              "kind": "video",
+              "title": "Andrew Ng on Building AI Agents | Stanford CS329Z Fireside Chat with Andrew Ng & Diyi Yang",
+              "url": "https://www.youtube.com/watch?v=aDHf1r6ZZRA",
+              "hubId": "stanford-online",
+              "creator": "Stanford Online",
+              "minutes": 71,
+              "published": "2026-11-27",
+              "why": "Andrew Ng explains what separates strong agent-building teams, including testing agents and studying their mistakes."
+            },
+            {
+              "kind": "video",
+              "title": "CMU AI Agents 2026: 14. Lessons from Building OpenHands",
+              "url": "https://www.youtube.com/watch?v=VAzZkT68h2Q",
+              "hubId": "carnegie-mellon-university",
+              "creator": "Graham Neubig",
+              "minutes": 69,
+              "published": "2026-10-19",
+              "why": "A CMU lecture on what the team learned building and running a widely used open-source coding agent."
+            },
+            {
+              "kind": "video",
+              "title": "Bo Li - Securing AI Agents: From Risk Assessment and Runtime Guardrails to Self Improvement and...",
+              "url": "https://www.youtube.com/watch?v=RqTX7KXukZ4",
+              "hubId": "uc-berkeley-rdi",
+              "creator": "Berkeley RDI",
+              "minutes": 13,
+              "published": "2026-08-12",
+              "why": "Bo Li on the security threats agents face, red teaming them for risks before launch, and guardrails that enforce safety rules as they run."
+            },
+            {
+              "kind": "video",
+              "title": "Deterministic Infra for Non-Deterministic AI Agents - Nishant Gupta, Meta Superintelligence Labs",
+              "url": "https://www.youtube.com/watch?v=APh1Vx0oLmQ",
+              "hubId": "ai-engineer",
+              "creator": "AI Engineer",
+              "minutes": 7,
+              "published": "2026-06-28",
+              "why": "A short Meta talk on the retries, monitoring, limits, and guardrails a platform needs around agents that do not always behave the same."
+            }
           ]
         }
       ]
@@ -2362,56 +3025,56 @@
   ],
   "ratingRubric": [
     {
-      "name": "Signal-to-Hype Ratio",
+      "name": "Substance Over Hype",
       "weight": "35%",
-      "detail": "Rewards candid, grounded teaching and lowers scores for clickbait or heavy paid-community funnels when free sources match the same depth."
+      "detail": "Rewards honest, grounded teaching. Lowers the score for clickbait or heavy pushes into paid communities when free sources go just as deep."
     },
     {
-      "name": "Late-2026 Currency",
+      "name": "Up to Date for Late 2026",
       "weight": "25%",
-      "detail": "Checks for active 2025 to 2026 coverage of current tools, open protocols (such as Model Context Protocol, or Universal Plug), and refreshed university syllabi."
+      "detail": "Checks for recent 2025 to 2026 coverage of current tools, open standards (such as Model Context Protocol, or Universal Plug), and updated university courses."
     },
     {
-      "name": "Pedagogical Clarity",
+      "name": "Clear Teaching",
       "weight": "25%",
-      "detail": "Evaluates how clearly mechanics, trade-offs, and step-by-step builds are explained for the channel's intended skill tier."
+      "detail": "Looks at how clearly the channel explains how things work, the trade-offs, and step-by-step builds for its intended skill level."
     },
     {
-      "name": "Free Access Integrity",
+      "name": "Honest About Cost",
       "weight": "15%",
-      "detail": "Rewards genuinely free YouTube playlists, open repositories, and official vendor academies while clearly flagging subscription paywalls and paid lab tiers."
+      "detail": "Rewards truly free YouTube playlists, open code, and official vendor courses, and flags subscription paywalls and paid lab tiers."
     }
   ],
   "advisories": [
     {
       "id": "coursera-preview-paywall",
-      "title": "Coursera Replaced Free Audit Mode with Module-1 Preview",
+      "title": "Coursera Now Opens Only Module 1 for Free",
       "tone": "warning",
-      "detail": "In August 2025, Coursera replaced full free auditing with Preview Mode across most specializations (affecting Duke, Wharton, and Vanderbilt). Only Module 1 is free before subsequent modules require Coursera Plus (~$59/month) or Financial Aid. Open YouTube university channels (Stanford Online, CMU, MIT OCW, Harvard CS50, UC Berkeley RDI, 3Blue1Brown, and Andrej Karpathy) and Elements of AI remain 100% free."
+      "detail": "In August 2025, Coursera replaced free full-course auditing with Preview Mode on most multi-course programs, including those from Duke, Wharton, and Vanderbilt. Module 1 is free; later modules need Coursera Plus (about $59/month) or financial aid. The university channels on YouTube (Stanford Online, CMU, MIT OCW, Harvard CS50, UC Berkeley RDI, 3Blue1Brown, and Andrej Karpathy) and Elements of AI are still free."
     },
     {
       "id": "automation-skool-funnels",
-      "title": "Use Free Automation Masterclasses; Vet Paid Skool Upsells Carefully",
+      "title": "Start With Free Automation Courses Before Paying for a Community",
       "tone": "warning",
-      "detail": "Several popular workflow creators publish strong 4-to-10-hour free YouTube courses, then pitch $200/month paid groups or high-ticket incubators. Start with the free YouTube builds and official n8n or vendor academies before paying for community bundles."
+      "detail": "Several popular automation creators post solid free YouTube courses of 4 to 10 hours, then pitch paid groups at $200/month or expensive incubator programs. Start with the free videos and the official n8n or vendor courses before you pay for a community."
     },
     {
       "id": "prototype-vs-production",
-      "title": "One-Shot Prototype Demos Are Not Production Software",
+      "title": "A Quick Demo App Is Not Finished Software",
       "tone": "warning",
-      "detail": "Fast vibe-coding videos can produce a clickable screen in under an hour, but they rarely handle user authentication, database Row Level Security, automated testing, or data privacy. Pair rapid build tutorials with spec-driven, security-focused creators and channels like Supabase, Brian Casel, IndyDevDan, or Technovangelist before sharing internal tools."
+      "detail": "Fast vibe coding videos can get you a clickable screen in under an hour, but they rarely cover sign-in, database access rules (Row Level Security), automated testing, or data privacy. Before you share an internal tool, pair quick build tutorials with channels that focus on planning and security, such as Supabase, Brian Casel, IndyDevDan, or Technovangelist (Matt Williams)."
     },
     {
       "id": "office-ai-shifts-late-2026",
       "title": "Late-2026 Office AI Shifts to Keep in Mind",
       "tone": "info",
-      "detail": "Microsoft retired the standalone Excel COPILOT function on September 14, 2026 while pivoting toward Copilot Workspaces and Teams Autopilot agents. Google rebranded NotebookLM to Gemini Notebook, Amazon introduced AWS Quick Docs/Sheets/Slides, and Anthropic Academy expanded to 28 to 29 free courses while archiving its older GitHub repo."
+      "detail": "Microsoft retired the standalone Excel COPILOT function on September 14, 2026, and is shifting toward Copilot Workspaces and Teams Autopilot agents. Google renamed NotebookLM to Gemini Notebook, Amazon introduced AWS Quick Docs, Sheets, and Slides, and Anthropic Academy grew to nearly 30 free courses and archived its older GitHub course collection."
     },
     {
       "id": "subscriber-count-myth",
-      "title": "Subscriber Count Does Not Equal Technical Depth",
+      "title": "Bigger Channels Are Not Always Deeper",
       "tone": "info",
-      "detail": "Large channels like 3Blue1Brown, MIT OpenCourseWare, Kevin Stratvert, and Leila Gharani excel at durable foundations and broad office software skills, while smaller specialist channels like IndyDevDan, Brian Casel, Ray Amjad, UC Berkeley RDI, and CMU's Graham Neubig often deliver the sharpest agentic engineering depth."
+      "detail": "Large channels such as 3Blue1Brown, MIT OpenCourseWare, Kevin Stratvert, and Leila Gharani are strong on lasting basics and broad office skills. Smaller specialist channels such as IndyDevDan, Brian Casel, Ray Amjad, UC Berkeley RDI, and CMU's Graham Neubig often go deeper on building with agents."
     }
   ]
 }

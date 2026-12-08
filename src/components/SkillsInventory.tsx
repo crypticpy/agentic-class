@@ -16,6 +16,8 @@ import {
   SlidersHorizontal,
   Square,
   CheckSquare,
+  Globe,
+  FolderOpen,
   X,
 } from "lucide-react";
 import { copyText } from "@/lib/clipboard";
@@ -27,6 +29,7 @@ import type {
   SkillCategory,
   WorkshopCategory,
 } from "@/lib/types";
+import { SkillInstallGuide } from "./SkillInstallGuide";
 
 interface SkillsInventoryProps {
   skills: SkillAsset[];
@@ -36,15 +39,37 @@ interface SkillsInventoryProps {
   platform?: PlatformId | null;
   focusedSkillSlug: string | null;
   onOpenTranslator?: (term?: string) => void;
+  /** Optional extra helper (for example the practice files toggle) shown with the other helpers. */
+  practicePack?: ReactNode;
 }
 
 type FilterKey = "all" | SkillCategory;
-type InstallTool =
-  | "claude"
-  | "copilot"
-  | "chatgpt"
-  | "gemini"
-  | "antigravity";
+type PreviewMode = "plain" | "prompt" | "file";
+
+// Checklists that will not work in a plain chat with no extra tools.
+const WEB_SEARCH_NEED = {
+  kind: "web",
+  badge: "Needs web search",
+  note: "Use a chat with web search or Research turned on, because this checklist checks live websites.",
+} as const;
+const SKILL_TOOL_NEEDS: Record<
+  string,
+  { kind: "web" | "folder"; badge: string; note: string }
+> = {
+  "peer-city-benchmarker": WEB_SEARCH_NEED,
+  "trend-briefing-builder": WEB_SEARCH_NEED,
+  "vendor-market-scanner": WEB_SEARCH_NEED,
+  "agent-build-reviewer": {
+    kind: "folder",
+    badge: "Needs a folder tool",
+    note: "Run it inside the agent tool that built the work (such as Claude Cowork, Copilot Cowork, or Codex), because it reviews the files in that folder.",
+  },
+  "plan-before-build": {
+    kind: "folder",
+    badge: "Best in a folder tool",
+    note: "Works best in an agent tool that can open your project folder. In a regular chat, paste or attach your notes instead.",
+  },
+};
 
 const CATEGORY_META: Record<
   SkillCategory,
@@ -81,13 +106,23 @@ function formatCardBlurb(description: string): string {
 }
 
 function renderInlineBold(text: string): ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
         <strong key={idx} className="font-semibold text-[var(--ink-primary)]">
-          {part.slice(2, -2)}
+          {renderInlineBold(part.slice(2, -2))}
         </strong>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="rounded bg-[var(--bg-warm-tint)] px-1 font-mono text-[11px] text-[var(--ink-primary)]"
+        >
+          {part.slice(1, -1)}
+        </code>
       );
     }
     return <span key={idx}>{part}</span>;
@@ -118,6 +153,27 @@ function renderPlainPreview(bodyMarkdown: string): ReactNode[] {
 
     if (!line) {
       i += 1;
+      continue;
+    }
+
+    // Fenced code block: show the contents as a sample box, without the ``` fences
+    if (line.startsWith("```")) {
+      const startIdx = i;
+      i += 1;
+      const codeLines: string[] = [];
+      while (i < lines.length && !lines[i].trim().startsWith("```")) {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      i += 1; // skip the closing fence
+      blocks.push(
+        <pre
+          key={`code-${startIdx}`}
+          className="my-1.5 overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 font-mono text-[11px] leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap"
+        >
+          {codeLines.join("\n")}
+        </pre>
+      );
       continue;
     }
 
@@ -298,6 +354,7 @@ export function SkillsInventory({
   platform = null,
   focusedSkillSlug,
   onOpenTranslator,
+  practicePack,
 }: SkillsInventoryProps) {
   const [filter, setFilter] = useState<FilterKey>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -307,24 +364,12 @@ export function SkillsInventory({
     message: string;
   } | null>(null);
   const [previewSlug, setPreviewSlug] = useState<string | null>(null);
-  const [showRawYaml, setShowRawYaml] = useState(false);
+  const [previewMode, setPreviewMode] = useState<PreviewMode>("plain");
   const [showInstallHelp, setShowInstallHelp] = useState(false);
-  const [installTool, setInstallTool] = useState<InstallTool>("claude");
   const [showPersonalizer, setShowPersonalizer] = useState(false);
   const [customGoal, setCustomGoal] = useState("");
   const [customAudience, setCustomAudience] = useState("");
   const [customNotes, setCustomNotes] = useState("");
-
-  useEffect(() => {
-    if (
-      platform === "copilot" ||
-      platform === "claude" ||
-      platform === "chatgpt" ||
-      platform === "gemini"
-    ) {
-      setInstallTool(platform);
-    }
-  }, [platform]);
 
   useEffect(() => {
     if (!focusedSkillSlug) return;
@@ -396,15 +441,13 @@ export function SkillsInventory({
       .filter(Boolean)
       .join("\n\n");
 
-    return [
-      "Follow the instructions below carefully. Keep your response clear, practical, and in plain language.",
-      "",
-      skill.bodyMarkdown,
-      "",
-      "---",
-      "My project context:",
-      contextLines,
-    ].join("\n");
+    // Every prompt ends with one bracketed paste line (see src/lib/skills.ts).
+    // Swap only that line, so the interview or paste footer above it stays.
+    const slot = /\n\[[^\n]*\]\s*$/;
+    if (slot.test(skill.copyPromptText)) {
+      return skill.copyPromptText.replace(slot, () => `\n${contextLines}`);
+    }
+    return `${skill.copyPromptText}\n${contextLines}`;
   }
 
   async function handleCopy(skill: SkillAsset) {
@@ -426,39 +469,43 @@ export function SkillsInventory({
       setCopyToast({
         status: "error",
         message:
-          "Clipboard access was blocked by your browser. Click Preview checklist below to select and copy the text manually.",
+          "Your browser blocked automatic copying. The full prompt is now open in a text box on this card: click inside it, press Ctrl+A (Cmd+A on a Mac), then Ctrl+C (Cmd+C).",
       });
       setPreviewSlug(skill.slug);
+      setPreviewMode("prompt");
+      setTimeout(() => {
+        const box = document.getElementById(`skill-prompt-${skill.slug}`);
+        if (box instanceof HTMLTextAreaElement) {
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+          box.focus();
+          box.select();
+        }
+      }, 80);
     }
   }
 
   return (
     <section
       id="skills"
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/45 py-14 sm:py-18"
+      className="border-t border-[var(--border-subtle)] bg-[var(--bg-warm-tint)]/45 pt-6 pb-14 sm:py-14"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-              Practical Toolkit · Reusable Checklists
+            <p className="hidden text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)] sm:block">
+              Toolkit · Reusable Checklists
             </p>
-            <h1 className="mt-2 text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
+            <h1 className="text-3xl font-semibold text-[var(--ink-primary)] sm:mt-2 sm:text-4xl">
               {skills.length} Reusable Checklists &amp; Copy-Paste Prompts
             </h1>
             <p className="mt-3 text-base text-[var(--ink-secondary)]">
-              Click <strong>Copy as Prompt</strong> to use any checklist right
-              away in Copilot, ChatGPT, Claude, or Gemini. Want to save a
-              checklist for repeated use? Each card also downloads as a portable{" "}
-              <a
-                href="https://agentskills.io/specification"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4"
-              >
-                agentskills.io
-              </a>{" "}
-              file or ZIP bundle.
+              Click <strong>Copy as Prompt</strong>, paste it into the AI chat
+              your organization approves (Copilot, ChatGPT, Claude, or Gemini),
+              and press Send. Most checklists work in any chat; a few need web
+              search or a folder tool, and their cards say so. The checklists
+              hold no private information, but what you paste in after them
+              might: use made-up practice data, or only what your approved tool
+              allows.
               {onOpenTranslator && (
                 <>
                   {" "}
@@ -606,6 +653,8 @@ export function SkillsInventory({
             </button>
           </div>
 
+          {practicePack}
+
           {showPersonalizer && (
             <div className="mt-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -616,7 +665,9 @@ export function SkillsInventory({
                   <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
                     Fill in any field below and every &ldquo;Copy as Prompt&rdquo;
                     button automatically includes your details instead of a blank
-                    placeholder. Stays in your browser only.
+                    placeholder. Nothing you type here is saved or sent
+                    anywhere; it only goes into the text you copy, and it clears
+                    when you leave this page.
                   </p>
                 </div>
                 {hasCustomContext && (
@@ -674,8 +725,8 @@ export function SkillsInventory({
                   htmlFor="skill-notes"
                   className="block text-xs font-semibold text-[var(--ink-secondary)]"
                 >
-                  Paste rough notes, sample rows, or draft text (Green data or
-                  scrubbed sample only)
+                  Paste rough notes, sample rows, or draft text (made-up or
+                  public data only, or a sample with names and IDs removed)
                 </label>
                 <textarea
                   id="skill-notes"
@@ -689,236 +740,7 @@ export function SkillsInventory({
             </div>
           )}
 
-          {showInstallHelp && (
-            <div className="mt-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-              <div className="flex flex-wrap gap-2">
-                {[
-                  {
-                    id: "claude" as const,
-                    label: "Claude / Claude Cowork",
-                    tier: "Free & Paid",
-                  },
-                  {
-                    id: "copilot" as const,
-                    label: "Microsoft Copilot",
-                    tier: "Free Chat / Paid Cowork",
-                  },
-                  {
-                    id: "chatgpt" as const,
-                    label: "ChatGPT",
-                    tier: "Free Projects / Paid & Work",
-                  },
-                  {
-                    id: "gemini" as const,
-                    label: "Google Gemini",
-                    tier: "Free & Workspace",
-                  },
-                  {
-                    id: "antigravity" as const,
-                    label: "Folder / Builder Tools (Advanced)",
-                    tier: "Antigravity / Codex / Cursor",
-                  },
-                ].map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setInstallTool(t.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                      installTool === t.id
-                        ? "bg-[var(--accent-teal)] text-white"
-                        : "bg-[var(--bg-warm-tint)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                    }`}
-                  >
-                    <span>{t.label}</span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                        installTool === t.id
-                          ? "bg-white/20 text-white"
-                          : "bg-[var(--bg-surface)] text-[var(--ink-muted)]"
-                      }`}
-                    >
-                      {t.tier}
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              <ol className="mt-3.5 space-y-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                {installTool === "claude" && (
-                  <>
-                    <li>
-                      <span className="mr-1.5 inline-block rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--safety-green-ink)]">
-                        Free &amp; Paid Plans
-                      </span>
-                      First turn on{" "}
-                      <strong>
-                        Settings → Capabilities → Create and edit files
-                      </strong>{" "}
-                      (required for Skills to run; on a work plan, your
-                      organization admin must also leave user-made skills
-                      enabled).
-                    </li>
-                    <li>
-                      1. Click <strong>ZIP Bundle</strong> under &ldquo;Save for
-                      reuse&rdquo; on any card to download{" "}
-                      <code className="font-mono text-xs">&lt;slug&gt;.zip</code>{" "}
-                      (already packaged with{" "}
-                      <code className="font-mono text-xs">
-                        &lt;slug&gt;/SKILL.md
-                      </code>{" "}
-                      inside).
-                    </li>
-                    <li>
-                      2. Open <strong>Customize → Skills → + → Create skill → Upload a skill</strong>{" "}
-                      and upload that ZIP file directly (Claude expects a ZIP
-                      folder, not a lone{" "}
-                      <code className="font-mono text-xs">.md</code> file).
-                    </li>
-                    <li>
-                      3. Chat normally. Claude loads the checklist automatically
-                      whenever your request matches its description.
-                    </li>
-                  </>
-                )}
-                {installTool === "copilot" && (
-                  <>
-                    <li>
-                      <span className="mr-1.5 inline-block rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--safety-green-ink)]">
-                        Free Copilot Chat
-                      </span>
-                      Click <strong>Copy as Prompt</strong> and paste straight
-                      into chat, or open{" "}
-                      <strong>Agents → Create agent</strong> (simple agents are
-                      free with work Copilot Chat) and paste the checklist into
-                      the instructions box.
-                    </li>
-                    <li>
-                      <span className="mr-1.5 inline-block rounded-full bg-[var(--bg-amber-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--safety-yellow-ink)]">
-                        Paid M365 Copilot Cowork
-                      </span>
-                      Requires a paid Microsoft 365 Copilot license plus IT
-                      activation of Cowork. Open{" "}
-                      <strong>
-                        Cowork → Plugins → Skills → Add → Upload skill
-                      </strong>{" "}
-                      and upload either the downloaded{" "}
-                      <strong>ZIP Bundle</strong> (
-                      <code className="font-mono text-xs">.zip</code>) or{" "}
-                      <code className="font-mono text-xs">SKILL.md</code> file.
-                    </li>
-                  </>
-                )}
-                {installTool === "chatgpt" && (
-                  <>
-                    <li>
-                      <span className="mr-1.5 inline-block rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--safety-green-ink)]">
-                        Free &amp; Personal Plans
-                      </span>
-                      Best option: open{" "}
-                      <strong>
-                        Sidebar → Projects → + New project → Project
-                        instructions
-                      </strong>{" "}
-                      and paste the checklist there (do{" "}
-                      <em>not</em> paste single-task checklists into global{" "}
-                      <strong>Settings → Personalization</strong>, because
-                      that affects every unrelated chat). You can also click{" "}
-                      <strong>Copy as Prompt</strong> in any normal chat.
-                    </li>
-                    <li>
-                      <span className="mr-1.5 inline-block rounded-full bg-[var(--bg-amber-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--safety-yellow-ink)]">
-                        Paid &amp; Work Plans
-                      </span>
-                      On paid personal plans where available, you can also save
-                      instructions inside a <strong>Custom GPT</strong> (note:
-                      OpenAI is transitioning Custom GPTs to Projects and
-                      Skills). On Business, Enterprise, Healthcare, or Edu work
-                      plans, open{" "}
-                      <strong>Sidebar → Plugins → Skills → Add → Upload</strong>{" "}
-                      and upload the downloaded checklist file.
-                    </li>
-                  </>
-                )}
-                {installTool === "gemini" && (
-                  <>
-                    <li>
-                      <span className="mr-1.5 inline-block rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--safety-green-ink)]">
-                        Free &amp; Google Workspace
-                      </span>
-                      Click <strong>SKILL.md</strong> under &ldquo;Save for
-                      reuse&rdquo; on any card. Your browser saves the file as{" "}
-                      <code className="font-mono text-xs">
-                        &lt;slug&gt;-SKILL.md
-                      </code>{" "}
-                      so multiple downloads do not overwrite each other.
-                    </li>
-                    <li>
-                      1. At{" "}
-                      <code className="font-mono text-xs">gemini.google.com</code>{" "}
-                      (web or Mac app), open{" "}
-                      <strong>Customize → Skills → Create → Upload</strong> and
-                      pick that file directly (no ZIP needed).
-                    </li>
-                    <li>
-                      2. Call your saved skill inside any chat by typing{" "}
-                      <code className="font-mono text-xs">/</code> or{" "}
-                      <code className="font-mono text-xs">@</code> followed by
-                      its name. (Note: if you ever move that file into a local
-                      folder tool like{" "}
-                      <code className="font-mono text-xs">
-                        .claude/skills/&lt;name&gt;/
-                      </code>{" "}
-                      or{" "}
-                      <code className="font-mono text-xs">
-                        .agents/skills/&lt;name&gt;/
-                      </code>
-                      , rename it back to{" "}
-                      <code className="font-mono text-xs">SKILL.md</code>.)
-                    </li>
-                    <li>
-                      3. On a phone, or if Skills is not visible yet on your
-                      account, click <strong>Copy as Prompt</strong> and paste
-                      into chat instead.
-                    </li>
-                  </>
-                )}
-                {installTool === "antigravity" && (
-                  <>
-                    <li>
-                      <span className="mr-1.5 inline-block rounded-full bg-[var(--bg-sage-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-teal-dark)]">
-                        Advanced · Local Folder Tools
-                      </span>
-                      For Antigravity, OpenAI Codex, Claude Code, or Cursor,
-                      unzip the <strong>ZIP Bundle</strong> (or download{" "}
-                      <code className="font-mono text-xs">
-                        &lt;slug&gt;-SKILL.md
-                      </code>{" "}
-                      and rename it to{" "}
-                      <code className="font-mono text-xs">SKILL.md</code>) so it
-                      lives at{" "}
-                      <code className="font-mono text-xs">
-                        .agents/skills/&lt;slug&gt;/SKILL.md
-                      </code>{" "}
-                      or{" "}
-                      <code className="font-mono text-xs">
-                        .claude/skills/&lt;slug&gt;/SKILL.md
-                      </code>
-                      .
-                    </li>
-                    <li>
-                      1. Keep the folder name identical to the{" "}
-                      <code className="font-mono text-xs">name:</code> field at
-                      the top of the file.
-                    </li>
-                    <li>
-                      2. Your coding or folder agent automatically discovers and
-                      triggers the skill when relevant.
-                    </li>
-                  </>
-                )}
-              </ol>
-            </div>
-          )}
+          {showInstallHelp && <SkillInstallGuide platform={platform} />}
         </div>
 
         {/* Skill Cards Grid */}
@@ -945,6 +767,7 @@ export function SkillsInventory({
             const isPreviewOpen = previewSlug === skill.slug;
             const isFocused = focusedSkillSlug === skill.slug;
             const pairedRecipe = recipeBySkillSlug.get(skill.slug);
+            const toolNeed = SKILL_TOOL_NEEDS[skill.slug];
 
             return (
               <article
@@ -970,13 +793,27 @@ export function SkillsInventory({
                     )}
                   </div>
 
-                  <h3 className="mt-3 text-xl font-semibold text-[var(--ink-primary)]">
+                  <h2 className="mt-3 text-xl font-semibold text-[var(--ink-primary)]">
                     {skill.plainTitle}
-                  </h3>
+                  </h2>
 
                   <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {formatCardBlurb(skill.description)}
                   </p>
+
+                  {toolNeed && (
+                    <p className="mt-3 rounded-lg bg-[var(--bg-amber-tint)] px-3 py-2 text-xs leading-relaxed text-[var(--ink-primary)]">
+                      <span className="mr-1.5 inline-flex items-center gap-1 font-semibold">
+                        {toolNeed.kind === "web" ? (
+                          <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        {toolNeed.badge}:
+                      </span>
+                      {toolNeed.note}
+                    </p>
+                  )}
 
                   {pairedRecipe && (
                     <Link
@@ -1038,12 +875,16 @@ export function SkillsInventory({
                       </a>
                     </div>
                   </div>
+                  <p className="text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                    SKILL.md is the checklist as one text file. The ZIP holds
+                    that same file inside a folder, which Claude uploads need.
+                  </p>
 
                   <button
                     type="button"
                     onClick={() => {
                       setPreviewSlug(isPreviewOpen ? null : skill.slug);
-                      setShowRawYaml(false);
+                      setPreviewMode("plain");
                     }}
                     aria-expanded={isPreviewOpen}
                     className="flex w-full items-center justify-between rounded-lg px-2 py-1 text-xs font-medium text-[var(--ink-muted)] hover:bg-[var(--bg-warm-tint)]/70 hover:text-[var(--ink-primary)]"
@@ -1066,28 +907,57 @@ export function SkillsInventory({
                   {isPreviewOpen && (
                     <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2 text-xs">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-[var(--ink-secondary)]">
-                            {showRawYaml
-                              ? "Technical SKILL.md File Format"
-                              : "Plain-Language Checklist View"}
-                          </span>
-                          <span className="font-mono text-[11px] text-[var(--ink-muted)]">
-                            {skill.slug} · {skill.lineCount} lines
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setShowRawYaml((prev) => !prev)}
-                          className="font-semibold text-[var(--accent-teal-dark)] hover:underline"
+                        <div
+                          role="group"
+                          aria-label="How to show this checklist"
+                          className="flex flex-wrap items-center gap-1.5"
                         >
-                          {showRawYaml
-                            ? "Plain view"
-                            : "View technical file format (for uploads)"}
-                        </button>
+                          {(
+                            [
+                              ["plain", "Checklist view"],
+                              ["prompt", "Exact text to copy"],
+                              ["file", "File format (for uploads)"],
+                            ] as const
+                          ).map(([mode, label]) => (
+                            <button
+                              key={mode}
+                              type="button"
+                              onClick={() => setPreviewMode(mode)}
+                              aria-pressed={previewMode === mode}
+                              className={`rounded-full px-2.5 py-1 font-semibold transition-colors ${
+                                previewMode === mode
+                                  ? "bg-[var(--accent-teal)] text-white"
+                                  : "bg-[var(--bg-warm-tint)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                              }`}
+                            >
+                              {label}
+                            </button>
+                          ))}
+                        </div>
+                        <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                          {skill.lineCount} lines
+                        </span>
                       </div>
 
-                      {showRawYaml ? (
+                      {previewMode === "prompt" ? (
+                        <>
+                          <label
+                            htmlFor={`skill-prompt-${skill.slug}`}
+                            className="mb-1.5 block text-xs text-[var(--ink-secondary)]"
+                          >
+                            This is exactly what Copy as Prompt copies. Click
+                            inside, select all, and copy it by hand if the
+                            button does not work.
+                          </label>
+                          <textarea
+                            id={`skill-prompt-${skill.slug}`}
+                            readOnly
+                            value={buildPromptText(skill)}
+                            rows={12}
+                            className="w-full resize-y rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2.5 font-mono text-xs leading-relaxed text-[var(--ink-primary)] focus:border-[var(--accent-teal)] focus:outline-none"
+                          />
+                        </>
+                      ) : previewMode === "file" ? (
                         <pre className="max-h-72 overflow-auto font-mono text-xs leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap">
                           {skill.rawMarkdown}
                         </pre>

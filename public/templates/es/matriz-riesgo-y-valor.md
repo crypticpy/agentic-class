@@ -27,7 +27,7 @@ Responda cada punto con total honestidad. **Los 5 deben ser SÍ** para calificar
 
 - [ ] **1. Control de Sensibilidad de Datos:** ¿Usa únicamente **datos Verdes (públicos, no sensibles o ficticios)**, o datos Amarillos autorizados expresamente por TI? *(Cualquier dato personal identificable / PII, SSN, salud/HIPAA, estudiantes/FERPA, RR. HH./disciplina, finanzas/impuestos, confidencialidad legal o infraestructura OT/SCADA = ALTO RIESGO automático.)*
 - [ ] **2. Control de Impacto en Personas:** ¿Se mantiene totalmente alejado de tomar o automatizar decisiones que afecten **contratación, salario, disciplina, elegibilidad, beneficios, facturación, multas, sanciones o seguridad física**? *(Si toca cualquiera de estos temas = ALTO RIESGO automático / Alto Total para piloto local.)*
-- [ ] **3. Control de Verificación del Resultado:** ¿Puede una persona con experiencia verificar la exactitud contra una fuente confiable en **5 a 10 minutos o menos**? *(Si los errores son difíciles de detectar = ALTO RIESGO.)*
+- [ ] **3. Control de Verificación del Resultado:** ¿Puede una persona con experiencia verificar la exactitud contra una fuente confiable en **10 minutos o menos**? *(Si los errores son difíciles de detectar = ALTO RIESGO.)*
 - [ ] **4. Control de Reversibilidad:** Si un error pasara inadvertido en la revisión, ¿podríamos corregirlo fácilmente con un impacto público, legal o financiero mínimo? *(Si el daño es difícil de deshacer = ALTO RIESGO.)*
 - [ ] **5. Control de Herramienta Aprobada:** ¿Puede ejecutarse dentro de nuestra **herramienta empresarial de IA ya aprobada por TI**, sin integraciones a medida, complementos externos ni exportaciones no autorizadas? *(Si requiere software nuevo o conexiones con sistemas en vivo = escalar a TI.)*
 
@@ -61,7 +61,7 @@ Responda cada punto con total honestidad. **Los 5 deben ser SÍ** para calificar
 | **C3: Gobernanza Formal** | **Alto Riesgo / Alto Valor** | **SOLO LIDERADO POR TI** (Enviar solicitud formal a TI, Asesoría Legal, Seguridad y Compras) | Preselección de permisos o subvenciones con expedientes de solicitantes; chats públicos de orientación; búsqueda en expedientes restringidos; analítica predictiva de servicios públicos (siempre aislada de OT/SCADA). |
 | **C4: Alto Total** | **Alto Riesgo / Bajo Valor** *(o Impacto Inaceptable)* | **NO HACER** (Documentar y descartar de inmediato) | Calificación automatizada de contratación o disciplina; cortes automáticos de beneficios o multas; pegar datos personales (PII) en cuentas gratuitas; conectar IA no evaluada a pagos o infraestructura OT/SCADA. |
 
-**Decisión para este caso de uso:** `[ ] C1 Piloto de 30 días` | `[ ] C2 Solo Práctica` | `[ ] C3 Escalar a TI` | `[ ] C4 Alto Total`
+**Decisión para este caso de uso (marque una):** ☐ C1 Piloto de 30 días | ☐ C2 Solo Práctica | ☐ C3 Escalar a TI | ☐ C4 Alto Total
 
 ---
 

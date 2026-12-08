@@ -14,14 +14,14 @@
       "order": 2,
       "title": "Accountability, Costs & Procurement",
       "subtitle": "Answer leadership risk questions, forecast seats and tokens, and vet embedded vendor AI.",
-      "summary": "Set clear human sign-off rules and blameless incident habits, estimate license tiers and metered credits before scaling, and review hidden AI toggles inside existing software contracts."
+      "summary": "Set clear human sign-off rules and blameless incident habits, estimate license plans and metered credits before scaling, and review hidden AI toggles inside existing software contracts."
     },
     {
       "id": "governance-it",
       "order": 3,
       "title": "Governance, IT Partnerships & Scaling Safely",
       "subtitle": "Set practical lanes, write approval-ready IT connector requests, and gate shared agents.",
-      "summary": "Replace shadow AI with clear data tiers, partner with IT Security on scoped Connectors (App Keycards), run a six-item graduation gate and kill-switch before scaling, and keep live tools accurate with ongoing two-level maintenance."
+      "summary": "Replace shadow AI with clear data tiers, partner with IT Security on scoped Connectors (App Keycards), run a six-item graduation gate and kill-switch before scaling, and keep live tools accurate with shared team and IT maintenance."
     }
   ],
   "modules": [
@@ -110,15 +110,15 @@
         {
           "title": "Using AI More Does Not Reassure Workers, Managers Do",
           "publisher": "Gallup",
-          "year": "2025",
-          "url": "https://www.gallup.com/workplace/654829/using-ai-more-does-not-reassure-workers-managers-do.aspx",
-          "why": "Shows that frequent AI users report higher job-obsolescence anxiety than infrequent users unless managers provide visible, supportive guidance."
+          "year": "2026",
+          "url": "https://www.gallup.com/workplace/713231/ai-not-reassure-workers-managers-do.aspx",
+          "why": "Shows that workers who use AI daily or several times a week are more than twice as likely to fear their jobs will be eliminated within five years, and that strong, supportive managers do the most to ease that fear."
         },
         {
           "title": "U.S. Workers Are More Worried Than Hopeful About Future AI Use in the Workplace",
           "publisher": "Pew Research Center",
           "year": "2025",
-          "url": "https://www.pewresearch.org/short-reads/2025/02/25/u-s-workers-are-more-worried-than-hopeful-about-future-ai-use-in-the-workplace/",
+          "url": "https://www.pewresearch.org/social-trends/2025/02/25/u-s-workers-are-more-worried-than-hopeful-about-future-ai-use-in-the-workplace/",
           "why": "Provides a non-vendor baseline of 5,273 U.S. workers showing that worry (52%) and overwhelm (33%) are the default starting emotions in most workplaces."
         },
         {
@@ -186,7 +186,7 @@
         },
         {
           "name": "IT Account Partner",
-          "text": "Bring your IT BRM or IT Account Manager in before choosing tools to confirm pre-approved experimentation tiers and co-host the opening 15 minutes of team kickoff."
+          "text": "Bring your IT BRM or IT Account Manager in before choosing tools to confirm pre-approved experimentation paths and co-host the opening 15 minutes of team kickoff."
         },
         {
           "name": "Vendor Workshops",
@@ -210,7 +210,7 @@
         "Do not send a link to an online video library and assume team habits will change without live group practice.",
         "Do not schedule vendor workshops directly without looping in your IT BRM and Procurement office to confirm contract terms and data guardrails.",
         "Do not let peer Show-and-Tell sessions turn into formal slide presentations or rely on only one technical volunteer every week.",
-        "Do not promise staff that vendor workshops are automatically free; availability depends on your organization's active enterprise agreement and licensing tier."
+        "Do not promise staff that vendor workshops are automatically free; availability depends on your organization's active enterprise agreement and licensing plan."
       ],
       "leadershipQAs": [
         {
@@ -283,7 +283,7 @@
         "How do I find out whether our existing Microsoft, AWS, Google, OpenAI, or Anthropic contracts already include tailored enablement workshops?"
       ],
       "askYourself": [
-        "Who is my department's IT Business Relationship Manager or IT Account Manager, and have we met to confirm our pre-approved experimentation tier?",
+        "Who is my department's IT Business Relationship Manager or IT Account Manager, and have we met to confirm our pre-approved experimentation path?",
         "Do we have a recurring peer space where staff can share one safe, real workflow and one verification catch every two weeks?"
       ]
     },
@@ -302,7 +302,7 @@
       "explain": [
         "Stalled AI pilots usually fail for two reasons: teams chase flashy demos disconnected from real work, or jump straight into high-stakes systems before building checking habits. MIT Project NANDA's 2025 report found 95% of surveyed enterprise AI pilots had not delivered measurable financial return, mostly because one-off demos never fit daily workflows, while focused back-office improvements paid off steadily.",
         "Score every idea on a 2x2 Risk x Value matrix with one non-negotiable rule: risk is a hard gate, not a trade-off. High value never pulls a high-risk idea into a DIY team pilot. Following NIST and MIT CISR guidance, anything touching private resident or HR records, legal compliance, utility OT/SCADA systems, or hiring, pay, discipline, benefits, billing, or enforcement stays out of informal pilots.",
-        "Spend your first 60 days strictly in Quadrant 1 (Low Risk, High Value): recurring tasks using public or non-sensitive data that a staff member can verify in 2 to 5 minutes. Strong starters include plain-language rewrites of public notices, meeting-packet summaries with source checks, first-draft SOPs from public manuals, and handbook FAQs. Keep Quadrant 2 for workshop practice, escalate Quadrant 3 to IT and Legal, and stop Quadrant 4 immediately.",
+        "Spend your first 60 days strictly in Quadrant 1 (Low Risk, High Value): recurring tasks using public or non-sensitive data that a staff member can verify in 10 minutes or less. Strong starters include plain-language rewrites of public notices, meeting-packet summaries with source checks, first-draft SOPs from public manuals, and handbook FAQs. Keep Quadrant 2 for workshop practice, escalate Quadrant 3 to IT and Legal, and stop Quadrant 4 immediately.",
         "Measure results honestly. Keep reclaimed hours separate from cash budget savings: part of saved drafting time goes back into fact-checking, and the rest clears backlogs or speeds service (cash savings only happen when an external bill or overtime line drops). Skip prompt quotas and usage leaderboards too. Google Cloud's 2025 DORA study shows AI amplifies rework when review habits are weak, so track cycle time, backlog relief, and error catches instead."
       ],
       "frameworkTitle": "The four quadrants of the Risk x Value Opportunity Matrix",
@@ -371,10 +371,10 @@
         },
         {
           "title": "A Framework for Determining When AI Can Make Decisions",
-          "publisher": "MIT CISR / MIT Sloan Management Review",
+          "publisher": "MIT Sloan School of Management (Ideas Made to Matter), on MIT CISR research",
           "year": "2026",
-          "url": "https://sloanreview.mit.edu/article/a-framework-for-determining-when-ai-can-make-decisions",
-          "why": "Introduces the 2x2 AI Decision Matrix explaining why consequential and strategic decisions require strict human decision authority and formal governance."
+          "url": "https://mitsloan.mit.edu/ideas-made-to-matter/a-framework-determining-when-ai-can-make-decisions",
+          "why": "Introduces the 2x2 AI Decision Matrix (risk vs. ambiguity), showing that high-risk decisions need humans monitoring and handling exceptions, and that strategic decisions need humans in the lead."
         },
         {
           "title": "GovAI Coalition Templates & San Jose AI Governance Handbook",
@@ -539,7 +539,7 @@
       "templateSlug": "leadership-risk-qa-kit",
       "coachTopic": "setting human sign-off tiers, ADA Title II accessibility checks, and a blameless 4-step AI mistake response plan",
       "coachQuestions": [
-        "How should my team divide everyday AI work into Tier 1, Tier 2, and Tier 3 sign-off levels without slowing down low-risk drafts?",
+        "How should my team divide everyday AI work into Tier 1, Tier 2, and Tier 3 sign-off tiers without slowing down low-risk drafts?",
         "What does the 4-step blameless Mistake and Data Spill Response Protocol look like in practice during the first 15 minutes?",
         "Why do AI-generated flyers, graphics, and PDFs often fail WCAG 2.1 Level AA accessibility checks, and what 60-second check catches those issues?",
         "How can I answer an anxious manager or staff member who worries they will be blamed if an AI tool hallucinates a fact?"
@@ -555,30 +555,30 @@
       "order": 5,
       "title": "Managing AI Budgets, Seat Licenses, and Token Economics",
       "plain": "Tokens = Word-pieces metered like utility minutes on an electric or water bill",
-      "oneLine": "Right-sizing AI budgets means matching every employee to the right tier (included chat, targeted paid seats, or capped metered agents) so you cut shelfware waste and prevent runaway token bills.",
+      "oneLine": "Right-sizing AI budgets means matching every employee to the right plan (included chat, targeted paid seats, or capped metered agents) so you cut shelfware waste and prevent runaway token bills.",
       "minutes": 7,
       "image": {
         "src": "/images/lead-cost-decision-tree.webp",
-        "alt": "Three tiers for right-sizing AI licenses and costs: Tier 1 Included Chat, Tier 2 Paid Work Seat, and Tier 3 Metered API with spend caps."
+        "alt": "Three plans for right-sizing AI licenses and costs: Plan A Included Chat, Plan B Paid Work Seat, and Plan C Metered API with spend caps."
       },
       "explain": [
-        "AI software does not bill like flat-rate office apps. Finance and department leads hit two opposite traps: buying $30/month licenses for occasional users who rarely open them (shelfware), or launching an automated agent without a spend cap and burning a quarter's budget in two weeks. Knowing three billing tiers keeps your budget focused on real work instead of unused seats or surprise bills.",
-        "Ballpark 2026 pricing splits into three tiers (confirm live rates with Finance). Tier 1 is $0 included work chat (such as Microsoft 365 Copilot Chat with Entra login), covering 60% to 75% of staff. Tier 2 is paid workplace seats at roughly $20 to $30/user/month (with heavy-use tiers around $100 to $125), best for the 15% to 30% of daily writers and analysts. Tier 3 is metered credits or API tokens ($200/month per 25,000 Copilot Studio credits, or $0.10 to $20 per million tokens) for shared agents.",
+        "AI software does not bill like flat-rate office apps. Finance and department leads hit two opposite traps: buying $30/month licenses for occasional users who rarely open them (shelfware), or launching an automated agent without a spend cap and burning a quarter's budget in two weeks. Knowing three billing plans keeps your budget focused on real work instead of unused seats or surprise bills.",
+        "Ballpark pricing, checked November 2026, splits into three plans (confirm current pricing with Finance). Plan A is $0 included work chat (such as Microsoft 365 Copilot Chat with Entra login), covering 60% to 75% of staff. Plan B is paid workplace seats at roughly $20 to $30/user/month (with premium heavy-use seats around $100 to $125), best for the 15% to 30% of daily writers and analysts. Plan C is metered credits or API tokens ($200/month per 25,000 Copilot Studio credits, or $0.10 to $20 per million tokens) for shared agents.",
         "Metered bills multiply in four predictable ways. Every follow-up turn re-sends the whole chat history, so Turn 10 pays to re-read Turns 1 through 9. Output tokens usually cost 3x to 5x more than input tokens. Uncapped agent retries caused 10x to 15x spend spikes across 15 organizations tracked by The Pragmatic Engineer in 2026. Finally, enterprise grounding multiplies credit use: in Copilot Studio, a classic answer costs 1 credit, a generative answer costs 2, and a tenant-graph-grounded message costs 10.",
         "McKinsey's 2026 survey found 80% of workers see personal gains, yet only 37% of organizations see enterprise financial impact because seats alone do not fix workflows. Start everyone on $0 included chat, run a 90-day pilot with targeted paid seats and a seat-reclamation rule (reassign licenses used fewer than 5 days a month), and wrap every metered agent in hard monthly spend caps, 50%/80%/100% alerts, prompt caching, and small-model routing."
       ],
-      "frameworkTitle": "The 3-tier right-sizing framework for AI budgets",
+      "frameworkTitle": "The 3-plan right-sizing framework for AI budgets",
       "frameworkParts": [
         {
-          "name": "Tier 1 Baseline ($0 Included Chat)",
+          "name": "Plan A Baseline ($0 Included Chat)",
           "text": "Give every employee safe access to your included work chat (such as M365 Copilot Chat) first. Track real demand for 60 days so paid license requests come from proven workflows instead of guesswork."
         },
         {
-          "name": "Tier 2 Targeted Seats + 90-Day Reclamation",
+          "name": "Plan B Targeted Seats + 90-Day Reclamation",
           "text": "Assign $20 to $30 per month paid seats only to roles with daily high-volume drafting, synthesis, or workspace tasks. Review usage at 90 days and move dormant seats (under 5 active days per month) to waitlisted staff."
         },
         {
-          "name": "Tier 3 Hard Caps & Smart Model Routing",
+          "name": "Plan C Hard Caps & Smart Model Routing",
           "text": "Treat metered APIs and Copilot Studio credit packs like a utility meter with a shutoff valve: enforce hard monthly spend caps, 50% / 80% / 100% alerts, retry limits, prompt caching, and small-model routing for routine steps."
         },
         {
@@ -589,7 +589,7 @@
       "scenario": {
         "title": "How a 200-person department cut $57,000 in planned license waste before signing",
         "text": [
-          "A municipal agency planned to buy 200 Enterprise Copilot seats at $30 per user per month ($72,000 per year) so every division felt included. Before submitting the budget, the finance lead and IT manager ran the 3-tier worksheet and realized most field staff and occasional writers only needed secure chat for weekly emails and policy lookups.",
+          "A municipal agency planned to buy 200 Enterprise Copilot seats at $30 per user per month ($72,000 per year) so every division felt included. Before submitting the budget, the finance lead and IT manager ran the 3-plan worksheet and realized most field staff and occasional writers only needed secure chat for weekly emails and policy lookups.",
           "They rolled out $0 incremental Microsoft 365 Copilot Chat to all 200 employees, funded a 30-seat paid pilot ($10,800 annualized) for daily policy analysts and project coordinators, and put a $400 monthly hard cap on a single shared intake-triage pilot using metered credits. After 90 days, they reclaimed 4 unused paid seats for waitlisted budget analysts and tracked a 40% reduction in intake backlog without a single surprise invoice."
         ]
       },
@@ -625,18 +625,18 @@
       ],
       "citations": [
         {
-          "title": "FinOps for AI: Framework Capability",
+          "title": "FinOps for AI: Framework Technology Category",
           "publisher": "FinOps Foundation",
           "year": "2026",
-          "url": "https://www.finops.org/framework/capabilities/finops-for-ai/",
-          "why": "Sets the industry standard for governing both metered token workloads and SaaS seat reclamation with unit-cost discipline."
+          "url": "https://www.finops.org/framework/technology-categories/ai/",
+          "why": "Applies the FinOps Framework to AI spend, treating tokens as a core cost meter and setting unit-cost measures such as cost per token and cost per inference, plus governance for approving and tracking AI projects."
         },
         {
           "title": "The Pulse: Token Spend Breaks Budgets - What Next?",
           "publisher": "Gergely Orosz (The Pragmatic Engineer)",
           "year": "2026",
-          "url": "https://blog.pragmaticengineer.com/the-pulse-token-spend-breaks-budgets/",
-          "why": "Documents real-world 10x to 15x token spend spikes across 15 organizations when agentic tools ran without caps or routing."
+          "url": "https://blog.pragmaticengineer.com/the-pulse-token-spend-breaks-budgets-what-next/",
+          "why": "Gathers reports from developers at 15 companies, including token spend that grew about 10x to 15x in six months as teams defaulted to the most expensive models."
         },
         {
           "title": "You Are Not a Model. Don't Price Per Token.",
@@ -649,28 +649,28 @@
           "title": "The State of AI in 2026: On the Road to ROI",
           "publisher": "McKinsey & Company (QuantumBlack)",
           "year": "2026",
-          "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-in-2026-on-the-road-to-roi",
-          "why": "Shows why 80% individual productivity gains only convert into enterprise value when organizations redesign workflows instead of just buying seats."
+          "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+          "why": "Finds that 80% of respondents say AI improved their individual productivity, yet only 37% report any enterprise profit impact, and that the top performers redesign workflows around AI instead of adding it to existing ones."
         },
         {
-          "title": "Microsoft Copilot Pricing and Plans",
+          "title": "Microsoft Copilot Plans and Pricing (Enterprise)",
           "publisher": "Microsoft",
           "year": "2026",
-          "url": "https://www.microsoft.com/en-us/copilot/copilot-pricing-and-plans",
-          "why": "Verifies $0 incremental Copilot Chat eligibility alongside paid Copilot Business ($21/user/mo) and Enterprise ($30/user/mo) tiers."
+          "url": "https://www.microsoft.com/en-us/copilot/pricing/enterprise",
+          "why": "Confirms Copilot Chat is included at no added cost with eligible Microsoft 365 plans and lists Microsoft 365 Copilot at $30/user/mo paid yearly. The Business plans tab lists Copilot Business from $21/user/mo before promotional discounts."
         },
         {
           "title": "Microsoft Copilot Studio Billing Rates and Management",
           "publisher": "Microsoft Learn",
           "year": "2026",
-          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-rates-management",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management",
           "why": "Details exact credit multipliers (1 credit classic, 2 credits generative, 10 credits tenant graph grounding) that drive real agent costs."
         }
       ],
       "templateSlug": "ai-cost-seat-budget-estimator",
       "coachTopic": "right-sizing AI seat licenses, preventing runaway token bills, and building a realistic 90-day pilot budget",
       "coachQuestions": [
-        "How do I decide which employees belong in Tier 1 (included chat), Tier 2 (paid seats), and Tier 3 (metered agents or APIs)?",
+        "How do I decide which employees belong in Plan A (included chat), Plan B (paid seats), and Plan C (metered agents or APIs)?",
         "Why do multi-turn chats, long outputs, and tenant-graph grounding multiply token and credit bills so quickly?",
         "What exact spend caps, alert thresholds, and 90-day seat-reclamation rules should Finance and IT agree on before a pilot starts?",
         "How do I separate staff hours reclaimed from hard cash budget savings when presenting an AI pilot budget to leadership?"
@@ -825,7 +825,7 @@
       },
       "explain": [
         "Blanket AI bans rarely stop busy staff from using AI. They push work onto personal phones and free consumer accounts where IT has zero visibility and no audit trail. IBM's Data Breach research found shadow AI showed up in 1 in 5 breached organizations and added an average of $670,000 in breach costs. Across 194 public-sector deployments reviewed by the Hoover Institution, 46% of staff already used AI while only 38% had policy or training.",
-        "Good governance opens a safe path instead of relying on bans. Split rules into three plain-language governance lanes: Lane 1 (approved personal work chat with zero-data-retention terms), Lane 2 (embedded vendor AI toggles inside existing software, needing a quick IT, Privacy, and Procurement check before turning on), and Lane 3 (enterprise IT builds for shared bots, Connectors or App Keycards, and resident-facing tools).",
+        "Good governance opens a safe path instead of relying on bans. Split rules into three plain-language governance lanes: Lane 1 Everyday Safe (approved work chat with zero-data-retention terms), Lane 2 Embedded Vendor (AI toggles inside software you already own, needing a quick IT, Privacy, and Procurement check before turning on), and Lane 3 Connected & Shared (shared bots, Connectors or App Keycards, and resident-facing tools built with IT).",
         "Pair those lanes with a one-page Green, Yellow, and Red data chart anyone can scan in 30 seconds. Green (public policies, press releases, blank templates) is safe in Lane 1 with human review. Yellow (internal drafts, budgets, SOPs without personal identifiers) belongs only inside enterprise-contracted workspaces, never free consumer tools. Red (PII, HIPAA, CJIS, legal privilege, credentials, and utility OT/SCADA maps or controls) is off-limits in general chat tools.",
         "Unmanaged personal accounts also create public-records headaches. In most U.S. states, AI prompts and outputs used for public business can be discoverable under open-records laws, even if an employee typed them on a personal phone. Resident disclosure laws are shifting fast too, from Texas's TRAIGA rules to updated state consumer frameworks and the EU AI Act. Keep public work inside logged agency accounts, and check local disclosure and retention rules with your legal counsel and records officer."
       ],
@@ -833,7 +833,7 @@
       "frameworkParts": [
         {
           "name": "3 Governance Lanes",
-          "text": "Route work cleanly into Lane 1 (approved safe-sandbox chat), Lane 2 (embedded vendor AI toggles needing a quick IT and Procurement check), or Lane 3 (enterprise IT builds and Connectors)."
+          "text": "Route work cleanly into Lane 1 Everyday Safe (approved work chat), Lane 2 Embedded Vendor (AI toggles in software you already own, needing a quick IT and Procurement check), or Lane 3 Connected & Shared (connectors, shared bots, and resident-facing tools)."
         },
         {
           "name": "Green, Yellow, Red, and OT/SCADA Tiers",
@@ -912,7 +912,7 @@
           "publisher": "City of San Jose & Digital Government Hub",
           "year": "2025",
           "url": "https://digitalgovernmenthub.org/library/san-jose-ai-governance-handbook/",
-          "why": "Offers an agency-tested municipal playbook for tiered governance lanes, vendor inventories, and resident-facing transparency."
+          "why": "Offers an agency-tested municipal playbook for layered governance lanes, vendor inventories, and resident-facing transparency."
         },
         {
           "title": "AI Policies and Resources for Local Governments",
@@ -925,14 +925,14 @@
           "title": "Water and Wastewater Sector Cybersecurity Hub",
           "publisher": "Cybersecurity and Infrastructure Security Agency (CISA)",
           "year": "2026",
-          "url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/water-and-wastewater-cybersecurity",
-          "why": "Provides authoritative federal guidance for keeping utility OT/SCADA networks, PLCs, and HMIs strictly segmented from general cloud tools."
+          "url": "https://www.cisa.gov/water",
+          "why": "Gathers official CISA and EPA cybersecurity help for water and wastewater utilities, including free vulnerability scanning, baseline security goals, and incident response guides for the systems that run treatment plants."
         }
       ],
       "templateSlug": "governance-lanes-and-shadow-ai-plan",
       "coachTopic": "setting up 3 AI Governance Lanes, Green/Yellow/Red/OT-SCADA data tiers, and a 30-day Shadow AI Amnesty without creating a punitive ban",
       "coachQuestions": [
-        "How do I explain the difference between Lane 1, Lane 2 (embedded vendor AI toggles), and Lane 3 to department directors in plain language?",
+        "How do I explain the difference between Lane 1 Everyday Safe, Lane 2 Embedded Vendor, and Lane 3 Connected & Shared to department directors in plain language?",
         "How should we structure a 30-day Shadow AI Amnesty so staff feel safe sharing what they use while keeping Red-tier data strictly protected?",
         "What practical habits help staff avoid creating public-records or resident-disclosure surprises when using AI at work?",
         "How do I draw a hard boundary around utility OT/SCADA and other Red-tier operational systems without stalling safe Green and Yellow pilots?"
@@ -1018,11 +1018,11 @@
       ],
       "citations": [
         {
-          "title": "Mitigate Microsoft 365 Copilot Oversharing",
+          "title": "Secure & Governed Data Foundation for Microsoft Copilot (Deployment Blueprint)",
           "publisher": "Microsoft Learn",
           "year": "2026",
-          "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-oversharing",
-          "why": "Provides Microsoft's official blueprint for discovering oversharing with Purview DSPM for AI, containing exposure, and applying sensitivity labels."
+          "url": "https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance",
+          "why": "Provides Microsoft's official blueprint for fixing oversharing before and during a Copilot rollout, using Microsoft Purview and SharePoint Advanced Management to find high-risk sites, apply interim access limits, and set lasting guardrails."
         },
         {
           "title": "Restricted Content Discovery for SharePoint Sites",
@@ -1087,8 +1087,8 @@
       },
       "explain": [
         "A personal AI experiment affects one person's draft. The moment a team turns a prompt workflow, Copilot Studio bot, or vendor agent into a shared department or public tool, the stakes jump. MIT Project NANDA's 2025 report found 95% of isolated enterprise pilots stalled without workflow ownership, and OWASP 2026 polling found that while 40% of organizations run agents in production, only 21% maintain live registries.",
-        "Governing agents shifts your job from checking what a model says to limiting what it can do. Match review depth to three plain tiers: Tier 1 (read-only internal search over a curated library), Tier 2 (draft-and-approve workflow agents with a mandatory human click before any write or send), and Tier 3 (high-impact or resident-facing agents touching public guidance, sensitive decisions, or live actions, requiring Legal, Accessibility, and CISO sign-off).",
-        "Start any shared pilot with a 6-question pre-flight check covering the bottleneck, tier, data limit, worst error, dual owners, and 60-to-90-day exit rule. Before go-live, require a 6-item graduation gate mapped to NIST's Govern, Map, Measure, and Manage functions: named business owner, named IT owner, a known-answer test of 20 to 30 real questions plus 5 refusal cases, least-privilege verification, ADA accessibility and disclosure review, and a tested emergency off-switch with an annual renewal check.",
+        "Governing agents shifts your job from checking what a model says to limiting what it can do. Match review depth to three plain autonomy bands: Read-Only (internal search over a curated library), Draft-and-Approve (workflow agents with a mandatory human click before any write or send), and High-Impact (resident-facing agents or agents touching public guidance, sensitive decisions, or live actions, requiring Legal, Accessibility, and CISO sign-off).",
+        "Start any shared pilot with a 6-question pre-flight check covering the bottleneck, autonomy band, data limit, worst error, dual owners, and 60-to-90-day exit rule. Before go-live, require a 6-item graduation gate mapped to NIST's Govern, Map, Measure, and Manage functions: named business owner, named IT owner, a known-answer test of 20 to 30 real questions plus 5 refusal cases, least-privilege verification, ADA accessibility and disclosure review, and a tested emergency off-switch with an annual renewal check.",
         "Pay special attention to accessibility and lifecycle care. Under the DOJ ADA Title II rule (WCAG 2.1 Level AA), compliance dates were extended on April 20, 2026 to April 26, 2027 (populations 50,000+) and April 26, 2028 (under 50,000 and special districts); automated overlays never replace manual testing and a visible 'Talk to a person' link. Because models drift and policies change, drill a 15-minute off-switch, preserve audit logs, and set an automatic 12-month renewal."
       ],
       "frameworkTitle": "Four pillars of the NIST-aligned Pilot-to-Production Gate",
@@ -1098,8 +1098,8 @@
           "text": "Assign both one Named Business Owner (responsible for factual policy accuracy and renewal) and one Named IT Support Owner (responsible for connector security, spending caps, and patching) in your AI Registry."
         },
         {
-          "name": "Risk & Tier Scoping (Map)",
-          "text": "Match review depth to Tier 1, 2, or 3 autonomy, verify least-privilege Green/Yellow data boundaries, and complete WCAG 2.1 Level AA accessibility and resident AI disclosure checks."
+          "name": "Risk & Autonomy Scoping (Map)",
+          "text": "Match review depth to the Read-Only, Draft-and-Approve, or High-Impact autonomy band, verify least-privilege Green/Yellow data boundaries, and complete WCAG 2.1 Level AA accessibility and resident AI disclosure checks."
         },
         {
           "name": "Known-Answer Testing (Measure)",
@@ -1113,8 +1113,8 @@
       "scenario": {
         "title": "How a 6-item Graduation Gate caught model drift before a resident portal went live",
         "text": [
-          "A county services division piloted an internal Copilot Studio assistant to help front-desk staff answer parks, licensing, and fee questions. Early demos looked impressive, and the team asked to embed the bot directly onto the public county website. Because moving from an internal pilot to a public-facing tool jumped the project to Tier 3, the division ran the 6-Item Pilot-to-Production Gate before launch.",
-          "During the Known-Answer Accuracy Test of 30 recent resident questions and 5 out-of-scope prompts, the bot confidently quoted an outdated fee schedule on four cases and failed keyboard screen-reader navigation during the ADA accessibility check. Rather than cancelling the project, the Named Business Owner updated the single source library, fixed the UI keyboard traps with IT, added a prominent 'Talk to a person' link and counsel-reviewed AI notice, and verified the 15-minute Emergency Off-Switch. The assistant launched safely with zero surprise complaints and a calendar reminder for its 12-month review."
+          "A county services division piloted an internal Copilot Studio assistant to help front-desk staff answer parks, licensing, and fee questions. Early demos looked impressive, and the team asked to embed the bot directly onto the public county website. Because moving from an internal pilot to a public-facing tool jumped the project into the High-Impact autonomy band, the division ran the 6-Item Pilot-to-Production Gate before launch.",
+          "During the Known-Answer Accuracy Test of 30 recent resident questions and 5 out-of-scope prompts, the bot confidently quoted an outdated fee schedule on four cases and failed keyboard screen-reader navigation during the ADA accessibility check. Rather than canceling the project, the Named Business Owner updated the single source library, fixed the UI keyboard traps with IT, added a prominent 'Talk to a person' link and counsel-reviewed AI notice, and verified the 15-minute Emergency Off-Switch. The assistant launched safely with zero surprise complaints and a calendar reminder for its 12-month review."
         ]
       },
       "doThis": [
@@ -1132,7 +1132,7 @@
       "leadershipQAs": [
         {
           "question": "Does a 6-item Graduation Gate slow down innovation and add unnecessary bureaucracy?",
-          "answer": "It speeds up safe launches by telling teams the exact rules on day one instead of surprising them with a security block two days before go-live. Personal Lane 1 experiments skip the gate completely. The gate only applies when a tool becomes shared across a team, connects to enterprise systems, or faces residents, and a well-scoped Tier 1 pilot can clear all six items in a single 45-minute review."
+          "answer": "It speeds up safe launches by telling teams the exact rules on day one instead of surprising them with a security block two days before go-live. Personal Lane 1 experiments skip the gate completely. The gate only applies when a tool becomes shared across a team, connects to enterprise systems, or faces residents, and a well-scoped Read-Only pilot can clear all six items in a single 45-minute review."
         },
         {
           "question": "Why do we need both a Named Business Owner and a Named IT Support Owner?",
@@ -1167,7 +1167,7 @@
           "publisher": "Cloud Security Alliance (CSA)",
           "year": "2026",
           "url": "https://labs.cloudsecurityalliance.org/agentic/agentic-nist-ai-rmf-profile-v1/",
-          "why": "Maps NIST AI RMF functions directly to multi-step agent controls, adoption tiers, registries, spending limits, and emergency kill switches."
+          "why": "Maps NIST AI RMF functions directly to multi-step agent controls, adoption stages, registries, spending limits, and emergency kill switches."
         },
         {
           "title": "The GenAI Divide: State of AI in Business 2025",
@@ -1192,9 +1192,9 @@
         }
       ],
       "templateSlug": "pilot-to-production-gate-kit",
-      "coachTopic": "governing shared agentic platforms using autonomy tiers, the 6-Question Pre-Flight Intake, the NIST-mapped 6-Item Pilot-to-Production Gate, and an Emergency Off-Switch",
+      "coachTopic": "governing shared agentic platforms using autonomy bands (Read-Only, Draft-and-Approve, High-Impact), the 6-Question Pre-Flight Intake, the NIST-mapped 6-Item Pilot-to-Production Gate, and an Emergency Off-Switch",
       "coachQuestions": [
-        "How do I tell whether a team's proposed AI helper belongs in Tier 1 (Read-Only), Tier 2 (Draft-and-Approve), or Tier 3 (High-Impact / Resident-Facing)?",
+        "How do I tell whether a team's proposed AI helper belongs in the Read-Only, Draft-and-Approve, or High-Impact (Resident-Facing) autonomy band?",
         "How do I design a practical 25-to-35 question Known-Answer Test for my department's pilot without needing data scientists?",
         "What belongs on a 1-Page Emergency Off-Switch (Kill Switch) Card so our help desk and business owner can pause a misbehaving tool in under 15 minutes?",
         "What ADA accessibility, public disclosure, and annual renewal checks should we confirm before letting any shared AI tool face staff or residents?"
@@ -1208,21 +1208,21 @@
       "id": "ongoing-maintenance-and-federated-governance",
       "pillarId": "governance-it",
       "order": 10,
-      "title": "Ongoing Maintenance & Two-Level Governance (Preventing AI Sprawl)",
+      "title": "Ongoing Maintenance & Shared Governance (Preventing AI Sprawl)",
       "plain": "Federated Maintenance = Team owners keep tools accurate while Central IT keeps the shared registry clean",
       "oneLine": "Launching an AI tool is only Day 1; prevent silent model drift, outdated answers, and helper sprawl by pairing local team owners with a lightweight Central IT registry.",
       "minutes": 6,
       "image": {
         "src": "/images/lead-ongoing-maintenance.webp",
-        "alt": "Two-level AI maintenance diagram pairing Team and Department Level responsibilities (named owner and backup, quarterly accuracy check, refresh changed policies, retire unused helpers) with Enterprise and Central IT responsibilities (shared tool registry, reuse wins across teams, track model and API updates, annual cleanup sweep) connected by a shared registry."
+        "alt": "Shared AI maintenance diagram pairing Team and Department responsibilities (named owner and backup, quarterly accuracy check, refresh changed policies, retire unused helpers) with Enterprise and Central IT responsibilities (shared tool registry, reuse wins across teams, track model and API updates, annual cleanup sweep) connected by a shared registry."
       },
       "explain": [
         "Most teams put all their energy into launch day and leave Day 2 unplanned. Unlike regular software, AI helpers drift over 6 to 12 months. Vendors update or retire underlying models (sometimes with only a few months' notice, or two weeks for preview models), so answers shift without warning. Even more often, a helper starts giving wrong answers simply because last year's fee schedule or travel policy PDF is still sitting in its source folder.",
-        "To keep tools accurate without turning IT into a bottleneck, split upkeep into two clear levels. Department owners handle everyday accuracy: keeping source policies current, naming a primary owner and a backup, and running a 15-minute quarterly smoke test of 5 to 10 real questions. Central IT runs the shared rails: a searchable tool catalog, security and data-loss guardrails (DLP), vendor model-retirement alerts, and emergency off-switches.",
+        "To keep tools accurate without turning IT into a bottleneck, split upkeep into two clear lines of ownership. Department owners handle everyday accuracy: keeping source policies current, naming a primary owner and a backup, and running a 15-minute quarterly smoke test of 5 to 10 real questions. Central IT runs the shared rails: a searchable tool catalog, security and data-loss guardrails (DLP), vendor model-retirement alerts, and emergency off-switches.",
         "Without a shared registry, low-code builders create sprawl: five departments build copies of the same policy bot, and departing staff leave behind ownerless tools still burning credits. Gartner projected over 40% of agentic AI projects could be canceled by 2027 due to rising costs and weak controls. Three light habits stop sprawl: a 9-field catalog card for shared tools (skipping personal drafts), a 30-day orphaned tool rule tied to HR offboarding, and an annual 30-minute cleanup to renew, merge, or retire idle tools.",
         "Ongoing care only lasts when managers treat it as real work instead of unpaid extra chores. Budget 1 to 2 protected hours per month per active shared tool inside the owner's regular work plan so checking policies does not cause burnout. Frame the central catalog as a shared wins library rather than a compliance trap: teams register tools because they can borrow helpers another department already tested and get early alerts before a vendor model retires."
       ],
-      "frameworkTitle": "The two-level, four-rhythm maintenance model",
+      "frameworkTitle": "The shared, four-rhythm maintenance model",
       "frameworkParts": [
         {
           "name": "Team Owner & Backup",
@@ -1244,12 +1244,12 @@
       "scenario": {
         "title": "How Riverview City Solved Five Policy Bots Without Killing Innovation",
         "text": [
-          "Nine months after Riverview City rolled out enterprise Microsoft 365 Copilot and Copilot Studio, a routine IT license check uncovered 47 active custom agents and shared prompt helpers across nine departments. Five different departments (Public Works, Parks, Permitting, Finance, and Utilities) had independently built their own Procurement and Travel Policy Helper pointing at five separate copies of the purchasing handbook, and two bots were still quoting last year's meal reimbursement rates. Three more bots had been created by an intern and an analyst who left four months earlier, leaving live connectors tied to stale SharePoint folders with no owner in sight. Freezing all agent creation would only drive staff back to personal phones, so the IT Business Relationship Manager and Deputy City Manager launched a simple two-level maintenance reset.",
+          "Nine months after Riverview City rolled out enterprise Microsoft 365 Copilot and Copilot Studio, a routine IT license check uncovered 47 active custom agents and shared prompt helpers across nine departments. Five different departments (Public Works, Parks, Permitting, Finance, and Utilities) had independently built their own Procurement and Travel Policy Helper pointing at five separate copies of the purchasing handbook, and two bots were still quoting last year's meal reimbursement rates. Three more bots had been created by an intern and an analyst who left four months earlier, leaving live connectors tied to stale SharePoint folders with no owner in sight. Freezing all agent creation would only drive staff back to personal phones, so the IT Business Relationship Manager and Deputy City Manager launched a simple shared maintenance reset.",
           "Central IT used native Power Platform Inventory to publish a searchable one-page City AI Tool Catalog on the intranet, spotlighting Finance's well-tested Procurement Helper as a verified citywide starter any department could adopt. Each department director then spent 30 minutes sorting their team's helpers into Keep with Backup Owner, Merge into Finance's shared helper, or Retire, retiring four duplicate bots in one afternoon and cleanly pausing the three ownerless bots after a 30-day review window. Every remaining tool owner built a 7-question smoke test and received 1.5 protected hours per month for quarterly checks. Six months later, active tools settled at 22 high-trust, widely reused helpers; when a vendor announced a model retirement 90 days out, Central IT alerted the exact six affected owners, every owner verified their bot on the replacement model in 15 minutes, and zero staff or residents saw broken answers."
         ]
       },
       "doThis": [
-        "Split ongoing stewardship clearly between Level 1 (department owners keeping policies, source folders, and quarterly smoke tests fresh) and Level 2 (Central IT running the shared catalog, DLP guardrails, and vendor retirement alerts).",
+        "Split ongoing stewardship clearly between the first line (department owners keeping policies, source folders, and quarterly smoke tests fresh) and the second line (Central IT running the shared catalog, DLP guardrails, and vendor retirement alerts).",
         "Keep a 5-to-10-item known-answer smoke test alongside every shared tool and re-run it quarterly plus within 5 business days of any vendor model update or major policy revision.",
         "Assign both a primary owner and a backup owner to every shared Lane 2 or Lane 3 tool, backed by the 30-day orphaned tool rule and an annual spring cleaning sweep.",
         "Budget 1 to 2 protected hours per month per active shared tool in the owner's normal work plan, and position the central catalog as a shared wins library where teams borrow vetted helpers before building from scratch."
@@ -1284,13 +1284,13 @@
           "publisher": "White House Office of Management and Budget (OMB)",
           "year": "2025",
           "url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf",
-          "why": "Establishes the federal two-level governance benchmark combining Chief AI Officers and enterprise governance boards with annual AI use case inventories and continuous post-deployment monitoring."
+          "why": "Establishes the federal shared governance benchmark combining Chief AI Officers and enterprise governance boards with annual AI use case inventories and continuous post-deployment monitoring."
         },
         {
-          "title": "Artificial Intelligence Inventory & GovAI Coalition",
+          "title": "Artificial Intelligence & Inventory (with GovAI Coalition)",
           "publisher": "City of San Jose Information Technology Department",
           "year": "2024 to 2026",
-          "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory",
+          "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/digital-privacy/ai-reviews-algorithm-register",
           "why": "Demonstrates a real-world municipal AI registry pairing plain-language tool summaries with standardized vendor AI FactSheets and open-source civic governance handbooks."
         },
         {
@@ -1304,7 +1304,7 @@
           "title": "The State of AI: How Organizations Are Rewiring to Capture Value",
           "publisher": "McKinsey & Company",
           "year": "2025",
-          "url": "https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value",
+          "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value",
           "why": "Provides global empirical backing for federated hub-and-spoke governance, showing top organizations centralize risk and data governance while distributing AI adoption across business units."
         },
         {
@@ -1323,7 +1323,7 @@
         }
       ],
       "templateSlug": "ai-tool-maintenance-registry",
-      "coachTopic": "setting up ongoing AI tool maintenance and two-level team plus central IT governance without bureaucracy",
+      "coachTopic": "setting up ongoing AI tool maintenance and shared team plus central IT governance without bureaucracy",
       "coachQuestions": [
         "How should we divide Day-2 AI responsibilities between our local department tool owners and Central IT so neither side gets overwhelmed?",
         "What 5 to 10 questions belong in a 15-minute quarterly smoke test for our team's shared AI assistants?",
@@ -1379,10 +1379,10 @@
     },
     {
       "slug": "ai-cost-seat-budget-estimator",
-      "title": "AI Seat-Tier, Token Cost & Pilot Budget Estimator",
+      "title": "AI Seat Plan, Token Cost & Pilot Budget Estimator",
       "pillarId": "accountability-costs",
       "moduleId": "costs-licenses-and-tokens",
-      "summary": "A plain-language budgeting worksheet covering 3-tier seat sizing (Included Chat, Paid Seats, Metered Agents), pilot-vs-scale projections, token multiplier guardrails, breakeven math, and a 90-day seat-reclamation review gate.",
+      "summary": "A plain-language budgeting worksheet covering 3-plan seat sizing (Included Chat, Paid Seats, Metered Agents), pilot-vs-scale projections, token multiplier guardrails, breakeven math, and a 90-day seat-reclamation review gate.",
       "bestFor": "Finance officers, IT managers, and division directors scoping a 90-day AI pilot or defending a Year 1 license and credit budget.",
       "downloadMdUrl": "/templates/ai-cost-seat-budget-estimator.md",
       "skillSlug": "ai-cost-seat-budget-estimator"
@@ -1432,7 +1432,7 @@
       "title": "Team-to-Enterprise AI Tool Registry & Quarterly Maintenance Scorecard",
       "pillarId": "governance-it",
       "moduleId": "ongoing-maintenance-and-federated-governance",
-      "summary": "A lightweight Day-2 stewardship kit combining a two-level Team vs. Central IT charter, a 9-field AI Tool & Agent Registry, the 30-day orphaned tool handoff rule, a 15-minute 5-to-10-item quarterly smoke test, and a Green/Yellow/Red/Retire decision sign-off.",
+      "summary": "A lightweight Day-2 stewardship kit combining a shared Team and Central IT ownership charter, a 9-field AI Tool & Agent Registry, the 30-day orphaned tool handoff rule, a 15-minute 5-to-10-item quarterly smoke test, and a Green/Yellow/Red/Retire decision sign-off.",
       "bestFor": "Department managers, team tool owners, and central IT stewards keeping live AI assistants, workflows, and small apps accurate, reused, and safe after launch.",
       "downloadMdUrl": "/templates/ai-tool-maintenance-registry.md",
       "skillSlug": "ai-tool-maintenance-registry"

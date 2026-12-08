@@ -59,12 +59,12 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
         activeRecipe
           ? [
               { label: "Home", href: "/" },
-              { label: "Practical Toolkit", href: "/projects" },
+              { label: "Work Recipes", href: "/projects" },
               { label: activeRecipe.title },
             ]
           : [
               { label: "Home", href: "/" },
-              { label: "Practical Toolkit" },
+              { label: "Work Recipes" },
             ]
       }
       progressState={state}
@@ -79,7 +79,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
             <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] print:hidden">
               <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
                 <nav
-                  aria-label="Practical Toolkit sections"
+                  aria-label="Toolkit sections"
                   className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold"
                 >
                   <Link
@@ -119,6 +119,7 @@ export function ProjectsStepper({ data }: ProjectsStepperProps) {
             practiceFiles={data.practiceFiles}
             examples={data.examples}
             recipeStepChecks={state.recipeStepChecks}
+            progressHydrated={hydrated}
             onToggleRecipeStep={toggleRecipeStep}
             selfCheckAnswers={state.selfCheckAnswers}
             onSelfCheckAnswer={setSelfCheckAnswer}

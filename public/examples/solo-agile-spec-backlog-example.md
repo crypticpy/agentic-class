@@ -4,26 +4,26 @@ intro: Riley Park's plain-language blueprint (SPEC.md) and ranked wish list (BAC
 skill: solo-agile-product-loop
 ---
 
-# SPEC.md: Category Filter for the Complaint Report
+# SPEC.md: Reset Filters Button for the Complaint Report
 
 ## 1. User Problem
-Front-desk and Parks leadership use `report.html` to review six months of Cedar Hollow booking complaints. Right now they have to scan the full table to see how many complaints fall under one issue (such as Double booking). This slice adds a single category filter so they can inspect one issue at a time without losing the exact 47-complaint total.
+Front-desk and Parks leadership use `report.html` to review six months of Cedar Hollow booking complaints. The report already has a month filter and a category filter from Screen 1.3. To get back to the full picture, people have to set both dropdowns back to All by hand or reload the page, and some read a filtered count as the full total. This slice adds one button that clears both filters at once.
 
 ## 2. In Scope (max 3 behaviors)
-1. Add one dropdown labeled "Filter by category" above the summary table, starting on "All categories (47)".
-2. Selecting a category updates the visible rows and displays both "Showing X of 47 unique complaints" and that category's share of the total.
-3. Selecting "All categories" restores all 47 unique complaints cleanly.
+1. Add one button labeled "Reset filters" beside the two filter dropdowns.
+2. One click sets both the month and category filters back to All.
+3. After the click, the page shows all 47 unique complaints and the full category and month bars.
 
 ## 3. Out of Scope
 - User logins, passwords, or multi-user accounts.
 - Email alerts, scheduled exports, or database connections.
-- Dark-mode color switcher or extra charts.
+- New filters, extra charts, or a dark-mode color switcher.
 
 ## 4. Acceptance Criteria (Pass/Fail Checks)
-- [ ] **Known answer 1:** Selecting "Could not see availability" shows `16 of 47 unique complaints (34%)`.
-- [ ] **Known answer 2:** Selecting "Double booking" shows `9 of 47 unique complaints (19%)` with both spellings merged.
-- [ ] **Awkward input:** Selecting a month and category pair with zero matching rows displays a plain message ("No matching complaints for this filter") instead of a blank table.
-- [ ] **Original check holds:** Returning to "All categories" shows `47` unique complaints, and `data/booking-complaint-log.csv` has the exact same date and file size.
+- [ ] **New button:** Choose "Could not see availability", then click "Reset filters". Both dropdowns show All and the page shows `47` complaints.
+- [ ] **Both filters clear:** Choose March and "Double booking", then click "Reset filters". The page shows `47` and the category bars go back to `16` for availability and `9` for double booking.
+- [ ] **Awkward input:** Choose a month and category pair with no complaints. The page shows "No complaints match". Click "Reset filters" and the page shows `47` again.
+- [ ] **Original check holds:** The original filters still work ("Could not see availability" shows `16 of 47`), and `data/booking-complaint-log.csv` has the exact same date and file size.
 
 ## 5. Three-Tier Boundaries
 - **Always:** Keep everything inside one self-contained `report.html` file that opens by double-clicking.
@@ -31,19 +31,18 @@ Front-desk and Parks leadership use `report.html` to review six months of Cedar 
 - **Never:** Modify or overwrite `data/booking-complaint-log.csv`, invent numbers, or claim a 6-month trend.
 
 ## 6. Open Questions
-- Should "Other" appear in the dropdown? **Riley's answer:** Yes, keep "Other" visible (2 complaints).
+- Should "Reset filters" clear anything besides the two dropdowns? **Riley's answer:** No. Only the two filters.
 
 ---
 
 # BACKLOG.md: Cedar Hollow Complaint Report
 
 ## Now (1 item max)
-- **Slice 1: Category filter dropdown** that keeps the visible count and total count (`47`) exact, verified against all 4 checks in `SPEC.md`.
+- **Slice 1: "Reset filters" button** that sets both filters back to All and shows all `47` complaints, verified against all 4 checks in `SPEC.md`.
 
 ## Next (up to 3 ranked items)
-1. Add a visible "Reset Filter" button next to the dropdown so users never reload the whole page.
-2. Add a one-line data note above the table showing `1 exact duplicate removed (CMP-130)` and `2 spellings merged for Double booking`.
-3. Add a print-clean layout rule so the director can print a one-page summary cleanly.
+1. Let people click a category bar to filter by that category.
+2. Add a print-clean layout so the director can print a one-page summary.
 
 ## Parking Lot (later, only if real use asks for it)
 - Dark-mode color switcher.

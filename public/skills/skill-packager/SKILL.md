@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
+  opening: interview
   plain_title: Skill Packager
 ---
 
@@ -12,6 +13,8 @@ metadata:
 
 ## Objective
 Capture what actually worked during your project (your best questions, formatting rules, and error checks) and package it into a portable, plain-language `SKILL.md` file following the open `agentskills.io` standard.
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 
 ## Step 1: Review What Worked
 Ask the user to paste (or review from the current conversation):
@@ -47,3 +50,9 @@ Verify every rule before handing the file to the user:
 - [ ] `description` begins with `"Use this skill when..."` and stays under 1,024 characters.
 - [ ] No hardcoded passwords, personal names, internal IDs, or private links appear anywhere in the text.
 - [ ] A busy teammate can read the entire file in under 60 seconds.
+
+## Step 4: Manual Verification Checklist
+Tell the user to do these by hand before sharing the file:
+- [ ] Read the whole `SKILL.md` once and delete anything that is not true for your team.
+- [ ] Test it: paste the file into a brand-new chat with a made-up example and check that the answer follows every step.
+- [ ] Ask one teammate to read it and confirm they can follow it without help.

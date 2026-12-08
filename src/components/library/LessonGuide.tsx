@@ -38,7 +38,11 @@ interface LessonGuideProps {
   example?: WorkedExample;
   platform: PlatformId | null;
   onSelectPlatform: (platform: PlatformId) => void;
-  /** When true, show worked examples expanded by default (collapsed by default to keep screens scannable). */
+  /**
+   * Whether the worked example starts expanded. When omitted, it starts open
+   * if a step points the learner to it (`show: "example"`), so "open the
+   * example below" never lands on a closed panel.
+   */
   defaultOpenExample?: boolean;
 }
 
@@ -54,10 +58,14 @@ export function LessonGuide({
   example,
   platform,
   onSelectPlatform,
-  defaultOpenExample = false,
+  defaultOpenExample,
 }: LessonGuideProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [exampleOpen, setExampleOpen] = useState(defaultOpenExample);
+  const [exampleOpen, setExampleOpen] = useState(
+    () =>
+      defaultOpenExample ??
+      guide.steps.some((step) => step.show === "example")
+  );
 
   async function copy(key: string, text?: string) {
     if (!text) return;
@@ -175,7 +183,7 @@ export function LessonGuide({
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                           {step.show === "skillPrompt" && linkedSkill
-                            ? "Then add this"
+                            ? "Your details (edit to fit)"
                             : "Type or paste this"}
                         </span>
                         <button

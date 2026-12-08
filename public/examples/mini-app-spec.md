@@ -62,6 +62,6 @@ Load 10 rows of made-up sample data. Don't add email, fees or extra features.
 ## Before you invite anyone
 - [ ] **Dummy data only while testing.** Use made-up names until it's approved. Real borrower names stay in your work systems, not a practice tool.
 - [ ] **Who can do what:** decide who can view, add, edit or delete loans.
-- [ ] **Test with 5–10 fake loans** first, including one overdue and one damaged.
+- [ ] **Test with 5 to 10 fake loans** first, including one overdue and one damaged.
 - [ ] **Export works:** check you can download all loans to Excel.
 - [ ] **One owner named** to look after the tracker and retire it if it's no longer needed.

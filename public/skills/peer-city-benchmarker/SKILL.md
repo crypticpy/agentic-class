@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: interview
   plain_title: Peer Organization Comparison
 ---
 
@@ -15,6 +16,9 @@ Show how comparable organizations (cities, public agencies, nonprofits, or peer 
 
 
 **Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+
+**Before you start:** This checklist needs live web search (sometimes called Search, Browse, or Research). If you cannot search the web in this chat, say so at the start and ask the user to paste the pages or links to work from. Never fill in facts from memory.
+
 ## Data & Accuracy Rules
 1. **Official sources first.** Use each organization's own website, published reports, policies, budgets, and audits. Use news stories only to find leads.
 2. **Quote, link, date.** Every cell in the table needs a link to the exact page, a short direct quote, and the date shown on the page, or "no date shown".

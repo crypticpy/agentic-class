@@ -77,7 +77,7 @@
           "minutes": 15,
           "leaveWith": "A clear picture of how an agent tool differs from a chat, and proof that you already know most of it.",
           "idea": [
-            "If you worked through Advanced Workflows, you already know how to work across the five levels of AI delegation (from 1-to-1 Chat and Multi-Step Workflows up to Single Agents, Orchestrators with Sub-Agents, and Fleets) inside a chat tool. Everything so far still happened inside a chat window: you gave AI a file, it returned an answer, and you carried the result somewhere else.",
+            "If you worked through Advanced Workflows, you already know how to work across the five levels of AI delegation (from 1-to-1 Chat and Multi-Step Workflows up to a Single Agent, Orchestrator & Sub-Agents, and Fleets) inside a chat tool. Everything so far still happened inside a chat window: you gave AI a file, it returned an answer, and you carried the result somewhere else.",
             "An agent tool changes the room you work in. Picture pointing an agent at a project folder on your own computer: it reads your practice CSV, builds a multi-page interactive report, runs a self-check, and updates three linked files at once while asking your permission before each step. Claude Code, Codex, and Antigravity work this way. They were made for programmers, and they are now usable by anyone who can describe what they want and check the result.",
             "That makes bigger projects possible: a report page built from a data file, a small tool with several screens, or a set of documents that stay consistent with each other. It also means the AI can change and delete real files. The habits in this section exist because of that.",
             "You already have those habits from the course and from Levels 3 to 5 of Advanced Workflows. The table below shows each idea you know beside the name it goes by here.",
@@ -151,8 +151,8 @@
           "leaveWith": "One agent tool installed on your own computer, pointed at a practice folder, in its most cautious setting.",
           "idea": [
             "Pick one tool and stay with it for this whole section. The three work in much the same way, and what you learn in one carries to the others.",
-            "The simplest way to choose: start with the one made by the company whose chat tool you already know (Claude Code if you use Claude, Codex if you use ChatGPT, Antigravity if you use Gemini). Browser builders and workplace suites such as Replit, Lovable, and Microsoft Copilot also let you pick different AI models for different jobs instead of tying you to one provider. Cost may decide your first pick. The panel below shows what each desktop tool needs.",
-            "Each has a desktop app. You do not need the terminal (the text-command window programmers use) version, whatever a tutorial tells you.",
+            "The simplest way to choose: start with the one made by the company whose chat tool you already know (Claude Code if you use Claude, Codex if you use ChatGPT, Antigravity if you use Gemini). Cost may decide your first pick: Claude Code needs a paid Claude plan, while Codex and Antigravity have free tiers with limits. The comparison just below shows what each one costs and links to the official pages.",
+            "Each has a desktop app you install, and your computer may ask for its administrator password. On a computer your workplace manages, ask IT before you install anything. You do not need the terminal (the text-command window programmers use) version, whatever a tutorial tells you.",
             "Before you open the tool, make a new, empty folder for practice and put one practice file in it. The agent works inside the folder you give it. Never point it at your Documents folder, your desktop or anything you could not afford to lose.",
             "Then choose the most cautious permission setting, where it asks before every change. Your first request should change nothing at all."
           ],
@@ -176,7 +176,7 @@
               "Do you know where the permission setting is?"
             ],
             "hints": [
-              "If the install asks for extra tools such as Git, you can say yes. They are safe, and some features need them.",
+              "If the install asks for extra tools such as Git (a free, widely used save-point tool), you can say yes on your own computer; some features need them. On a work-managed computer, ask IT first.",
               "If you get stuck installing, ask your ordinary chat AI. Paste the exact message you see.",
               "Write down the plan you signed up for and how to cancel it.",
               "Privacy check: even if you turn off \"train on my data\" on a personal account, that still does not approve it for real work files. Stick to Green (made-up or public) data here."
@@ -288,7 +288,7 @@
               "href": "/put-ai-to-work?screen=team-memory"
             },
             {
-              "label": "Course 1.3: Your Project Folder",
+              "label": "Course 1.4: Your Project Folder",
               "href": "/learn?part=1&screen=a-2-copilot-notebooks"
             }
           ],
@@ -473,7 +473,7 @@
             "When the project works, copy the folder and add a version number to the name. It takes ten seconds and it always works. Build a Starter App called this a Save Point."
           ],
           "worked": {
-            "intro": "Continues in the practice folder from Screens 0.2 to 1.2 (no local tool installed? Use the chat fallback below). Riley asked for a color change that also broke the month filter. This is the message Riley sent before deciding whether to undo.",
+            "intro": "Continues in the practice folder from Screens 0.2 to 1.3, so you need the report.html built on Screen 1.3 (no local tool installed? Use the chat fallback below). Riley asked for a color change that also broke the month filter. This is the message Riley sent before deciding whether to undo.",
             "prompt": "The last change made something worse. Before you fix anything, tell me:\n\n1. Which files did your last change touch?\n2. What did each one look like before, in one line?\n3. Can you put them back exactly as they were, and how?\n4. Is there anything you did in the last request that cannot be undone?\n\nDo not make any further change until I answer.",
             "practiceFileIds": []
           },
@@ -492,7 +492,7 @@
             "hints": [
               "A safe change to practice on: ask it to change a heading, then undo.",
               "Name copies so they sort in order: report-v1, report-v2.",
-              "If the tool offers to set up Git, you can say yes. Then ask it to explain, in two sentences, what that gives you.",
+              "If the tool offers to set up Git, you can say yes on your own computer (on a work-managed computer, ask IT first). Then ask it to explain, in two sentences, what that gives you.",
               "Use the 2-try stop rule: after two failed fix attempts in a row, stop burning quota in a loop, revert to your saved copy, and reopen a clean session."
             ]
           },
@@ -548,7 +548,7 @@
             "Every starter skill on this site is a file called SKILL.md. In a chat tool you pasted it in or uploaded it. Agent tools read the same file, in the same format, from a folder inside your project.",
             "That means nothing you built is wasted. Your data-cleanup checklist, your review routine and any skill you packaged in Part 3 can be dropped into the project and used by name.",
             "The tool reads only each skill's short description until it needs one. So you can keep several in the folder without slowing anything down.",
-            "Start with one. Put it in, ask the tool which skills it can see, and use it on a real step of your project. Heads up: folders starting with a dot (like .claude/ and .agents/) are hidden by default in Mac Finder and Windows File Explorer, so ask the agent directly to confirm the file is in place instead of hunting for it in your file browser."
+            "Start with one. Put it in, ask the tool which skills it can see, and use it on a real step of your project. Heads up: folders starting with a dot (like .claude/ and .agents/) are hidden by default in Mac Finder and Windows File Explorer, so the easiest check is to ask the agent to confirm the file is in place. To see hidden folders yourself: on a Mac, press Command+Shift+Period in Finder; on Windows, choose View, then Show, then Hidden items in File Explorer."
           ],
           "worked": {
             "intro": "Riley downloaded the Agent Build Reviewer skill from the Starter Skills page, dragged the downloaded file into the practice folder first (keeping the agent out of the personal Downloads folder), and asked the agent to put it in the right skills subfolder.",
@@ -618,10 +618,10 @@
             "In Levels 4 and 5 of Advanced Workflows, you managed a standing team and directed parallel workstreams. Agent tools do both inside one project. The main orchestrator agent can hand a job to a helper, usually called a sub-agent, which does it separately and reports back.",
             "Helpers are useful for two things. One is looking: reading a large folder or checking many files, so that the main conversation stays clear. The other is a second opinion: a helper that did not write the work is in a better position to check it.",
             "A helper knows only what it is told. It does not see your conversation. So the brief matters as much as it did on Screen 3.1 of Advanced Workflows: the job, the sources, the limits and what to send back.",
-            "Some multi-model workbenches and builders (such as Antigravity, Replit, Lovable, and Copilot) let you assign a different model to each helper, for example one model to build and another to review. Still, adding helpers does not improve the result by itself. Each one uses your plan allowance, and you still have to read what comes back. Use one when you can name its job, and skip heavy multi-agent swarms until simple two-helper routines feel easy."
+            "Some tools let you assign a different model to each helper, for example one model to build and another to review. Still, adding helpers does not improve the result by itself. Each one uses your plan allowance, and you still have to read what comes back. Use one when you can name its job, and skip heavy multi-agent swarms until simple two-helper routines feel easy."
           ],
           "worked": {
-            "intro": "Continues in the practice folder from Screens 0.2 to 1.2 (no local tool installed? Use the chat fallback below). Riley asked for one helper to check the finished page against the log, separately from the agent that built it. Keep the answer key outside your practice folder; it is only for your own hand-check.",
+            "intro": "Continues in the practice folder from Screens 0.2 to 1.3, so you need the report.html built on Screen 1.3 (no local tool installed? Use the chat fallback below). Riley asked for one helper to check the finished page against the log, separately from the agent that built it. Keep the answer key outside your practice folder; it is only for your own hand-check.",
             "prompt": "Use one helper (a sub-agent) for this job, and tell me when it starts and when it finishes.\n\nThe helper's job: check report.html against the complaint log in the data folder. It must not change any file.\n\nIt should report:\n1. The total number of complaints it counts in the log, counting each complaint once.\n2. The count for each category, with the two spellings of double booking merged.\n3. Any number on the page that does not match its own count.\n\nGive the helper only this brief and the two files. Then show me its report word for word before you add any comment of your own.",
             "practiceFileIds": [
               "booking-complaint-log",
@@ -645,7 +645,7 @@
               "Checking is the best first job for a helper.",
               "Ask for the report word for word. A summary of a report can hide what it found.",
               "If your plan's allowance runs low, drop the helper before you drop the checks.",
-              "Multi-model option: in tools that let you choose models per helper (such as Antigravity, Replit, Lovable, or Copilot), try running the read-only reviewer on a different model from the builder."
+              "Multi-model option: if your tool lets you choose a model for each helper, try running the read-only reviewer on a different model from the builder."
             ]
           },
           "coachGoal": "hand one job to a helper agent and judge whether it was worth using",
@@ -663,7 +663,7 @@
             "finance": "A helper recalculates the five largest gaps and compares them with the page.",
             "hr": "A helper checks every link between the onboarding pages and lists any that fail."
           },
-          "fallback": "If you cannot tell whether a helper ran, ask the tool to say when one starts and finishes. If your tool or plan has none, open a second session in the same folder and give it the same brief.",
+          "fallback": "No local folder tool installed? Open a second, fresh chat, attach only report.html and the complaint log, paste the helper brief, and compare its counts with the answer key yourself. If your folder tool or plan has no helpers, open a second session in the same folder and give it the same brief. If you cannot tell whether a helper ran, ask the tool to say when one starts and finishes.",
           "buildsOn": [
             {
               "label": "Advanced Workflows 4.3: Design a Standing Sub-Agent Team",
@@ -693,7 +693,7 @@
             "Sort what you find. A wrong result gets fixed now. Something that has happened before becomes a rule in the house rules file. A difference in looks can usually be left."
           ],
           "worked": {
-            "intro": "Continues in the practice folder from Screens 0.2 to 1.2 (no local tool installed? Use the chat fallback below). Riley's first version showed the right total and two wrong category counts. Only the check of one category against the answer key found it. Keep the answer key outside your practice folder; it is only for your own hand-check.",
+            "intro": "Continues in the practice folder from Screens 0.2 to 1.3, so you need the report.html built on Screen 1.3 (no local tool installed? Use the chat fallback below). Riley's first version showed the right total and two wrong category counts. Only the check of one category against the answer key found it. Keep the answer key outside your practice folder; it is only for your own hand-check.",
             "prompt": "Review what you built in this session. Do not change any file.\n\n1. List every file you created, changed or deleted, with one line on why.\n2. Compare the result with the approved plan and with the instructions file. List anything not done, anything done that was not asked for, and any rule not followed.\n3. Give me three tests I can run myself: one with a known answer, one with an awkward input, and one fresh start. Tell me exactly what to do and what I should see.\n\nI will run the tests and tell you what I saw. Do not tell me the result of a test you have not run.",
             "exampleId": "build-review-example",
             "practiceFileIds": [
@@ -762,10 +762,10 @@
       "id": "unit-3",
       "number": 3,
       "status": "live",
-      "shortLabel": "Run It Like a Product",
+      "shortLabel": "Run it like a product",
       "title": "Run It Like a Product (Solo Agile Loops)",
       "shiftNumber": null,
-      "summary": "Think like a product owner, run short spec-build-test-release loops with your AI crew, use real feedback to choose what comes next, and keep a solo tool maintainable.",
+      "summary": "Think like a product owner, run short write-build-test-save loops with your AI crew, use real feedback to choose what comes next, and keep a solo tool maintainable.",
       "screens": [
         {
           "id": "product-thinking-specs",
@@ -787,8 +787,8 @@
             "Close the spec with two simple checks. First, write three pass/fail checks describing what you will see on screen when you test by hand, with no code reading needed. Second, set three-tier boundaries in plain language: Always do, Ask first, and Never do (like altering original data or inventing numbers)."
           ],
           "worked": {
-            "intro": "Continues in the practice folder from Screens 0.2 to 1.2 (no local tool installed? Use the chat fallback below). Before adding a second view to the Cedar Hollow complaint report, Riley writes a one-page SPEC.md in Plan Mode so the agent builds one focused improvement instead of redesigning the entire page. Keep the answer key outside your practice folder; it is only for your own hand-check.",
-            "prompt": "Stay in Plan Mode and do not edit or create any code files yet.\n\nRead our practice folder and help me draft a one-page SPEC.md (under 350 words) for adding a category filter to our complaint report.\n\nUse these exact six headings:\n1. User Problem: Who uses this report and what specific snag this version fixes.\n2. In Scope (max 3 behaviors): What this version must do.\n3. Out of Scope: At least 3 tempting extras we are skipping for now (such as logins, email alerts, or extra charts).\n4. Acceptance Criteria (3 to 5 Pass/Fail checks): Observable on-screen checks I can verify by clicking, with no code reading.\n5. Three-Tier Boundaries: Plain bullets under Always, Ask First, and Never.\n6. Open Questions: Anything unclear you want me to answer before saving SPEC.md.\n\nShow me the draft and wait for my edits before saving the file.",
+            "intro": "Continues in the practice folder from Screens 0.2 to 1.3, so you need the report.html built on Screen 1.3 (no local tool installed? Use the chat fallback below). Before adding anything new to the Cedar Hollow complaint report, Riley writes a one-page SPEC.md in Plan Mode so the agent builds one focused improvement instead of redesigning the entire page. Keep the answer key outside your practice folder; it is only for your own hand-check.",
+            "prompt": "Stay in Plan Mode and do not edit or create any code files yet.\n\nRead our practice folder and help me draft a one-page SPEC.md (under 350 words) for adding a Reset filters button to our complaint report (it already has month and category filters from Screen 1.3).\n\nUse these exact six headings:\n1. User Problem: Who uses this report and what specific snag this version fixes.\n2. In Scope (max 3 behaviors): What this version must do.\n3. Out of Scope: At least 3 tempting extras we are skipping for now (such as logins, email alerts, or extra charts).\n4. Acceptance Criteria (3 to 5 Pass/Fail checks): Observable on-screen checks I can verify by clicking, with no code reading.\n5. Three-Tier Boundaries: Plain bullets under Always, Ask First, and Never.\n6. Open Questions: Anything unclear you want me to answer before saving SPEC.md.\n\nShow me the draft and wait for my edits before saving the file.",
             "exampleId": "solo-agile-spec-backlog-example",
             "practiceFileIds": [
               "booking-complaint-log",
@@ -850,7 +850,7 @@
           "id": "solo-agile-sprint-loop",
           "label": "3.2",
           "shortLabel": "3.2 Solo Agile Loop",
-          "title": "The Solo Agile Sprint Loop (Spec, Build, Test, Release)",
+          "title": "The Solo Agile Sprint Loop (Write, Build, Test, Save, Watch)",
           "kind": "pattern",
           "minutes": 25,
           "toolTopics": [
@@ -872,8 +872,8 @@
             "Run each slice through five steps: 1. Write 1 Slice (confirm 3 pass/fail checks in SPEC.md), 2. Build Only That (save a backup copy, approve the plan, and build only Now), 3. Test by Hand (run every check plus one awkward input and one older known answer), 4. Save & Note (save a dated copy and note what changed), and 5. Watch 1 User (observe real use before picking the next slice)."
           ],
           "worked": {
-            "intro": "Continues in the practice folder from Screens 0.2 to 1.2 (no local tool installed? Use the chat fallback below). Riley has four improvement ideas for the Cedar Hollow complaint report. Rather than cramming all four into one long chat, Riley creates BACKLOG.md with a 1-item Now cap and runs one tight loop on Slice 1 (a category filter that keeps the total complaint count exact). Keep the answer key outside your practice folder; it is only for your own hand-check.",
-            "prompt": "Do not edit report.html yet.\n\nCreate a plain-language BACKLOG.md in this folder sorting these four ideas into three sections, with a strict limit of ONE item in Now:\n- Now (1 item max): Add a category filter dropdown that keeps the visible count and total count accurate.\n- Next (up to 3 items): Add a clear Reset Filter button; Add a note showing how many duplicate rows were merged.\n- Parking Lot (later): Dark-mode color switcher.\n\nAfter showing me BACKLOG.md, propose a short plan for ONLY the single Now item. List which files you will touch and the exact Pass/Fail checks that prove both the new filter and the original total of 47 complaints still hold. Stop and wait for my approval.",
+            "intro": "Continues in the practice folder from Screens 0.2 to 1.3, so you need the report.html built on Screen 1.3 (no local tool installed? Use the chat fallback below). Riley has four improvement ideas for the Cedar Hollow complaint report. Rather than cramming all four into one long chat, Riley creates BACKLOG.md with a 1-item Now cap and runs one tight loop on Slice 1 (a Reset filters button that puts both filters back to All and shows all 47 complaints). Keep the answer key outside your practice folder; it is only for your own hand-check.",
+            "prompt": "Do not edit report.html yet.\n\nCreate a plain-language BACKLOG.md in this folder sorting these four ideas into three sections, with a strict limit of ONE item in Now:\n- Now (1 item max): Add a Reset filters button that sets both the month and category filters back to All and shows all 47 complaints.\n- Next (up to 3 items): Let people click a category bar to filter by it; Add a print-clean one-page layout.\n- Parking Lot (later): Dark-mode color switcher.\n\nAfter showing me BACKLOG.md, propose a short plan for ONLY the single Now item. List which files you will touch and the exact Pass/Fail checks that prove the new button works and that the original filters and the total of 47 complaints still hold. Stop and wait for my approval.",
             "exampleId": "solo-agile-spec-backlog-example",
             "practiceFileIds": [
               "booking-complaint-log",
@@ -881,7 +881,7 @@
             ]
           },
           "brief": {
-            "goal": "Create BACKLOG.md with a strict 1-item Now cap and take one small slice all the way through Spec, Build, Test, and Release.",
+            "goal": "Create BACKLOG.md with a strict 1-item Now cap and take one small slice all the way through Write, Build, Test, Save, and Watch.",
             "done": [
               "A plain-language BACKLOG.md with exactly 1 item in Now, up to 3 in Next, and extras in Parking Lot.",
               "A Save Point backup copy made before the agent edited any file.",
@@ -943,8 +943,8 @@
             "Turn your biggest snag into a one-sentence hypothesis before editing again: 'We believe adding [small fix] for [user] will produce [observable result], and we will know it worked when [simple check] shows [target].' Keep unverified ideas in the Parking Lot until real use earns them a spot in Next."
           ],
           "worked": {
-            "intro": "Riley asks one colleague to open the practice complaint dashboard and find March's busiest category without any hints. Watching silently reveals two real snags in under five minutes. Riley feeds those five raw observation lines (with no real names) into chat to pick Slice 2 from evidence instead of building a dark-mode toggle.",
-            "prompt": "Do not edit any app files yet.\n\nHere is my 5-line Snag Log from watching a colleague try our practice complaint dashboard (zero real names or work data):\n1. Task time dropped from 12 minutes in the spreadsheet to 4 minutes, with 2 moments of confusion.\n2. Clicked the summary card title twice expecting it to filter by category.\n3. Missed the small Reset Filter link in the top right corner and reloaded the whole page.\n4. Asked whether 'double booking' included the alternate spelling 'double-booking'.\n5. Suggested a dark-mode color switcher at the end as a nice-to-have.\n\nDo three things and stop for my review:\n1. Sort these 5 lines into Bugs, Confusing Labels/Layout, and Unverified Wishes.\n2. Draft ONE testable Hypothesis sentence for the single highest-impact fix for Round 2.\n3. Propose an updated BACKLOG.md that puts the evidence-backed fix at the top of Next and parks the unverified wish in the Parking Lot.",
+            "intro": "Riley asks one colleague to open the practice complaint dashboard and find March's busiest category without any hints. Watching silently reveals three real snags in under five minutes. Riley feeds those five raw observation lines (with no real names) into chat to pick Slice 2 from evidence instead of building a dark-mode toggle.",
+            "prompt": "Do not edit any app files yet.\n\nHere is my 5-line Snag Log from watching a colleague try our practice complaint dashboard (zero real names or work data):\n1. Task time dropped from 12 minutes in the spreadsheet to 4 minutes, with 3 moments of confusion.\n2. Clicked a category bar twice expecting it to filter by that category.\n3. Left the month filter on March, switched category, and read the March-only count as the full total.\n4. Asked whether 'double booking' included the spelling 'double-booking'; the cleanup note at the bottom says so, but they did not see it.\n5. Suggested a dark-mode color switcher at the end as a nice-to-have.\n\nHere is my current BACKLOG.md:\n[paste it here]\n\nDo three things and stop for my review:\n1. Sort these 5 lines into Bugs, Confusing Labels/Layout, and Unverified Wishes.\n2. Draft ONE testable Hypothesis sentence for the single highest-impact fix for Round 2.\n3. Propose an updated version of the BACKLOG.md I pasted that puts the evidence-backed fix at the top of Next and parks the unverified wish in the Parking Lot.",
             "exampleId": "solo-owner-maintenance-example",
             "practiceFileIds": []
           },
@@ -993,7 +993,7 @@
             }
           ],
           "capabilities": [],
-          "fallback": "No local folder tool is needed for this screen: watch a colleague try your Build a Starter App prototype or report, capture the 5-line Snag Log in a plain note, and paste the worked prompt into ordinary approved chat."
+          "fallback": "No local folder tool installed? This screen still works: watch a colleague try your Build a Starter App prototype or report, capture the 5-line Snag Log in a plain note, and paste the worked prompt into ordinary approved chat."
         },
         {
           "id": "solo-owner-maintenance",
@@ -1014,8 +1014,8 @@
             "Third, watch for three graduation triggers: (1) two or more coworkers rely on the tool each week, (2) it needs real internal work data instead of made-up samples, or (3) your team would be stuck if you took a two-week vacation. When any trigger hits, stop treating it as a solo side project and register it with IT (Lead & Govern Module 10) with a backup owner and set upkeep time."
           ],
           "worked": {
-            "intro": "Continues in the practice folder from Screens 0.2 to 1.2 (no local tool installed? Use the chat fallback below). After shipping three small slices on the practice complaint dashboard, Riley sets up CHANGELOG.md, locks in a permanent test-set/ smoke test, writes vacation-ready handoff notes in README.md, and checks the three graduation triggers before pitching a real team version to IT. Keep the answer key outside your practice folder; it is only for your own hand-check.",
-            "prompt": "Do not change report.html.\n\nHelp me put simple ongoing upkeep files in place for this practice folder by drafting three small items for my approval:\n1. A short CHANGELOG.md (newest version on top, YYYY-MM-DD date, plain bullets under Added, Changed, Fixed, Removed) covering the versions we actually built.\n2. A 5-check SMOKE_TEST.md inside a test-set/ folder that I can re-run in 10 minutes after any edit or AI platform update. Ask me for any exact known answers you do not see in the folder rather than guessing.\n3. A Vacation-Ready Handoff & Graduation Check section for README.md listing: how to open the tool, how to run test-set/, who the backup contact is (leave a blank placeholder for me), and the three graduation triggers (2+ coworkers rely on it, real workplace data, or 2-week vacation dependency).\n\nShow me all three drafts and wait for my approval before saving.",
+            "intro": "Continues in the practice folder from Screens 0.2 to 1.3, so you need the report.html built on Screen 1.3 (no local tool installed? Use the chat fallback below). After shipping two small slices on the practice complaint report (the Reset filters button and a \"Filters on\" line), Riley sets up CHANGELOG.md, locks in a permanent test-set/ smoke test, writes vacation-ready handoff notes in README.md, and checks the three graduation triggers before pitching a real team version to IT. Keep the answer key outside your practice folder; it is only for your own hand-check.",
+            "prompt": "Do not change report.html.\n\nHelp me put simple ongoing upkeep files in place for this practice folder by drafting three small items for my approval:\n1. A short CHANGELOG.md (newest version on top, YYYY-MM-DD date, plain bullets under Added, Changed, Fixed, Removed) covering the versions we actually built. Ask me to list the versions and dates first; do not invent entries.\n2. A 5-check SMOKE_TEST.md inside a test-set/ folder that I can re-run in 10 minutes after any edit or AI platform update. Ask me for any exact known answers you do not see in the folder rather than guessing.\n3. A Vacation-Ready Handoff & Graduation Check section for README.md listing: how to open the tool, how to run test-set/, who the backup contact is (leave a blank placeholder for me), and the three graduation triggers (2+ coworkers rely on it, real workplace data, or 2-week vacation dependency).\n\nShow me all three drafts and wait for my approval before saving.",
             "exampleId": "solo-owner-maintenance-example",
             "practiceFileIds": [
               "booking-complaint-log",
@@ -1042,7 +1042,7 @@
           },
           "coachGoal": "set up lightweight solo upkeep files (CHANGELOG.md, permanent test-set/ smoke test, vacation-ready README.md, and the 3 graduation triggers into IT governance)",
           "coachFocus": "Walk me through drafting a short CHANGELOG.md, locking in a reusable test-set/ smoke test for model or platform updates, writing vacation-ready handoff notes, and checking the 3 graduation triggers.",
-          "coachContext": "Sustainable one-person ownership relies on four lightweight habits rather than heroic fixes: (1) A human-readable CHANGELOG.md (newest version on top, YYYY-MM-DD date, plain bullets under Added, Changed, Fixed, Removed), (2) A permanent test-set/ smoke test folder holding 3 to 5 sample inputs and known answers, re-run before releases AND after any AI model, tool, or platform update, (3) Vacation-ready handoff notes in README.md so another person can open, test, or pause the tool in 5 minutes, and (4) Checking the three graduation triggers: 2+ coworkers rely on it, it touches real workplace data, or the team would be stuck during a 2-week vacation. When any trigger fires, graduate the tool into the organization's two-level AI maintenance registry (Lead & Govern Module 10) with IT, a named backup owner, and 1 to 2 budgeted hours per month.",
+          "coachContext": "Sustainable one-person ownership relies on four lightweight habits rather than heroic fixes: (1) A human-readable CHANGELOG.md (newest version on top, YYYY-MM-DD date, plain bullets under Added, Changed, Fixed, Removed), (2) A permanent test-set/ smoke test folder holding 3 to 5 sample inputs and known answers, re-run before releases AND after any AI model, tool, or platform update, (3) Vacation-ready handoff notes in README.md so another person can open, test, or pause the tool in 5 minutes, and (4) Checking the three graduation triggers: 2+ coworkers rely on it, it touches real workplace data, or the team would be stuck during a 2-week vacation. When any trigger fires, graduate the tool into the organization's shared AI maintenance registry (Lead & Govern Module 10) with IT, a named backup owner, and 1 to 2 budgeted hours per month.",
           "check": {
             "title": "Is this folder vacation-ready?",
             "steps": [
@@ -1058,7 +1058,7 @@
           },
           "buildsOn": [
             {
-              "label": "Lead & Govern Module 10: Ongoing Maintenance & Two-Level Governance",
+              "label": "Lead & Govern Module 10: Ongoing Maintenance & Shared Governance (Preventing AI Sprawl)",
               "href": "/field-guide?module=ongoing-maintenance-and-federated-governance"
             },
             {

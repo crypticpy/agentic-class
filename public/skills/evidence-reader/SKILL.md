@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
+  opening: paste
   plain_title: Evidence Reader
 ---
 
@@ -13,8 +14,10 @@ metadata:
 ## Objective
 Help a non-specialist read a report the way a careful analyst would, and come away knowing what it proves, what it only suggests, and what it leaves out.
 
-
 **Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+
+**No upload option?** If the user cannot attach the document, ask them to paste the text one section at a time with the page or section number at the start of each part, and cite those numbers.
+
 ## Data & Accuracy Rules
 1. **This document only.** Use only the document the user provides. Do not add outside facts.
 2. **Point to the place.** Every statement needs the section or page number it came from.

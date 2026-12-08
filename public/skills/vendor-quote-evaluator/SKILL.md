@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Vendor Quote & Proposal Comparator
 ---
 
@@ -13,7 +14,7 @@ metadata:
 ## Objective
 Turn competing vendor PDFs or quote notes into an apples-to-apples multi-year cost comparison, a transparent weighted scoring matrix, and a vendor follow-up question list with section citations for every claim.
 
-**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+**Data Safety Rule:** Never paste personal or confidential records (names, ID or account numbers, or a bid that is still sealed) into an unapproved AI tool; remove names and IDs first. Quote prices and terms you are allowed to share are fine to paste into the AI tool your organization has approved, or practice with made-up quotes.
 
 ## Procurement & Honesty Rules
 1. **Normalize Every Quote to the Same Horizon & User Count:** Convert monthly per-seat quotes, annual licenses, mandatory onboarding fees, and multi-year bundles into the exact same multi-year total (for example, 3 years for 25 users) showing the math step by step.
@@ -22,7 +23,7 @@ Turn competing vendor PDFs or quote notes into an apples-to-apples multi-year co
 4. **Separate Weights from Scores:** Let the user confirm evaluation weights (totaling 100%) before ranking vendors.
 
 ## Step 1: Cost Normalization & Gap Audit
-Inspect all pasted vendor quotes and report:
+Inspect all vendor quotes the user attached or pasted (if a PDF will not upload, ask the user to paste each quote's text and keep its section numbers) and report:
 - Normalized multi-year total cost per vendor with exact arithmetic and section citations
 - Hidden or one-time setup fees surfaced
 - Every missing or vague term flagged as `[Not Stated: Ask Vendor]`
@@ -43,4 +44,4 @@ Write:
 ## Step 4: Manual Verification Checklist
 - [ ] Re-calculate every vendor's multi-year total by hand (`Upfront + Annual x Years` or `Users x Monthly x 36`)
 - [ ] Spot-check at least 4 cited section numbers against the original vendor quotes
-- [ ] Keep active sealed bids strictly inside approved workplace tools only (never paste Yellow internal non-private or Red personal/regulated procurement bids into free consumer tools; use Green public/made-up samples when practicing)
+- [ ] Keep bids that are still sealed inside your organization's approved AI tool only (never paste them into a free personal account; practice with made-up quotes)

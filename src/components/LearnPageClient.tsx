@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
+  ALL_COURSE_SCREENS,
   COURSE_LESSON_TOTAL,
   COURSE_PARTS,
   isCourseScreenDone,
@@ -25,6 +26,66 @@ interface LearnPageClientProps {
   data: PortalData;
 }
 
+type CourseLinkTarget = {
+  part: string | null;
+  screen: string | null;
+  path: string | null;
+  lesson: string | null;
+  hash: string;
+};
+
+/** True when a link asked for a screen, part, or path that no longer exists. */
+function isUnmatchedTarget(
+  target: CourseLinkTarget,
+  resolved: CourseScreenDef
+): boolean {
+  const hashLesson = target.hash.startsWith("lesson-")
+    ? target.hash.slice("lesson-".length)
+    : null;
+  const requested = target.screen || target.lesson || hashLesson;
+  if (requested) {
+    return ![resolved.id, resolved.lessonId, resolved.secondaryLessonId].includes(
+      requested
+    );
+  }
+  if (target.part) {
+    const partId = target.part.startsWith("part-")
+      ? target.part
+      : `part-${target.part}`;
+    return resolved.partId !== partId;
+  }
+  if (target.path) {
+    const part = COURSE_PARTS.find((p) => p.id === resolved.partId);
+    return part?.legacyPathId !== target.path;
+  }
+  return false;
+}
+
+/**
+ * Where a returning learner lands on a plain /learn visit: the last screen they
+ * opened, or the next unfinished screen after it when they already checked it off.
+ * With no saved position, the first unfinished screen in the whole course.
+ */
+function pickResumeScreenId(
+  lastScreenId: string | undefined,
+  completedLessonIds: string[],
+  completedAppSteps: string[]
+): string {
+  const isDone = (screen: CourseScreenDef) =>
+    isCourseScreenDone(screen, completedLessonIds, completedAppSteps);
+  const lastIndex = ALL_COURSE_SCREENS.findIndex((s) => s.id === lastScreenId);
+  if (lastIndex >= 0) {
+    const last = ALL_COURSE_SCREENS[lastIndex];
+    if (!isDone(last)) return last.id;
+    const nextUnfinished = ALL_COURSE_SCREENS.slice(lastIndex + 1).find(
+      (s) => !isDone(s)
+    );
+    return (nextUnfinished ?? last).id;
+  }
+  return (ALL_COURSE_SCREENS.find((s) => !isDone(s)) ?? ALL_COURSE_SCREENS[0])
+    .id;
+}
+
 export function LearnPageClient({ data }: LearnPageClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -33,7 +94,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
     COURSE_PARTS[0].screens[0].id
   );
   const landingScreenIdRef = useRef<string>(COURSE_PARTS[0].screens[0].id);
-  const didInitRef = useRef(false);
+  const [movedNote, setMovedNote] = useState<string | null>(null);
 
   const {
     state,
@@ -47,6 +108,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
     toggleWatchedResource,
     setLessonNote,
     setSelfCheckAnswer,
+    setLastScreen,
     replaceProgress,
     resetProgress,
   } = useLearningProgress();
@@ -114,38 +176,36 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
     );
 
     if (hasExplicitTarget) {
-      didInitRef.current = true;
-      const resolved = resolveCourseScreen({
+      const target: CourseLinkTarget = {
         part: params.get("part"),
         screen: params.get("screen"),
         path: params.get("path"),
         lesson: params.get("lesson"),
         hash,
-      });
+      };
+      const resolved = resolveCourseScreen(target);
       setActiveScreenId(resolved.id);
+      if (isUnmatchedTarget(target, resolved)) {
+        setMovedNote(
+          `That link has moved. Showing Screen ${resolved.shortLabel} instead.`
+        );
+      } else {
+        setMovedNote(null);
+        setLastScreen("learn", resolved.id);
+      }
       const part = COURSE_PARTS.find((p) => p.id === resolved.partId);
       if (part) setActivePathId(part.legacyPathId);
       return;
     }
 
-    const savedPart = COURSE_PARTS.find(
-      (p) => p.legacyPathId === state.activePathId
+    const resumeId = pickResumeScreenId(
+      state.lastScreenIds?.learn,
+      state.completedLessonIds,
+      state.completedAppSteps
     );
-    if (
-      savedPart &&
-      (state.completedLessonIds.length > 0 || state.completedAppSteps.length > 0)
-    ) {
-      const firstUnfinished = savedPart.screens.find(
-        (s) =>
-          !isCourseScreenDone(s, state.completedLessonIds, state.completedAppSteps)
-      );
-      const resumeId = (firstUnfinished ?? savedPart.screens[0]).id;
-      landingScreenIdRef.current = resumeId;
-      setActiveScreenId(resumeId);
-    } else if (didInitRef.current) {
-      setActiveScreenId(COURSE_PARTS[0].screens[0].id);
-    }
-    didInitRef.current = true;
+    landingScreenIdRef.current = resumeId;
+    setActiveScreenId(resumeId);
+    setMovedNote(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated, searchKey]);
 
@@ -169,9 +229,12 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
           hash,
         });
         setActiveScreenId(resolved.id);
+        setLastScreen("learn", resolved.id);
       } else {
         setActiveScreenId(landingScreenIdRef.current);
+        setLastScreen("learn", landingScreenIdRef.current);
       }
+      setMovedNote(null);
     }
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -180,6 +243,8 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
   function handleSelectScreen(screen: CourseScreenDef) {
     if (screen.id === activeScreenId) return;
     setActiveScreenId(screen.id);
+    setMovedNote(null);
+    setLastScreen("learn", screen.id);
     const part = COURSE_PARTS.find((p) => p.id === screen.partId);
     if (part) {
       setActivePathId(part.legacyPathId);
@@ -279,6 +344,17 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
       }}
     >
       {({ openTranslator }) => (
+        <>
+        {movedNote && (
+          <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+            <p
+              role="status"
+              className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-amber-tint)] px-4 py-2.5 text-xs font-medium text-[var(--ink-primary)]"
+            >
+              {movedNote}
+            </p>
+          </div>
+        )}
         <CoursePlayer
           mode="course"
           paths={data.paths}
@@ -322,6 +398,7 @@ export function LearnPageClient({ data }: LearnPageClientProps) {
           onJumpToSkill={handleJumpToSkill}
           onJumpToRecipe={handleJumpToRecipe}
         />
+        </>
       )}
     </SiteFrame>
   );

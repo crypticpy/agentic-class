@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Department Budget & Scenario Planner
 ---
 
@@ -14,7 +15,7 @@ metadata:
 Turn a prior-year budget export into a clean, auditable next-year baseline and three realistic trade-off scenarios (Lean, Current Service, Growth), with every formula and assumption visible to leadership.
 
 
-**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
+**Data Safety Rule:** Never paste personal or confidential records (names, employee IDs, pay or bank details, medical notes) into an unapproved AI tool; remove names and IDs first. Ordinary budget lines and totals are fine to paste into the AI tool your organization has approved, or practice with made-up numbers.
 ## Budget & Data Integrity Rules
 1. **Audit Before Adding:** Flag any text-formatted numbers (like `"3,500 USD"`), blank cells, or `TBD` vendor quotes before calculating totals. Never silently treat `TBD` as `$0`.
 2. **Strip Out One-Time Costs:** Separate one-time prior-year purchases (such as furniture or one-off equipment) from the recurring baseline so they do not carry forward by accident.
@@ -48,6 +49,7 @@ Then write a concise memo (under 250 words) containing:
 - Explicit list of open `TBD` quotes and deadlines to lock them down
 
 ## Optional Agent & Tool Guidance (When Running in Cowork or Excel Copilot)
+_This section needs a paid plan with an agent tool such as Claude Cowork or Copilot Cowork, or Copilot in Excel, plus access your IT team has approved. In a regular chat, skip it._
 - If connected to an approved Excel workbook, keep the original export on a read-only `Raw_Actuals` tab, place editable renewal rates in an `Assumptions` block, and link all `Scenarios` formulas back to `Assumptions`.
 
 ## Step 4: Manual Verification Checklist

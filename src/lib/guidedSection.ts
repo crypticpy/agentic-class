@@ -11,22 +11,6 @@ export interface SectionDepartment {
   label: string;
 }
 
-export interface SectionShift {
-  number: number;
-  name: string;
-  from: string;
-  to: string;
-  role: string;
-  unitId: string;
-}
-
-export interface SectionPhase {
-  number: number;
-  name: string;
-  role: string;
-  does: string;
-}
-
 /** One row of the "same idea, new name" table. */
 export interface SectionTranslation {
   known: string;
@@ -47,7 +31,7 @@ export interface SectionScreen {
   title: string;
   kind: "concept" | "pattern" | "capstone";
   /** Built-in diagram shown under the idea. */
-  visual?: "shifts" | "phases" | "translations";
+  visual?: "translations";
   /** Editorial infographic(s) shown inside "The idea". */
   images?: SectionImage[];
   minutes: number;
@@ -101,8 +85,6 @@ export interface SectionUnit {
 export interface SectionRaw {
   checkedOn: string;
   departments: SectionDepartment[];
-  shifts?: SectionShift[];
-  phases?: SectionPhase[];
   translations?: SectionTranslation[];
   coachPreamble: string;
   units: SectionUnit[];
@@ -134,8 +116,6 @@ export interface SectionConfig {
 
 export interface GuidedSection extends SectionConfig {
   departments: SectionDepartment[];
-  shifts: SectionShift[];
-  phases: SectionPhase[];
   translations: SectionTranslation[];
   units: SectionUnit[];
   liveUnits: SectionUnit[];
@@ -157,8 +137,6 @@ export function createSection(raw: SectionRaw, config: SectionConfig): GuidedSec
   return {
     ...config,
     departments: raw.departments,
-    shifts: raw.shifts ?? [],
-    phases: raw.phases ?? [],
     translations: raw.translations ?? [],
     units: raw.units,
     liveUnits,
@@ -172,27 +150,6 @@ export function createSection(raw: SectionRaw, config: SectionConfig): GuidedSec
       liveUnits.find((u) => u.screens?.some((s) => s.id === screenId)) ?? liveUnits[0],
     buildCoachPrompt: (screen) => {
       const contextParts: string[] = [screen.coachContext.trim()];
-
-      if (screen.visual === "shifts" && raw.shifts?.length) {
-        contextParts.push(
-          "The Five Levels of Working with AI used in this course:\n" +
-            raw.shifts
-              .map(
-                (s) =>
-                  `- Level ${s.number}: ${s.name} (${s.role}): from ${s.from.toLowerCase()} to ${s.to.toLowerCase()}.`
-              )
-              .join("\n")
-        );
-      }
-
-      if (screen.visual === "phases" && raw.phases?.length) {
-        contextParts.push(
-          "The five consulting engagement phases used in this course:\n" +
-            raw.phases
-              .map((p) => `- Phase ${p.number}: ${p.name} (${p.role}): ${p.does}`)
-              .join("\n")
-        );
-      }
 
       if (screen.visual === "translations" && raw.translations?.length) {
         contextParts.push(

@@ -71,6 +71,8 @@ export function ProgressModal({
   const [statusMsg, setStatusMsg] = useState("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const cancelResetRef = useRef<HTMLButtonElement | null>(null);
 
   const totalRecipes = recipesJson.recipes.length;
 
@@ -97,13 +99,49 @@ export function ProgressModal({
     [activeSummary, state, totalRecipes]
   );
 
+  // While open: stop the page behind from scrolling, and hand focus back on close
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus?.();
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     setConfirmingReset(false);
     setStatusMsg("");
     closeBtnRef.current?.focus();
+  }, [open]);
+
+  // The Reset button disappears while confirming, so park focus on the safe choice
+  useEffect(() => {
+    if (confirmingReset) cancelResetRef.current?.focus();
+  }, [confirmingReset]);
+
+  useEffect(() => {
+    if (!open) return;
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
+      if (e.key !== "Tab" || !panelRef.current) return;
+      // Keep Tab inside the dialog
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="file"]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -261,7 +299,7 @@ export function ProgressModal({
       href: "/learn",
     },
     {
-      label: "Practical Toolkit",
+      label: "Work Recipes",
       detail: `${completedRecipesCount} of ${totalRecipes} completed (${startedRecipesCount} started)`,
       href: "/projects",
     },
@@ -281,7 +319,7 @@ export function ProgressModal({
       href: "/build-bigger-projects",
     },
     {
-      label: "Lead & Govern Playbook",
+      label: "Leadership Playbook",
       detail: `${leadDone} of ${LEAD_GOVERN_MODULE_TOTAL} modules`,
       href: "/field-guide",
     },
@@ -298,6 +336,7 @@ export function ProgressModal({
       onClick={onClose}
     >
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="progress-modal-title"
@@ -528,14 +567,19 @@ export function ProgressModal({
                   resetProgress();
                   setConfirmingReset(false);
                   setStatusMsg("Progress cleared.");
+                  closeBtnRef.current?.focus();
                 }}
                 className="rounded-full bg-[var(--safety-yellow-ink)] px-3.5 py-1 font-semibold text-white"
               >
                 Yes, clear progress
               </button>
               <button
+                ref={cancelResetRef}
                 type="button"
-                onClick={() => setConfirmingReset(false)}
+                onClick={() => {
+                  setConfirmingReset(false);
+                  closeBtnRef.current?.focus();
+                }}
                 className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1 font-semibold text-[var(--ink-primary)]"
               >
                 Cancel

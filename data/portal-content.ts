@@ -184,9 +184,9 @@ export const ACCESS_TIERS: AccessTier[] = [
     whatWorksHere: [
       "Reusable Checklists highlight Download SKILL.md first so you can drop checklists straight into your workspace.",
       "Parts 1 to 3 build the exact Project Brief, Plan-Before-Build, and AI Council habits that keep coding tools on track.",
-      "Build -> Build a Starter App (/build-an-app) covers Version Control (Git, GitHub, Azure DevOps), centralized IT realities, and starter app previews."
+      "Build a Starter App (open Build, then Build a Starter App, from the top menu) covers Version Control (Git, GitHub, Azure DevOps), centralized IT realities, and starter app previews."
     ],
-    recommendedStart: "Review Data Safety below and move through Parts 1 to 3 in order, or open Build -> Build a Starter App (/build-an-app) anytime from the top menu.",
+    recommendedStart: "Review Data Safety below and move through Parts 1 to 3 in order, or open Build, then Build a Starter App, from the top menu anytime.",
     recommendedPathId: "path-foundations",
     watchFirstResourceId: "jeff-su-ai-agents",
     defaultRecipeMode: "cowork",
@@ -648,7 +648,7 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   {
     term: "Federated Governance",
     plainEnglish: "Central Guardrails, Team-Owned Workflows",
-    example: "Two-level oversight where central IT sets organization-wide safety guardrails and approved connectors while individual teams own day-to-day workflow quality and review."
+    example: "Shared oversight where central IT (the second line) sets organization-wide safety guardrails and approved connectors while individual teams (the first line) own day-to-day workflow quality and review."
   },
   {
     term: "Hallucination",
@@ -763,7 +763,7 @@ export const BUZZWORDS: BuzzwordEntry[] = [
   {
     term: "Browser Console (DevTools)",
     plainEnglish: "Under-the-Hood Error Log in Chrome, Edge, or Safari",
-    example: "A built-in inspection panel (opened with F12 or right-click -> Inspect) that shows plain error messages when a browser app button stops working so you can paste the error back to AI to fix."
+    example: "A built-in inspection panel (opened with F12, or by right-clicking the page and choosing Inspect) that shows plain error messages when a browser app button stops working so you can paste the error back to AI to fix."
   },
   {
     term: "Repository (Repo)",
@@ -789,6 +789,36 @@ export const BUZZWORDS: BuzzwordEntry[] = [
     term: "Terminal / Command Line",
     plainEnglish: "Text Box for Typing Direct Computer Commands",
     example: "A plain text window (Terminal on Mac, PowerShell on Windows) where you or a coding agent run short commands inside a project folder, such as starting a local app preview or saving a Git snapshot."
+  },
+  {
+    term: "CLI (Command-Line Interface)",
+    plainEnglish: "A Tool You Run by Typing Instead of Clicking",
+    example: "A program you start by typing a short command in the Terminal rather than clicking buttons. Claude Code and the GitHub CLI are examples: you type a request, and it works inside your project folder."
+  },
+  {
+    term: "Frontmatter",
+    plainEnglish: "The Label Block at the Top of a File",
+    example: "A few short lines between two rows of dashes at the very top of a SKILL.md file, listing its name and a one-sentence description so AI tools know what the checklist is for before reading the rest."
+  },
+  {
+    term: "System Prompt",
+    plainEnglish: "Standing Instructions the AI Reads Before Every Chat",
+    example: "Background rules set by the tool maker or your organization (such as tone, safety limits, or approved sources) that the AI follows on every reply. Custom instructions and project instructions work the same way at a smaller scale."
+  },
+  {
+    term: "Cron (Cron Job)",
+    plainEnglish: "An Alarm Clock That Starts a Task on Schedule",
+    example: "A timing rule, such as every weekday at 8 a.m., that starts a saved task automatically. Scheduled Tasks in AI tools and Power Automate use the same idea without the technical setup."
+  },
+  {
+    term: "Embedding",
+    plainEnglish: "A Meaning Fingerprint for a Piece of Text",
+    example: "A list of numbers that captures what a paragraph is about, so a search tool can find passages with similar meaning even when the exact words differ. It is how many tools match your question to the right policy page."
+  },
+  {
+    term: "xAPI (Experience API)",
+    plainEnglish: "A Learning Activity Log Your Training System Can Read",
+    example: "A newer standard than SCORM for sending small records, such as which screens a learner finished, to your organization's training records system. Ask your LMS team whether they use SCORM or xAPI before uploading a course package."
   },
   {
     term: "Cowork",

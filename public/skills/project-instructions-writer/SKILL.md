@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: app-dev
+  opening: interview
   plain_title: Project House Rules Writer
 ---
 

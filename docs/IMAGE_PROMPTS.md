@@ -852,10 +852,10 @@ Bottom bar: Rule: Measure hours saved and quality gained, never raw prompt count
 - **Where it goes:** Lead & Govern Module 8 ("Working with IT: Connectors, Features & Business Cases").
 - **Alt text:** Four-step IT approval path from Safe Sandbox Pilot and 1-Page Business Case through Scoped IT Connector Check to Approved Team Tool with a Kill-Switch.
 
-### 38. Two-level AI maintenance
+### 38. Shared AI maintenance
 - **File:** `lead-ongoing-maintenance.webp`
-- **Where it goes:** Lead & Govern Module 10 ("Ongoing Maintenance & Two-Level Governance (Preventing AI Sprawl)").
-- **Alt text:** Two-level AI maintenance diagram pairing Team and Department Level responsibilities with Enterprise and Central IT responsibilities connected by a shared registry.
+- **Where it goes:** Lead & Govern Module 10 ("Ongoing Maintenance & Shared Governance (Preventing AI Sprawl)").
+- **Alt text:** Shared AI maintenance diagram pairing Team and Department Level responsibilities with Enterprise and Central IT responsibilities connected by a shared registry.
 
 ### 39. The solo agile AI loop
 - **File:** `solo-agile-product-loop.webp`

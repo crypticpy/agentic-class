@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: deliverable
+  opening: paste
   plain_title: Lightweight PMO & Project Tracker Builder
 ---
 
@@ -50,6 +51,7 @@ Generate a clean 1-page weekly summary grouped by priority:
 4. **On-Track Highlights** (brief 1-line summary of healthy milestones due within 14 days)
 
 ## Optional Tool & Connector Handoff (Agent / Cowork Mode)
+_This section needs a paid plan with an agent tool such as Claude Cowork or Copilot Cowork, plus a connector your IT team has approved. In a regular chat, skip it._
 - If running inside an approved agent workspace with a SharePoint, Excel, or Microsoft Lists Connector (App Keycard), read the live tracker in read-only mode first, run Step 1's Hygiene Audit, pause for human approval, and save the draft rollup to a review folder rather than emailing leadership automatically.
 - If the user wants to reuse this format every Friday with their own column names, offer to pair with `skill-packager` to author a custom team `SKILL.md`.
 

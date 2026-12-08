@@ -9,7 +9,6 @@ const SKILL_ORDER = [
   "spreadsheet-reconciler",
   "team-newsletter-builder",
   "event-flyer-brief",
-  "put-ai-to-work-coach",
   "dashboard-kpi-builder",
   "training-sop-packager",
   "budget-scenario-planner",
@@ -30,6 +29,7 @@ const SKILL_ORDER = [
   "vendor-market-scanner",
   "workshop-and-vendor-training-kit",
   // Process, Critique & Multi-Step Workflows
+  "put-ai-to-work-coach",
   "workload-auditor",
   "project-scaffolder",
   "plan-before-build",
@@ -63,25 +63,32 @@ const SKILL_ORDER = [
   "agent-build-reviewer",
 ];
 
-function isInterviewFirstSkill(body: string): boolean {
-  const step1Match = body.match(
-    /(?:^|\n)(#{2,3}\s*(?:Step|Stage)\s*1[^\n]*\n[\s\S]*?)(?=\n#{2,3}\s|$)/i
-  );
-  if (!step1Match) return false;
-  const block = step1Match[1];
-  const inspectsPastedDataFirst =
-    /\b(audit|inspect|read|review)\s+(?:both\s+|the\s+|their\s+|my\s+|every\s+)?(?:pasted|uploaded|attached|raw|provided|draft|csv|spreadsheet|table|file|source)/i.test(
-      block
-    );
-  if (inspectsPastedDataFirst) return false;
-  return (
-    (/\bask\b/i.test(block) &&
-      /\b(first|questions?)\b/i.test(block) &&
-      /\b(stop|wait)\b/i.test(block)) ||
-    /\bstop and wait\b/i.test(block) ||
-    /\bstop after step 1\b/i.test(block)
-  );
-}
+const CATEGORY_ORDER: SkillCategory[] = [
+  "deliverable",
+  "process",
+  "governance",
+  "app-dev",
+];
+
+const PROMPT_PREFACE =
+  "Follow the instructions below carefully. Keep your response clear, practical, and in plain language.";
+
+// Every footer ends in one bracketed line so lessons can say "replace the
+// bracketed last line" and the personalizer can swap that line for real notes.
+// `metadata.opening` in each SKILL.md picks the footer:
+//   interview: the checklist starts by asking questions; pasting is optional.
+//   paste:     the checklist starts by reading the user's notes, data, or draft.
+const OPENING_FOOTERS = {
+  interview: [
+    "Ready when you are. Start with Step 1 and ask me your questions before drafting anything.",
+    "Notes or draft I already have (optional):",
+    "[Paste your notes, brief, or draft here, or leave this line as is]",
+  ],
+  paste: [
+    "My project context / draft:",
+    "[Paste your notes, brief, data sample, or draft here]",
+  ],
+} as const;
 
 function parseFrontmatter(raw: string): {
   frontmatter: Record<string, string>;
@@ -128,7 +135,7 @@ export function loadAllSkills(): SkillAsset[] {
     ...discovered.filter((slug) => !SKILL_ORDER.includes(slug)),
   ];
 
-  return orderedSlugs.map((slug) => {
+  const skills = orderedSlugs.map((slug) => {
     const filePath = path.join(skillsDir, slug, "SKILL.md");
     const rawMarkdown = fs.readFileSync(filePath, "utf8");
     const { frontmatter, body } = parseFrontmatter(rawMarkdown);
@@ -143,24 +150,16 @@ export function loadAllSkills(): SkillAsset[] {
         ? rawCategory
         : "process";
 
-    const copyPromptText = isInterviewFirstSkill(body)
-      ? [
-          "Follow the instructions below carefully. Keep your response clear, practical, and in plain language.",
-          "",
-          body,
-          "",
-          "---",
-          "Ready when you are. Ask me your Step 1 questions first.",
-        ].join("\n")
-      : [
-          "Follow the instructions below carefully. Keep your response clear, practical, and in plain language.",
-          "",
-          body,
-          "",
-          "---",
-          "My project context / draft:",
-          "[Paste your notes, brief, data sample, or draft here]",
-        ].join("\n");
+    const opening =
+      frontmatter.opening === "interview" ? "interview" : "paste";
+    const copyPromptText = [
+      PROMPT_PREFACE,
+      "",
+      body,
+      "",
+      "---",
+      ...OPENING_FOOTERS[opening],
+    ].join("\n");
 
     return {
       slug,
@@ -178,4 +177,11 @@ export function loadAllSkills(): SkillAsset[] {
       lineCount,
     };
   });
+
+  // Keep the "All" view grouped in the same order as the category filter tabs
+  // (stable sort, so SKILL_ORDER still decides the order inside each group).
+  return skills.sort(
+    (a, b) =>
+      CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category)
+  );
 }

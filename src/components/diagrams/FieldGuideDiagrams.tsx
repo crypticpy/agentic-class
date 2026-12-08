@@ -234,7 +234,7 @@ export function AiAsTeacherDiagram() {
               {/* Top row: 1 -> 2 */}
               <ol className="order-1 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-1.5">
                 <li className="flex flex-1 items-center gap-2 rounded-lg border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-3 py-2">
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-[11px] font-bold text-white">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs font-bold text-white">
                     1
                   </span>
                   <span className="text-xs font-semibold text-[var(--ink-primary)] sm:text-[13px]">
@@ -249,7 +249,7 @@ export function AiAsTeacherDiagram() {
                   <ArrowRight className="hidden h-3.5 w-3.5 shrink-0 sm:block" />
                 </li>
                 <li className="flex flex-1 items-center gap-2 rounded-lg border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-3 py-2">
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-[11px] font-bold text-white">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs font-bold text-white">
                     2
                   </span>
                   <span className="text-xs font-semibold text-[var(--ink-primary)] sm:text-[13px]">
@@ -281,7 +281,7 @@ export function AiAsTeacherDiagram() {
                 className="order-3 flex flex-col gap-2 sm:flex-row-reverse sm:items-center sm:gap-1.5"
               >
                 <li className="flex flex-1 items-center gap-2 rounded-lg border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-3 py-2">
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal-dark)] text-[11px] font-bold text-white">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal-dark)] text-xs font-bold text-white">
                     3
                   </span>
                   <span className="text-xs font-semibold text-[var(--ink-primary)] sm:text-[13px]">
@@ -297,7 +297,7 @@ export function AiAsTeacherDiagram() {
                 </li>
                 <li className="flex flex-1 items-center justify-between gap-2 rounded-lg border border-[var(--accent-teal)]/45 bg-[var(--safety-green-bg)] px-3 py-2">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal-dark)] text-[11px] font-bold text-white">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal-dark)] text-xs font-bold text-white">
                       4
                     </span>
                     <span className="text-xs font-semibold text-[var(--ink-primary)] sm:text-[13px]">
@@ -798,7 +798,7 @@ export function AgentLoopDiagram() {
 
             {/* Hub: 1. Decide */}
             <div className="col-span-2 flex items-center justify-center gap-2 rounded-xl border-2 border-[var(--accent-teal)] bg-[var(--bg-surface)] px-3 py-2.5 shadow-2xs md:col-span-1 md:col-start-3 md:row-start-2">
-              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-[11px] font-bold text-white">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs font-bold text-white">
                 1
               </span>
               <span className="font-editorial text-sm font-semibold text-[var(--accent-teal-dark)]">
@@ -855,7 +855,7 @@ export function AgentLoopDiagram() {
 
             {/* 2. Use Tool */}
             <div className="col-start-1 row-start-5 flex items-center justify-center gap-2 rounded-xl border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-2.5 py-2.5 md:col-start-5 md:row-start-2">
-              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal-dark)] text-[11px] font-bold text-white">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal-dark)] text-xs font-bold text-white">
                 2
               </span>
               <span className="text-xs font-semibold text-[var(--ink-primary)] sm:text-[13px]">
@@ -874,7 +874,7 @@ export function AgentLoopDiagram() {
 
             {/* 3. Check Result */}
             <div className="col-start-1 row-start-7 flex items-center justify-center gap-1.5 rounded-xl border border-[var(--accent-teal)]/35 bg-[var(--bg-surface)] px-2.5 py-2.5 md:col-start-7 md:row-start-2">
-              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal-dark)] text-[11px] font-bold text-white">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal-dark)] text-xs font-bold text-white">
                 3
               </span>
               <span className="text-xs font-semibold text-[var(--ink-primary)] sm:text-[13px]">
@@ -1211,7 +1211,7 @@ export function SimpleWinsRampDiagram() {
                 <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs font-bold text-white">
                   1
                 </span>
-                <span className="rounded-full bg-[var(--accent-teal)] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                <span className="rounded-full bg-[var(--accent-teal)] px-2.5 py-0.5 text-xs font-bold text-white">
                   Start Here
                 </span>
               </div>
@@ -1506,7 +1506,7 @@ export function OrchestrationPatternsDiagram() {
                 <p className="font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-[15px]">
                   {item.title}
                 </p>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--safety-green-ink)]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--safety-green-ink)]">
                   <span>You</span>
                   <CheckCircle2 aria-hidden="true" className="h-3 w-3 shrink-0" />
                 </span>

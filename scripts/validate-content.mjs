@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 
 const root = process.cwd();
 const errors = [];
@@ -39,6 +40,7 @@ for (const slug of expectedSkills) {
   const descLine = fmLines.find((l) => l.trim().startsWith("description:"));
   const plainTitleLine = fmLines.find((l) => l.trim().startsWith("plain_title:"));
   const categoryLine = fmLines.find((l) => l.trim().startsWith("category:"));
+  const openingLine = fmLines.find((l) => l.trim().startsWith("opening:"));
 
   const name = nameLine ? nameLine.trim().slice("name:".length).trim().replace(/^["']|["']$/g, "") : "";
   const desc = descLine ? descLine.trim().slice("description:".length).trim().replace(/^["']|["']$/g, "") : "";
@@ -47,6 +49,9 @@ for (const slug of expectedSkills) {
     : "";
   const category = categoryLine
     ? categoryLine.trim().slice("category:".length).trim().replace(/^["']|["']$/g, "")
+    : "";
+  const opening = openingLine
+    ? openingLine.trim().slice("opening:".length).trim().replace(/^["']|["']$/g, "")
     : "";
 
   if (name !== slug) {
@@ -67,6 +72,11 @@ for (const slug of expectedSkills) {
   if (!["deliverable", "process", "governance", "app-dev"].includes(category)) {
     errors.push(
       `${slug}: invalid or missing frontmatter category "${category}" (expected deliverable | process | governance | app-dev)`
+    );
+  }
+  if (!["interview", "paste"].includes(opening)) {
+    errors.push(
+      `${slug}: invalid or missing frontmatter metadata.opening "${opening}" (expected interview | paste)`
     );
   }
   if (/chatgpt canvas/i.test(raw)) {
@@ -139,9 +149,9 @@ for (const recipe of recipesJson.recipes) {
     errors.push(`Recipe ${recipe.id} must have a valid complexity level (1, 2, or 3)`);
   }
   const canonicalLevelLabels = {
-    1: "Level 1 · Core Orchestrator Habits",
-    2: "Level 2 · Methodologies & Tool Rules",
-    3: "Level 3 · Interwoven Systems & Skills",
+    1: "Basic · Core Orchestrator Habits",
+    2: "Method · Methodologies & Tool Rules",
+    3: "System · Interwoven Systems & Skills",
   };
   if (!recipe.annotatedPrompt) {
     errors.push(`Recipe ${recipe.id} is missing required annotatedPrompt (Interactive Prompt X-Ray)`);
@@ -195,7 +205,7 @@ for (const recipe of recipesJson.recipes) {
       lb.buildsOn.some((item) => typeof item !== "string" || !item.trim()) ||
       lb.newBlocks.some((item) => typeof item !== "string" || !item.trim())
     ) {
-      errors.push(`Recipe ${recipe.id} legoBlocks is malformed, has empty items, or levelLabel mismatches canonical Level ${recipe.level} label`);
+      errors.push(`Recipe ${recipe.id} legoBlocks is malformed, has empty items, or levelLabel mismatches canonical "${canonicalLevelLabels[recipe.level]}" depth label`);
     }
   }
   if (!recipe.scaleUp) {
@@ -539,14 +549,8 @@ const workJson = JSON.parse(
   fs.readFileSync(path.join(root, "data", fileName), "utf8")
 );
 const workDeptIds = new Set(workJson.departments.map((d) => d.id));
-const workUnitIds = new Set(workJson.units.map((u) => u.id));
 const workScreenIds = new Set();
 let workScreenCount = 0;
-for (const shift of workJson.shifts ?? []) {
-  if (!workUnitIds.has(shift.unitId)) {
-    errors.push(`${sectionName}: shift ${shift.number} points to missing unit ${shift.unitId}`);
-  }
-}
 for (const unit of workJson.units) {
   if (!["live", "coming"].includes(unit.status)) {
     errors.push(`${sectionName}: ${unit.id} has a bad status`);
@@ -820,7 +824,7 @@ for (const chapter of guideJson.chapters) {
       } else if (leadLink) {
         if (!leadModuleIds.has(leadLink[1])) errors.push(`${where}: link to missing Lead & Govern module ${leadLink[1]}`);
       } else if (guideViewLink || hubLink || toolkitLink) {
-        // Valid Lead & Govern, Learning Hub, or Practical Toolkit deep link
+        // Valid Lead & Govern, Learning Hub, or Toolkit deep link
       } else {
         errors.push(`${where}: unrecognised link ${link.href}`);
       }
@@ -832,10 +836,66 @@ for (const token of ["{topic}", "{context}", "{questions}"]) {
 }
 
 // 4e. Learning Hub (data/learning-hub.json) & Skill ZIP Bundles
+// Minimal ZIP reader: walks the central directory and returns each entry's
+// name and uncompressed bytes (stored or deflate only; no zip64).
+function readZipEntries(buf) {
+  const minEocd = 22;
+  let eocd = -1;
+  for (let i = buf.length - minEocd; i >= Math.max(0, buf.length - minEocd - 0xffff); i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd === -1) throw new Error("no end-of-central-directory record");
+  const entryCount = buf.readUInt16LE(eocd + 10);
+  let ptr = buf.readUInt32LE(eocd + 16);
+  const entries = [];
+  for (let n = 0; n < entryCount; n++) {
+    if (buf.readUInt32LE(ptr) !== 0x02014b50) throw new Error("bad central directory header");
+    const method = buf.readUInt16LE(ptr + 10);
+    const compressedSize = buf.readUInt32LE(ptr + 20);
+    const nameLen = buf.readUInt16LE(ptr + 28);
+    const extraLen = buf.readUInt16LE(ptr + 30);
+    const commentLen = buf.readUInt16LE(ptr + 32);
+    const localOffset = buf.readUInt32LE(ptr + 42);
+    const name = buf.toString("utf8", ptr + 46, ptr + 46 + nameLen);
+    if (buf.readUInt32LE(localOffset) !== 0x04034b50) throw new Error(`bad local header for ${name}`);
+    const dataStart =
+      localOffset + 30 + buf.readUInt16LE(localOffset + 26) + buf.readUInt16LE(localOffset + 28);
+    const raw = buf.subarray(dataStart, dataStart + compressedSize);
+    let data;
+    if (method === 0) data = raw;
+    else if (method === 8) data = zlib.inflateRawSync(raw);
+    else throw new Error(`unsupported compression method ${method} for ${name}`);
+    entries.push({ name, data });
+    ptr += 46 + nameLen + extraLen + commentLen;
+  }
+  return entries;
+}
+
 for (const slug of expectedSkills) {
   const zipPath = path.join(root, "public", "skills", slug, `${slug}.zip`);
   if (!fs.existsSync(zipPath)) {
     errors.push(`Skill ${slug} is missing its downloadable ZIP bundle: ${zipPath}`);
+    continue;
+  }
+  const skillPath = path.join(root, "public", "skills", slug, "SKILL.md");
+  if (!fs.existsSync(skillPath)) continue;
+  let entries;
+  try {
+    entries = readZipEntries(fs.readFileSync(zipPath));
+  } catch (err) {
+    errors.push(`Skill ${slug}: ${slug}.zip could not be read (${err.message})`);
+    continue;
+  }
+  const expectedEntry = `${slug}/SKILL.md`;
+  if (entries.length !== 1 || entries[0].name !== expectedEntry) {
+    errors.push(
+      `Skill ${slug}: ${slug}.zip must contain exactly "${expectedEntry}", found [${entries.map((e) => e.name).join(", ")}]`
+    );
+  } else if (!entries[0].data.equals(fs.readFileSync(skillPath))) {
+    errors.push(`Skill ${slug}: ${slug}.zip entry is out of sync with SKILL.md (rebuild the zip)`);
   }
 }
 const hubJson = JSON.parse(
@@ -949,6 +1009,7 @@ const videoLibJson = JSON.parse(fs.readFileSync(videoLibPath, "utf8"));
 const videoDomainIds = new Set();
 const videoHubIds = new Set();
 let videoStandoutCount = 0;
+let videoWatchListCount = 0;
 
 if (!Array.isArray(videoLibJson.domains) || videoLibJson.domains.length < 7) {
   errors.push(`Video Library: expected >= 7 domains, found ${videoLibJson.domains?.length ?? 0}`);
@@ -1016,12 +1077,105 @@ if (!Array.isArray(videoLibJson.watchTracks) || videoLibJson.watchTracks.length 
       continue;
     }
     for (const wk of tr.weeks) {
+      const wkWhere = `Video Library: watchTrack ${tr.id} week ${wk.week}`;
       for (const hid of wk.hubIds ?? []) {
         if (!videoHubIds.has(hid)) {
-          errors.push(`Video Library: watchTrack ${tr.id} week ${wk.week} references unknown hubId "${hid}"`);
+          errors.push(`${wkWhere} references unknown hubId "${hid}"`);
         }
       }
+      if (/[–—]/.test(wk.focus ?? "")) {
+        errors.push(`${wkWhere}: focus contains an em or en dash`);
+      }
+
+      // Ordered watch list: 3 to 5 YouTube videos plus at most 2 course steps.
+      if (!Array.isArray(wk.watchList) || wk.watchList.length === 0) {
+        errors.push(`${wkWhere}: watchList must be a non-empty array`);
+        continue;
+      }
+      const wkVideoIds = new Set();
+      let wkVideos = 0;
+      let wkCourses = 0;
+      wk.watchList.forEach((item, idx) => {
+        const itemWhere = `${wkWhere} watchList[${idx}]`;
+        if (!item.title?.trim() || !item.creator?.trim()) {
+          errors.push(`${itemWhere}: title and creator are required`);
+        }
+        if (!videoHubIds.has(item.hubId)) {
+          errors.push(`${itemWhere}: unknown hubId "${item.hubId}"`);
+        } else if (!(wk.hubIds ?? []).includes(item.hubId)) {
+          errors.push(`${itemWhere}: hubId "${item.hubId}" is not in this week's hubIds`);
+        }
+        if (!item.why?.trim()) {
+          errors.push(`${itemWhere}: why is required`);
+        } else if (item.why.length > 140) {
+          errors.push(`${itemWhere}: why is ${item.why.length} chars (max 140)`);
+        }
+        const dashFields = ["why"];
+        if (item.kind === "video") {
+          wkVideos += 1;
+          const idMatch = /^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/.exec(item.url ?? "");
+          if (!idMatch) {
+            errors.push(`${itemWhere}: video url must be https://www.youtube.com/watch?v=<11-char id>, got ${item.url}`);
+          } else if (wkVideoIds.has(idMatch[1])) {
+            errors.push(`${itemWhere}: duplicate video id ${idMatch[1]} in this week`);
+          } else {
+            wkVideoIds.add(idMatch[1]);
+          }
+          if (!Number.isInteger(item.minutes) || item.minutes <= 0) {
+            errors.push(`${itemWhere}: minutes must be a positive integer, got ${item.minutes}`);
+          }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(item.published ?? "")) {
+            errors.push(`${itemWhere}: published must be YYYY-MM-DD, got ${item.published}`);
+          }
+        } else if (item.kind === "course") {
+          wkCourses += 1;
+          if (!/^https:\/\//.test(item.url ?? "")) {
+            errors.push(`${itemWhere}: course url must be https, got ${item.url}`);
+          }
+          if (!item.effortLabel?.trim() || !item.costLabel?.trim()) {
+            errors.push(`${itemWhere}: course needs effortLabel and costLabel`);
+          }
+          dashFields.push("effortLabel", "costLabel");
+        } else {
+          errors.push(`${itemWhere}: kind must be "video" or "course", got ${item.kind}`);
+        }
+        for (const field of dashFields) {
+          if (/[–—]/.test(item[field] ?? "")) {
+            errors.push(`${itemWhere}: ${field} contains an em or en dash`);
+          }
+        }
+      });
+      if (wkVideos < 3 || wkVideos > 5) {
+        errors.push(`${wkWhere}: expected 3 to 5 videos in watchList, found ${wkVideos}`);
+      }
+      if (wkCourses > 2) {
+        errors.push(`${wkWhere}: expected at most 2 course steps in watchList, found ${wkCourses}`);
+      }
+      videoWatchListCount += wkVideos;
     }
+  }
+}
+
+// 4g. Static counts in the Library dropdown (src/components/HeaderNav.tsx)
+const headerNavSrc = fs.readFileSync(
+  path.join(root, "src", "components", "HeaderNav.tsx"),
+  "utf8"
+);
+const headerNavCounts = [
+  { pattern: /(\d+) vetted programs/, actual: hubProgramCount, what: "Learning Hub track programs" },
+  {
+    pattern: /(\d+) role-based career plans/,
+    actual: hubJson.learningPlans?.length ?? 0,
+    what: "Learning Hub learningPlans",
+  },
+  { pattern: /(\d+) vetted channels/, actual: videoHubIds.size, what: "Video Directory channels" },
+];
+for (const { pattern, actual, what } of headerNavCounts) {
+  const m = headerNavSrc.match(pattern);
+  if (!m) {
+    errors.push(`HeaderNav.tsx: could not find the "${pattern.source}" count (update this check if the label changed)`);
+  } else if (Number(m[1]) !== actual) {
+    errors.push(`HeaderNav.tsx: says "${m[0]}" but data has ${actual} ${what}`);
   }
 }
 
@@ -1207,5 +1361,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validation passed: ${expectedSkills.length} SKILL.md + ZIP bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Advanced Workflows screens, ${bridgeScreenCount} Folder Tools screens, ${leadModuleIds.size} Lead & Govern modules + ${leadTemplateSlugs.size} templates, ${guideEntryCount} AI Concepts briefings, ${hubProgramCount} Learning Hub programs + ${hubPlaybookCount} playbooks/books/voices, ${videoHubIds.size} Video Directory channels + ${videoStandoutCount} standout videos, and ${editorialImages.length} editorial visuals.`
+  `Validation passed: ${expectedSkills.length} SKILL.md + ZIP bundles, ${resourcesJson.resources.length} verified resources (<=3 featured videos/track), ${recipesJson.recipes.length} recipes, ${pathsJson.paths.length} guided learning paths (${lessonIds.size} lessons), ${workScreenCount} Advanced Workflows screens, ${bridgeScreenCount} Folder Tools screens, ${leadModuleIds.size} Lead & Govern modules + ${leadTemplateSlugs.size} templates, ${guideEntryCount} AI Concepts briefings, ${hubProgramCount} Learning Hub programs + ${hubPlaybookCount} playbooks/books/voices, ${videoHubIds.size} Video Directory channels + ${videoStandoutCount} standout videos + ${videoWatchListCount} watch-pack videos, and ${editorialImages.length} editorial visuals.`
 );

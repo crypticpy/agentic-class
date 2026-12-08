@@ -67,7 +67,7 @@ function LevelTopologySvg({ level }: { level: 1 | 2 | 3 | 4 | 5 }) {
     );
   }
   if (level === 2) {
-    // Multi-Step Workflow: Fixed order of operations with gates
+    // Multi-Step Workflows: Fixed order of operations with gates
     return (
       <svg
         viewBox="0 0 96 40"
@@ -164,7 +164,7 @@ function LevelTopologySvg({ level }: { level: 1 | 2 | 3 | 4 | 5 }) {
       </svg>
     );
   }
-  // Level 5: Fleet (multiple orchestrators running parallel teams & nested sub-agents)
+  // Level 5: Fleets (multiple orchestrators running parallel teams & nested sub-agents)
   return (
     <svg
       viewBox="0 0 96 40"
@@ -213,7 +213,7 @@ export function FiveLevelsDiagram() {
     },
     {
       num: 2 as const,
-      label: "Multi-Step Workflow",
+      label: "Multi-Step Workflows",
       summary: "Fixed steps with gates",
       cardClass: "border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/80",
       badgeClass: "bg-[var(--accent-teal-dark)] text-white",
@@ -234,7 +234,7 @@ export function FiveLevelsDiagram() {
     },
     {
       num: 5 as const,
-      label: "Fleet",
+      label: "Fleets",
       summary: "Parallel agent teams",
       cardClass:
         "border-[var(--accent-terracotta)]/45 bg-[var(--bg-warm-tint)]/85",
@@ -335,7 +335,7 @@ export function ResearchBriefDiagram() {
                   </span>
                 </div>
                 {section.highlight && (
-                  <span className="shrink-0 rounded-full bg-[var(--accent-terracotta)] px-2 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="shrink-0 rounded-full bg-[var(--accent-terracotta)] px-2 py-0.5 text-xs font-semibold text-white">
                     Don&apos;t skip
                   </span>
                 )}
@@ -351,7 +351,7 @@ export function ResearchBriefDiagram() {
 /** 8. A Workflow Chain With Gates (/images/chain-with-gates.webp) */
 export function ChainWithGatesDiagram() {
   const steps = [
-    { num: "1", label: "Clean Data", isFinal: false },
+    { num: "1", label: "Data Check", isFinal: false },
     { num: "2", label: "Count", isFinal: false },
     { num: "3", label: "Draft Note", isFinal: false },
     { num: "4", label: "You Decide", isFinal: true },
@@ -398,7 +398,7 @@ export function ChainWithGatesDiagram() {
 
               {idx < steps.length - 1 && (
                 <div className="flex items-center justify-center gap-1 py-1 md:px-1 md:py-0">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-terracotta)]/45 bg-[var(--bg-warm-tint)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-terracotta-dark)]">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-terracotta)]/45 bg-[var(--bg-warm-tint)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-terracotta-dark)]">
                     <ShieldCheck
                       aria-hidden="true"
                       className="h-3.5 w-3.5 text-[var(--accent-terracotta)]"
@@ -445,7 +445,7 @@ export function EngagementPhasesDiagram() {
                   className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-[11px] font-bold text-white">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs font-bold text-white">
                       {item.num}
                     </span>
                     <span className="text-sm font-semibold text-[var(--ink-primary)]">
@@ -466,7 +466,7 @@ export function EngagementPhasesDiagram() {
               aria-hidden="true"
               className="h-px flex-1 border-t-2 border-dashed border-[var(--accent-terracotta)]/60 md:h-auto md:w-px md:border-l-2 md:border-t-0"
             />
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-terracotta)]/50 bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-terracotta-dark)] shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-terracotta)]/50 bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-terracotta-dark)] shadow-2xs">
               <MessageSquarePlus
                 aria-hidden="true"
                 className="h-3.5 w-3.5 text-[var(--accent-terracotta)]"
@@ -487,7 +487,7 @@ export function EngagementPhasesDiagram() {
             <div className="flex flex-1 flex-col justify-center gap-2">
               <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--accent-terracotta)]/45 bg-[var(--bg-surface)] px-3 py-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-terracotta)] text-[11px] font-bold text-white">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-terracotta)] text-xs font-bold text-white">
                     5
                   </span>
                   <span className="text-sm font-semibold text-[var(--ink-primary)]">
@@ -634,7 +634,7 @@ export function TenMinuteReviewDiagram() {
     {
       num: "1",
       title: "Read Key Parts",
-      detail: "Opening, numbers, call",
+      detail: "Opening, numbers, advice, could-not-confirm list",
       Icon: BookOpen,
       cardClass: "border-[var(--accent-teal)]/45 bg-[var(--bg-sage-tint)]/75",
       badgeClass: "bg-[var(--accent-teal)] text-white",
@@ -825,7 +825,7 @@ export function MorningDeskDiagram() {
               />
             </div>
             <p className="mt-3 font-editorial text-sm font-semibold text-[var(--ink-primary)] sm:text-base">
-              Ready to Review
+              For Information
             </p>
             <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
               Spot-check 3 facts
@@ -1051,7 +1051,7 @@ export function PermissionDialDiagram() {
               <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-teal)] text-xs font-bold text-white">
                 1
               </span>
-              <span className="rounded-full bg-[var(--accent-teal)] px-2 py-0.5 text-[11px] font-semibold text-white">
+              <span className="rounded-full bg-[var(--accent-teal)] px-2 py-0.5 text-xs font-semibold text-white">
                 Start here
               </span>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -27,6 +27,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  VIDEO_ENTRY_MIX,
   VIDEO_HUB_TOTAL,
   VIDEO_LIBRARY,
   VIDEO_WATCH_TRACK_TOTAL,
@@ -35,6 +36,8 @@ import {
   type VideoHubEntry,
   type VideoSkillTier,
   type WatchTrack,
+  formatEntryMix,
+  watchListVideos,
 } from "@data/video-library";
 import { COURSE_LESSON_TOTAL } from "@data/course-outline";
 import type { ResourceItem, ResourceTrack } from "@/lib/types";
@@ -42,6 +45,7 @@ import { isYouTubeUrl } from "@/lib/youtube";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
 import { ResourceIcon, ResourceThumbnail, YouTubeLogo } from "./video";
+import { WatchPackWeek } from "./WatchPackWeek";
 
 type DomainFilter = "all" | VideoDomainId | "portal-walkthroughs";
 type TierFilter = "all" | VideoSkillTier;
@@ -60,26 +64,12 @@ const VALID_DOMAINS: DomainFilter[] = [
 
 const VALID_PACK_IDS = new Set(VIDEO_LIBRARY.watchTracks.map((t) => t.id));
 
-const DOMAIN_PILL_LABELS: Record<VideoDomainId, string> = {
-  "office-productivity": "Office & Everyday AI",
-  "data-analytics": "Data & Analytics",
-  "app-building": "App Building & Vibe Coding",
-  "agentic-automation": "Agentic Workflows & Local AI",
-  "strategy-leadership": "Strategy & Leadership",
-  "official-academies": "Official Academies",
-  "open-universities": "Open Universities",
-};
-
-const TIER_OPTIONS: { id: TierFilter; label: string; shortLabel: string }[] = [
-  { id: "all", label: "All Tiers", shortLabel: "All Tiers" },
-  { id: 1, label: "Tier 1: Zero-Code", shortLabel: "Tier 1: Zero-Code" },
-  { id: 2, label: "Tier 2: Builder", shortLabel: "Tier 2: Builder" },
-  { id: 3, label: "Tier 3: Technical", shortLabel: "Tier 3: Technical" },
-  {
-    id: 4,
-    label: "Tier 4: Research / Grad",
-    shortLabel: "Tier 4: Research / Grad",
-  },
+const TIER_OPTIONS: { id: TierFilter; label: string }[] = [
+  { id: "all", label: "All Tiers" },
+  { id: 1, label: "Tier 1: Zero-Code" },
+  { id: 2, label: "Tier 2: Builder" },
+  { id: 3, label: "Tier 3: Technical" },
+  { id: 4, label: "Tier 4: Research / Grad" },
 ];
 
 const WALKTHROUGH_TRACK_TIERS: Record<string, VideoSkillTier[]> = {
@@ -97,15 +87,23 @@ function parseDirectoryParams(params: URLSearchParams): {
   query: string;
   freeOnly: boolean;
   pack: string | null;
+  /** What we fell back to for link values we no longer recognize. */
+  fallbacks: string[];
 } {
-  const rawDomain = params.get("domain") as DomainFilter | null;
+  const fallbacks: string[] = [];
+  const rawDomain = params.get("domain");
   const domain: DomainFilter =
-    rawDomain && VALID_DOMAINS.includes(rawDomain) ? rawDomain : "all";
+    VALID_DOMAINS.find((d) => d === rawDomain) ?? "all";
+  if (rawDomain && domain === "all" && rawDomain !== "all") {
+    fallbacks.push("all subjects");
+  }
 
   const rawTier = params.get("tier");
   let tier: TierFilter = "all";
   if (rawTier === "1" || rawTier === "2" || rawTier === "3" || rawTier === "4") {
     tier = Number(rawTier) as VideoSkillTier;
+  } else if (rawTier && rawTier !== "all") {
+    fallbacks.push("all skill tiers");
   }
 
   const query = params.get("q") ?? "";
@@ -115,8 +113,11 @@ function parseDirectoryParams(params: URLSearchParams): {
     domain !== "portal-walkthroughs" && rawPack && VALID_PACK_IDS.has(rawPack)
       ? rawPack
       : null;
+  if (rawPack && !VALID_PACK_IDS.has(rawPack)) {
+    fallbacks.push("the full directory instead of a watch pack");
+  }
 
-  return { domain, tier, query, freeOnly, pack };
+  return { domain, tier, query, freeOnly, pack, fallbacks };
 }
 
 function primaryCtaLabel(hub: VideoHubEntry): string {
@@ -159,7 +160,7 @@ function kindMeta(kind: VideoHubEntry["kind"]): {
   }
   if (kind === "university") {
     return {
-      label: "Open University",
+      label: "Open Course",
       className:
         "bg-[var(--bg-warm-tint)] text-[var(--ink-primary)] border-[var(--border-strong)]",
       Icon: GraduationCap,
@@ -173,35 +174,15 @@ function kindMeta(kind: VideoHubEntry["kind"]): {
   };
 }
 
-function accessBadgeMeta(accessModel: VideoAccessModel): {
-  label: string;
-  className: string;
-} {
+function accessBadgeClass(accessModel: VideoAccessModel): string {
   switch (accessModel) {
     case "free":
-      return {
-        label: "100% Free",
-        className:
-          "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)] border-[var(--safety-green-ink)]/15",
-      };
+      return "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)] border-[var(--safety-green-ink)]/15";
     case "free-videos-paid-labs":
-      return {
-        label: "Free Videos · Paid Labs",
-        className:
-          "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)] border-[var(--safety-yellow-ink)]/20",
-      };
     case "free-with-upsell":
-      return {
-        label: "Free YouTube · Paid Group Optional",
-        className:
-          "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)] border-[var(--safety-yellow-ink)]/20",
-      };
+      return "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)] border-[var(--safety-yellow-ink)]/20";
     case "mixed-paywall":
-      return {
-        label: "Paywall Note",
-        className:
-          "bg-[var(--safety-red-bg)] text-[var(--accent-terracotta-dark)] border-[var(--accent-terracotta)]/20",
-      };
+      return "bg-[var(--safety-red-bg)] text-[var(--accent-terracotta-dark)] border-[var(--accent-terracotta)]/20";
   }
 }
 
@@ -280,7 +261,7 @@ function HubCard({
 }) {
   const kind = kindMeta(hub.kind);
   const KindIcon = kind.Icon;
-  const access = accessBadgeMeta(hub.accessModel);
+  const accessClass = accessBadgeClass(hub.accessModel);
   const isYT = isYouTubeUrl(hub.url);
 
   return (
@@ -335,10 +316,15 @@ function HubCard({
         </h3>
         <div className="mt-1.5 flex flex-wrap items-center gap-2">
           <span
-            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${access.className}`}
+            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${accessClass}`}
           >
             {hub.accessLabel}
           </span>
+          {hub.needsFreeAccount && (
+            <span className="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)]">
+              Free account needed
+            </span>
+          )}
           <span className="text-xs text-[var(--ink-muted)]">{hub.scale}</span>
         </div>
 
@@ -420,6 +406,11 @@ function HubCard({
             className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-teal)]"
           >
             <span>{hub.secondaryLabel}</span>
+            {hub.secondaryCostLabel && (
+              <span className="inline-block rounded-full bg-[var(--bg-warm-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-terracotta-dark)]">
+                {hub.secondaryCostLabel}
+              </span>
+            )}
             <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
@@ -499,8 +490,16 @@ export function VideoLibraryClient({
     Record<string, boolean>
   >({});
   const [showAllWalkthroughs, setShowAllWalkthroughs] = useState(false);
+  // Mobile only: the subject and tier pills sit behind a "Filters" button.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  // Deep-link arrival: collapse the hero so the visitor lands on the results.
+  const [heroCollapsed, setHeroCollapsed] = useState(false);
+  const [linkFallbackNote, setLinkFallbackNote] = useState("");
+  const arrivalHandled = useRef(false);
+  // One Back step per search, not one per keystroke.
+  const searchSessionActive = useRef(false);
 
-  // Sync filter state from URL query params and auto-scroll on deep-link filters
+  // Sync filter state from URL query params (arrival, our own pushes, Back/Forward)
   useEffect(() => {
     const parsed = parseDirectoryParams(new URLSearchParams(searchKey));
     setDomainFilter(parsed.domain);
@@ -511,12 +510,22 @@ export function VideoLibraryClient({
     setFreeOnly(parsed.freeOnly);
     setPackFilter(parsed.pack);
 
+    // Everything below runs once, for the URL the visitor arrived with.
+    if (arrivalHandled.current) return;
+    arrivalHandled.current = true;
+    if (parsed.fallbacks.length > 0) {
+      setLinkFallbackNote(
+        `That link has moved. Showing ${parsed.fallbacks.join(" and ")} instead.`
+      );
+    }
     if (
       parsed.domain !== "all" ||
       parsed.tier !== "all" ||
+      parsed.freeOnly ||
       Boolean(parsed.query) ||
       Boolean(parsed.pack)
     ) {
+      setHeroCollapsed(true);
       window.setTimeout(() => {
         document
           .getElementById("video-directory")
@@ -527,6 +536,9 @@ export function VideoLibraryClient({
 
   useEffect(() => {
     function onPopState() {
+      // Back or Forward ends the current search session, so the next
+      // keystroke adds its own Back step instead of overwriting this entry.
+      searchSessionActive.current = false;
       const parsed = parseDirectoryParams(
         new URLSearchParams(window.location.search)
       );
@@ -540,13 +552,16 @@ export function VideoLibraryClient({
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  function syncUrl(next: {
-    domain?: DomainFilter;
-    tier?: TierFilter;
-    query?: string;
-    freeOnly?: boolean;
-    pack?: string | null;
-  }) {
+  function syncUrl(
+    next: {
+      domain?: DomainFilter;
+      tier?: TierFilter;
+      query?: string;
+      freeOnly?: boolean;
+      pack?: string | null;
+    },
+    mode: "push" | "replace" = "push"
+  ) {
     const nextDomain = next.domain ?? domainFilter;
     const nextTier = next.tier ?? tierFilter;
     const nextQuery = next.query !== undefined ? next.query : searchQuery;
@@ -577,7 +592,23 @@ export function VideoLibraryClient({
     if (!nextPack) url.searchParams.delete("pack");
     else url.searchParams.set("pack", nextPack);
 
-    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    // Any non-search change ends the current search session.
+    if (next.query === undefined) searchSessionActive.current = false;
+
+    const nextHref = `${url.pathname}${url.search}${url.hash}`;
+    const currentHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextHref === currentHref) return;
+    if (mode === "replace") {
+      window.history.replaceState(null, "", nextHref);
+    } else {
+      window.history.pushState(null, "", nextHref);
+    }
+  }
+
+  function handleSearchChange(value: string) {
+    // The first keystroke of a search adds one Back step; the rest update it.
+    syncUrl({ query: value }, searchSessionActive.current ? "replace" : "push");
+    searchSessionActive.current = true;
   }
 
   function handleResetFilters() {
@@ -614,7 +645,7 @@ export function VideoLibraryClient({
   const domainLabelMap = useMemo(
     () =>
       new Map<VideoDomainId, string>(
-        VIDEO_LIBRARY.domains.map((d) => [d.id, DOMAIN_PILL_LABELS[d.id]])
+        VIDEO_LIBRARY.domains.map((d) => [d.id, d.shortLabel])
       ),
     []
   );
@@ -697,7 +728,7 @@ export function VideoLibraryClient({
       counts[hub.domain] = (counts[hub.domain] ?? 0) + 1;
     }
     counts["portal-walkthroughs"] = baseFilteredWalkthroughs.length;
-    counts.all = baseFilteredHubs.length;
+    counts.all = baseFilteredHubs.length + baseFilteredWalkthroughs.length;
     return counts;
   }, [baseFilteredHubs, baseFilteredWalkthroughs]);
 
@@ -736,6 +767,20 @@ export function VideoLibraryClient({
     Boolean(normalizedQuery) ||
     freeOnly ||
     Boolean(packFilter);
+
+  const activeFilterCount =
+    (domainFilter !== "all" ? 1 : 0) +
+    (tierFilter !== "all" ? 1 : 0) +
+    (freeOnly ? 1 : 0) +
+    (packFilter ? 1 : 0);
+
+  const activePackMix = activePackHubIds
+    ? formatEntryMix(
+        [...activePackHubIds]
+          .map((id) => hubById.get(id))
+          .filter((hub): hub is VideoHubEntry => Boolean(hub))
+      )
+    : "";
 
   const groupedDomains = useMemo(() => {
     return VIDEO_LIBRARY.domains.map((domain) => ({
@@ -803,59 +848,95 @@ export function VideoLibraryClient({
                 </Link>
               </nav>
               <span className="text-xs text-[var(--ink-muted)]">
-                {VIDEO_HUB_TOTAL} vetted channels &amp; open universities ·
-                Checked {checkedLabel}
+                {VIDEO_ENTRY_MIX} · Checked {checkedLabel}
               </span>
             </div>
           </div>
 
-          {/* Calm Editorial Hero */}
-          <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-8 sm:py-10">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-sage-tint)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
-                <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Library · Vetted YouTube &amp; Open University Directory</span>
+          {linkFallbackNote && (
+            <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+              <p
+                role="status"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-amber-tint)]/60 px-4 py-2.5 text-xs text-[var(--ink-primary)]"
+              >
+                <span>{linkFallbackNote}</span>
+                <button
+                  type="button"
+                  onClick={() => setLinkFallbackNote("")}
+                  className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80"
+                >
+                  Dismiss
+                </button>
               </p>
-
-              <h1 className="mt-3 font-editorial text-3xl font-semibold leading-tight text-[var(--ink-primary)] sm:text-4xl">
-                AI Video Directory
-              </h1>
-
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--ink-secondary)]">
-                {VIDEO_HUB_TOTAL} vetted YouTube channels, official academies,
-                and open university lecture series, plus{" "}
-                {walkthroughVideos.length} course walkthrough videos. Opens
-                directly on YouTube, official academies, or open course sites in
-                a new tab.
-              </p>
-
-              {/* Clean Stat Pills */}
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)]">
-                  <Sparkles
-                    className="h-3.5 w-3.5 text-[var(--accent-teal)]"
-                    aria-hidden="true"
-                  />
-                  <span>{VIDEO_HUB_TOTAL} Vetted Channels</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)]">
-                  <YouTubeLogo className="h-3 w-[1.05rem]" />
-                  <span>{walkthroughVideos.length} Walkthrough Videos</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)]">
-                  <Compass
-                    className="h-3.5 w-3.5 text-[var(--accent-terracotta)]"
-                    aria-hidden="true"
-                  />
-                  <span>{VIDEO_WATCH_TRACK_TOTAL} Starter Watch Packs</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--safety-green-ink)]/15 bg-[var(--safety-green-bg)] px-3 py-1 text-xs font-semibold text-[var(--safety-green-ink)]">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Beginner to Advanced · Zero Login</span>
-                </span>
-              </div>
             </div>
-          </section>
+          )}
+
+          {/* Calm Editorial Hero (collapsed to a title bar when you arrive from a filtered link) */}
+          {heroCollapsed ? (
+            <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-4">
+              <div className="mx-auto flex max-w-6xl flex-wrap items-baseline justify-between gap-2 px-4 sm:px-6">
+                <h1 className="font-editorial text-2xl font-semibold leading-tight text-[var(--ink-primary)]">
+                  Video Directory
+                </h1>
+                <button
+                  type="button"
+                  onClick={() => setHeroCollapsed(false)}
+                  className="text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2 hover:opacity-80 print:hidden"
+                >
+                  Show page introduction
+                </button>
+              </div>
+            </section>
+          ) : (
+            <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-8 sm:py-10">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-sage-tint)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
+                  <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Library · Channels, Academies &amp; Open Courses</span>
+                </p>
+
+                <h1 className="mt-3 font-editorial text-3xl font-semibold leading-tight text-[var(--ink-primary)] sm:text-4xl">
+                  Video Directory
+                </h1>
+
+                <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--ink-secondary)]">
+                  {VIDEO_ENTRY_MIX}, plus {walkthroughVideos.length} course
+                  walkthrough videos. Each link opens the YouTube channel,
+                  academy, or course site in a new tab. YouTube videos play
+                  without signing in; cards marked &ldquo;Free account
+                  needed&rdquo; ask you to sign up first.
+                </p>
+
+                {/* Clean Stat Pills */}
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)]">
+                    <Sparkles
+                      className="h-3.5 w-3.5 text-[var(--accent-teal)]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {VIDEO_HUB_TOTAL} Channels, Academies &amp; Open Courses
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)]">
+                    <YouTubeLogo className="h-3 w-[1.05rem]" />
+                    <span>{walkthroughVideos.length} Walkthrough Videos</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)]">
+                    <Compass
+                      className="h-3.5 w-3.5 text-[var(--accent-terracotta)]"
+                      aria-hidden="true"
+                    />
+                    <span>{VIDEO_WATCH_TRACK_TOTAL} Starter Watch Packs</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--safety-green-ink)]/15 bg-[var(--safety-green-bg)] px-3 py-1 text-xs font-semibold text-[var(--safety-green-ink)]">
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Beginner to Advanced</span>
+                  </span>
+                </div>
+              </div>
+            </section>
+          )}
 
           <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
             {/* Section 1: 3 Optional 30-Day Starter Watch Packs */}
@@ -888,9 +969,15 @@ export function VideoLibraryClient({
                 {VIDEO_LIBRARY.watchTracks.map((track) => {
                   const isExpanded = expandedPackId === track.id;
                   const isFiltered = packFilter === track.id;
-                  const uniqueHubCount = new Set(
-                    track.weeks.flatMap((w) => w.hubIds)
-                  ).size;
+                  const packMix = formatEntryMix(
+                    [...new Set(track.weeks.flatMap((w) => w.hubIds))]
+                      .map((id) => hubById.get(id))
+                      .filter((hub): hub is VideoHubEntry => Boolean(hub))
+                  );
+                  const packVideoCount = track.weeks.reduce(
+                    (sum, week) => sum + watchListVideos(week.watchList).length,
+                    0
+                  );
 
                   return (
                     <article
@@ -917,7 +1004,8 @@ export function VideoLibraryClient({
                           {track.audience}
                         </p>
                         <p className="mt-2.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                          4-week sequence · {uniqueHubCount} curated channels
+                          4-week sequence · {packVideoCount}{" "}
+                          {packVideoCount === 1 ? "video" : "videos"} · {packMix}
                         </p>
                       </div>
 
@@ -1023,50 +1111,14 @@ export function VideoLibraryClient({
                     </div>
                   </div>
 
-                  <div className="mt-4 grid gap-3.5 md:grid-cols-2">
-                    {expandedPack.weeks.map((week) => (
-                      <div
-                        key={week.week}
-                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="rounded-full bg-[var(--accent-teal)] px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                            Week {week.week}
-                          </span>
-                          <h4 className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
-                            {week.title}
-                          </h4>
-                        </div>
-                        <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                          {week.focus}
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {week.hubIds.map((hubId) => {
-                            const hub = hubById.get(hubId);
-                            if (!hub) return null;
-                            const isYT = isYouTubeUrl(hub.url);
-                            return (
-                              <a
-                                key={`${week.week}-${hub.id}`}
-                                href={hub.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
-                              >
-                                {isYT && (
-                                  <YouTubeLogo className="h-3 w-[1.05rem] shrink-0" />
-                                )}
-                                <span>{hub.name}</span>
-                                <ExternalLink
-                                  className="h-3 w-3 shrink-0 text-[var(--ink-muted)]"
-                                  aria-hidden="true"
-                                />
-                                <span className="sr-only"> (opens in a new tab)</span>
-                              </a>
-                            );
-                          })}
-                        </div>
-                      </div>
+                  <div className="mt-4 space-y-3.5">
+                    {expandedPack.weeks.map((week, index) => (
+                      <WatchPackWeek
+                        key={`${expandedPack.id}-${week.week}`}
+                        week={week}
+                        hubById={hubById}
+                        defaultOpen={index === 0}
+                      />
                     ))}
                   </div>
                 </div>
@@ -1194,7 +1246,8 @@ export function VideoLibraryClient({
                 {/* Instant Search Input */}
                 <div className="relative">
                   <label htmlFor="video-directory-search" className="sr-only">
-                    Search channels, universities, and AI tools
+                    Search channels, academies, open courses, and walkthrough
+                    videos
                   </label>
                   <Search
                     className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
@@ -1204,8 +1257,11 @@ export function VideoLibraryClient({
                     id="video-directory-search"
                     type="search"
                     value={searchQuery}
-                    onChange={(e) => syncUrl({ query: e.target.value })}
-                    placeholder="Search channels, universities, tools like Excel, Claude Code, n8n, Stanford..."
+                    onChange={(e) => handleSearchChange(e.target.value)}
+                    onBlur={() => {
+                      searchSessionActive.current = false;
+                    }}
+                    placeholder="Search by name or tool, like Excel, Claude Code, n8n, Stanford..."
                     className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] py-2.5 pr-10 pl-10 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-teal)] focus:outline-none"
                   />
                   {searchQuery && (
@@ -1220,169 +1276,194 @@ export function VideoLibraryClient({
                   )}
                 </div>
 
-                {/* Subject-Matter Category Pills */}
-                <div
-                  role="group"
-                  aria-label="Filter by subject matter"
-                  className="flex flex-wrap gap-2"
+                {/* Mobile: subject and tier pills tuck behind one Filters button */}
+                <button
+                  type="button"
+                  onClick={() => setFiltersOpen((prev) => !prev)}
+                  aria-expanded={filtersOpen}
+                  aria-controls="video-filter-controls"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)] sm:hidden"
                 >
-                  <button
-                    type="button"
-                    onClick={() => syncUrl({ domain: "all" })}
-                    aria-pressed={domainFilter === "all"}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                      domainFilter === "all"
-                        ? "bg-[var(--accent-teal)] text-white shadow-xs"
-                        : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
-                    }`}
+                  <Filter className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    Filters
+                    {activeFilterCount > 0 ? ` (${activeFilterCount} on)` : ""}
+                  </span>
+                  {filtersOpen ? (
+                    <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                </button>
+
+                <div
+                  id="video-filter-controls"
+                  className={`${filtersOpen ? "block" : "hidden"} space-y-4 sm:block`}
+                >
+                  {/* Subject-Matter Category Pills */}
+                  <div
+                    role="group"
+                    aria-label="Filter by subject matter"
+                    className="flex flex-wrap gap-2"
                   >
-                    <span>All Channels</span>
-                    <span
-                      className={`rounded-full px-1.5 py-0.5 text-[11px] ${
+                    <button
+                      type="button"
+                      onClick={() => syncUrl({ domain: "all" })}
+                      aria-pressed={domainFilter === "all"}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                         domainFilter === "all"
-                          ? "bg-white/20 text-white"
-                          : "bg-[var(--bg-warm-tint)] text-[var(--ink-muted)]"
+                          ? "bg-[var(--accent-teal)] text-white shadow-xs"
+                          : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
                       }`}
                     >
-                      {baseFilteredHubs.length}
-                    </span>
-                  </button>
-
-                  {VIDEO_LIBRARY.domains.map((domain) => {
-                    const isSelected = domainFilter === domain.id;
-                    const count = subjectCounts[domain.id] ?? 0;
-                    return (
-                      <button
-                        key={domain.id}
-                        type="button"
-                        onClick={() => syncUrl({ domain: domain.id })}
-                        aria-pressed={isSelected}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                          isSelected
-                            ? "bg-[var(--accent-teal)] text-white shadow-xs"
-                            : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
+                      <span>All</span>
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-[11px] ${
+                          domainFilter === "all"
+                            ? "bg-white/20 text-white"
+                            : "bg-[var(--bg-warm-tint)] text-[var(--ink-muted)]"
                         }`}
                       >
-                        <span>{DOMAIN_PILL_LABELS[domain.id]}</span>
-                        <span
-                          className={`rounded-full px-1.5 py-0.5 text-[11px] ${
+                        {subjectCounts.all}
+                      </span>
+                    </button>
+
+                    {VIDEO_LIBRARY.domains.map((domain) => {
+                      const isSelected = domainFilter === domain.id;
+                      const count = subjectCounts[domain.id] ?? 0;
+                      return (
+                        <button
+                          key={domain.id}
+                          type="button"
+                          onClick={() => syncUrl({ domain: domain.id })}
+                          aria-pressed={isSelected}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                             isSelected
-                              ? "bg-white/20 text-white"
-                              : "bg-[var(--bg-warm-tint)] text-[var(--ink-muted)]"
+                              ? "bg-[var(--accent-teal)] text-white shadow-xs"
+                              : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
                           }`}
                         >
-                          {count}
-                        </span>
-                      </button>
-                    );
-                  })}
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      syncUrl({
-                        domain: "portal-walkthroughs",
-                        pack: null,
-                      })
-                    }
-                    aria-pressed={domainFilter === "portal-walkthroughs"}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                      domainFilter === "portal-walkthroughs"
-                        ? "bg-[var(--accent-terracotta)] text-white shadow-xs"
-                        : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--ink-primary)]"
-                    }`}
-                  >
-                    <span>Course Walkthroughs</span>
-                    <span
-                      className={`rounded-full px-1.5 py-0.5 text-[11px] ${
-                        domainFilter === "portal-walkthroughs"
-                          ? "bg-white/20 text-white"
-                          : "bg-[var(--bg-warm-tint)] text-[var(--ink-muted)]"
-                      }`}
-                    >
-                      {subjectCounts["portal-walkthroughs"] ?? 0}
-                    </span>
-                  </button>
-                </div>
-
-                {/* Compact Secondary Filter Row: Skill Tiers + 100% Free Toggle + Sort */}
-                <div className="space-y-2 border-t border-[var(--border-subtle)] pt-3.5">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div
-                      role="group"
-                      aria-label="Filter by skill tier"
-                      className="flex flex-wrap items-center gap-1.5"
-                    >
-                      {TIER_OPTIONS.map((opt) => {
-                        const isSelected = tierFilter === opt.id;
-                        return (
-                          <button
-                            key={String(opt.id)}
-                            type="button"
-                            onClick={() => syncUrl({ tier: opt.id })}
-                            aria-pressed={isSelected}
-                            className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                          <span>{domain.shortLabel}</span>
+                          <span
+                            className={`rounded-full px-1.5 py-0.5 text-[11px] ${
                               isSelected
-                                ? "bg-[var(--ink-primary)] text-white"
-                                : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                                ? "bg-white/20 text-white"
+                                : "bg-[var(--bg-warm-tint)] text-[var(--ink-muted)]"
                             }`}
                           >
-                            {opt.label}
-                          </button>
-                        );
-                      })}
-                    </div>
+                            {count}
+                          </span>
+                        </button>
+                      );
+                    })}
 
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => syncUrl({ freeOnly: !freeOnly })}
-                        aria-pressed={freeOnly}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
-                          freeOnly
-                            ? "border-[var(--safety-green-ink)]/30 bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
-                            : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        syncUrl({
+                          domain: "portal-walkthroughs",
+                          pack: null,
+                        })
+                      }
+                      aria-pressed={domainFilter === "portal-walkthroughs"}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        domainFilter === "portal-walkthroughs"
+                          ? "bg-[var(--accent-terracotta)] text-white shadow-xs"
+                          : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      <span>Course Walkthroughs</span>
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-[11px] ${
+                          domainFilter === "portal-walkthroughs"
+                            ? "bg-white/20 text-white"
+                            : "bg-[var(--bg-warm-tint)] text-[var(--ink-muted)]"
                         }`}
                       >
-                        <span
-                          className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                            freeOnly
-                              ? "border-[var(--safety-green-ink)] bg-[var(--safety-green-ink)] text-white"
-                              : "border-[var(--border-strong)] bg-white"
-                          }`}
-                          aria-hidden="true"
-                        >
-                          {freeOnly && <Check className="h-2.5 w-2.5" />}
-                        </span>
-                        <span>100% Free Only</span>
-                      </button>
-
-                      <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
-                        <ArrowDownWideNarrow
-                          className="h-3.5 w-3.5 text-[var(--ink-muted)]"
-                          aria-hidden="true"
-                        />
-                        <span className="sr-only">Sort directory</span>
-                        <select
-                          value={sortMode}
-                          onChange={(e) =>
-                            setSortMode(e.target.value as SortMode)
-                          }
-                          aria-label="Sort directory"
-                          className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] focus:border-[var(--accent-teal)] focus:outline-none"
-                        >
-                          <option value="rating">Highest Rated</option>
-                          <option value="beginner">Beginner First</option>
-                          <option value="alpha">A to Z</option>
-                        </select>
-                      </label>
-                    </div>
+                        {subjectCounts["portal-walkthroughs"] ?? 0}
+                      </span>
+                    </button>
                   </div>
-                  <p className="text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                    Tier 1 Zero-Code = everyday office tools · Tier 2 Builder =
-                    no-code apps &amp; workflows · Tier 3 Technical = Python
-                    &amp; code · Tier 4 Research / Grad = university lectures
-                  </p>
+
+                  {/* Compact Secondary Filter Row: Skill Tiers + 100% Free Toggle + Sort */}
+                  <div className="space-y-2 border-t border-[var(--border-subtle)] pt-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div
+                        role="group"
+                        aria-label="Filter by skill tier"
+                        className="flex flex-wrap items-center gap-1.5"
+                      >
+                        {TIER_OPTIONS.map((opt) => {
+                          const isSelected = tierFilter === opt.id;
+                          return (
+                            <button
+                              key={String(opt.id)}
+                              type="button"
+                              onClick={() => syncUrl({ tier: opt.id })}
+                              aria-pressed={isSelected}
+                              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                                isSelected
+                                  ? "bg-[var(--ink-primary)] text-white"
+                                  : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => syncUrl({ freeOnly: !freeOnly })}
+                          aria-pressed={freeOnly}
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                            freeOnly
+                              ? "border-[var(--safety-green-ink)]/30 bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]"
+                              : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                          }`}
+                        >
+                          <span
+                            className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
+                              freeOnly
+                                ? "border-[var(--safety-green-ink)] bg-[var(--safety-green-ink)] text-white"
+                                : "border-[var(--border-strong)] bg-white"
+                            }`}
+                            aria-hidden="true"
+                          >
+                            {freeOnly && <Check className="h-2.5 w-2.5" />}
+                          </span>
+                          <span>100% Free Only</span>
+                        </button>
+
+                        <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-secondary)]">
+                          <ArrowDownWideNarrow
+                            className="h-3.5 w-3.5 text-[var(--ink-muted)]"
+                            aria-hidden="true"
+                          />
+                          <span className="sr-only">Sort directory</span>
+                          <select
+                            value={sortMode}
+                            onChange={(e) =>
+                              setSortMode(e.target.value as SortMode)
+                            }
+                            aria-label="Sort directory"
+                            className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] focus:border-[var(--accent-teal)] focus:outline-none"
+                          >
+                            <option value="rating">Highest Rated</option>
+                            <option value="beginner">Beginner First</option>
+                            <option value="alpha">A to Z</option>
+                          </select>
+                        </label>
+                      </div>
+                    </div>
+                    <p className="text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                      Tier 1 Zero-Code = everyday office tools · Tier 2 Builder =
+                      no-code apps &amp; workflows · Tier 3 Technical = Python
+                      &amp; code · Tier 4 Research / Grad = university lectures
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -1399,7 +1480,7 @@ export function VideoLibraryClient({
                       <strong className="font-semibold text-[var(--accent-teal-dark)]">
                         {activePack.badge}: {activePack.title}
                       </strong>{" "}
-                      ({activePackHubIds?.size ?? 0} curated channels)
+                      ({activePackMix})
                     </span>
                   </span>
                   <button
@@ -1448,7 +1529,7 @@ export function VideoLibraryClient({
                     const displayedHubs = isDomainExpanded
                       ? hubs
                       : hubs.slice(0, 4);
-                    const domainShort = DOMAIN_PILL_LABELS[domain.id];
+                    const domainShort = domain.shortLabel;
 
                     return (
                       <section
@@ -1638,7 +1719,7 @@ export function VideoLibraryClient({
                     <div className="space-y-4">
                       {!selectedDomainMeta && (
                         <h3 className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-                          Vetted Channels, Academies &amp; Universities (
+                          Channels, Academies &amp; Open Courses (
                           {visibleHubs.length})
                         </h3>
                       )}
@@ -1647,7 +1728,7 @@ export function VideoLibraryClient({
                           <HubCard
                             key={hub.id}
                             hub={hub}
-                            domainLabel={DOMAIN_PILL_LABELS[hub.domain]}
+                            domainLabel={domainLabelMap.get(hub.domain) ?? ""}
                             showDomainPill={domainFilter === "all"}
                           />
                         ))}

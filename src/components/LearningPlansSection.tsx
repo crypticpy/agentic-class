@@ -15,12 +15,18 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
-import type {
-  LearningHubCostTier,
-  LearningHubPlan,
-  LearningHubPlaylist,
-  LearningHubRoleDef,
-  LearningHubRoleId,
+import {
+  costLabelFor,
+  formatHoursRange,
+  formatWeeksAtPace,
+  isZeroBudget,
+  sumCourseHours,
+  type LearningHubCostTier,
+  type LearningHubPlan,
+  type LearningHubPlanCourse,
+  type LearningHubPlaylist,
+  type LearningHubRoleDef,
+  type LearningHubRoleId,
 } from "@data/learning-hub";
 import { copyText } from "@/lib/clipboard";
 import { BASE_PATH } from "@/lib/assetUrl";
@@ -37,40 +43,43 @@ interface LearningPlansSectionProps {
   freeOnly: boolean;
 }
 
-function tierChip(tier: LearningHubCostTier) {
-  if (tier === "free") {
-    return (
-      <span className="rounded-full bg-[var(--safety-green-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--safety-green-ink)]">
-        Free
-      </span>
-    );
-  }
-  if (tier === "freemium") {
-    return (
-      <span className="rounded-full bg-[var(--bg-sage-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-teal-dark)]">
-        Free Course · Paid Cert
-      </span>
-    );
-  }
-  if (tier === "preview-paywall") {
-    return (
-      <span className="rounded-full bg-[var(--safety-yellow-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--safety-yellow-ink)]">
-        Module 1 Free · Paid Full Course
-      </span>
-    );
-  }
+const TIER_CHIP_CLASS: Record<LearningHubCostTier, string> = {
+  free: "bg-[var(--safety-green-bg)] text-[var(--safety-green-ink)]",
+  freemium: "bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]",
+  "preview-paywall": "bg-[var(--safety-yellow-bg)] text-[var(--safety-yellow-ink)]",
+  paid: "bg-[var(--bg-warm-tint)] text-[var(--accent-terracotta-dark)]",
+};
+
+function tierChip(item: { costTier: LearningHubCostTier; costLabel?: string }) {
   return (
-    <span className="rounded-full bg-[var(--bg-warm-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-terracotta-dark)]">
-      Paid
+    <span
+      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${TIER_CHIP_CLASS[item.costTier]}`}
+    >
+      {costLabelFor(item)}
     </span>
   );
 }
 
+function startHereChip() {
+  return (
+    <span className="rounded-full border border-[var(--accent-teal)]/40 bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-teal-dark)]">
+      Start here
+    </span>
+  );
+}
+
+function planCourses(plan: LearningHubPlan): LearningHubPlanCourse[] {
+  return plan.stages.flatMap((stage) => stage.courses);
+}
+
 function buildPlanClipboardText(plan: LearningHubPlan): string {
+  const allHours = sumCourseHours(planCourses(plan));
+  const coreHours = sumCourseHours(planCourses(plan).filter((c) => c.core));
   const lines = [
     `AI Learning Plan: ${plan.roleTitle} (${plan.emergingTag})`,
     `Who it is for: ${plan.whoItsFor}`,
-    `Estimated pace: ${plan.estimatedTime}`,
+    `Whole plan: ${formatHoursRange(allHours)} (${formatWeeksAtPace(allHours, plan.hoursPerWeek)})`,
+    `Start here (free core): ${formatHoursRange(coreHours)} (${formatWeeksAtPace(coreHours, plan.hoursPerWeek)})`,
     `Outcome: ${plan.outcomeSummary}`,
     "",
   ];
@@ -84,7 +93,7 @@ function buildPlanClipboardText(plan: LearningHubPlan): string {
           : c.href
         : c.href;
       lines.push(
-        `  - [ ] ${c.title} (${c.provider}, ${c.effort}, ${c.costTier}) -> ${link}`
+        `  - [ ] ${c.core ? "START HERE: " : ""}${c.title} (${c.provider}, ${c.effort}, ${costLabelFor(c)}) -> ${link}`
       );
       lines.push(`        Why: ${c.whyHere}`);
     }
@@ -108,7 +117,6 @@ export function LearningPlansSection({
   const [selectedPlanId, setSelectedPlanId] = useState<string>(
     plans[0]?.id ?? ""
   );
-  const [showAllPlans, setShowAllPlans] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const activeRoleDef = useMemo(
@@ -136,7 +144,6 @@ export function LearningPlansSection({
   );
 
   useEffect(() => {
-    setShowAllPlans(false);
     if (selectedRole !== "all") {
       const rolePlans = plans.filter((p) => p.parentRole === selectedRole);
       if (
@@ -152,7 +159,7 @@ export function LearningPlansSection({
   if (!plans.length && !playlists.length) return null;
 
   const displayedPlans =
-    selectedRole === "all" || showAllPlans || matchingPlans.length === 0
+    selectedRole === "all" || matchingPlans.length === 0
       ? plans
       : matchingPlans;
 
@@ -162,12 +169,16 @@ export function LearningPlansSection({
     plans[0];
 
   const visiblePlaylistSteps = activePlaylist
-    ? activePlaylist.steps.filter(
-        (s) =>
-          !freeOnly ||
-          (s.costTier !== "paid" && s.costTier !== "preview-paywall")
-      )
+    ? activePlaylist.steps.filter((s) => !freeOnly || isZeroBudget(s.costTier))
     : [];
+
+  const activePlanCourses = activePlan
+    ? planCourses(activePlan).filter((c) => !freeOnly || isZeroBudget(c.costTier))
+    : [];
+  const activePlanHours = sumCourseHours(activePlanCourses);
+  const activeCoreHours = sumCourseHours(
+    activePlanCourses.filter((c) => c.core)
+  );
   const hiddenPaidSteps = activePlaylist
     ? activePlaylist.steps.length - visiblePlaylistSteps.length
     : 0;
@@ -182,7 +193,6 @@ export function LearningPlansSection({
   }
 
   function handleOpenCareerPlansForRole() {
-    setShowAllPlans(false);
     if (matchingPlans.length > 0) {
       setSelectedPlanId(matchingPlans[0].id);
     }
@@ -363,35 +373,34 @@ export function LearningPlansSection({
             <>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
-                  Select your role for a 6-step starter playlist
+                  Pick your role to see a 6-step starter playlist
                 </h3>
-                <span className="text-xs text-[var(--ink-muted)]">
-                  Blends our hands-on guides with vetted external courses
-                </span>
+                <a
+                  href="#learning-role-filter"
+                  className="text-xs font-semibold text-[var(--accent-teal-dark)] underline underline-offset-4 hover:opacity-80 print:hidden"
+                >
+                  Go to the role picker
+                </a>
               </div>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                Use the &ldquo;Your role&rdquo; buttons above. Each playlist
+                blends our hands-on guides with vetted outside courses.
+              </p>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {roles.map((r) => (
-                  <button
+                  <li
                     key={r.id}
-                    type="button"
-                    onClick={() => onSelectRole(r.id)}
-                    className="editorial-card editorial-card-interactive flex flex-col justify-between p-4 text-left"
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
                   >
-                    <div>
-                      <p className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
-                        {r.label}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                        {r.shortDesc}
-                      </p>
-                    </div>
-                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal-dark)]">
-                      <span>Open 6-step playlist</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </button>
+                    <p className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
+                      {r.label}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      {r.shortDesc}
+                    </p>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </>
           ) : (
             <div>
@@ -412,7 +421,7 @@ export function LearningPlansSection({
                   onClick={() => onSelectRole("all")}
                   className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] print:hidden"
                 >
-                  Show all 4 roles
+                  Show all {roles.length} roles
                 </button>
               </div>
 
@@ -427,7 +436,7 @@ export function LearningPlansSection({
                         <span className="font-mono text-xs font-bold text-[var(--accent-teal)]">
                           STEP 0{step.step}
                         </span>
-                        {tierChip(step.costTier)}
+                        {tierChip(step)}
                       </div>
                       <p className="mt-1.5 font-editorial text-base font-semibold text-[var(--ink-primary)]">
                         {step.title}
@@ -520,54 +529,26 @@ export function LearningPlansSection({
             {selectedRole !== "all" && activeRoleDef ? (
               <>
                 <p className="text-xs font-medium text-[var(--ink-secondary)]">
-                  {showAllPlans ? (
-                    <>
-                      Browsing all {plans.length} career plans (
-                      <strong className="font-semibold text-[var(--ink-primary)]">
-                        {activeRoleDef.label}
-                      </strong>{" "}
-                      plans are highlighted).
-                    </>
-                  ) : (
-                    <>
-                      Showing {matchingPlans.length}{" "}
-                      {matchingPlans.length === 1
-                        ? "career plan"
-                        : "career plans"}{" "}
-                      for{" "}
-                      <strong className="font-semibold text-[var(--ink-primary)]">
-                        {activeRoleDef.label}
-                      </strong>
-                      .
-                    </>
-                  )}
+                  Showing {matchingPlans.length}{" "}
+                  {matchingPlans.length === 1 ? "career plan" : "career plans"}{" "}
+                  for{" "}
+                  <strong className="font-semibold text-[var(--ink-primary)]">
+                    {activeRoleDef.label}
+                  </strong>
+                  .
                 </p>
                 <button
                   type="button"
-                  onClick={() => {
-                    if (showAllPlans) {
-                      setShowAllPlans(false);
-                      if (
-                        matchingPlans.length > 0 &&
-                        !matchingPlans.some((p) => p.id === selectedPlanId)
-                      ) {
-                        setSelectedPlanId(matchingPlans[0].id);
-                      }
-                    } else {
-                      setShowAllPlans(true);
-                    }
-                  }}
+                  onClick={() => onSelectRole("all")}
                   className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-1 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)] print:hidden"
                 >
-                  {showAllPlans
-                    ? `Filter to ${activeRoleDef.label} only`
-                    : `Show all ${plans.length} roles`}
+                  {`Show all ${plans.length} career plans`}
                 </button>
               </>
             ) : (
               <p className="text-xs text-[var(--ink-secondary)]">
-                Choose one of the six 4-stage progressions below, or pick a role
-                in the filter bar above to focus on your track.
+                Choose one of the {plans.length} 4-stage career plans below, or
+                pick a role in the role picker above to focus on your track.
               </p>
             )}
           </div>
@@ -587,8 +568,6 @@ export function LearningPlansSection({
           >
             {displayedPlans.map((plan) => {
               const isSelected = plan.id === activePlan.id;
-              const matchesSelectedRole =
-                selectedRole !== "all" && plan.parentRole === selectedRole;
               return (
                 <button
                   key={plan.id}
@@ -603,16 +582,9 @@ export function LearningPlansSection({
                       : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--accent-teal)]"
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
-                      {plan.emergingTag}
-                    </p>
-                    {showAllPlans && matchesSelectedRole && (
-                      <span className="rounded-full bg-[var(--bg-warm-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-terracotta-dark)]">
-                        Your role
-                      </span>
-                    )}
-                  </div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--accent-terracotta-dark)]">
+                    {plan.emergingTag}
+                  </p>
                   <p className="mt-0.5 font-editorial text-base font-semibold text-[var(--ink-primary)]">
                     {plan.roleTitle}
                   </p>
@@ -625,15 +597,9 @@ export function LearningPlansSection({
           <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
               <div className="max-w-2xl">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-terracotta-dark)]">
-                    {activePlan.emergingTag}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-muted)]">
-                    <Clock className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                    <span>{activePlan.estimatedTime}</span>
-                  </span>
-                </div>
+                <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-terracotta-dark)]">
+                  {activePlan.emergingTag}
+                </span>
                 <h3 className="mt-2 font-editorial text-2xl font-semibold text-[var(--ink-primary)]">
                   {activePlan.roleTitle}
                 </h3>
@@ -649,6 +615,34 @@ export function LearningPlansSection({
                   </strong>{" "}
                   {activePlan.outcomeSummary}
                 </p>
+                <div className="mt-3 space-y-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="flex items-start gap-1.5">
+                    <Clock
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-teal)]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <strong className="font-semibold text-[var(--ink-primary)]">
+                        Start here:
+                      </strong>{" "}
+                      the free courses marked &ldquo;Start here&rdquo; take{" "}
+                      {formatHoursRange(activeCoreHours)}, or{" "}
+                      {formatWeeksAtPace(activeCoreHours, activePlan.hoursPerWeek)}.
+                    </span>
+                  </p>
+                  <p className="pl-5">
+                    <strong className="font-semibold text-[var(--ink-primary)]">
+                      {freeOnly ? "Every free course shown:" : "Whole plan:"}
+                    </strong>{" "}
+                    {formatHoursRange(activePlanHours)}, or{" "}
+                    {formatWeeksAtPace(activePlanHours, activePlan.hoursPerWeek)}
+                    . Totals add up each course&rsquo;s listed effort
+                    {activePlanHours.openEnded
+                      ? "; some courses list no upper limit, so plan for more"
+                      : ""}
+                    .
+                  </p>
+                </div>
               </div>
 
               <button
@@ -673,11 +667,7 @@ export function LearningPlansSection({
             <ol className="mt-5 grid gap-4 md:grid-cols-2">
               {activePlan.stages.map((stage) => {
                 const visibleCourses = freeOnly
-                  ? stage.courses.filter(
-                      (c) =>
-                        c.costTier !== "paid" &&
-                        c.costTier !== "preview-paywall"
-                    )
+                  ? stage.courses.filter((c) => isZeroBudget(c.costTier))
                   : stage.courses;
 
                 return (
@@ -715,7 +705,10 @@ export function LearningPlansSection({
                                 <span className="text-[11px] font-medium text-[var(--ink-muted)]">
                                   {course.provider} · {course.effort}
                                 </span>
-                                {tierChip(course.costTier)}
+                                <span className="flex flex-wrap items-center gap-1">
+                                  {course.core && startHereChip()}
+                                  {tierChip(course)}
+                                </span>
                               </div>
                               {course.internal ? (
                                 <Link

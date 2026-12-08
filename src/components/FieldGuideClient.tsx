@@ -26,6 +26,7 @@ import {
   GUIDE_ENTRIES,
   GUIDE_ENTRY_TOTAL,
   GUIDE_ROUTE,
+  OPTIONAL_CHAPTER_ID,
   buildTeachPrompt,
   chapterForEntry,
   guideProgressKey,
@@ -54,6 +55,8 @@ interface ParsedRouteState {
   moduleId: string | null;
   topicId: string | null;
   focusSection: PlaybookFocusSection;
+  /** Polite note shown when the URL held an unknown module, topic, or view. */
+  notice?: string | null;
 }
 
 function focusSectionDomId(section: PlaybookFocusSection): string | null {
@@ -63,7 +66,32 @@ function focusSectionDomId(section: PlaybookFocusSection): string | null {
   return null;
 }
 
-function parseUrlParams(params: URLSearchParams): ParsedRouteState {
+const KNOWN_VIEWS = ["concepts", "templates", "cohort", "spanish"];
+
+function legacyModuleFor(topic: string): string | null {
+  return Object.prototype.hasOwnProperty.call(LEGACY_TOPIC_TO_MODULE, topic)
+    ? LEGACY_TOPIC_TO_MODULE[topic]
+    : null;
+}
+
+function routeDestinationLabel(route: ParsedRouteState): string {
+  if (route.tab === "concepts") {
+    const entry = route.topicId
+      ? GUIDE_ENTRIES.find((e) => e.id === route.topicId)
+      : null;
+    return entry ? `the "${entry.title}" briefing` : "all AI Concepts briefings";
+  }
+  if (route.moduleId) {
+    const leadModule = LEAD_GOVERN_MODULES.find((m) => m.id === route.moduleId);
+    if (leadModule) return `Module ${leadModule.order}: ${leadModule.title}`;
+  }
+  if (route.focusSection === "templates") return "the Leader Templates";
+  if (route.focusSection === "cohort") return "the 30-Day Team Cohort Launch Kit";
+  if (route.focusSection === "spanish") return "the Spanish handouts";
+  return "the Lead & Govern Playbook";
+}
+
+function resolveRoute(params: URLSearchParams): ParsedRouteState {
   const rawModule = params.get("module");
   const rawTopic = params.get("topic");
   const rawView = params.get("view");
@@ -78,7 +106,7 @@ function parseUrlParams(params: URLSearchParams): ParsedRouteState {
   }
 
   if (rawTopic) {
-    const legacyModule = LEGACY_TOPIC_TO_MODULE[rawTopic];
+    const legacyModule = legacyModuleFor(rawTopic);
     if (legacyModule) {
       return {
         tab: "playbook",
@@ -119,11 +147,40 @@ function parseUrlParams(params: URLSearchParams): ParsedRouteState {
     };
   }
 
+  // An unknown ?topic= most likely pointed at a concept briefing.
+  if (rawTopic && !rawModule) {
+    return {
+      tab: "concepts",
+      moduleId: null,
+      topicId: null,
+      focusSection: null,
+    };
+  }
+
   return {
     tab: "playbook",
     moduleId: null,
     topicId: null,
     focusSection: null,
+  };
+}
+
+function parseUrlParams(params: URLSearchParams): ParsedRouteState {
+  const route = resolveRoute(params);
+  const rawModule = params.get("module");
+  const rawTopic = params.get("topic");
+  const rawView = params.get("view");
+  const hasUnknownParam =
+    (!!rawModule && !LEAD_GOVERN_MODULES.some((m) => m.id === rawModule)) ||
+    (!!rawTopic &&
+      !legacyModuleFor(rawTopic) &&
+      !GUIDE_ENTRIES.some((e) => e.id === rawTopic)) ||
+    (!!rawView && !KNOWN_VIEWS.includes(rawView));
+  return {
+    ...route,
+    notice: hasUnknownParam
+      ? `That link has moved. Showing ${routeDestinationLabel(route)} instead.`
+      : null,
   };
 }
 
@@ -135,7 +192,8 @@ interface FieldGuideClientProps {
 /**
  * Two-tab /field-guide workspace:
  * 1. Lead & Govern Playbook (default): 10 self-contained leadership & governance modules + 10 templates.
- * 2. AI Concepts Field Guide: 16 plain-language mental models for modern AI systems.
+ * 2. AI Concepts Field Guide: plain-language briefings, foundations first and
+ *    the optional tools chapter last.
  */
 export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
   const { state, hydrated, toggleAppStep } = useLearningProgress();
@@ -316,6 +374,12 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
     conceptIndex >= 0 && conceptIndex < GUIDE_ENTRIES.length - 1
       ? GUIDE_ENTRIES[conceptIndex + 1]
       : null;
+  const nextChapter = nextConcept ? chapterForEntry(nextConcept.id) : null;
+  const nextEntersOptional =
+    !!nextChapter &&
+    !!conceptChapter &&
+    nextChapter.id === OPTIONAL_CHAPTER_ID &&
+    conceptChapter.id !== OPTIONAL_CHAPTER_ID;
 
   const activeLeadModule = routeState.moduleId
     ? LEAD_GOVERN_MODULES.find((m) => m.id === routeState.moduleId) ?? null
@@ -426,6 +490,15 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
               </span>
             </button>
           </div>
+
+          {routeState.notice && (
+            <p
+              role="status"
+              className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)] px-4 py-3 text-sm text-[var(--ink-primary)] print:hidden"
+            >
+              {routeState.notice}
+            </p>
+          )}
 
           {/* TAB 1: Lead & Govern Playbook */}
           {routeState.tab === "playbook" && (
@@ -548,7 +621,7 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                   </ul>
                 );
 
-                if (c.id === "tools") {
+                if (c.id === OPTIONAL_CHAPTER_ID) {
                   return (
                     <details
                       key={c.id}
@@ -858,19 +931,43 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                 </div>
               )}
 
+              {nextEntersOptional && nextChapter && (
+                <p className="mt-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-warm-tint)] px-4 py-3 text-sm leading-relaxed text-[var(--ink-secondary)] print:hidden">
+                  <strong className="text-[var(--ink-primary)]">
+                    You have finished the core briefings.
+                  </strong>{" "}
+                  Up next is the optional chapter, {nextChapter.title}. It is
+                  for people who build or run AI tools, so feel free to skip it
+                  and return to{" "}
+                  <button
+                    type="button"
+                    onClick={() => openConcept(null)}
+                    className="font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                  >
+                    all briefings
+                  </button>
+                  .
+                </p>
+              )}
+
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 print:hidden">
                 <button
                   type="button"
                   onClick={() =>
                     openConcept(prevConcept ? prevConcept.id : null)
                   }
+                  aria-label={
+                    prevConcept
+                      ? `Back: Briefing ${conceptIndex}, ${prevConcept.title}`
+                      : undefined
+                  }
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 >
                   <ArrowLeft className="h-4 w-4 shrink-0" />
                   <span>
                     {prevConcept
-                      ? `Back: ${prevConcept.title}`
-                      : "All AI Concepts briefings"}
+                      ? `Back: Briefing ${conceptIndex}`
+                      : "All briefings"}
                   </span>
                 </button>
                 <button
@@ -897,12 +994,17 @@ export function FieldGuideClient({ templates, skills }: FieldGuideClientProps) {
                   onClick={() =>
                     openConcept(nextConcept ? nextConcept.id : null)
                   }
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-teal-dark)]"
+                  aria-label={
+                    nextConcept
+                      ? `${nextEntersOptional ? "Next (optional)" : "Next"}: Briefing ${conceptIndex + 2}, ${nextConcept.title}`
+                      : undefined
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-terracotta-dark)]"
                 >
                   <span>
                     {nextConcept
-                      ? `Next: ${nextConcept.title}`
-                      : "All AI Concepts briefings"}
+                      ? `${nextEntersOptional ? "Next (optional)" : "Next"}: Briefing ${conceptIndex + 2}`
+                      : "All briefings"}
                   </span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </button>

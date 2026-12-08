@@ -80,6 +80,8 @@ interface WorkRecipesProps {
   practiceFiles: PracticeFile[];
   examples: WorkedExample[];
   recipeStepChecks: Record<string, number[]>;
+  /** True once saved progress has loaded from this browser (resume picks wait for it). */
+  progressHydrated?: boolean;
   selfCheckAnswers?: Record<string, number>;
   onSelfCheckAnswer?: (
     lessonId: string,
@@ -131,20 +133,20 @@ const LEVEL_META: Record<
   { short: string; label: string; badgeClass: string }
 > = {
   1: {
-    short: "Starter",
-    label: "Starter · Core Habits",
+    short: "Basic",
+    label: "Basic · Core habits",
     badgeClass:
       "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]",
   },
   2: {
-    short: "Builder",
-    label: "Builder · Methods & Tools",
+    short: "Method",
+    label: "Method · Methods & tool rules",
     badgeClass:
       "border border-[var(--accent-teal)]/35 bg-[var(--bg-sage-tint)] text-[var(--accent-teal-dark)]",
   },
   3: {
     short: "System",
-    label: "System · Multi-Step & Skills",
+    label: "System · Multi-step & skills",
     badgeClass:
       "border border-[var(--accent-terracotta)]/35 bg-[var(--bg-amber-tint)] text-[var(--accent-terracotta-dark)]",
   },
@@ -185,7 +187,11 @@ function getSectorAdaptationPrefix(preset: SectorPresetId): string {
   if (preset === "default") return "";
   const match = SECTOR_PRESETS.find((item) => item.id === preset);
   if (!match) return "";
-  return `Context adaptation: Apply this workflow to my ${match.label} team using my own non-sensitive notes or data, keeping all safety rules, verification checks, and output structure intact.\n\n`;
+  const phiGuard =
+    preset === "healthcare"
+      ? " Do not accept or request patient names, record numbers, or other protected health information (PHI, covered by HIPAA); if any appears, stop and tell me."
+      : "";
+  return `Context adaptation: Apply this workflow to my ${match.label} team using my own non-sensitive notes or data, keeping all safety rules, verification checks, and output structure intact.${phiGuard}\n\n`;
 }
 
 function adaptPromptForSector(text: string, preset: SectorPresetId): string {
@@ -259,7 +265,9 @@ function SectorPresetSwitcher({
               Healthcare Admin safety rule:
             </strong>{" "}
             Never paste patient names, medical record numbers, visit notes, or
-            any protected health information (PHI) into an unapproved AI tool.
+            any protected health information (PHI, covered by HIPAA) into an
+            unapproved AI tool. The copied prompt also tells the AI to stop if
+            PHI appears.
           </p>
         </div>
       )}
@@ -284,6 +292,7 @@ export function WorkRecipes({
   practiceFiles,
   examples,
   recipeStepChecks,
+  progressHydrated = true,
   selfCheckAnswers: persistedSelfCheckAnswers,
   onSelfCheckAnswer,
   platform,
@@ -311,6 +320,7 @@ export function WorkRecipes({
   const [showStoryReminder, setShowStoryReminder] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [sectorPreset, setSectorPreset] = useState<SectorPresetId>("default");
+  const [showMovedNotice, setShowMovedNotice] = useState<boolean>(false);
   const [localSelfCheckAnswers, setLocalSelfCheckAnswers] = useState<
     Record<string, number>
   >({});
@@ -319,6 +329,11 @@ export function WorkRecipes({
   recipeStepChecksRef.current = recipeStepChecks;
   const activeWalkthroughIdRef = useRef(activeWalkthroughId);
   activeWalkthroughIdRef.current = activeWalkthroughId;
+  // Set when a ?recipe= link opens a walkthrough before saved progress loads,
+  // so the resume step can be picked again once it does.
+  const pendingResumeRef = useRef<{ recipeId: string; stepIdx: number } | null>(
+    null
+  );
 
   const effectiveSelfCheckAnswers =
     persistedSelfCheckAnswers ?? localSelfCheckAnswers;
@@ -382,7 +397,7 @@ export function WorkRecipes({
         r.bestFor,
         r.dataHabitBadge,
         catLabel,
-        `level ${r.level}`,
+        LEVEL_META[r.level].label,
         ...r.deliverables,
       ]
         .join(" ")
@@ -440,19 +455,42 @@ export function WorkRecipes({
   // Sync bookmarkable ?recipe=<id> URL parameter (covers top nav clicks, links, and browser Back/Forward)
   useEffect(() => {
     if (recipeParam && recipes.some((r) => r.id === recipeParam)) {
+      setShowMovedNotice(false);
       if (activeWalkthroughIdRef.current !== recipeParam) {
+        const resumeIdx = getFirstUncheckedStepIdx(recipeParam);
         setSectorPreset("default");
         setShowStep2Files(false);
         setActiveWalkthroughId(recipeParam);
-        setWalkthroughStepIdx(getFirstUncheckedStepIdx(recipeParam));
+        setWalkthroughStepIdx(resumeIdx);
+        pendingResumeRef.current = progressHydrated
+          ? null
+          : { recipeId: recipeParam, stepIdx: resumeIdx };
       }
     } else {
+      // An old or mistyped ?recipe= link: say so instead of silently showing the catalog.
+      setShowMovedNotice(Boolean(recipeParam));
+      if (recipeParam) setShowAllWorkshops(true);
       setSectorPreset("default");
       setShowStep2Files(false);
       setActiveWalkthroughId(null);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recipeParam, recipes]);
+
+  // Once saved progress loads, re-pick the resume step for a deep-linked
+  // walkthrough, but only if the learner has not moved off the opening step.
+  useEffect(() => {
+    if (!progressHydrated) return;
+    const pending = pendingResumeRef.current;
+    pendingResumeRef.current = null;
+    if (!pending || activeWalkthroughIdRef.current !== pending.recipeId) return;
+    setWalkthroughStepIdx((current) =>
+      current === pending.stepIdx
+        ? getFirstUncheckedStepIdx(pending.recipeId)
+        : current
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [progressHydrated]);
 
   useEffect(() => {
     function onPopState() {
@@ -614,8 +652,7 @@ export function WorkRecipes({
                 >
                   <Layers className="h-3 w-3" />
                   <span>
-                    {recipe.legoBlocks?.levelLabel ??
-                      LEVEL_META[recipe.level].label}
+                    Checklist depth: {LEVEL_META[recipe.level].label}
                   </span>
                 </span>
                 {recipe.legoBlocks && recipe.legoBlocks.buildsOn.length > 0 && (
@@ -709,6 +746,7 @@ export function WorkRecipes({
                     <div className="flex flex-wrap items-center gap-1.5">
                       <button
                         type="button"
+                        aria-pressed={quickSummaryMode === "base"}
                         onClick={() => setQuickSummaryMode("base")}
                         className={`rounded-full px-3 py-1 text-xs font-semibold ${
                           quickSummaryMode === "base"
@@ -720,6 +758,7 @@ export function WorkRecipes({
                       </button>
                       <button
                         type="button"
+                        aria-pressed={quickSummaryMode === "cowork"}
                         onClick={() => setQuickSummaryMode("cowork")}
                         className={`rounded-full px-3 py-1 text-xs font-semibold ${
                           quickSummaryMode === "cowork"
@@ -774,7 +813,7 @@ export function WorkRecipes({
                           <Check className="h-3.5 w-3.5 text-[var(--safety-green-ink)]" />
                         )}
                       </span>
-                      <span className="mt-0.5 block truncate font-medium text-[var(--ink-primary)]">
+                      <span className="mt-0.5 line-clamp-2 font-medium text-[var(--ink-primary)]">
                         {s.title}
                       </span>
                     </button>
@@ -785,34 +824,19 @@ export function WorkRecipes({
 
             {/* Active Guided Step Body */}
             <div className="editorial-card mt-5 p-6 sm:p-8">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <span className="inline-block rounded-full bg-[var(--bg-sage-tint)] px-3 py-0.5 text-xs font-semibold text-[var(--accent-teal-dark)]">
-                    Step {currentStep.stepNumber} of {guidedSteps.length}
-                  </span>
-                  <h3 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)]">
-                    {currentStep.title}
-                  </h3>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    onToggleRecipeStep(
-                      recipe.id,
-                      "walkthrough",
-                      walkthroughStepIdx
-                    )
-                  }
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                    isStepChecked
-                      ? "bg-[var(--safety-green-ink)] text-white"
-                      : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
-                  }`}
-                >
-                  <Check className="h-3.5 w-3.5" />
-                  <span>{isStepChecked ? "Step Complete" : "Mark Step Done"}</span>
-                </button>
+              <div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-sage-tint)] px-3 py-0.5 text-xs font-semibold text-[var(--accent-teal-dark)]">
+                  Step {currentStep.stepNumber} of {guidedSteps.length}
+                  {isStepChecked && (
+                    <>
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                      <span>Done</span>
+                    </>
+                  )}
+                </span>
+                <h3 className="mt-2 text-2xl font-semibold text-[var(--ink-primary)]">
+                  {currentStep.title}
+                </h3>
               </div>
 
               {/* Plain-Language "What this means" */}
@@ -875,7 +899,14 @@ export function WorkRecipes({
               {/* Contextual Tools Right Inside the Step */}
               {currentStep.showPracticeFiles && recipePracticeFiles.length > 0 && (
                 <div className="mt-6">
-                  <PracticeFileLinks files={recipePracticeFiles} />
+                  <PracticeFileLinks
+                    files={recipePracticeFiles}
+                    label={
+                      recipePracticeFiles.length === 1
+                        ? "Download this workshop's practice file (fictional, safe to use):"
+                        : "Download this workshop's practice files (fictional, safe to use):"
+                    }
+                  />
                 </div>
               )}
 
@@ -906,7 +937,7 @@ export function WorkRecipes({
                       <div className="border-t border-[var(--border-subtle)] px-3.5 py-3">
                         <PracticeFileLinks
                           files={recipePracticeFiles}
-                          label="Attach or copy text from your practice files (fictional, Green data):"
+                          label="Attach or copy text from your practice files (fictional, safe to use):"
                         />
                       </div>
                     )}
@@ -917,7 +948,7 @@ export function WorkRecipes({
                 <div className="mt-6 rounded-xl border border-[var(--accent-teal)]/30 bg-[var(--bg-sage-tint)]/45 p-4">
                   <PracticeFileLinks
                     files={recipeAnswerKeys}
-                    label="Check your audit against the Answer Key:"
+                    label="Check your numbers against the Answer Key:"
                   />
                 </div>
               )}
@@ -1196,7 +1227,7 @@ export function WorkRecipes({
                     <div className="rounded-2xl border border-[var(--accent-teal)]/30 bg-[var(--bg-canvas)] p-4 sm:p-5">
                       <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--accent-teal-dark)]">
                         <Layers className="h-3.5 w-3.5" />
-                        <span>Level Up &amp; Own It (Beyond Copy-Paste)</span>
+                        <span>Go Further &amp; Own It (Beyond Copy-Paste)</span>
                       </p>
                       <div className="mt-3 grid gap-3 md:grid-cols-3">
                         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs">
@@ -1321,6 +1352,7 @@ export function WorkRecipes({
                               </a>
                               <button
                                 type="button"
+                                aria-pressed={watched}
                                 onClick={() => onToggleWatched(vid.id)}
                                 className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                                   watched
@@ -1370,6 +1402,7 @@ export function WorkRecipes({
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
+                    aria-pressed={isStepChecked}
                     onClick={() =>
                       onToggleRecipeStep(
                         recipe.id,
@@ -1393,18 +1426,19 @@ export function WorkRecipes({
                     <button
                       type="button"
                       onClick={() => {
+                        // Moving on counts as finishing this step.
+                        if (!isStepChecked) {
+                          onToggleRecipeStep(
+                            recipe.id,
+                            "walkthrough",
+                            walkthroughStepIdx
+                          );
+                        }
                         setWalkthroughStepIdx((i) => i + 1);
                       }}
                       className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
                     >
-                      <span>
-                        Next: Step {walkthroughStepIdx + 2} (
-                        {guidedSteps[walkthroughStepIdx + 1].title.slice(0, 32)}
-                        {guidedSteps[walkthroughStepIdx + 1].title.length > 32
-                          ? "…"
-                          : ""}
-                        )
-                      </span>
+                      <span>Next: Step {walkthroughStepIdx + 2}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   ) : (
@@ -1421,19 +1455,18 @@ export function WorkRecipes({
                       <button
                         type="button"
                         onClick={() => {
-                          if (!isStepChecked) {
-                            onToggleRecipeStep(
-                              recipe.id,
-                              "walkthrough",
-                              walkthroughStepIdx
-                            );
-                          }
+                          // Finishing marks every step not yet marked done.
+                          guidedSteps.forEach((_, idx) => {
+                            if (!checkedSteps.includes(idx)) {
+                              onToggleRecipeStep(recipe.id, "walkthrough", idx);
+                            }
+                          });
                           closeWalkthrough();
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-teal)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-teal-dark)]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-terracotta)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-terracotta-dark)]"
                       >
                         <Check className="h-3.5 w-3.5" />
-                        <span>Complete &amp; Return to Workshops</span>
+                        <span>Finish &amp; Return to Workshops</span>
                       </button>
                     </>
                   )}
@@ -1456,10 +1489,10 @@ export function WorkRecipes({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-teal)]">
-              Use Case Catalog · {recipes.length} Everyday Office Workshops
+              Toolkit · {recipes.length} Everyday Office Workshops
             </p>
             <h1 className="mt-2 font-editorial text-3xl font-semibold text-[var(--ink-primary)] sm:text-4xl">
-              Work Recipes &amp; Use Case Catalog
+              Work Recipes
             </h1>
             <p className="mt-2.5 text-base text-[var(--ink-secondary)]">
               Pick a real office job below. Every workshop opens a focused
@@ -1483,6 +1516,22 @@ export function WorkRecipes({
             </Link>
           </div>
         </div>
+
+        {showMovedNotice && (
+          <div
+            role="status"
+            className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--accent-ochre)]/30 bg-[var(--safety-yellow-bg)] px-4 py-2.5 text-xs text-[var(--safety-yellow-ink)]"
+          >
+            <span>That link has moved. Showing all workshops instead.</span>
+            <button
+              type="button"
+              onClick={() => setShowMovedNotice(false)}
+              className="font-semibold underline underline-offset-2 hover:opacity-80"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
 
         {/* Collapsible 1-Line Data-Handling Habits Bar */}
         <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
@@ -1615,6 +1664,14 @@ export function WorkRecipes({
                     setSearchQuery("");
                     setSelectedCategory(cat.id);
                     setShowAllWorkshops(true);
+                    if (
+                      selectedLevel !== "all" &&
+                      !recipes.some(
+                        (r) => r.category === cat.id && r.level === selectedLevel
+                      )
+                    ) {
+                      setSelectedLevel("all");
+                    }
                   }}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
@@ -1659,34 +1716,42 @@ export function WorkRecipes({
         >
           <span className="mr-1 inline-flex items-center gap-1 font-semibold text-[var(--ink-muted)]">
             <Layers className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-            <span>Skill ladder:</span>
+            <span>Checklist depth:</span>
           </span>
           {(
             [
-              { id: "all" as const, label: "All Levels" },
+              { id: "all" as const, label: "All depths" },
               { id: 1 as const, label: LEVEL_META[1].label },
               { id: 2 as const, label: LEVEL_META[2].label },
               { id: 3 as const, label: LEVEL_META[3].label },
             ] as const
           ).map((lvl) => {
             const active = !searchQuery.trim() && selectedLevel === lvl.id;
+            // Count within the selected category so a chip never promises results that are not there.
+            const inCategory =
+              selectedCategory === "all"
+                ? recipes
+                : recipes.filter((r) => r.category === selectedCategory);
             const count =
               lvl.id === "all"
-                ? recipes.length
-                : recipes.filter((r) => r.level === lvl.id).length;
+                ? inCategory.length
+                : inCategory.filter((r) => r.level === lvl.id).length;
+            const isEmpty = count === 0 && !active;
             return (
               <button
                 key={String(lvl.id)}
                 type="button"
+                aria-pressed={active}
+                disabled={isEmpty}
                 onClick={() => {
                   setSearchQuery("");
                   setSelectedLevel(lvl.id);
                   if (lvl.id !== "all") setShowAllWorkshops(true);
                 }}
-                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                   active
                     ? "bg-[var(--accent-terracotta)] text-white"
-                    : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--ink-primary)]"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] enabled:hover:border-[var(--accent-terracotta)] enabled:hover:text-[var(--ink-primary)]"
                 }`}
               >
                 {lvl.label} ({count})
@@ -1705,7 +1770,7 @@ export function WorkRecipes({
                 : selectedCategory !== "all" && categoryMap.get(selectedCategory)
                   ? categoryMap.get(selectedCategory)?.summary
                   : selectedLevel !== "all"
-                    ? `Showing ${LEVEL_META[selectedLevel].label} workshops`
+                    ? `Showing ${LEVEL_META[selectedLevel].short}-depth workshops`
                     : ""}
             </span>
             <span className="font-semibold text-[var(--ink-secondary)]">
@@ -1721,7 +1786,7 @@ export function WorkRecipes({
             </p>
             <p className="mt-1 text-xs text-[var(--ink-muted)]">
               Try clearing your search or switching back to All categories and
-              All levels.
+              All depths.
             </p>
             <button
               type="button"
@@ -1747,7 +1812,7 @@ export function WorkRecipes({
                   </span>
                   <span className="ml-2 text-[var(--ink-muted)]">
                     {showAllWorkshops
-                      ? "Filter by category or skill level above anytime."
+                      ? "Filter by category or checklist depth above anytime."
                       : "Curated starter workshops for meetings, job aids, dashboards, flyers, charters, and vendor quotes."}
                   </span>
                 </div>
@@ -1791,7 +1856,7 @@ export function WorkRecipes({
                               LEVEL_META[recipe.level].badgeClass
                             }`}
                           >
-                            {LEVEL_META[recipe.level].short}
+                            {LEVEL_META[recipe.level].short} depth
                           </span>
                           <span className="rounded-full bg-[var(--bg-warm-tint)] px-2.5 py-0.5 text-[var(--accent-terracotta-dark)]">
                             {categoryLabel}
@@ -1880,67 +1945,78 @@ export function WorkRecipes({
                       <ArrowRight className="h-4 w-4 shrink-0" />
                     </button>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      {matchingSkill ? (
-                        <div className="flex flex-wrap items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              copySkill(recipe.id, matchingSkill, "default")
-                            }
-                            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-semibold transition-colors ${
-                              isCopied
-                                ? "bg-[var(--safety-green-ink)] text-white"
-                                : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--ink-primary)]"
-                            }`}
-                          >
-                            {isCopied ? (
-                              <>
-                                <Check className="h-3 w-3" />
-                                <span>Copied prompt!</span>
-                              </>
-                            ) : (
-                              <>
-                                <Wrench className="h-3 w-3 text-[var(--accent-terracotta)]" />
-                                <span>Copy prompt</span>
-                              </>
-                            )}
-                          </button>
+                    {(matchingSkill || recipe.relatedCoursePart) && (
+                      <details className="group text-xs">
+                        <summary className="inline-flex cursor-pointer list-none items-center gap-1 font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] [&::-webkit-details-marker]:hidden">
+                          <span>More options</span>
+                          <ChevronDown
+                            className="h-3.5 w-3.5 transition-transform duration-200 group-open:rotate-180"
+                            aria-hidden="true"
+                          />
+                        </summary>
+                        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                          {matchingSkill ? (
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  copySkill(recipe.id, matchingSkill, "default")
+                                }
+                                className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-semibold transition-colors ${
+                                  isCopied
+                                    ? "bg-[var(--safety-green-ink)] text-white"
+                                    : "border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-terracotta)] hover:text-[var(--ink-primary)]"
+                                }`}
+                              >
+                                {isCopied ? (
+                                  <>
+                                    <Check className="h-3 w-3" />
+                                    <span>Copied prompt!</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Wrench className="h-3 w-3 text-[var(--accent-terracotta)]" />
+                                    <span>Copy checklist prompt</span>
+                                  </>
+                                )}
+                              </button>
 
-                          <a
-                            href={matchingSkill.downloadUrl}
-                            download={`${matchingSkill.slug}-SKILL.md`}
-                            title="Download reusable checklist instructions (.md)"
-                            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
-                          >
-                            <Download className="h-3 w-3 text-[var(--accent-teal)]" />
-                            <span>Checklist (.md)</span>
-                          </a>
+                              <a
+                                href={matchingSkill.downloadUrl}
+                                download={`${matchingSkill.slug}-SKILL.md`}
+                                title="Download reusable checklist instructions (.md)"
+                                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                              >
+                                <Download className="h-3 w-3 text-[var(--accent-teal)]" />
+                                <span>Checklist (.md)</span>
+                              </a>
 
-                          <a
-                            href={matchingSkill.zipUrl}
-                            download={`${matchingSkill.slug}.zip`}
-                            title="Download ready-to-upload ZIP bundle for Claude or Copilot Cowork"
-                            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
-                          >
-                            <Download className="h-3 w-3 text-[var(--accent-teal)]" />
-                            <span>ZIP</span>
-                          </a>
+                              <a
+                                href={matchingSkill.zipUrl}
+                                download={`${matchingSkill.slug}.zip`}
+                                title="Download ready-to-upload ZIP bundle for Claude or Copilot Cowork"
+                                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal-dark)]"
+                              >
+                                <Download className="h-3 w-3 text-[var(--accent-teal)]" />
+                                <span>ZIP</span>
+                              </a>
+                            </div>
+                          ) : (
+                            <span />
+                          )}
+
+                          {recipe.relatedCoursePart && (
+                            <Link
+                              href={recipe.relatedCoursePart.href}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-teal-dark)] hover:underline"
+                            >
+                              <Sparkles className="h-3 w-3" />
+                              <span>{recipe.relatedCoursePart.label}</span>
+                            </Link>
+                          )}
                         </div>
-                      ) : (
-                        <span />
-                      )}
-
-                      {recipe.relatedCoursePart && (
-                        <Link
-                          href={recipe.relatedCoursePart.href}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-teal-dark)] hover:underline"
-                        >
-                          <Sparkles className="h-3 w-3" />
-                          <span>{recipe.relatedCoursePart.label}</span>
-                        </Link>
-                      )}
-                    </div>
+                      </details>
+                    )}
                   </div>
                 </article>
               );

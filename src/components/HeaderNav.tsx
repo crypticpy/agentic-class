@@ -17,6 +17,11 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { COURSE_SCREEN_TOTAL } from "@data/course-outline";
+import recipesJson from "@data/recipes.json";
+import { STATIC_SKILL_REFS } from "@data/skill-titles";
+import { LEAD_GOVERN_MODULE_TOTAL } from "@data/lead-and-govern";
+import { GUIDE_ENTRY_TOTAL } from "@data/field-guide";
 
 interface HeaderNavProps {
   onOpenTranslator: (term?: string) => void;
@@ -47,7 +52,7 @@ const NAV_PILLARS: NavPillar[] = [
     id: "learn",
     label: "Learn",
     href: "/learn",
-    description: "3-Part Core Course (12 short screens)",
+    description: `3-Part Core Course (${COURSE_SCREEN_TOTAL} short screens)`,
     Icon: GraduationCap,
     matchPrefixes: ["/learn"],
   },
@@ -61,12 +66,12 @@ const NAV_PILLARS: NavPillar[] = [
       {
         href: "/projects",
         label: "Work Recipes",
-        description: "19 step-by-step office tasks",
+        description: `${recipesJson.recipes.length} step-by-step office tasks`,
       },
       {
         href: "/skills",
         label: "Reusable Checklists",
-        description: "52 copy-and-paste SKILL.md guides",
+        description: `${STATIC_SKILL_REFS.length} copy-and-paste SKILL.md guides`,
       },
     ],
   },
@@ -108,7 +113,7 @@ const NAV_PILLARS: NavPillar[] = [
       {
         href: "/field-guide",
         label: "Leadership Playbook",
-        description: "10 modules on teams, budgets & risk",
+        description: `${LEAD_GOVERN_MODULE_TOTAL} modules on teams, budgets & risk`,
       },
       {
         href: "/field-guide?view=cohort",
@@ -118,7 +123,7 @@ const NAV_PILLARS: NavPillar[] = [
       {
         href: "/field-guide?view=concepts",
         label: "AI Concepts Field Guide",
-        description: "16 plain-language mental models",
+        description: `${GUIDE_ENTRY_TOTAL} plain-language mental models`,
       },
     ],
   },
@@ -132,12 +137,12 @@ const NAV_PILLARS: NavPillar[] = [
       {
         href: "/resources",
         label: "Courses & Career Plans",
-        description: "49 vetted programs & 6 career tracks",
+        description: "49 vetted programs & 6 role-based career plans",
       },
       {
         href: "/videos",
         label: "Video Directory",
-        description: "69 vetted YouTube channels & university lectures",
+        description: "69 vetted channels, official academies & open courses",
       },
       {
         href: "/resources?tab=playbooks",
@@ -225,6 +230,7 @@ export function HeaderNav({
   const pathname = normalizePath(rawPathname);
   const headerRef = useRef<HTMLElement>(null);
   const desktopNavRef = useRef<HTMLElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -257,6 +263,7 @@ export function HeaderNav({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        if (mobileMenuOpen) mobileToggleRef.current?.focus();
         setOpenMenuId(null);
         setMobileMenuOpen(false);
       }
@@ -289,6 +296,23 @@ export function HeaderNav({
       document.removeEventListener("touchstart", handlePointerDown);
     };
   }, [openMenuId, mobileMenuOpen]);
+
+  // While the phone menu is open, keep the page behind it from scrolling, and
+  // close the menu if the window grows wide enough to show the desktop nav.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    function handleDesktop(event: MediaQueryListEvent) {
+      if (event.matches) setMobileMenuOpen(false);
+    }
+    desktopQuery.addEventListener("change", handleDesktop);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      desktopQuery.removeEventListener("change", handleDesktop);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header
@@ -486,6 +510,7 @@ export function HeaderNav({
             <span className="hidden sm:inline">Buzzwords</span>
           </button>
           <button
+            ref={mobileToggleRef}
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}

@@ -5,6 +5,9 @@ import type { AgentToolId, AgentToolMap } from "@/lib/types";
 import { onTabListKeyDown } from "@/lib/tabKeys";
 
 const TOOL_MAP = agentToolMapData as unknown as AgentToolMap;
+const CHECKED_ON_LABEL = new Date(
+  `${TOOL_MAP.checkedOn}T12:00:00`
+).toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
 interface AgentToolHelpProps {
   tool: AgentToolId | null;
@@ -119,16 +122,92 @@ export function AgentToolHelp({
             );
           })}
           <p className="text-xs text-[var(--ink-muted)]">
-            These tools change every few weeks. Checked{" "}
-            {new Date(`${TOOL_MAP.checkedOn}T12:00:00`).toLocaleDateString(
-              "en-US",
-              { month: "long", year: "numeric" }
-            )}
-            . If a menu looks different, ask the tool itself where the feature
+            These tools change every few weeks. Checked {CHECKED_ON_LABEL}. If
+            a menu looks different, ask the tool itself where the feature
             is.
           </p>
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * Cost and install facts for all three agent tools side by side, shown on
+ * Screen 0.2 so a learner sees them before choosing one.
+ */
+export function AgentToolCompare({ className = "" }: { className?: string }) {
+  const cost = TOOL_MAP.topics["plan-cost"];
+  const start = TOOL_MAP.topics["first-session"];
+  if (!cost) return null;
+
+  return (
+    <div
+      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 ${className}`}
+    >
+      <p className="text-sm font-semibold text-[var(--ink-primary)]">
+        Before you choose: what each tool costs and what installing involves
+      </p>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+        {TOOL_MAP.tools.map((t) => {
+          const entry = cost.tools[t.id];
+          const startUrl = start?.tools[t.id]?.sourceUrl;
+          return (
+            <li
+              key={t.id}
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-sm leading-relaxed"
+            >
+              <p className="font-semibold text-[var(--ink-primary)]">
+                {t.label}{" "}
+                <span className="font-normal text-[var(--ink-muted)]">
+                  ({t.maker})
+                </span>
+              </p>
+              <p className="mt-1 font-semibold text-[var(--ink-primary)]">
+                {entry.name}
+              </p>
+              <p className="mt-1 text-[var(--ink-secondary)]">{entry.how}</p>
+              {entry.caveat && (
+                <p className="mt-1 text-[var(--ink-secondary)]">
+                  {entry.caveat}
+                </p>
+              )}
+              <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                <a
+                  href={entry.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whitespace-nowrap font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                >
+                  Official plans ↗
+                </a>
+                {startUrl && (
+                  <a
+                    href={startUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="whitespace-nowrap font-semibold text-[var(--accent-teal-dark)] underline underline-offset-2"
+                  >
+                    Getting started ↗
+                  </a>
+                )}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+        <strong className="font-semibold text-[var(--ink-primary)]">
+          Installing:
+        </strong>{" "}
+        each one is a desktop app you download and install, and your computer
+        may ask for its administrator password. On a computer your workplace
+        manages, ask IT before you install anything.
+      </p>
+      <p className="mt-2 text-xs text-[var(--ink-muted)]">
+        Plans and prices change often. Checked {CHECKED_ON_LABEL}. Confirm on
+        the official page before you pay for anything.
+      </p>
     </div>
   );
 }

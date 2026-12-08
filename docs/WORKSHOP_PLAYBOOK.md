@@ -312,9 +312,9 @@ Captured from our 3-panel adversarial review of Wave 1 (E-Learning Coach, Data S
 Every workshop on `/projects` teaches transferable **orchestrator habits**, not copy-paste dependency. All 19 workshops (and any future Wave 3+ workshops) must include three required fields enforced by `scripts/validate-content.mjs`:
 
 1. **`level` (`1 | 2 | 3`) + `legoBlocks` (`LegoBlockMeta`):**
-   - **Level 1 (`Level 1 · Core Orchestrator Habits`):** Naming audience & role, asking AI to advise/interview on blind spots, locking v1 scope, and pausing at a Step 1 Audit Gate.
-   - **Level 2 (`Level 2 · Methodologies & Tool Rules`):** Stacks onto Level 1 (`buildsOn`) and teaches domain methodologies (fixed actuals vs. assumptions, `Rows In = Matched + Exceptions`, codebooks, weighted scorecards, strict source citations) paired with explicit tool syntax (`SUMIFS`, `XLOOKUP`, `COUNTIF`).
-   - **Level 3 (`Level 3 · Interwoven Systems & Skills`):** Stacks onto Levels 1 & 2 and teaches plain-English executable plans, multi-deliverable chaining, **Automated Self-Check Loops**, authoring custom `SKILL.md` bundles, and **App Keycard (Connector / MCP)** handoffs.
+   - **Level 1 (`Basic · Core Orchestrator Habits`):** Naming audience & role, asking AI to advise/interview on blind spots, locking v1 scope, and pausing at a Step 1 Audit Gate.
+   - **Level 2 (`Method · Methodologies & Tool Rules`):** Stacks onto Level 1 (`buildsOn`) and teaches domain methodologies (fixed actuals vs. assumptions, `Rows In = Matched + Exceptions`, codebooks, weighted scorecards, strict source citations) paired with explicit tool syntax (`SUMIFS`, `XLOOKUP`, `COUNTIF`).
+   - **Level 3 (`System · Interwoven Systems & Skills`):** Stacks onto Levels 1 & 2 and teaches plain-English executable plans, multi-deliverable chaining, **Automated Self-Check Loops**, authoring custom `SKILL.md` bundles, and **App Keycard (Connector / MCP)** handoffs.
 2. **`annotatedPrompt` (`AnnotatedPrompt`: Interactive Prompt X-Ray on Step 2):**
    - A natural 5-to-7 sentence `starterPrompt` with **4 to 5 verbatim, non-overlapping `highlights`** (`tone: "terracotta" | "teal" | "ochre"`).
    - Always refer to annotated items as **"techniques"** (never "moves") in both UI labels and copy.

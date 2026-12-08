@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
+  opening: interview
   plain_title: Source & Connector Auditor
 ---
 
@@ -12,6 +13,8 @@ metadata:
 
 ## Objective
 Help the user gather the exact inputs their project needs while choosing the **safest, simplest access method**, defaulting to clean exported file snapshots unless a live Connector (App Keycard) is truly justified.
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 
 ## Step 1: Inventory Required Inputs
 Ask the user to list (or paste from `Project_Brief.md`) the files, spreadsheets, policies, emails, or systems involved in the project.
@@ -41,3 +44,9 @@ Present the audit as:
 2. **Scrubbing Checklist** (exact fields/columns to remove or anonymize before upload)
 3. **Recommended Workspace Setup** (Base Chat, Grounded Notebook, or Cowork/Agent in Checkpoint mode)
 4. **2 Questions to Confirm Before Moving to Grounded Research**
+
+## Manual Verification Checklist
+Tell the user to do these by hand before using any source:
+- [ ] Open each exported file and confirm the columns marked for removal are really gone.
+- [ ] Ask the owner of each source (or your IT team) to confirm its safety tier and that the access method is approved.
+- [ ] For any live connector, confirm with IT that it starts read-only and points to one folder or list only.

@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: process
+  opening: paste
   plain_title: AI Council Validator (4-Role Critique)
 ---
 
@@ -43,3 +44,9 @@ After all 4 roles speak, provide:
 1. **Top 3 Must-Fix Changes** (consensus issues raised across multiple roles)
 2. **Trade-Offs Where Roles Disagreed** (present both sides concisely so the human can decide)
 3. **Human Decision Prompt:** Ask the user which fixes they want to accept before planning or finalizing the draft.
+
+## Manual Verification Checklist
+Tell the user to do these by hand before acting on the council's advice:
+- [ ] Check every number or fact the council relied on against the original source, because all four roles can repeat the same mistake.
+- [ ] Reread the original draft and confirm each of the Top 3 Must-Fix problems is really there.
+- [ ] Decide yourself which fixes to accept. The council advises; a person signs off.

@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: governance
+  opening: interview
   plain_title: 1-Page Team AI Guidelines & Data Sheet Drafter
 ---
 

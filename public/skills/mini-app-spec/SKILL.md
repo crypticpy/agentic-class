@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.1"
   category: app-dev
+  opening: paste
   plain_title: Small Internal App Spec
 ---
 
@@ -12,6 +13,8 @@ metadata:
 
 ## Objective
 Convert a messy tracking spreadsheet or manual intake process into a clear, build-ready plan for a chat tool preview (Gemini Canvas, Claude Artifacts, or a single-file HTML export from ChatGPT or Copilot), Copilot Studio, Power Apps, Microsoft Lists, or a browser builder like Replit or Lovable, without over-building or exposing sensitive data.
+
+**Data Safety Rule:** Never paste real personal, medical, financial, or confidential records into an unapproved AI tool; remove names and IDs first.
 
 ## Step 1: Clarify the Everyday Workflow
 If not already provided, ask the user for:
@@ -45,6 +48,7 @@ Describe each screen in plain language (no more than 3; move anything else to Ou
 Include a concise copy-paste build prompt that works in whichever tool the user names (Gemini Canvas, Claude Artifacts, ChatGPT, Copilot Studio, Replit, or Lovable). If no tool is named, write it for a single-file HTML preview using made-up data only, with no logins, no database, and no more than 3 screens.
 
 ## Optional Tool & Connector Handoff (Agent / Cowork Mode)
+_This section needs a paid plan with an agent tool such as Claude Cowork or Copilot Cowork, plus a connector your IT team has approved. In a regular chat, skip it._
 - When graduating a validated prototype to a real shared office tool, map the Step 2 Data Table directly into Microsoft Lists, SharePoint, or Power Apps (approved organizational App Keycards) so live records inherit proper IT permissions, backups, and audit logs.
 - If your team scopes recurring internal trackers, offer to pair with `skill-packager` to save your organization's approved hosting options and IT security questions into a custom team `SKILL.md`.
 

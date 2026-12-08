@@ -270,7 +270,7 @@ export function BuildingBlocksSection({
                   When One Chat Is Better Than Multiple Agents
                 </h4>
                 <p className="mt-1.5 text-xs">
-                  Both Anthropic and Microsoft advise starting simple: a single
+                  Anthropic&apos;s agent guide (Screen 3.6) advises starting simple: a single
                   chat paired with a clear Skill handles most everyday office
                   projects faster and more reliably than a complex multi-agent
                   setup. Add helper sub-agents only when a task genuinely splits

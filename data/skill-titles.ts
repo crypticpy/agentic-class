@@ -7,7 +7,7 @@ export const SKILL_PLAIN_TITLES: Record<string, string> = {
   "agent-build-reviewer": "Agent Build Reviewer",
   "agent-team-designer": "Agent Team Designer",
   "agent-work-reviewer": "Agent Work Reviewer",
-  "ai-cost-seat-budget-estimator": "AI Seat-Tier & Pilot Budget Estimator",
+  "ai-cost-seat-budget-estimator": "AI Seat Plan, Token Cost & Pilot Budget Estimator",
   "ai-council-validator": "AI Council Validator (4-Role Critique)",
   "ai-tool-maintenance-registry":
     "Team-to-Enterprise AI Tool Registry & Maintenance Planner",

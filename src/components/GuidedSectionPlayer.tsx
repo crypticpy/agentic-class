@@ -26,7 +26,11 @@ import {
   Target,
   Wrench,
 } from "lucide-react";
-import type { GuidedSection, SectionScreen } from "@/lib/guidedSection";
+import type {
+  GuidedSection,
+  SectionScreen,
+  SectionUnit,
+} from "@/lib/guidedSection";
 import type { PortalData } from "@/lib/portalData";
 import type { PracticeFile } from "@/lib/types";
 import { copyText } from "@/lib/clipboard";
@@ -35,7 +39,7 @@ import { onTabListKeyDown } from "@/lib/tabKeys";
 import { useLearningProgress } from "@/lib/useLearningProgress";
 import { SiteFrame } from "./SiteFrame";
 import { PlatformHelp } from "./PlatformHelp";
-import { AgentToolHelp } from "./AgentToolHelp";
+import { AgentToolCompare, AgentToolHelp } from "./AgentToolHelp";
 import { EditorialFigure } from "./EditorialDiagrams";
 import { ExamplePanel, PracticeFileLinks } from "./learning-extras";
 
@@ -61,6 +65,8 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
   const ALL_SCREENS = section.screens;
   const [activeScreenId, setActiveScreenId] = useState(ALL_SCREENS[0].id);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  /** Polite note shown when a ?screen= link names a screen that no longer exists. */
+  const [movedNote, setMovedNote] = useState<string | null>(null);
   const didMountRef = useRef(false);
   /** The screen shown when the address has no ?screen= in it. */
   const landingIdRef = useRef(ALL_SCREENS[0].id);
@@ -74,8 +80,10 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
       didResumeRef.current = true;
       setActiveScreenId(screenParam);
       setCopiedKey(null);
+      setMovedNote(null);
       return;
     }
+    let targetId = ALL_SCREENS[0].id;
     if (!didResumeRef.current) {
       didResumeRef.current = true;
       const firstUnfinished = ALL_SCREENS.find(
@@ -83,12 +91,12 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
       );
       if (firstUnfinished && section.countDone(state.completedAppSteps) > 0) {
         landingIdRef.current = firstUnfinished.id;
-        setActiveScreenId(firstUnfinished.id);
-        return;
+        targetId = firstUnfinished.id;
       }
     }
-    setActiveScreenId(ALL_SCREENS[0].id);
+    setActiveScreenId(targetId);
     setCopiedKey(null);
+    setMovedNote(screenParam ? movedNoteFor(targetId) : null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated, screenParam]);
 
@@ -96,11 +104,10 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
   useEffect(() => {
     function onPopState() {
       const wanted = new URLSearchParams(window.location.search).get("screen");
-      setActiveScreenId(
-        wanted && ALL_SCREENS.some((s) => s.id === wanted)
-          ? wanted
-          : landingIdRef.current
-      );
+      const known = Boolean(wanted && ALL_SCREENS.some((s) => s.id === wanted));
+      const targetId = known && wanted ? wanted : landingIdRef.current;
+      setActiveScreenId(targetId);
+      setMovedNote(wanted && !known ? movedNoteFor(targetId) : null);
     }
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -144,10 +151,28 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
   const doneCount = section.countDone(state.completedAppSteps);
   const screenDone = isDone(screen);
 
+  function unitTabLabel(u: SectionUnit) {
+    return `${
+      u.shiftNumber && section.unitWord
+        ? `${section.unitWord} ${u.shiftNumber} · `
+        : ""
+    }${u.shortLabel}`;
+  }
+
+  function movedNoteFor(id: string) {
+    const target = ALL_SCREENS.find((s) => s.id === id) ?? ALL_SCREENS[0];
+    const name =
+      target.kind === "capstone"
+        ? target.shortLabel
+        : `Screen ${target.shortLabel}`;
+    return `That link has moved. Showing ${name} instead.`;
+  }
+
   function selectScreen(id: string) {
     if (id === activeScreenId) return;
     setActiveScreenId(id);
     setCopiedKey(null);
+    setMovedNote(null);
     const url = new URL(window.location.href);
     url.searchParams.set("screen", id);
     window.history.pushState(null, "", url.toString());
@@ -195,21 +220,14 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
           ? "Example prompt"
           : "Example prompt (for the practice folder)"
         : section.workedPromptLabel;
-  const breadcrumbs =
-    section.route === "/put-ai-to-work"
-      ? [
-          { label: "Home", href: "/" },
-          { label: section.title, href: section.route },
-          { label: unit.shortLabel },
-          { label: screen.shortLabel },
-        ]
-      : [
-          { label: "Home", href: "/" },
-          { label: "Build & Automate", href: "/put-ai-to-work" },
-          { label: section.title, href: section.route },
-          { label: unit.shortLabel },
-          { label: screen.shortLabel },
-        ];
+  // "Build" is the HeaderNav pillar for both routes; it has no page of its own.
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Build" },
+    { label: section.title, href: section.route },
+    { label: unit.shortLabel },
+    { label: screen.shortLabel },
+  ];
 
   return (
     <SiteFrame
@@ -234,8 +252,8 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                 </div>
                 <div className="flex flex-col items-start gap-2 sm:items-end print:hidden">
                   <nav
-                    aria-label="Build and Automate tracks"
-                    className="inline-flex flex-wrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold print:hidden"
+                    aria-label="Build tracks"
+                    className="hidden flex-wrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 text-xs font-semibold lg:inline-flex print:hidden"
                   >
                     {section.route === "/put-ai-to-work" ? (
                       <span
@@ -290,7 +308,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                 role="tablist"
                 aria-label={section.unitWord ? `${section.unitWord}s` : "Units"}
                 onKeyDown={onTabListKeyDown}
-                className="mt-3 flex flex-wrap gap-1.5 print:hidden"
+                className="mt-3 hidden flex-wrap gap-1.5 lg:flex print:hidden"
               >
                 {section.liveUnits.map((u) => {
                   const selected = u.id === unit.id;
@@ -310,10 +328,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                           : "border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-teal)] hover:text-[var(--ink-primary)]"
                       }`}
                     >
-                      {u.shiftNumber && section.unitWord
-                        ? `${section.unitWord} ${u.shiftNumber} · `
-                        : ""}
-                      {u.shortLabel}
+                      {unitTabLabel(u)}
                       {hydrated && screens.length > 1 && (
                         <span className="ml-1.5 opacity-80">
                           {done}/{screens.length}
@@ -334,7 +349,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
               {(unit.screens ?? []).length > 1 && (
                 <nav
                   aria-label={`Screens in ${unit.title}`}
-                  className="mt-2.5 flex flex-wrap gap-1.5 print:hidden"
+                  className="mt-2.5 hidden flex-wrap gap-1.5 lg:flex print:hidden"
                 >
                   {(unit.screens ?? []).map((s) => {
                     const selected = s.id === screen.id;
@@ -359,10 +374,45 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                   })}
                 </nav>
               )}
+
+              {/* Below lg: one compact control instead of unit tabs and screen chips */}
+              <div className="mt-3 lg:hidden print:hidden">
+                <label
+                  htmlFor="guided-screen-jump"
+                  className="text-xs font-semibold text-[var(--ink-secondary)]"
+                >
+                  Jump to a screen
+                </label>
+                <select
+                  id="guided-screen-jump"
+                  value={screen.id}
+                  onChange={(e) => selectScreen(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)]"
+                >
+                  {section.liveUnits.map((u) => (
+                    <optgroup key={u.id} label={unitTabLabel(u)}>
+                      {(u.screens ?? []).map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.shortLabel}
+                          {hydrated && isDone(s) ? " (done)" : ""}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </div>
             </div>
           </div>
 
           <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+            {movedNote && (
+              <p
+                role="status"
+                className="mb-5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-amber-tint)] px-4 py-2.5 text-xs font-medium text-[var(--ink-primary)]"
+              >
+                {movedNote}
+              </p>
+            )}
             {isFolderToolsSection && (
               <p
                 role="note"
@@ -441,7 +491,10 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
               {screen.visual === "translations" && (
                 <TranslationsTable section={section} />
               )}
-              {isProjectLoopScreen && screen.id !== "house-rules" && (
+              {isFolderToolsSection && screen.id === "pick-and-setup" && (
+                <AgentToolCompare className="mt-5" />
+              )}
+              {isProjectLoopScreen && screen.id === "check-the-build" && (
                 <ProjectLoopBar
                   activeScreenId={screen.id}
                   onSelect={selectScreen}
@@ -655,7 +708,7 @@ export function GuidedSectionPlayer({ section, data }: GuidedSectionPlayerProps)
                 {screen.fallback && (
                   <p className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
                     <strong className="font-semibold text-[var(--ink-primary)]">
-                      Don&apos;t have this feature on your account?
+                      Plan B:
                     </strong>{" "}
                     {screen.fallback}
                   </p>
@@ -1033,7 +1086,7 @@ function ComingNext({ section }: { section: GuidedSection }) {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-teal)]"
                 >
                   <Hammer className="h-3.5 w-3.5 text-[var(--accent-teal)]" />
-                  <span>Open Practical Toolkit</span>
+                  <span>Open Toolkit</span>
                 </Link>
                 <Link
                   href="/field-guide"

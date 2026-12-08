@@ -48,24 +48,11 @@ export interface ExampleFileNode {
   previewSnippet: string;
 }
 
-export interface BuildLoopStep {
-  step: number;
-  title: string;
-  whyThisStepMatters: string;
-  whatHappens: string;
-  promptExample: string;
-  safetyNote: string;
-}
-
 export interface ExampleAppWalkthrough {
   id: "equipment-signout" | "lunch-and-learn";
   title: string;
   subtitle: string;
   workplaceScenario: string;
-  whyConversationBeatsOneShot: {
-    oneShot: string;
-    conversationWay: string;
-  };
   timeEstimate: string;
   replaces: string;
   practiceFileUrl: string;
@@ -73,7 +60,6 @@ export interface ExampleAppWalkthrough {
   workedExampleUrl?: string;
   storageRecommendation: string;
   files: ExampleFileNode[];
-  buildSteps: BuildLoopStep[];
   starterPrompt: string;
 }
 
@@ -260,12 +246,6 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       "Turn a messy shared checkout spreadsheet into a simple, searchable 3-screen tracker for projectors, laptops, and event kits.",
     workplaceScenario:
       "Monday morning at Cedar Hollow Parks & Recreation, two coordinators show up for the same Projector Kit because someone accidentally overwrote row 14 on the shared checkout spreadsheet last Friday. You want a simple 3-screen tracker any front-desk clerk can use in 15 seconds, or a clear clickable prototype to show your IT team.",
-    whyConversationBeatsOneShot: {
-      oneShot:
-        "Typing 'make me an equipment checkout app' into a new chat produces bloated login screens, fake analytics charts, and broken buttons when you ask for small edits.",
-      conversationWay:
-        "You set the scene first (who signs gear out vs. who reviews late returns), brainstorm 2 simple layouts, approve a 3-screen plan, build one screen at a time with Save Points, and run a quick Polish pass from a front-desk user's chair, repeating anytime you want to sharpen it.",
-    },
     timeEstimate: "45-60 min with an AI coach",
     replaces: "Shared Excel sheets where people overwrite rows or forget return dates.",
     practiceFileUrl: "/practice/equipment-checkout-log.csv",
@@ -329,63 +309,6 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
           "// Shows filterable equipment cards and the Sign-Out panel\n// Saves practice checkouts in this browser",
       },
     ],
-    buildSteps: [
-      {
-        step: 1,
-        title: "Set the Scene, Brainstorm & Lock the 5-Line Plan",
-        whyThisStepMatters:
-          "Having a 2-minute scoping conversation first stops AI from guessing your workflow or adding login screens you never asked for.",
-        whatHappens:
-          "Paste 5 made-up rows from equipment-checkout-log.csv, talk through who checks gear out vs. who follows up on late returns, brainstorm 2 simple screen layouts, and lock down 3 screens: Equipment List, Sign-Out Form, and Mark Returned.",
-        promptExample:
-          "Use the first-app-coach approach. Here is our situation at Cedar Hollow: front-desk staff check out shared gear and our lead checks late returns. First, brainstorm 2 simple ways to lay this out using made-up data only. Once I pick one, draft a 1-page Project_Brief.md and wait for my approval before building.",
-        safetyNote: "Use made-up borrower names like 'Alex M.' Never include real employee emails or IDs.",
-      },
-      {
-        step: 2,
-        title: "Build the First Screen in Your Primary AI Tool or Practice Space",
-        whyThisStepMatters:
-          "Building the simplest list screen first lets you test the layout and understand what each file does before adding forms or filters.",
-        whatHappens:
-          "Start in Gemini Canvas, Claude Artifacts, or ChatGPT (or in Replit or Lovable if you are exploring on your own), let AI build the list screen, and open the live preview.",
-        promptExample:
-          "Build the simplest working list view with 3 made-up equipment items, then explain each main part (or each file, if there are several) in 1 plain-language sentence.",
-        safetyNote: "Never let an AI assistant work across your whole Desktop or Documents folder. Give it one project folder.",
-      },
-      {
-        step: 3,
-        title: "Take Save Point #1",
-        whyThisStepMatters:
-          "Taking a Save Point right after something works gives you a quick rewind button before asking AI for bigger edits.",
-        whatHappens:
-          "Once the list appears on screen as expected, save a named snapshot ('Working v1: equipment list') so you can roll back anytime.",
-        promptExample:
-          "Save this working version as a named snapshot called 'Working v1: equipment list'. If you are in a chat tool (Gemini Canvas, Claude Artifacts, or ChatGPT), show me the full code so I can save a dated copy. If you are Lovable or Replit, tell me how to bookmark or checkpoint it. Confirm no passwords or keys are included.",
-        safetyNote: "Ask the AI to confirm in plain words that no passwords or keys are in the saved files.",
-      },
-      {
-        step: 4,
-        title: "Add Sign-Out & Filter (And Fix Errors Step by Step)",
-        whyThisStepMatters:
-          "Adding one small feature at a time makes it obvious what changed. If an error pops up, giving AI the exact error message fixes it in one turn instead of breaking other screens.",
-        whatHappens:
-          "Add the 'Check Out Item' form and 'Available Only' toggle. If anything errors, copy the exact error message from the browser's error log (the Console) to AI instead of starting over.",
-        promptExample:
-          "Add a Check Out button and Available/Checked-Out filter. Keep edits small. After you finish, tell me the 3 clicks I should test.",
-        safetyNote: "Make Save Point #2 as soon as all 3 clicks work.",
-      },
-      {
-        step: 5,
-        title: "Polish, Safety Check & Next Step (Repeat to Strengthen)",
-        whyThisStepMatters:
-          "A quick Polish pass from a front-desk user's perspective catches confusing labels and missing return dates, while a separate Safety Check confirms no passwords or real records appear before anyone else sees it.",
-        whatHappens:
-          "Run a plain-language Polish and Safety Check (no passwords or keys exposed, made-up sample data only, clear buttons for busy front-desk staff). Use it as a clickable blueprint for leadership or your IT team, or explore a personal practice link on your own.",
-        promptExample:
-          "Review our app from two perspectives: (1) a busy front-desk clerk pointing out 3 rough edges we can polish, and (2) a security-minded IT reviewer confirming no passwords or real personal details appear anywhere before I share a preview.",
-        safetyNote: "Never assume your IT team can host a personal prototype as-is. Use it as a clickable blueprint to agree on requirements first.",
-      },
-    ],
     starterPrompt: [
       "Act as my First App Coach. I am not a developer. Let's have a short planning conversation before building anything.",
       "",
@@ -394,7 +317,7 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       "Rules:",
       "1. Explain any technical term in plain language the first time you use it (for example: Git = Save Point, GitHub = Cloud Vault, localhost = Private Preview), and never ask me to type a command without saying what it does.",
       "2. Use ONLY made-up sample equipment and borrower names (Green data).",
-      "3. Follow our rhythm: Set the scene -> Brainstorm -> Plan -> Build -> Polish, pausing for my approval at each milestone.",
+      "3. Follow our rhythm, pausing for my approval after each step: set the scene, brainstorm, plan, build, then polish.",
       "",
       "Step 1 (Start Here): Ask me 2 quick clarifying questions if needed, brainstorm 2 simple layout options for our 3 screens (Equipment List, Sign-Out Form, Mark Returned), list 3 things to leave out of version 1, and ask which tool I am starting in (Gemini Canvas, Claude Artifacts, ChatGPT, or an optional browser builder like Replit or Lovable).",
     ].join("\n"),
@@ -406,12 +329,6 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
       "Let teammates pitch 20-minute workshop topics, upvote favorites, and see upcoming sessions in one friendly board.",
     workplaceScenario:
       "At Cedar Hollow, staff share great 20-minute workshop ideas in hallway chats and Teams threads, then those suggestions get buried by Friday. You want one friendly board where coworkers can browse topics, upvote favorites, and pitch a new idea in 20 seconds.",
-    whyConversationBeatsOneShot: {
-      oneShot:
-        "Typing 'make an idea board app' in a new chat usually produces a generic corporate forum packed with account profiles, comment moderation, and admin settings nobody asked for.",
-      conversationWay:
-        "You talk through the warm, low-friction vibe you want first, brainstorm categories together, approve a simple 3-card plan, build with Save Points, and run a Polish pass to make sure busy staff understand every button at a glance.",
-    },
     timeEstimate: "35-50 min with an AI coach",
     replaces: "Scattered Teams chat suggestions and forgotten email reply-alls.",
     practiceFileUrl: "/practice/lunch-and-learn-ideas.csv",
@@ -459,9 +376,9 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
         label: "Sample workshop cards",
         owner: "You + AI",
         plainEnglish:
-          "6 realistic, Green-data workshop topics ('Excel Copilot in 15 Min', 'Better Meeting Notes', 'Canva Flyer Basics') so the board feels inviting immediately.",
+          "Made-up workshop topics from the practice file ('Excel Copilot in 15 Minutes', 'Turning SOPs into Job Aids', 'Accessible Flyers Fast') so the board feels inviting right away.",
         previewSnippet:
-          '[\n  { "id": "L-1", "topic": "Excel Copilot in 15 Min", "category": "Data", "votes": 14 },\n  { "id": "L-2", "topic": "Accessible Flyers Fast", "category": "Design", "votes": 9 }\n]',
+          '[\n  { "id": "L-1", "topic": "Excel Copilot in 15 Minutes", "category": "Data & Excel", "votes": 14 },\n  { "id": "L-2", "topic": "Accessible Flyers Fast", "category": "Design & Comms", "votes": 9 }\n]',
       },
       {
         path: "src/app/page.tsx",
@@ -473,74 +390,17 @@ export const EXAMPLE_APPS: ExampleAppWalkthrough[] = [
           "// Shows topic cards sorted by votes and the Pitch an Idea form\n// No personal details collected in v1",
       },
     ],
-    buildSteps: [
-      {
-        step: 1,
-        title: "Set the Scene, Brainstorm & Frame the Board",
-        whyThisStepMatters:
-          "Sharing the warm team tone and 3 categories up front keeps the board inviting and stops AI from building an intimidating corporate portal.",
-        whatHappens:
-          "Brainstorm 3 clear categories (Everyday AI, Data & Excel, Design & Comms) and draft Project_Brief.md with 6 realistic sample workshop cards.",
-        promptExample:
-          "Use first-app-coach rules. Here is our scene at Cedar Hollow: we want staff to pitch and upvote 20-minute Lunch-and-Learn topics without needing a login. First brainstorm 2 friendly layout options, then draft Project_Brief.md using made-up sample data only.",
-        safetyNote: "Use first names or team labels ('Operations Team'), with no private emails.",
-      },
-      {
-        step: 2,
-        title: "Build the Board in Your Primary AI Tool or Practice Space",
-        whyThisStepMatters:
-          "Getting the card grid and category filters right first gives you a clean visual layout before adding interactive voting or forms.",
-        whatHappens:
-          "Generate the card grid and category filter buttons inside Gemini Canvas, Claude Artifacts, ChatGPT, or your practice workspace and open the live preview.",
-        promptExample:
-          "Create the starter Idea Board using 6 sample ideas and category filter buttons. Explain what each main part (or file) does in plain language before we add upvoting.",
-        safetyNote: "Confirm the board looks clean on both desktop and phone widths.",
-      },
-      {
-        step: 3,
-        title: "Take Save Point #1",
-        whyThisStepMatters:
-          "One 10-second snapshot before adding interactive features means you never lose a clean layout if the next edit goes sideways.",
-        whatHappens:
-          "Save your clean working board before adding upvoting and the 'Pitch an Idea' form.",
-        promptExample:
-          "Take a Save Point named 'Working v1: read-only idea board' (a saved copy of the full code if you are a chat tool, or a bookmark/checkpoint in a browser builder) so we can rewind safely if our next feature breaks the layout.",
-        safetyNote: "One habit prevents most beginner frustration: take a Save Point before big edits.",
-      },
-      {
-        step: 4,
-        title: "Add 1-Click Upvotes & Pitch Form",
-        whyThisStepMatters:
-          "Adding upvoting and the 3-field Pitch form together, then testing a page reload, shows right away whether staff interactions save and reload properly.",
-        whatHappens:
-          "Add upvoting, automatic sorting by top votes, and a 3-field Pitch form. Then check that a new card is still there after you reload the page.",
-        promptExample:
-          "Add 1-click upvoting (sorted highest first) and a simple 3-field 'Pitch an Idea' form saved in this browser for our prototype. Tell me 3 quick tests to run.",
-        safetyNote: "Say clearly on the page that entries stay on one device until the board is connected to shared storage.",
-      },
-      {
-        step: 5,
-        title: "Polish, Safety Check & Decide Next Step",
-        whyThisStepMatters:
-          "Stepping back for a Polish pass lets you see the board through a coworker's eyes, catching cluttered text, unclear buttons, or whether a simple Microsoft Form + Power Automate flow would be even easier for your IT team to support.",
-        whatHappens:
-          "Run a quick Polish & Safety review (no passwords, keys, or personal details; clear 5-second readability), then decide whether to demo this prototype or move the real version into Microsoft Lists or Forms + Power Automate.",
-        promptExample:
-          "Review our Idea Board as a busy coworker visiting for the first time: suggest 3 small Polish fixes to make it clearer, run our 3-point safety check, and compare keeping this as a web prototype vs. moving it to a Microsoft List.",
-        safetyNote: "If collecting real staff submissions across teams, move to an IT-approved Microsoft List or a secured database IT supports.",
-      },
-    ],
     starterPrompt: [
       "Act as my First App Coach. I am not a developer. Let's start with a quick planning conversation before building.",
       "",
       "The Scene: At Cedar Hollow Parks & Recreation, great workshop ideas get lost in Teams chat. I want a friendly Lunch-and-Learn Idea Board where staff browse topics, upvote favorites, and pitch a new 20-minute idea.",
       "",
       "Rules:",
-      "1. Explain any technical term in plain language the first time you use it (Git = Save Point, Virtual Environment = Separate Toolbox, Sandbox = Safe Practice Space), and never ask me to type a command without saying what it does.",
-      "2. Keep version 1 simple, warm, and Green-data only (sample workshop topics, no real personal emails or logins yet).",
-      "3. Follow our rhythm: Set the scene -> Brainstorm -> Plan -> Build -> Polish, pausing for my approval at each milestone.",
+      "1. Explain any technical term in plain language the first time you use it (for example, a Save Point is a saved copy of the board we can go back to), and never ask me to type a command without saying what it does.",
+      "2. Keep version 1 simple and friendly. Use only made-up workshop topics and first names: no real email addresses and no logins yet.",
+      "3. Follow our rhythm, pausing for my approval after each step: set the scene, brainstorm, plan, build, then polish.",
       "",
-      "Step 1 (Start Here): Brainstorm 2 simple layouts for our board, draft a 1-page Project_Brief.md (browse topics, filter by category, 1-click upvote, and pitch a new idea), list what we are leaving out of version 1, and ask which tool I want to start in (Gemini Canvas, Claude Artifacts, ChatGPT, or an optional browser builder like Replit or Lovable).",
+      "Step 1 (Start Here): Brainstorm 2 simple layouts for our board, draft a 1-page project brief (a short plan covering how staff browse topics, filter by category, upvote with 1 click, and pitch a new idea), list what we are leaving out of version 1, and ask which tool I want to start in (Gemini Canvas, Claude Artifacts, ChatGPT, or an optional browser builder like Replit or Lovable).",
     ].join("\n"),
   },
 ];

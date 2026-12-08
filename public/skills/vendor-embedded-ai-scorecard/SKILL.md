@@ -5,6 +5,7 @@ metadata:
   author: getting-started-ai-portal
   version: "1.0"
   category: governance
+  opening: interview
   plain_title: Vendor & Embedded-AI Scorecard Builder
 ---
 
@@ -35,7 +36,7 @@ Using the user's answers, draft a copy-ready Markdown packet containing:
 2. **Embedded-AI Admin Toggle Sweep (Included When Reviewing Existing SaaS):** Checklist to verify Default-Off status, disable global "auto-enable preview features" switches, and audit stale `"All Staff"` folder/record permissions before turning on AI search.
 3. **5-Point Vendor Smell Test Table (`Pass / Needs Mitigation / Disqualify`):** Covering (1) written contractual no-training warranty, (2) named AI sub-processors with 30 to 60 days advance notice, (3) global admin off-switch and pilot-group scoping, (4) compliance boundary match for the AI module itself, and (5) exportable audit/FOIA logs plus certified data purge on exit. Flag any unverified vendor claim as `[Not Verified: Ask Vendor in Writing]`.
 4. **Cloud Boundary & Accessibility Verification Box:** Tailored checks for the user's required frameworks (SOC 2 Type II context, FedRAMP/GovRAMP/state RAMP verification links, M365 GCC plugin check, and WCAG 2.1 AA / VPAT check for public-facing outputs).
-5. **5-Clause AI Contract Addendum Checklist:** Plain-language checklist adapted from the Hoover Government AI Playbook, GovAI Coalition Vendor AI FactSheet, and OMB M-25-22 ready to hand to Legal and Procurement.
+5. **5-Clause AI Contract Addendum Checklist:** Plain-language checklist adapted from the Hoover Government AI Playbook, GovAI Coalition Vendor AI FactSheet, and OMB M-25-22 (a 2025 White House budget office memo on how federal agencies buy AI) ready to hand to Legal and Procurement.
 6. **Copy-Paste Vendor Follow-Up Email:** 5 to 7 crisp written questions to send the vendor rep before any toggle turns ON or any contract is signed, plus a Final Governance Decision box (`Approve for 90-Day Pilot` / `Approve with Conditions` / `Hold: Keep Toggle OFF` / `Reject`).
 
 ## Step 3: Manual Verification Checklist

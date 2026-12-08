@@ -11,7 +11,7 @@ export const WORK_SECTION = createSection(raw as unknown as SectionRaw, {
   route: WORK_ROUTE,
   progressPrefix: "work",
   title: "Advanced Workflows",
-  eyebrow: "Build & Automate · Five Levels of AI Delegation",
+  eyebrow: "Build · Five Levels of AI Delegation",
   unitWord: "Level",
   welcome: {
     heading:
@@ -23,7 +23,7 @@ export const WORK_SECTION = createSection(raw as unknown as SectionRaw, {
     points: [
       {
         lead: "Same everyday AI tools, bigger outcomes.",
-        text: "Start with sharper 1-to-1 Chat and Multi-Step Workflows in the tools you already have, then see how Single Agents, Orchestrators with Sub-Agents, and multi-tier Fleets work, with a by-hand option whenever your account lacks a feature.",
+        text: "Start with sharper 1-to-1 Chat and Multi-Step Workflows in the tools you already have, then see how a Single Agent, Orchestrator & Sub-Agents, and Fleets work, with a by-hand option whenever your account lacks a feature.",
       },
       {
         lead: "Fewer rigid steps, on purpose.",
@@ -45,7 +45,7 @@ export const WORK_SECTION = createSection(raw as unknown as SectionRaw, {
     "More units are being written. They continue from where this one stops.",
   whatNext: {
     heading: "Choose what fits your next step",
-    text: "Apply your Operating Plan directly to real work with our Practical Toolkit, prototype an interactive browser tool in Build a Starter App, explore Lead & Govern AI for team and IT rollouts, or test Folder-Based AI Tools on a personal computer.",
+    text: "Apply your Operating Plan directly to real work with our Toolkit, prototype an interactive browser tool in Build a Starter App, explore Lead & Govern AI for team and IT rollouts, or test Folder-Based AI Tools on a personal computer.",
     href: "/build-an-app",
     linkLabel: "Prototype in Build a Starter App",
   },

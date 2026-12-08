@@ -11,7 +11,7 @@ export const BRIDGE_SECTION = createSection(raw as unknown as SectionRaw, {
   route: BRIDGE_ROUTE,
   progressPrefix: "bridge",
   title: "Folder-Based AI Tools",
-  eyebrow: "Build & Automate · On a Personal Computer",
+  eyebrow: "Build · On a Personal Computer",
   unitWord: null,
   welcome: {
     heading:

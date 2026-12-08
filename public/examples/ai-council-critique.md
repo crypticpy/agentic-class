@@ -26,7 +26,7 @@ skill: ai-council-validator
 
 ## 4. End-User Advocate
 
-- **Objection:** Cancellations in prose will slow staff down mid-call. **Fix:** a three-row table: 30+ days, everything back minus a $25 fee (5.1); 14–29 days, half the rental fee plus the full deposit (5.2); under 14 days, deposit only (5.3).
+- **Objection:** Cancellations in prose will slow staff down mid-call. **Fix:** a three-row table: 30+ days, everything back minus a $25 fee (5.1); 14 to 29 days, half the rental fee plus the full deposit (5.2); under 14 days, deposit only (5.3).
 - **Objection:** Callers ask "Can we bring food into the gym?" and "Will 150 people fit?" The card has no capacities (1.2) or food rules (7.1). **Fix:** add a capacity column to the fees table and a food section.
 - **Objection:** New staff need to know where to send hard questions. **Fix:** put the Facility Bookings Office phone, (555) 555-0142, and hours, Monday to Friday 9:00 AM to 5:00 PM, at the bottom (11.1).
 
